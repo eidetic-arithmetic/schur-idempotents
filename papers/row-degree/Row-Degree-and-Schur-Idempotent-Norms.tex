@@ -1,0 +1,821 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathrsfs,placeins,mathtools,xcolor,hyperref,fancyhdr,booktabs,array,tikz}
+\definecolor{ink}{HTML}{153F52}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={Row Degree and the Set of Norms of Idempotent Schur Multipliers},pdfauthor={Nick Etz and Jason Gray}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\itshape Row degree and the set of norms of idempotent Schur multipliers}\fancyfoot[C]{\thepage}
+\usetikzlibrary{decorations.pathreplacing}
+\setlength{\headheight}{14pt}\setlength{\emergencystretch}{2em}
+\newtheorem{mainthm}{Theorem}\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{thm}{Theorem}[section]\newtheorem{lem}[thm]{Lemma}\newtheorem{cor}[thm]{Corollary}\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}\newtheorem{dfn}[thm]{Definition}
+\theoremstyle{remark}\newtheorem{rem}[thm]{Remark}
+\newcommand{\sch}[1]{\lVert #1\rVert_{\mathrm S}}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ind}[1]{[#1]}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\newcommand{\CC}{\mathscr C}
+\DeclareMathOperator{\dist}{d}
+\title{\textbf{Row Degree and the Set of Norms of\\ Idempotent Schur Multipliers}}
+\author{Nick Etz\footnotemark[1] \and Jason Gray\thanks{Assisted by OpenAI Astra and Anthropic Claude.}}
+\date{December 16, 2026\\[4pt]\small Version 1.0 \textperiodcentered\ \href{https://doi.org/10.5281/zenodo.25303561}{doi:10.5281/zenodo.25303561}}
+\begin{document}\maketitle
+\begin{abstract}
+The idempotent Schur multipliers on $B(\ell^2)$ are the zero--one masks, acting by entrywise multiplication. We study how the norm of a mask is related to the number of ones in its rows, and the set $\NN$ of all such norms. A mask with at most $k$ ones in each row has norm at most $\sqrt k$. We show that on a half-line this is the only restriction: if $x\ge1.4645$, or if $1.407\le x\le\sqrt2$, then there is a mask of norm $x$ with at most $k$ ones in each row if and only if $x^2\le k$. In the other direction, small norm forces few ones: if a mask has distinct columns and norm less than $9/7$, each row has at most four ones, and $9/7$ is sharp. As for $\NN$ itself, it is known that $4/\pi$ is its least accumulation point. We show that the number of norms up to $4/\pi-\delta$ has exact order $\delta^{-1/2}$, and that $\NN$ has only finitely many accumulation points below each $t<\sigma$, for an explicit $\sigma>1.2746>4/\pi$. So no interval of norms starts below $\sigma$. We also prove that $\NN$ is closed, with explicit bounds for finite witnesses. Several questions of Levene are answered; Zixuan He answered them independently, and his preprints appeared first. All the theorems are formalized in Lean~4.
+\end{abstract}
+\noindent\textbf{Keywords:} idempotent Schur multiplier, Hadamard product, zero--one matrix, row degree, blocky matrix, accumulation point, biregular graph, high girth, formal verification.\\
+\textbf{MSC 2020:} 47B49, 15A60, 05C50, 05C35, 68V20.
+
+\section{Introduction}
+Let $A$ be a matrix of zeros and ones, with rows indexed by a set $X$ and columns by a set $Y$. We call $A$ a \emph{mask}. It acts on bounded operators $T\colon\ell^2(Y)\to\ell^2(X)$ by entrywise multiplication, $T\mapsto A\circ T$, and keeps some matrix entries while setting the others to zero. When this map is bounded we write $\sch A$ for its norm. The maps obtained in this way are exactly the idempotent Schur multipliers. Let
+\[
+ \NN=\{\sch A: A\text{ a mask on }\mathbb N\times\mathbb N\text{ with }\sch A<\infty\}.
+\]
+Arbitrary index sets give the same set of norms (Lemma~\ref{l:facts}).
+
+Which numbers belong to $\NN$? Livshits \cite{livshits} found that $\NN$ has no element strictly between $1$ and $2/\sqrt3$. Levene \cite{levene} determined the seven smallest elements, the largest of which is about $1.231$, and showed that $4/\pi\approx1.2732$, $\sqrt2$, and $2$ are accumulation points. More recently he proved that $\NN$ contains a half-line \cite{levene26}. 
+
+We address two questions. The first is how the norm of a mask is related to its row degrees, that is, to the numbers of ones in its rows: how few ones per row suffice to realize a given norm, and how small the norm must be to force few ones in every row. The second is the structure of the set $\NN$ itself, particularly near its first accumulation point and where intervals of norms begin. Each question helps with the other. The first step towards the structure of $\NN$ near $4/\pi$ is a bound for the degrees, and the masks with few ones per row that realize a given norm are found by a closedness argument.
+
+\subsection*{Row degree}
+A mask with at most $k$ ones in each row has norm at most $\sqrt k$ (Lemma~\ref{l:deg-upper}). Our main result says that, from a certain point on, this trivial restriction is the only one.
+
+\begin{mainthm}[Few ones per row]\label{t:D}
+Let $x\ge1.4645$ or $1.407\le x\le\sqrt2$, and let $k$ be an integer. There is a mask of norm $x$ with at most $k$ ones in each row if and only if $x^2\le k$.
+\end{mainthm}
+In particular $[1.407,\sqrt2]\cup[1.4645,\infty)\subseteq\NN$. Each $x$ in this set is the norm of a sum of $\lceil x^2\rceil$ blocky masks, where a mask is \emph{blocky} if its support is a union of rectangles that pairwise share no row and no column. In general the masks must be infinite: for $k\ge2$, a finite mask with at most $k$ ones in each row has norm strictly less than $\sqrt k$ (Proposition~\ref{p:strict}).
+
+The next theorem goes in the other direction, from a small norm to few ones. Equal columns can be merged without changing the norm, so a bound for the number of ones in a row makes sense only when the columns are distinct.
+
+\begin{mainthm}[Degree four]\label{t:A}
+Let $A$ be a mask with pairwise distinct columns and $\sch A<9/7$. Then every row of $A$ has at most four ones. Norm exactly $9/7$ allows a row with five ones, and a row with four ones occurs in a mask of norm less than $4/\pi$.
+\end{mainthm}
+By transposition, a mask with distinct rows and norm less than $9/7$ has at most four ones in each column. Since $9/7>4/\pi$, this applies to all masks near the first accumulation point. For every bound below $\sqrt2$ the number of ones in a row is still finite, with a larger constant; see Appendix~\ref{s:sqrt2}.
+
+\subsection*{The set of norms}
+We view a mask as a bipartite graph, with one vertex for each row and column and one edge for each $1$. A mask is \emph{reduced} if its rows are pairwise distinct, its columns are pairwise distinct, and no row or column is zero.
+
+\begin{mainthm}[Below $4/\pi$]\label{t:B}
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\item There is a constant $N_0$ such that every finite, reduced, connected mask of norm at most $4/\pi$ is a cycle, or has a path such that all but at most $N_0$ vertices of the mask are interior vertices of the path with no neighbors outside it.
+\item The number $4/\pi$ belongs to $\NN$ and is its least accumulation point. The elements of $\NN$ below $4/\pi$ form a strictly increasing sequence with limit $4/\pi$.
+\item There are constants $c,C>0$ such that for $0<\delta\le4/\pi$
+\[
+ \bigl\lfloor c\,\delta^{-1/2}\bigr\rfloor\ \le\ \bigl|\NN\cap[0,4/\pi-\delta]\bigr|\ \le\ C\,\delta^{-1/2}.
+\]
+\end{enumerate}
+\end{mainthm}
+One may take $c=(\pi/32)^{1/2}$ and $N_0=4^{115}$. We made no attempt to optimize $N_0$ and $C$, which are far from the truth.
+
+The structure described in (i) persists a little beyond $4/\pi$. Let $Y_\infty$ be the two-sided infinite path with one further vertex attached to one of its vertices, and let
+\[
+ \sigma=\sch{Y_\infty}.
+\]
+We have $\sigma>1.2746$, and numerically $\sigma=1.27470\ldots$, while $4/\pi=1.27323\ldots$. The spectral radius of the graph $Y_\infty$ is $\sqrt{2+\sqrt5}$, the constant in Hoffman's theorem on limit points of spectral radii; we return to this parallel below.
+\begin{mainthm}[No interval near $4/\pi$]\label{t:S}
+For every $t<\sigma$, the set $\NN$ has only finitely many accumulation points in $[0,t]$. Consequently, if $a<b$ and $[a,b]\subseteq\NN$, then $a\ge\sigma$.
+\end{mainthm}
+So the first interval contained in $\NN$ begins strictly above the first accumulation point.
+
+\begin{mainthm}[Closedness and finite witnesses]\label{t:C}
+The set $\NN$ is closed. If $t\in\NN$, $0\le s<t$, and no element of $\NN$ lies in $(s,t)$, then $t$ is the norm of a finite mask with at most $t^2/(t^2-s^2)$ rows and at most $t^2/(t^2-s^2)$ columns.
+\end{mainthm}
+The norms of masks with at most $k$ ones in each row also form a closed set, for each $k$. So do the norms of masks that are signed sums of $\ell$ blocky masks, for each $\ell$. Theorem~\ref{t:C} is also the main tool in the proof of Theorem~\ref{t:D}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=13.2cm,y=1cm]
+\draw[->] (1.0,0)--(2.14,0);
+\foreach \x/\l in {1/$1$,1.1547/$\tfrac2{\sqrt3}$,1.7320/$\sqrt3$,2/$2$}{\draw (\x,0.09)--(\x,-0.09) node[below]{\small\l};}
+\foreach \x in {1,1.1547,1.2071,1.2247,1.2310,1.2440,1.2535,1.2590,1.2625,1.2647,1.2664,1.2676,1.2685,1.2695,1.2705,1.2715}{\fill[ink] (\x,0) circle (1.3pt);}
+\draw[ink] (1.2732,0.09)--(1.2732,-0.09) node[below]{\small$\tfrac4\pi$};
+\draw[ink,line width=5pt] (1.3368,0)--(1.3398,0);
+\draw[ink,line width=2.6pt] (1.407,0)--(1.4142,0);
+\draw (1.4142,0.09)--(1.4142,-0.09) node[below]{\small$\sqrt2$};
+\draw[ink,line width=2.6pt] (1.4645,0)--(2.11,0);
+\draw[ink] (1.4645,0.12)--(1.4645,-0.12) node[below,xshift=8pt]{\small$1.4645$};
+\node[ink,below] at (1.3383,-0.12){\small Prop.~\ref{p:short}};
+\draw[ink,<-] (1.4106,0.1)--(1.4106,0.34) node[above]{\small 2 per row};
+\node[above] at (1.60,0.1){\small 3 per row};
+\node[above] at (1.866,0.1){\small 4 per row};
+\node[above] at (2.08,0.1){\small 5};
+\draw[densely dotted] (1.7320,0)--(1.7320,0.6) (2,0)--(2,0.6);
+\draw[decorate,decoration={brace,amplitude=4pt}] (1.0,0.28)--(1.2732,0.28) node[midway,above=4pt,xshift=-12pt]{\small discrete};
+\end{tikzpicture}
+\caption{The set $\NN$ from $1$ on. The dots below $4/\pi$ indicate a discrete sequence and are schematic beyond the first few. Thick segments are intervals contained in $\NN$: the short ones are $[1.3372,1.3378]$ (Proposition~\ref{p:short}) and $[1.407,\sqrt2]$. The first of these is drawn wider than it is. The labels give the least possible value of the largest number of ones in a row. There is no interval below $\sigma\approx1.2747$, just to the right of $4/\pi$ (Theorem~\ref{t:S}). Elsewhere between $\sigma$ and $1.4645$ the structure of $\NN$ is not known.}\label{f:line}
+\end{figure}
+
+\subsection*{Levene's questions and the work of Z. He}
+Several of these results answer questions of Levene, and some of the answers were obtained independently by Zixuan He. We describe the overlap in detail.
+
+Levene asked whether $4/\pi$ is the least accumulation point of $\NN$ \cite[Question~4.8]{levene}, \cite[Question~6.3]{levene26}, whether $\NN$ is closed \cite[Question~6.3]{levene26}, whether $\NN$ contains $[2,\infty)$ and accumulates at $2$ from above \cite[Questions~6.1 and~6.2]{levene26}, and what is the least $\ell$ such that the norms of signed sums of $\ell$ blocky masks contain an interval \cite[Question~6.4]{levene26}. His own half-line starts at $4^{1.85\cdot10^{10}}$.
+
+In two preprints deposited on December 13, 2026, Z.~He answered all of these questions. The first \cite{he} proves that $\NN\cap[0,M]$ is finite for $M<4/\pi$, that $\NN$ is closed, and that $[\sqrt{26}/3,\infty)\subseteq\NN$, where $\sqrt{26}/3\approx1.6997$. The last statement already settles Questions~6.1 and~6.2. The second \cite{he2} shows that $\ell=2$ in Question~6.4, with intervals of norms close to $2$. These preprints are the first public answers.
+
+We learned of these preprints on December 15, 2026. Our work up to then was independent of them, and it included:
+\begin{itemize}
+\item the finiteness of $\NN\cap[0,M]$ for $M<4/\pi$, with bounds for the number of its elements,
+\item the closedness of $\NN$ and of the sets of norms with a given number of ones per row, or of blocky summands with given signs,
+\item the half-line from $1.4645$ with the optimal number of ones per row,
+\item the bound of four ones per row in Theorem~\ref{t:A}, for norms below $8/\sqrt{39}\approx1.281$,
+\item an interval below $\sqrt2$ with two blocky masks.
+\end{itemize}
+The other results were found later: the sharp constant $9/7$ in Theorem~\ref{t:A}, parts (i) and (iii) of Theorem~\ref{t:B}, Theorem~\ref{t:S}, and the interval $[1.407,\sqrt2]$. They do not use Z.~He's results. The present proof of Theorem~\ref{t:C} was also written later and is organized as his is, around finite witnesses for a gap. We average over the deleted row, which gives the bound $t^2/(t^2-s^2)$.
+
+Of the results in this paper, the following do not appear in \cite{he,he2}: the optimal number of ones per row on a half-line, the half-line below $\sqrt{26}/3$, the interval $[1.407,\sqrt2]$, the sharp degree bound of Theorem~\ref{t:A}, parts (i) and (iii) of Theorem~\ref{t:B}, and Theorem~\ref{t:S}. The finiteness proof in \cite{he} does bound the degrees in reduced masks of norm near $4/\pi$, by a constant that comes from a theorem of Balogh and Bollob\'as \cite{bb} and is not specified.
+
+Question~6.3 also asks whether some accumulation point of $\NN$ is approached only from above. This is open. By Theorem~\ref{t:C}, such a point would be the norm of a finite mask.
+
+\subsection*{Other related work}
+\paragraph{Sums of blocky masks.} Another line of work describes masks of bounded norm instead of the values of the norm. The masks of norm at most one are the blocky ones. Goh and Hatami \cite{gh} and Beke, Goh, Hatami, Jaffe, and Naylor \cite{bghjn} study decompositions into them, and \cite{bghjn} shows that every idempotent Schur multiplier is a signed sum of contractive ones, with the number of summands bounded in terms of the norm.
+
+\paragraph{Spectral radii of graphs.} The results are parallel to classical ones on spectral radii. Smith \cite{smith} determined the connected graphs of spectral radius at most $2$, and $2$ is the least limit point of spectral radii of graphs. Hoffman \cite{hoffman} determined all limit points below $\sqrt{2+\sqrt5}$. They form an increasing sequence $2=\eta_1<\eta_2<\cdots$ with limit $\sqrt{2+\sqrt5}$, and $\eta_k$ is the spectral radius of a one-sided infinite path with one further vertex attached to the vertex at distance $k$ from its end. Cvetkovi\'c, Doob, and Gutman \cite{cdg} and Brouwer and Neumaier \cite{bn} determined the graphs with spectral radius between $2$ and $\sqrt{2+\sqrt5}$. Most of them are paths with one or two further vertices attached. Shearer \cite{shearer} showed that every number larger than $\sqrt{2+\sqrt5}$ is a limit point. Levene compares his construction with Shearer's.
+
+The number $\sigma$ is the counterpart of Hoffman's constant, because the spectral radius of $Y_\infty$ is $\sqrt{2+\sqrt5}$. Indeed, the eigenvector takes the value $\theta^{-|j|}$ at the vertex $j$ of the path and the value $1/\rho$ at the attached vertex, where $\rho=\theta+\theta^{-1}$ and $\rho=2\theta^{-1}+\rho^{-1}$. This gives $\theta^2-\theta^{-2}=1$ and $\rho^2=2+\sqrt5$. So Theorem~\ref{t:B}(i) corresponds to the description of the graphs with spectral radius near $2$, and Theorem~\ref{t:S} corresponds to the fact that Hoffman's limit points accumulate only at $\sqrt{2+\sqrt5}$. We do not know a counterpart of Shearer's theorem; see Section~\ref{s:open}.
+
+\paragraph{Cycles and paths.} That $4/\pi\in\NN$, and that it is approached from both sides by norms of cycles, is due to Davidson and Donsig \cite{dd} and Levene \cite{levene}. We include short proofs.
+
+\subsection*{Organization}
+Section~\ref{s:ideas} describes the proofs. Section~\ref{s:prelim} collects elementary facts. Section~\ref{s:closed} proves Theorem~\ref{t:C}. Section~\ref{s:girth} treats graphs of high girth, and Section~\ref{s:half} proves Theorem~\ref{t:D}. Sections~\ref{s:degree} and~\ref{s:discrete} prove Theorems~\ref{t:A}, \ref{t:B}, and~\ref{t:S}; they do not depend on Sections~\ref{s:closed} to~\ref{s:half}. Section~\ref{s:open} lists open questions. Section~\ref{s:lean} describes the formalization. The numerical certificates are printed in Appendix~\ref{s:app} or supplied as ancillary files with a short checking program.
+
+\section{Ideas of the proofs}\label{s:ideas}
+Submatrices of a mask are induced subgraphs of its graph. The norm of a disjoint union is the supremum of the norms of its components. Merging \emph{twins}, that is, equal rows or equal columns, does not change the norm.
+
+\paragraph{Gaps force finite witnesses.} If a mask with $m$ rows has norm at least $t$, deleting a row costs on average a factor $(1-1/m)^{1/2}$ in norm. If no norm lies in $(s,t)$ and $m$ is large, some deletion must keep the norm at least $t$. So every mask of norm at least $t$ contains one of bounded size. Masks of bounded size have finitely many norms, and this excludes a missing limit point.
+
+\paragraph{High girth fills intervals.} The same statement produces norms. Take a finite graph $G$ in which every row has $a$ ones and every column has $b$ ones, and suppose that its girth is enormous. Restricted to a bounded number of vertices, $G$ is a forest, and a factorization along the rays of the tree bounds the norm of the restriction by a number $U=U(a,b)$. The whole graph has larger norm: its trace norm, computed from its closed walks, gives a lower bound $\Lambda=\Lambda(a,b)>U$. Now let $U\le x<\Lambda$ and suppose that $x$ is not a norm of a mask with at most $a$ ones in each row. This set of norms is closed, so it misses an interval around $x$, and $G$ must contain a mask of bounded size whose norm exceeds $x$. This contradicts the bound $U$ once the girth is large enough. Hence $[U,\Lambda)$ consists of norms.
+
+The intervals for $(a,b)=(3,3),(3,4),(3,6)$ overlap. As $b\to\infty$ with $a$ fixed, $\Lambda(a,b)$ tends to $\sqrt a$, while $U(a,b)$ stays below $1.62$ for $a=3$ and below $\sqrt3$ for $a=4$, and can be taken to be $2$ for every $a$. The resulting intervals cover the half-line. For two ones per row we transpose and use the pairs $(a,2)$. For $a\ge26$ the intervals for $a$ and $a+1$ overlap, and as $a\to\infty$ they approach $\sqrt2$.
+
+\paragraph{Small norm bounds the degree.} Suppose that a row has five ones, in distinct columns. Each pair of these columns is separated by some other row. Either one of these rows splits the five columns into two parts with at least two columns each, and two further rows separate the parts; or every row is constant on the five columns apart from one exceptional column. Both alternatives force one of finitely many masks with at most five rows and columns. Each of these has norm at least $9/7$, by an explicit test matrix.
+
+\paragraph{One obstruction determines the structure below $4/\pi$.} A long path has norm just below $4/\pi$. A path with $33$ vertices and one more vertex attached to its middle has norm greater than $4/\pi$. So in a reduced mask of norm at most $4/\pi$ a vertex in the middle of a long shortest path has no other neighbors: a further neighbor creates this obstruction, either directly or because it is a near-twin of a vertex of the path, and near-twins must be separated by yet another vertex. Apply this to a path that realizes the diameter. If its middle separates the graph, all other vertices are near its two ends. If not, the middle lies on a long cycle, to which the same argument applies at every vertex, and the cycle is the whole graph. Since a path on $2n$ vertices has norm $4/\pi-O(n^{-2})$, only lengths $O(\delta^{-1/2})$ occur when the norm is at most $4/\pi-\delta$, and there are boundedly many masks for each length.
+
+\paragraph{Beyond $4/\pi$.} As the arms of the obstruction grow, its norm increases to $\sigma$. So the structure theorem holds for every bound $t<\sigma$, with larger constants. A long component now consists of a front piece and a back piece, from a finite list, joined by a long path. By averaging over the place where the path is cut, its norm is close to the larger of two numbers, the norms of the two pieces with an infinite path attached. There are finitely many such numbers, and only they and $4/\pi$ can be accumulation points.
+
+\section{Elementary facts}\label{s:prelim}
+For a matrix $T$ we write $\|T\|$ for the operator norm and $\|T\|_1$ for the trace norm, the sum of the singular values. For a statement $S$, $\ind S$ is $1$ if $S$ holds and $0$ otherwise. A \emph{restriction} of a mask is the mask on a subset of the rows and a subset of the columns.
+
+\begin{lem}\label{l:facts}
+Let $A$ be a mask on $X\times Y$.
+\begin{enumerate}\renewcommand{\labelenumi}{(\alph{enumi})}
+\item $\sch A$ is the supremum of the norms of the finite restrictions of $A$, and $A$ defines a bounded Schur multiplier if and only if this supremum is finite.
+\item If $A$ is the disjoint union of masks $A_c$ on pairwise disjoint sets of rows and of columns, then $\sch A=\sup_c\sch{A_c}$. Zero rows and columns do not change the norm.
+\item $\sch{A^{\mathsf T}}=\sch A$.
+\item If $A(x,y)=\ip{z_x}{w_y}$ for vectors in a Hilbert space with $\|z_x\|\le p$ and $\|w_y\|\le q$, then $\sch A\le pq$.
+\item For arbitrary maps $\varphi\colon X'\to X$ and $\psi\colon Y'\to Y$, the mask $A'(x',y')=A(\varphi x',\psi y')$ satisfies $\sch{A'}\le\sch A$.
+\item For finite $A$, real and complex scalars give the same norm.
+\end{enumerate}
+Consequently every norm of a mask on arbitrary index sets belongs to $\NN$.
+\end{lem}
+\begin{proof}
+(a) For finitely supported $\xi,\eta$, the pairing $\ip{(A\circ T)\xi}{\eta}$ depends only on a finite restriction of $A$ and the corresponding compression of $T$. So a uniform bound on finite restrictions bounds this form and defines a bounded operator with matrix $A\circ T$. The converse follows by extending operators by zero.
+
+(b) The pairing is $\sum_c\ip{(A_c\circ T_c)\xi_c}{\eta_c}$ with $T_c$ a compression of $T$. Use the Cauchy--Schwarz inequality for the upper bound and (a) for the lower bound.
+
+(c) Take adjoints.
+
+(d) The operators $V\colon e_x\mapsto e_x\otimes z_x$ and $V'\colon e_y\mapsto e_y\otimes w_y$ have norms at most $p$ and $q$, and $A\circ T=V^*(T\otimes1)V'$, up to complex conjugation of the vectors.
+
+(e) By (a) and (c) we may assume that $X'$ is finite and $\psi$ is the identity. Let $T'$ be a contraction and $\eta$ a unit vector on $X'$. Let $\eta_x$ be the restriction of $\eta$ to $\varphi^{-1}(x)$. Let $B$ be the operator whose row $x$ is $\eta_x^*/\|\eta_x\|$, or zero if $\eta_x=0$. The nonzero rows of $B$ are unit vectors with disjoint supports, so $\|BT'\|\le1$. Rows of $A'$ over the same $x$ agree, hence $\ip{(A'\circ T')\xi}{\eta}=\ip{(A\circ BT')\xi}{\tilde\eta}$, where $\tilde\eta_x=\|\eta_x\|$ and $\|\tilde\eta\|=1$.
+
+(f) The complex norm is at least the real one. Conversely, identify $\mathbb C^J$ with $\mathbb R^J\oplus\mathbb R^J$. A complex matrix $T$ becomes a real matrix of the same norm, and $A\circ T$ becomes the product of this matrix with the mask that repeats each row and column of $A$ twice. By (e), this mask has the real norm of $A$.
+
+For the last statement, choose by (a) countably many finite restrictions whose norms have supremum $\sch A$. The restriction of $A$ to the union of their rows and the union of their columns is countable and has norm $\sch A$. Add zero rows and columns if necessary.
+\end{proof}
+Part (d) is the elementary half of Grothendieck's characterization of Schur multipliers; see \cite{bennett}. From now on scalars are real.
+
+Two rows or two columns are \emph{twins} if they are equal. The \emph{reduced mask} of $A$ is obtained by keeping one representative of each class of twins and deleting zero rows and columns. By Lemma~\ref{l:facts}(b) and (e) it has the same norm as $A$. Its rows are pairwise distinct, and so are its columns.
+
+\begin{lem}\label{l:deg-upper}
+A mask with at most $k$ ones in each row has norm at most $\sqrt k$.
+\end{lem}
+\begin{proof}
+Let $z_x$ be the indicator of the set of ones of row $x$ and let $w_y$ be the $y$-th coordinate vector. Use Lemma~\ref{l:facts}(d).
+\end{proof}
+
+Lower bounds come from test matrices. If $\|T\|\le1$ and $\|\xi\|=1$, then $\sch A\ge\|(A\circ T)\xi\|$. For integer matrices we use the following criterion, in which all checks are comparisons of integers.
+
+\begin{lem}\label{l:cert}
+Let $T$ be an integer matrix and $H>0$ an integer such that every row of $T^{\mathsf T}T$ has absolute sum at most $H$. Then $\|T\|^2\le H$, and for every nonzero integer vector $\xi$
+\[
+ \sch A^2\ \ge\ \frac{\|(A\circ T)\xi\|^2}{H\,\|\xi\|^2}.
+\]
+\end{lem}
+\begin{proof}
+The norm of a symmetric matrix is at most its largest absolute row sum.
+\end{proof}
+
+\section{Closedness and finite witnesses}\label{s:closed}
+We prove Theorem~\ref{t:C} for classes of masks. A class $\CC$ of masks is \emph{stable} if it is closed under restriction and under disjoint unions of sequences of masks. Let $\NN(\CC)$ be the set of finite norms of masks in $\CC$. All masks form a stable class, and so do the masks with at most $k$ ones in each row. For fixed signs $\varepsilon_1,\dots,\varepsilon_\ell$, the masks of the form $\sum_j\varepsilon_jB_j$ with $B_j$ blocky form a stable class, because a disjoint union of blocky masks is blocky.
+
+If $t_1,t_2,\dots\in\NN(\CC)$ have a finite supremum $t$, then $t\in\NN(\CC)$: take the disjoint union of masks of norms $t_n$ and use Lemma~\ref{l:facts}(b).
+
+\begin{lem}\label{l:light}
+Let $A$ be a mask with $m\ge2$ rows, $m$ finite, and finitely many columns. If every mask obtained from $A$ by deleting one row has norm at most $s$, then $\sch A^2\le s^2\,\frac m{m-1}$.
+\end{lem}
+\begin{proof}
+Let $\|T\|\le1$, $\|\xi\|=1$, and $y=(A\circ T)\xi$. Deleting row $i$ shows that $\|y\|^2-y_i^2\le s^2$. Sum over $i$ to get $(m-1)\|y\|^2\le ms^2$.
+\end{proof}
+
+\begin{prop}\label{p:witness}
+Let $\CC$ be a stable class, let $0\le s<t$, and suppose that no element of $\NN(\CC)$ lies in $(s,t)$. Every finite mask in $\CC$ of norm at least $t$ has a restriction of norm at least $t$ with at most $t^2/(t^2-s^2)$ rows and at most $t^2/(t^2-s^2)$ columns.
+\end{prop}
+\begin{proof}
+Let $A$ be such a mask with $m$ rows, $m>t^2/(t^2-s^2)$. Then $m\ge2$ and $s^2\frac m{m-1}<t^2$. If every deletion of a row gave a norm less than $t$, these norms would be at most $s$ by hypothesis, and Lemma~\ref{l:light} would give $\sch A<t$. So some row can be deleted while the norm stays at least $t$. The same holds for columns by transposition. Repeat.
+\end{proof}
+
+\begin{thm}\label{t:closed}
+$\NN(\CC)$ is closed for every stable class $\CC$.
+\end{thm}
+\begin{proof}
+Let $t_n\in\NN(\CC)$ converge to $t$, and suppose that $t\notin\NN(\CC)$. Then $t>0$, since a restriction to no rows has norm $0$. If $\NN(\CC)$ had elements in $(s,t)$ for every $s<t$, then $t$ would be the supremum of a sequence in $\NN(\CC)$ and would belong to it. So there is $s$ with $0\le s<t$ and no element of $\NN(\CC)$ in $(s,t)$, and $t_n>t$ for all large $n$. For such $n$ there is, by Lemma~\ref{l:facts}(a), a finite mask in $\CC$ with norm in $(t,t_n]$. By Proposition~\ref{p:witness} it has a restriction with norm in $[t,t_n]$ and at most $t^2/(t^2-s^2)$ rows and columns. The masks of this size have finitely many norms, so for large $n$ this norm is $t$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:C}]
+Theorem~\ref{t:closed} for the class of all masks shows that $\NN$ is closed. The statements for $k$ ones in each row and for $\ell$ blocky masks follow in the same way; in the second case take the union over the finitely many choices of signs. Let $t$ and $s$ be as in the second part, and let $\sch A=t$. By Lemma~\ref{l:facts}(a), $A$ has a finite restriction with norm in $(s,t]$. This norm is $t$ by hypothesis. Proposition~\ref{p:witness} gives a restriction with the required size and norm at least $t$, and its norm is at most $\sch A=t$.
+\end{proof}
+
+\section{Graphs of high girth}\label{s:girth}
+Let $a,b\ge2$. A mask is \emph{$(a,b)$-biregular} if each row has $a$ ones and each column has $b$ ones.
+
+\subsection{Construction}
+\begin{lem}\label{l:girth}
+For all $a,b\ge2$ and $N\ge1$ there is a finite $(a,b)$-biregular mask whose graph has no cycle of length at most $N$.
+\end{lem}
+This is well known; see \cite{flsuw} for graphs of prescribed girth and bi-degree. The following explicit version is the one we formalized.
+\begin{proof}
+Let $I=\{1,\dots,b\}\times\{1,\dots,a\}$, and let $\Omega$ be the finite set of words over $I$ of length at most $N$ without equal consecutive letters. For $i\in I$ let $s_i$ be the permutation of $\Omega$ that removes the first letter if it is $i$, and otherwise puts $i$ in front, if the result has length at most $N$, and fixes the word if it does not. Then $s_i^2=1$. If $i_1i_2\cdots i_n$ is a nonempty word in $\Omega$, then $s_{i_1}s_{i_2}\cdots s_{i_n}$ maps the empty word to $i_1\cdots i_n$, so $s_{i_1}\cdots s_{i_n}\ne1$.
+
+Let $\Gamma$ be the group generated by the $s_i$. Take as rows the pairs $(p,g)$ with $1\le p\le b$, $g\in\Gamma$, and as columns the pairs $(q,h)$ with $1\le q\le a$, $h\in\Gamma$. Put a one at these positions if $h=g\,s_{(p,q)}$, or equivalently $g=h\,s_{(p,q)}$. Each row has $a$ ones and each column $b$. Along a cycle, the $\Gamma$-coordinate is multiplied successively by generators $s_{(p,q)}$. Two consecutive edges share a row or a column vertex and are different, so the corresponding letters $(p,q)$ are different. Hence a cycle of length $n\le N$ would give a trivial product of the excluded kind.
+\end{proof}
+
+\subsection{Upper bounds for small restrictions}\label{ss:tree}
+Let $G$ be an $(a,b)$-biregular mask of very high girth. We bound the norm of a small connected restriction $K$ of $G$. By Lemma~\ref{l:facts}(d) it is enough to write the entries of $K$ as inner products of vectors of controlled length.
+
+\paragraph{Parents.} Choose a vertex $\omega$ of $G$ that is far from $K$, but not too far. Since $G$ has no short cycles, each vertex $v$ near $K$ has exactly one neighbor $p(v)$ closer to $\omega$, its \emph{parent}. Two adjacent vertices are parent and child, so for a row $x$ and a column $y$ of $K$
+\begin{equation}\label{e:parent}
+ K(x,y)=\ind{x=p(y)}+\ind{p(x)=y}.
+\end{equation}
+
+\paragraph{Centered vectors.} Let $\sigma(v)$ be the number of vertices with the same parent as $v$, including $v$. In the Hilbert space with orthonormal basis $(e_v)$ put
+\begin{equation}\label{e:z}
+ z_v=e_v-\frac1{\sigma(v)}\sum_{p(v')=p(v)}e_{v'},\qquad\text{so that}\qquad
+ \ip{z_v}{z_{v'}}=\ind{v=v'}-\frac{\ind{p(v)=p(v')}}{\sigma(v)} .
+\end{equation}
+The vectors $z_v,z_{p(v)},z_{p(p(v))},\dots$ along a ray are pairwise orthogonal. If $v$ is a row, its parent is a column, and $\sigma(v)=b-1$; if $v$ is a column, $\sigma(v)=a-1$. Put
+\[
+ c=\frac1{b-1},\qquad d=\frac1{a-1}.
+\]
+
+\paragraph{Telescoping.} By \eqref{e:z}, $\ind{x=p(y)}=\ip{z_x}{z_{p(y)}}+c\,\ind{p(x)=p^2(y)}$ for a row $x$ and a column $y$. The last indicator has the same form one step further up, where rows and columns are exchanged and $c$ is replaced by $d$. Iterating $n$ times gives
+\begin{equation}\label{e:tele}
+ \ind{x=p(y)}=\sum_{i<n}\beta_i\,\ip{z_{p^i(x)}}{z_{p^{i+1}(y)}}+\beta_n\,\ind{p^n(x)=p^{n+1}(y)},\qquad
+ (\beta_i)=(1,\,c,\,cd,\,c^2d,\,c^2d^2,\dots).
+\end{equation}
+In the same way
+\begin{equation}\label{e:tele2}
+ \ind{p(x)=y}=\sum_{i<n}\beta'_i\,\ip{z_{p^{i+1}(x)}}{z_{p^i(y)}}+\beta'_n\,\ind{p^{n+1}(x)=p^n(y)},\qquad
+ (\beta'_i)=(1,\,d,\,cd,\,cd^2,\,c^2d^2,\dots).
+\end{equation}
+
+\paragraph{The coefficient matrix.} By \eqref{e:parent}, \eqref{e:tele}, and \eqref{e:tele2}, $K(x,y)$ is a combination of the inner products $\ip{z_{p^i(x)}}{z_{p^j(y)}}$ with $0\le i,j\le n$, up to two error terms with the small coefficients $\beta_n$ and $\beta'_n$. The coefficients form the $(n+1)\times(n+1)$ matrix $h$ with
+\[
+ h_{i,i+1}=\beta_i,\qquad h_{i+1,i}=\beta'_i,\qquad h_{ij}=0\ \text{ otherwise}.
+\]
+Suppose now that $h_{ij}=\ip{\mathbf u_i}{\mathbf v_j}$ for vectors $\mathbf u_0,\dots,\mathbf u_n$ and $\mathbf v_0,\dots,\mathbf v_n$ in some $\mathbb R^r$. Then $K(x,y)=\ip{Z_x}{W_y}$ with
+\begin{equation}\label{e:ZW}
+\begin{aligned}
+ Z_x&=\sum_{i\le n}\mathbf u_i\otimes z_{p^i(x)}\ \oplus\ \sqrt{\beta_n}\,e_{p^n(x)}\ \oplus\ \sqrt{\beta'_n}\,e_{p^{n+1}(x)},\\
+ W_y&=\sum_{j\le n}\mathbf v_j\otimes z_{p^j(y)}\ \oplus\ \sqrt{\beta_n}\,e_{p^{n+1}(y)}\ \oplus\ \sqrt{\beta'_n}\,e_{p^n(y)} .
+\end{aligned}
+\end{equation}
+The squared lengths are easy to read off, because the vectors along a ray are orthogonal and $\|z_v\|^2=1-1/\sigma(v)$. For the row $x$, the numbers $1/\sigma(p^i(x))$ are $c,d,c,d,\dots$; for the column $y$ they are $d,c,d,c,\dots$. This leads to the following definition.
+
+\begin{dfn}\label{d:cost}
+An \emph{$(a,b)$-factorization} of depth $n$ consists of vectors with $\ip{\mathbf u_i}{\mathbf v_j}=h_{ij}$ for $0\le i,j\le n$. It has \emph{cost at most $U$} if
+\begin{align*}
+ (1-c)\sum_{i\text{ even}}\|\mathbf u_i\|^2+(1-d)\sum_{i\text{ odd}}\|\mathbf u_i\|^2+\beta_n+\beta'_n&\le U\qquad\text{and}\\
+ (1-d)\sum_{j\text{ even}}\|\mathbf v_j\|^2+(1-c)\sum_{j\text{ odd}}\|\mathbf v_j\|^2+\beta_n+\beta'_n&\le U .
+\end{align*}
+\end{dfn}
+
+\begin{prop}\label{p:tree}
+Suppose that there is an $(a,b)$-factorization of depth $n$ and cost at most $U$. Let $G$ be a finite $(a,b)$-biregular mask without cycles of length at most $2(2m+n+4)$. Then every restriction of $G$ with at most $m$ rows and columns in total has norm at most $U$.
+\end{prop}
+\begin{proof}
+By Lemma~\ref{l:facts}(b) we may consider one component $K$ of the restriction. Let $x_0\in K$. All vertices of $K$ are at distance at most $m$ from $x_0$ in $G$. All degrees are at least two and there are no short cycles, so there is a vertex $\omega$ at distance $m+n+3$ from $x_0$. The vertices of $K$ are then at distance at least $n+3$ and at most $2m+n+3$ from $\omega$. If a vertex at distance at most $2m+n+4$ from $\omega$ had two neighbors closer to $\omega$, there would be a cycle of length at most $2(2m+n+4)$. So parents are well defined for all vertices used above, and $p^{i}(v)\ne\omega$ for $v\in K$ and $i\le n+1$. The distances of two adjacent vertices of $K$ from $\omega$ differ by one, because the graph is bipartite, and this gives \eqref{e:parent}. The computation above shows that $K(x,y)=\ip{Z_x}{W_y}$ and that $\|Z_x\|^2$ and $\|W_y\|^2$ are the left sides in Definition~\ref{d:cost}. By Lemma~\ref{l:facts}(d), $\sch K\le\sup_x\|Z_x\|\sup_y\|W_y\|\le U$.
+\end{proof}
+Centered vectors along the rays of a tree are also the basis of the work of Haagerup, Steenstrup, and Szwarc \cite{hss} on radial Schur multipliers of homogeneous trees.
+
+\begin{lem}\label{l:costs}
+There are $(a,b)$-factorizations of the following costs.
+\[
+\begin{array}{c|ccccccc}
+ (a,b)&(3,2)&(3,3)&(3,4)&(3,6)&(3,b),\ b\ge11&(4,b),\ b\ge11&\text{all}\\ \hline
+ U&1.3372&1.4645&1.514&1.561&1.619&1.722&2
+\end{array}
+\]
+\end{lem}
+\begin{proof}
+For the last column take $n=0$. Then $h=0$, we may take $\mathbf u_0=\mathbf v_0=0$, and the cost is $\beta_0+\beta'_0=2$.
+
+For $(3,b)$ and $(4,b)$ take $n=2$. The nonzero entries of $h$ are $h_{01}=h_{10}=1$, $h_{12}=c$, and $h_{21}=d$. For $\tau>0$ the vectors
+\[
+ \mathbf u_0=(\tfrac1\tau,0),\ \mathbf u_1=(0,1),\ \mathbf u_2=(\tfrac d\tau,0),\qquad \mathbf v_0=(0,1),\ \mathbf v_1=(\tau,0),\ \mathbf v_2=(0,c)
+\]
+have the required inner products. Since $\beta_2=\beta'_2=cd$, the two costs are
+\[
+ (1-c)\frac{1+d^2}{\tau^2}+(1-d)+2cd\qquad\text{and}\qquad(1-c)\tau^2+(1-d)(1+c^2)+2cd .
+\]
+For $a=3$ take $\tau=1.0573$ and for $a=4$ take $\tau=1.0266$. With $0\le c\le\frac1{10}$, both costs are at most $1.619$ and $1.722$, respectively.
+
+In the remaining four cases the factorizations are numerical. They are given by tables of integers in the ancillary file \lean{certificates.json}, and the program \lean{check\_certificates.py} verifies them in exact arithmetic, as does the formalization. The tables contain vectors $\mathbf u^0_i,\mathbf v^0_j\in10^{-7}\mathbb Z^r$ for which $\ip{\mathbf u^0_i}{\mathbf v^0_j}$ is close to $h_{ij}$. To make the factorization exact, let $\eta=10^{-3}$ and adjoin $n+1$ coordinates: $\mathbf u_i$ has the additional entry $\eta$ in place $i$, and $\mathbf v_j$ has the additional entries $\eta^{-1}(h_{ij}-\ip{\mathbf u^0_i}{\mathbf v^0_j})$ in the places $i=0,\dots,n$. Then $\ip{\mathbf u_i}{\mathbf v_j}=h_{ij}$ exactly, and the costs are rational numbers. The parameters and the larger of the two costs, rounded up, are
+\[
+\begin{array}{c|cccc}
+ (a,b)&(3,2)&(3,3)&(3,4)&(3,6)\\ \hline
+ n&34&20&10&8\\
+ \text{cost}&1.33714&1.46447&1.51166&1.55175
+\end{array}\qedhere
+\]
+\end{proof}
+\begin{rem}[How to find the tables]\label{r:tracenorm}
+Let $D$ and $D'$ be the diagonal matrices with entries $(1-c,1-d,1-c,\dots)^{1/2}$ and $(1-d,1-c,1-d,\dots)^{1/2}$. Take the singular value decomposition $DhD'=\sum_k s_k\,\phi_k\psi_k^{\mathsf T}$, let $\mathbf u_i$ have the coordinates $s_k^{1/2}\phi_k(i)/D_{ii}$ and $\mathbf v_j$ the coordinates $s_k^{1/2}\psi_k(j)/D'_{jj}$, and round. If $c=1$, the rows of weight zero can be treated separately at no cost. The ancillary program \lean{generate\_factor\_tables.py} does this. By duality, no factorization of depth $n$ does better than $\|DhD'\|_1$ plus the two tail terms. For $(3,3)$ the limit as $n\to\infty$ is numerically $1.46445\ldots$, so the number $1.4645$ in Theorem~\ref{t:D} is close to the limit of this method. The closed-form factorization of Lemma~\ref{l:uptwo} below has an analogue for these pairs. It needs no tables and gives the bounds $1.466$, $1.512$, and $1.552$ for $(3,3)$, $(3,4)$, and $(3,6)$, so the tables are needed only to lower the beginning of the half-line from about $1.466$ to $1.4645$, and for $(3,2)$. This remark is not used in the proofs.
+\end{rem}
+
+\subsection{Lower bounds for the whole graph}
+\begin{lem}\label{l:trace}
+If $A$ is a finite mask with $R$ rows and $C$ columns, then $\sch A\ge\|A\|_1/\sqrt{RC}$.
+\end{lem}
+\begin{proof}
+There is a contraction $T$ with $\sum_{x,y}A(x,y)T(x,y)=\|A\|_1$. The left side is $\ip{(A\circ T)\mathbf1}{\mathbf1}\le\sch A\sqrt{RC}$.
+\end{proof}
+
+For $j\ge0$ let $W_{2j}$ be the number of closed walks of length $2j$ from a fixed row vertex in the infinite tree in which row vertices have degree $a$ and column vertices have degree $b$. The numbers $W_{2j}$ are computed by a recursion on the distance from the starting vertex. Put
+\[
+ \mu_j=\frac{W_{2j}}{(ab)^j},\qquad q_k=\sum_{i=0}^k(-1)^i\binom ki\mu_i,\qquad
+ \Lambda_J(a,b)=b\sum_{k=0}^J\frac1{4^k}\binom{2k}k\,(q_k-q_{k+1}).
+\]
+\begin{prop}\label{p:bulk}
+Let $G$ be a finite $(a,b)$-biregular mask.
+\begin{enumerate}\renewcommand{\labelenumi}{(\alph{enumi})}
+\item If $G$ has no cycles of length at most $2J+2$, then $\sch G\ge \Lambda_J(a,b)$.
+\item If $G$ has no cycles of length at most $4$, then $\sch G\ge\sqrt a\,\bigl(1-\frac{a-1}{2b}\bigr)$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+Let $G$ have $R$ rows and $C$ columns, so that $Ra=Cb$. The eigenvalues $y_1,\dots,y_R$ of $GG^{\mathsf T}/(ab)$ lie in $[0,1]$, because $\|G\|^2\le ab$. By Lemma~\ref{l:trace},
+\[
+ \sch G\ge\frac{\sqrt{ab}}{\sqrt{RC}}\sum_r\sqrt{y_r}=\frac bR\sum_r\sqrt{y_r}.
+\]
+The trace of $(GG^{\mathsf T})^j$ counts closed walks of length $2j$ from row vertices. If there are no cycles of length at most $2j$, such a walk lifts to the tree and stays closed there, so $\frac1R\sum_ry_r^j=\mu_j$. (As the girth grows, the distribution of the eigenvalues approaches the spectral measure of the tree, which Godsil and Mohar \cite{gm} computed. We need only its moments.)
+
+(a) For $0<y\le1$ the binomial series $y^{-1/2}=\sum_{k\ge0}4^{-k}\binom{2k}k(1-y)^k$ has nonnegative terms. So
+\[
+ \sqrt y\ \ge\ y\sum_{k=0}^J\frac1{4^k}\binom{2k}k(1-y)^k=\sum_{k=0}^J\frac1{4^k}\binom{2k}k\bigl((1-y)^k-(1-y)^{k+1}\bigr),
+\]
+which also holds for $y=0$. Averaging over $y=y_r$ gives $\Lambda_J(a,b)/b$.
+
+(b) For $w=\sqrt y$ and $s=\sqrt a$ we have $w-\frac s2(3w^2-s^2w^4)=\frac12w(sw-1)^2(sw+2)\ge0$. So $\sqrt y\ge\frac{\sqrt a}2(3y-ay^2)$. Here $\mu_1=\frac1b$ and $\mu_2=\frac{a^2+a(b-1)}{(ab)^2}=\frac{a+b-1}{ab^2}$, and averaging gives
+\[
+ \sch G\ge\frac{b\sqrt a}2\Bigl(\frac3b-\frac{a+b-1}{b^2}\Bigr)=\sqrt a\Bigl(1-\frac{a-1}{2b}\Bigr).\qedhere
+\]
+\end{proof}
+
+\begin{lem}\label{l:low}
+\[
+\begin{array}{c|cccc}
+ (a,b)&(3,2)&(3,3)&(3,4)&(3,6)\\ \hline
+ J&72&60&16&18\\
+ \Lambda_J(a,b)>&1.3378&1.5144&1.562&1.634
+\end{array}
+\]
+\end{lem}
+\begin{proof}
+After multiplication by $2\cdot4^J(ab)^{J+1}$ these are inequalities between integers, which are checked exactly in the formalization. They can also be checked with the ancillary program. The values are about $1.33781$, $1.51443$, $1.56278$, and $1.63489$.
+\end{proof}
+
+\section{Few ones per row}\label{s:half}
+\begin{thm}[Interpolation]\label{t:interp}
+Let $a,b\ge2$, and let $\CC$ be a stable class that contains, for arbitrarily large $N$, an $(a,b)$-biregular mask without cycles of length at most $N$. Suppose that there is an $(a,b)$-factorization of cost at most $U$, and that $\Lambda$ is a lower bound for the norms of all $(a,b)$-biregular masks of sufficiently large girth. Then $[U,\Lambda)\subseteq\NN(\CC)$.
+\end{thm}
+\begin{proof}
+Let $U\le x<\Lambda$ and suppose that $x\notin\NN(\CC)$. This set is closed by Theorem~\ref{t:closed}, so there is $\varepsilon>0$ such that it has no element in $(x-\varepsilon,x+\varepsilon)$. Put $t=\min(x+\varepsilon/2,\Lambda)$ and $s=\max(x-\varepsilon/2,0)$. Then $s<t$ and no element of $\NN(\CC)$ lies in $(s,t)$. Let $G\in\CC$ be $(a,b)$-biregular of large girth. Then $\sch G\ge\Lambda\ge t$. By Proposition~\ref{p:witness}, $G$ has a restriction of norm at least $t$ with at most $m=2\lfloor t^2/(t^2-s^2)\rfloor$ rows and columns in total. The number $m$ does not depend on $G$. So if the girth is large enough, Proposition~\ref{p:tree} bounds the norm of this restriction by $U\le x<t$, a contradiction.
+\end{proof}
+
+Let $\RR_k$ be the set of norms of masks with at most $k$ ones in each row. It is closed by Theorem~\ref{t:closed}, and $\RR_k\subseteq\RR_{k+1}$. The following lemma translates statements on $\RR_k$ into statements on blocky masks.
+\begin{lem}\label{l:color}
+A mask with at most $k$ ones in each row, or with at most $k$ ones in each column, is a sum of $k$ blocky masks.
+\end{lem}
+\begin{proof}
+Color the ones of each row with different colors from $\{1,\dots,k\}$. The ones of a given color form a mask with at most one $1$ in each row. Its support is a union of rectangles with one column each, so it is blocky. For columns, transpose.
+\end{proof}
+
+\subsection{The half-line}
+\begin{prop}\label{p:cover}
+\begin{enumerate}\renewcommand{\labelenumi}{(\alph{enumi})}
+\item $[1.4645,\sqrt3]\subseteq\RR_3$.
+\item $[1.722,2]\subseteq\RR_4$.
+\item $[2,\sqrt k]\subseteq\RR_k$ for every $k\ge5$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+Fix $a\ge3$, and suppose that for every $b\ge11$ there is an $(a,b)$-factorization of cost at most $U<\sqrt a$. Let $U\le x<\sqrt a$. For large $b$ we have $x<\sqrt a(1-\frac{a-1}{2b})$, and Proposition~\ref{p:bulk}(b) and Theorem~\ref{t:interp} give $x\in\RR_a$. Since $\RR_a$ is closed, it follows that $[U,\sqrt a]\subseteq\RR_a$. With the costs of Lemma~\ref{l:costs} this proves (b), (c), and $[1.619,\sqrt3]\subseteq\RR_3$. Theorem~\ref{t:interp} for $(3,3)$, $(3,4)$, and $(3,6)$, with Lemmas~\ref{l:costs} and~\ref{l:low}, shows that $\RR_3$ also contains $[1.4645,1.5144]$, $[1.514,1.562]$, and $[1.561,1.634]$.
+\end{proof}
+
+\subsection{Two ones per row}
+\begin{prop}\label{p:two}
+$[1.407,\sqrt2]\subseteq\RR_2$.
+\end{prop}
+By transposition we may consider masks with at most two ones in each \emph{column}, and we use $(a,2)$-biregular masks. Here both bounds have a closed form.
+
+\begin{lem}\label{l:uptwo}
+Let $a\ge26$ and $d=1/(a-1)$. There is an $(a,2)$-factorization of cost at most
+\[
+ U_a=\sqrt2\,\Bigl((1-d)\bigl(1+0.8661\,d+0.9416\,d^2+0.4\,d^3\bigr)+1.4143\,d^3\Bigr).
+\]
+\end{lem}
+\begin{proof}
+For $b=2$ we have $c=1$, so the vectors $\mathbf u_i$ with $i$ even and $\mathbf v_j$ with $j$ odd do not contribute to the cost. We give them coordinates of their own, and it remains to factor the entries $h_{ij}$ with $i$ odd and $j$ even. Take depth $n=6$. These entries form the matrix
+\[
+ \begin{pmatrix}1&1&0&0\\0&d&d&0\\0&0&d^2&d^2\end{pmatrix},\qquad i=1,3,5,\quad j=0,2,4,6 .
+\]
+Orthogonalizing its rows from the top leads to the factorization
+\[
+ \begin{pmatrix}\mathbf u_1\\\mathbf u_3\\\mathbf u_5\end{pmatrix}=
+ \begin{pmatrix}\frac1{\tau_0}&0&0\\[2pt]\frac d{2\tau_0}&\frac d{2\tau_1}&0\\[2pt]0&\frac{d^2}{3\tau_1}&\frac{d^2}{3\tau_2}\end{pmatrix},\qquad
+ (\mathbf v_0\ \mathbf v_2\ \mathbf v_4\ \mathbf v_6)=
+ \begin{pmatrix}\tau_0&\tau_0&0&0\\-\tau_1&\tau_1&2\tau_1&0\\\tau_2&-\tau_2&\tau_2&3\tau_2\end{pmatrix},
+\]
+which holds for all $\tau_0,\tau_1,\tau_2>0$. Since $\beta_6=\beta'_6=d^3$, the two costs are
+\[
+ (1-d)\Bigl(\frac{1+d^2/4}{\tau_0^2}+\frac{d^2/4+d^4/9}{\tau_1^2}+\frac{d^4/9}{\tau_2^2}\Bigr)+2d^3
+ \quad\text{and}\quad(1-d)\bigl(2\tau_0^2+6\tau_1^2+12\tau_2^2\bigr)+2d^3 .
+\]
+Choose $\tau_0^2=\frac{\sqrt2}2(1+\frac{d^2}8)$, $\tau_1^2=\frac{\sqrt2}6\cdot0.8661\,d$, and $\tau_2^2=\frac{\sqrt2}{12}\cdot0.8165\,d^2$. For $0<d\le\frac1{25}$ the three terms in each of the two parentheses are at most $\sqrt2(1+\frac{d^2}8)$, $\sqrt2(0.8661\,d+0.4\,d^3)$, and $\sqrt2\cdot0.8166\,d^2$, and $2d^3\le\sqrt2\cdot1.4143\,d^3$.
+\end{proof}
+
+\begin{lem}\label{l:lowtwo}
+Let $a\ge2$. Every $(a,2)$-biregular mask without cycles of length at most $12$ has norm at least
+\[
+ \Lambda_a=\sqrt2\,\Bigl(1-\frac1{8a}-\frac{5(2a-1)}{128\,a^3}-\frac{63(5a^2-6a+2)}{256\,a^5}\Bigr).
+\]
+\end{lem}
+\begin{proof}
+Let $G$ be such a mask with $R$ rows, and let $y_1,\dots,y_R$ be the eigenvalues of $GG^{\mathsf T}/(2a)$. As in the proof of Proposition~\ref{p:bulk}, $\sch G\ge\frac2R\sum_r\sqrt{y_r}$. Write $y_r=\frac12(1+t_r)$, so that $t_r\ge-1$ and
+\[
+ \sch G\ge\sqrt2\cdot\frac1R\sum_r\sqrt{1+t_r}.
+\]
+Two rows of $G$ share at most one column, so $GG^{\mathsf T}=aI+B$, where $B$ is the adjacency matrix of an $a$-regular graph on the rows, and $t_r=\lambda_r/a$ for the eigenvalues $\lambda_r$ of $B$. This graph has no cycles of length at most $6$. Counting closed walks gives the averages of $\lambda^2,\lambda^4,\lambda^6$ as $a$, $2a^2-a$, $5a^3-6a^2+2a$, and those of $\lambda,\lambda^3,\lambda^5$ as $0$. Finally, for $t\ge-1$,
+\[
+ \sqrt{1+t}\ \ge\ 1+\tfrac12t-\tfrac18t^2+\tfrac1{16}t^3-\tfrac5{128}t^4+\tfrac7{256}t^5-\tfrac{63}{256}t^6 .
+\]
+Indeed, with $w=\sqrt{1+t}$ the difference of the two sides is
+\[
+ \tfrac1{256}\,w(w-1)^6\bigl(256+843w+1218w^2+938w^3+378w^4+63w^5\bigr)\ge0 .
+\]
+Average this inequality over $t=t_r$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p:two}]
+We claim that $U_{a+1}<\Lambda_a$ for $a\ge26$. With $d=1/a$, both sides divided by $\sqrt2$ are polynomials in $d$, and
+\[
+ \frac{\Lambda_a-U_{a+1}}{\sqrt2}=d\,\bigl(0.0089-0.153625\,d-2.06410625\,d^2+1.8765625\,d^3-0.4921875\,d^4\bigr).
+\]
+The factor in parentheses is decreasing on $[0,\frac1{26}]$, and its value at $d=\frac1{26}$ is greater than $4\cdot10^{-5}$. The case $a=26$ is close: there the left side is about $1.7\cdot10^{-6}$, and for $a=25$ it is negative. The class $\CC$ of masks with at most two ones in each column is stable. By Lemma~\ref{l:uptwo}, Lemma~\ref{l:lowtwo}, and Theorem~\ref{t:interp}, $\NN(\CC)$ contains $[U_a,\Lambda_a)\supseteq[U_a,U_{a+1}]$ for all $a\ge26$. Since $U_{26}<1.407$ and $U_a\to\sqrt2$, it contains $[1.407,\sqrt2)$, and also $\sqrt2$ because it is closed. Transposing the masks gives the statement for rows.
+\end{proof}
+The intervals for $(a,2)$ with the best possible bounds appear to overlap from $a=18$ on, which would replace $1.407$ by about $1.4035$.
+
+\subsection{An isolated interval}
+For small $a$ the intervals for $(a,2)$ do not overlap. We record the first one, for $a=3$. Here each row has three ones.
+\begin{prop}\label{p:short}
+Every $x\in[1.3372,1.3378]$ is the norm of a sum of two blocky masks with at most three ones in each row.
+\end{prop}
+\begin{proof}
+Let $\CC$ be the class of masks with at most three ones in each row that are sums of two blocky masks. It is stable. By Lemma~\ref{l:color}, it contains every $(3,2)$-biregular mask. Theorem~\ref{t:interp} with $U=1.3372$ and $\Lambda=1.3378$ from Lemmas~\ref{l:costs} and~\ref{l:low} gives $[1.3372,1.3378)\subseteq\NN(\CC)$, and $\NN(\CC)$ is closed.
+\end{proof}
+
+\subsection{Conclusion}
+\begin{proof}[Proof of Theorem~\ref{t:D}]
+If $x$ is the norm of a mask with at most $k$ ones in each row, then $x^2\le k$ by Lemma~\ref{l:deg-upper}. Conversely let $x^2\le k$. We may assume that $k=\lceil x^2\rceil$. If $1.407\le x\le\sqrt2$, then $k=2$, and Proposition~\ref{p:two} applies. Let $x\ge1.4645$. Then $k\ge3$, since $1.4645^2>2$. If $k=3$ then $x\in[1.4645,\sqrt3]$. If $k=4$ then $x\in(\sqrt3,2]$, and $\sqrt3>1.722$. If $k\ge5$ then $x\in(2,\sqrt k]$. In each case Proposition~\ref{p:cover} gives $x\in\RR_k$. By Lemma~\ref{l:color}, a mask with at most $\lceil x^2\rceil$ ones in each row is a sum of $\lceil x^2\rceil$ blocky masks.
+\end{proof}
+
+\begin{prop}\label{p:strict}
+Let $k\ge2$. A finite mask with at most $k$ ones in each row has norm strictly less than $\sqrt k$.
+\end{prop}
+\begin{proof}
+Let $A$ be such a mask. If it has no columns, its norm is zero. Otherwise, by compactness, there are a matrix $T$ with $\|T\|\le1$ and a unit vector $\xi$ with $\|(A\circ T)\xi\|=\sch A$. Let $y=(A\circ T)\xi$. The Cauchy--Schwarz inequality on the ones of row $i$ gives
+\[
+ y_i^2\le k\sum_{j:\,A(i,j)=1}T_{ij}^2\xi_j^2,\qquad\text{and}\qquad
+ \sum_{i,j}T_{ij}^2\xi_j^2\le\sum_j\xi_j^2=1,
+\]
+because the columns of $T$ have norm at most one. Hence $\|y\|^2\le k$. If equality held, $T_{ij}\xi_j$ would vanish whenever $A(i,j)=0$. Then $y=T\xi$ and $\|y\|^2\le1<k$, a contradiction.
+\end{proof}
+
+\section{Degree four}\label{s:degree}
+Let $S_5$ be the mask with rows $(1,1,1,1,1),e_1,e_2,e_3,e_4$ in $\{0,1\}^5$.
+\begin{lem}\label{l:five}
+$\sch{S_5}=9/7$.
+\end{lem}
+\begin{proof}
+For the lower bound let
+\[
+ T=\frac17\begin{pmatrix}
+ \sqrt{10}&\sqrt{10}&\sqrt{10}&\sqrt{10}&3\\
+ 6&-1&-1&-1&-\sqrt{10}\\
+ -1&6&-1&-1&-\sqrt{10}\\
+ -1&-1&6&-1&-\sqrt{10}\\
+ -1&-1&-1&6&-\sqrt{10}
+ \end{pmatrix},\qquad \xi=(6,6,6,6,\sqrt{10}).
+\]
+The matrix $T$ is orthogonal and $\|\xi\|^2=154$. The first entry of $(S_5\circ T)\xi$ is $27\sqrt{10}/7$ and the others are $36/7$, so its squared norm is $(7290+5184)/49=154\cdot81/49$.
+
+For the upper bound let $u_1,\dots,u_4\in\mathbb R^4$ be the vectors $u_i=e_i-\frac14(1,1,1,1)$, so that $\ip{u_i}{u_j}=\ind{i=j}-\frac14$. In $\mathbb R^4\oplus\mathbb R^2$ put
+\[
+ z_0=\bigl(0;\tfrac79,\tfrac{4\sqrt2}9\bigr),\quad
+ z_i=\bigl(\tfrac{\sqrt{42}}6u_i;0,\tfrac{\sqrt2}4\bigr),\quad
+ w_j=\bigl(\tfrac{\sqrt{42}}7u_j;\tfrac57,\tfrac{\sqrt2}2\bigr),\quad
+ w_5=\bigl(0;\tfrac97,0\bigr)
+\]
+for $1\le i,j\le4$. The inner products are the entries of $S_5$, all $z$ have norm $1$, and all $w$ have norm $9/7$. Use Lemma~\ref{l:facts}(d).
+\end{proof}
+
+For $\epsilon=\epsilon_1\epsilon_2\epsilon_3\epsilon_4\in\{0,1\}^4$ let
+\[
+ A_\epsilon=\begin{pmatrix}1&1&1&1\\0&0&1&1\\0&1&\epsilon_1&\epsilon_2\\\epsilon_3&\epsilon_4&0&1\end{pmatrix}.
+\]
+Let $B_q$, for $0\le q\le4$, be the $5\times5$ mask whose first row consists of ones and whose row $i+1$, for $1\le i\le4$, is $e_i$ if $i\le q$ and $(1,1,1,1,1)-e_i$ if $i>q$. Thus $B_4=S_5$.
+\begin{lem}\label{l:patterns}
+All $16$ masks $A_\epsilon$ and the masks $B_0,\dots,B_3$ have norm greater than $9/7$.
+\end{lem}
+\begin{proof}
+Apply Lemma~\ref{l:cert} with the integer matrices and vectors listed in Appendix~\ref{s:app}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:A}]
+Suppose that a row $r_0$ has ones in five distinct columns. We show that $A$ contains, up to the order of rows and columns, one of the masks of Lemmas~\ref{l:five} and~\ref{l:patterns}. Then $\sch A\ge9/7$. All rows below are considered on these five columns only.
+
+\emph{Case 1: some row $r$ has at least two zeros and at least two ones.} Let $y_1,y_2$ be columns where $r$ is zero and $y_3,y_4$ columns where it is one. Some row $r'$ separates $y_1$ from $y_2$; exchange them if necessary so that $r'$ is $0$ on $y_1$ and $1$ on $y_2$. Some row $r''$ separates $y_3$ from $y_4$, and we arrange that it is $0$ on $y_3$ and $1$ on $y_4$. On the rows $r_0,r,r',r''$ and the columns $y_1,y_2,y_3,y_4$, the mask $A$ is $A_\epsilon$ for some $\epsilon$.
+
+\emph{Case 2: no row does.} A row that separates two of the columns is then constant apart from one exceptional column, which is one of the two. Let $E$ be the set of columns that are exceptional for some row. If two columns were not in $E$, no row would separate them. So $E$ contains at least four of the five columns. Choose four of them and a row for each. Together with $r_0$, these rows form a $5\times5$ mask. Each of the four rows has its exceptional entry in a different column, and this entry is $1$ in, say, $q$ of them and $0$ in the others. Up to order this is $B_q$.
+
+In both cases the finite mask is obtained from $A$ by choosing rows and columns, possibly with repetitions, so its norm is at most $\sch A$ by Lemma~\ref{l:facts}(e).
+
+Sharpness at $9/7$ is Lemma~\ref{l:five}. For the last statement let $F_4$ be the mask with rows $(1,1,1,1),e_1,\dots,e_4$. With $u_i$ as before, the vectors
+\[
+ z_0=(0;1),\quad z_i=\bigl(\tfrac{\sqrt5}2u_i;\tfrac14\bigr),\quad w_j=\bigl(\tfrac2{\sqrt5}u_j;1\bigr)
+\]
+have inner products $F_4$, all $z$ have norm $1$, and all $w$ have squared norm $8/5$. Lemma~\ref{l:facts}(d) gives $\sch{F_4}\le\sqrt{8/5}<4/\pi$.
+\end{proof}
+
+\section{Below \texorpdfstring{$4/\pi$}{4/pi}}\label{s:discrete}
+\subsection{Cycles and paths}
+For $s\ge2$ let $C_s$ be the mask on $\mathbb Z/s\times\mathbb Z/s$ with ones at $(x,x)$ and $(x,x+1)$. It is a cycle of length $2s$ for $s\ge3$. Let
+\[
+ \kappa_s=\frac1s\sum_{m=0}^{s-1}\bigl|1+e^{2\pi im/s}\bigr|
+ =\begin{cases}\frac2s\cot\frac\pi{2s}&s\text{ even},\\[2pt]\frac2s\csc\frac\pi{2s}&s\text{ odd}.\end{cases}
+\]
+Let $P_n$ be the $n\times n$ mask with ones on the diagonal and the superdiagonal, an induced path on $2n$ vertices.
+\begin{lem}\label{l:paths}
+\begin{enumerate}\renewcommand{\labelenumi}{(\alph{enumi})}
+\item $\sch{C_s}=\kappa_s$ for $s\ge2$. Moreover $\kappa_2<\kappa_4<\kappa_6<\cdots<4/\pi$, every odd $s\ge3$ has $\kappa_s>4/\pi$, and $\kappa_s\to4/\pi$.
+\item $\kappa_{2m}\le\frac4\pi-\frac\pi{32m^2}$ for $m\ge1$.
+\item $\sch{P_n}\ge\frac4\pi\cos^2\frac\pi{2(n+1)}\ge\frac4\pi-\frac\pi{(n+1)^2}$ for $n\ge1$.
+\item The mask $P_\infty$ on $\mathbb Z\times\mathbb Z$ with ones at $(x,x)$ and $(x,x+1)$ has norm $4/\pi$.
+\end{enumerate}
+\end{lem}
+Part (a) is due to Davidson and Donsig \cite{dd}. Levene \cite{levene} computed $\sch{P_n}=\frac2{n+1}\cot\frac\pi{2(n+1)}$ and proved (d). The weaker bound (c) suffices here and has a short proof.
+\begin{proof}
+Put $\omega=e^{2\pi i/s}$ and $\lambda_m=1+\omega^{m}$. Let $\mu_m=\overline{\lambda_{-m}}/|\lambda_{-m}|$, or $0$ if $\lambda_{-m}=0$. The circulant matrix $T(x,y)=s^{-1}\sum_m\mu_m\omega^{m(x-y)}$ is a contraction, and so is its real part. Its entries satisfy $T(x,x)+T(x,x+1)=s^{-1}\sum_m|\lambda_{-m}|=\kappa_s$. So $(C_s\circ\operatorname{Re}T)\mathbf1=\kappa_s\mathbf1$, which gives $\sch{C_s}\ge\kappa_s$. Conversely $C_s(x,y)=s^{-1}\sum_m\lambda_m\omega^{m(x-y)}$. Split $\lambda_m$ as $(\lambda_m|\lambda_m|^{-1/2})\cdot|\lambda_m|^{1/2}$ and apply Lemma~\ref{l:facts}(d), with real and imaginary parts as separate coordinates. Both families have squared norm $\kappa_s$.
+
+Let $g(x)=x\cot x$. Then $\kappa_{2m}=\frac4\pi g(\frac\pi{4m})$, and $g$ is strictly decreasing on $(0,\pi/2)$ with limit $1$ at $0$. For odd $s$, $\kappa_s=\frac4\pi h(\frac\pi{2s})$ with $h(x)=x/\sin x>1$, again with limit $1$. This proves (a). On $(0,1]$ the inequalities $\cos x\le1-\frac{x^2}2+\frac{5x^4}{96}$ and $\sin x>x-\frac{x^3}6$ give $g(x)\le1-x^2/8$, which is (b).
+
+For (c), note that $T(x,x)$ and $T(x,x+1)$ are complex conjugates, so every diagonal and superdiagonal entry of $\operatorname{Re}T$ is $\kappa_s/2$. Let $s>n$ and compress $\operatorname{Re}T$ to $\{0,\dots,n-1\}$. The masked compression is $\frac{\kappa_s}2(I+N)$, where $N$ is the $n\times n$ shift. For $\theta=\pi/(n+1)$ and $f_j=\sin((j+1)\theta)$ we have $\ip{Nf}f=\cos\theta\,\|f\|^2$, so $\sch{P_n}\ge\frac{\kappa_s}2(1+\cos\theta)=\kappa_s\cos^2(\theta/2)$. Let $s\to\infty$, and use $\cos^2y\ge1-y^2$.
+
+Finally, every finite restriction of $P_\infty$ is a restriction of $C_s$ for each large even $s$, so $\sch{P_\infty}\le4/\pi$. Equality follows from (c).
+\end{proof}
+
+\subsection{The obstruction}
+For $K\ge1$ let $Y_K$ be the graph formed by a path with $2K+1$ vertices and one further vertex, adjacent only to the middle vertex of the path. These are restrictions of $Y_\infty$, and $\sch{Y_K}$ increases to $\sigma$ by Lemma~\ref{l:facts}(a).
+\begin{lem}\label{l:pend}
+$\sch{Y_{16}}^2>1.6215>(4/\pi)^2$, and $\sigma\ge\sch{Y_{36}}>1.2746$. Moreover $\sigma\le\sqrt2$.
+\end{lem}
+\begin{proof}
+The masks of $Y_{16}$ and $Y_{36}$ have $17$ and $37$ rows, and as many columns. The ancillary file contains integer matrices and integer vectors for Lemma~\ref{l:cert}, which give $\sch{Y_{16}}>1.27352$ and $\sch{Y_{36}}>1.2746$. For the second inequality use $\pi>3.1415$. In $Y_\infty$ only one vertex has degree three. Transposing if necessary, let it be a row. Then each column has at most two ones, and $\sigma\le\sqrt2$ by Lemma~\ref{l:deg-upper}.
+\end{proof}
+The arms are long because the excess is small: numerically $\sch{Y_{12}}<4/\pi$.
+
+We write $\dist(u,v)$ for the distance in a graph, and call a path $x_0,\dots,x_L$ \emph{geodesic} if $\dist(x_i,x_j)=|i-j|$ for all $i,j$. In the rest of this section $G$ is a finite connected bipartite graph that is \emph{twin-free}: different vertices have different sets of neighbors. The graph of a finite, reduced, connected mask has this property. Let $K\ge1$ and $D=K+3$.
+
+\begin{lem}\label{l:local}
+Suppose that $G$ does not contain $Y_K$ as an induced subgraph. If $x_0,\dots,x_{2D}$ is geodesic, then $x_D$ has no neighbors other than $x_{D-1}$ and $x_{D+1}$.
+\end{lem}
+\begin{proof}
+We use two observations about a geodesic $x_0,\dots,x_{2D}$ and a vertex $w$. First, two neighbors of $w$ on the geodesic have indices of the same parity, because $G$ is bipartite, and these indices differ by at most $2$. Second, if $w$ has exactly one neighbor $x_i$ on the geodesic and $K\le i\le2D-K$, then $w$ and the vertices $x_{i-K},\dots,x_{i+K}$ form an induced $Y_K$.
+
+Suppose that $w\ne x_{D\pm1}$ is adjacent to $x_D$. Then $w$ is not on the geodesic. By the second observation it has another neighbor $x_i$, and by the first $i=D\pm2$. Reversing the path if necessary, let $i=D+2$ and put $j=D+1$. So $w$ and $x_j$ are both adjacent to $x_{j-1}$ and $x_{j+1}$. Replacing $x_j$ by $w$ gives another geodesic, by the triangle inequality. Since $G$ is twin-free, some vertex $u$ is adjacent to exactly one of $w$ and $x_j$. The situation is symmetric in $w$ and $x_j$, so we may assume that $u$ is adjacent to $w$ and not to $x_j$.
+
+On the new geodesic, $w$ has index $j$. By the first observation, the other neighbors of $u$ on it have index $j\pm2$. If there are none, $u$ has exactly one neighbor on the new geodesic, and we obtain an induced $Y_K$. If $u$ is adjacent to $x_{j+2}$ or $x_{j-2}$, then it is adjacent to only one of them, again by the first observation. This is then the only neighbor of $u$ on the \emph{old} geodesic, and we obtain an induced $Y_K$ there. All indices used as centers are between $D-3=K$ and $D+3=2D-K$.
+\end{proof}
+
+\subsection{Structure of large components}
+\begin{thm}\label{t:structure}
+Suppose that $G$ does not contain $Y_K$ as an induced subgraph. Let $x_0,\dots,x_L$ be a geodesic whose length $L$ is the diameter of $G$, and suppose that $L\ge6D$. Then one of the following holds.
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\item $G$ is a cycle.
+\item For $2D-1\le k\le L-D$, the only vertex at distance $k$ from $x_0$ is $x_k$, and it has no neighbors other than $x_{k\pm1}$. All vertices at larger distance from $x_0$ are at distance less than $D$ from $x_{L-D+1}$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+Let $M=\{x_D,\dots,x_{L-D}\}$. By Lemma~\ref{l:local}, applied to pieces of the geodesic, a vertex $x_i\in M$ has no neighbors other than $x_{i\pm1}$. So the only edges that leave $M$ are those from $x_D$ to $x_{D-1}$ and from $x_{L-D}$ to $x_{L-D+1}$.
+
+\emph{Case 1: $x_{D-1}$ and $x_{L-D+1}$ are in different components of $G-M$.} Since $G$ is connected, every vertex outside $M$ is in one of these two components. Let $v$ be in the component of $x_{D-1}$. A path from $v$ to $x_L$ must enter $M$ through $x_{D-1}$, so
+\[
+ L\ge\dist(v,x_L)=\dist(v,x_{D-1})+(L-D+1),
+\]
+and $\dist(v,x_{D-1})\le D-1$. Then $\dist(x_0,v)\le2D-2$. Let $v$ be in the other component. In the same way $\dist(x_0,v)=(L-D+1)+\dist(x_{L-D+1},v)\le L$. So $v$ has distance greater than $L-D$ from $x_0$, and distance less than $D$ from $x_{L-D+1}$. This gives (ii).
+
+\emph{Case 2: they are in the same component of $G-M$.} Let $Q$ be a shortest path in $G-M$ from $x_{D-1}$ to $x_{L-D+1}$. Together with $M$ it forms a closed path $C$. Both $Q$ and the part of $C$ through $M$ have length at least $L-2D+2>4D$. We claim that every piece of $C$ of length at most $2D$ is geodesic in $G$. Let $u$ and $v$ be its ends, and let $R$ be a shortest path from $u$ to $v$ in $G$. Its length is at most $2D$, so $R$ cannot pass through all of $M$.
+\begin{itemize}
+\item \emph{$u$ and $v$ are both in $M$, or in $M\cup\{x_{D-1},x_{L-D+1}\}$.} The piece is part of the geodesic $x_0,\dots,x_L$. (The piece of $C$ through $Q$ is longer than $2D$.)
+\item \emph{$u$ and $v$ are both outside $M$.} If $R$ enters $M$, it must leave it where it entered, and then it is not a shortest path. So $R$ lies in $G-M$. The piece of $C$ is part of $Q$, which is a shortest path in $G-M$. So $R$ is not shorter than the piece.
+\item \emph{$u$ is in $M$ and $v$ is not.} The path $R$ leaves $M$ through $x_{D-1}$ or through $x_{L-D+1}$, and does not return. Until then it follows $M$, and afterwards it is a path in $G-M$ from one end of $Q$ to the vertex $v$ of $Q$, so it is at least as long as the corresponding part of $Q$. So $R$ is at least as long as one of the two pieces of $C$ from $u$ to $v$. One of them is the given piece, and the other is longer than $2D$.
+\end{itemize}
+
+By the claim and Lemma~\ref{l:local}, every vertex of $C$ is the middle of a geodesic of length $2D$ contained in $C$, and has no neighbors other than its two neighbors on $C$. Since $G$ is connected, $G=C$.
+\end{proof}
+
+\subsection{Proof of Theorem \ref*{t:B}}
+\begin{proof}[Proof of Theorem~\ref{t:B}]
+(i) Let $A$ be a finite, reduced, connected mask with $\sch A\le4/\pi$. By Lemma~\ref{l:pend} its graph $G$ does not contain $Y_{16}$. Let $K=16$ and $D=19$. By Theorem~\ref{t:A} and its transpose all degrees are at most four, so there are at most $4^k$ vertices at distance $k$ from a given vertex. If the diameter is less than $6D=114$, the number of vertices is bounded. Otherwise Theorem~\ref{t:structure} applies. In case (ii) of that theorem, the vertices that are not among $x_D,\dots,x_{L-D}$ are at distance at most $2D-2$ from $x_0$ or less than $D$ from $x_{L-D+1}$, so their number is bounded.
+
+(iii), upper bound. Let $M=4/\pi-\delta\ge0$ and $M'=M+\delta/2$. Choose an integer $n$ with $3\delta^{-1/2}<n\le3\delta^{-1/2}+1$. Since $\pi/(n+1)^2<\pi\delta/9<\delta/2$, Lemma~\ref{l:paths}(c) gives $\sch{P_n}>M'$.
+
+First let $A$ be a finite mask with $\sch A\le M'$. We may assume that it is reduced, and its norm is zero or the largest norm of a component. Let $G$ be the graph of a component, and let $L$ be its diameter. A geodesic is an induced path. So $L\le2n-2$, because otherwise $G$ would contain $P_n$. We count the possibilities for $G$, up to isomorphism and transposition, for each value of $L$.
+\begin{itemize}
+\item If $L<6D$, the number of vertices is bounded, and there are boundedly many graphs.
+\item If $G$ is a cycle, it has $2L$ vertices, since it is bipartite. This is one graph.
+\item Otherwise we are in case (ii) of Theorem~\ref{t:structure}. Arrange the vertices in layers according to their distance from $x_0$. Edges join only consecutive layers. All layers have bounded size, and all but boundedly many consist of a single vertex that is joined to the single vertex of the next layer. So there are boundedly many graphs.
+\end{itemize}
+Altogether there is an absolute constant $C_1$ such that the norms of finite masks of norm at most $M'$ lie in a set $\mathcal F$ with at most $C_1n$ elements.
+
+Now let $A$ be arbitrary with $\sch A\le M$. By Lemma~\ref{l:facts}(a), $\sch A$ is the supremum of the norms of its finite restrictions, which lie in the finite set $\mathcal F$. So $\sch A\in\mathcal F$, and $|\NN\cap[0,M]|\le C_1n$. Since $\delta\le4/\pi<2$, we have $1\le2\delta^{-1/2}$ and $n\le5\delta^{-1/2}$.
+
+(iii), lower bound. Let $m=\lfloor(\pi/32\delta)^{1/2}\rfloor$. If $m\ge1$, Lemma~\ref{l:paths} gives $\kappa_2<\dots<\kappa_{2m}\le4/\pi-\pi/(32m^2)\le4/\pi-\delta$. These are $m$ elements of $\NN$.
+
+(ii) By (iii), $\NN\cap[0,M]$ is finite for every $M<4/\pi$. So no number below $4/\pi$ is an accumulation point. By Lemma~\ref{l:paths}, $4/\pi\in\NN$, and the numbers $\kappa_{2m}$ are elements of $\NN$ that increase strictly to $4/\pi$. So $4/\pi$ is an accumulation point. The set $\NN\cap[0,4/\pi)$ is infinite, it has finitely many elements below each number less than $4/\pi$, and its supremum is $4/\pi$. This gives the enumeration.
+\end{proof}
+
+\subsection{Beyond \texorpdfstring{$4/\pi$}{4/pi}}
+We prove Theorem~\ref{t:S}. Fix $t<\sigma$. We may assume $t\ge4/\pi$. Choose $t'$ with $t<t'<\sigma$, and $K$ with $\sch{Y_K}>t'$. Then no reduced mask of norm at most $t'$ contains $Y_K$. Since $t'<\sqrt2$, the degrees in such masks are bounded, by Proposition~\ref{p:sqrt2} and its transpose. Let $D=K+3$.
+
+By Theorem~\ref{t:structure}, a connected reduced finite mask of norm at most $t'$ has bounded size, or is a cycle, or has the form (ii). In the last case it arises from two graphs $f$ and $b$, each with a marked vertex, by joining the marked vertices by a path of some length $n$. Here $f$ consists of the vertices at distance at most $2D-1$ from $x_0$, with $x_{2D-1}$ marked, and $b$ of the vertices at distance at least $L-D$ from $x_0$, with $x_{L-D}$ marked. Their sizes are bounded, so there are finitely many possibilities for $f$ and $b$. We write $f\,P_{(n)}\,b$ for such a mask. Let $f\,P_{(\infty)}$ be the graph $f$ with a one-sided infinite path attached to its marked vertex, and let $\lambda(f)=\sch{f\,P_{(\infty)}}\in[0,\infty]$.
+
+\begin{lem}\label{l:ends}
+For fixed $f$ and $b$, $\sch{f\,P_{(n)}\,b}\to\max(\lambda(f),\lambda(b))$ as $n\to\infty$. Also $\sch{C_s}\to4/\pi$ as $s\to\infty$.
+\end{lem}
+\begin{proof}
+The second statement is part of Lemma~\ref{l:paths}. Let $\lambda=\max(\lambda(f),\lambda(b))$. Every finite restriction of $f\,P_{(\infty)}$ or $b\,P_{(\infty)}$ is a restriction of $f\,P_{(n)}\,b$ for large $n$. So $\liminf_n\sch{f\,P_{(n)}\,b}\ge\lambda$, by Lemma~\ref{l:facts}(a).
+
+Suppose that $\lambda<\infty$. Let $A$ be the mask $f\,P_{(n)}\,b$, and let $m\ge2$ be the number of rows among the interior vertices of the path. Deleting one of these rows separates $A$ into a restriction of $f\,P_{(\infty)}$ and a restriction of $b\,P_{(\infty)}$. The resulting mask has norm at most $\lambda$. Let $\|T\|\le1$, $\|\xi\|=1$, and $y=(A\circ T)\xi$. Then $\|y\|^2-y_i^2\le\lambda^2$ for each of these rows $i$. Summing over them gives $(m-1)\|y\|^2\le m\lambda^2$, as in Lemma~\ref{l:light}. So $\sch A^2\le\lambda^2\frac m{m-1}$, and $m\to\infty$ with $n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:S}]
+Let $\mathcal L$ be the finite set consisting of $4/\pi$ and the finite numbers among the $\lambda(f)$. We show that an accumulation point $x\le t$ of $\NN$ belongs to $\mathcal L$. Suppose that $x\notin\mathcal L$, and choose $\varepsilon>0$ such that $x+\varepsilon<t'$ and all elements of $\mathcal L$ have distance at least $2\varepsilon$ from $x$.
+
+Consider the connected reduced finite masks with norm in the interval $I=(x-\varepsilon,x+\varepsilon)$. By Lemma~\ref{l:ends}, only finitely many of them are cycles, and for each pair $(f,b)$ only finitely many $n$ occur. (If $\max(\lambda(f),\lambda(b))=\infty$, then only finitely many $n$ give a norm below $t'$.) So the norms of these masks in $I$ form a finite set $\mathcal F$. The norm of a finite mask is $0$ or the largest norm of a component of its reduced mask. So if it lies in $I$, it belongs to $\mathcal F\cup\{0\}$. Finally let $y\in\NN\cap I$. By Lemma~\ref{l:facts}(a), $y$ is the supremum of norms of finite masks, and we may take these in $I$. They belong to the finite set $\mathcal F\cup\{0\}$, and so does $y$. Hence $\NN\cap I$ is finite, and $x$ is not an accumulation point.
+
+If $[a,b]\subseteq\NN$ with $a<b$ and $a<\sigma$, choose $t$ with $a<t<\min(b,\sigma)$. All points of $(a,t)$ are accumulation points of $\NN$, a contradiction.
+\end{proof}
+\begin{rem}
+Let $\lambda_k$ be the norm of a one-sided infinite path with one further vertex attached to the vertex at distance $k$ from its end. As $k\to\infty$ these numbers increase to $\sigma$. Numerically, $\lambda_k>4/\pi$ for $k\ge12$, the $\lambda_k$ are strictly increasing, and each is the limit of a strictly increasing sequence of norms of finite restrictions. This would show that $\sigma$ is the least accumulation point of the set of accumulation points of $\NN$. Hoffman's theorem is the exact analogue: the spectral radii of the same graphs are his limit points $\eta_k$, which increase to $\sqrt{2+\sqrt5}$. We have no proof that the inequalities for $\lambda_k$ are strict.
+\end{rem}
+
+\section{Open questions}\label{s:open}
+\begin{enumerate}
+\item \emph{Where do the half-line and the first interval begin?} Let $t_*$ be the least number with $[t_*,\infty)\subseteq\NN$, and let $a_*$ be the infimum of the left endpoints of nondegenerate intervals contained in $\NN$. We have shown that $t_*\le1.4645$ and $\sigma\le a_*\le1.3372$. Nothing here suggests that these upper bounds are optimal. An analogue of Shearer's theorem, that every number larger than $\sigma$ belongs to $\NN$, would give $t_*=a_*=\sigma$. We do not know whether it is true. Our method uses trees in which all rows have the same number of ones and all columns have the same number of ones. Rough numerical experiments suggest that trees with two kinds of columns, with two and with three ones, give further intervals between $\sqrt2$ and $1.4645$.
+\item \emph{Does Theorem~\ref{t:D} hold with $k=2$ on a longer interval?} Which numbers below $1.407$ are norms of masks with at most two ones in each row?
+\item \emph{Is there an accumulation point of $\NN$ that is approached only from above?} Since $\NN$ is closed, such a point is the right end of a gap in $\NN$ and is not isolated in $\NN$. By Theorem~\ref{t:C}, it would be the norm of a finite mask. By the proof of Theorem~\ref{t:S}, below $\sigma$ it would also be the norm of a one-sided infinite graph $f\,P_{(\infty)}$.
+\item \emph{Is $\sigma$ the least accumulation point of the set of accumulation points of $\NN$?}
+\item \emph{Which pieces occur at the ends of long paths?} By Theorem~\ref{t:B}(i) this is a finite problem. Its solution would describe all large masks of norm at most $4/\pi$, and would give the asymptotic behavior of $\delta^{1/2}\,|\NN\cap[0,4/\pi-\delta]|$.
+\item \emph{Can both degrees be controlled at once?} Our masks of norm close to $\sqrt k$ with $k$ ones per row have very long columns. Which numbers are norms of masks with at most $k$ ones in each row and in each column?
+\end{enumerate}
+
+\section{Formalization}\label{s:lean}
+Theorems~\ref{t:D} to~\ref{t:C}, and all numbered theorems, propositions, lemmas, and corollaries of this paper, are formalized in Lean~4 \cite{lean} with Mathlib \cite{mathlib}, with the minor differences in form noted below. The library in the accompanying repository contains no unproved statements, and its theorems depend only on the axioms of propositional extensionality, choice, and quotient soundness. The numerical certificates are checked by the Lean kernel in exact arithmetic.
+
+The statements of the lettered theorems are collected in one file, \lean{Main.lean}. They refer to bounded operators on complex $\ell^2$ spaces and to the operator norm of the map $T\mapsto A\circ T$, and \lean{idempotent\_iff\_mask} proves that the idempotent Schur multipliers are the masks. Most proofs use the equivalent definition of the norm through finite restrictions. Table~\ref{tab:lean} lists the declarations.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.69\textwidth}@{}}
+\toprule
+Statement & Lean declarations \\ \midrule
+Theorem~\ref{t:D} & \lean{main\_half\_line}, \lean{main\_half\_line\_subset}, \lean{main\_blocky} \\
+Theorem~\ref{t:A} & \lean{main\_row\_degree}, \lean{main\_col\_degree}, \lean{main\_degree\_sharp} \\
+Theorem~\ref{t:B} & \lean{main\_structure}, \lean{main\_least\_accumulation}, \lean{main\_order\_type}, \lean{main\_count} \\
+Theorem~\ref{t:S} & \lean{main\_sigma}, \lean{main\_finite\_accPt}, \lean{main\_accPt\_below}, \lean{main\_no\_interval} \\
+Theorem~\ref{t:C} & \lean{main\_closed}, \lean{main\_witness}, \lean{main\_closed\_row}, \lean{main\_closed\_blocky} \\ \midrule
+Lemma~\ref{l:facts} & \lean{crectBound\_iff}, \lean{RectBound.of\_components}, \lean{RectBound.transpose}, \lean{RectBound.of\_vectors}, \lean{RectBound.reindex}, \lean{crnorm\_eq\_rnorm}, \lean{mem\_leveneSet\_iff} \\
+Lemmas~\ref{l:deg-upper}, \ref{l:cert} & \lean{rowSparse\_bound}; \lean{opBound\_of\_rowSum}, \lean{certified\_sound} \\
+Lemma~\ref{l:light}, Proposition~\ref{p:witness}, Theorem~\ref{t:closed} & \lean{light\_row}; \lean{exists\_witness}; \lean{normSetOf\_isClosed} \\
+Lemma~\ref{l:girth} & \lean{liftMask\_row}, \lean{liftMask\_col}, \lean{pred\_unique} \\
+Proposition~\ref{p:tree} & \lean{tree\_bound}, \lean{small\_bound} \\
+Lemma~\ref{l:costs} & \lean{factor32}, \lean{factor33}, \lean{factor34}, \lean{factor36}, \lean{factor\_three}, \lean{factor\_four}, \lean{factor\_two} \\
+Lemma~\ref{l:trace}, Proposition~\ref{p:bulk} & \lean{sign\_test}; \lean{bulk\_bound}, \lean{bulk\_quad} \\
+Lemma~\ref{l:low} & \lean{low32}, \lean{low33}, \lean{low34}, \lean{low36} \\
+Theorem~\ref{t:interp}, Proposition~\ref{p:cover} & \lean{interpolation\_class}; \lean{interval\_three}, \lean{interval\_to\_sqrt} \\
+Proposition~\ref{p:two}, Lemmas~\ref{l:uptwo}, \ref{l:lowtwo} & \lean{interval\_two}; \lean{factor\_col\_two}; \lean{bulk\_two} \\
+Proposition~\ref{p:short}, Lemma~\ref{l:color}, Proposition~\ref{p:strict} & \lean{main\_interval}; \lean{RowSparse.isBlockySum}; \lean{main\_finite\_lt} \\
+Lemmas~\ref{l:five}, \ref{l:patterns} & \lean{rnorm\_fiveStar}; \lean{split\_certified}, \lean{star\_certified} \\
+Lemma~\ref{l:paths} & \lean{rnorm\_cycle}, \lean{kappa\_even\_strictMono}, \lean{kappa\_even\_upper}, \lean{kappa\_even\_lt}, \lean{kappa\_even\_ge}, \lean{kappa\_odd\_bounds}, \lean{pathF\_lower}, \lean{pathF\_lower\_quad}, \lean{rnorm\_lineMask} \\
+Lemmas~\ref{l:pend}, \ref{l:local}, Theorem~\ref{t:structure} & \lean{pend\_lower}, \lean{sigma\_gt}, \lean{sigma\_le}; \lean{inner\_nbr}; \lean{Mid.path\_case}, \lean{Mid.cycle\_case} \\
+Lemma~\ref{l:ends} & \lean{thin\_lower}, \lean{thin\_upper}, \lean{near\_limits} \\
+Proposition~\ref{p:sqrt2} & \lean{uniform\_row\_degree} \\
+\bottomrule
+\end{tabular}
+\caption{The main declarations, in the namespace \lean{SchurIdempotents}.}\label{tab:lean}
+\end{table}
+
+The differences are these. The Lean version of Lemma~\ref{l:girth} constructs the graphs as in our proof and states high girth in the form in which it is used, namely that a vertex near $\omega$ has only one neighbor closer to $\omega$. Propositions~\ref{p:tree} and~\ref{p:bulk}, Lemma~\ref{l:lowtwo}, and with them Theorem~\ref{t:interp}, are stated for these particular graphs. Lemma~\ref{l:trace} is not a separate declaration; its content is the trace test \lean{sign\_test} for a symmetric matrix together with its use in \lean{bulk\_bound}. In the count, Lean allows cycles with up to $2L+1$ vertices in place of exactly $2L$. Lemma~\ref{l:ends} is formalized as the statement that the norms of all sufficiently long components are close to a finite set of limits; there two consecutive layers of the path are deleted at a time, and the limit of the norms of cycles is identified as the norm of the infinite path.
+\FloatBarrier
+
+\appendix
+\section{A degree bound below \texorpdfstring{$\sqrt2$}{sqrt 2}}\label{s:sqrt2}
+Beyond $9/7$ the bound of Theorem~\ref{t:A} fails, but a finite bound persists up to $\sqrt2$.
+\begin{prop}\label{p:sqrt2}
+For every $M<\sqrt2$ there is an integer $D(M)$ such that every row of a mask with pairwise distinct columns and norm at most $M$ has fewer than $D(M)$ ones.
+\end{prop}
+The value $\sqrt2$ cannot be increased. The mask $F_k$, an all-ones row above the identity matrix $I_k$, has distinct columns and a row with $k$ ones, and its norm is $\sqrt{2k/(k+1)}<\sqrt2$ by \cite[Remark~5.3]{levene}.
+\begin{proof}
+Let $J_k$ be the all-ones $k\times k$ matrix and let $\mathrm{Tri}_k$ be the lower triangular mask, including the diagonal. We use three lower bounds:
+\begin{equation}\label{e:three}
+ \sch{F_k}^2\ge1+(1-1/k)^2,\qquad \sch{J_k-I_k}\ge2-2/k,\qquad \sch{\mathrm{Tri}_8}^2>2 .
+\end{equation}
+For the first, let $T$ map $\xi\in\mathbb R^k$ to $(k^{-1/2}\sum_i\xi_i,\ \xi-\bar\xi\mathbf1)$, where $\bar\xi$ is the mean. This is an isometry, and masking by $F_k$ keeps the first row and the entries $1-1/k$ on the diagonal of the rest. Apply it to $k^{-1/2}\mathbf1$. For the second, test the reflection $I_k-2J_k/k$ on the same vector. For the third, let
+\[
+ B=\begin{pmatrix}
+ 61&-36&-8&-4&-2&-1&-1&0\\
+ 25&52&-40&-10&-5&-3&-1&-1\\
+ 16&21&50&-41&-11&-5&-3&-1\\
+ 13&14&20&50&-41&-11&-5&-2\\
+ 11&11&14&19&50&-41&-10&-4\\
+ 9&10&11&14&20&50&-40&-8\\
+ 9&9&10&11&14&21&52&-36\\
+ 8&9&9&11&13&16&25&61
+ \end{pmatrix}.
+\]
+Then $\|B\|^2\le5234$ and $\|(\mathrm{Tri}_8\circ B)\mathbf1\|^2=89629>2\cdot5234\cdot8$.
+
+The norms of triangular masks are in fact unbounded, by a theorem of Kwapie\'n and Pe\l czy\'nski \cite{kp}; see also \cite{acn}.
+
+The rest of the proof is of Ramsey type. A large mask with distinct columns contains a large identity matrix, the complement of one, or a large triangular mask. Results of this kind are due to Ding, Oporowski, Oxley, and Vertigan \cite{doov} and to Balogh and Bollob\'as \cite{bb}. We include a short proof of the version that we need.
+
+Choose $k\ge9$ such that the first two bounds in \eqref{e:three} exceed $M$. Let $R=\binom{2k-2}{k-1}$; by the standard bound for Ramsey numbers, every two-coloring of the pairs of an $R$-element set has a homogeneous set of size $k$. Suppose that a row $r_0$ has $2^{2R}$ ones. Starting from the corresponding set of columns, repeat the following step $2R$ times. Some row $r_i$ is not constant on the current set. Keep the larger of its two level sets, with value $b_i$, and choose a column $c_i$ from the other. Then $r_i(c_i)=1-b_i$, and $r_i(c_j)=b_i$ for $j>i$. For at least $R$ indices the value $b_i$ is the same, say $b$. Among these, color the pair $i<j$ by $r_j(c_i)$ and choose $k$ indices for which this is a constant $d$. On the chosen rows and columns, $A$ is $I_k$ if $b=d=0$, and then $r_0$ completes it to $F_k$. If $b=d=1$ it is $J_k-I_k$. If $b\ne d$ it is triangular, with or without the diagonal, and contains $\mathrm{Tri}_8$ up to order and transposition because $k\ge9$. In each case $\sch A>M$.
+\end{proof}
+
+\section{Certificates for Lemma~\ref{l:patterns}}\label{s:app}
+For each mask, the list below gives an integer matrix $T$, an integer vector $\xi$, and the bound $H$. The conditions to check are that the rows of $T^{\mathsf T}T$ have absolute sums at most $H$, and that $49\,\|(A\circ T)\xi\|^2>81\,H\,\|\xi\|^2$. The resulting lower bound for the norm is given, rounded down; recall that $9/7\approx1.2857$. Two pairs among the $A_\epsilon$ are equal up to the order of rows and columns and transposition: $A_{1000}$ with $A_{0001}$, and $A_{1110}$ with $A_{0111}$. The same data are in the ancillary file \lean{certificates.json}.
+
+{\small\setlength{\arraycolsep}{4pt}\medskip
+\noindent\makebox[\textwidth]{\makebox[.5\textwidth]{\begin{tabular}{@{}c@{}}$A_{0000}\colon\ \left(\begin{array}{@{}rrrr@{}}622&525&392&429\\-515&-258&699&424\\-581&806&-99&-53\\-100&-92&-590&796\end{array}\right)$\\[3pt]$\xi=(35,49,48,64)$\\$H=1000839$, norm ${}>1.2873$\end{tabular}}\makebox[.5\textwidth]{\begin{tabular}{@{}c@{}}$A_{0001}\colon\ \left(\begin{array}{@{}rrrr@{}}681&464&475&310\\-482&-295&638&523\\-495&706&291&-414\\-242&447&-532&678\end{array}\right)$\\[3pt]$\xi=(35,56,46,59)$\\$H=1001601$, norm ${}>1.3249$\end{tabular}}}\par\medskip
+\noindent\makebox[\textwidth]{\makebox[.5\textwidth]{\begin{tabular}{@{}c@{}}$A_{0010}\colon\ \left(\begin{array}{@{}rrrr@{}}571&544&571&228\\-524&-230&476&668\\-415&774&-415&236\\476&-230&-524&668\end{array}\right)$\\[3pt]$\xi=(47,44,47,60)$\\$H=1002304$, norm ${}>1.3165$\end{tabular}}\makebox[.5\textwidth]{\begin{tabular}{@{}c@{}}$A_{0011}\colon\ \left(\begin{array}{@{}rrrr@{}}554&428&705&112\\-503&-227&418&722\\-581&800&-5&-150\\320&354&-573&666\end{array}\right)$\\[3pt]$\xi=(39,54,48,56)$\\$H=1001100$, norm ${}>1.3291$\end{tabular}}}\par\medskip
+\noindent\makebox[\textwidth]{\makebox[.5\textwidth]{\begin{tabular}{@{}c@{}}$A_{0100}\colon\ \left(\begin{array}{@{}rrrr@{}}667&471&471&333\\-471&-333&667&471\\-471&667&-333&471\\333&-471&-471&667\end{array}\right)$\\[3pt]$\xi=(33,47,47,67)$\\$H=1000000$, norm ${}>1.3329$\end{tabular}}\makebox[.5\textwidth]{\begin{tabular}{@{}c@{}}$A_{0101}\colon\ \left(\begin{array}{@{}rrrr@{}}546&567&567&244\\-289&-500&500&646\\313&55&-652&688\\-722&652&-55&225\end{array}\right)$\\[3pt]$\xi=(29,50,50,65)$\\$H=1002735$, norm ${}>1.2895$\end{tabular}}}\par\medskip
+\noindent\makebox[\textwidth]{\makebox[.5\textwidth]{\begin{tabular}{@{}c@{}}$A_{0110}\colon\ \left(\begin{array}{@{}rrrr@{}}566&566&566&200\\-400&-400&600&566\\-400&600&-400&566\\600&-400&-400&566\end{array}\right)$\\[3pt]$\xi=(45,45,45,63)$\\$H=1001068$, norm ${}>1.3997$\end{tabular}}\makebox[.5\textwidth]{\begin{tabular}{@{}c@{}}$A_{0111}\colon\ \left(\begin{array}{@{}rrrr@{}}438&554&699&115\\-217&-524&436&699\\-586&646&-217&438\\646&34&-524&554\end{array}\right)$\\[3pt]$\xi=(42,47,47,62)$\\$H=1001762$, norm ${}>1.3567$\end{tabular}}}\par\medskip
+\noindent\makebox[\textwidth]{\makebox[.5\textwidth]{\begin{tabular}{@{}c@{}}$A_{1000}\colon\ \left(\begin{array}{@{}rrrr@{}}681&475&310&464\\-242&-532&678&447\\-482&638&523&-295\\-495&291&-414&706\end{array}\right)$\\[3pt]$\xi=(35,46,59,56)$\\$H=1001601$, norm ${}>1.3249$\end{tabular}}\makebox[.5\textwidth]{\begin{tabular}{@{}c@{}}$A_{1001}\colon\ \left(\begin{array}{@{}rrrr@{}}775&365&365&365\\-365&-408&592&592\\-365&592&592&-408\\-365&592&-408&592\end{array}\right)$\\[3pt]$\xi=(34,54,54,54)$\\$H=1002216$, norm ${}>1.4041$\end{tabular}}}\par\medskip
+\noindent\makebox[\textwidth]{\makebox[.5\textwidth]{\begin{tabular}{@{}c@{}}$A_{1010}\colon\ \left(\begin{array}{@{}rrrr@{}}744&336&526&237\\-408&-408&577&577\\-526&815&240&-36\\51&237&-576&780\end{array}\right)$\\[3pt]$\xi=(41,41,58,58)$\\$H=1000581$, norm ${}>1.2899$\end{tabular}}\makebox[.5\textwidth]{\begin{tabular}{@{}c@{}}$A_{1011}\colon\ \left(\begin{array}{@{}rrrr@{}}794&193&544&193\\-430&-305&489&695\\-430&695&489&-305\\24&622&-476&622\end{array}\right)$\\[3pt]$\xi=(33,54,56,54)$\\$H=1001780$, norm ${}>1.3752$\end{tabular}}}\par\medskip
+\noindent\makebox[\textwidth]{\makebox[.5\textwidth]{\begin{tabular}{@{}c@{}}$A_{1100}\colon\ \left(\begin{array}{@{}rrrr@{}}790&389&311&358\\-142&-609&676&389\\-594&676&305&311\\-54&-142&-594&790\end{array}\right)$\\[3pt]$\xi=(39,44,49,65)$\\$H=1001014$, norm ${}>1.3254$\end{tabular}}\makebox[.5\textwidth]{\begin{tabular}{@{}c@{}}$A_{1101}\colon\ \left(\begin{array}{@{}rrrr@{}}794&384&384&272\\-149&-587&413&680\\-570&581&581&24\\-149&413&-587&680\end{array}\right)$\\[3pt]$\xi=(37,51,51,59)$\\$H=1000786$, norm ${}>1.3496$\end{tabular}}}\par\medskip
+\noindent\makebox[\textwidth]{\makebox[.5\textwidth]{\begin{tabular}{@{}c@{}}$A_{1110}\colon\ \left(\begin{array}{@{}rrrr@{}}699&438&554&115\\-217&-586&646&438\\-524&646&34&554\\436&-217&-524&699\end{array}\right)$\\[3pt]$\xi=(47,42,47,62)$\\$H=1001762$, norm ${}>1.3567$\end{tabular}}\makebox[.5\textwidth]{\begin{tabular}{@{}c@{}}$A_{1111}\colon\ \left(\begin{array}{@{}rrrr@{}}705&291&647&17\\-111&-595&370&705\\-595&667&340&291\\370&340&-574&647\end{array}\right)$\\[3pt]$\xi=(43,48,51,57)$\\$H=1001812$, norm ${}>1.3673$\end{tabular}}}\par\medskip
+\noindent\makebox[\textwidth]{\makebox[.5\textwidth]{\begin{tabular}{@{}c@{}}$B_0\colon\ \left(\begin{array}{@{}rrrrr@{}}332&332&332&332&-747\\-563&437&437&437&332\\437&-563&437&437&332\\437&437&-563&437&332\\437&437&437&-563&332\end{array}\right)$\\[3pt]$\xi=(48,48,48,48,28)$\\$H=1000732$, norm ${}>1.5060$\end{tabular}}\makebox[.5\textwidth]{\begin{tabular}{@{}c@{}}$B_1\colon\ \left(\begin{array}{@{}rrrrr@{}}101&534&534&534&-368\\808&-168&-168&-168&-511\\335&-585&415&415&449\\335&415&-585&415&449\\335&415&415&-585&449\end{array}\right)$\\[3pt]$\xi=(54,44,44,44,34)$\\$H=1004514$, norm ${}>1.4398$\end{tabular}}}\par\medskip
+\noindent\makebox[\textwidth]{\makebox[.5\textwidth]{\begin{tabular}{@{}c@{}}$B_2\colon\ \left(\begin{array}{@{}rrrrr@{}}221&221&671&671&-40\\819&-181&-121&-121&-517\\-181&819&-121&-121&-517\\351&351&-601&399&482\\351&351&399&-601&482\end{array}\right)$\\[3pt]$\xi=(52,52,41,41,33)$\\$H=1003290$, norm ${}>1.3847$\end{tabular}}\makebox[.5\textwidth]{\begin{tabular}{@{}c@{}}$B_3\colon\ \left(\begin{array}{@{}rrrrr@{}}338&338&338&778&228\\837&-163&-163&-78&-491\\-163&837&-163&-78&-491\\-163&-163&837&-78&-491\\364&364&364&-614&476\end{array}\right)$\\[3pt]$\xi=(51,51,51,38,30)$\\$H=1003536$, norm ${}>1.3342$\end{tabular}}}\par\medskip
+}
+
+\begin{thebibliography}{99}\footnotesize\raggedright
+\bibitem{acn} J. R. Angelos, C. C. Cowen, and S. K. Narayan, \emph{Triangular truncation and finding the norm of a Hadamard multiplier}, Linear Algebra Appl. 170 (1992), 117--135.
+\bibitem{bb} J. Balogh and B. Bollob\'as, \emph{Unavoidable traces of set systems}, Combinatorica 25 (2005), 633--643.
+\bibitem{bghjn} C. Beke, M. K. Goh, H. Hatami, S. Jaffe, and D. Naylor, \emph{A characterization of idempotent Schur multipliers}, \href{https://arxiv.org/abs/2607.14316}{arXiv:2607.14316} (2026).
+\bibitem{bennett} G. Bennett, \emph{Schur multipliers}, Duke Math. J. 44 (1977), 603--639.
+\bibitem{bn} A. E. Brouwer and A. Neumaier, \emph{The graphs with spectral radius between $2$ and $\sqrt{2+\sqrt5}$}, Linear Algebra Appl. 114/115 (1989), 273--276.
+\bibitem{cdg} D. Cvetkovi\'c, M. Doob, and I. Gutman, \emph{On graphs whose spectral radius does not exceed $(2+\sqrt5)^{1/2}$}, Ars Combin. 14 (1982), 225--239.
+\bibitem{dd} K. R. Davidson and A. P. Donsig, \emph{Norms of Schur multipliers}, Illinois J. Math. 51 (2007), 743--766.
+\bibitem{lean} L. de Moura and S. Ullrich, \emph{The Lean 4 theorem prover and programming language}, in: Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. 12699, Springer, 2021, 625--635.
+\bibitem{doov} G. Ding, B. Oporowski, J. Oxley, and D. Vertigan, \emph{Unavoidable minors of large 3-connected binary matroids}, J. Combin. Theory Ser. B 66 (1996), 334--360.
+\bibitem{flsuw} Z. F\"uredi, F. Lazebnik, \'A. Seress, V. A. Ustimenko, and A. J. Woldar, \emph{Graphs of prescribed girth and bi-degree}, J. Combin. Theory Ser. B 64 (1995), 228--239.
+\bibitem{gm} C. D. Godsil and B. Mohar, \emph{Walk generating functions and spectral measures of infinite graphs}, Linear Algebra Appl. 107 (1988), 191--206.
+\bibitem{gh} M. K. Goh and H. Hatami, \emph{Block complexity and idempotent Schur multipliers}, Int. Math. Res. Not. IMRN 2025, no. 24, rnaf356.
+\bibitem{hss} U. Haagerup, T. Steenstrup, and R. Szwarc, \emph{Schur multipliers and spherical functions on homogeneous trees}, Internat. J. Math. 21 (2010), 1337--1382.
+\bibitem{he} Z. He, \emph{Discrete and continuous regions of the Schur idempotent norm spectrum}, preprint, 2026. \href{https://doi.org/10.5281/zenodo.25148165}{doi:10.5281/zenodo.25148165}.
+\bibitem{he2} Z. He, \emph{Two block masks already produce intervals of Schur idempotent norms}, preprint, 2026. \href{https://doi.org/10.5281/zenodo.25144627}{doi:10.5281/zenodo.25144627}.
+\bibitem{hoffman} A. J. Hoffman, \emph{On limit points of spectral radii of non-negative symmetric integral matrices}, in: Graph Theory and Applications, Lecture Notes in Math. 303, Springer, 1972, 165--172.
+\bibitem{kp} S. Kwapie\'n and A. Pe\l czy\'nski, \emph{The main triangle projection in matrix spaces and its applications}, Studia Math. 34 (1970), 43--67.
+\bibitem{levene} R. H. Levene, \emph{Norms of idempotent Schur multipliers}, New York J. Math. 20 (2014), 325--352.
+\bibitem{levene26} R. H. Levene, \emph{A half-line of Schur idempotent norms}, \href{https://arxiv.org/abs/2611.08419}{arXiv:2611.08419} (2026).
+\bibitem{livshits} L. Livshits, \emph{A note on $0$-$1$ Schur multipliers}, Linear Algebra Appl. 222 (1995), 15--22.
+\bibitem{mathlib} The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), ACM, 2020, 367--381.
+\bibitem{shearer} J. B. Shearer, \emph{On the distribution of the maximum eigenvalue of graphs}, Linear Algebra Appl. 114/115 (1989), 17--20.
+\bibitem{smith} J. H. Smith, \emph{Some properties of the spectrum of a graph}, in: Combinatorial Structures and their Applications, Gordon and Breach, 1970, 403--406.
+\end{thebibliography}
+\end{document}

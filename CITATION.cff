@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use these results or their formalization, please cite the paper."
+title: "Schur idempotents"
+type: software
+authors:
+  - family-names: Etz
+    given-names: Nick
+  - family-names: Gray
+    given-names: Jason
+version: "1.0"
+date-released: 2026-12-16
+doi: 10.5281/zenodo.25303561
+preferred-citation:
+  type: manuscript
+  title: "Row degree and the set of norms of idempotent Schur multipliers"
+  authors:
+    - family-names: Etz
+      given-names: Nick
+    - family-names: Gray
+      given-names: Jason
+  year: 2026
+  doi: 10.5281/zenodo.25303561
