@@ -50,7 +50,7 @@ f3ee508b1074de271b3141ed8ce0fee2207bd6fc393d046af526c69707679238  ./Lean/SchurId
 1cf6d45ae88dd886e06729a485e699d3fa28d0e4a063e6054bb3b4f9a211d9da  ./Lean/lake-manifest.json
 c06ee1c9bfa20e8a7c4855d5e527b52c8e6d4791fddf75cded3f841522409c11  ./Lean/lakefile.toml
 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  ./Lean/lean-toolchain
-5c8f4ce71d9d0685c49c096f2746053d0e60de36e2f4525522f1ed27b8bbcd60  ./README.md
+85aeff5b98e449628d9a2f19e654a0794084d70d128efe27b2e5bf0bce22fe71  ./README.md
 218c6faf87293899a4d338da0af1a218df054a94663a50a078aa37c0ace101c8  ./papers/row-degree/PROOF-AUDIT.md
 82e77d75b1ca35b4df8359a7ca056bafd977d1631244a0b3cc4acb830f13a4bf  ./papers/row-degree/Row-Degree-and-Schur-Idempotent-Norms.pdf
 8ba1ec1522f17dc45c13ca500156054a02c8c38f38c8600897493610671715db  ./papers/row-degree/Row-Degree-and-Schur-Idempotent-Norms.tex

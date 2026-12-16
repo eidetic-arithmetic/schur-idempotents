@@ -6,7 +6,9 @@ Papers and Lean formalizations on idempotent Schur multipliers and the values ta
 
 Nick Etz and Jason Gray.
 
-[Read the paper (PDF)](papers/row-degree/Row-Degree-and-Schur-Idempotent-Norms.pdf) · [LaTeX source](papers/row-degree/Row-Degree-and-Schur-Idempotent-Norms.tex) · [Proof audit](papers/row-degree/PROOF-AUDIT.md) · [doi:10.5281/zenodo.25303561](https://doi.org/10.5281/zenodo.25303561)
+[Read the paper (PDF)](papers/row-degree/Row-Degree-and-Schur-Idempotent-Norms.pdf) · [LaTeX source](papers/row-degree/Row-Degree-and-Schur-Idempotent-Norms.tex) · [Proof audit](papers/row-degree/PROOF-AUDIT.md)
+
+Version 1.0 is archived at [doi:10.5281/zenodo.25303561](https://doi.org/10.5281/zenodo.25303561). The DOI [10.5281/zenodo.25303560](https://doi.org/10.5281/zenodo.25303560) always leads to the latest version.
 
 A zero–one matrix $A$ acts on bounded operators by entrywise multiplication, $T\mapsto A\circ T$. When this map is bounded it is an idempotent Schur multiplier. Let $\mathcal N$ be the set of norms that arise. The paper addresses two questions.
 
