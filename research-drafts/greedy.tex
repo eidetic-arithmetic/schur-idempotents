@@ -1,0 +1,252 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\title[A greedy criterion for Schur norm intervals]{A greedy criterion for Schur norm intervals\\
+on a path with leaves}
+\date{Research draft. Not independently reviewed or Lean-verified.}
+\begin{document}
+\begin{abstract}
+A comparison between two finite rooted masks suffices to produce
+an entire interval of norms of connected Schur idempotents on
+trees of pathwidth one. We give a general criterion indexed by
+an odd spacing and a run length, with explicit constants for
+spacing seven and runs of eight marks. The reduction uses an
+interruption estimate proved by finite convolution certificates.
+The rooted comparison is a separate hypothesis.
+\end{abstract}
+\maketitle
+
+\section{A greedy construction}\label{sec:greedy}
+Use $s$ for the Schur multiplier norm of a zero--one mask on
+operators between complex $\ell^2$ spaces, and also for the
+multiplier norm with specified real edge entries. Write $P(S)$
+for the bipartite graph with a spine $\Z$ and a leaf attached
+at each site of $S\subseteq\Z$. Set
+\[
+ f(S)=s(P(S)),\qquad T_q=f(q\Z),\qquad c=4/\pi=f(\varnothing),
+ \qquad \sigma=f(\{0\}).
+\]
+Let $q\ge1$ be odd. For $k\ge1$ set
+\[
+ R_{q,k}=f\big(\{0,q,\ldots,(k-1)q\}+(kq+2)\Z\big),
+ \qquad R_{q,\le m}=\max_{1\le k\le m} R_{q,k}.
+\]
+The periodic graph giving $R_{q,k}$ has one longer gap $q+2$
+every $k$ marks. By \cite[Theorem 1.1]{R},
+$\sigma\le R_{q,\le m}<T_q$.
+
+\begin{lemma}\label{lem:interruption}
+If consecutive marks have odd gaps at least $q$ and no run of
+marks at spacing exactly $q$ contains more than $m$ marks, then
+$f(S)\le R_{q,\le m}$.
+\end{lemma}
+\begin{proof}
+Partition the spine into pieces. Around each maximal run of $k$
+marks take its entire segment and $(q+1)/2$ bare vertices at
+each end. These pieces are disjoint by the gap condition, and each
+is its own reflection. Fill any remaining sites with individual
+bare vertices. Periodic reflection gives piece norms $R_{q,k}$ and
+$c$, so the gluing inequality \cite[Theorem 3.1]{R} proves the claim.
+\end{proof}
+
+\begin{theorem}\label{th:greedy}
+Suppose $R_{q,\le m}<t\le T_q$. Assume that for every finite
+$W\subseteq(-\infty,-q]\cap\Z$ with successive gaps odd and at
+least $q$, and with $-\max W$ odd when $W\ne\varnothing$,
+\begin{equation}\label{eq:hyp}
+ f(W\cup\{2,2+q,\ldots,2+(m-1)q\})\le t
+ \quad\Longrightarrow\quad
+ f(W\cup\{0\})\le t .
+\end{equation}
+Then $t=f(S)$ for some $S$ bounded below, starting at zero,
+with successive gaps odd and at least $q$. If $t<T_q$ the
+following greedy rule works. Starting with a mark at zero, take
+the smallest such next gap keeping the norm at most $t$, stopping
+on equality.
+\end{theorem}
+\begin{proof}
+We use a locality estimate. If the norm on every window of $n\ge2$
+consecutive integer layers is at most $b$, and every edge joins
+consecutive layers, the norm is at most $b\sec(\pi/(n+1))$
+\cite[Proposition 3.2]{T}. Give a spine vertex its own index as layer
+and give its leaf the next layer. In particular, adding a mark at
+distance tending to infinity to a finite nonempty pattern gives norms
+converging to the original norm. Indeed each fixed window eventually
+sees at most one of the two parts, and the original norm is at least
+$\sigma$.
+
+For $t=T_q$ one can take the nonnegative multiples of $q$ by
+finite restriction. Otherwise start at zero. At every strict stage
+a next gap exists by the preceding estimate. If equality never
+occurs, the resulting infinite set $S$ has $f(S)\le t$ by finite
+restriction. Suppose $f(S)<t$. There must be infinitely many gaps
+larger than $q$, since an eventual progression of step $q$ gives
+norm $T_q$. Each gap $k>q$ was preceded in the search by rejecting
+$k-2$, with no further marks to the right. Therefore no such gap
+can be followed, starting at its right endpoint, by a run of $m$
+marks at spacing $q$. Otherwise restrict to those $m$ and all
+preceding marks and apply \eqref{eq:hyp} translated to the rejected
+site.
+
+Take the rejected trials from these gaps arbitrarily far out.
+After the first enlarged gap every run in $S$ has at most $m-1$
+marks, so even the trial's new final mark gives at most $m$ in
+a late run. If $m=1$ the preceding paragraph already gives a
+contradiction. Take $n$ so large that
+\[
+ \max(f(S),R_{q,\le m})\sec(\pi/(n+1))<t .
+\]
+For a sufficiently late rejected trial, a window of $n$ layers
+either misses its new leaf or sees only late sites. In the former
+case it is a restriction of $P(S)$, in the latter a restriction
+of a pattern as in Lemma~\ref{lem:interruption}. Thus the rejected
+trial has norm below $t$, a contradiction.
+\end{proof}
+
+\section{Only a finite replacement is needed}\label{sec:replace}
+An interface to a prefix is one edge from an arbitrary earlier
+bipartite graph to the root of a finite bipartite graph. There
+are no other edges between the two parts. The interface edge has
+entry one. Orient the bipartitions compatibly.
+
+Fix $0\le d<q$, integers $N\ge1$, $b\ge0$, and numbers $r>1$,
+$K>0$, $a\ge\sqrt{1+K^2r^{2-2N}}$. Define two rooted graphs.
+Both start at site zero.
+\begin{itemize}
+\item $A$ consists of the path up to $d+N$, with a mark at $d$.
+Give the $N$ spine edges after $d$ entry $a$. All other entries
+on edges are one.
+\item $B$ consists of the path up to $d+2+(m-1)q+b$, with marks
+at $d+2+jq$ for $0\le j<m$. All edges have entry one.
+\end{itemize}
+Write $E+A,E+B$ for the graphs with a common prefix and interface.
+
+\begin{prop}\label{prop:replace}
+Suppose $c(r+r^{-1})/2\le t$, $\sqrt{1+K^{-2}}\le(r+r^{-1})/2$
+and for every finite prefix $E$,
+\[
+ s(E+B)\le t\quad\Longrightarrow\quad s(E+A)\le t.
+\]
+Then \eqref{eq:hyp} holds.
+\end{prop}
+\begin{proof}
+Locate the root at $-d$. The prefix contains all earlier marks.
+Use arbitrary finite left truncations, then Gram compactness.
+The premise in \eqref{eq:hyp} gives a factorization of cost $t$
+through $A$, meaning squared lengths at most $t$ in a Hilbert
+inner product representation. We recall the path overlap argument
+of \cite[Lemma 2.1]{T}. Attenuate $a$ to
+$a_0=\sqrt{1+K^2r^{2-2N}}$ by independent edge signs on the tree,
+averaging the corresponding vertex sign changes. Use angle zero
+through the mark and its pendant, tangent $Kr^{h-N}$ at steps
+$1\le h\le N$ afterward, and angle $\pi/2$ beyond. Weight the
+first vectors by cosines, with zero vectors past $N$. The first
+edge after the mark is correct since $a_0\cos\theta_1=1$.
+On the open tail add a path factorization weighted by sines in a
+separate space. For consecutive finite tangents $x,y$ there the
+needed entries before weighting are
+\[
+ \frac{\sqrt{(1+x^2)(1+y^2)}-a_0}{xy}\in[0,(r+r^{-1})/2].
+\]
+This follows from the arithmetic mean and $x,y\ge Kr^{1-N}$.
+At the transition the required entry is $\sqrt{1+K^{-2}}$.
+Thus the additional path costs at most $t$ before weighting, and
+the squared lengths after combining are still at most $t$.
+\end{proof}
+
+\begin{theorem}\label{th:seven}
+We have
+\[
+ 1.28407572<T_7<1.28407574,\qquad R_{7,\le8}<1.283761.
+\]
+In particular let
+\[
+ q=7,\quad m=8,\quad d=3,\quad N=52,\quad b=4,\quad
+ r=1.138,\quad K=8,\quad a=1.000064 .
+\]
+For any $1.2839\le t\le T_7$, the finite replacement implication
+in Proposition~\ref{prop:replace} suffices to realize $t$ on a
+single connected tree with a double ray as spine and only
+individual leaves off it. In particular its pathwidth is one.
+\end{theorem}
+\begin{proof}
+The numerical bounds are certified below. The overlap hypotheses
+hold by rational arithmetic using $c<1.273240$. Use
+Proposition~\ref{prop:replace} and Theorem~\ref{th:greedy}.
+Bags of two consecutive spine vertices, with a bag for each
+pendant at its attachment site inserted between successive bags,
+give the path decomposition.
+\end{proof}
+
+\section{Convolution certificates}\label{sec:cert}
+Here is the exact check for Theorem~\ref{th:seven}. Use symmetric
+adjacency, with the same Schur norm by treating the two off-diagonal
+blocks separately. Order each period by its consecutive spine
+vertices, then the pendants in order. The matrix block between
+cells $i,j$ is $M_{i-j}$. Thus $M_0$ is internal adjacency,
+$M_1$ has a one from the first site to the last, $M_{-1}=M_1^\top$
+and all other blocks vanish. For $T_7$ use one period of length
+seven on the spine, marked at zero. For $R_{7,k}$ use length
+$7k+2$ with marks at $4+7j$, $0\le j<k$.
+
+Take finite sequences of integer matrices $X_i,Y_i$, a scale
+$h=10^{13}$, and form
+\[
+ D_d=h^2 M_d-\sum_i X_i Y_{i-d}^\top,\qquad D=\sum_d |D_d|,
+\]
+with entrywise absolute value. The norm is at most the maximum of
+the entries of the following vectors divided by $h^2$,
+\[
+ \operatorname{diag}\sum_i X_iX_i^\top+D\mathbf1,\qquad
+ \operatorname{diag}\sum_i Y_iY_i^\top+D^\top\mathbf1.
+\]
+Indeed at cell $j$ use the rows of $X_{j-l}$ or $Y_{j-l}$ in the
+orthogonal coordinate space indexed by $l$. For each remaining
+error use a private coordinate with the square root of its absolute
+value on both sides and the appropriate sign on one. Divide by $h$.
+
+For a lower bound take another such sequence $U_i$ and let $b$ be
+a positive integer whose square exceeds the maximum row sum of
+$\sum_d|\sum_i U_i U_{i-d}^\top|$. Then the block convolution by
+$U_i/b$ is a contraction by the row sum bound applied to the
+product with its adjoint. For any nonzero integer vector $x$ on
+a cell this gives the lower bound
+\[
+ \frac{\sum_d x^\top(M_d\circ U_d)x}{b\,x^\top x}
+\]
+by repeating $x$ on a long interval of cells and taking the limit.
+
+Run \texttt{python3 greedy.py} with Python 3.10+ and NumPy.
+The data in \texttt{greedy.json} give trial $x$. To reproduce
+the integers, sample the symbol $\sum_d M_d e^{id\theta}$ at
+$64$ equally spaced angles and weight on both sides by the
+diagonal of $x/\|x\|_2$. Use the positive square root of the
+absolute value and its product with the sign as factors, undoing
+the diagonal weights on their rows. Use the sign for the lower test.
+Fourier transform and round at the displayed scale with the
+bandwidths in the checker. Only the resulting integers matter.
+The upper bounds for $k=1,\ldots,8$ in units of $10^{-7}$ are
+\[
+\begin{array}{rrrr}
+12816113&12827369&12831713&12834011\\
+12835429&12836390&12837087&12837605 .
+\end{array}
+\]
+The full period passes both strict inequalities for $T_7$.
+The checker makes no approximation assumption on the Fourier
+samples, eigenvectors or weights.
+
+\begin{thebibliography}{R}
+\bibitem{R} \emph{A local variational formula for Schur norms on
+trees and a sharp spacing theorem for pendant vertices},
+\href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/reflection.tex}{research note in this directory}.
+\bibitem{T} \emph{The tripod threshold for Schur idempotent norms},
+\href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/tripod.tex}{research note in this directory}.
+\end{thebibliography}
+\end{document}

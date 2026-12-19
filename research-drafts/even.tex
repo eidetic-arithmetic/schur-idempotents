@@ -1,0 +1,773 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\La}{\Lambda}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cT}{\mathcal T}
+\title[Even spacings at the first perfect Schur norm]{The leading interaction of sparse leaves\\
+at the first perfect Schur norm}
+\date{Research draft. Not independently reviewed or Lean-verified.}
+\begin{document}
+\begin{abstract}
+For leaves attached to one side of a double ray, the leading
+increase in Schur multiplier norm over the one-leaf value is
+a positive constant times the largest sum of two neighboring
+exponentials. The estimate is uniform over all configurations
+as the minimum spacing grows. Periodic leaves give twice the
+leading increase of a single pair. At the scale of this increase
+the whole same-parity spectrum has a countable limiting set. The decay exponent per unit
+distance is twice that for odd separations. The proof computes
+a local quadratic cost at each additional leaf and constructs
+a global Gram with the same cost to leading order.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Write $P(S)$ for a double ray with one leaf attached at each
+site of $S\subseteq\Z$. Its norm $s(P(S))$ is the norm of
+Schur multiplication by the biadjacency matrix on operators
+between complex coordinate Hilbert spaces. Put
+\[
+ Y=P(\{0\}),\qquad \sigma=s(Y),\qquad
+ s_d=s(P(\{0,d\})),\qquad T_d=s(P(d\Z)).
+\]
+Here $\sigma$ is the first perfect point of the spectrum
+\cite{C}. Use the constants of \cite{L},
+\[
+  0.8888315309\le r\le0.8888315316,\qquad \rho=r^2,\qquad
+  \eta=0.86 .
+\]
+In particular $r$ solves
+$\sigma^2(1-\rho)^2\sum_{j\ge0}
+\rho^j(1+\rho^{2j+1})/(1-\rho^{2j+1})^2=2(1+\rho)$.
+
+Index the even spine sites $2i$ as columns $i$. For a set
+$\La\subseteq\Z$ of at least two column indices let $n$ be
+its minimum gap and put
+\[
+         L(\La)=\sup_{k\in\La}\sum_{\ell\in\La\setminus\{k\}}
+                                           \rho^{|\ell-k|}.
+\]
+
+\begin{theorem}\label{th:main}
+There is an explicit constant $\cA>0$, given in
+\eqref{eq:constant}, such that as $n\to\infty$,
+\[
+     s(P(2\La))=\sigma+\cA L(\La)+o(\rho^n),
+\]
+uniformly in $\La$, finite or infinite. In $L(\La)$ one may
+retain just the nearest mark to the left and the nearest mark
+to the right of $k$, omitting either if absent.
+\end{theorem}
+
+Indeed the remaining terms are at most $2\rho^{2n}/(1-\rho^n)$.
+In particular
+\begin{equation}\label{eq:period}
+     s_{2n}-\sigma\sim\cA r^{2n},\qquad
+     T_{2n}-\sigma\sim2\cA r^{2n}.
+\end{equation}
+For odd distance $2n+1$ both excesses are of order $r^n$
+\cite[Theorem 1.1]{R}. Consequently the two sequences $s_{2n}$
+and $T_{2n}$ are eventually strictly decreasing, while
+$s_{2n+1}>s_{2n}$ and $T_{2n+1}>T_{2n}$ for large $n$.
+
+\subsection{The constant}
+For a graph with symmetric adjacency $A$ use
+\[
+       H_x=D_{\sqrt x} A D_{\sqrt x},\qquad E(x)=\Tr|H_x|
+\]
+on vertex probabilities. Its supremum is the Schur norm \cite{C}.
+Take the positive symmetric maximizing probability $p$ on $Y$
+of \cite{P}, and put $P_i=p(2i)$ on the columns. By \cite{L}
+there is a constant $a>0$ with $P_i\sim a\rho^{|i|}$ as
+$|i|\to\infty$. The masses on the spine rows are also of order
+$\rho^{|i|}$ for the row $h_i=e_i+e_{i+1}$. The leaf row is $e_0$.
+
+Write $X$ for the unique optimal column Gram of $Y$ and $B$
+for its limiting Laurent matrix from \cite{L}. Put $K=X-B$.
+The constant is
+\begin{equation}\label{eq:constant}
+     \cA=a\sum_{i\in\Z}\rho^i
+              \langle K e_i,X^{-1}K e_i\rangle .
+\end{equation}
+The summands with the weight $\rho^{-i}$ give the same sum
+by reflection. To recall the estimates of \cite[Theorem 1.1]{L},
+for $u=\min(|i|,|j|)$ and $v=\max(|i|,|j|)$,
+\begin{equation}\label{eq:local}
+ |K_{ij}|\le C\eta^u\rho^{2(v-u)},\qquad
+ |(X^{-1}-B^{-1})_{ij}|\le C\eta^u\rho^{v-u}.
+\end{equation}
+Both $X,B$ are bounded positive invertible with diagonal
+$\sigma$. The row sums of $|K|$ (entrywise modulus) are
+$O(\eta^{|i|})$, so the series converges since $\eta^2<\rho$.
+In fact $K\ne0$. Indeed by the formula for $B^{-1}h_0$
+in \cite[Theorem 1.2]{L}, alternating summation gives
+\[
+     \frac{2(B^{-1})_{00}}{\sigma}
+       =\sum_{d\ge0}\frac{(1-\rho)\rho^d}{1-\rho^{2d+1}}
+       >\sum_{d=0}^{14}\frac{0.209(0.79)^d}{1-(0.79)^{2d+1}}>2.
+\]
+The last inequality is rational, while $(X^{-1})_{00}=\sigma$.
+Thus $\cA>0$.
+
+Throughout, $C$ denotes positive constants independent of
+the pattern, permitted to change. The notation $X_k,K_k$ and
+$p^k$ denotes translation of $X,K$ and $p$ to a mark at
+column $k$. We first give the two mechanisms that determine
+the constant.
+
+
+\section{Two quadratic estimates}\label{sec:quad}
+Take a Hilbert factorization with squared lengths at most
+$T=s(P(2\La))$ and let $F$ be its column Gram. A bounded
+operator on the column index space is not required for $F$.
+For a real sequence $w$ put
+\[
+       J_F(w)=\sup_{z\text{ finitely supported}}
+               \big(2\langle w,z\rangle-\langle z,Fz\rangle\big).
+\]
+
+\begin{lemma}\label{lem:lower}
+For every $k\in\La$,
+\begin{equation}\label{eq:lower}
+ T-\sigma\ge \sum_i P_{i-k} J_F\big((F-X_k)e_i\big).
+\end{equation}
+In particular $|F_{ij}-(X_k)_{ij}|\le
+\sqrt{T(T-\sigma)/P_{i-k}}$.
+\end{lemma}
+\begin{proof}
+Restrict to the translated one-leaf graph at $k$.
+Write $V,W$ for the column and row vector families with
+vectors as rows, so $VW^*=A_0$ is the columns-by-rows matrix.
+Write $D_P,D_Q$ in this proof for diagonal matrices of
+square roots of the two sets of masses of $p^k$.
+Let $U$ be the polar partial isometry of $D_P A_0 D_Q$.
+Then
+\[
+        \|D_P V-U D_Q W\|_{\HS}^2\le T-\sigma
+\]
+by expansion, since the cross term is twice the nuclear norm
+of $D_P A_0 D_Q$, equal to $\sigma$.
+The inner product of residual row $i$ with vector $V_j$ is
+$\sqrt{P_{i-k}}(F-X_k)_{ij}$, because
+$U D_Q A_0^* D_P=D_P X_k D_P$ by the absolute value identity
+for the one-leaf optimum \cite[\S2]{R}. Compare the residual
+row to $\sqrt{P_{i-k}}\sum z_j V_j$ by expanding their squared
+difference. Maximizing gives the claim. The entrywise bound
+also follows directly by Cauchy--Schwarz.
+\end{proof}
+
+For an upper bound let $Z$ be a bounded positive invertible
+column Gram with diagonal $\sigma$. Represent any row $h$ by
+its least-length vector, of squared length $\langle h,Z^{-1}h\rangle$.
+Write
+\[
+                d_Z(h)=\langle h,Z^{-1}h\rangle-\sigma .
+\]
+The average of all squared lengths against a vertex probability
+$x$ bounds $E(x)$ by trace duality.
+
+\begin{lemma}\label{lem:identity}
+For a mark $k$,
+\begin{equation}\label{eq:identity}
+ \sum_{h\text{ in }Y^k} p^k(h)d_Z(h)=
+  \sum_i P_{i-k}\langle (Z-X_k)e_i,Z^{-1}(Z-X_k)e_i\rangle ,
+\end{equation}
+where $Y^k$ uses every spine row and just the leaf at $k$.
+\end{lemma}
+\begin{proof}
+With $D_P$ as in the preceding proof,
+\[
+     \sum_{h\text{ in }Y^k}p^k(h)hh^\top = X_k D_P^2 X_k
+\]
+by squaring the absolute value identity. All row costs at
+$X_k$ are $\sigma$. Expand the trace of
+$D_P^2(Z-X_k)Z^{-1}(Z-X_k)$ using equality of the diagonals
+of $Z,X_k$. The result is the left side.
+\end{proof}
+
+These two lemmas explain the expression \eqref{eq:constant}.
+At a second center $\ell$ far from $k$, $X_k$ looks like $B$,
+and an almost optimal Gram looks like $X_\ell$. The square
+in each formula then costs $\langle K e_i,X^{-1}K e_i\rangle$
+in coordinates relative to $\ell$. The remaining issue is
+to make all errors between the centers small enough.
+
+\section{A correction on the bare line}\label{sec:correction}
+Put $b=B^{-1}h_0$, and for a symmetric matrix $D$ define
+\[
+           \cF(D)_j=\langle B^{-1}h_j,D B^{-1}h_j\rangle .
+\]
+This is the negative first variation of the row cost at $B$.
+We will preserve it exactly when truncating the perturbations
+$K_k$. To do so, use $C(c)$ for the symmetric matrix with entries
+$c_i$ at $(i,i+1),(i+1,i)$ and zero elsewhere. Then
+$\cF(C(c))=L*c$ where, using the symmetry $b_j=b_{1-j}$,
+\[
+        L_d=2b_d b_{d+1}=L_{-d}.
+\]
+This sequence $L_d$ is separate from the pattern value $L(\La)$.
+We use throughout
+\[
+                    \mu=0.66,\qquad \rho^2<\mu<\rho .
+\]
+
+\begin{lemma}\label{lem:inverse}
+The convolution kernel $L$ has an inverse $G$ with
+\[
+                  G_j=g\rho^{|j|}+O(\mu^{|j|})
+\]
+for some real $g$. For the symmetric matrix $D^{ab}$ having
+ones in positions $(a,b),(b,a)$, $a<b$, and zeros elsewhere,
+\begin{equation}\label{eq:gamma}
+ |\Gamma(D^{ab})_j|\le C\rho^{b-a}\mu^{\dist(j,[a,b])},
+           \qquad \Gamma(D)=G*\cF(D).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Recall from \cite[Theorem 1.2]{L} that
+\[
+     b_{-d}=b_{d+1}=\frac{\sigma}{2}
+              \frac{(-1)^d\rho^d(1-\rho)}{1-\rho^{2d+1}}
+                     \quad(d\ge0).
+\]
+Consequently $L_0>0$ and for $d\ge1$
+\[
+ -L_d/L_0=\frac{(1-\rho)^2\rho^{2d-1}}
+                     {(1-\rho^{2d-1})(1-\rho^{2d+1})}
+           =\sum_{k\ge1}w_k \rho^{2kd},\qquad w_k>0 ,
+\]
+by expanding both denominators. For $z$ in
+$\rho^2<|z|<\rho^{-2}$ set $x=z+z^{-1}$.
+The Laurent series $L(z)/L_0$ is
+\[
+  1-\sum_{k\ge1}w_k\left(
+       \frac{1-t_k^2}{1+t_k^2-t_k x}-1\right),
+                      \qquad t_k=\rho^{2k}.
+\]
+All series converge absolutely, locally uniformly, as follows
+also by expanding in $z,z^{-1}$ and taking absolute values
+in the original annulus. For nonreal $x$ the imaginary part
+has strict sign opposite to $\operatorname{Im} x$. On the
+real range $x<\rho^2+\rho^{-2}$ the expression is strictly
+decreasing with strictly negative derivative. By the two
+weighted cancellations of \cite[Theorem 1.2]{L}, $L(\rho)=
+L(1/\rho)=0$. Thus these are its only zeros in the annulus
+and both are simple. The Laurent coefficients of $1/L(z)$
+on the unit circle give the inverse. Subtract a scalar
+multiple of $(1-\rho^2)/(1+\rho^2-\rho x)$ to remove the
+two poles, possible by symmetry. Coefficient bounds on
+$|z|=\mu,1/\mu$ give the stated estimate.
+
+Now $f_j=\cF(D^{ab})_j=2b_{a-j}b_{b-j}$ satisfies
+\[
+ |f_j|\le C\rho^{b-a}\rho^{2\dist(j,[a,b])},\qquad
+                        \sum_j\rho^{\pm j}f_j=0 .
+\]
+The remainder kernel $O(\mu^{|j|})$ gives \eqref{eq:gamma}
+by summation since $\rho^2<\mu$. For the leading kernel,
+inside $[a,b]$ use its absolute sum. For $j>b$ subtract
+$\sum_i\rho^{j-i} f_i=0$ from
+$\sum_i \rho^{|j-i|}f_i$. Only $i>j$ remain, giving a bound
+$C\rho^{b-a}\rho^{2(j-b)}$. Use the other sign on the left.
+\end{proof}
+
+
+Set $m=\lfloor n/2\rfloor$. Let $K^{[m]}$ keep the entries
+of $K$ with both indices of absolute value strictly less than
+$m$, setting all others to zero. Define
+\[
+         c=\Gamma(K-K^{[m]}),\qquad Z^{[m]}=K^{[m]}+C(c).
+\]
+Thus $\cF(Z^{[m]})=\cF(K)$.
+
+\begin{lemma}\label{lem:cut}
+The coefficients of the correction satisfy
+\begin{equation}\label{eq:c}
+ |c_i|\le
+ \begin{cases}
+ C\eta^m\mu^{m-|i|}& |i|\le m,\\
+ C\big(\rho^{|i|}+\eta^m\mu^{|i|-m}\big)& |i|\ge m.
+ \end{cases}
+\end{equation}
+Also $|\cF(K)_i|\le C\eta^{2|i|}$.
+\end{lemma}
+
+\begin{proof}
+Since the row costs at $X,B$ are both $\sigma$, the identity
+\begin{equation}\label{eq:resolvent}
+   (V+D)^{-1}=V^{-1}-V^{-1}DV^{-1}
+                    +V^{-1}D(V+D)^{-1}DV^{-1}
+\end{equation}
+at $V=B$, $D=K$ shows $\cF(K)_i\le
+\|X^{-1}\|\|K B^{-1}h_i\|^2$, with $\cF(K)_i\ge0$.
+The row sum estimate on $K$ and exponential decay of $b$
+give $\|K B^{-1}h_i\|\le C\eta^{|i|}$ since $\rho<\eta$.
+In particular $|\Gamma(K)_i|\le C\rho^{|i|}$ since $\eta^2<\rho$.
+
+For a pair $a<b$ of radii $u\le v$, multiply
+\eqref{eq:gamma} by $|K_{ab}|$. On the same side of zero
+the resulting bound at $i$, with $s=|i|$, is at most
+\[
+      C\eta^v(\rho^3/\eta)^{v-u}\mu^{\dist(s,[u,v])}.
+\]
+On opposite sides it is at most
+$C\eta^v\rho^{2v}(\rho/\eta)^{v-u}\mu^{(s-v)_+}$.
+Summing first over $u$ bounds either contribution at fixed
+$v$ by $C\eta^v\mu^{|s-v|}$ since
+$\rho^3/\eta<\mu$, $\rho^2<\mu$, $\rho<\eta$.
+There are at most four pairs per choice of radii and the
+diagonal of $K$ is zero. For $s\le m$ sum over $v\ge m$.
+For $s\ge m$ sum over $v<m$ to bound $\Gamma(K^{[m]})$,
+and use the bound on $\Gamma(K)$ above.
+\end{proof}
+
+\section{The trial matrix}\label{sec:trial}
+For now take $\La$ finite, with $n$ sufficiently large.
+Use superscript $[m]$ as above and subscript $k$ for translation.
+Set
+\begin{equation}\label{eq:trial}
+               Z=B+\sum_{k\in\La} Z^{[m]}_k .
+\end{equation}
+Its diagonal is $\sigma$. We give detailed bounds uniform in
+the number of marks. For a matrix $D$ use $q_i(D)=\sum_j|D_{ij}|$.
+
+\begin{lemma}\label{lem:trial}
+The matrices $Z$ are bounded positive invertible with
+$\|Z\|+\|Z^{-1}\|\le C$. For a fixed $k\in\La$, translate
+it to zero and write $D=Z-X$, $s=|i|$. With
+$\beta=\rho^2/\eta$ we have
+\begin{align}
+ q_i(D)&\le C\big(\eta^m\beta^{m-s}+\rho^{2m-s}\big)
+                                     &&(s\le m),\label{eq:in}\\
+ q_i(D)&\le C\eta^{(2m-s)_+}          &&(s\ge m).\label{eq:out}
+\end{align}
+For arbitrary coordinates
+$q_i(Z-B)\le C\eta^{\min(m,\dist(i,\La))}$.
+\end{lemma}
+
+\begin{proof}
+The retained squares are disjoint, the correction terms are
+bounded by \eqref{eq:c}, and all exponential tails from
+distinct centers sum to at most a constant times the largest
+term on each side. These prove the last bound. For $s\ge m$
+the other centers have distance at least $2m-s$, giving
+\eqref{eq:out}. For $s<m$ the omitted part of $K$ has row
+sum at most $C\eta^s\rho^{2(m-s)}$. The correction at zero
+costs $C\eta^m\mu^{m-s}$, and those from other centers cost
+$C(\rho^{2m-s}+\eta^m\mu^{m-s})$ in total. The shift by one
+at an adjacent entry only changes the constant. This proves
+\eqref{eq:in}, since $\mu<\beta$, including $s=m$ by
+\eqref{eq:out}.
+
+To see the uniform lower bound, take diagonal functions $w_k$
+equal to one within $m/2$ of their centers and zero at distance
+at least $m$. In between use the cosine of a linear angle from
+zero to $\pi/2$. Complete by $w_*=(1-\sum w_k^2)^{1/2}$.
+The vector of all weights is Lipschitz with constant $C/m$
+since the open supports are disjoint. The operator
+\[
+              w_* B w_*+\sum_{k\in\La} w_k X_k w_k
+\]
+has a uniform strictly positive lower bound. The terms involving
+$B$ differ in sum from $B$ in norm by $O(m^{-2})$, using
+$1-\langle w(i),w(j)\rangle=\|w(i)-w(j)\|^2/2$
+and $\sum_d d^2|B_d|<\infty$. The remaining terms differ
+from $\sum K_k^{[m]}$ by $o(1)$, since the discarded entries
+in each disjoint block have absolutely summable tails by
+\eqref{eq:local}. The correction has norm $O(\eta^m)$ by
+\eqref{eq:c}. This proves the lower bound for $Z$.
+\end{proof}
+
+\subsection{Costs of the individual rows}
+Take $\chi=1.049^{-4}$ and $\omega=0.80$. The inequalities
+\begin{equation}\label{eq:parameters}
+ \rho<\chi<1,\quad \chi\eta^2<\rho^2,\quad
+ \chi\eta<\rho,\quad
+ \max(\eta^2,\mu/\eta,\rho^2)<\omega<\chi
+\end{equation}
+follow from the bracket for $r$.
+
+\begin{prop}\label{prop:row}
+For a spine row $h_j$ put $x=\dist(j,\La)$. For the leaf
+row at a center take $x=0$. The following bounds hold:
+\begin{align}
+ |d_Z(h)|&\le C\left(\eta^{2m}\omega^{m-x}
+                      +\eta^x\rho^{2m-x}\right)&& (x\le m),\label{eq:near}\\
+ |d_Z(h)|&\le C\eta^{2m} &&(x\ge m).\label{eq:far}
+\end{align}
+\end{prop}
+
+\begin{proof}
+For $x\ge m$ use \eqref{eq:resolvent} at $B$.
+The linear term in absolute value is
+\[
+        \left|\sum_{k\in\La}\cF(K)_{j-k}\right|
+                    \le C\eta^{2x}
+\]
+by construction and Lemma~\ref{lem:cut}. The quadratic term
+costs at most $C\|(Z-B)B^{-1}h_j\|^2\le C'\eta^{2m}$
+by the last assertion of Lemma~\ref{lem:trial} and
+$|b_i|\le C\rho^{|i|}$. This proves \eqref{eq:far}.
+
+For $x\le m$ translate a nearest center to zero, set $D=Z-X$,
+$y=X^{-1}h$, $z=B^{-1}h$. By \eqref{eq:local} with $s=|i|$,
+\begin{equation}\label{eq:y}
+ |y_i|+|z_i|\le C\rho^{|s-x|},\qquad
+             |y_i-z_i|\le C\eta^{\min(s,x)}\rho^{|s-x|}.
+\end{equation}
+The quadratic term in \eqref{eq:resolvent} at $X$ costs at most
+$C\eta^{2m}\rho^{2(m-x)}$. Indeed
+\[
+ \|Dy\|\le C\sum_i q_i(D)\rho^{||i|-x|}
+                                  \le C'\eta^m\rho^{m-x}
+\]
+by \eqref{eq:in}--\eqref{eq:out}, $\beta<\rho<\eta$
+and $(1+m)\rho^m=O(\eta^m)$.
+For a leaf, $x=0$ and $2|y_i y_j|\le y_i^2+y_j^2$ give
+\[
+ |\langle y,Dy\rangle|\le C\sum_i q_i(D)\rho^{2|i|}
+        \le C'\rho^{2m}
+\]
+since $\rho^2<\beta$ and $\eta\beta=\rho^2$.
+This proves the leaf bound.
+
+For a spine row, the exact first variation at $B$ gives
+\[
+        |\langle z,Dz\rangle|
+         =\left|\sum_{k\in\La\setminus\{0\}}\cF(K)_{j-k}\right|
+                          \le C\eta^{2(2m-x)} .
+\]
+It remains to bound
+$|\langle y,Dy\rangle-\langle z,Dz\rangle|$.
+By \eqref{eq:y} a pair of indices with radii $s\le t$
+contributes at most its absolute entry times
+\begin{equation}\label{eq:price}
+                 C\eta^{\min(s,x)}\rho^{|s-x|+|t-x|}.
+\end{equation}
+Split the sum into three parts.
+\begin{itemize}
+\item For $s,t\ge m$, sum by row using \eqref{eq:out}
+and bound $\rho^{t-x}\le\rho^{m-x}$. The result is at most
+$C\eta^x\eta^m\rho^{2(m-x)}$ since $\rho<\eta$.
+\item For $s<m\le t$, apart from the correction on adjacent
+entries the only terms come from the omitted part of $K$.
+Multiply \eqref{eq:price} by $C\eta^s\rho^{2(t-s)}$.
+Summing over $t\ge m$ costs at most a constant times the
+bound at $t=m$. Summing $x\le s<m$ now gives
+$C\eta^x\eta^m\rho^{2(m-x)}$, by the ratio $\rho/\eta<1$
+as $s$ decreases from $m$. Below $s=x$ the ratio is
+$\rho^3/\eta^2<1$.
+\item The remaining terms have adjacent indices with $s<m$
+and $t\le m$. They cost at most
+\[
+ C\sum_{s=0}^m
+      (\eta^m\mu^{m-s}+\rho^{2m-s})
+                   \eta^{\min(s,x)}\rho^{2|s-x|}
+ \le C'\big(\eta^m\eta^x\mu^{m-x}+\rho^{2m-x}\eta^x\big).
+\]
+Indeed this uses \eqref{eq:c} for all the centers as in
+\eqref{eq:in}, then sums on either side of $x$, using
+$\rho^2<\mu$ and $\mu\rho^2<\eta$.
+\end{itemize}
+Combining the bounds by \eqref{eq:parameters} proves \eqref{eq:near}.
+\end{proof}
+
+
+\section{The cost seen from each mark}\label{sec:cost}
+Put
+\[
+          L_k=\sum_{\ell\in\La\setminus\{k\}}\rho^{|\ell-k|},
+                   \qquad k\in\La .
+\]
+
+\begin{lemma}\label{lem:asym}
+For the trial in \eqref{eq:trial} we have, uniformly,
+\[
+             \sum_{h\text{ in }Y^k}p^k(h)d_Z(h)
+                              =\cA L_k+o(\rho^n).
+\]
+Moreover $T-\sigma\ge \cA L_k-o(\rho^n)$ for every $k$.
+\end{lemma}
+
+\begin{proof}
+Translate $k$ to zero. For the first assertion apply
+Lemma~\ref{lem:identity}. For $s=|i|\le m$ the total contribution
+on the right side of \eqref{eq:identity} is bounded by
+\[
+ C\sum_{s=0}^m \rho^s
+     \left(\eta^{2m}\beta^{2(m-s)}+\rho^{4m-2s}\right)
+               \le C'(\rho^m\eta^{2m}+\rho^{3m})=o(\rho^n).
+\]
+Here $\beta^2<\rho$ and $\eta^2<\rho$. At $s\ge m$ the bound
+per site, divided by $\rho^n$, is
+\[
+               C\rho^{s-n}\eta^{2(n-s)_+}
+\]
+by \eqref{eq:out} and $n-2m\in\{0,1\}$. This is summable
+as a function of $s-n\in\Z$.
+
+Consider any sequence of patterns and chosen marks with $n\to\infty$.
+Pass to a subsequence where the distance of the nearest other
+center on the right is either $n+d$ for a fixed nonnegative
+integer $d$ or exceeds $n$ by a quantity tending to infinity,
+allowing no such center. Do the same on the left.
+In the second case, at $i=n+O(1)$ on that side in absolute value,
+the respective columns of both $Z$ and $X$ differ from those
+of $B$ by $o(1)$ in norm by the row bounds. The contribution
+therefore vanishes after division by $\rho^n$.
+
+In the first case on the right, translate the center $n+d$
+to the origin. In these coordinates $Z$ tends strongly to $X$
+by \eqref{eq:in} on each fixed column and uniform boundedness.
+Thus its inverse tends strongly to $X^{-1}$ by uniform
+invertibility. The original, now distant, single-center Gram
+tends strongly to $B$ by \eqref{eq:local}. At $i=n+d+j$
+we have $P_i/\rho^n\to a\rho^{d+j}$. By the summable bound,
+the limit of this side of the sum after normalization is
+$\rho^d\cA$ by \eqref{eq:constant}. On the left use reflection.
+This proves the first assertion by the subsequence criterion,
+since more distant centers contribute $o(\rho^n)$ to $L_k$.
+
+For the second assertion we already know $T=\sigma+o(1)$
+uniformly by Proposition~\ref{prop:row} and restriction to $Y$.
+Apply Lemma~\ref{lem:lower} and pass to subsequences as above.
+In coordinates at any center the Gram $F$ converges entrywise
+to $X$ by the last bound of that lemma. Near a neighboring
+center at distance $n+d$ the single-center Gram of the
+original mark tends to $B$. Testing with any fixed finite $z$
+in the translated coordinates shows that the lower limit of
+the factor $J_F$ at offset $j$ is at least
+\[
+                   J_X(K e_j)=\langle K e_j,X^{-1}K e_j\rangle ,
+\]
+by density and invertibility. Keep just bounded windows at the
+one or two such neighbors, which are disjoint for large $n$.
+Taking their radii to infinity gives the claimed lower estimate
+by nonnegativity. These arguments prove uniformity since an
+offending sequence would retain its violation on the selected
+subsequence.
+\end{proof}
+
+\section{Which mass profiles matter?}\label{sec:mass}
+We prove the stability fact needed to replace the pure one-leaf
+weights by the actual weights of arbitrary finite patterns.
+
+\begin{lemma}\label{lem:unique}
+The probability $p$ is the unique maximizer on $Y$.
+Every sequence of probabilities on $Y$ with energies tending
+to $\sigma$ converges to $p$ in $\ell^1$.
+\end{lemma}
+\begin{proof}
+Let $q$ be another maximizing probability. The exact recurrence
+of \cite[Lemma 2.1]{R} applies to both $p,q$ on each bare arm,
+without any symmetry assumption on $q$. In this paragraph the
+sequence indices count spine sites from the origin on one arm.
+For $i\ge1$ the triple of consecutive masses starting at $i$
+transfers to the triple starting at $i-1$ by the same matrix
+$M_i$ for the two probabilities. By \cite[\S2]{R}, the
+matrices converge exponentially to a two-periodic sequence
+whose two-step products have the three distinct eigenvalues
+$\rho,\rho^{-1},1$. Thus the products of the second exterior
+powers of these matrices, over $N$ successive steps towards
+the origin, are bounded by $Cr^{-N}$. Indeed the limiting
+two-step exterior powers have the same three eigenvalues.
+Multiply the one-step exterior powers by $r$ and use the
+bounded products for the limit and the summable perturbations,
+expanding in the errors as in \cite[Lemma 2.2]{R}.
+
+At site $N$ the wedge of the two triples has norm $o(r^N)$,
+since the first triple is $O(r^N)$ and the second tends to
+zero. Transferring back to any fixed site makes the wedge
+zero there. The triples are thus proportional along the arm.
+Since $p$ is positive the multiples agree on overlaps, and
+also between arms by the common origin. The total mass of
+each bipartition side is $1/2$ for any maximizing probability,
+since the trace formula scales as the geometric mean of these
+two totals for fixed conditional profiles. The column side
+has no leaf, so the multiple is one, and the leaf mass agrees too.
+
+For compactness cut the two bare arms, each at an edge between
+distances $N$ and $2N$ whose endpoint masses sum to at most
+$2/N$. The trace cost of deleting such an edge is at most
+this sum. The central piece has norm at most $\sigma$ and the
+tails at most $4/\pi<\sigma$. Thus a probability $q$ has mass
+outside distance $2N$ bounded by
+$(\sigma-E(q)+4/N)/(\sigma-4/\pi)$. This gives tightness of
+near maximizers. Continuity of $E$ in $\ell^1$ and uniqueness
+give the last assertion.
+\end{proof}
+
+We now cut $P(2\La)$ into cells by assigning $h_j$ and column $j$
+to a nearest center to $j$, breaking ties towards the left, and
+each leaf to its own center. Write $x(v)$ for the column-index
+distance to the assigned center, zero for a leaf. Let $w$
+be a maximizing probability, which exists by
+\cite[Lemma 2.1]{C} for finite nonempty $\La$. Use $M_k$ for
+the mass in cell $k$ and $w^k$ for its conditional probability,
+regarded as a probability on $Y^k$ by extension by zero.
+Cells of zero mass may be ignored.
+
+\begin{lemma}\label{lem:split}
+Uniformly as $n\to\infty$,
+\begin{equation}\label{eq:split}
+ \sum_{v:x(v)\ge j} w(v)\le C\chi^j,\qquad
+ \sum_{k\in\La}M_k\|w^k-p^k\|_1=o(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $f=\sqrt w$, $U=\operatorname{sgn}H_w$ and $V=A\circ U$.
+Then $\|V\|\le T$ and $Vf=Tf$ by equality in the trace formula.
+Remove all marked spine sites and their leaves, leaving a union $J$
+of bare paths. Thus $\|V_J\|\le c_*=4/\pi$. Put $\alpha=1.049$
+and take the diagonal $D$ with entries $\alpha^{\min(l,N)}$
+on $J$, where $l$ is distance in spine edges to the nearest
+marked site. The symmetric part of $D V_J D^{-1}$ has norm at
+most $c_*(\alpha+\alpha^{-1})/2<\sigma$. Indeed every nonzero
+entry is multiplied by one or $(\alpha+\alpha^{-1})/2$,
+and on a union of paths taking entrywise absolute values
+preserves norm by vertex signs. On the right of the eigenvector
+equation only exterior neighbors of $J$ can contribute, so
+\[
+   \big(T-c_*(\alpha+\alpha^{-1})/2\big)\|D f_J\|
+                                                   \le \alpha T.
+\]
+Let $N$ tend to infinity. Since $l\ge 2x(v)-1$ on $J$,
+we have the first bound.
+
+Deleting all edges between cells costs $O(\chi^m)$ in trace
+norm. Each endpoint has $x(v)\ge m-1$, degrees are bounded,
+and an edge costs at most the sum of its two masses.
+Consequently
+\[
+        0\le \sum_k M_k(\sigma-E(w^k))
+                    \le \sigma-T+O(\chi^m)=o(1)
+\]
+using $T\ge\sigma$. For every $\epsilon>0$,
+Lemma~\ref{lem:unique} gives a strictly positive energy loss
+whenever $\|w^k-p^k\|_1\ge\epsilon$. The total weight of those
+cells tends to zero, as desired.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+We have the lower bound by Lemma~\ref{lem:asym}. For the upper
+bound apply the trial factorization to $w$:
+\[
+                   T-\sigma\le \sum_h w(h)d_Z(h).
+\]
+On the right replace $w$ by $\sum_k M_k p^k$. We claim that
+the error is $o(\rho^n)$. First restrict both sums to rows
+within a fixed distance $J$ of their respective centers in
+column indexing, including the leaf. For large $n$ these
+pieces are in the corresponding cells and the error is
+$o(\rho^n)$ by the second estimate in \eqref{eq:split}
+and \eqref{eq:near}, which is $O_J(\rho^n)$ there.
+
+For the remaining rows of $w$, use the first estimate of
+\eqref{eq:split} with Proposition~\ref{prop:row}. For a pure
+$p^k$ the tail bound holds as well, measured from $k$. Up to
+distance $m$ its own center is a nearest one, and beyond
+$m$ we can use the uniform bound $C\eta^{2m}$ from both
+parts of the proposition. Thus the absolute tails of both
+sums are bounded by
+\[
+ C\left(
+  \eta^{2m}\sum_{x=0}^m\chi^x\omega^{m-x}
+     +\rho^{2m}\sum_{x>J}(\chi\eta/\rho)^x+\chi^m\eta^{2m}
+  \right).
+\]
+By \eqref{eq:parameters}, after division by $\rho^n$ the
+limiting upper bound tends to zero as $J\to\infty$. This proves
+the claim. Now Lemma~\ref{lem:asym} gives
+\[
+ T-\sigma\le \cA\sum_k M_k L_k+o(\rho^n)
+                         \le \cA L(\La)+o(\rho^n).
+\]
+For infinite $\La$ take increasing finite subsets containing
+a pair at the minimum gap. Their Schur norms increase to
+the desired norm by finite restriction, and their values of
+$L$ increase to $L(\La)$. Uniformity proves the result.
+\end{proof}
+
+\section{The spectrum under magnification}\label{sec:limit}
+Let
+\[
+  \cE=\{s(P(2\La)):\varnothing\ne\La\subseteq\Z\},\qquad
+  \cT=\{\rho^a+\rho^b:a,b\in\Z\cup\{\infty\}\},
+                 \qquad \rho^\infty=0 .
+\]
+These graphs have row degree at most two and column degree at
+most three. Their norm set contains perfect subsets arbitrarily
+close to $\sigma$ by \cite{C}. Nevertheless there are gaps of
+positive relative size at every small scale.
+
+\begin{cor}\label{cor:tangent}
+The sets $(\cE-\sigma)/(\cA\rho^N)$ converge locally to
+$\cT$ as $N\to\infty$. More precisely, the supremum of
+distances from points of either set in any fixed bounded
+interval to the other set tends to zero. Every point of
+$\cT$ is attained as a limit using at most three leaves.
+In particular
+\[
+        \lim_{\delta\downarrow0}
+        \frac{|\cE\cap[\sigma,\sigma+\delta]|}{\delta}=0
+\]
+even with outer Lebesgue measure. There is an absolute
+$\epsilon>0$ such that for all sufficiently small $\delta>0$
+the interval $[\sigma+\delta/2,\sigma+\delta]$ has an open
+subinterval of length $\epsilon\delta$ disjoint from $\cE$.
+\end{cor}
+
+\begin{proof}
+A bounded sequence of rescaled excesses with at least two
+marks must have $n\to\infty$, since every fixed nonzero
+separation gives $s_d>\sigma$ by \cite[Theorem 1.2]{S}.
+Theorem~\ref{th:main} gives $n\ge N-O(1)$, so the errors after
+scaling tend to zero. The largest sum of two neighboring
+exponentials, after scaling, lies in $\cT$. Indeed one may
+also take the supremum, since the set of powers with exponents
+bounded below, including the value zero, is compact.
+Conversely for fixed finite $a,b$ take three marks with
+successive column gaps $N+a,N+b$. The middle mark realizes
+the largest sum. If either exponent is infinite discard the
+corresponding outside mark. This gives the stated limits and
+uniform approximation on bounded sets by finite nets, since
+$\cT$ is closed.
+
+For small $\delta$ choose $N$ with
+$1\le\delta/(\cA\rho^N)<1/\rho$. The scaled subset in question
+lies in a shrinking neighborhood of the compact countable set
+$\cT\cap[0,2]$, proving the measure assertion. Also the scaled
+half-annulus always contains $[1/(2\rho),1]$. Choose a closed
+interval of positive length in its interior missing $\cT$.
+For sufficiently large $N$ the scaled spectra miss it as well.
+This proves the last assertion.
+\end{proof}
+
+The gaps in this corollary concern only the indicated class
+of double rays. Allowing leaves on both bipartition sides
+changes the leading scale, as the odd separations illustrate.
+
+\begin{thebibliography}{S}
+\bibitem{C} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/comb.tex}{The first perfect point of the Schur idempotent norm spectrum}.
+\bibitem{L} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/localization.tex}{Localization of an optimal Gram at the first perfect Schur norm}.
+\bibitem{P} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/ratios.tex}{An exact decay equation for the optimizing weights at the first perfect Schur norm}.
+\bibitem{R} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/rates.tex}{Sharp rates of accumulation on both sides of the first perfect Schur norm}.
+\bibitem{S} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/spacing.tex}{Logarithmic accumulation at the first perfect point of the Schur idempotent norm spectrum}.
+\end{thebibliography}
+\end{document}

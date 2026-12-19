@@ -1,0 +1,480 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\e}{\varepsilon}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\E}{\mathcal E}
+\title[Uniform loss on sparse periodic combs]{Uniform bounds on the loss from a periodic Schur norm\\
+as both the run and the spacing grow}
+\date{Research draft. Not independently reviewed or Lean-verified.}
+\begin{document}
+\begin{abstract}
+Let the minimum allowed spacing between leaves on a double
+ray be odd. The fractional loss from the periodic excess above
+the one-leaf norm is comparable to the inverse square of the
+longest run at that spacing, with absolute constants. We also
+prove a uniform comparison of the second variation of the
+weighted trace with a weighted sum of squared differences.
+The main points are a bound for each column of the inverse
+weighted adjacency, an estimate on a single arm, and a
+condition-number independent comparison for the trace norm
+of a diagonal congruence.
+\end{abstract}
+\maketitle
+
+\section{Two lengths}
+For a double ray with one leaf added at each site of
+$S\subseteq\Z$, let $f(S)$ be the Schur multiplier norm
+of the biadjacency matrix on operators between complex
+coordinate Hilbert spaces. Put
+\[
+             T_q=f(q\Z),\qquad \sigma=f(\{0\}),\qquad c=4/\pi .
+\]
+Suppose $q=2n+1$ is a positive odd integer and $S$ is
+nonempty with successive gaps at least $q$. Write $m(S)$ for
+the maximum number of terms in an arithmetic progression
+of difference $q$ in $S$, allowing infinity.
+
+\begin{theorem}\label{th:main}
+Uniformly in $q$ and $S$,
+\[
+             \frac{T_q-f(S)}{T_q-\sigma}\asymp \frac{1}{m(S)^2}
+                              \qquad (1/\infty=0).
+\]
+In particular $D_q\asymp T_q-\sigma$ for the leading
+constant in \cite[Theorem 1.1]{P}.
+\end{theorem}
+
+All implicit constants below are absolute unless stated otherwise.
+The fixed-spacing asymptotic \cite{P} uses invertibility
+of a periodic weighted adjacency. The bottom of its absolute
+spectrum goes to zero as $q$ grows, and the number of sites
+in one cell diverges. We need estimates that retain the mass
+scale at the individual sites.
+
+\subsection{Periodic notation}
+Write $A$ for symmetric adjacency of the full comb with marks
+$q\Z$. Use cells indexed by $j$, with sites $i=-n,\ldots,n$
+relative to the center, and its leaf denoted by $*$. Put
+\[
+       0.8888315309\le r\le0.8888315316,\qquad \e=r^n ,
+\]
+where $r$ is the decay parameter of \cite{A,O}. By
+\cite[Corollary 1.2]{O}, $T_q-\sigma\asymp\e$.
+Use the unique one-cell maximizing probability $p$, repeated
+in every cell. As in \cite[Section 6]{P},
+\[
+ H=\diag(\sqrt p)A\diag(\sqrt p),\quad B=|H|,\quad
+ J=\sgn H,\qquad B_{vv}=T_q p_v.
+\]
+Here $p$ is positive, $H$ is invertible, $J$ is symmetric
+orthogonal, and $J$ is strictly positive on edges. The last
+fact also follows from the edge resolvent below.
+
+For operators of period $l$ cells take $\tr_l$ to mean the
+sum of diagonal entries over a period and put
+$\|M\|_l^2=\tr_l(M^*M)$. For scalar data $v$ on the sites,
+$D_v=\diag(v)$, and $\sum_{a\sim b}^{(l)}$ sums once per
+unoriented edge modulo translation by $l$ cells. For a
+symmetric real periodic orthogonal operator $V$ set
+\[
+          \E_l(u,V)=\tfrac12\|(V D_u-D_u J)B^{1/2}\|_l^2 .
+\]
+If $u\ge0$ then the minimum over $V$ is the loss
+\begin{equation}\label{eq:loss}
+        \mathcal L_l(u^2)= T_q\sum_a^{(l)}p_a u_a^2
+                              -\tr_l|D_u H D_u|
+\end{equation}
+by \cite[Lemma 3.1]{P}, also without normalization.
+The following quadratic form will be used:
+\begin{equation}\label{eq:Q}
+     \Q_l(v)=\min_{Y=Y^*}\tfrac12\|(Y+[J,D_v])B^{1/2}\|_l^2 .
+\end{equation}
+The minimum uses real $l$-periodic operators. Its equation
+is the Sylvester equation of \cite[Lemma 3.2]{P}, with
+$[J,D_v]$ in place of the commutator there.
+
+\begin{theorem}\label{th:grad}
+For every real $l$-periodic $v$ we have
+\[
+          \Q_l(v)\asymp \sum_{a\sim b}^{(l)}
+                             \sqrt{p_a p_b}\,(v_a-v_b)^2.
+\]
+Moreover, for $0<\alpha\le w\le\beta$ componentwise,
+\begin{equation}\label{eq:relative}
+        \frac{\Q_l(w)}{4\beta}\le\mathcal L_l(w)
+                                  \le\frac{\Q_l(w)}{4\alpha}.
+\end{equation}
+The lower bound holds also at zero entries of $w$ if $\beta>0$.
+\end{theorem}
+The bounds in \eqref{eq:relative} have the same constants
+for arbitrary invertible real symmetric weighted adjacencies
+with stationary diagonal as above. In particular they remain
+sharp to first order relative to the quadratic term as
+$w$ converges uniformly to one, independently of matrix size
+and spectral gap.
+
+
+\section{A uniform quadratic comparison}
+\begin{proof}[Proof of \eqref{eq:relative}]
+Use the matrix Fourier representation for period $l$ and
+work at one angle, allowing complex Hermitian matrices.
+The minimizing Sylvester solution has the conjugate symmetry
+at opposite angles required for real operators. Write
+\[
+        X=B^{1/2}D_w B^{1/2},\qquad Y=JXJ,\quad L=X-Y .
+\]
+Then $\alpha B\le X,Y\le\beta B$. For $u=\sqrt w$,
+the matrices $D_u B^{1/2}$ and $D_u J B^{1/2}$ have
+column Grams $X,Y$ and the first times the adjoint of the
+second is $D_u H D_u$. Thus the integrand of the loss, using
+$\tr(BD_w)$ before integration for the first term, is
+\begin{equation}\label{eq:diag}
+  \tfrac12\tr(X+Y)-\tr|\sqrt X\sqrt Y|
+     =\tfrac12\max_{\{e_i\}}\sum_i
+                    \big(\sqrt{x_i}-\sqrt{y_i}\big)^2 ,
+\end{equation}
+where the maximum ranges over orthonormal bases, and
+$x_i,y_i,b_i$ denote the respective diagonals of $X,Y,B$
+in the chosen basis.
+
+Indeed for positive matrices the trace norm here is the
+minimum of $\tr(XZ+YZ^{-1})/2$ over $Z>0$. For the lower
+bound split $\sqrt X\sqrt Y$ by inserting $Z^{1/2}Z^{-1/2}$
+and use the Hilbert--Schmidt inequality. Equality is attained
+for $Z=X^{-1/2}(X^{1/2}YX^{1/2})^{1/2}X^{-1/2}$.
+Diagonalize $Z$ and minimize over its eigenvalues to obtain
+\eqref{eq:diag}.
+
+The denominators $(\sqrt{x_i}+\sqrt{y_i})^2$ are between
+$4\alpha b_i$ and $4\beta b_i$. To evaluate the remaining
+maximum, use the Hermitian solution $BR+RB=L$. Then
+\[
+ \max_{\{e_i\}}\sum_i\frac{|\langle L e_i,e_i\rangle|^2}{b_i}
+                   =4\tr(RBR)=2\tr(LR).
+\]
+This follows by Cauchy--Schwarz on $B^{1/2}e_i$ and
+$B^{1/2}R e_i$, with equality in an eigenbasis of $R$.
+Since $L=B^{1/2}J[J,D_w] B^{1/2}$, diagonalizing $B$
+and $J$ together gives
+\[
+     \tr(LR)=\sum_{i,j}\frac{b_i b_j}{b_i+b_j}
+                              |[J,D_w]_{ij}|^2 .
+\]
+This is exactly the integrand of $\Q_l(w)$ after minimizing
+the symmetric part \cite[Section 3]{P}. Integration gives
+\eqref{eq:relative}. Continuity gives the lower bound with
+zero entries.
+\end{proof}
+
+We record the dual description. For $C=[J,D_v]$,
+\begin{equation}\label{eq:dual}
+ \Q_l(v)=\sup_{F^*=-F}
+       \left\{\tr_l(F^* C)-\tfrac12\tr_l(B^{-1}F^*F)\right\}
+\end{equation}
+with real periodic operators. Indeed for any $R$ with
+skew part $C$, complete the square against $RB^{1/2}$.
+At the minimizing $R$ in \eqref{eq:Q}, variation in the
+symmetric part gives $RB$ skew, so $F=RB$ gives equality.
+
+\section{The mass and inverse estimates}\label{sec:inverse}
+Let $p^\circ$ be the probability on the one-leaf comb at
+zero from \cite{A}. Write $p_i$ for the periodic data in
+one cell. The next lemma transfers the local estimates of
+\cite{A} from finitely many marks to the full progression.
+
+\begin{lemma}\label{lem:period}
+With $\mu=p_0/p^\circ_0$,
+\[
+  p_i\asymp r^{|i|}\quad (|i|\le n),\qquad p_*\asymp1,\qquad
+  \sum_{i\ {\rm in\ cell}}\frac{(p_i-\mu p_i^\circ)^2}{p_i^\circ}
+                  \le C\e,\qquad \mu=1+O(\sqrt\e).
+\]
+\end{lemma}
+\begin{proof}
+It suffices to work at large $q$. Fix it and take maximizing
+probabilities $x$ for longer and longer finite strings of
+marks at spacing $q$ on the double ray. Extend by zero to
+the other leaves of the full comb. Their energies approach
+$T_q$ by finite restriction. Put $u_a=\sqrt{x_a/p_a}$.
+With $V$ the sign of $D_u H D_u$, taking value one on
+the kernel, the same square expansion as in \cite[Lemma 3.1]{P}
+gives
+\[
+            \tfrac12\|(V D_u-D_u J)B^{1/2}\|_{\rm HS}^2
+                                  =T_q-\Tr|D_u H D_u|\to0 .
+\]
+Here $D_u$ is Hilbert--Schmidt for fixed $q$. Since $B$ is
+invertible, the sum of the squared entries of $V D_u-D_u J$
+tends to zero. For each edge $ab$, the two ordered entries
+have sum of squares at least $J_{ab}^2(u_a-u_b)^2$ by
+symmetry \cite[Section 4]{P}. At this fixed spacing all
+edge types have strictly positive $J_{ab}$.
+Following paths inside the cells gives
+$\sum_j(u_{ji}-u_{j0})^2\to0$ for every cell coordinate $i$.
+Thus $\sum_j u_{ji}^2\to1$ by normalization. Moreover the
+sums over cells outside the string tend to zero, by comparison
+with the leaf coordinate, zero on those cells.
+
+Consequently the masses on the string summed by cell
+coordinate converge to $p$. Apply \cite[Theorem 1.1]{A}
+on every occupied cell. If $\mu_j=x_{j0}/p^\circ_0$,
+the pointwise bounds have factor $\mu_j$ and the weighted
+$\ell^2$ errors have norm at most $C\mu_j\sqrt\e$.
+Sum, use the triangle inequality and let the length tend
+to infinity. We get the claimed estimates with pointwise
+factor $\mu$. It is bounded above by $1/p^\circ_0$, and
+the error estimate and the $O(\e)$ missing tails give
+$\mu=1+O(\sqrt\e)$. This proves the lemma.
+\end{proof}
+
+
+\begin{lemma}\label{lem:inv}
+The matrix $A^{-1}$ has uniformly bounded entries, and
+each row meets only a bounded number of consecutive cells. We have
+\[
+ \|H^{-1}\|\le C/\e,\qquad
+        \langle e_a,B^{-1}e_a\rangle
+                      \le C/\sqrt{p_a\e},\qquad J_{ab}\ge c_1>0
+                      \quad(a\sim b).
+\]
+\end{lemma}
+\begin{proof}
+Solve $Az=y$. The leaf equations determine the values at
+all centers. The $2n$ intermediate sites in each gap are
+then solved by the inverse of the ordinary path of even
+order $2n$, followed by the center equations determining
+the leaves. In indices $1,\ldots,2n$ the path inverse has,
+above the diagonal, entries $(-1)^{(j-i-1)/2}$ for $i$ odd,
+$j$ even, $i<j$, and zero otherwise, as seen by multiplication.
+The diagonal is zero. In particular all entries of $A^{-1}$
+are bounded and it couples only cells a bounded distance apart.
+This includes the empty interior at $n=0$.
+
+Now $H^{-1}=D_{1/\sqrt p}A^{-1}D_{1/\sqrt p}$ and on each
+cell $\sum 1/p_a\le C/\e$ by Lemma~\ref{lem:period}.
+Bounding each block in Hilbert--Schmidt norm gives the
+operator bound. For a single column we have
+$\|H^{-1} e_a\|\le C/\sqrt{p_a\e}$, which implies the
+diagonal estimate by $B^{-2}=H^{-2}$.
+
+For the last assertion eliminate the branches at an edge
+$ab$ in $tI+\mathrm i H$. Each endpoint $a$ has resulting
+diagonal $d_a$ between $t$ and $t+\sum_{j\sim a}H_{aj}^2/t$
+by bipartite symmetry and the resolvent bound. Thus
+\[
+           J_{ab}=\frac2\pi\int_0^\infty
+                       \frac{H_{ab}}{d_a d_b+H_{ab}^2}\,dt .
+\]
+On $[p_a,2p_a]$ the numerator is comparable to $p_a$ and
+the denominator to $p_a^2$ by the neighboring mass bounds
+in Lemma~\ref{lem:period}.
+\end{proof}
+
+
+\section{Two estimates on differences}\label{sec:grad}
+For convenience put
+\[
+       G=D_{1/\sqrt p} B D_{1/\sqrt p},\qquad
+       \Delta_l(v)=\sum_{a\sim b}^{(l)}
+                             \sqrt{p_a\e}\,(v_a-v_b)^2
+\]
+where either endpoint can be used at the cost of an absolute
+factor. There are two useful bounds:
+\begin{equation}\label{eq:coarse}
+        \Delta_l(v)\le C\Q_l(v),\qquad
+        \Delta_l(u)\le C\E_l(u,V) \quad(u\ge0).
+\end{equation}
+Indeed take $R=Y+[J,D_v]$ in the first case and
+$R=V D_u-D_u J$ in the second. In either case
+\[
+           |R_{ab}|^2\le\|e_a^\top R B^{1/2}\|^2
+                                  \langle e_b,B^{-1} e_b\rangle .
+\]
+On an edge the sum of the two ordered squares controls the
+squared difference, by taking the skew part in the first
+case and the pair inequality in the second, using
+Lemma~\ref{lem:inv}. Sum using bounded degree. In particular
+for any sites $a,b$ in one cell, or two adjacent cells,
+\begin{equation}\label{eq:resistance}
+ |v_a-v_b|^2\le\frac{C}{\e}
+       \sum_{ij\ {\rm on\ path}}\sqrt{p_i\e}\,(v_i-v_j)^2.
+\end{equation}
+This follows by Cauchy--Schwarz since
+$\sum_i(p_i\e)^{-1/2}\le C/\e$ on each cell.
+
+\begin{lemma}\label{lem:variance}
+For each $l$-periodic real $v$,
+\begin{equation}\label{eq:variance}
+     \sum_{j=0}^{l-1}\sum_{a\ {\rm in\ cell}}
+                 p_a |v_{ja}-v_{j0}|^2\le C\Q_l(v).
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \eqref{eq:resistance} bounded spacings present no
+problem. We give the argument for large $n$.
+Let $R$ minimize the first square in the proof of
+\eqref{eq:coarse}, so $R-R^*=2[J,D_v]$. Consider the
+residual
+\[
+ M=A D_{pv} G-G D_{pv} A
+     =D_{1/\sqrt p} B[J,D_v]B D_{1/\sqrt p}.
+\]
+We claim that
+\begin{equation}\label{eq:residual}
+               \sum_{a\sim b}^{(l)}\frac{|M_{ab}|^2}{p_a}
+                         \le C\Q_l(v).
+\end{equation}
+For the part with $R$ this follows by Cauchy--Schwarz from
+\[
+ \frac{|(B R B)_{ab}|}{p_a\sqrt{p_b}}
+     \le \|e_a^\top D_{1/p} B R B^{1/2}\|\sqrt{T_q} .
+\]
+Here $D_{1/p} B=D_{1/p} H J$ is bounded uniformly since
+the mass ratios on edges are bounded. Sum over the boundedly
+many neighbors. The transpose obeys the same bound because
+neighbor masses are comparable.
+
+We use the one-arm inverse inequality from the proof of
+\cite[Lemma 4.1, Eq.~(14)]{A}. Write $G^\circ$ for the
+optimal Gram on the single-leaf comb and
+$a_i^\circ=G^\circ_{i,i+2}$ along the right arm.
+For a finitely supported real sequence $z$ on that arm
+with $z_0=0$,
+\begin{equation}\label{eq:arm}
+ \sum_{i\ge0}r^{-i}z_i^2
+ \le C\sum_{i\ge1} r^{-i}
+      |a_{i-1}^\circ z_{i-1}-\sigma z_i+
+                            \sigma z_{i+1}-a_i^\circ z_{i+2}|^2.
+\end{equation}
+Also, for $0\le i\le n-2$ in a cell, with $a_i=G_{i,i+2}$,
+\begin{equation}\label{eq:coeff}
+                         |a_i-a_i^\circ|\le C r^{(n-i)/2}.
+\end{equation}
+Indeed $G$ is a Gram at cost $T_q$. It has the required
+zero blocks across the colors and $G\pm A\succeq0$, since
+$B\pm H\succeq0$. Restricting to the one-leaf comb gives
+the residual estimate \cite[Eq.~(5)]{A}, whose proof uses
+only this factorization and $T_q-\sigma=O(\e)$.
+
+Suppress the cell index $j$ and apply \eqref{eq:arm} to
+$z_i=p_i(v_i-v_0)$ for $0\le i\le n$, zero beyond.
+For $1\le i\le n-2$, the expression inside the absolute
+value with $T_q,a_i$ in place of $\sigma,a_i^\circ$ is
+$M_{i+1,i}$ up to sign. Indeed expansion on the two adjacent
+bare sites gives this formula, and subtracting a constant
+from $v$ does not change $M$.
+Fix a large integer $L$. Through $i=n-L$ the coefficient
+errors contribute at most
+$C r^L\sum r^{-i}z_i^2$ to the bound by \eqref{eq:coeff}
+and the fixed bandwidth. Absorb this by taking $L$ large
+enough. The remaining terms, including the cutoff, have
+sum bounded by
+\[
+         C_L\e\max_{0\le i\le n}|v_i-v_0|^2,
+\]
+which is controlled by the contribution of the cell to
+$\Delta_l(v)$ by \eqref{eq:resistance}. Use
+\eqref{eq:residual}, sum the estimates over the cells and
+repeat on the other arm. The latter estimate uses reflection
+of the one-leaf Gram. This proves the bound on the spine.
+
+For the leaf use $M_{0,1}$ in each cell after subtracting
+$v_0$. The coefficient of $p_*(v_*-v_0)$ is $G_{*,1}$,
+bounded below by $2/T_q-T_q$ by resolving the two
+factorization vectors along their common neighbor. This has
+a uniform positive lower bound since $T_q\le T_1<\sqrt2$
+by \cite[Section 4]{F}. The other terms are controlled by
+the spine estimate. This proves \eqref{eq:variance}.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{th:grad}]
+The variance bound implies the required lower estimate
+inside each cell by bounded degree and the mass ratios.
+At the joins use \eqref{eq:coarse} since both endpoint
+masses are comparable to $\e$. For the opposite direction
+use $Y=0$ and expand with $J^2=I$ to obtain
+\[
+     \Q_l(v)\le \tfrac12\|[J,D_v] B^{1/2}\|_l^2
+                =\sum_{a\sim b}^{(l)}H_{ab}J_{ab}(v_a-v_b)^2.
+\]
+Each $|J_{ab}|\le1$, and \eqref{eq:relative} was proved
+in Section~2.
+\end{proof}
+
+
+\section{Long runs with uniform constants}
+Let $W_l(\lambda)$ denote the norm when every $l$th edge
+between cells is attenuated to $\lambda\in[0,1]$. Then
+$W_l(0)$ is the finite path of $l$ cells with their leaves.
+The comparison \cite[Lemma 6.1]{P} says, for any
+$c<t_0<T_q$ and $m=m(S)<\infty$,
+\begin{equation}\label{eq:bracket}
+       W_m(0)\le f(S)\le\max\big(t_0,\max_{1\le l\le m}W_l(c/t_0)\big).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Take $t_0=(c+\sigma)/2$ and $\lambda=c/t_0<1$ throughout.
+We show
+\begin{equation}\label{eq:two}
+        T_q-W_l(0)\le C\e/l^2,\qquad T_q-W_l(\lambda)\ge c_2\e/l^2
+\end{equation}
+for all $l\ge1$. For the first inequality and $l\ge2$
+give all sites of cell $i$, $0\le i<l$, amplitude
+$u_{ia}=\sqrt 2\sin(\pi i/l)$, repeated periodically.
+The weighted mass over these cells is $l$. The zero cell
+makes the deleted edges irrelevant. Testing $V=J$ in
+\eqref{eq:loss} gives total loss at most
+\[
+              \sum_{a\sim b}^{(l)}H_{ab}J_{ab}(u_a-u_b)^2
+                                    \le C\e/l
+\]
+since only the middle edges between marks contribute.
+For $l=1$ use constant one and test $J$ against the weighted
+adjacency with that join deleted. The missing contribution
+is at most $C\e$.
+
+For the second bound use the periodic identity
+\cite[Lemma 3.1]{P}:
+\[
+           l(T_q-W_l(\lambda))
+               =\min\big(w\E_l(u,V)+(1-w)\E_l(u,ZVZ)\big),
+\]
+where $w=(1+\lambda)/2$, $Z$ alternates signs on blocks
+of $l$ cells, $u\ge0$ and $\sum^{(l)}p_a u_a^2=l$.
+Write $E$ for the right side at a minimizer. By
+\eqref{eq:coarse}, $\Delta_l(u)\le C E$. At either
+endpoint $a$ of a weakened edge the two residuals use
+opposite signs of $V_{ab}$, so the corresponding
+ordered squares sum to at least $2u_a^2 J_{ab}^2$.
+The row estimate proving \eqref{eq:coarse} gives
+$\e u_a^2\le C E$. On a path through at most $l$ cells
+the total reciprocal weight in \eqref{eq:resistance} is
+at most $Cl/\e$. Thus every $u_b^2\le C l E/\e$ by
+comparison to this endpoint. The normalization gives
+$1\le C l E/\e$, proving \eqref{eq:two}.
+
+Apply \eqref{eq:bracket}, noting that $T_q-t_0$ is
+bounded below independently of $q$. The infinite run case
+is \cite[Theorem 1.1]{F}. For the statement about $D_q$,
+take the limit for fixed $q$ using \cite[Theorem 1.1]{P}.
+\end{proof}
+
+\begin{thebibliography}{T}
+\bibitem{A} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/arms.tex}{Relative estimates at every leaf of a sparsely marked double ray}.
+\bibitem{F} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/reflection.tex}{A local variational formula for Schur norms on trees and a sharp spacing theorem for pendant vertices}.
+\bibitem{O} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/odd.tex}{A nearest-neighbor formula for Schur norms at sparse odd spacings}.
+\bibitem{P} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/periodic-loss.tex}{The sharp loss at a periodic Schur norm and the longest run of equally spaced leaves}.
+\end{thebibliography}
+\end{document}

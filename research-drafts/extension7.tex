@@ -1,0 +1,245 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\title[Widening a Schur interval]{A connected Schur norm interval between two periodic patterns}
+\date{Research draft. Not independently reviewed or Lean-verified.}
+\begin{document}
+\begin{abstract}
+Between the path with a leaf at every seventh site and the pattern
+obtained by lengthening every seventh gap to nine, all intermediate
+Schur multiplier norms occur on connected paths with leaves.
+The two improvements are interpolation of rooted comparisons in
+the norm bound and reflection of the final rejected trial separately.
+We also give a shorter overlap for adjoining infinite tails.
+\end{abstract}
+\maketitle
+
+\section{The two patterns}
+Let $P(S)$ be the bipartite graph consisting of a double ray indexed
+by $\Z$ and a new leaf at each site in $S$. We use $s$ for the Schur
+multiplier norm of the biadjacency matrix on operators between
+the corresponding complex $\ell^2$ spaces.
+
+\begin{theorem}\label{th:main}
+Set
+\[
+ R=s(P(\{0,7,14,21,28,35,42\}+51\Z)),\qquad T=s(P(7\Z)).
+\]
+Every $t\in[R,T]$ equals $s(P(S))$ for a set $S$ with minimum
+zero and odd successive gaps at least seven. We have
+\[
+ 1.2837081<R<1.2837087,\qquad 1.28407572<T<1.28407574 .
+\]
+\end{theorem}
+
+We use the same rooted matrices $A,B$ as in \cite[\S1]{I}.
+Thus $A$ has one mark at $3$ and $52$ subsequent spine edges
+of weight $1.000064$. The second matrix $B$ has eight marks
+at $5+7j$, $0\le j<8$, and four subsequent spine edges.
+The root of either path is site zero. All remaining nonzero
+entries are one. Let $E+M$ join an arbitrary prefix to the root
+of $M$ by one entry one. We give the steps increasing the width
+of the interval in \cite{I} by a factor of more than $1500$.
+
+\section{Interpolation and overlap}
+\subsection{Using the affine upper tests}
+Recall the finite test of \cite[Theorem 3.2]{P}. A collection
+of rays $x_i$ covers the orthant by cones, with upper bounds
+for the rooted function of $B$ on these rays and, on each cone,
+a convex combination of lower forms from $A$. Suppose each
+upper test works at any level $v$ where the Gram set of $B$
+is nonempty and gives a bound
+\[
+                      b_i-(h-v)m_i,\qquad m_i\ge0 .
+\]
+This holds for \cite[Lemma 3.1]{P}, with $m_i$ the sum of
+the entries of the two diagonal multipliers $r,c$. The upper
+matrix tests are independent of $v$.
+
+\begin{lemma}\label{lem:affine}
+Let $u<l\le h$. On each cone assume the following two
+certificates with the same rational function space.
+\begin{enumerate}
+\item At level $l$ a convex combination of lower forms dominates
+$b_i$ on every generating ray.
+\item At level $u$ another such combination dominates
+$b_i-(l-u)m_i$ on every generating ray.
+\end{enumerate}
+Then for $u\le t\le h$,
+\[
+                   s(E+B)\le t\ \Longrightarrow\ s(E+A)\le t .
+\]
+\end{lemma}
+\begin{proof}
+Assume the premise, so both the Gram set of $B$ at $t$ and
+the relevant upper tests are available. If $t\ge l$ apply
+the first certificate directly. Otherwise write
+$t=(1-\lambda)l+\lambda u$. The response $F_G(z)$ is concave
+in $G$ as an infimum of linear functions. Thus two lower
+forms, one at each level, interpolate to a valid lower form
+at $t$ by taking the same convex combination of their Grams
+and of their rational minorants. For mixtures use all pairs
+with product weights. At ray $i$ the interpolated mixture dominates
+\[
+ b_i-\lambda(l-u)m_i=b_i-(l-t)m_i\ge b_i-(h-t)m_i.
+\]
+The finite test proves the claim. In particular, no feasibility
+of $B$ at level $u$ is required.
+\end{proof}
+
+For the certificate of \cite{I} we use
+\[
+ u=1.278,\quad l=1.2840755,\quad h=1.28407574.
+\]
+The first test is that of \cite{I}. For the second retain exactly
+the same cones. The extra certificate uses $31$ Grams at level
+$u$ and $1076$ lower forms including interchanges. It passes
+the second test as detailed in Section~\ref{sec:check}. We
+therefore have the finite replacement implication throughout
+$[u,h]$.
+
+\subsection{A shorter path overlap}
+Let $c=4/\pi$. Suppose an initial tree has a bare terminal path
+of length $N$ with edge entries $a>1$, the other edges having
+entry one. We want to replace this terminal path by an infinite
+bare path with unit entries, keeping a Schur norm bound $t$.
+
+\begin{lemma}\label{lem:overlap}
+The replacement is valid if $t\ge c\cosh v$ for some $v>0$ with
+\[
+                      2(a-1)\sinh^2(Nv)\ge 1 .
+\]
+\end{lemma}
+\begin{proof}
+Set $b=\cosh v$, $x_0=0$ and
+\[
+  x_j=\sqrt{2(a-1)}\,\frac{\sinh(jv)}{\sinh v},
+       \qquad 1\le j\le N.
+\]
+Then $x_j^2+x_{j+1}^2-2b x_jx_{j+1}=2(a-1)$ by the
+addition formulas. On the first edge reduce $a$ to
+$\sqrt{1+x_1^2}\le a$ by averaging independent edge signs
+propagated to vertex signs on the tree. Multiply the factor
+vectors on the path by cosines of angles with these tangents,
+and take angle zero on the rest of the tree. Use angle $\pi/2$
+beyond the finite terminal path, and add a path factorization
+starting at site one in an orthogonal space weighted by the sines.
+The first edge already has the desired entry. For $1\le j<N$
+the additional factorization must have entries before weighting
+\[
+ \frac{\sqrt{(1+x_j^2)(1+x_{j+1}^2)}-a}{x_jx_{j+1}}\in[0,b] .
+\]
+Indeed the radical is at least $1+x_1^2=2a-1$ and is at most
+$1+(x_j^2+x_{j+1}^2)/2$. At the transition the needed entry
+is $\sqrt{1+x_N^{-2}}\le b$ by hypothesis. The path thus
+costs at most $bc\le t$ by independent sign averaging, and
+the squared lengths after combining remain bounded by $t$.
+\end{proof}
+
+With $N=52$, $a=1.000064$, take $b=1.008$. Then
+$bc<1.2837081$ and the remaining inequality holds by the
+recursion in Section~\ref{sec:check}. Thus for every $R\le t\le T$
+the hypothesis of \cite[Theorem 1.2]{G} concerning the replacement
+of marks holds with $q=7$, $m=8$. Indeed restrict the eight marks
+at sites $2,9,\dots,51$ to the right-hand tail $B$ starting at
+$-3$, with the given preceding marks in the prefix. Apply
+Lemma~\ref{lem:affine} and then Lemma~\ref{lem:overlap}, using
+finite left truncations and finite restriction for the limit.
+
+
+\section{Reflecting the last run}\label{sec:terminal}
+Use the notation $T_q,R_{q,k},R_{q,\le k}$ of \cite{G}. Thus
+$R_{q,k}$ uses $k$ marks with gaps $q$, with gap $q+2$
+to the next group. For odd $q$ and $m\ge2$ take a piece of the
+spine with $m$ marks at spacing $q$, $(q+1)/2$ bare sites on the
+left and $d$ bare sites on the right. Let $D_{q,m,d}$ be the
+norm of the periodic concatenation of this piece and its reverse,
+repeated in both directions.
+
+\begin{lemma}\label{lem:terminal}
+In the greedy theorem \cite[Theorem 1.2]{G} the condition
+$R_{q,\le m}<t$ can be replaced by
+\[
+                 \max(R_{q,\le m-1},D_{q,m,d})<t
+\]
+for any $d\ge0$, keeping all the other hypotheses.
+\end{lemma}
+\begin{proof}
+Run the greedy rule of that theorem, placing the next mark at
+the earliest permitted site with norm at most $t$. If the limit
+falls short of $t$, there are infinitely many enlarged gaps,
+and from the first enlarged gap onward each run has at most
+$m-1$ marks. Indeed the preceding rejected trial and the assumed
+replacement implication preclude $m$ successive marks starting
+at the right endpoint of any enlarged gap.
+
+For each late enlarged gap try the rejected site two steps
+before its right endpoint and keep no subsequent marks. The
+late part of the trial has runs of at most $m-1$ marks with the
+possible exception of its terminal run of $m$ marks. Put
+$(q+1)/2$ bare sites on both sides of each ordinary run. If
+the exceptional run occurs, use the piece defining $D_{q,m,d}$
+there, possible since there are no later marks. The gap
+condition makes all the pieces disjoint. Fill remaining sites
+by bare pieces. The reflection theorem \cite[Theorem 3.1]{F}
+bounds this late pattern, with the earlier marks removed, by
+the displayed maximum. Now apply the same window argument as
+in \cite{G}. A window of fixed length either misses the trial
+leaf or, for a sufficiently late trial, misses all early marks.
+The window multiplier $\sec(\pi/(n+1))$ tends to one with
+window length $n$, contradicting rejection.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+The numerical checks below give
+\[
+ R_{7,\le6}<1.28364,\qquad R_{7,7}=R>1.2837081,\qquad
+ D_{7,8,9}<1.283548.
+\]
+Hence Lemma~\ref{lem:terminal} gives all $R<t\le T$ with the
+comparison already proved. At $R$ take the indicated periodic
+pattern restricted to nonnegative sites. This preserves its norm
+since every finite window occurs arbitrarily far to the right.
+\end{proof}
+
+\section{Exact checks}\label{sec:check}
+Run \texttt{python3 extension7.py} with NumPy and python-flint.
+This also runs the checks of \cite{I,G}. For $R_{7,k}$ use the
+same convolution data as in \cite[\S3]{G} and include the lower
+test at $k=7$. The piece for $D_{7,8,9}$ has 63 sites with marks
+at $4+7j$, $0\le j<8$. In a period of 126 sites include also their
+reflections at $125-(4+7j)$. Use the same upper test of bandwidth
+three with weights from \texttt{extension7.json}. The path
+overlap uses $c<1.27324$ and the rational recurrence
+$u_0=0$, $u_1=1$, $u_{j+1}=2bu_j-u_{j-1}$, so
+$\sinh^2(Nv)=(b^2-1)u_N^2$.
+
+The additional comparison data in \texttt{extension7.json.xz}
+give lower Grams, coefficients and forms in the format of
+\cite[\S2]{I}, then a list of mixtures, in order of the original
+cones, using the same convention for interchanges. Apply the
+original integer tests with diagonal $u$ and with the new
+target $b_i-(l-u)m_i$ rounded upward to units of $10^{-12}$.
+Use the same slope for rays with the same measure arising by
+interchange or from moving a unit atom at zero. The last two
+coordinate rays have slope zero. No new triangulation is needed.
+
+\begin{thebibliography}{P}
+\bibitem{F} \emph{A local variational formula for Schur norms on
+trees and a sharp spacing theorem for pendant vertices},
+\href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/reflection.tex}{reflection note}.
+\bibitem{G} \emph{A greedy criterion for Schur norm intervals on
+a path with leaves},
+\href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/greedy.tex}{greedy construction}.
+\bibitem{I} \emph{An interval of Schur idempotent norms below the
+infinite tripod},
+\href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/interval7.tex}{original interval}.
+\bibitem{P} \emph{Rooted comparison for Schur multipliers by a
+finite convex containment test},
+\href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/ports.tex}{comparison note}.
+\end{thebibliography}
+\end{document}

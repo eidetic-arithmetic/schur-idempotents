@@ -1,0 +1,443 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\title[Linear growth at the tripod threshold]{Linear growth and sharp local recovery\\
+at the tripod threshold for Schur idempotents}
+\date{Research draft. Not independently reviewed or Lean-verified.}
+\begin{document}
+\begin{abstract}
+Let $\tau$ be the Schur norm of the infinite tripod. Under the norm
+bound $\tau$, all balls of radius $R$ in reduced bipartite graphs
+have at most $O(R)$ vertices, with an absolute constant. It suffices
+to test submatrices of order $O(R)$, even with a small exponential
+slack. We deduce the sharp quadratic rate of local recovery at
+$\tau$, exponential enumeration by diameter, and an inverse logarithmic
+law for the largest possible volume entropy just above $\tau$.
+The main geometric argument organizes geodesics by their last
+contact with a longest one. It works in graphs with cycles.
+\end{abstract}
+\maketitle
+
+\section{Results}
+Use the Schur multiplier norm $s(G)$ of a zero--one mask on operators
+between complex $\ell^2$ spaces, identifying the mask with its
+bipartite graph. Reduced means no equal or zero rows or columns.
+A restriction is an induced subgraph. Let $L_m(G)$ be the maximum
+norm on at most $m$ rows and at most $m$ columns. Put
+\[
+ c=4/\pi,\qquad \tau=s(T_\infty),\qquad 1.2902427<\tau<1.2902429,
+\]
+Write $\sigma$ for the norm of a double ray with a single pendant.
+Here $T_n$ has three arms of $n$ edges meeting at the origin, with
+rays for $n=\infty$. The tripod threshold theorem \cite[Theorem 1.1]{T}
+gives uniform recovery of $s$ from $L_m$ up to and including $\tau$.
+Below $\tau$ one has bounded distance spheres and a quadratic
+error estimate. At equality the previous growth estimate was
+subexponential and the recovery estimate qualitative.
+
+\begin{theorem}\label{th:balls}
+There are absolute constants $C,R_0$ such that for each integer
+$R\ge R_0$, if $G$ is reduced and
+\[
+ L_{4R+10}(G)\le\tau+e^{-30R},
+\]
+then every ball of radius $R$ in $G$ has at most $CR$ vertices.
+In particular $s(G)\le\tau$ implies uniform linear growth at all
+positive integer radii, for finite and infinite reduced graphs.
+\end{theorem}
+
+\begin{theorem}\label{th:recovery}
+For large $m$, on all masks,
+\[
+ \sup_{L_m(G)\le\tau}\big(s(G)-L_m(G)\big)=\Theta(m^{-2}).
+\]
+More generally if $m\ge4R+10$, $R\ge R_0$ and
+$L_m(G)\le\tau+e^{-30R}$, then $s(G)-L_m(G)=O(R^{-2})$.
+\end{theorem}
+
+For a connected locally finite graph define its volume entropy
+$h(G)=\limsup_{L\to\infty}L^{-1}\log|B_L(o)|$ at any vertex $o$.
+Let $H(t)$ be the supremum of $h(G)$ over connected reduced graphs
+with $s(G)\le t$. Let $g_t(L)$ count isomorphism classes of finite
+connected reduced graphs with diameter exactly $L$ and $s(G)\le t$,
+allowing a swap of the sides.
+
+\begin{theorem}\label{th:entropy}
+We have $g_\tau(L)=\exp(\Theta(L))$. As $\eps\downarrow0$,
+\[
+ H(\tau+\eps)=\Theta\left(\frac1{\log(1/\eps)}\right),\qquad
+ \limsup_{L\to\infty}\frac{\log\log g_{\tau+\eps}(L)}{L}
+ =\Theta\left(\frac1{\log(1/\eps)}\right).
+\]
+All lower bounds here and in Theorem~\ref{th:recovery} hold in
+order for trees with row and column bounds two and three.
+\end{theorem}
+
+Thus $\tau$ is also the infimum norm allowing faster than linear
+ball growth. Immediately above it even exponential ball growth is
+possible. All bounds in the paper are uniform in the size of the
+graph. We make no claim of small numerical constants in the
+geometric estimates.
+
+\section{How far a tripod controls the graph}\label{sec:trip}
+The proof needs a finite prohibition. A two-edge walk from a
+tripod to a vertex having no neighbor on that tripod cannot start
+deep inside it. The distance along the tripod to its center may
+grow, provided all three arms are longer by a fixed amount.
+
+\begin{lemma}\label{lem:projection}
+Suppose $L_{4R+10}(G)\le\tau+e^{-30R}$ for an integer $R\ge1$.
+Take an induced tripod with each arm of length at most $R+2$.
+Let $n$ be its shortest arm length. If $u,z,w$ is a two-edge walk,
+$u$ belongs to the tripod at distance $d$ from the center in the
+tripod, and $w$ has no neighbor anywhere on the tripod, then
+\[
+ n<d+100 .
+\]
+\end{lemma}
+\begin{proof}
+Suppose $n\ge d+100$ and truncate to $T_n$. The restriction on
+$T_n$ and $z,w$ has at most $3n+3\le4R+10$ vertices. In a Hilbert
+factorization of cost $t=\tau+e^{-30R}<1.30$ give every vector
+squared length $t$ by orthogonal padding. The vectors at $u,w$
+have real inner product at least $2/t-t$, by resolving along
+the one at $z$ and realifying. Project the vector at $u$ off the
+one at $w$. This preserves the entries on $T_n$ and reduces its
+squared length to at most
+$t(1-\rho^2)$, $\rho=2/t^2-1$, as in \cite[Lemma 2.1]{A}.
+
+Use the positive probability $p$ on $T_\infty$ constant on levels
+given by \cite[Lemma 8.1]{T}. Write $p_j$ for its value per vertex
+at level $j$. With $A$ symmetric adjacency, $f=\sqrt p$,
+$D=\operatorname{diag}(f)$ and $U=\operatorname{sgn}(DAD)$, we have
+\[
+ B=A\circ U,\qquad \|B\|\le\tau,\qquad
+ \langle Bf,f\rangle=\Tr|DAD|=\tau,\qquad Bf=\tau f .
+\]
+Here and below $\Tr$ denotes trace. These facts use trace duality
+on the symmetric mask, which has the original norm by treating the
+two off-diagonal blocks separately. Each weight
+$t_{xy}=B_{xy}f_x f_y$ on an edge is nonnegative, since otherwise
+flipping $f$ on one side of that edge would improve the Rayleigh
+quotient. We have $\sum_{y\sim x} t_{xy}=\tau p_x$.
+
+We record two relative estimates, for $0\le a\le b$,
+\begin{equation}\label{eq:mass}
+ p_b\le200(7/6)^{-2(b-a)}p_a,\qquad
+ p_a\ge 50^{-2a}/2000 .
+\end{equation}
+For the first let $r=7/6$, so $c(r+r^{-1})<2\tau$.
+Use the bare path from level $a$ outward along one arm, including
+the origin if $a=0$. The compression of $B$ has norm at most $c$
+on this path. Test it with $f_j g_j$ where $g_j=r^{a-j}$ for
+$a\le j\le b$ and $g_j=r^{a-b}$ beyond. Writing $t_j$ for the
+edge from $j$ to $j+1$ on the arm, we obtain
+\[
+ \sum_{j\ge a} t_j
+   [2\tau g_jg_{j+1}-c(g_j^2+g_{j+1}^2)]\le c\tau p_a
+\]
+by multiplying the Rayleigh bound by $\tau$ and applying the
+weight identity. All brackets are nonnegative. At $b$ and later
+they equal $2(\tau-c)r^{2(a-b)}$. Thus for $b>a$,
+\[
+ \tau p_b=t_{b-1}+t_b\le
+ \frac{c\tau(1+r^2)}{2(\tau-c)}r^{2(a-b)}p_a,
+\]
+using the test also with $b-1$. This proves the first estimate
+and summing gives $p_0\ge1/2000$.
+
+For the second estimate delete any one vertex $x$ of the infinite
+tripod and put $P=\sum_{y\sim x}p_y$. The lost trace norm is at
+most $2\sqrt{p_xP}$ by removing a row and column. In each component
+of the remainder project the vector at its neighbor of $x$ off
+the vector at a different neighbor of $x$, using an optimal
+factorization on the full tripod. The preceding projection argument
+applies. The sum of squared lengths weighted by $p$ bounds the
+weighted trace norm by Hilbert--Schmidt Cauchy--Schwarz as in
+\cite[Lemma 8.1]{T}. Thus
+\[
+ \tau\le\tau(1-p_x)-\tau(2/\tau^2-1)^2 P+2\sqrt{p_xP}.
+\]
+It follows that $f_x\ge f_y/50$ for every neighbor $y$.
+This proves \eqref{eq:mass}.
+
+Finally let $f_+$ be $f$ zeroed outside $T_n$. By $Bf=\tau f$,
+\[
+ \langle Bf_+,f_+\rangle
+  =\tau\|f_+\|^2-\sum_{xy\text{ cut}}t_{xy}
+  \ge\tau\|f_+\|^2-3\tau p_n.
+\]
+The left side is bounded above by the weighted trace norm on the
+restriction and hence by $t\|f_+\|^2-t\rho^2 p_d$ from the projected
+factorization. Therefore
+\[
+ 0.03p_d<t\rho^2p_d\le e^{-30R}+3\tau p_n
+ \le e^{-30R}+600\tau(7/6)^{-200}p_d<0.03p_d,
+\]
+using $d\le R$ and \eqref{eq:mass}. This is impossible.
+\end{proof}
+
+\section{A linear growth argument for bipartite graphs}\label{sec:geo}
+We give the graph argument separately. Its only ingredients are
+a degree bound $D$ and the conclusion of Lemma~\ref{lem:projection}
+for tripods with arms at most $R+2$. Set $K=100$ and $H=K+10$.
+Constants here may depend on $D$ and $K$.
+
+Fix $o$ and give each vertex its height, the distance from $o$.
+Every edge changes height by one since the graph is bipartite.
+For each $y\in B_R(o)$ choose a geodesic from $o$ to $y$.
+There are boundedly many vertices of height at most $H$.
+Group the other paths by their vertex at height $H$. It suffices
+to cover the endpoints of each group by $O(R)$ balls of bounded
+radius. The number of groups and the size of any such ball are
+bounded.
+
+\subsection{Last contacts}
+In one group take a longest path $P=(x_0,\ldots,x_M)$.
+For every other path $Q=(q_0,\ldots,q_S)$ with endpoint outside
+the closed one-neighborhood of $P$, let $j$ be the last index
+with $q_j$ in that neighborhood, and let $v=q_j$.
+Thus $S\le M$, $j\ge H+1$, $v$ is off $P$ and its neighbors
+on $P$ form a nonempty subset of $\{x_{j-1},x_{j+1}\}$.
+In fact the last visit to $P$ itself is followed by an adjacent
+vertex. Put $b=S-j$.
+
+There is an induced tripod with a spine of length $M$ and an
+additional arm, as follows.
+\begin{itemize}
+\item For just one neighbor $x_i$ take $P$ as spine and start
+the extra arm there, continuing through $v,q_{j+1},\ldots,q_S$.
+\item For two neighbors replace $x_j$ on $P$ by $v$ and take
+$i=j$. Start the extra arm at $v$ and continue through
+$q_{j+1},\ldots,q_S$.
+\end{itemize}
+The spine is still geodesic by height, and the suffix has no
+edge back to $P$. The center is at spine index $i$, $|i-j|\le1$,
+and the shortest arm has length at least
+\begin{equation}\label{eq:arms}
+ \min(j,b)-1.
+\end{equation}
+Group these paths further by $(j,v)$, calling $b(j,v)$ the largest
+$b$ in that class. At most $2D$ vertices $v$ occur for each $j$.
+Write $b_j=\max_v b(j,v)$ for nonempty indices.
+
+\begin{lemma}\label{lem:sum}
+We have $\sum_j b_j=O(R)$, and at most three indices have $b_j>j$.
+\end{lemma}
+\begin{proof}
+Take two nonempty indices $k,j$ with $j\ge k+3$. From a path with
+earlier contact $k$, take $w=q_{k+1}$ and $z=q_k$, and take
+$u$ to be a neighbor of $z$ on $P$. Then $w$ has no neighbor on
+$P$. Build the tripod from a path of contact $j$ with $b=b_j$.
+The vertex $u$ still belongs to its spine, and $w$ has no neighbor
+on the new part since all its heights are at least $j$.
+The distance in the tripod from $u$ to its center is at most
+$j-k+2$. By Lemma~\ref{lem:projection} and \eqref{eq:arms},
+\[
+ \min(j,b_j)<j-k+K+3<j .
+\]
+Thus $b_j\le j-k+K+3$. Within each residue class modulo three
+use the preceding nonempty index $k$ in this inequality, bounding
+the first $b_j$ by $R$. The differences telescope and only the
+first in each residue class can exceed its index.
+\end{proof}
+
+\begin{lemma}\label{lem:normal}
+If $b(j,v)\le j$, all endpoints in the class $(j,v)$ are covered
+by $O(b(j,v)+1)$ balls of bounded radius.
+\end{lemma}
+\begin{proof}
+Choose a representative of maximal suffix length $b=b(j,v)$.
+Its tripod includes the path $F$ from $v$ along this suffix.
+Every other path in the class has the same contact vertex $v$.
+If its endpoint is outside the closed one-neighborhood of $F$,
+let $k$ be the last height in that neighborhood after or at $v$.
+Then $q_k$ is adjacent to a vertex $u$ of $F$ of height at most
+$k+1$, and $q_{k+1}$ has no neighbor on $F$ or on $P$. In particular
+it has no neighbor on the representative tripod. The distance in
+that tripod from $u$ to the center is at most $k-j+2$.
+By \eqref{eq:arms} and Lemma~\ref{lem:projection},
+\[
+ b-1<k-j+2+K,\qquad S-k\le j+b-k\le K+3.
+\]
+Thus the endpoint is within $K+4$ of $F$. Balls centered on $F$
+give the required cover.
+\end{proof}
+
+\subsection{One more choice of a longest path}
+The remaining classes have $b(j,v)>j$, and there are at most $6D$
+of them. In each fix a path of maximal length $j+b(j,v)$.
+We may assume $M\ge j+2$, since $M\ge j+b(j,v)$.
+Choose a new geodesic $P'$ ending with this path's suffix from
+$v$. We arrange also a two-edge walk $u,z,w$ with $u$ on $P'$
+at height $j$ or $j-1$, $w$ on the old path $P$ and $w$ having
+no neighbor on $P'$.
+\begin{itemize}
+\item If $v$ is adjacent to $x_{j+1}$, take the whole chosen
+geodesic for $P'$ and use $v,x_{j+1},x_{j+2}$. The last vertex
+cannot touch the prefix through $v$ by height, or the suffix by
+last contact.
+\item Otherwise take the prefix of $P$ through $x_{j-1}$, then
+$v$ and the chosen suffix. Use $x_{j-1},x_j,x_{j+1}$.
+Here $v$ is not adjacent to $x_{j+1}$, and the same conclusion
+holds. The modified path is geodesic since height increases at
+every step.
+\end{itemize}
+
+For all paths in this class use the same new prefix through $v$
+and their own suffixes. The path $P'$ is longest. Classify again
+by last contacts with $P'$, this time sharing the vertex at height
+$j\ge H$. Every new contact $k$ satisfies $k\ge j+1$. In each
+new tripod $u$ remains on the spine, since any replaced vertex
+is at height $k$. The vertex $w$ has no neighbor on the new
+tripod, since its new part consists of vertices strictly past
+the old last contact with $P$. Hence for a new suffix length $b'$
+we have
+\[
+ \min(k,b')-1< k-j+2+K
+\]
+by Lemma~\ref{lem:projection}. In particular $b'<k$.
+Thus Lemmas~\ref{lem:sum} and \ref{lem:normal} cover the endpoints
+of this entire old class by $O(R)$ bounded balls, including the
+one-neighborhood of $P'$ itself. This second choice of path ends
+the construction.
+
+\begin{proof}[Proof of Theorem~\ref{th:balls}]
+For $R$ large the hypothesis gives an absolute degree bound by
+\cite[Appendix A]{EG}, using $1.30<\sqrt2$. Indeed retain a vertex,
+any fixed number of its neighbors and one distinguishing vertex for
+each pair of those neighbors. After reduction their distinctions
+persist. Choosing that fixed number above the degree bound for norm
+$1.30$ gives a contradiction once the budget fits the test.
+The argument above now applies using Lemma~\ref{lem:projection}.
+The initial one-neighborhood, all classes with $b(j,v)\le j$
+and the bounded number of remaining classes together cost $O(R)$
+vertices. For the global norm bound enlarge the constant for
+small radii by the same degree bound.
+\end{proof}
+
+
+\section{Quadratic local recovery}\label{sec:rate}
+\begin{proof}[Proof of Theorem~\ref{th:recovery}]
+First work with a finite mask. Reduce it by restriction, so its
+norm is unchanged and its local tests do not increase. Put
+$n=\lfloor R/(C+1)\rfloor$ with $C\ge1$ as in
+Theorem~\ref{th:balls}. Increase $R_0$ as needed for the following
+uses at radii bounded below by a fixed positive multiple of $R$.
+All balls of radius $n$ have at most $Cn\le m$ vertices by
+that theorem at radius $n$. Use components separately, treating
+those of diameter less than $n$ directly.
+
+For each vertex $x$ in the remaining components let
+\[
+ a_x(z)=(1-\dist(x,z)/n)_+,\qquad f_x=a_x/\|a_x\|_2 .
+\]
+There is a geodesic of length at least $\lfloor n/2\rfloor$
+from $x$, so $\|a_x\|_2^2\ge n/8$. For adjacent $x,y$ the two
+vectors before normalization differ by at most $1/n$ per coordinate
+on at most $2Cn$ coordinates. Thus $\|f_x-f_y\|_2=O(1/n)$ and
+$1-\langle f_x,f_y\rangle=O(n^{-2})$.
+
+Factor each ball centered at $z$ at cost $L_m(G)$. Use the orthogonal
+sum of these factorizations weighted at $x$ by $f_x(z)$, as in
+\cite[Theorem 8.4]{T}. The squared lengths are at most $L_m(G)$,
+the zeros are preserved, and each edge entry becomes
+$\langle f_x,f_y\rangle$. By the degree bound, the error matrix
+has row Euclidean norms $O(n^{-2})$ and hence Schur norm $O(n^{-2})$
+by factoring against coordinate vectors. This gives the upper
+bound, passing to arbitrary masks by finite restriction.
+Take $R=\lfloor(m-10)/4\rfloor$ at the endpoint.
+
+Arbitrarily long paths have norms tending to $c$, whereas the
+largest path restriction on $m$ rows and columns has norm at most
+\[
+ \frac2{m+1}\cot\frac{\pi}{2(m+1)}
+   =c-\frac{\pi}{3(m+1)^2}+O(m^{-4})
+\]
+by the path formula in \cite[\S8]{EG}. This proves sharpness in
+order.
+\end{proof}
+
+\section{Volume entropy and enumeration}\label{sec:entropy}
+We first give the metric consequences of the ball bound. In a
+connected graph with $|B_j(x)|\le Cj$ for $1\le j\le R$, a ball
+of radius $2k$ is covered by a bounded number of balls of radius
+$k$ whenever $3k\le R$. Take a maximal set of centers at mutual
+distances greater than $k$. Their disjoint balls of radius
+$\lfloor k/2\rfloor$ have at least $k/2$ vertices unless one
+already covers the graph. They lie in a ball of radius $3k$.
+More generally the same argument gives bounded packing at any
+fixed ratio of radii if the needed ball bound is available.
+
+For $s(G)\le\tau+\eps$ take $R=\lfloor\log(1/\eps)/30\rfloor$
+and $k=\lfloor R/3\rfloor$. We have the ball bound at every radius
+through $R$ by Theorem~\ref{th:balls} and the degree bound.
+From a cover by $k$-balls, increasing the covered radius by $k$
+costs at most a constant factor by the preceding paragraph.
+Indeed each old center can be used to cover its $2k$-ball.
+Consequently $|B_L(o)|\le Ck\,C_1^{1+\lceil L/k\rceil}$ for some
+absolute $C_1>1$. This gives $H(\tau+\eps)=O(1/k)$, and counting
+all graphs on at most this many vertices gives the same upper
+bound for the limsup involving $\log\log g_{\tau+\eps}$.
+
+At $s(G)\le\tau$ and diameter $L$ we have $N=|V(G)|\le CL$.
+For clarity we give an exponential enumeration bound for graphs
+with this linear ball estimate. Start with all vertices at level
+zero. At level $j\ge1$ choose a maximal subset of the preceding
+level separated by distances greater than $2^j$, ending with
+one point at or before $\lceil\log_2 L\rceil$. Assign each point
+a parent on the next level within $2^{j+1}$ at the step from
+$j$ to $j+1$. Each parent has boundedly many children by packing.
+At level $j$ record edges between points at distance at most
+$4\cdot 2^j$. Degrees are bounded by packing, and the parents of
+a recorded pair either agree or form a recorded pair.
+
+This describes a code read from the top down. Specify the number
+of children of each parent, ordered for the decoding, then the
+recorded pairs among children of one parent or two recorded
+parents, using boundedly many bits per parent. At the bottom
+flag the actual graph edges among the recorded pairs. Level zero
+has $N$ points and each higher level has $O(N/2^j)$ by disjoint
+balls, up to the stopping level. Thus there are $O(N)$ bits,
+including the number of levels. This gives $g_\tau(L)\le\exp(O(L))$.
+The exponential lower bound already holds at any fixed norm
+bound strictly between $\sigma$ and $\tau$ by \cite[Theorem 1.1]{G}.
+
+Finally, for small $\eps>0$ we can take an even
+$q=O(\log(1/\eps))$ so every bipartite subdivision of a simple
+subcubic graph with edge lengths at least $q$ has norm at most
+$\tau+\eps$. This follows from \cite[Lemma 2.1]{T} by choosing
+$q=2n+2$ with $\tau\sqrt{1+64(6/7)^{2n-2}}\le\tau+\eps$.
+The infinite cubic tree with all edges replaced by paths of
+length $q$ has entropy $(\log2)/q$ and satisfies the norm bound
+by finite restrictions. For the finite count attach any rooted
+unordered binary tree of height at most $\lfloor L/(4q)\rfloor-1$
+to the middle of a diameter path, subdividing its edges and the
+attachment edge to length $q$. As in \cite[\S5]{G} there are at
+least $2(3/2)^{2^{\lfloor L/(4q)\rfloor-2}}$ resulting types for
+large $L$. All branch vertices have the same parity. This proves
+Theorem~\ref{th:entropy}.
+
+\begin{thebibliography}{EG}
+\bibitem{EG} N. Etz and J. Gray, \emph{Row degree and the set of norms
+of idempotent Schur multipliers}, version 1.0,
+\href{https://doi.org/10.5281/zenodo.25303561}{doi:10.5281/zenodo.25303561}.
+\bibitem{A} \emph{Two more edges and the second accumulation point
+of Schur idempotent norms},
+\href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/accumulation.pdf}{research note in this directory}.
+\bibitem{T} \emph{The tripod threshold for Schur idempotent norms},
+\href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/tripod.tex}{research note in this directory}.
+\bibitem{G} \emph{Counting reduced Schur idempotents by diameter at the first perfect point},
+\href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/growth.tex}{research note in this directory}.
+\end{thebibliography}
+\end{document}

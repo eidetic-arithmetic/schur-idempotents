@@ -1,0 +1,378 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\ep}{\epsilon}
+\newcommand{\NN}{\mathcal N}
+\title[Intervals start at the first perfect Schur norm]{Intervals of Schur idempotent norms start\\
+at the first perfect point}
+\date{Research draft. Not independently reviewed or Lean-verified.}
+\begin{document}
+\begin{abstract}
+The least element of the perfect kernel of the Schur idempotent
+norm spectrum is the left endpoint of a nondegenerate interval.
+For every sufficiently large odd $q$ the entire interval from
+the one-leaf norm to the norm of a leaf every $q$ sites occurs
+on connected double rays with leaves at odd gaps at least $q$.
+The proof compares two ways to continue an arbitrary finite
+pattern. Moving the last leaf two sites farther away and adding
+one more at distance $q$ strictly increases the norm.
+\end{abstract}
+\maketitle
+
+\section{The onset of intervals}
+Let $\NN$ be the set of finite norms of Schur multiplication by
+zero--one masks on operators between complex coordinate Hilbert
+spaces. For $S\subseteq\Z$ let $P(S)$ be the double ray with one
+leaf attached at each site of $S$. Write $f(S)$ for the Schur
+multiplier norm of its biadjacency matrix. Put
+\[
+    Y=P(\{0\}),\qquad \sigma=f(\{0\}),\qquad T_q=f(q\Z).
+\]
+Call the sites of $S$ marks. By \cite{C} the number $\sigma$
+is the first point of the perfect kernel of $\NN$. We have
+$1.27470512367<\sigma<1.27470512368$ by \cite{N}.
+
+\begin{theorem}\label{th:main}
+For every sufficiently large odd $q$,
+\[
+ \big\{f(S):\min S=0,\ \text{successive gaps in }S
+              \text{ are odd and at least }q\big\}=[\sigma,T_q].
+\]
+In particular $T_q>\sigma$. All realizations are connected trees
+of pathwidth one and maximum degree three. One can require the
+row and column degrees both to be at most three.
+\end{theorem}
+
+\begin{cor}\label{cor:onset}
+The infimum $a_*$ of left endpoints of nondegenerate intervals
+in $\NN$ is attained and $a_*=\sigma$. This remains true in the
+spectrum restricted to connected trees of maximum degree three
+and pathwidth one.
+\end{cor}
+\begin{proof}
+Every nondegenerate interval contains closed nondegenerate
+subintervals with left endpoints arbitrarily close to its
+own. These are perfect sets, giving the lower bound by
+\cite[Theorem 1.1]{C}. Theorem~\ref{th:main} gives attainment.
+\end{proof}
+
+For odd $q$ the quantities $T_q$ are strictly decreasing to
+$\sigma$, and bound the norm of any pattern of minimum spacing
+at least $q$, by \cite[Theorem 1.1]{F}. The central step is to
+fill each band $[T_{q+2},T_q]$ for all sufficiently large odd
+$q$. The starting index in this argument is not explicit.
+The independent spacing-seven and spacing-nine certificates
+\cite{E,I} give numerical intervals farther up the spectrum.
+
+\subsection{Inputs and normalization}
+Write $q=2n+1$, $\ep=n\bmod2$. Use the constants
+\[
+   0.8888315309\le r\le0.8888315316,\qquad
+   \rho=r^2,\qquad \omega=(r+r^{-1})/2<1.007
+\]
+and the positive interaction functions $\JJ_\ep(a,b)$ for
+$a,b>0$ of \cite{O}, with $J_\ep=\JJ_\ep(1,1)>0$.
+The particular consequences we use are
+\begin{align}
+ T_q-\sigma&=r^n J_\ep+o(r^n),&
+ \liminf_{q\to\infty,\ q\ {\rm odd}}
+             \frac{T_{q+2}-\sigma}{T_q-\sigma}&\ge r/\omega>0.88,
+                                              \label{eq:period}\\
+ \JJ_\ep(\rho a,b/\rho)&=\JJ_\ep(a,b),&
+ \JJ_\ep(a,b)&\le \omega J_\ep\sqrt{ab}. \label{eq:scaling}
+\end{align}
+Each $\JJ_\ep$ is homogeneous of degree one.
+
+For summable nonnegative vertex masses $u$ on a tree of
+symmetric adjacency $A$, set
+\[
+     M(u)=\sum_v u_v,\qquad
+     E(u)=\Tr|D_{\sqrt u} A D_{\sqrt u}|,\qquad
+     \Phi(u)=E(u)-\sigma M(u).
+\]
+The Schur norm is the supremum of $E/M$ over nonzero such
+masses by trace duality \cite{C}. Let $p$ be the maximizing
+probability on $Y$. On the spine,
+\begin{equation}\label{eq:p}
+      p_i=A_*r^{|i|}d_i(1+o(1)),\qquad d_{2j}=\omega,\quad
+                           d_{2j+1}=1,\quad A_*>0
+\end{equation}
+by \cite{P}. We use estimates in units of the mass at the mark
+being changed. Its fraction of the total can be arbitrarily
+small, so an asymptotic formula for the norm alone would not
+give the comparison below.
+
+\section{A local translation}\label{sec:translate}
+A cut on the left arm at distance $h$ from a mark retains the
+site at $-h$ on the side of the mark. Use the term core for
+the part on this side, including the mark, its leaf and its
+entire bare right arm. The exterior is joined by one spine
+edge to the cut site.
+
+\begin{lemma}\label{lem:translate}
+Let $h=n-R$ with $R$ a fixed nonnegative integer. Take the
+core from $Y$ with masses $p$, joined to any exterior whose
+first mass is at most $C_R r^n$. Keep the exterior and cut
+site fixed in position, and use instead the core with mark
+shifted two sites to the right, arm length $h+2$ on the left
+and masses $p/\rho$ in the new coordinates.
+Then the change in $\Phi$ is $o(r^n)$, uniformly in the
+exterior. The change in total mass is $\rho^{-1}-1+o(1)$.
+\end{lemma}
+
+\begin{proof}
+Use either fixed parity of $n$. In units of $r^n$ the profiles
+about the two cuts agree in the limit, since for each fixed
+integer $j$,
+\[
+     \frac{p_{h+j}}{r^n},\qquad
+     \frac{p_{h+2+j}}{\rho r^n}
+        \quad\longrightarrow\quad A_*r^{j-R}d_{\ep-R+j}.
+\]
+The two deleted bare continuations converge to the same
+profile in $\ell^1$ in these units by geometric domination.
+The outgoing messages at frequency $r^n t$ from the two
+cores also have the same limit for each $t>0$, by the
+comparison in \cite[Lemma 4.1]{O}. Explicitly, at an odd
+arm site one may start the leftward recursion with mass
+divided by frequency at a multiplicative cost bounded above
+and below. The resulting log error at the cut decays
+exponentially in the intervening length by \cite[Eq.~(6)]{O}.
+For a fixed number of intervening steps the limits of the
+masses agree.
+
+For either isolated full copy, $\Phi=0$. Subtract the deleted
+bare tail and its joining integral by \cite[Eq.~(5)]{O}.
+This shows that the $\Phi$ values of the two separate cores
+differ by $o(r^n)$: the scaled tail functionals converge,
+and their joining integrals after scaling have the same limit
+by dominated convergence. For joining the unchanged exterior,
+write $L,L'$ for the outgoing messages and $N$ for the
+exterior message at $r^n t$. Then
+\[
+     0\le N\le C_R/t,\qquad
+   \left|\log(1+LN)-\log(1+L'N)\right|\longrightarrow0
+\]
+uniformly in the exterior for fixed $t$. All these log terms
+are bounded by $\log(1+C'_R/t^2)$, integrable on the positive
+half-line. The substitution of frequency $r^n t$ therefore
+gives the required $o(r^n)$ in the original units.
+Finally the deleted tails have mass $O_R(r^n)$, proving the
+mass assertion.
+\end{proof}
+
+
+\section{Two later leaves beat one earlier leaf}\label{sec:two}
+\begin{theorem}\label{th:replace}
+For all sufficiently large odd $q$, let
+$W\subseteq(-\infty,-q]\cap\Z$ be finite, possibly empty,
+such that $W\cup\{0\}$ has odd successive gaps at least $q$.
+Then
+\begin{equation}\label{eq:replace}
+           f(W\cup\{2,2+q\})> f(W\cup\{0\}).
+\end{equation}
+The lower cutoff on $q$ is independent of $W$.
+\end{theorem}
+
+\begin{proof}
+The numerical slack in this construction is
+\begin{equation}\label{eq:slack}
+          \rho^2-(\rho^{-1}-1+\rho^5)>0.04 .
+\end{equation}
+Indeed $0.7900<\rho<0.7901$. To explain this choice, the
+translation in Lemma~\ref{lem:translate} requires amplitude
+$\rho^{-1}$ at the shifted mark. Give the second new mark
+amplitude $\rho^5$. By three applications of
+\eqref{eq:scaling} the two arguments of the resulting
+interaction become equal:
+\[
+                \JJ_\ep(\rho^{-1},\rho^5)
+                    =\JJ_\ep(\rho^2,\rho^2)=\rho^2 J_\ep.
+\]
+The cost in extra mass, to leading order, is
+$\rho^{-1}-1+\rho^5$. Thus \eqref{eq:slack} pays for
+the move and the new mark even at the top of the band.
+
+Here are the estimates uniform in the prefix. Put
+$T=f(W\cup\{0\})$ and take maximizing masses $u$, normalizing
+them so the mass at the origin is $p_0$. This is possible
+by \cite[Theorem 1.1]{A}. Then $E(u)-TM(u)=0$.
+The same theorem gives comparability at the leaf, bounded
+neighbor masses and
+\[
+              \sum_{s=1}^n\frac{(u_{-s}-p_s)^2}{p_s}\le C r^n,
+                         \qquad u_{-n-1}\le C r^n,
+\]
+using also the neighbor estimate of \cite[Lemma 2.1]{A}.
+
+Apply \cite[Lemma 3.1]{O} cutting the left arm only.
+For a fixed sufficiently large integer $L$ there is a cut
+at $h=n-R$, $L\le R\le2L$, such that replacing the core by
+$p$ there loses at most
+\[
+                   (C/\sqrt L+o_L(1))r^n
+\]
+in $\Phi$, where $C$ is independent of $W,L$ and $o_L(1)$
+tends to zero uniformly in $W$ for fixed $L$.
+The mass of this core changes by $o_L(1)$: it was $1+o_L(1)$
+by the squared error estimate in \cite{A}, Cauchy--Schwarz,
+and the bare-tail estimate there. The exterior's first
+mass is at most $C_L r^n$. Apply Lemma~\ref{lem:translate}
+to move the mark to $2$. Since the choices of $R$ are
+finite for fixed $L$, this changes $\Phi$ by $o_L(r^n)$
+and adds $\rho^{-1}-1+o_L(1)$ to the mass.
+
+Finally take an independent copy of $Y$ with weights
+$\rho^5 p$. This adds zero to $\Phi$. Join it at gap $q$
+to the shifted mark, using \cite[Lemma 4.1 and Eq.~(12)]{O}.
+For any fixed $\delta>0$ choose a finite intervening string
+and fixed cut offsets for each of the two parities to achieve
+a limiting gain within $\delta$ of the supremum.
+The actual gain is at least
+\[
+                   r^n(\rho^2 J_\ep-\delta-o(1)).
+\]
+This is uniform in $W$ because the left continuation of
+the shifted mark has bounded first mass. The right arm of
+that mark still has exactly the required profile before joining.
+The join alters only tails of mass $O(r^n)$ and inserts
+mass $O(r^n)$, with constants allowed to depend on $\delta$.
+
+Write $u'$ for the resulting weights on the pattern on the
+left of \eqref{eq:replace}. Since $0\le T-\sigma\le T_q-\sigma$,
+subtract $(T-\sigma)(M(u')-M(u))$ from the total change
+in $\Phi$ and use \eqref{eq:period}. This gives
+\[
+ \frac{E(u')-TM(u')}{r^n}\ge
+    J_\ep\big(\rho^2-(\rho^{-1}-1+\rho^5)\big)
+                 -\delta-C/\sqrt L-o_{L,\delta}(1).
+\]
+Choose $\delta$ small and $L$ large using $\min(J_0,J_1)>0$,
+then $n$ large. The right side is positive uniformly.
+This proves \eqref{eq:replace}.
+\end{proof}
+
+
+\section{Overlap of the bands}\label{sec:overlap}
+We give the last-run bound needed in the greedy argument.
+Take a piece of the spine consisting of two marks separated
+by $q$, together with $(q+1)/2$ bare sites on their left
+and $d$ bare sites on their right. Let $D_{q,2,d}$ be
+the norm of the periodic repetition of this piece followed
+by its reverse.
+
+\begin{lemma}\label{lem:terminal}
+For every sufficiently large odd $q$ there is an integer
+$d\ge0$ such that $D_{q,2,d}<T_{q+2}$.
+\end{lemma}
+
+\begin{proof}
+The periodic sequence consists of clusters of four marks
+with gaps $q,q+2,q$, and gap $2d+1$ between clusters.
+Let $B_q$ be the norm of just one cluster on the double ray.
+For fixed $q$, $D_{q,2,d}\to B_q$ as $d\to\infty$. Indeed
+restriction gives the lower bound. For each fixed $N$ all
+windows of $N$ consecutive layers meet at most one cluster
+for $d$ sufficiently large, putting each leaf one layer
+after its attachment site. The window estimate of
+\cite[\S1]{G} gives the upper bound $B_q\sec(\pi/(N+1))$.
+Send $N$ to infinity.
+
+By \cite[Theorem 1.1]{O} and \eqref{eq:scaling},
+\[
+ B_q-\sigma\le r^n J_\ep \omega
+        \max_{\substack{y_i\ge0\\\sum_{i=1}^4y_i^2=1}}
+          (y_1y_2+r y_2y_3+y_3y_4)+o(r^n).
+\]
+The maximum is $(r+\sqrt{r^2+4})/4$, half the largest
+eigenvalue of the path with edge weights $1,r,1$.
+For example the positive eigenvector has the form $(a,b,b,a)$
+and its eigenvalue solves $\lambda^2-r\lambda-1=0$.
+Hence
+\[
+ \limsup_{q\to\infty,\ q\ {\rm odd}}
+       \frac{B_q-\sigma}{T_q-\sigma}
+             \le\omega\,\frac{r+\sqrt{r^2+4}}{4}<0.78.
+\]
+By \eqref{eq:period}, $B_q<T_{q+2}$ for every sufficiently
+large odd $q$. The convergence for fixed $q$ proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Take $q$ odd large enough that Theorem~\ref{th:replace} and
+Lemma~\ref{lem:terminal} apply at $q$ and every subsequent
+odd spacing. We spell out the greedy argument of
+\cite[Theorem 1.2]{G} with terminal reflection from
+\cite[Lemma 3.1]{E}.
+
+For $T_{q+2}<t<T_q$ start with the mark at zero. At each
+step choose the smallest odd gap at least $q$ that keeps the
+norm of the marked double ray at most $t$. Stop on equality.
+A choice exists at each strict stage since adding a mark
+arbitrarily far out gives norms tending to the previous value.
+Indeed a fixed window eventually sees only one of the two
+parts, and the earlier norm is at least $\sigma$. Use the
+same window estimate as above.
+
+Suppose this gives an infinite pattern $S$. Finite restriction
+gives $f(S)\le t$. There must be infinitely many gaps larger
+than $q$, since an eventual progression of step $q$ has norm
+at least $T_q$ by finite restriction. At each enlarged gap,
+the site two places before its right endpoint was rejected.
+The gap following that endpoint cannot be $q$. Otherwise
+Theorem~\ref{th:replace}, translated so the rejected site
+is zero, puts the norm of the rejected trial strictly below
+the norm already accepted with that pair of later marks.
+It follows inductively that from the first enlargement on,
+all gaps are at least $q+2$.
+
+If $f(S)<t$, choose $N$ so large that
+\[
+        \max\{f(S),T_{q+2},D_{q,2,d}\}\sec(\pi/(N+1))<t
+\]
+using Lemma~\ref{lem:terminal}. Consider the rejected trial
+two places before the end of a sufficiently late enlarged
+gap. Each window of $N$ consecutive layers either misses
+the new trial leaf or sees only the late part. In the
+first case its norm is at most $f(S)$. In the second all
+successive gaps are at least $q+2$ except for a possible
+terminal gap $q$. Surround each single mark by $(q+1)/2$
+bare sites on either side, using instead the piece defining
+$D_{q,2,d}$ for a terminal pair with gap $q$. These pieces
+are disjoint and the last one has unlimited bare space to
+its right. Fill remaining sites with single bare vertices.
+By periodic reflection \cite[Theorem 3.1]{F} this late
+pattern has norm at most $\max(T_{q+2},D_{q,2,d})$, since
+the reflected singleton has spacing $q+2$. This bounds the
+window by restriction. The window estimate contradicts
+rejection, so $f(S)=t$.
+
+At $T_q,T_{q+2}$ use the nonnegative half of the corresponding
+periodic progression, which contains every finite pattern of
+the full progression up to translation. The consecutive bands
+for $q,q+2,q+4,\ldots$ thus fill $(\sigma,T_q]$. The single
+mark gives $\sigma$, and the opposite inclusion follows by
+restriction and \cite[Theorem 1.1]{F}. A path decomposition
+uses consecutive spine pairs with a bag for each pendant edge
+inserted at the corresponding site, giving pathwidth one.
+\end{proof}
+
+\begin{thebibliography}{P}
+\bibitem{A} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/arms.tex}{Relative estimates at every leaf of a sparsely marked double ray}.
+\bibitem{C} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/comb.tex}{The first perfect point of the Schur idempotent norm spectrum}.
+\bibitem{E} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/extension7.tex}{A connected Schur norm interval between two periodic patterns}.
+\bibitem{F} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/reflection.tex}{A local variational formula for Schur norms on trees and a sharp spacing theorem for pendant vertices}.
+\bibitem{G} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/greedy.tex}{A greedy criterion for Schur norm intervals on a path with leaves}.
+\bibitem{I} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/interval9.tex}{A Schur norm interval for leaves at spacing at least nine}.
+\bibitem{N} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/rays.tex}{The first twenty-four accumulation points of the Schur idempotent norm spectrum}.
+\bibitem{O} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/odd.tex}{A nearest-neighbor formula for Schur norms at sparse odd spacings}.
+\bibitem{P} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/ratios.tex}{An exact decay equation for the optimizing weights at the first perfect Schur norm}.
+\end{thebibliography}
+\end{document}

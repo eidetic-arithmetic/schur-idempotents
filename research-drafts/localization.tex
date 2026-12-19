@@ -1,0 +1,446 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\meas}{\,d\nu}
+\title[Localization of an optimal Gram]{Localization of an optimal Gram at\\
+the first perfect Schur norm}
+\date{Research draft. Not independently reviewed or Lean-verified.}
+\begin{document}
+\begin{abstract}
+On the double ray with a leaf the optimal Gram on the side
+containing the attachment site is a localized perturbation
+of an explicit invertible Laurent matrix. The estimate includes
+the interaction between opposite arms. We also compute the
+inverse acting on an edge and prove cancellation identities
+with two exponential weights. These allow one to treat widely
+separated leaves on the same side.
+\end{abstract}
+\maketitle
+
+\section{The result}
+Let $Y$ be the double ray $\Z$ with a single leaf at zero.
+Its Schur multiplier norm on operators between coordinate Hilbert
+spaces is $\sigma$, the least point of the perfect kernel of the
+Schur idempotent norm spectrum \cite{C}. Write
+\[
+ r\in[0.8888315309,0.8888315316],\quad
+ \rho=r^2,\qquad \gamma=37/40,\quad \eta=0.86,
+\]
+where $r$ is determined by
+\[
+ P=\sum_{j\ge0}\frac{\rho^j(1+\rho^{2j+1})}{(1-\rho^{2j+1})^2},
+ \qquad \sigma=\frac{\sqrt{2(1+\rho)}}{(1-\rho)\sqrt P}.
+\]
+This is the unique solution in the indicated interval \cite{G}.
+In particular $\rho<\gamma^2<\eta<r$.
+
+Use columns for the even spine sites, indexing site $2i$ by
+$i$. The rows as vectors on the column space are
+$h_j=e_j+e_{j+1}$ for $j\in\Z$ and $e_0$ for the leaf.
+Let $X$ be the column Gram of any real Hilbert factorization
+of cost $\sigma$, so the squared lengths on both sides are
+at most $\sigma$. For $i,j\in\Z$ put
+\[
+       u=\min(|i|,|j|),\qquad v=\max(|i|,|j|),\qquad
+       c_0=\sqrt{2/(1+\rho)}.
+\]
+Use $C$ for finite positive absolute constants, allowed to vary.
+
+\begin{theorem}\label{th:main}
+The matrix $X$ is unique and is a bounded positive operator
+with bounded inverse on $\ell^2(\Z)$. It satisfies
+\[
+ X_{jj}=\sigma,\qquad
+ \langle h_j,X^{-1}h_j\rangle=\sigma,\qquad
+ (X^{-1})_{00}=\sigma .
+\]
+There is a positive invertible Laurent matrix $B_{ij}=B_{i-j}$ with
+\[
+ B_k=\frac{c_0(-1)^k}{\sqrt P}
+       \left(\frac1{1-\rho^{2k+1}}-\frac1{1-\rho^{2k-1}}\right).
+\]
+For all $i,j$,
+\begin{align}
+ |X_{ij}-B_{ij}|&\le C\eta^u\rho^{2(v-u)},\label{eq:X}\\
+ |(X^{-1})_{ij}-(B^{-1})_{ij}|&\le C\eta^u\rho^{v-u}.\label{eq:Y}
+\end{align}
+\end{theorem}
+
+The absolute values in the definitions of $u,v$ matter. A
+pair on opposite arms can interact at distance $2v$ through
+the symmetric and antisymmetric parts of the problem.
+
+\begin{theorem}\label{th:cancel}
+We have $B_0=\sigma$ and $|(B^{-1})_{ij}|\le C\rho^{|i-j|}$.
+Write $b=B^{-1}h_0$. For $d\ge0$,
+\[
+ b_{-d}=b_{d+1}
+     =\frac{(-1)^d\rho^d}{c_0\sqrt P(1-\rho^{2d+1})},
+ \qquad b_0+b_1=\sigma .
+\]
+For all distinct $a,b'$ in $\Z$,
+\begin{equation}\label{eq:cancellation}
+              \sum_{j\in\Z}\rho^{\pm j} b_{a-j}b_{b'-j}=0
+\end{equation}
+for each choice of sign.
+\end{theorem}
+
+\section{A faster ratio estimate}\label{sec:ratio}
+For the remainder of this section use the indexing of \cite{P}.
+The leaf is $0$, the origin $1$, and distance $i-1$ on the
+two arms has index $i\ge2$. Let $p$ be the positive maximizing
+probability constructed there for the symmetric trace formula
+$\Tr|D_{\sqrt p} A D_{\sqrt p}|=\sigma$, with $A$ symmetric
+adjacency. We allow common rescaling. Reflection splits the
+weighted operator into two paths starting at $0$ and $2$,
+respectively, with the edge between $1$ and $2$ on the first
+path multiplied by $\sqrt2$.
+
+\begin{lemma}\label{lem:faster}
+On this indexing
+\[
+ \frac{p_{i+1}}{p_i}=
+ \begin{cases}
+  (1+\rho)/2+O(\gamma^i)&i\ \text{even},\\
+  2\rho/(1+\rho)+O(\gamma^i)&i\ \text{odd}.
+ \end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+We strengthen the exponent of \cite[Theorem 1.1]{P} using only
+a test at infinity. Take $p_1=1$ and use the logarithmic ratios
+$\xi_i=\log(p_{i+1}/p_i)$ for $i>0$, $\xi_0=\log p_0$.
+Join the reference $\xi(r)$ of \cite[\S3]{P} to the solution
+by a straight segment with velocity $z$. Beyond $160$ the
+reference has exactly the two ratios in the lemma. Throughout
+the segment all ratios converge uniformly at infinity to
+the indicated two-periodic limits. This follows from the
+original theorem with exponent $200/201$.
+
+We recall the quantities needed for the proof. With $E$ the
+trace functional, $d_0=d_1=1$ and $d_i=2$ thereafter, set
+\[
+ f_j=p_{j+1}^{-1}\sum_{i>j}p_i
+          \big(\partial E/\partial p_i-\sigma d_i\big)
+                         \quad(j\ge1).
+\]
+Use the symmetric matrix $K$ of mixed derivatives across two
+cuts defined in \cite[Lemma 2.1]{P}. With $s_0=-1$ and all
+other $s_k=1$, \cite[Lemma 2.2]{P} gives
+\begin{equation}\label{eq:der}
+ p_{j+1}\dot f_j=-\sum_{k\ge0}s_k K_{jk}z_k+
+                    \sum_{k>j}p_{k+1} f_k z_k .
+\end{equation}
+We claim that uniformly along the segment, for all sufficiently
+large $j$,
+\begin{equation}\label{eq:margin}
+ K_{jj}-\sum_{k\ne j}\gamma^{-\max(j-k,0)}|K_{jk}|>0.06p_j .
+\end{equation}
+
+Here are the improved history bounds for verifying the claim.
+For $t>0$ put $x_i=t/p_i$. With $a_i$ the squared edge
+coefficient, the left and right messages are
+\[
+ L_i=(x_i+a_{i-1} L_{i-1})^{-1},\qquad
+ R_i=(x_i+a_i R_{i+1})^{-1}.
+\]
+As before $\kappa_i=1-x_iL_i$ and $\kappa_i'=1-x_i R_i$.
+For even $i$ sufficiently large, uniformly in $t$ and the segment,
+\[
+                     \kappa_i\le0.8 .
+\]
+Indeed $x_iL_i\ge2/25$ by \cite[\S4]{P}. Its reciprocal on
+these even indices is at most $1+(p_i/p_{i-2})/(x_{i-2}L_{i-2})$
+by two steps of the recursion. Since $p_i/p_{i-2}\to\rho<0.8$,
+the limiting upper bound is $1/(1-\rho)<5$.
+Write $v_i,w_i$ for the negative logarithmic derivatives
+of $L_i,R_i$ with respect to $t$, both bounded in modulus by one.
+The sums used to bound the off-diagonal entries are
+\[
+ U_i=|v_i|+\gamma^{-1}\kappa_i U_{i-1},\qquad
+ V_i=|w_i|+\kappa_i' V_{i+1}.
+\]
+They start from zero beyond a finite path, followed by limits
+on the right. The preceding estimate gives $U_i\le48$ for
+all sufficiently large $i$ on either path since
+$(1+1/\gamma)/(1-0.8/\gamma^2)<48$. The contribution
+of any fixed initial segment tends to zero uniformly.
+
+
+By the two cut formulas of \cite[Lemma 2.1]{P}, the left
+side of \eqref{eq:margin} divided by $p_j$ is bounded below
+by the sum over the two paths of
+\[
+ \frac1{p_j}\int_0^\infty\!\frac{L_jR_{j+1}}{(1+L_jR_{j+1})^2}
+ \left(v_jw_{j+1}-\gamma^{-1}\kappa_j U_{j-1}|w_{j+1}|
+             -\kappa'_{j+1}V_{j+2}|v_j|\right)\frac{2\,dt}{\pi}.
+\]
+Run \texttt{python3 localization.py} for the exact check,
+using the integrator in \texttt{ratios.py}. Use 330 sites
+starting sufficiently far out at an even index, with offsets
+starting at zero. Normalize the mass at offset $158$ to one,
+test offsets $158,159$, and use the two limiting ratios over
+the rational bracket for $r$, enlarged by $10^{-8}$ in both
+directions. This covers both paths for all sufficiently late cuts.
+Use $x_0L_0\in[2/25,1]$ in offset notation, $|v_0|\le1$
+and $U_0\le48$. As in \cite[\S4]{P} begin at $10^{-5}$ and
+advance by $1/100$ of the frequency rounded down in units of
+$10^{-38}$ through $512$. The last mass is less than a fifth
+of the starting frequency. The sum of the lower integral bounds
+over the two paths exceeds $0.08$ at each parity.
+The omitted high tail is nonnegative by the same estimates
+as there, now using $U_i\le48$ and $\gamma=37/40$.
+At the low end, with $y=t/p_j$, the absolute contribution
+is at most
+\[
+       \frac1\pi\int_0^{10^{-4}}
+             \left(56+\frac{\log(14/y)}{\log(1/0.91)}\right)dy
+         <0.01 .
+\]
+This proves \eqref{eq:margin}.
+
+At the reference, $f_j=O(\gamma^j)$. Indeed on the geometric
+tail compare to any longer geometric left history starting
+at an even index as in \cite[\S5]{P}. The derivatives in
+$\log L_{i-1}$ of $\log L_i$ have modulus $\kappa_i$.
+The initial difference of logarithms at site $162$ is bounded
+by three. In the comparisons the bound $\kappa_i\le0.8$ holds
+at all sufficiently large even indices by the same recursion,
+including intermediate histories. Thus the effect on the
+normalized diagonal integrals at $i$ is $O((\sqrt{0.8})^i)$
+by multiplicative comparison. This is also a bound on the
+error of each marginal derivative by \cite[Theorem 1.1]{G}.
+Summing the tail gives the claim since $\sqrt{0.8}<\gamma$.
+
+Moreover $f_j=o(1)$ uniformly on the segment. To see this in
+\eqref{eq:der}, $z_k\to0$, the $f_k$ are uniformly bounded
+by \cite[\S3]{P}, and the absolute row sums of $K$ divided
+by $p_j$ are bounded there as well. The normalized terms for
+any fixed $k$ tend to zero by \eqref{eq:margin}, so
+$\dot f_j=o(1)$. Integrate from the reference.
+
+Finally fix an integer $N$ and put $e_j=\gamma^{\min(j,N)}$.
+The maximum of $|z_j|/e_j$ exists since $z_j\to0$. If attained
+at a sufficiently large $j$, the first sum on the right in
+\eqref{eq:der}, with its minus sign, has sign opposite to $z_j$
+and magnitude at least $0.06p_j|z_j|$ by \eqref{eq:margin}.
+Here we may suppose $z_j\ne0$. The second has magnitude at
+most $0.01p_j|z_j|$ by uniform smallness and $p_{i+1}/p_i\le0.91$
+on the tail. Integrate to the solution, where $f_j=0$.
+It follows that $|z_j|\le C\gamma^j$. Thus the maximum is
+bounded independently of $N$, including if attained in the
+fixed initial segment. Let $N$ tend to infinity.
+\end{proof}
+
+
+\section{Resolvent estimates on the two paths}\label{sec:res}
+Keep the path indexing just used, and denote $2i$ on a folded
+path by $C_i$ and $2i+1$ by $R_i$, as in \cite{G}. Thus $R_i$
+represents an original column at spine distance $2i$.
+The symmetric path starts at $C_0$, the antisymmetric path at
+$C_1$. With $D=D_{\sqrt p}$ and $H=DAD$ on a path the matrix
+we want on its $R$ sites is the restriction of $D^{-1}|H|D^{-1}$,
+understood entrywise.
+
+\begin{lemma}\label{lem:path}
+For either folded path, its entries on $R_i,R_j$ with
+$1\le i\le j$ differ from $B_{i-j}$ by at most
+$C\eta^i\rho^{2(j-i)}$. On the symmetric path the entries
+at $R_0,R_j$ have modulus at most $C\rho^{2j}$.
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{lem:faster} and summation of logarithms show that
+for some $a>0$ we may use the comparison masses
+\[
+ p^0(C_i)=a\rho^i,\qquad
+ p^0(R_i)=a(1+\rho)\rho^i/2
+\]
+with $\log(p/p^0)=O(\eta^i)$ at both sites.
+For the model use ordinary edges and an arbitrary finite
+extension to the left starting at $C_{-N}$.
+Superscript zero denotes this comparison.
+
+All message errors $\log(L/L^0)$ and $\log(R/R^0)$ at
+$C_i,R_i$ are $O(\eta^i)$ for $i\ge1$, uniformly in $t,N$.
+Indeed the right recursion costs at most the sum of the
+absolute log mass errors from the site to infinity, by
+logarithmic differentiation, or by comparing finite truncations.
+At $C_1$ the left logarithmic error is bounded by the lower
+bound on $xL$ on both paths and the bounded mass ratio there.
+At later sites propagate along a segment of logarithmic masses
+and initial left messages. Errors in a local log mass enter
+with coefficient at most one and those in the incoming
+log message with coefficient of modulus $\kappa$.
+The two-step argument of Lemma~\ref{lem:faster} gives a
+factor at most $0.8$ per pair after a fixed distance,
+uniform on this segment since the initial $xL$ is bounded
+below. Summation proves the estimate since $0.8<\eta$.
+
+For a path write
+\[
+ W=D(t+\mathrm iH)^{-1}D,\qquad
+ W_{kk}=(x_k+a_{k-1}L_{k-1}+a_kR_{k+1})^{-1}.
+\]
+These formulas follow by elimination on finite paths and then
+truncation. For $j>i$ the entry $W_{R_i,R_j}$ is
+\begin{equation}\label{eq:prod}
+ (-1)^{j-i} W_{R_j,R_j}
+  \prod_{k=i}^{j-1}\sqrt{a_{2k+1}a_{2k+2}}\,
+                     L_{2k+1}L_{2k+2}.
+\end{equation}
+Elimination of sites to the left of a given site multiplies
+the next entry by $-\mathrm i\sqrt{a_k}L_k$ in recovering
+entry $k$, which proves the product. On ordinary pairs the
+factor equals $\kappa_{2k+2}$.
+These factors obey the uniform upper bound
+\[
+                     \kappa_{2k+2}\le \rho+C\eta^k .
+\]
+Indeed if $d_k=1/(x_{2k}L_{2k})$ then
+$d_{k+1}\le1+(\rho+O(\eta^k))d_k$. Since $d_k$ is bounded,
+iteration gives $d_k\le1/(1-\rho)+C\eta^k$.
+For the model the bound holds with no error, by starting at
+$d_{-N}=1$. The first exceptional factor at $k=0$ in the
+symmetric path is bounded by an absolute constant.
+
+Now $W_{R_j,R_j}\le p(R_j)/t$, and even the last factor
+in \eqref{eq:prod} is at most $C p(R_j)^2/t^2$ by $L_k\le1/x_k$.
+It follows by summability of the factor errors that
+\[
+ \frac{t|W_{R_i,R_j}|}{p(R_i)p(R_j)}
+ \le \frac{C\rho^{j-i}}{p(R_i)}
+                 \min(1,p(R_j)^2/t^2).
+\]
+This integrates against $2\,dt/\pi$ to at most
+$C\rho^{2(j-i)}$. The integral with a minus sign and without
+absolute values gives precisely the off-diagonal entry in
+the lemma, by
+$H^2/(t^2+H^2)=I-t\operatorname{Re}(t+\mathrm i H)^{-1}$,
+where the real part here is entrywise.
+For $i\ge1$ the ratio of the corresponding nonzero integrands
+on the actual and model paths has logarithm $O(\eta^i)$
+by the message estimates and \eqref{eq:prod}. This proves
+the desired error relative to the model. For a diagonal
+entry use the positive integrand
+\[
+          \frac{1}{p_k}\,\frac{Z_k}{x_k+Z_k},\qquad
+          Z_k=a_{k-1}L_{k-1}+a_kR_{k+1}.
+\]
+The same comparison applies at $k=2i+1$, $i\ge1$. At $R_0$
+finiteness suffices.
+
+As $N\to\infty$ the model entries converge to those obtained
+from the polar factor in \cite[Theorem 2.1]{G}. Indeed the
+strong resolvent convergence in that proof gives convergence
+of all entries in the integral, dominated by Cauchy--Schwarz
+from the diagonal bounds $\min(1,\|He_k\|^2/t^2)$ before
+mass division. In the notation there the $R$ block after
+division has entries $c_0r^{j-i}y_{i-j}$,
+which equal $B_{i-j}$. This proves the lemma.
+\end{proof}
+
+\section{The limiting matrix and its inverse}\label{sec:limit}
+\begin{proof}[Proof of Theorem~\ref{th:cancel}]
+The displayed formula for $B$ gives $B_0=\sigma$ and
+$|B_k|\le C\rho^{2|k|}$. For $k>0$ the absolute values
+telescope, giving
+$B_0-2\sum_{k>0}|B_k|=c_0/\sqrt P>0$. Hence $B$ is
+positive invertible.
+Use $S$ for the shift $Se_j=e_{j+1}$ and write $U(z)=\sum u_j z^j$
+for the real Laurent coefficients of \cite[Theorem 2.1]{G},
+\[
+                   u_j=\frac{(-1)^j r^j}{\sqrt P(1-r^{4j+2})}.
+\]
+On $\rho<|z|<1$ we have
+\[
+ \sum_k B_k z^k=c_0 U(z/r)(1+z),\qquad
+                   U(z/r)U(r/z)=1.
+\]
+The first identity follows from the formula for $B_k$,
+the second from unitarity and absolute convergence.
+Thus the coefficients of $c_0^{-1}U(r/z)$, namely
+$c_0^{-1}r^{-j}u_{-j}$, solve $Bb=h_0$ and give the stated
+formula for $b$. The coefficients of $B^{-1}$ tend to zero
+at both ends since they form an $\ell^2$ column. Adding
+two consecutive ones gives $b_j$, so alternating summation
+from either end proves the inverse estimate.
+Finally the weight $\rho^{-j}$ in \eqref{eq:cancellation}
+reduces the sum to a constant times the inner product of
+two distinct shifts of $u$. Reflection $b_j=b_{1-j}$ gives
+the other sign.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+As in \cite[\S2]{R}, equality in the trace formula at the
+positive optimizer forces all squared lengths equal to $\sigma$
+and the within-side Grams after multiplication by $D$ on
+both sides to agree with $|H|$ on the original graph. Thus
+$X$ is fixed. On unfolding the two paths the same-arm entries
+are the half sum of the two Grams, and the opposite-arm ones
+their half difference. At the center the off-diagonal entries
+use the symmetric path alone divided by $\sqrt2$. The term
+$B_{v+u}$ for opposite arms is $O(\rho^{2(v+u)})$.
+Lemma~\ref{lem:path} proves \eqref{eq:X} in every case.
+
+Consequently $K=X-B$ has absolutely summable entries.
+The positive operator $X$ is bounded below since it is
+a compact perturbation of $B$ with trivial kernel. Indeed for
+every finitely supported $f$ and any row $h=h_j$ or $e_0$,
+$|\langle f,h\rangle|^2\le \sigma\langle f,X f\rangle$
+by the factorization. This extends by continuity and proves
+the kernel assertion. For clarity, unit vectors with quadratic
+form tending to zero would satisfy $Xf\to0$ and a subsequence
+of $Kf$ would converge, forcing convergence of the unit vectors
+to a kernel vector by invertibility of $B$.
+The least squared length of a vector representing row $h$
+against columns with Gram $X$ is $\langle h,X^{-1}h\rangle$,
+using the projection onto their closed span. This length
+must equal $\sigma$ by the same equality in the trace formula.
+
+Write $Y_0=B^{-1}$ and $Y_1=X^{-1}$ for this last estimate.
+First $|(Y_1)_{ij}|\le C\rho^{||i|-|j||}$. Indeed
+\[
+  Y_1=Y_0-Y_0 K Y_1,\qquad
+       \sum_{a,b}|K_{ab}|\,\rho^{-||a|-|b||}<\infty .
+\]
+For column $j$ take the supremum of its absolute entries
+multiplied by $\rho^{|j|-\min(|i|,N)}$ at index $i$.
+The first term gives a uniform bound by Theorem~\ref{th:cancel}.
+The part of the second sum with $|b|>M$ is bounded by this
+weighted supremum times $C$ times the tail of the displayed
+series. Choose $M$ to make the factor less than $1/2$.
+For $|b|\le M$ the weighted entries of $Y_1$ are bounded by
+$\rho^{-M}\|Y_1\|$. This comparison uses the fact that the
+weight ratio at $i,b$ is at most $\rho^{-||i|-|b||}$.
+Let $N$ tend to infinity and use symmetry to prove the bound.
+
+Substitute in $Y_1-Y_0=-Y_0 K Y_1$. By \eqref{eq:X} the resulting
+entry is bounded in absolute value by
+\[
+ C\sum_{s,t\ge0}
+   \rho^{|u-s|+2|s-t|+|t-v|}\eta^{\min(s,t)}
+ \le C'\sum_{s\ge0}\eta^s\rho^{|u-s|+|s-v|}
+ \le C''\eta^u\rho^{v-u}.
+\]
+For the first inequality use $\eta^{\min(s,t)}\le
+\eta^s\eta^{-|s-t|}$ and $\rho/\eta<1$. For the last sum split
+at $u,v$ and use $\rho^2<\eta<1$. This proves \eqref{eq:Y}.
+\end{proof}
+
+\begin{thebibliography}{R}
+\bibitem{C} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/comb.tex}{The first perfect point of the Schur idempotent norm spectrum}.
+\bibitem{G} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/geometric.tex}{The polar factor of a geometric path and a decay equation for Schur multipliers}.
+\bibitem{P} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/ratios.tex}{An exact decay equation for the optimizing weights at the first perfect Schur norm}.
+\bibitem{R} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/rates.tex}{Sharp rates of accumulation on both sides of the first perfect Schur norm}.
+\end{thebibliography}
+\end{document}

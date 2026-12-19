@@ -27,7 +27,7 @@ A zero–one matrix $A$ acts on bounded operators by entrywise multiplication, $
 
 Levene asked whether $4/\pi$ is the least accumulation point of $\mathcal N$, whether $\mathcal N$ is closed, and where half-lines and intervals of norms occur. Zixuan He answered these questions independently, and his preprints appeared first: [Discrete and continuous regions of the Schur idempotent norm spectrum](https://doi.org/10.5281/zenodo.25148165) and [Two block masks already produce intervals of Schur idempotent norms](https://doi.org/10.5281/zenodo.25144627), both deposited on December 13, 2026. They prove finiteness below $4/\pi$, closedness, and the half-line $[\sqrt{26}/3,\infty)$. The introduction of the paper describes the overlap in detail.
 
-Levene's question whether some accumulation point is approached only from above remains open.
+Paper I leaves open Levene's question whether some accumulation point is approached only from above. A [separate research draft](research-drafts/bridge.pdf) proposes a negative answer; its analytic proof has not been independently reviewed or formalized in Lean. See the [research drafts](research-drafts/) for that note and related work.
 
 ## Main formal statements
 

@@ -1,0 +1,363 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=.94in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Z}{\mathbb Z}
+\title[The fifteen sequences recur]{The fifteen sequences recur below each late\\
+accumulation point of Schur idempotent norms}
+\date{Research draft. Not independently reviewed or Lean-verified.}
+\begin{document}
+\begin{abstract}
+Just below the first perfect point there are fifteen interlacing
+sequences of accumulation points. Fix any sufficiently late
+member of this list. Immediately to its left, even the
+unrestricted spectrum consists of fifteen interlacing sequences,
+now of isolated values. All connected reduced realizations are
+finite trees with row bound two up to transposition. We count
+their exact multiplicities. The geometric ratio for the
+inner sequences depends on the accumulation point and tends
+to the outer ratio.
+\end{abstract}
+\maketitle
+
+\section{A second family of fifteen}
+Use $s$ for Schur multiplier norm on operators and $\N$ for
+the set of finite norms of zero--one matrices of arbitrary
+size, including infinite matrices. A graph is reduced if it
+has no isolated vertices or repeated rows or columns. We
+identify graphs up to isomorphism and transposition.
+Let $Y$ be the double ray with one extra leaf, and $\sigma=s(Y)$
+the first perfect point. By \cite{F} the accumulation points
+just below $\sigma$ are fifteen sequences
+\[
+ x=s_{\beta,J},\qquad \sigma-x\sim aD_\beta\rho^J,\qquad
+ 0\le\beta\le14,\qquad J\longrightarrow\infty.
+\]
+Here $r=0.88883153133\ldots$, $\rho=r^2$ and
+$a=\lim p_{2i}/\rho^i$ in the maximizing probability $p$ on
+$Y$, at spine distance $2i$ from the branch. Write $z(t)$
+for the inverse geometric price of \cite[\S1]{J}, with
+$z(\sigma)=r$ and $z'(\sigma)<0$.
+
+For the indexing, a mark is one extra leaf. Write
+\begin{align*}
+ \mathcal L&=\{W\subseteq\{0,2,\ldots,24\}:
+                             \{20,22,24\}\not\subseteq W\},\\
+ H(W)&=W\cap\{18,20,22,24\},\\
+ A(W)&=\begin{cases}
+       \{16,22,24\}&H(W)=\{22,24\},\quad 16\in W,\\
+       H(W)&\text{otherwise}.
+       \end{cases}
+\end{align*}
+Let $\alpha(W)$ be the index of $A(W)$ in \cite[Table 1]{S},
+and $n_\alpha$ the number of $W$ with that index. It is
+$512$ except for the two representatives involving $22,24$
+without $18,20$, where it is $256$. The ray with spine
+$0,1,\ldots$ and marks at $W$ and $2J$ has norm $s_{\beta,J}$
+if $\alpha(W)=\beta$ and $J$ is large. Its coefficient is
+$-D_\beta<0$. A mark at zero just extends the spine one step.
+
+Form a finite tree $F(W,J;V,K)$ by cutting the ray at $2J$
+and completing it on that side by a reflected end with
+marks $V$ at distance $2K$ in its own coordinates. Precisely,
+identify sites $2J,2K$ of the two truncated rays, placing
+just one leaf at the common site. Here $W,V\in\mathcal L$.
+Use $T_{\beta,J;\alpha,K}$ for its norm with the two
+representative sets of indices $\beta,\alpha$ in this order.
+
+\begin{theorem}\label{th:local}
+For every sufficiently large $J$ and every $\beta$, fix
+$x=s_{\beta,J}$ and $q_x=z(x)^2$. There exists $\epsilon_x>0$
+such that $\N\cap(x-\epsilon_x,x)$ consists exactly of
+the tails there of the fifteen sequences
+$T_{\beta,J;\alpha,K}$ as $K\to\infty$.
+For every sufficiently large $K$ the values are isolated
+in $\N$ and the connected reduced realizations of each are
+precisely the $n_\beta n_\alpha$ trees above with the given
+indices and distances. Moreover
+\[
+  x-T_{\beta,J;\alpha,K}\sim d_\alpha(x)\,q_x^K
+     \qquad(K\to\infty,\ x\ \text{fixed}),\qquad
+  \lim_{x\uparrow\sigma}d_\alpha(x)=a D_\alpha .
+\]
+All $d_\alpha(x)>0$. The fractional logarithms of these
+coefficients to base $q_x$ have fifteen distinct cyclic
+gaps, with the same cyclic order of indices as for $aD_\alpha$
+to base $\rho$.
+\end{theorem}
+
+Thus all these values require at most two ones per row
+and three per column. In order of decreasing deficit from
+$x$, the ratio of the deficit fifteen places later to
+the current deficit tends to $q_x>\rho$, and the consecutive
+ratios tend on the fifteen residue classes to fifteen different
+limits. In particular
+\[
+ \#\big(\N\cap(x-\epsilon_x,x-h]\big)=
+       \frac{15}{|\log q_x|}\log(1/h)+O_x(1)
+                                      \qquad(h\downarrow0).
+\]
+We can shrink $\epsilon_x$ throughout. Counting graph types
+in place of different values replaces $15$ by $7168 n_\beta$.
+The new ratio is itself an invariant of $x$ since $z$ is
+strictly decreasing near $\sigma$.
+
+\section{The second distance}
+Put $E(u)=\Tr|D_u A D_u|$ on a tree with symmetric adjacency
+$A$, where $D_u=\operatorname{diag}(\sqrt{u_i})$ for
+nonnegative summable masses. Write $M$ for total mass and
+$\Phi_t=E-tM$. Let $G$ be the ray used for $x$ above and
+$v$ its mark site $2J$. The continuation after $v$ is
+the free arm. For $V\in\mathcal L$ let $B$ be the ray
+with just those initial marks, of norm strictly below
+$\sigma$. The finite tree with $B$ at label $2K$ is $G_{2K}$
+in the notation of \cite{C}. For $J,K\to\infty$,
+\begin{equation}\label{eq:joint}
+  s(G_{2K})=x-a q_x^K(D_\alpha+o(1)),
+                   \qquad\alpha=\alpha(V)
+\end{equation}
+by \cite[Corollary 1.2]{C}. We need both a fixed-$J$
+limit and exact coincidences.
+
+\begin{lemma}\label{lem:fixed}
+For each sufficiently large fixed $J$ the quotient
+$(x-s(G_{2K}))/q_x^K$ has a finite positive limit as
+$K\to\infty$.
+\end{lemma}
+\begin{proof}
+Use \cite[Lemmas 2.1 and 2.2]{J} at $t=x$, with zero
+saving. Their bounds hold for all sufficiently large
+$J$ with uniform constants. For any maximizing mass $y$
+on $G$ with $y(v)=p_0$, on the free arm in distance
+coordinates
+\begin{align}
+ y_j&\asymp z^j,\qquad
+    y_j\sim A_G d_j(z) z^j,\qquad z=z(x),\quad
+       d_{2i}(z)=1,\quad d_{2i+1}(z)=2z/(1+z^2),\label{eq:fixed}\\
+ \sum_{j\ge1}(\sqrt{u_j}-\sqrt{y_j})^2
+                 &\le C(-\Phi_x^G(u))\quad (u(v)=p_0).\label{eq:bound}
+\end{align}
+Indeed summable ratio errors give the asymptote with a
+positive constant. By \eqref{eq:bound} every normalized
+optimizer has the same arm. The set of optimizing
+probabilities is compact in $\ell^1$ and all assign
+positive mass to $v$ and its leaf by \cite[\S2]{J},
+using the leaf bound for large $J$.
+
+Now keep $x$ fixed, with $s(B)<x$. Define $G_{x,0}(B)$
+by the trial supremum in \cite[Eq.~(1)]{L}, using $z$ in
+place of $r$, $x$ in place of $\sigma$, and the pure
+profile $z^{-j}d_j(z)$ in end coordinates. We have
+\begin{equation}\label{eq:sup}
+ \sup_{u(v)=p_0}\Phi_x^{G_{2K}}(u)
+             = A_G q_x^K\big(G_{x,0}(B)+o(1)\big).
+\end{equation}
+We detail why the proof of \cite[Theorem 1.1]{C}
+applies at fixed price. For fixed replacements in units
+$A_G q_x^K$ use \eqref{eq:fixed} and the same log contraction
+of the messages sent from odd sites. This gives the lower
+bound. For trials of score at least $-C_1 q_x^K$, cut
+after $D=2K-C_2$ on the arm, leaving $u^D$ on $G$
+by zero extension. The cut averaging in that proof uses
+only \eqref{eq:bound}, the geometric envelope, and the
+strict margin $x-s(B)$. Thus both the detached mass and
+$-\Phi_x^G(u^D)$ are $O(q_x^K)$. In particular the trial
+supremum is finite in the indicated units, by the edge
+bound at $D$ and \eqref{eq:bound}. The remaining masses
+$u^D$ have bounded total. Otherwise normalizing a diverging
+subsequence would give near-maximizing probabilities on
+$G$ with mass tending to zero at $v$. Such probabilities
+are tight by the bare tail bound $4/\pi<x$ as in
+\cite[\S2]{J}, a contradiction. This also gives a positive
+lower bound on the leaf mass and shows that every limit
+of totals is the total of a normalized optimizer.
+
+The mixed difference estimate of \cite[\S2]{C} now
+uses exactly \eqref{eq:fixed}--\eqref{eq:bound} and this
+positive leaf bound. For fixed large $H$ one may replace
+the interior through $D-l$, $H\le l\le2H$, by that of $y$
+with loss at most $(C_3/\sqrt H+o_H(1))z^D$. The remaining
+scaled exterior has bounded masses at fixed $H$ and finitely
+many sites. Taking a convergent subsequence gives the
+upper bound by the same fixed replacement calculation.
+Let $H\to\infty$. This proves \eqref{eq:sup}, including
+finiteness of the coefficient.
+
+The coefficient in \eqref{eq:sup} is negative for all
+sufficiently large $J$. In fact its product with $A_G$
+tends to $-aD_\alpha$ by diagonal selection in
+\eqref{eq:sup} and \cite[Theorem 1.1]{C}. Let $M_+$ be
+the largest total of a normalized optimizer on $G$. Apply
+fixed replacements to such an optimizer. Their changes in
+total are $O(q_x^K)$, so division by total gives the lower
+bound for $s(G_{2K})-x$ with coefficient $A_G G_{x,0}(B)/M_+$.
+For the upper bound, maximizing probabilities on $G_{2K}$
+have branch mass bounded below for these $J$ and large $K$
+by \cite[Lemma 2.1]{L} and the truncation test there.
+Normalize them at $v$. The lower bound just proved gives
+scores at least $-C_1 q_x^K$, so their totals are at most
+$M_++o(1)$ by the compactness argument above. Use
+\eqref{eq:sup} and the negative sign. This proves the limit.
+\end{proof}
+
+\begin{lemma}\label{lem:exact}
+Uniformly for $J\to\infty$, $K-J\to\infty$,
+\[
+     s(F(W,J;V,K))=T_{\beta,J;\alpha,K},
+               \qquad \beta=\alpha(W),\quad\alpha=\alpha(V)
+\]
+eventually.
+\end{lemma}
+\begin{proof}
+The nearer end can be replaced by its representative by
+\cite[Theorem 1.2]{U}, since the opposite arm is long
+enough and \eqref{eq:joint} puts the norm below $\sigma$.
+For the farther end we give the argument without a
+condition on the length of the nearer arm.
+
+Keep only the representative $A(V)$ at the far end,
+and write $T$ for this smaller graph's norm. Take the
+optimizer of $G$ with branch mass $p_0$, and replace
+its far tail by the fixed trial $P$ through label $1100$
+of \cite[Theorem 4.1]{S} for $A(V)$, in units $c=a q_x^K$.
+Call the new mass $u$, its total $M$, and $\ell=E(u)/M$.
+By \cite[Eq.~(3)]{C} and \eqref{eq:joint}, since the fixed
+trial gain is within $10^{-18}$ of $-D_\alpha$ and
+$M\to1$ by \cite[Lemma 2.1]{L}, eventually
+\[
+                       0\le M(T-\ell)\le10^{-15}c .
+\]
+
+For an omitted singleton at label $j$ let $a_i$ be the
+alternating coefficients from its intervening rows through
+the leaf row at $v$. This gives that singleton on all the
+columns. With $Q=\operatorname{sgn}(D_u A D_u)$ put
+\[
+ K_j=\sqrt{u_j}\sum_i a_i Q_{ij}/\sqrt{u_i},\qquad
+ V_j=M\sum_i a_i^2/u_i.
+\]
+Then $c V_j/M\le400$ and
+$K_j\to C_j(P)<\sigma-10^{-4}$, just as in \cite[\S3]{U}.
+For clarity, in the inverse sum the common segment at end
+label $i$ contributes at most $C z^i$ after multiplication
+by $c$, by \eqref{eq:fixed} with uniform envelope. These
+ratios converge at fixed labels to the reciprocals of the
+pure masses by \cite[\S3]{Q}. The leaf term vanishes.
+The finite trial satisfies $P_i\ge .03 r^{-i}$ on the
+spine. This gives the stated sum bound. In the integral
+for $K_j$, scale frequency by $c$. The preimage of $e_j$
+under $D_u A D_u$ from the row combination bounds the
+rescaled integrand by $\min(400,P_j/t^2)$ at frequency
+$t>0$, as in \cite[\S3]{U}. The incoming message on
+the trial converges to the pure one by the same contraction
+as for fixed replacements in \cite[\S2]{C}. This gives
+the asserted integral limit and the strict bound is from
+\cite[Theorem 4.1]{S}.
+
+It follows that $0\le K_j<\ell$ and
+$2 V_j(T-\ell)T<(\ell-K_j)^2$. By \cite[Lemma 4.1]{R}
+all these rows can be added at once without changing $T$.
+\end{proof}
+
+\section{Excluding every other graph on the left}
+\begin{proof}[Proof of Theorem~\ref{th:local}]
+First fix a late $x$. It is isolated in $\N'$ by \cite{F}.
+Thus near $x$, except at $x$, every norm has a finite
+connected reduced realization and all connected reduced
+realizations are finite, by \cite[Theorem 1.1]{A} and
+the reduced degree bound below $\sqrt2$ of \cite{B}.
+We claim that for all sufficiently late $x$, any sequence
+of such graphs approaching $x$ strictly from below
+eventually has the form in the theorem with $K\to\infty$.
+
+Here is the fixed-$x$ reduction. The diameters diverge
+by the degree bound and finiteness at bounded diameter.
+By \cite[Theorem 1.2]{G} the graphs are decorated paths
+or cycles. Cycles without marks tend to $4/\pi<x$.
+A mark on growing cycles gives $\liminf s\ge\sigma$ by
+restricting to growing windows with the mark. Similarly
+on paths no branch can go arbitrarily far from both ends.
+Thus on a subsequence the graphs are two fixed ends
+joined across a bare segment tending to infinity. The
+ends include their bare infinite continuations and are
+reduced. The larger of their norms equals $x$. Indeed
+each is bounded by the liminf by restriction, and cutting
+at an edge of small endpoint mass near the middle in a
+maximizing probability bounds the limsup by that maximum.
+An end attaining $x$ must be the ray $G$ above for some
+$W$ with the given $\beta,J$, by \cite{O,F}. It has a
+last branch $v$, with unbounded bare length beyond it
+along the sequence of finite graphs.
+
+Suppose the claim fails for arbitrarily late $x$. Apply
+the preceding reduction separately for each such $x$
+to a sequence of exceptions. We have the ray of norm $x$
+on one side, and on the other an end $B_x$ of norm at
+most $x$, on the list of \cite[Theorem 2.1]{O}. If these
+other ends have unbounded last branch distances, pass
+to a subsequence along which they too have last branches
+at distances tending to infinity. All earlier branches
+are within a bounded distance of their endpoints, by
+that list. Choose the joining lengths as large as needed
+from the respective sequences. Both separate norms then
+tend to $\sigma$ and both last branch neighborhoods grow.
+By \cite[Corollary 1.2]{J} their join strictly exceeds
+both norms, hence exceeds $x$, a contradiction.
+
+Otherwise pass to a fixed other end and a fixed parity
+of attachment. By \cite[Corollary 1.2]{C}, choosing
+lengths tending to infinity, its coefficient must be
+negative, since each coefficient is nonzero by \cite{L}.
+By \cite[Lemma 2.1]{P} this says precisely that it is
+an end $V\in\mathcal L$ attached at label $2K$, recording
+an extra terminal edge by the mark at zero if necessary.
+This proves the claim. In particular the size of the
+neighborhood obtained this way may depend on $x$.
+
+Lemma~\ref{lem:exact} gives equality for the indicated
+choices once $J$ and $K-J$ are large. Lemma~\ref{lem:fixed}
+gives the stated limit at fixed $x$, and diagonal selection
+in \eqref{eq:joint} gives $d_\alpha(x)\to aD_\alpha$.
+The fractional log separation and distinct cyclic gaps
+now follow from \cite[Theorem 4.1]{S} by continuity on
+the circle. This gives strict interlacing without any
+coincidences for all sufficiently late terms at each fixed
+$x$. Indeed if two exponents both tend to infinity in
+a comparison of comparable deficits their difference
+is bounded, so only the finitely many adjacent comparisons
+in a period matter. The same argument proves the ratio
+limits. Each geometric sequence contributes
+$\log(1/h)/|\log q_x|+O_x(1)$ to the count.
+
+Finally the actual tips are the unique diameter pair
+because each branch is at least two edges from its tip.
+The end with the shorter distance to $v$ specifies the
+orientation for large $K$, and $v$ itself is the only
+branch far from both tips. The distance parity at each
+tip determines the bit at zero. Reading the two ends
+from the tips therefore recovers $W,V$ exactly. This
+counts $n_\beta n_\alpha$ graph types, with all branches
+on the same side. Shrinking the left neighborhood discards
+all finite initial exceptions and proves the theorem.
+\end{proof}
+\begin{thebibliography}{T}
+\bibitem{F} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/fifteen.pdf}{Fifteen sequences give all accumulation points just below the first Schur interval}.
+\bibitem{J} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/joining.tex}{A product test for joining two trees at a given Schur norm}.
+\bibitem{S} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/scattering.tex}{Computing the end coefficients for Schur idempotents by a finite system and an alternating sum}.
+\bibitem{C} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/cap.tex}{Closing a free arm of an arbitrary tree and resolving the smaller of two end effects}.
+\bibitem{L} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/end-law.tex}{The leading effect of a fixed end on the norm of a Schur idempotent}.
+\bibitem{Q} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/price-law.tex}{Joining two trees at prescribed branch masses at a given Schur norm}.
+\bibitem{U} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/substitution.tex}{Substituting a distant end at a Schur branch even when its optimizing mass tends to zero}.
+\bibitem{R} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/rays.tex}{The first twenty-four accumulation points of the Schur idempotent norm spectrum}.
+\bibitem{A} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/realization.tex}{Connected realization of the entire Schur idempotent spectrum and its accumulation points}.
+\bibitem{B} Etz--Gray, \href{https://doi.org/10.5281/zenodo.25303561}{Row degree and the set of norms of idempotent Schur multipliers}.
+\bibitem{G} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/growth.tex}{Counting reduced Schur idempotents by diameter at the first perfect point}.
+\bibitem{O} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/one-end.tex}{An accumulation point requiring two ends in the Schur idempotent norm spectrum}.
+\bibitem{P} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/polygons.tex}{Two polygons count the reduced Schur idempotents at the first perfect point}.
+\end{thebibliography}
+\end{document}

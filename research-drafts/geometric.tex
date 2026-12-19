@@ -1,0 +1,214 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\title[The polar factor of a geometric path]{The polar factor of a geometric path\\
+and a decay equation for Schur multipliers}
+\date{Research draft. Not independently reviewed or Lean-verified.}
+\begin{document}
+\begin{abstract}
+We compute the polar factor of a doubly infinite bidiagonal
+operator with geometric entries and a specified domain at its
+unbounded end. It is a Laurent matrix with an elementary sequence
+of coefficients. This yields an explicit two-periodic correction
+to the exponential profile making the marginal trace norms
+constant along a path. At the first perfect Schur norm the
+scalar equation has a solution $r$ between $0.8888315309$ and
+$0.8888315316$.
+\end{abstract}
+\maketitle
+
+\section{The model}
+For symmetric adjacency $A$ of a bipartite graph, take the supremum of $\Tr|D_{\sqrt p} A D_{\sqrt p}|$ over finitely
+supported vertex probabilities $p$ to obtain the Schur norm \cite[\S2]{R}. At a positive
+weight $p_i$ the derivative with respect to its mass, before
+normalizing, is the diagonal entry of the absolute value divided
+by $p_i$. Indeed varying one mass scales one row and column of the
+symmetric matrix. The polar sign gives the derivative by trace
+duality, since the variation compressed to the kernel vanishes.
+Equivalently this follows by differentiation of the matching
+integral of \cite{R}. Thus constant marginal values describe
+stationarity on the positive support.
+
+Use a bare path with alternating vertices $C_j,R_j,C_{j+1}$ in
+this order for $j\in\Z$. Let $0<r<1$, $a,b>0$ and set
+\[
+ p(C_j)=a r^{2j},\qquad p(R_j)=b r^{2j}.
+\]
+These are local weights with infinite total mass. Cut the path
+just before $C_{-N}$, keeping the ray starting there. Write
+$H_N=D_{\sqrt p} A D_{\sqrt p}$ on this ray and
+\[
+             g_v^{(N)}=|H_N|_{vv}/p(v).
+\]
+All the resulting weighted adjacency operators are trace class.
+
+\begin{theorem}\label{th:price}
+Put
+\[
+ P(r)=\sum_{j\ge0}\frac{r^{2j}(1+r^{4j+2})}{(1-r^{4j+2})^2},
+ \qquad h=\frac{1}{(1-r^2)\sqrt{P(r)}}.
+\]
+For each fixed $j$,
+\[
+ \lim_{N\to\infty}g_{R_j}^{(N)}
+      =\sqrt{a/b}\,(1+r^2)h,\qquad
+ \lim_{N\to\infty}g_{C_j}^{(N)}
+      =2\sqrt{b/a}\,h .
+\]
+Thus the two marginal values agree exactly for
+$b/a=(1+r^2)/2$. Their common value is
+\begin{equation}\label{eq:T}
+            T(r)=\frac{\sqrt{2(1+r^2)}}{(1-r^2)\sqrt{P(r)}} .
+\end{equation}
+\end{theorem}
+
+In the stationary profile the consecutive mass ratios are
+$(1+r^2)/2$ and $2r^2/(1+r^2)$. Their geometric mean is $r$.
+The distinction between the two ratios persists however far one
+moves along the path. The choice of the starting parity matters
+because the edge weights at the other end are unbounded.
+
+\section{The polar factor}\label{sec:polar}
+On $\ell^2(\Z)$ let $(Sf)_j=f_{j-1}$, $(Df)_j=r^{2j}f_j$
+with its maximal domain, and put
+\[
+ M=D(I+rS^*),\qquad
+ \operatorname{dom} M=\{f:(I+rS^*)f\in\operatorname{dom}D\}.
+\]
+Then $M$ is closed and densely defined with
+$M^*=(I+rS)D$ on $\operatorname{dom}D$. This uses bounded
+invertibility of $I+rS^*$. Both operators have zero kernel.
+
+\begin{theorem}\label{th:polar}
+The unitary polar factor of $M$ is
+\[
+ U=\sum_{n\in\Z}u_n S^n,\qquad
+ u_n=\frac{(-1)^n r^n}{\sqrt{P(r)}(1-r^{4n+2})}.
+\]
+\end{theorem}
+\begin{proof}
+The series converges absolutely in operator norm. Pairing
+$n$ and $-1-n$ gives $\sum_n u_n^2=1$. For $k>0$, use
+\[
+ \frac{1}{(1-x)(1-r^{4k}x)}
+ =\frac{1}{1-r^{4k}}\left(\frac1{1-x}
+                     -\frac{r^{4k}}{1-r^{4k}x}\right).
+\]
+With $x=r^{4n+2}$ this makes $\sum_n u_n u_{n+k}$
+a constant times
+$\sum_n r^{2n}/(1-r^{4n+2})=0$ by the same pairing.
+Thus $U$ is unitary. Its Laurent series at $-1$ has value one,
+since it is real of modulus one and each pair in that sum has
+positive total.
+
+Write $Y=U(I+rS)$ and let $y_n$ be its coefficients. Then
+\[
+ y_n=\frac{(-1)^n r^n}{\sqrt{P(r)}}
+ \left(\frac1{1-r^{4n+2}}-\frac1{1-r^{4n-2}}\right).
+\]
+In particular $y_{-n}=r^{-2n}y_n$, so $YD=UM^*$ is symmetric
+on finite sequences. These are a core since $Y$ is bounded
+and boundedly invertible. Also $y_0>0$ and
+$(-1)^n y_n<0$ for $n\ne0$. The value of $Y$ at $-1$ gives
+\[
+                   \sum_{n\ne0}|y_n|=y_0-(1-r).
+\]
+The matrix of $YD$ is therefore diagonally dominant in each column
+and, by symmetry, in each row, with positive diagonal. This gives
+positivity on the core and hence on the domain.
+
+Finally
+\[
+ YD+I=\big[I+(Y-y_0 I)D(y_0D+I)^{-1}\big](y_0D+I).
+\]
+The perturbation of the identity in brackets has norm at most
+$(y_0-(1-r))/y_0<1$. Thus $YD+I$ is onto and the positive
+symmetric operator $YD$ is self-adjoint. Hence $UM^*=|M^*|$
+and $U$ is the asserted polar factor.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:price}]
+Use both copies of $\ell^2(\Z)$ in the order $R,C$ and put
+\[
+ H=\sqrt{ab}\begin{pmatrix}0&M\\ M^*&0\end{pmatrix}.
+\]
+This is self-adjoint. Let $Q_N$ cut both copies to $j\ge -N$,
+extending $H_N$ by zero on the discarded coordinates. Then
+$H_N Q_N f\to Hf$ for every $f\in\operatorname{dom}H$.
+Indeed the block from $C$ to $R$ has output $(Mf)_j$
+unchanged for $j\ge-N$ apart from the overall factor, and on
+the other block the cutoffs converge in the graph norm of $D$.
+For $t>0$ this proves strong convergence of the resolvents at
+$\pm it$, by applying the resolvents to $(H\pm it)f$ and using
+their norm bound $1/t$. Hence the diagonal entries of
+$H_N^2/(t^2+H_N^2)$ converge to those for $H$. At any fixed site
+$v$ they are bounded by
+$\min(1,\|He_v\|^2/t^2)$. Integration against $2\,dt/\pi$
+now gives convergence of the diagonals of the absolute values.
+
+By Theorem~\ref{th:polar} the blocks of $|H|/\sqrt{ab}$ are
+$UM^*$ and $U^*M$. The respective diagonals at $j$ are
+$r^{2j}(u_0+r u_{-1})$ and
+$r^{2j}(u_0+r^{-1}u_{-1})$. Since $u_{-1}=r u_0$ and
+$u_0=h$, division by the weights proves the formulas.
+\end{proof}
+
+\section{The scalar equation at the first perfect point}\label{sec:scalar}
+Write $\sigma$ for the Schur norm of a double ray with one
+pendant vertex. By \cite{S},
+$1.27470512367<\sigma<1.27470512368$.
+
+\begin{cor}\label{cor:root}
+There is a unique solution of $T(r)=\sigma$ in
+\[
+                   0.8888315309\le r\le0.8888315316 .
+\]
+\end{cor}
+\begin{proof}
+For a short rational verification run \texttt{python3 geometric.py}.
+Here are the details. Truncate the series $P$ just before $n=160$.
+With $x=r^{4n+2}$, the remaining sum is bounded above by
+\[
+        \frac{r^{2n}(1+x)}{(1-r^2)(1-x)^2}.
+\]
+Round each included summand down in units $10^{-22}$ and add
+$n$ such units and the tail for the upper bound. In
+$rP'(r)$ the summand for $j$ is
+\[
+ r^{2j}\left(2j\frac{1+y}{(1-y)^2}
+           +(4j+2)\frac{y(3+y)}{(1-y)^3}\right),
+                    \qquad y=r^{4j+2}.
+\]
+It is increasing, so the truncated rounded sum at the left
+endpoint gives a lower bound throughout. Calling the two
+endpoints $l,h$, the checks give $T(l)>1.27470512368$,
+$T(h)<1.27470512367$ and
+\[
+      \frac{2h^2}{1+h^2}+\frac{4h^2}{1-h^2}
+            <\frac{lP'(l)}{P(h)} .
+\]
+The last inequality makes the logarithmic derivative of $T^2$
+negative on the interval. This proves the result.
+\end{proof}
+
+Theorem~\ref{th:price} is a model calculation. Identifying this
+solution with the actual rate for a path carrying a finite
+decoration requires control of the optimizing weights approaching
+the unmarked end.
+
+\begin{thebibliography}{S}
+\bibitem{R} \emph{A local variational formula for Schur norms on
+trees and a sharp spacing theorem for pendant vertices},
+\href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/reflection.tex}{reflection note}.
+\bibitem{S} \emph{The first twenty-four accumulation points of the
+Schur idempotent norm spectrum},
+\href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/rays.tex}{note on single defects}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,288 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\meas}{\,d\nu}
+\newcommand{\eps}{\varepsilon}
+\title[Replacing the end of an infinite ray]{Replacing the end of an infinite ray\\
+at the first perfect Schur norm}
+\date{Research draft. Not independently reviewed or Lean-verified.}
+\begin{document}
+\begin{abstract}
+For a marked ray with one remote mark, we decide on which
+side of the first perfect Schur norm the norm lies for all
+end patterns with even sites up to 26. The change is on the scale
+of the isolated mark's optimizing mass at the endpoint. We give
+two finite tests independent of the distance. One interpolates
+rows in the dual of an infinite Gram. The other compares changes
+of energy with a single incoming message.
+\end{abstract}
+\maketitle
+
+\section{The threshold for remote marks}
+Use $s$ for the Schur multiplier norm of the biadjacency matrix
+on operators. Let $Y$ be a double ray with one extra leaf at its
+origin, $\sigma=s(Y)$, and $r=0.88883153133\ldots$ its mass decay
+parameter \cite{A}. On a ray with sites $0,1,\ldots$ write $R(W)$
+for the result of adding one leaf at each site of $W$. Site zero
+is allowed, simply extending the path by one. Put
+\[
+             s_k(W)=s(R(W\cup\{k\})),\qquad
+             B=\{0,2,\ldots,24\}.
+\]
+Write $F_k$ for a ray with a leaf at $k$ and two extra arms of
+length two at zero.
+
+\begin{theorem}\label{th:long}
+There is an absolute $c_0>0$ with the following properties.
+\begin{enumerate}
+\item For even $k\ge126$ and $W\subseteq B\cup\{26\}$,
+\[
+ \begin{array}{ll}
+ s_k(W)\ge\sigma+c_0 r^k
+       &\text{if }26\in W\text{ or }\{20,22,24\}\subseteq W,\\
+ \sigma-s_k(W)\asymp r^k &\text{otherwise}.
+ \end{array}
+\]
+The second conclusion holds already for even $k\ge110$
+if $W\subseteq B\setminus\{22\}$ and for even $k\ge90$
+if $W\subseteq B\setminus\{24\}$.
+\item For odd $k\ge127$, $s_k(\{2\})\ge\sigma+c_0 r^k$.
+For even $k\ge126$, $s(F_k)\ge\sigma+c_0 r^k$.
+\end{enumerate}
+\end{theorem}
+
+Use vertex masses $x\ge0$, total mass $M(x)$, symmetric
+adjacency $A$, and
+\[
+ E(x)=\Tr|D_{\sqrt x} A D_{\sqrt x}|,\qquad
+                   \Phi(x)=E(x)-\sigma M(x).
+\]
+Here $D_z$ is diagonal multiplication. We use the trace and
+Hilbert factorization formulas as in \cite[\S2]{C}. Thus $s$
+is the supremum of $E$ on probabilities. If vectors of squared
+lengths $l_v$ give the mask entries by cross inner products,
+then $E(x)\le\sum l_v x_v$ by Hilbert--Schmidt Cauchy--Schwarz.
+Write $p$ for the maximizing probability of $Y$.
+In particular $p_j\asymp r^{|j|}$ on its spine \cite{A}.
+
+\section{An upper test by two Grams}
+Consider any factorization with columns $v_i$. Suppose that
+among the columns to be removed we have $n$ distinguished ones,
+written as a synthesis operator $V$. Assume there are vectors
+$u_i$ dual to these columns \emph{against the entire original
+family}, with synthesis operator $U$. Put $X=V^\top V$,
+$C=U^\top U$. All vectors can be taken real.
+
+\begin{prop}\label{prop:replace}
+Prescribe $m$ new columns against retained rows by the
+combinations $VT$ of the old columns. Add new rows vanishing
+on retained columns and having entries $M^\top$ against the
+new columns. For any $P\succ0$ of size $m$ and any matrix $S$
+of compatible size the following are simultaneous squared length
+matrices (Grams) for the two new families:
+\[
+ T^\top X T+P,\qquad
+ S^\top C S+(M-T^\top S)^\top P^{-1}(M-T^\top S).
+\]
+The retained vectors stay fixed.
+\end{prop}
+\begin{proof}
+In a new orthogonal summand take $Z^\top Z=P$. Use
+$VT+Z$ and $US+ZP^{-1}(M-T^\top S)$, respectively.
+\end{proof}
+
+Place the origin of $Y$ at $k$. Retain the entire part at
+sites $33,34,\ldots$ including the leaf at $k$. Use even sites
+as columns. The thirty distinguished old columns are at sites
+$32,30,\ldots,-26$. By reflection these use the block of
+\cite[Theorem 2.1]{A} starting at column $j=(k-32)/2$.
+That theorem supplies the two Grams, taking the inverse of
+the full column Gram before restricting. Use the new columns
+in order $0,2,\ldots,32$. For $a\in\{20,22,24\}$ take
+$W=B\setminus\{a\}$ and take $M$ to have columns
+\[
+  e_i+e_{i+1}\quad(0\le i<16),\qquad
+  e_{w/2}\quad(w\in W\text{ in increasing order}).
+\]
+Require the first row of $T$ to be $e_{16}^\top$, which gives
+exactly the cross entries at site $33$. This is the only
+retained row incident to any removed column.
+
+Run \texttt{python3 graft.py} with python-flint. The file
+\texttt{graft.json} contains $T,P,S$ scaled by $10^{14}$ for
+$a=20,22,24$ in order. The checks verify the first row and
+positive definiteness by elimination, then bound every diagonal
+entry in Proposition~\ref{prop:replace} strictly below
+$\sigma-10^{-7}$ over the respective ranges
+\[
+ j\ge47,\qquad j\ge39,\qquad j\ge29.
+\]
+The block for $j=400$ covers every larger $j$.
+The data were found by semidefinite optimization at the limiting
+pair of Grams. The verification uses only the displayed
+inequalities and interval arithmetic.
+
+\begin{lemma}\label{lem:loss}
+These factorizations give $\sigma-s_k(W)\gtrsim r^k$
+uniformly on the three ranges.
+\end{lemma}
+\begin{proof}
+Take any probability. Let $z$ be its total mass on the new part
+and $x$ the masses on the retained part extended by zero on $Y$.
+The total deficit $d=\sigma-E$ is at least $10^{-7}z$ by the
+diagonal bounds. On $Y$, write $D=-\Phi(x)$. Then
+\[
+ D\gtrsim \|\sqrt x-\sqrt{(1-z)p}\|_2^2
+          \gtrsim (1-z)r^k
+\]
+by \cite[Theorem 1.1]{H} and the missing site $32$.
+Also $x_{33}\lesssim D+(1-z)r^k\lesssim D$. Deleting the
+crossing edge changes $E$ by at most $2\sqrt{z x_{33}}$ by
+the trace triangle inequality. The new part alone has norm at
+most $\sigma$. Hence $D\le d+C\sqrt{zD}$ and $D\lesssim d$.
+This proves $d\gtrsim r^k$ by adding the bound for $z$.
+On the other hand, restricting $p$ just to the original ray
+starting at zero loses only $O(r^k)$ in mass and energy, by
+the same edge estimate and summation. This proves the reverse
+bound. Deleting any subset of earlier leaves preserves the
+two bounds.
+\end{proof}
+
+\section{A lower test with one incoming message}
+Write $P_j$ for the masses on one arm of $Y$ at distances
+$j\ge0$ from its origin, with $P_0=1$. Use the arm pointing
+towards site zero from the mark at $k$. Take $h=k-L$ where
+\[
+\begin{array}{c|c|l}
+ L&\text{earlier marks}&\text{extra arms at site zero}\\ \hline
+48&26&\text{none}\\
+48&20,22,24&\text{none}\\
+48&\varnothing&\text{two of length two}\\
+49&2&\text{none}
+\end{array}
+\]
+In every case $h$ is even and $h\ge78$. Divide all masses by
+$P_h$. Replace the part starting at distance $h$ (site $L$)
+by the indicated finite end. The retained vertices are at
+sites $L+1,L+2,\ldots$ together with the leaf at $k$.
+The total mass after replacement is $O(r^{-h})$, uniformly.
+It suffices to increase $\Phi$ by a fixed positive amount.
+
+\subsection{A common comparison}
+Put $q(j)=r^j$ for even $j$, $q(j)=2r^{j+1}/(1+r^2)$ for
+odd $j$, allowing negative indices. With $a=0.980715696$ put
+\[
+ d_j=10^{-14}+\max\left(10^{-14},
+       \max_{j\le i\le1899}|m_{i+1}/(a q(i))-1|\right)
+                      \qquad(1\le j\le78).
+\]
+Here $m$ is from \cite[\S1]{A}. Then for \emph{every} $i\ge j$
+the relative deviation of $P_i$ from $a q(i)$ is bounded by
+$d_j$. This follows from \cite[Theorem 1.1]{A} and exact
+continued ratios of $m$. The finite check gives $d_{78}<10^{-6}$.
+Thus $P_{h+j}/P_h$ for $j\ge0$ differs from $q(j)$ by less
+than $3\cdot10^{-6}$ in relative terms.
+
+Use the bare path of masses $q(j)$ for $0\le j\le360$ as the
+old end. Its attachment in place of the original arm gives
+$\Phi>-10^{-8}$. Indeed the proof of the upper deficit estimate
+in \cite[Theorem 1.1]{H} bounds the deficit by $2\sigma$ times
+the sum of squared differences of the square roots of the masses
+from \emph{any} multiple of the maximizing probability. Use the
+original rescaled masses. Only the replaced sites contribute,
+at most $(3\cdot10^{-6})^2/(1-r)+2r^{361}/(1-r)$ before
+multiplication by $2\sigma$.
+
+Let $Z$ be the incoming message from site $L+1$ at frequency
+$t>0$, in the normalized masses. We can bound it simultaneously
+for all $h$. At the site $L+b$, $1\le b\le77$, the mass lies
+between
+\[
+ l_b=q(-b)(1-d_{78-b})/(1+d_{78}),\qquad
+ u_b=q(-b)(1+d_{78-b})/(1-d_{78}).
+\]
+At $b=77$, an odd distance from the branch, the outgoing
+message lies in $[0.08 l_b/t,u_b/t]$ by the proof of
+\cite[Theorem 2.1]{A}. Continue towards $b=1$ by replacing
+an interval $[x,y]$ by
+$[1/(t/l_b+y),1/(t/u_b+x)]$ at the new site. Denote the
+final endpoints by $Z_-,Z_+$.
+
+\subsection{The score difference}
+For masses $w$ on a finite end rooted at site $L$, process
+sites starting at the tips, taking
+\[
+ V_i=\sum_{j\text{ child of }i} U_j,\quad
+ U_i=w_i/(t+w_i V_i),\quad
+ D=\sum_i\log(1+w_i V_i/t).
+\]
+Write $U$ for the returned message at the root. Use subscripts
+$1,0$ for the trial and old ends respectively. The change in
+$\Phi$ is
+\begin{equation}\label{eq:score}
+ \int_0^\infty\left(D_1-D_0+
+        \log\frac{1+ZU_1}{1+ZU_0}\right)\frac{2\,dt}{\pi}
+                   -\sigma\left(M(w_1)-M(w_0)\right).
+\end{equation}
+Indeed the matching determinant integral of \cite[\S2]{R}
+on trees follows by expanding along disjoint edges, and
+successive elimination gives the displayed logarithms.
+Including $Z$ at the root adds $\log(1+ZU)$. The retained
+determinant cancels. Truncate the retained side first and
+use the integrable bounds below to take the limit.
+
+Put $b=8/7$, $v=\log b$. Use the grid $t=b^j$,
+$-340\le j\le340$, with weights $2vt/\pi$.
+The quadrature error in \eqref{eq:score} before replacing $Z$
+by bounds is below $10^{-12}$. To see this use $s=\log t$.
+For $|\operatorname{Im}s|\le\pi/3$ each directed message lies
+in the same closed sector $|\arg z|\le\pi/3$, with magnitude
+at most $2w_i/|t|$ by taking real parts in the denominator.
+This argument also applies on finite truncations of the
+retained side. Include $Z$ in the root sum. Each log term has
+the form $\log(1+z)$ with $|\arg z|\le2\pi/3$ for $z\ne0$ and
+$|z|\le24/|t|^2$ since all end masses and the adjacent retained
+mass are below two and degrees at most three.
+The principal logarithm is analytic and
+\[
+               |\log(1+z)|\le 2\log(1+|z|)
+\]
+by integrating along the radial segment using
+$|1+\theta z|\ge(1+\theta|z|)/2$. Thus the shifted integral
+in absolute value with the Jacobian is bounded by
+$421\cdot4\sqrt{24}<10^4$. Shift the Fourier integral in
+the decaying direction. Periodization at step $v$ has total
+nonconstant contribution below
+$2\cdot10^4/(\exp(2\pi^2/(3v))-1)$, by exponential decay
+on both horizontal lines. The omitted grid tails are below
+$10^{-13}$ by summing the real bounds
+$t(\log25+2|\log t|)$ below one and $24/t$ above one for
+each term with prefactor $2v/\pi$. These estimates are uniform
+in truncation.
+
+At each kept node the logarithm of the quotient in
+\eqref{eq:score} is monotone in $Z$ in one of the two directions.
+Take the minimum at $Z_-,Z_+$. Run \texttt{python3 deliver.py}
+with python-flint. The four trial vectors in
+\texttt{deliver.json} are masses scaled by $10^{15}$, in the
+order of the table above. List sites from $L$ down to zero,
+each earlier leaf immediately after its attachment site,
+appending any two extra arms in order from the center outwards.
+The checks give a lower sum after price subtraction exceeding
+$5\cdot10^{-6}$ in every case. Thus $\Phi$ after replacement
+exceeds $4\cdot10^{-6}$. Normalization and restriction
+monotonicity give all the lower bounds of Theorem~\ref{th:long}.
+
+\begin{thebibliography}{T}
+\bibitem{A} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/arm-table.tex}{Computing both Grams on an infinite ray at the first perfect Schur norm}.
+\bibitem{C} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/comb.tex}{The first perfect point of the Schur idempotent norm spectrum}.
+\bibitem{H} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/hellinger.tex}{Hellinger stability at the first perfect Schur norm and an energy bound for arbitrary spacings}.
+\bibitem{R} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/ratios.tex}{An exact decay equation for the optimizing weights at the first perfect Schur norm}.
+\end{thebibliography}
+\end{document}

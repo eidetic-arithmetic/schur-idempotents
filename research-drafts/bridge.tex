@@ -1,0 +1,346 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ind}[1]{\mathbf 1_{#1}}
+\title{A Schur norm interval across the square root of two\\
+and one-sided accumulation}
+\date{Research draft. Not independently reviewed or Lean-verified.}
+\begin{document}
+\begin{abstract}
+Every number from $1.414$ to $1.471$ is the Schur norm of a mask
+with at most three ones in each row and eight in each column.
+The construction adds one private column to each row of an incidence
+matrix. For one of the five intervals we first subdivide every edge
+once. Together with earlier intervals this gives the half-line from
+$1.37786$, with optimal row degree. Combining the interval with a
+two-edge projection estimate answers Levene's question about
+accumulation only from above in the negative.
+\end{abstract}
+\maketitle
+
+\section{Results}
+For a zero--one matrix $A$ let $s(A)$ be the operator norm of entrywise
+multiplication $T\mapsto A\circ T$ on operators between the associated
+complex $\ell^2$ spaces. Write $\N$ for the set of finite values, and
+$\N_{r,c}$ for the subset attainable with at most $r$ ones per row and
+$c$ per column. Countable masks suffice \cite[\S3]{EG}.
+
+\begin{theorem}\label{th:chain}
+$[1.414,1.471]\subseteq\N_{3,8}$.
+\end{theorem}
+
+\begin{cor}\label{cor:half}
+For $x\ge1.37786$ the smallest maximum row degree realizing $x$ is
+$\lceil x^2\rceil$. In particular $[1.37786,\infty)\subseteq\N$.
+\end{cor}
+\begin{proof}
+Use the two-ones-per-row interval $[1.37786,\sqrt2]$ of \cite{I},
+Theorem~\ref{th:chain} from $\sqrt2$ to $1.4645$, and
+\cite[Theorem A]{EG} thereafter. The lower bound follows by factoring
+the rows against coordinate vectors. For the half-line starting at
+$1.407$ the first interval is already in \cite[Theorem A]{EG}.
+\end{proof}
+
+\begin{cor}\label{cor:one}
+Every accumulation point of $\N$ is approached strictly from below
+by finite mask norms.
+\end{cor}
+\begin{proof}
+Below $\sqrt2$ the two-edge projection estimate and the degree
+bound give the result \cite[Theorem 1.1 and \S4]{P}. At and above
+$\sqrt2$ use Theorem~\ref{th:chain} and \cite[Theorem A]{EG}.
+Every mask norm is the supremum over finite restrictions. Thus a
+sequence approaching from below can be replaced by a strictly
+increasing sequence of finite norms.
+\end{proof}
+This answers \cite[Question 4.9]{L}. In particular the answer does
+not depend on the additional numerical chain below $1.407$ in \cite{I}.
+Equivalently, every right endpoint of a gap is isolated, by closedness.
+
+\section{The five masks}\label{sec:masks}
+Start with a finite simple $(a,b)$-biregular bipartite graph $G$,
+$2\le a\le b$. In the direct construction set $Y=G$. In the
+subdivided construction insert one vertex in every edge of $G$
+to form $Y$. Use the mask
+\[
+ M(Y)=[\,\text{edge by vertex incidence of }Y\ \mid\ I_{E(Y)}\,].
+\]
+Each edge row meets its two endpoints and a column private to that
+edge. For example, with a degree-two endpoint on one side of $G$
+the direct construction has a column of degree two, one of degree
+$b$ and a private column at every row. All masks below have
+row degree three and column degree at most eight.
+
+\begin{center}
+\begin{tabular}{cclcc}
+$a$&$b$&Construction&Local upper $U$&Whole lower $L$\\ \hline
+2&6&direct&1.412489&1.418136\\
+3&4&direct&1.415179&1.430416\\
+7&8&subdivided&1.429607&1.438236\\
+3&5&direct&1.434594&1.454598\\
+3&6&direct&1.448368&1.472055
+\end{tabular}
+\end{center}
+
+Here $U$ bounds the mask on the universal covering tree of $Y$,
+with a private column at each edge. The bound $L$ holds on the
+finite graph when the girth of $G$ exceeds $64$. These inequalities
+are proved below with \texttt{bridge.py}.
+
+\begin{proof}[Deduction of Theorem~\ref{th:chain} from the bounds]
+For each pair, $G$ exists with arbitrarily large girth by
+\cite[\S5]{EG}. A restriction keeping $m$ edge rows becomes part
+of a forest when we restore the endpoints of those edges, provided
+the girth exceeds $m$. Each component embeds into the universal
+cover. Hence $U$ bounds all such restrictions, by monotonicity
+and the maximum rule for components.
+
+The class with degree bounds $(3,8)$ is stable under restriction and
+countable disjoint union. Its spectrum is closed \cite[\S4]{EG}.
+If $x\in(U,L)$ were missing, choose a gap $(s,t)$ containing $x$
+with $U<s<t<L$. Every finite mask in this class of norm at least
+$t$ has a restriction of norm at least $t$ with at most
+$t^2/(t^2-s^2)$ rows and as many columns by \cite[\S4]{EG}.
+Taking girth larger than this bound and $64$ gives a contradiction.
+Closedness adds the endpoints, and the table gives the overlap.
+\end{proof}
+
+\section{A periodic tree factorization}\label{sec:tree}
+Orient the covering tree of $Y$ toward an end. Write $p$ for the
+parent map and identify each edge with its child $w$. Color the
+vertices by phases modulo $h$ increasing by one from parent to
+child. The degrees in forward order are
+\[
+ (D_t)_{0\le t<h}=(a,b)\quad\text{or}\quad(a,2,b,2).
+\]
+For the latter, phases $0,2$ are the original sides and an inserted
+vertex has phase $1$ or $3$ according to its parent. Denote phase by
+$\phi$. The phase of an edge or its private column is by convention
+$\phi(pw)$. Put $d_t=1/(D_t-1)$, and for tree vertices set
+\[
+ z_v=e_v-d_t\sum_{pu=pv}e_u,\qquad t=\phi(pv).
+\]
+These vectors have squared length $1-d_t$ and are orthogonal along a
+parent ray. Centering gives
+\[
+ [v=u]=\ip{z_v}{z_u}+d_t[pv=pu].
+\]
+The two kinds of column entries at edge $w$ are
+\[
+ [v=w]+[v=pw]\quad\text{and}\quad [u=w],
+\]
+for vertex $v$ and the private column of edge $u$, respectively.
+
+Fix depth $n=24$, a multiple of $h$, and put
+$B=(\prod_{t=0}^{h-1} d_t)^{n/h}$. For each $t$ define an
+$(n+1)$ by $2n$ matrix, indices starting at zero, by
+\[
+ H^t_{j,i}=\beta_i^t[j=i\ \text{or}\ j=i+1],\qquad
+ H^t_{j,n+i}=\beta_i^t[j=i],\qquad
+ \beta_i^t=\prod_{\ell=1}^i d_{t+\ell}\quad (0\le i<n).
+\]
+Choose factors $H^t_{j,i}=\ip{x^t_j}{y^t_i}$ for all columns
+$0\le i<2n$. Phases with $d_t=1$ can be omitted.
+
+For edge $w$ use $\sum_{j=0}^n x_j^t\otimes z_{p^j w}$,
+taking $t=\phi(p^{j+1}w)$ in each summand. For vertex $v$ use
+$\sum_{i=0}^{n-1} y_i^t\otimes z_{p^iv}$ with $t=\phi(p^{i+1}v)$,
+and for the private column at $u$ use the same rule with $u$ and
+$y^t_{n+i}$. Keep distinct $t$ in orthogonal spaces.
+To verify the entries, expand each equality indicator by centering
+$n$ times. At step $i$ the column ancestor compares to row ancestor
+$j=i$ or $i+1$ for the two vertex terms, and $j=i$ for the private
+term. A nonzero centered product requires a common parent of phase $t$.
+The earlier column parent phases in reverse order were
+$t+1,\ldots,t+i$, giving exactly $\beta_i^t$. The three remainders
+are $B$ times
+\[
+ [p^nv=p^nw],\qquad [p^nv=p^{n+1}w],\qquad [p^nu=p^nw],
+\]
+each on the indicated column class only. Use three fresh spaces
+with basis vectors scaled by $\sqrt B$ and zero on the unused class.
+
+Hence a common upper bound for the following $3h$ numbers bounds the
+Schur norm. For each phase $r$, the row, vertex and private costs
+respectively are bounded by
+\begin{align*}
+ 3B+\sum_{t+j\equiv r}(1-d_t)\|x_j^t\|^2,\quad
+ 3B+\sum_{t+i+1\equiv r}(1-d_t)\|y_i^t\|^2,\quad
+ 3B+\sum_{t+i\equiv r}(1-d_t)\|y_{n+i}^t\|^2 ,
+\end{align*}
+with $0\le j\le n$, $0\le i<n$ and congruences modulo $h$.
+The bounds follow by orthogonality along each parent ray.
+
+\subsection{Checking the factors}
+The function \texttt{local} uses trial factors rounded to multiples
+of $10^{-12}$. For every entry with residual $e=H^t_{j,i}-
+\ip{x_j^t}{y_i^t}$ append a fresh coordinate with
+$\sqrt{|e|}$ on that row and $\operatorname{sgn}(e)\sqrt{|e|}$
+on that column. This realizes $H^t$ exactly, adding the absolute
+row and column sums of the residual to the respective squared lengths.
+All these calculations are rational. To find the trials, weight
+the rows and columns of $H^t$ by square roots of positive phase
+weights, split singular values equally and undo the weights.
+The integer lists in \texttt{CASES} give those trial weights in
+millionths. No claim of optimality or accuracy of a floating point
+calculation enters the inequalities.
+
+
+\section{The finite graph tests}\label{sec:bulk}
+Let $N=|E(G)|$. For any nonnegative unit vectors on the rows
+and columns of $M=M(Y)$, let $W$ be $N$ times $M$ multiplied
+on both sides by the respective diagonal matrices of vector entries.
+Then
+\[
+ s(M)\ge N^{-1}\|W\|_1=N^{-1}\Tr\sqrt{WW^{\mathsf T}},
+\]
+where $\|\cdot\|_1$ denotes trace norm. Pair with a contraction
+attaining trace duality and use the two unit vectors in the Schur
+norm test. We specify the vectors by giving the squared mass in
+each class, spread uniformly in that class.
+
+Let $P,Q$ be the orthogonal projections on the $N$ edges of $G$
+onto functions constant at each first-side vertex and each
+second-side vertex, respectively. They have ranks $N/a,N/b$.
+In the orthonormal bases of normalized star indicators, the
+matrix of mutual inner products is $A/\sqrt{ab}$ for the original
+biadjacency $A$ of $G$. Denote the eigenvalues of $A^{\mathsf T}A/(ab)$
+by $z_j\in[0,1]$, $1\le j\le N/b$.
+We can decompose into planes on which
+\[
+ P=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+ Q=\begin{pmatrix}z&\sqrt{z(1-z)}\\ \sqrt{z(1-z)}&1-z\end{pmatrix},
+ \quad z=z_j .
+\]
+Indeed the singular vector bases pair unit vectors with inner
+products $\sqrt{z_j}$ and orthogonal distinct pairs. A common
+direction at $z=1$ is padded with a spare orthogonal vector,
+possible since $1/a+1/b\le1$. This leaves $N/a-N/b$ first-side
+directions alone and $N-N/a-N/b$ null directions.
+
+\subsection{Direct construction}
+Use uniform edge mass and column masses $s,t,e=1-s-t$ on the two
+sides and the private columns. Then
+\[
+ WW^{\mathsf T}=eI+uP+vQ,\qquad u=a^2s,\quad v=b^2t.
+\]
+A plane contributes
+$F(z)=\sqrt{2e+u+v+2\sqrt{(e+u)(e+v)-uvz}}$
+to the trace of the square root, by trace and determinant.
+Thus the lower bound is
+\[
+ (1-1/a-1/b)\sqrt e+(1/a-1/b)\sqrt{e+u}
+     +\frac1b\mathbb E F(z),
+\]
+where the average is over $N/b$ eigenvalues. Since $F$ is concave
+by composition, the Bernstein polynomial of degree $m=32$ is a
+minorant by Jensen's inequality applied to a binomial random
+variable divided by $m$. Consequently
+\[
+ \mathbb E F(z)\ge
+ \sum_{j=0}^m w_j F(j/m),\qquad
+ w_j=\binom mj\sum_{i=0}^{m-j}(-1)^i\binom{m-j}i\,\mu_{j+i},
+ \qquad \mu_k=\mathbb E z^k .
+\]
+The $w_j$ are nonnegative and sum to one. For girth greater than
+$2m$, $\mu_k$ equals the number of closed walks of length $2k$
+from a degree-$b$ root in the biregular tree divided by $(ab)^k$.
+This follows by the trace expansion since such walks lift closed.
+At positive distance each step has one inward choice, with all
+other neighbors outward. At the root all $b$ choices are outward.
+The functions \texttt{moments} and \texttt{direct} compute this
+bound. In table order the four direct pairs $(s,t)$ are
+$(396,477),(420,443),(406,441),(398,438)$ divided by $1000$.
+
+\subsection{Subdivided construction}
+There are $N$ first and $N$ second half edges, both indexed by
+$E(G)$. Give them masses $r$ and $1-r$. Column classes in order
+are first vertices, second vertices, inserted vertices, first private
+and second private, of masses $s,t,m,f,g=1-s-t-m-f$.
+Use $(r,s,t,m,f)=(357,167,303,387,0)/1000$.
+Direct multiplication gives
+\[
+ WW^{\mathsf T}=
+ \begin{pmatrix}dI+uP&hI\\ hI&eI+vQ\end{pmatrix},\quad
+ \begin{aligned}
+ d&=r(m+f),&e&=(1-r)(m+g),\\
+ u&=ra^2s,&v&=(1-r)b^2t,\qquad h=\sqrt{r(1-r)}m .
+ \end{aligned}
+\]
+We use an elementary trace bound for this block form.
+Put $S(x,y)=\sqrt{x+y+2\sqrt{xy-h^2}}$.
+
+\begin{lemma}\label{lem:block}
+For $d,e>0$, $de\ge h^2$, and $u,v\ge0$ one has
+\[
+ \frac1N\Tr\sqrt{WW^{\mathsf T}}\ge
+ \sum_{i,j=0}^1 p_i q_j S(d+iu,e+jv),\qquad
+ (p_0,p_1)=(1-1/a,1/a),\quad(q_0,q_1)=(1-1/b,1/b).
+\]
+\end{lemma}
+\begin{proof}
+On a paired plane let $B(z)$ denote the four by four block on the
+two copies of that plane. We claim $\Tr\sqrt{B(z)}$ is concave in
+$z$. For $\lambda>0$ the determinant of $B(z)+\lambda I$ equals
+\[
+ \det D\cdot\det\big((e+\lambda)I-h^2D^{-1}+vQ\big),
+ \quad D=(d+\lambda)I+uP .
+\]
+The second determinant is affine in $z$, since the first two terms
+give a diagonal matrix and $Q$ has determinant zero and diagonal
+$z,1-z$. The determinant is positive. Its logarithm is therefore
+concave. Use the scalar identity
+\[
+ \sqrt{x}=\frac1{2\pi}\int_0^\infty
+       \log(1+x/\lambda)\,\frac{d\lambda}{\sqrt\lambda}
+       \qquad(x\ge0),
+\]
+obtained by integration by parts. Summing over eigenvalues proves
+the claim, since the normalization subtracts only $4\log\lambda$
+inside the integral.
+
+Use the chord from $0$ to $1$ on each plane. At both endpoints the
+projections commute, and a direction with projection values $(i,j)$
+contributes $S(d+iu,e+jv)$. The chord assigns one common direction
+with weight $z$ per plane. The normalized total weight for $(1,1)$
+is therefore
+\[
+ N^{-1}\sum_j z_j=N^{-1}\Tr(A^{\mathsf T}A)/(ab)=1/(ab).
+\]
+The marginals are $1/a$ and $1/b$, so the four weights are exactly
+$p_iq_j$. This proves the lemma.
+\end{proof}
+
+\subsection{Reproduction}
+Run \texttt{python3 bridge.py} with Python 3.10 or later and NumPy.
+The function \texttt{subdivided} applies Lemma~\ref{lem:block}.
+All radicals in the two whole-graph bounds are evaluated from below
+by $\lfloor 10^{12}\sqrt{x}\rfloor/10^{12}$ using integer square roots.
+Only nonnegative coefficients multiply the rounded radical values.
+The script rounds $U$ upward and $L$ downward in millionths and
+checks each overlap. The interval conclusion uses only the comparisons,
+so small platform-dependent variations in the trial factors are harmless
+provided the checks succeed.
+
+\begin{thebibliography}{EG}
+\bibitem{EG} N. Etz and J. Gray, \emph{Row degree and the set of norms
+of idempotent Schur multipliers}, version 1.0,
+\href{https://doi.org/10.5281/zenodo.25303561}{doi:10.5281/zenodo.25303561}.
+\bibitem{I} \emph{Explicit intervals from incidence masks of biregular graphs},
+\href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/incidence-intervals.md}{research guide}, with \texttt{check.py}.
+\bibitem{L} R. H. Levene, \emph{Norms of idempotent Schur multipliers},
+New York J. Math. 20 (2014), 325--352.
+\bibitem{P} \emph{Two more edges and the second accumulation point
+of Schur idempotent norms},
+\href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/accumulation.pdf}{research note in this directory}.
+\end{thebibliography}
+\end{document}

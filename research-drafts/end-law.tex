@@ -1,0 +1,280 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\meas}{\,d\nu}
+\newcommand{\Z}{\mathbb Z}
+\title[The effect of a fixed end]{The leading effect of a fixed end on the norm\\
+of a Schur idempotent}
+\date{Research draft. Not independently reviewed or Lean-verified.}
+\begin{document}
+\begin{abstract}
+Start with a finite tree continued by a ray of norm below
+the first perfect point. Place one extra leaf far out.
+On each parity the difference from the first perfect point
+has a nonzero leading coefficient. We express it by optimizing
+replacements on a geometric half-line. Two fixed ends contribute
+additively with no restriction on the relative arm lengths.
+The sign for any given end follows from the forbidden subsets
+for marked rays.
+\end{abstract}
+\maketitle
+
+\section{The effect of an end}
+Use $s$ for the Schur multiplier norm of the biadjacency mask
+on operators. Write $Y$ for the double ray with a leaf at the
+origin and $\sigma=s(Y)$ for the first perfect point of the
+norms. Let $p$ be its maximizing probability for the trace
+formula. Use spine distance $i$ from the origin, with $p_i$
+the mass at one such site. Then \cite[\S2]{O}
+\[
+ p_i=A_* r^i d_i(1+o(1)),\qquad d_{2j}=(r+r^{-1})/2,\quad
+ d_{2j+1}=1,\quad A_*>0,\quad r=0.88883153133\ldots.
+\]
+
+An end $B$ consists of a finite tree with a distinguished site
+labelled $b$ and a bare ray continuing from $b$ through sites
+$b+1,b+2,\ldots$. We assume $s(B)<\sigma$, including the
+continuing ray in this test. Write $B[k]$ for the graph with
+an extra leaf at site $k>b$. Labels allow indexing from the
+endpoint when the finite part is an initial segment with leaves.
+
+\begin{theorem}\label{th:law}
+For any fixed such end there are two finite \emph{nonzero} real
+numbers $G_0(B),G_1(B)$ with
+\[
+                    s(B[k])-\sigma=p_k G_{k\bmod2}(B)+o(p_k).
+\]
+For two ends $B_1,B_2$ truncate each at site $k_a$, identify
+these sites and put one leaf there. The resulting finite tree
+has norm
+\[
+            \sigma+\sum_{a=1}^2 p_{k_a}G_{k_a\bmod2}(B_a)
+                     +o(p_{k_1}+p_{k_2})
+                      \qquad(\min k_a\to\infty).
+\]
+\end{theorem}
+
+For example, if both ends give negative coefficients then the
+two-ended finite trees are strictly below $\sigma$ as soon
+as both arms are sufficiently long. If the signs differ, the
+effect of the nearer end dominates when the difference of the
+lengths tends to infinity. When the two leading terms cancel,
+the formula makes no assertion of a strict sign.
+
+\subsection{The variational coefficient}
+Use nonnegative summable vertex masses $x$, total $M(x)$,
+symmetric adjacency $A$, and
+\[
+ E(x)=\Tr|D_{\sqrt x} A D_{\sqrt x}|,\qquad
+                     \Phi(x)=E(x)-\sigma M(x).
+\]
+The norm is the supremum of $E$ on probabilities. At frequency
+$t>0$ the message from a site of mass $x_i$ towards a neighbor
+is $x_i/(t+x_i Z)$, with $Z$ the sum of other incoming
+messages. We use $d\nu=2\,dt/\pi$ and the matching integral
+of \cite[\S2]{O}. Joining trees with facing messages $U,V$ adds
+$\int\log(1+UV)\meas$ to the sum of the two $\Phi$ values.
+The gain is at most twice the geometric mean of the two
+endpoint masses.
+
+Fix $\eta\in\{0,1\}$ and use the doubly infinite geometric masses
+\[
+                    q_j=r^{-j}d_{\eta-j}/d_\eta .
+\]
+For $L\ge b$ let $U$ be the message from site $L+1$ towards
+$L$, using the pure masses on $j>L$, truncated at $N$ with
+$N\not\equiv\eta\bmod2$ and then taking $N\to\infty$.
+Let $V_0$ be the message from the decreasing half $j\le L$.
+Replace that half by the end through $L$ with arbitrary finite
+masses $w$ and outgoing message $V$. Put
+\begin{equation}\label{eq:gain}
+ G(L,w)=\Phi(w)-\Phi(q|_{j\le L})
+                   +\int\log\frac{1+UV}{1+UV_0}\meas ,
+ \qquad G_\eta(B)=\sup_{L,w}G(L,w).
+\end{equation}
+The supremum is unchanged by imposing a lower bound on $L$
+or requiring $L$ to be even, since one may extend the replacement
+by the common pure masses. Zero masses can be approached by
+positive ones by continuity.
+
+To justify the limiting message, in the direction of decreasing
+masses at every other site, of parity $1-\eta$, we have
+$tU_j/q_j\ge1-r^2$ by the two-step recursion from the initial
+value one. Thus logarithms contract by at least a factor $r^2$
+per pair in the sense of an upper Lipschitz bound. The same
+argument applies to the actual optimizing arm sent out from
+the mark, with some fixed contraction factor below one, since
+$p_s\asymp r^s$ and the leaf has positive mass
+\cite[\S2]{O}. At sites of odd distance from the mark the
+message there lies between $c p_s/t$ and $p_s/t$ for some
+$c>0$. Scale masses by $1/p_k$, and count from the mark
+towards the end by $s=k-j$. On fixed windows they converge
+to $q_j$. Comparing first over a fixed number of pairs
+and then sending that number to infinity proves convergence
+to $U$ at the cut. The parity in the truncation selects the
+sites at odd distance.
+
+Consequently, in the probability $p$ on $Y$, replacing the
+part at distances $\ge k-L$ on one arm by $p_k w$ gives
+\begin{equation}\label{eq:test}
+             \Phi=p_k(G(L,w)+o(1)),\qquad M=1+O(p_k)
+\end{equation}
+along the specified parity. Indeed the old removed masses after
+division by $p_k$ converge in $\ell^1$ by the geometric bound.
+For bounded $w$ the log terms are dominated after frequency
+scaling by $2\log(1+C/t^2)$. Thus \eqref{eq:test} holds also
+for converging $w$, with its limit used on the right.
+
+
+\section{Localization from a strict end bound}
+Use either one or two ends, indexed by $a$, with parameters
+$k_a$ and entrance labels $b_a$. For sites $j>b_a$ identify
+the bare portions with the corresponding arms of $Y$, at
+distance $k_a-j$ from the new mark. Include the new mark
+and its leaf among the common sites, and in the one-end
+case include the entire unchanged arm. Set $m=\min_a k_a$.
+For a probability $x$ write $z$ for all mass outside the common
+sites. Write $x^\circ$ for the restriction to common sites
+extended by zero to $Y$.
+
+\begin{lemma}\label{lem:local}
+For any fixed $C_0$, if $\Phi(x)\ge-C_0 r^m$ then
+\[
+ Z=z+\|\sqrt{x^\circ}-\sqrt p\|_2^2=O(r^m),
+                         \qquad |\Phi(x)|=O(r^m).
+\]
+Constants may depend on the fixed ends.
+\end{lemma}
+\begin{proof}
+Make a cut on each modified arm between labels $b_a+i$
+and $b_a+i+1$ for a common integer $1\le i\le K$, with $K$
+fixed and $m$ sufficiently large. Write $z_i$ for the mass
+on all detached ends, $y$ for the remaining masses extended
+by zero to $Y$, and $e_i$ for the sum of masses at both
+endpoints of all cuts. Each detached piece has norm at most
+$\sigma-\delta$ for some fixed $\delta>0$. Thus
+\begin{equation}\label{eq:cut}
+ \Phi(x)\le e_i-\delta z_i-c\|\sqrt y-\sqrt{(1-z_i)p}\|_2^2
+\end{equation}
+by the edge bound and the global stability estimate
+\cite[Theorem 1.1]{H}. By the triangle inequality, $Z$ is at
+most an absolute constant times $z_i$ plus an absolute constant
+times the squared distance here. Indeed
+$\|\sqrt{x^\circ}-\sqrt y\|_2^2\le z_i$ and
+$(1-\sqrt{1-z_i})^2\le z_i$. Hence
+\[
+              Z\le C(e_i+C_0r^m)
+\]
+with $C$ independent of $K$. Over these cuts every site is
+used at most twice and the sum of their $p$ masses is
+$O_K(r^m)$, so $\sum_i e_i\le4Z+O_K(r^m)$. Choose $K>8C$
+and average. This gives $Z=O(r^m)$, and \eqref{eq:cut} gives
+the other assertion.
+\end{proof}
+
+\begin{proof}[Proof of the expansions in Theorem~\ref{th:law}]
+Restricting $p$ to common sites gives a lower bound
+$\sigma-O(r^m)$ by cutting off geometric tails. We may therefore
+use Lemma~\ref{lem:local} on probabilities within $o(r^m)$ of
+the norm. In particular the difference from $\sigma$ is
+$O(r^m)$. For a single end this proves finiteness of
+\eqref{eq:gain} and the lower bound for the expansion, using
+\eqref{eq:test}.
+
+We detail the upper bound. Set $n=m-2-\max_a|b_a|$. On every
+arm to be cut there are no other marks through distance
+$n+1$. Its masses $u_s$ satisfy
+\[
+ u_{n+1}=O(r^n),\qquad
+                 \sum_{s=1}^n (u_s-p_s)^2/p_s=O(r^n).
+\]
+Indeed $p_s\gtrsim r^m$ there, so Lemma~\ref{lem:local}
+bounds $u_s/p_s$ uniformly from above. The central mass and
+leaf mass tend to their positive reference values.
+
+Apply the single-center replacement lemma \cite[Lemma 3.1]{O}.
+For a sufficiently large fixed $H$, one can cut at distances
+$h_a=n-R_a$, $H\le R_a\le2H$, and replace all central
+weights, including the entire unmodified arm if present, by
+the corresponding masses of $p$. The old $\Phi$ is at most
+the new $\Phi$ plus
+\[
+                  (C/\sqrt H+o_H(1))r^n ,
+\]
+where $o_H(1)\to0$ as $m\to\infty$ at fixed $H$.
+Each exterior left over has mass $O_H(r^m)$ by
+Lemma~\ref{lem:local} and the geometric bound.
+
+For just one end the replaced configuration is exactly the
+trial of \eqref{eq:test} with $L=k-h_1-1$ in a fixed finite
+set and $w$ uniformly bounded for fixed $H$. Pass to a
+subsequence with fixed $L$ and converging $w$ to bound the
+limsup of the new $\Phi/p_k$ by $G_\eta(B)$. Now send
+$H\to\infty$ to get the expansion.
+
+For two ends, the change of $\Phi$ in the replaced configuration
+relative to $p$ equals the sum of the two changes made
+separately up to $o_H(r^m)$. To check this, view the second
+change at its cut, before and after the first change. The
+outgoing messages from the center there differ by $O(\theta^{h_2})$
+in logarithm for a fixed $0<\theta<1$, uniformly in $t$.
+Indeed the central mark, its leaf and the neighboring masses
+are fixed, and one uses the message comparison of \cite[\S2]{O}
+along the second arm. For either attachment at the second cut,
+the log derivative of the joining term in this message
+is bounded by $\min(1,C_H r^{2m}/t^2)$ by the two incident
+mass bounds, also along log interpolation. Its integral is
+$O_H(r^m)$ as required. Each separate configuration has
+mass $1+O_H(r^m)$, so the one-end expansion bounds its $\Phi$
+from above by $p_{k_a}G_{k_a\bmod2}(B_a)+o_H(r^m)$.
+This argument avoids any comparability assumption on the two
+distances. Letting $H$ tend to infinity proves the joint
+upper bound. For the lower bound take two fixed trials of
+\eqref{eq:test} approaching the respective suprema. The same
+message argument gives additivity to $o(r^m)$, and the total
+mass tends to one. Normalize and take the suprema.
+\end{proof}
+
+\section{The sign never vanishes for a single end}
+\begin{proof}[Completion of Theorem~\ref{th:law}]
+Reduce twins on $B$. This does not affect the norm. In a
+tree twins are leaves sharing a neighbor, so for sufficiently
+large $k$ the same reduction applies to $B[k]$ and the added
+mark is unchanged. By \cite[Theorem 2.1]{C} the reduced
+original end is a ray, a fork, or a ray with marks at one
+parity. In an intrinsic indexing from its endpoint or fork,
+the added site is at $k$ plus a fixed integer.
+
+If an earlier branch and the new branch have opposite parities,
+start two steps before the earlier branch and keep just those
+two marks. The lower bound in \cite[Theorem 1.1]{B} for marks
+at $2$ and a distant odd site gives an excess $\gtrsim r^k$.
+For a fork and an odd site use this argument after shortening
+one short arm to a leaf. For a fork and an even site use the
+fork bound of the same theorem.
+
+In the remaining cases use the even indexing of \cite{C},
+including a possible mark at zero. This works also on a bare
+ray with the added mark. An earlier site $i\ge26$ gives
+an excess $\gtrsim r^k$ by starting at $i-26$ and using the
+test at $26$. Otherwise the earlier sites lie in
+$\{0,2,\ldots,24\}$. An excess $\gtrsim r^k$ occurs if all
+of $20,22,24$ are present, and a deficit $\gtrsim r^k$
+otherwise, again by \cite[Theorem 1.1]{B}. All shifts were
+fixed on each parity. This proves nonvanishing and decides
+the sign.
+\end{proof}
+
+\begin{thebibliography}{T}
+\bibitem{O} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/odd.tex}{A nearest-neighbor formula for Schur norms at sparse odd spacings}.
+\bibitem{B} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/graft.tex}{Replacing the end of an infinite ray at the first perfect Schur norm}.
+\bibitem{C} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/one-end.tex}{An accumulation point requiring two ends in the Schur idempotent norm spectrum}.
+\bibitem{H} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/hellinger.tex}{Hellinger stability at the first perfect Schur norm and an energy bound for arbitrary spacings}.
+\end{thebibliography}
+\end{document}

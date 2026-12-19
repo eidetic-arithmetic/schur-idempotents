@@ -1,0 +1,351 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\title[Rooted comparison for Schur multipliers]{Rooted comparison for Schur multipliers\\
+by a finite convex containment test}
+\date{Research draft. Not independently reviewed or Lean-verified.}
+\begin{document}
+\begin{abstract}
+Consider a real matrix joined to an arbitrary unknown matrix by
+one entry. We give a sufficient condition to replace the known
+part while preserving a bound on the Schur multiplier norm.
+The argument compresses the effect of a contraction at the
+attachment to one measure on the unit interval. Rational functions
+with prescribed double poles allow elimination of the measure by
+quadrature. With two poles the resulting containment test has
+five nonnegative coordinates, independent of the sizes of both
+matrices. All its witnesses admit finite polynomial and positive
+matrix checks.
+\end{abstract}
+\maketitle
+
+\section{One attachment}\label{sec:one}
+For a real rectangular matrix $M$ let $s(M)$ be the Schur multiplier
+norm on operators between the corresponding complex $\ell^2$
+spaces. Give $M$ a distinguished row, called its root and indexed
+by zero. For a matrix $E$ with distinguished column put
+\[
+ E+M=\begin{pmatrix} E&0\\ e_0 e_{\rm col}^{\top}&M\end{pmatrix}.
+\]
+This notation means joining along one edge. Write $\mathcal G(M,t)$
+for the set of real symmetric matrices of the form
+\[
+ G=\begin{pmatrix}X&M\\M^\top&Y\end{pmatrix}\succeq0,
+ \qquad G_{ii}\le t .
+\]
+It is nonempty exactly when $s(M)\le t$ by Schur factorization
+and realification \cite{G}. All matrices are finite unless indicated
+otherwise. For $G$ as above define its response at $z\in[0,1]$ by
+\begin{equation}\label{eq:response}
+ F_G(z)=\inf_{a_0=1,\, b}
+ \{ a^\top X a+b^\top Y b-2\sqrt z\, a^\top M b\}.
+\end{equation}
+Both $a,b$ are real vectors on the two sides and the only constraint
+is on coordinate zero of $a$. This function lies in $[0,t]$, by
+positivity and by testing $a=e_0,b=0$. For a finite positive measure
+$\mu$ set
+\[
+ \Phi(M,t;\mu)=\sup_{G\in\mathcal G(M,t)}\int F_G(z)\,d\mu(z).
+\]
+We use this quantity only for nonempty Gram sets.
+
+\begin{theorem}\label{th:root}
+Let $A,B$ be two rooted matrices and let $s(A)\le l\le t\le h$
+and $s(B)\le h$. Suppose that for every finitely supported
+probability on $[0,1]$,
+\begin{equation}\label{eq:order}
+ \Phi(A,l;\mu)\ge\Phi(B,h;\mu).
+\end{equation}
+Then for every $E$ we have
+\[
+ s(E+B)\le t\quad\Longrightarrow\quad s(E+A)\le t .
+\]
+\end{theorem}
+
+\begin{proof}
+The norm of a real matrix $J$ is the supremum of
+$2\sum_{ij}W_{ij}J_{ij}\sqrt{p_i p_j}$ over real contractions
+$W$ and probabilities $p$ on the disjoint union of the two sides
+\cite[\S2]{R}. Indeed real polar contractions attain the weighted
+trace norms, and the two sides can be taken to have mass $1/2$
+each. Fix such a test on $E+A$. Denote the contribution of the
+entries of $A$ by $u$ and that of all other entries by $v$.
+Write $K$ for the rectangular block of $W$ on $A$ and
+$K=P\Sigma Q^\top$ in orthogonal bases. Use the probability $\mu$
+with mass $P_{0j}^2$ at $z_j=\Sigma_{jj}^2$ for every left coordinate,
+including zeros for surplus rows. Equivalently $\mu$ is the
+spectral measure of $KK^\top$ at $e_0$.
+
+For vectors $r_i,c_j$ on the two sides of the tail put
+\[
+ \mathcal D_K(r,c)=\sum_i\|r_i\|^2+\sum_j\|c_j\|^2
+              -2\sum_{ij}K_{ij}\langle r_i,c_j\rangle .
+\]
+Fix any factor vectors of a rooted matrix $M$, of Gram $G$.
+Use linear combinations of its row vectors for $r_i$ and of its
+column vectors for $c_j$. Require the coefficient of its root
+vector among the row combinations to be $\sqrt{p_0}\,e_0$, where
+$p_0$ is the test mass of the new root. Then
+\begin{equation}\label{eq:rotate}
+ \inf\mathcal D_K(r,c)=p_0\int F_G\,d\mu.
+\end{equation}
+After the orthogonal changes $P^\top,Q^\top$ the minimization
+separates over singular directions. The prescribed root coefficient
+in row $j$ becomes $\sqrt{p_0}P_{0j}$, giving \eqref{eq:response}
+times its square by homogeneity. Directions with zero prescribed
+coefficient can use zero vectors. Surplus rows have no coupled
+column and give the same formula at $z=0$. Surplus columns may
+be set to zero.
+
+Apply \eqref{eq:rotate} to $M=A$. Using its factor vectors times
+the square root weights as a trial gives
+\[
+ u+p_0\Phi(A,l;\mu)\le l\,p(A)
+\]
+where $p(A)$ is the mass in the tail. Now fix a factorization of
+$E+B$ of cost $t$ and let $G_B$ be its tail Gram. Keep the
+vectors on $E$ weighted by $\sqrt p$ and use the combinations
+in \eqref{eq:rotate} for $M=B$. All mixed inner products between
+the prefix and tail are correct with the test weights, precisely
+because of the prescribed root coefficient. Applying the
+contraction inequality for $W$ to these two vector families gives
+\[
+ v\le t\,p(E)+\mathcal D_K(r,c).
+\]
+Taking the infimum yields $v\le t\,p(E)+p_0\Phi(B,h;\mu)$.
+Add the two bounds and use \eqref{eq:order}. Thus $u+v\le t$,
+as needed. Infinite prefixes are allowed by finite restriction.
+\end{proof}
+
+\section{Curvature and quadrature}\label{sec:quad}
+Use the variable $y=z/(1-z)$, allowing $y=\infty$ at $z=1$.
+
+\begin{lemma}\label{lem:stieltjes}
+For each $G$ the function $F_G$ is continuous on $[0,1]$.
+In the variable $y$ it is a nonnegative constant plus a finite
+sum of functions $b/(1+\alpha y)$, with $b\ge0$ and
+$0<\alpha\le1$. In particular it is convex and nonincreasing in $y$.
+\end{lemma}
+\begin{proof}
+Eliminating $b$ in \eqref{eq:response} gives the infimum of
+$a^\top(X-zL)a$ at $a_0=1$, where $L=MY^\dagger M^\top$ and
+$Y^\dagger$ is the inverse on the positive space, zero on the
+kernel. Indeed $M$ kills the kernel by positivity and
+$0\preceq L\preceq X$. In the subspace $a_0=0$ discard the
+kernel of the compression of $X$, which is killed by both matrices.
+Choose coordinates there making the two compressions $I$ and
+$\operatorname{diag}(\xi_i)$ with $0\le\xi_i\le1$. For $z<1$,
+completion of squares gives
+\[
+ F_G(z)=X_{00}-zL_{00}-\sum_i\frac{(u_i-zv_i)^2}{1-\xi_i z}
+\]
+with $u_i,v_i$ the cross entries. If $\xi_i=0$ then $v_i=0$,
+and if $\xi_i=1$ then $u_i=v_i$, by positivity of $L$ and
+$X-L$ respectively. This formula extends to the infimum at one
+by removing the vanishing terms there.
+
+At a pole $0<\xi_i<1$ the coefficient of $1/(1-\xi_i z)$ in
+this partial fraction expansion is $-(u_i-v_i/\xi_i)^2$.
+The remaining affine function has nonpositive slope. Indeed the
+slope is $-L_{00}+\sum_{\xi_i>0}v_i^2/\xi_i\le0$ by positivity
+of $L$. Substitute $z=y/(1+y)$ and take the constant term
+to be $F_G(1)$. This proves the representation.
+\end{proof}
+
+Choose positive numbers $b_1,\dots,b_k$ and put
+\[
+ D(y)=\prod_{i=1}^k(1+b_i y)^2,\qquad
+ \mathcal P=\{P(y)/D(y):\deg P\le2k\}.
+\]
+All these functions are bounded on the nonnegative half-line.
+
+\begin{lemma}\label{lem:gauss}
+For every finitely supported probability $\mu$ on $0\le y<\infty$
+there is a probability $\nu$ supported on zero and at most $k$
+positive points such that
+\[
+ \int p\,d\mu=\int p\,d\nu\quad(p\in\mathcal P),\qquad
+ \int F_G\,d\mu\le\int F_G\,d\nu\quad\text{for every }G.
+\]
+Here $F_G$ is expressed in the variable $y$.
+\end{lemma}
+\begin{proof}
+If at most $k$ positive points occur take $\nu=\mu$.
+Otherwise apply $k$-point Gaussian quadrature to
+$y\,d\mu(y)/D(y)$, with positive nodes $y_j$ and weights $a_j$,
+exact through degree $2k-1$. For completeness, the monic
+degree-$k$ orthogonal polynomial has $k$ simple roots in the open
+convex hull of the positive support. Otherwise multiplying by the
+product over its interior sign changes contradicts orthogonality.
+Interpolation on these roots and division by the polynomial
+give the asserted exactness, and testing squared Lagrange
+polynomials gives positive weights.
+
+For $d\mu/D$ take the weights $a_j/y_j$ at the positive nodes
+and choose the weight at zero to match the constant. This is exact
+through degree $2k$, by subtracting the value at zero and dividing
+by $y$. The weight at zero is nonnegative by testing
+$\prod(y-y_j)^2$. Multiplying all weights by $D$ gives the
+announced probability.
+
+For the inequality, multiply $F_G$ by $D$ and interpolate at zero
+and at each $y_j$ with both value and first derivative there.
+The polynomial of degree at most $2k$ so obtained is a majorant.
+Indeed the derivative of order $2k+1$ of $DF_G$ is nonpositive.
+For a term $D(y)/(1+\alpha y)$ divide the polynomial to leave
+the remainder $D(-1/\alpha)/(1+\alpha y)$, with
+$D(-1/\alpha)\ge0$. The interpolation error therefore has the
+claimed sign by the factor $y\prod(y-y_j)^2$, or by repeated
+Rolle's theorem. Divide by $D$ and use exactness.
+\end{proof}
+
+\section{A finite test}\label{sec:finite}
+Let $x=(w_0,\ldots,w_k,u_1,\ldots,u_k)\ge0$ and set
+\[
+ z_0=0,\qquad z_i=\frac{u_i}{u_i+w_i},\qquad
+ \Psi(x)=\Phi\Big(B,h;\sum_{i=0}^k w_i\delta_{z_i}\Big).
+\]
+Use zero for $0/0$. At $w_i=0$ the term is zero for every $u_i$.
+For fixed $G$ each summand $w_i F_G(z_i)$ is convex in
+$(w_i,u_i)$ since in the $y$ variable this is the perspective
+$w_i F_G(u_i/w_i)$ of a convex function, with continuous extension
+by zero. Thus $\Psi$ is convex and homogeneous, hence subadditive.
+
+\subsection{Lower functions from A}
+Take $G\in\mathcal G(A,l)$ and $p\in\mathcal P$ with
+\begin{equation}\label{eq:lower}
+ F_G(y/(1+y))\ge p(y)\quad(y\ge0).
+\end{equation}
+Build a linear form
+\[
+ a(x)=\alpha_0 w_0+\sum_{i=1}^k(\alpha_i w_i+\beta_i u_i)
+\]
+by taking $\alpha_0\le p(0)$ and $\alpha_i+\beta_i y\le p(y)$ for
+all $y\ge0$. In particular $\beta_i\le0$. When $G$ is positive
+definite, \eqref{eq:lower} is a polynomial check after clearing
+positive denominators. In fact
+\[
+ F_G(z)=\frac{\det G(z)}{\det G(z)_{\widehat0,\widehat0}},
+ \qquad G(z)=\begin{pmatrix}X&z A\\ A^\top&Y\end{pmatrix},
+\]
+by Schur complementation. The hat means deletion of the root.
+
+\subsection{Upper bounds from B}
+In the next lemma let $D$ with a subscript denote a diagonal
+matrix. Take $V$ with rows indexed by the rows of $B$ and columns
+indexed by $0,\ldots,k$, whose root row is all ones.
+\begin{lemma}\label{lem:upper}
+For nonnegative vectors $r,c$ on the rows and columns of $B$
+and a real square matrix $P$ of order the number of columns,
+suppose
+\begin{align}
+ D_r-V D_w V^\top&\succeq0,\label{eq:up1}\\
+ \begin{pmatrix}B^\top W B&P\\P^\top&D_c\end{pmatrix}&\succeq0,
+ \qquad W=D_r-V D_{w(1-z)} V^\top .\label{eq:up2}
+\end{align}
+Then
+\[
+ \Psi(x)\le h\left(\sum_i r_i+\sum_j c_j\right)-2\Tr P .
+\]
+\end{lemma}
+\begin{proof}
+For a Gram in $\mathcal G(B,h)$ suppose first $Y>0$. In
+\eqref{eq:response} use column $i$ of $V$ at $z_i$ and minimize
+over $b$. The weighted sum is at most
+\[
+ \Tr(X V D_w V^\top)-
+ \Tr(Y^{-1} B^\top V D_{w z}V^\top B)
+ \le h\sum_i r_i-\Tr(Y^{-1}B^\top W B).
+\]
+Here we paired $X\succeq B Y^{-1}B^\top$ with \eqref{eq:up1}.
+Pair \eqref{eq:up2} with the positive block matrix
+$\left(\begin{smallmatrix}Y^{-1}&-I\\-I&Y\end{smallmatrix}\right)$
+in the trace inner product. This gives the result using
+$\Tr(YD_c)\le h\sum_j c_j$. For singular $Y$ add $\eps I$ to it,
+which can only increase the responses, and let $\eps$ decrease
+to zero in the bound.
+\end{proof}
+
+\begin{theorem}\label{th:finite}
+Let $s(A)\le l\le t\le h$ and $s(B)\le h$. Use finitely many
+lower forms $a_j$ from $A$ and a finite set of vectors $x_i\ge0$
+with certified upper bounds $b_i\ge\Psi(x_i)$.
+Suppose a finite family of cones on subsets of the $x_i$ covers
+the nonnegative orthant. For each cone suppose a convex combination
+$a$ of the lower forms satisfies
+\[
+ a(x_i)\ge b_i
+\]
+on all its generators. Then \eqref{eq:order} holds. In particular
+$s(E+B)\le t$ implies $s(E+A)\le t$ for every $E$.
+\end{theorem}
+\begin{proof}
+By subadditivity $\Psi(x)\le\max_j a_j(x)$ on the orthant.
+For a finite probability $\mu$ with $z<1$ use
+Lemma~\ref{lem:gauss} in the $y$ variable. Write its quadrature
+measure with masses $w_i$ at $0,y_1,\ldots,y_k$, padding with
+zeros, and take $u_i=w_i y_i$. Then $\Phi(B,h;\mu)\le\Psi(x)$.
+For each lower form use its own Gram and rational function.
+The integral of the response for $\mu$ is at least the integral
+of $p$ for $\mu$, which equals the integral of $p$ for the
+quadrature measure, hence is at least $a_j(x)$. This proves
+\eqref{eq:order}.
+
+For mass at $z=1$ move that atom up to one from below. For each
+fixed Gram on $B$ use continuity of its response. On the other
+side one can use the same finite list of Grams throughout,
+taking the maximum of their integrals, also continuous.
+Theorem~\ref{th:root} finishes the argument.
+\end{proof}
+
+\section{Verifying a cover without volume calculations}\label{sec:cover}
+A convenient method for the previous theorem uses simplicial cones.
+Intersect the orthant with the hyperplane of coordinate sum one
+and normalize each generator to lie there. We give a test that
+allows overlaps, applicable also in dimensions other than five.
+
+\begin{lemma}\label{lem:cover}
+Let $\mathcal S$ be a finite list of full-dimensional simplices
+inside a simplex $\Delta$, all of the same dimension $n$ as
+$\Delta$. Suppose every facet in the list not lying on
+$\partial\Delta$ occurs an even number of times, counting facets
+with the same vertex sets. Suppose also that the facets lying on
+one specified facet $\Delta'$ of $\Delta$ pass the same test
+recursively inside $\Delta'$. In dimension zero require odd
+multiplicity. Then $\mathcal S$ covers $\Delta$.
+\end{lemma}
+\begin{proof}
+At an interior point off all the facets count the covering simplices
+modulo two. The parity is constant, since between any two generic
+points a polygonal path can cross the facet hyperplanes transversely
+away from faces of codimension at least two and intersections of
+distinct hyperplanes. Each crossing changes the count by an even
+number. On moving inward from a generic point of $\Delta'$ the
+count is odd by induction. Thus every generic point is covered,
+and the union is closed.
+\end{proof}
+
+This test needs only integer determinant signs for independence,
+sets of vertex labels for pairing, and coordinate zeros for the
+boundary. The cone inequalities in Theorem~\ref{th:finite} are
+linear tests on the same vertices. In particular a program
+finding the cover may use floating point without any assumptions
+on its triangulation algorithm.
+
+\begin{thebibliography}{G}
+\bibitem{G} J. Gray, \emph{Strict separation of idempotent multiplier norms},
+\href{https://github.com/Jason1649/Math/tree/main/papers/07-Fourier-Norm-Spectra/Separation-of-Idempotent-Norms}{Fourier norm spectra manuscripts}.
+\bibitem{R} \emph{A local variational formula for Schur norms on
+trees and a sharp spacing theorem for pendant vertices},
+\href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/reflection.tex}{research note in this directory}.
+\end{thebibliography}
+\end{document}

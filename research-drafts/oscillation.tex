@@ -1,0 +1,240 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\meas}{\,d\nu}
+\title[Oscillation at the first perfect Schur norm]{An oscillation of order $10^{-35}$\\
+in the approach to the first perfect Schur norm}
+\date{Research draft. Not independently reviewed or Lean-verified.}
+\begin{document}
+\begin{abstract}
+After division by the exponential rate, the convergence of the
+periodic Schur norms to the first perfect point has two distinct
+limits. Their relative difference is between $1.90$ and $1.94$
+times $10^{-35}$. This disproves the geometric mean formula for
+the interaction across an odd gap. We use positive test vectors
+and a quadratic error bound uniform over all competitors.
+\end{abstract}
+\maketitle
+
+\section{Two different limits}
+On the double ray with an extra leaf at each site in
+$S\subseteq\Z$ let $f(S)$ denote the norm of Schur multiplication
+by the biadjacency mask on operators between complex Hilbert
+spaces. Write
+\[
+       T_q=f(q\Z),\qquad s_q=f(\{0,q\}),\qquad
+                        \sigma=f(\{0\}).
+\]
+The numbers $T_q$ decrease strictly to $\sigma$ through odd $q$
+\cite{F}. They are upper endpoints of full intervals in the
+Schur idempotent norms for all large odd $q$ \cite{I}.
+Use the geometric decay parameter $r=0.88883153133\ldots$ and
+the tail amplitude $A_*>0$ of the one-leaf maximizing probability
+in \cite[Section 1]{R}.
+
+\begin{theorem}\label{th:osc}
+For $\eta=0,1$ define
+\[
+ c_\eta=\lim_{\substack{n\to\infty\\ n\equiv\eta\bmod2}}
+             \frac{T_{2n+1}-\sigma}{A_*r^n}.
+\]
+Then
+\begin{align*}
+ |c_0-0.15925162858549104014838648257978866350|&<10^{-38},\\
+ |c_1-0.15925162858549104014838648257978866045|&<10^{-38},\\
+      1.90\cdot10^{-35} < \frac{c_0-c_1}{c_0}
+                           &<1.94\cdot10^{-35}.
+\end{align*}
+The same limits hold with $2(s_{2n+1}-\sigma)$ in the numerator.
+In particular for $n$ even and sufficiently large
+\[
+   \frac{T_{2n+3}-\sigma}{T_{2n+1}-\sigma}<r<
+   \frac{T_{2n+5}-\sigma}{T_{2n+3}-\sigma}.
+\]
+\end{theorem}
+
+\begin{cor}\label{cor:geo}
+Neither odd interaction $\JJ_\eta(a,b)$ is a constant times
+$\sqrt{ab}$. For each parity even the normalized interaction
+$\JJ_\eta(a,b)/\JJ_\eta(1,1)$ differs from the geometric
+mean at $(1,r^2)$.
+\end{cor}
+\begin{proof}
+The limits in the theorem are $c_\eta=\JJ_\eta(1,1)/A_*$
+by \cite[Theorem 1.1]{O}. The shift identity there gives
+$\JJ_\eta(1,r^2)=r\JJ_{1-\eta}(1,1)$. Apply the strict inequality.
+\end{proof}
+
+The analytic even function $\JJ_0(\exp x,\exp(-x))$ has
+period $-2\log r$ by \cite{O,A}, with translation by half
+that period giving parity one. The theorem detects the
+oscillation using values just at those two phases. It
+also detects a nonconstant dual function for the product test
+in \cite{H}. At phase zero that function has value
+$\JJ_\eta(1,1)/2$ by symmetry and concavity.
+
+\section{Estimating the integrals}
+We specify the finite tests in detail. The same estimates
+will allow interpolation between phases with much shorter
+trials. Use the notation of \cite{R}. For the mass profile
+$P$ about a central edge let $D$ be the number of variable
+sites on each side. All others carry the geometric masses
+with amplitudes $a,b$, in units of $A_*$. At each of the
+two cuts let $U$ be the message from the retained part,
+$\pi_e$ the probability of occupation of this edge, $\pi_e^\circ$
+its probability before the join and $v=-t U'(t)/U(t)$.
+By \cite[Lemma 2.1]{R} we need integrals, against $d\nu=2\,dt/\pi$,
+of just the following functions $f$:
+\begin{enumerate}
+\item the coverage probability at each internal site,
+\item $v(\pi_e-\pi_e^\circ)$ at each cut.
+\end{enumerate}
+Put $M=8 r^{-D}$, bounding all
+masses at an internal site, its neighbors and either endpoint
+of a cut in both the joined and separate paths.
+
+\begin{lemma}\label{lem:sampling}
+Take $\beta>1$, $h=\log\beta$ and integers $k_-\le k_+$.
+For either type of integral the absolute error of
+\[
+                \frac{2h}{\pi}\sum_{k=k_-}^{k_+}\beta^k f(\beta^k)
+\]
+is at most
+\[
+       2\beta^{k_-}+6M^2\beta^{-k_+}
+                  +\frac{10^6 M}{\exp(3\pi/h)-1}.
+\]
+\end{lemma}
+\begin{proof}
+First take finite truncations. At a complex argument $z$
+with $|\arg z|\le\theta=3/2$, a message from a site of mass
+$p$ is in the same sector. It has the form
+$p\sum_j \alpha_j z/(z^2+\lambda_j^2)$ with
+$\alpha_j\ge0$, $\sum\alpha_j=1$ for the spectral measure
+of that site in the separate weighted path. This follows
+by elimination or the diagonal resolvent identity of
+\cite[Section 2]{T}. Thus with $C=\sec\theta<15$ its modulus
+is at most $Cp/|z|$ and its logarithmic derivative in modulus
+is at most $C^2$. Indeed each summand has logarithmic
+derivative bounded by $C$ and the modulus of the sum is
+at least $1/C$ times the sum of moduli.
+
+For messages $U,V$ at the two ends of an edge,
+$|1+UV|\ge(1+|UV|)/C$. Thus occupation is bounded in modulus
+by $C\min(1,C^2 M^2/|z|^2)$ at each relevant edge. Summing
+for coverage or using the derivative bound gives in both cases
+\[
+                  |f(z)|\le2 C^3\min(1,C^2M^2/|z|^2).
+\]
+On either line $s=x\pm\mathrm i\theta$ the integral of the
+absolute value of $e^s f(e^s)$ in $x$ is at most $4C^4M$.
+The bound also holds throughout the strip, with exponential
+decay at both ends. Shift the Fourier integral to these
+lines at frequencies $2\pi j/h$ and periodize as in
+\cite[Section 2]{P}. Summing over $j\ne0$ gives the last
+term in the lemma since $16 C^4/\pi<10^6$. On the real axis
+$|f(t)|\le\min(1,2M^2/t^2)$ by the real probability formulas
+and $|v|\le1$. The omitted samples give the first two terms
+by geometric summation. All bounds survive the limiting
+truncations of \cite[Section 2]{R}.
+\end{proof}
+
+\section{Messages and the verification}
+On each side use $j=1$ nearest the middle edge and $j=D+1$
+at the cut on the retained side. The pure mass for this
+orientation is $p_j=a r^{1-j}d_{\eta+1-j}$ on the left and
+the same with $b$ for $a$ on the right. This formula also
+gives the continuation toward negative $j$ before joining.
+Compute the incoming message $U$ and its logarithmic derivative
+as follows. Let $J$ be $D+1$ or $D+2$, whichever has parity
+$\eta$. At sites $j\equiv J\bmod2$ use
+\[
+ Y_j=tU_j/p_j,\qquad W_j=tY_j'(t),\qquad \rho=r^2
+\]
+for the messages sent inward. Use $Y=1,W=0$ initially at
+$J+2m$ and take $m$ steps with
+\begin{align*}
+ X_j&=t^2/(p_jp_{j+1}),\qquad
+      Z_j=1+X_j+Y_{j+2}/\rho,\\
+ Y_j&=1-1/Z_j,\qquad W_j=(2X_j+W_{j+2}/\rho)/Z_j^2 .
+\end{align*}
+This is \cite[Eq.~(6)]{R} and its derivative. For either
+the exact or approximate values $1-\rho\le Y\le1$, $|W|\le2$
+since the message log derivative has modulus at most one.
+Both diagonal partials in the update are at most $\rho$,
+and the absolute partial of the second update in $Y$ is
+at most $12$ by $Z_j\ge 1/\rho+X_j$. So at $J$ the error in
+either coordinate is at most
+\[
+                    (2+12m)\rho^{m-1}.
+\]
+Add symmetric balls of the indicated radius or larger. Recover
+$U_J=Y_Jp_J/t$ and $v_J=1-W_J/Y_J$. If necessary take one
+ordinary step $U=1/(t/p_{D+1}+U_J)$,
+$v=1-UU_J(1+v_J)$. To find the pure opposing message start
+at $-l-1$ with the interval $[0,2]$, valid since
+$p_{-l-1}\le 2r^{l+2}<\beta^{k_-}$. Apply the scalar recursion
+forward from $-l$ through $D$. On the joined path use the
+computed incoming messages from the two sides and propagate
+over the whole internal string. This gives every coverage
+and both changes of occupation. For equal reflected halves
+it suffices to compute one side.
+
+Here are the two choices of parameters in \texttt{oscillation.py}.
+The last three columns give the working precision in bits and
+the added radii for the two-step recurrence at $J$ and for each
+individual integral by Lemma~\ref{lem:sampling}.
+\[
+\begin{array}{rrrrrrrrr}
+ \toprule
+ D&\beta&k_-&k_+&m&l&\text{bits}&\text{recursion}&\text{integral}\\
+ \midrule
+ 1100&30/29&-3600&11500&1300&1250&480&10^{-119}&10^{-48}\\
+ 500&13/12&-550&2160&620&500&296&10^{-55}&10^{-16}\\
+ \bottomrule
+\end{array}
+\]
+The shorter choice is included for use at intermediate phases.
+The tests use Arb for the arithmetic, including the constants
+and the comparisons of the error bounds. They check all trial
+hypotheses, using the pure profiles outside the cut. For
+those exterior sites the growth and ratio bounds follow directly
+from the amplitudes and the bounds on $r$. Finally
+\cite[Theorem 1.1]{R} bounds the error of the trial against
+the full supremum, using only these residuals, the depth
+and $r$.
+
+\begin{proof}[Proof of Theorem~\ref{th:osc}]
+Run \texttt{python3 precision.py} and \texttt{python3 oscillation.py}
+with python-flint. The first test supplies the enclosures of
+$\sigma,r$ in \cite{P}. For $\eta=0,1$ in that order use
+$a=b=1$ and the longer parameters. The two lists in
+\texttt{oscillation.json} are integer masses in units of
+$10^{-54}$, ordered from $j=1$ to $j=1100$, used on both
+halves. For each trial the two internal residual sums together
+with the two boundary integrals give its gain by
+\cite[Lemma 2.1]{R}. The check encloses the interval from this
+gain to the gain plus the quadratic error. The two enclosures
+give the three strict inequalities of the theorem. Both
+asymptotics follow from \cite[Theorem 1.1]{O}, since the
+equal-mass split maximizes the interaction for a single pair.
+The last pair of strict comparisons follows on taking ratios.
+\end{proof}
+\begin{thebibliography}{T}
+\bibitem{A} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/analytic.tex}{Analyticity and strict curvature of the Schur interaction at all positive mass ratios}.
+\bibitem{F} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/reflection.tex}{A local variational formula for Schur norms on trees and a sharp spacing theorem for pendant vertices}.
+\bibitem{H} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/phase.tex}{A sharp product formula for Schur norms and the division of mass across an odd gap}.
+\bibitem{I} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/onset.tex}{Intervals of Schur idempotent norms start at the first perfect point}.
+\bibitem{O} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/odd.tex}{A nearest-neighbor formula for Schur norms at sparse odd spacings}.
+\bibitem{P} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/precision.tex}{High precision enclosures of the first perfect Schur norm and its geometric decay parameter}.
+\bibitem{R} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/residual.tex}{A quadratic error bound for the Schur interaction across a long odd gap}.
+\bibitem{T} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/ratios.tex}{An exact decay equation for the optimizing weights at the first perfect Schur norm}.
+\end{thebibliography}
+\end{document}

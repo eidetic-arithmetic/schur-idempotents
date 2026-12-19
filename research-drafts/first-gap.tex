@@ -1,0 +1,249 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\join}{\mathcal B}
+\title[The first gap on a marked ray]{The first gap on a marked ray\\
+at the first perfect Schur norm}
+\date{Research draft. Not independently reviewed or Lean-verified.}
+\begin{document}
+\begin{abstract}
+We determine the exponential scale of the norm excess for
+an arbitrary marked ray whose first mark is far enough from
+the endpoint. For two leaves at distances $i,i+d$, an odd
+gap contributes on the scale $r^{d/2}$ until $d=2i$ and
+on the smaller scale $r^{d-i}$ thereafter. An even gap
+contributes on the scale $r^d$ throughout. Only the first
+gap needs a boundary correction, even with infinitely many
+marks of both parities. We give a version for arbitrary
+fixed subcritical tree ends when the first gap is odd.
+\end{abstract}
+\maketitle
+
+\section{The boundary correction}
+Use the Schur multiplier norm $s$ of the biadjacency mask
+of a tree on operators between complex coordinate Hilbert
+spaces. A mark means one additional leaf. Write $Y$ for the
+double ray with one mark, $\sigma=s(Y)$ for the first perfect
+point of the set of norms and
+$r=0.88883153\ldots$ for its decay parameter \cite{P}.
+Use
+\[
+ e(d)=\begin{cases}d/2 & d\text{ odd},\\d & d\text{ even},\end{cases}
+ \qquad
+ e_i(d)=\begin{cases}\max(d/2,d-i)&d\text{ odd},\\
+                     d&d\text{ even}.\end{cases}
+\]
+On a ray $0,1,2,\ldots$ put marks at
+$i=i_1<i_2<\cdots$ with successive gaps $d_j=i_{j+1}-i_j$.
+The list can be finite or infinite and has at least two terms.
+Set $d=d_1$ and
+\[
+                 Q=\sup_{j\ge2} r^{e(d_j)}
+\]
+with empty supremum taken as zero.
+
+\begin{theorem}\label{th:first}
+For all sufficiently large $i$, the norm $T$ of the marked
+ray satisfies
+\begin{equation}\label{eq:first}
+                 T-\sigma\asymp r^{e_i(d)}+Q .
+\end{equation}
+The implicit positive constants and the starting index are
+absolute, with no condition on the gaps.
+\end{theorem}
+
+If $d$ is even and $i,d\to\infty$, with just two marks,
+we will also show $T-\sigma\sim\mathcal A r^d$ for the
+same constant $\mathcal A>0$ as on the double ray \cite{E}.
+For odd $d$ and two marks, a convenient equivalent statement
+of \eqref{eq:first} is
+\[
+       (T-\sigma)(T-\lambda_i)\asymp r^d
+\]
+where $\lambda_i$ is the norm of the ray with just its
+first mark. Indeed $\sigma-\lambda_i\asymp r^i$ by \cite{R}.
+
+In the next version add a fixed finite tree at site zero,
+disjoint except for that vertex. Suppose the resulting ray
+without any of the listed marks has norm strictly below
+$\sigma$. Let $s_i$ be its norm with just the first mark.
+Write $a_+=\max(a,0)$ for a real number $a$.
+\begin{theorem}\label{th:end}
+For every such fixed tree and odd first gap $d$,
+\begin{equation}\label{eq:end}
+ T-\sigma\asymp
+   (s_i-\sigma)_++\frac{r^d}{r^{d/2}+(\sigma-s_i)_+}+Q
+\end{equation}
+for all sufficiently large $i$, uniformly over the gaps.
+\end{theorem}
+
+Thus even when the effect of the end on the first mark is
+very small, one can use its actual norm to compute the
+order of the interaction. For example if $s_i=\sigma$,
+the two-mark excess has the full odd-gap exponent at
+arbitrarily large separation.
+
+\section{Two marks and one end}
+We use the product estimates of \cite[Theorem 1.1]{J}.
+For a tree $G$ with a distinguished mark $v$ followed by
+a bare ray, at a price $t\ge s(G)$ set
+\[
+ b_G(t)=\inf_{x_v=1}(tM(x)-E_G(x)),\quad
+ M(x)=\sum x_u,\quad E_G(x)=\Tr|D_x A_G D_x| .
+\]
+Here $A_G$ is symmetric adjacency, $D_x$ has diagonal
+$\sqrt{x_u}$ and $x$ varies over nonnegative summable masses.
+In particular $b_G(t)\ge t-s(G)$, since $s(G)$ is the
+supremum of $E_G$ on probabilities.
+
+\begin{lemma}\label{lem:end}
+For the ray $G_i$ with the fixed tree of Theorem~\ref{th:end}
+and just the mark at $i$, we have $s_i\to\sigma$ and
+\[
+              t-s_i\le b_{G_i}(t)\le C(t-s_i)
+                           \qquad(t\ge s_i)
+\]
+for all large $i$. The same bounds hold on $Y$ with
+$\sigma$ in place of $s_i$.
+\end{lemma}
+\begin{proof}
+Truncating the one-leaf optimizer gives the limiting lower
+bound for $s_i$. For any probability cut between the fixed
+end and $i$ at an edge of cost $O(1/i)$, using the sum of
+the endpoint masses to bound the trace cost. The left and
+right pieces are bounded by the fixed norm below $\sigma$
+and by $\sigma$, respectively. Thus $s_i\to\sigma$ and
+near maximizers have vanishing mass on the left piece.
+The right piece extended by zero on $Y$ converges in
+$\ell^1$ to the one-leaf optimizer by \cite[Lemma 6.1]{E}.
+For large $i$ an optimizer exists by cutting the infinite
+tail as in \cite[Section 2]{J}, since $s_i>4/\pi$. Its
+mass at $i$ stays bounded away from zero. Use it rescaled
+to mass one there for the upper bound. The same argument
+on $Y$ is immediate.
+\end{proof}
+
+\begin{lemma}\label{lem:two}
+With only two marks and odd $d$, \eqref{eq:end} holds.
+\end{lemma}
+\begin{proof}
+First let $i,d\to\infty$. Join $G_i$ with $Y$ at distance
+$d$, marking the beginning of each free arm. Both pieces
+have arbitrarily large one-leaf neighborhoods there. By
+\cite[Corollary 1.2]{J} the joined norm $T$ tends to
+$\sigma$ and strictly exceeds $\max(s_i,\sigma)$ for
+large indices. Use Lemma~\ref{lem:end} and the product
+formula to obtain
+\begin{equation}\label{eq:product}
+                (T-\sigma)(T-s_i)\asymp z(T)^d
+\end{equation}
+where $z$ is the inverse geometric price, so
+$0\le r-z(T)\le C(T-\sigma)$.
+If $s_i-\sigma\ge r^{d/2}$, \eqref{eq:product} gives
+$T-\sigma\asymp s_i-\sigma$ directly. Otherwise it gives
+$T-\sigma=O(r^{d/2})$, and hence $z(T)^d\sim r^d$.
+Solving the quadratic with positive root gives
+\eqref{eq:end}. For $d$ bounded the norm tends for each
+fixed $d$ to that of the two marked sites on a double ray
+by the same cut argument as in Lemma~\ref{lem:end}. This
+is strictly above $\sigma$ by \cite[Theorem 1.2]{S}.
+These estimates along all sequences give the uniform
+statement for sufficiently large $i$.
+\end{proof}
+
+\begin{prop}\label{prop:even}
+For just two marks on the ordinary ray at $i,i+d$, with $d$
+even, $T-\sigma\asymp r^d$ for all sufficiently large $i$.
+As $i,d\to\infty$ one has $T-\sigma\sim\mathcal A r^d$.
+\end{prop}
+\begin{proof}
+Restriction from the double ray gives
+$T-\sigma\le(\mathcal A+o(1))r^d$ by
+\cite[Theorem 1.1]{E}. As $i,d\to\infty$, use
+\cite[Theorem 1.1 and Corollary 1.2]{J} at the joined norm
+to get $T>\sigma$ and $b_Y(T)\gtrsim z(T)^d\sim r^d$.
+Thus $T-\sigma\gtrsim r^d$ by Lemma~\ref{lem:end}.
+Bounded $d$ is handled as in Lemma~\ref{lem:two}.
+
+For the constant, reduce to even $i$ by deleting the initial
+site if necessary, which gives a lower bound. Now use
+\cite[Theorem 2.1]{Q} with a bare end, $i/2$ columns before
+the first mark and the two marks separated by $N=d/2$
+columns. Its scale hypothesis holds by the two bounds
+just proved. The contribution at the second mark is
+$\mathcal A (r^2)^N$ to within $o(r^d)$, giving the sharp
+lower bound. No comparison of $i$ and $d$ is required.
+\end{proof}
+
+\section{All remaining gaps}
+For a finite list of marks with arbitrary parities on the
+double ray, write $Q'$ for the maximum of $r^{e(h)}$ over
+its gaps $h$, zero if it has only one mark. The double-ray
+norm satisfies
+\begin{equation}\label{eq:double}
+                       s-\sigma\le C Q'.
+\end{equation}
+Indeed for $Q'$ small and positive take $n$ the integer
+part of the minimum $e(h)$. Then odd gaps are at least
+$2n+1$ and even gaps at least $n$. In \cite[Theorem 1.1]{M}
+the odd terms are bounded by constants times the geometric
+means of adjacent masses and the even terms by constants
+times their sums, all before multiplication by $r^n$.
+This gives \eqref{eq:double}, with the remaining cases
+following by the degree bound and the definition of $\sigma$.
+
+\begin{proof}[Proof of Theorems~\ref{th:first} and \ref{th:end}]
+Finite lists suffice with uniform constants by exhaustion.
+On the ordinary ray the two-mark result in the odd case
+follows from Lemma~\ref{lem:two} and
+$\sigma-\lambda_i\asymp r^i$. In the even case it follows
+from Proposition~\ref{prop:even}. Thus in both theorems
+the terms before $Q$ follow as lower bounds by restriction.
+In particular we already have $T-\sigma\gtrsim r^d$.
+
+For $j\ge2$ use the ordinary ray with just the marks
+$i_j,i_{j+1}$ as a restriction. This gives
+$T-\sigma\gtrsim r^{e(d_j)}$ unless $d_j$ is odd with
+$d_j/2>i_j$. In that case $i_j\ge d$, so the bound by
+$r^d$ suffices. This proves the lower estimates.
+
+For an even first gap in Theorem~\ref{th:first}, restriction
+from the whole double ray and \eqref{eq:double} prove the
+upper bound at once. Suppose then that $d$ is odd, allowing
+the fixed tree. It suffices to work along sequences $i\to\infty$
+with the asserted upper bound tending to zero, since all
+norms under consideration are bounded. Then $d\to\infty$
+and $Q\to0$. Take $G_i$ as one piece and the double ray
+with all the marks from $i_2$ onwards as the other, with
+its free arm pointing left. By \eqref{eq:double} the latter
+norm $s'$ lies in $[\sigma,\sigma+C Q]$, and its one-leaf
+neighborhood at $i_2$ grows without bound. Apply
+\cite[Corollary 1.2]{J} at $T$ and use the lower bounds
+on both savings. We get
+\[
+           (T-s_i)(T-s')\le C_1 z(T)^d\le C_1 r^d .
+\]
+If $T-\sigma\le 2\max((s_i-\sigma)_+,s'-\sigma)$ we are
+done. Otherwise $T-s'\ge (T-\sigma)/2$ and
+$T-s_i\ge (T-\sigma)/2+(\sigma-s_i)_+$. This gives the
+remaining upper estimate by the same quadratic bound.
+\end{proof}
+
+\begin{thebibliography}{T}
+\bibitem{E} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/even.tex}{The leading interaction of sparse leaves at the first perfect Schur norm}.
+\bibitem{J} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/joining.tex}{A product test for joining two trees at a given Schur norm}.
+\bibitem{M} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/mixed.tex}{Mixed spacings of sparse leaves and the sharp even spacing problem for Schur norms}.
+\bibitem{P} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/ratios.tex}{An exact decay equation for the optimizing weights at the first perfect Schur norm}.
+\bibitem{Q} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/rowgap.tex}{Three ones per row are necessary at the first interval of Schur idempotent norms}.
+\bibitem{R} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/rates.tex}{Sharp rates of accumulation on both sides of the first perfect Schur norm}.
+\bibitem{S} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/spacing.tex}{Logarithmic accumulation at the first perfect point of the Schur idempotent norm spectrum}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,395 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\title{The Schur norm and mass profile of the infinite tripod}
+\date{Research draft. Not independently reviewed or Lean-verified.}
+\begin{document}
+\begin{abstract}
+We compute the norm of three rays meeting in one vertex in
+a rational interval of width $10^{-12}$. The unique
+maximizing probability has an exponentially asymptotic
+two-periodic ratio profile with decay determined by a scalar
+equation. Its two different polar boundary conditions enter
+with multiplicities one and two. The distinction persists
+arbitrarily far from the branch point.
+\end{abstract}
+\maketitle
+\section{A second decay equation}
+Let $Y$ be the tree with three infinite rays from one vertex $o$.
+Write $\tau$ for the operator norm of Schur multiplication by
+its biadjacency matrix on operators between complex $\ell^2$
+spaces. With $A$ symmetric adjacency, $D_p=\diag(\sqrt{p_i})$
+and $H_p=D_p A D_p$, this is the supremum of
+$E(p)=\Tr |H_p|$ over vertex probabilities \cite[\S2]{F}.
+For $0<z<1$ set
+\[
+ P(z)=\sum_{j\ge0}\frac{z^{2j}(1+z^{4j+2})}{(1-z^{4j+2})^2},
+ \qquad h(z)=\frac{1}{(1-z^2)\sqrt{P(z)}},\qquad
+ w(z)=\frac{z+z^{-1}}2 .
+\]
+Define $a,b,T$ by
+\[
+ a(z)=z\frac{2+w(z)}{1+2w(z)},\qquad b(z)=z^2/a(z),
+ \qquad T(z)=\frac{2h(z)}3\sqrt{z(2+w(z))(1+2w(z))}.
+\]
+\begin{theorem}\label{th:mass}
+We have
+\[
+    1.2902427485629<\tau<1.2902427485639.
+\]
+There is a unique $r$ in $0.6688735609383\pm6\cdot10^{-12}$
+with $T(r)=\tau$. There is a unique maximizing probability $p$.
+It is positive and invariant under permutations of the arms.
+At a vertex of distance $i$ from $o$ its mass satisfies, with
+$\gamma=24/25$ and some $c>0$,
+\[
+ p_{2j}=c r^{2j}(1+O(\gamma^{2j})),\qquad
+ p_{2j+1}=c a(r)r^{2j}(1+O(\gamma^{2j})).
+\]
+Every maximizing sequence of probabilities converges to $p$
+in $\ell^1$.
+\end{theorem}
+\noindent
+The faster decay here than at a single pendant vertex
+\cite[Theorem 1.1]{R} is accompanied by a change of mechanism.
+The two ray types in that problem have the same initial parity.
+Here we need the two different geometric paths simultaneously.
+
+\section{Prices in the two types of ray}\label{sec:prices}
+By concavity in the masses \cite[Lemma 4.1]{F} we may average over
+the permutations. With common masses $p_i$ on spheres, put
+$d_0=1$, $d_i=3$ for $i>0$. Rotating the three arms into their
+constant direction and its orthogonal complement splits $H_p$
+into the following rays, with entries $\sqrt{c_i p_i p_{i+1}}$.
+\begin{itemize}
+\item The constant direction starts at $0$, with $c_0=3$ and
+all other $c_i=1$.
+\item The two remaining directions start at $1$, with all $c_i=1$.
+\end{itemize}
+Write $g_i=\partial E/\partial p_i$ at positive masses, the sum
+of $|H|_{ii}/p_i$ over the rays containing $i$. Thus $g_i/d_i$
+is the individual price at each site in the sphere.
+
+For exact geometric masses $p_{2j}=z^{2j}$,
+$p_{2j+1}=a z^{2j}$ with $a>0$ initially arbitrary,
+extend to the left with ordinary edges. Let the first site tend to
+$-\infty$ with fixed parity. The geometric polar theorem
+\cite[Theorem 1.1]{G}, applied first with initial even site and
+then with initial odd site and masses $(a,z^2)$ in a pair, gives
+the following limiting prices in units of $h(z)$.
+\[
+\begin{array}{c|cc}
+ \text{initial site}&\text{even site}&\text{odd site}\\ \hline
+ \text{even}&2\sqrt a&(1+z^2)/\sqrt a\\
+ \text{odd}&(1+z^2)\sqrt a/z&2z/\sqrt a
+\end{array}
+\]
+The weighted average with multiplicities $1,2$ is independent of
+the site exactly at $a=a(z)$ and is then $T(z)$ in original
+units. Each separate direction still distinguishes the parities.
+
+\subsection{A uniform comparison}
+Put $R=0.6688735609383$, $t_0=1.2902427485634$,
+$I=[R-6\cdot10^{-12},R+6\cdot10^{-12}]$.
+For $z\in I$ let $p_0=1$ and specify the coordinates
+$\xi_j(z)=\log(p_{j+1}/p_j)$ for $j\ge0$.
+The ratios at $0,\ldots,79$ are the integers in
+\href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/star.json}{\texttt{star.json}}
+divided by $10^{13}$, independent of $z$.
+Thereafter use $a(z)$ at even indices, $b(z)$ at odd indices.
+Use $e_i=\gamma^{\max(0,i-260)}$.
+
+\begin{lemma}\label{lem:price}
+On $I$, $T$ is strictly decreasing and its image contains
+$[t_0-5\cdot10^{-13},t_0+5\cdot10^{-13}]$.
+We have
+\[
+ \sup_i |g_i(\xi(R))/d_i-t_0|<5\cdot10^{-13},\qquad
+ |g_i(\xi(z))/d_i-T(z)|\le10^{-20}e_i\quad(i\ge260,\ z\in I).
+\]
+\end{lemma}
+\begin{proof}
+Here and in the next section the finite checks are made by
+\href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/star.py}{\texttt{python3 star.py}}
+with the Python standard library. The program imports integer
+enclosures from \texttt{geometric.py} and \texttt{ratios.py}.
+Write $D=T^2 P$. The routine \texttt{parameters} encloses $P$
+at both endpoints and at $R$ with $100$ terms and the geometric
+tail bound of \cite[\S3]{G}. For $zP'$ use the first $100$
+nonnegative increasing summands at the lower endpoint.
+The program bounds
+\[
+ zD'/D=1+\frac{4z^2}{1-z^2}
+        -\frac{z^{-1}-z}{2}\left(\frac1{2+w}+\frac2{1+2w}\right)
+\]
+from above by using the upper endpoint in the explicit powers of
+$z$ and the lower endpoint in $w$. This is below the lower
+bound on $zP'/P$. The endpoint comparisons and
+$|T(R)-t_0|<10^{-13}$ are checked directly. The same routine
+gives
+\begin{equation}\label{eq:box}
+ \|\xi(z)-\xi(R)\|_\infty<3\cdot10^{-11},\qquad
+ 0.60<\exp\xi_i<0.72\quad
+ \text{if }\|\xi-\xi(R)\|_\infty\le1.01\cdot10^{-6}.
+\end{equation}
+
+For clarity, at frequency $t>0$ write $x_i=t/p_i$ and
+\[
+ L_i=(x_i+c_{i-1}L_{i-1})^{-1},\qquad
+ R_i=(x_i+c_iR_{i+1})^{-1},
+ \qquad Z_i=c_{i-1}L_{i-1}+c_iR_{i+1},
+\]
+omitting terms outside a ray. The price contribution on that ray
+is $\int Z_i/(x_i+Z_i)\,2\,dt/(\pi p_i)$ by \cite[\S2]{R}.
+At every site of the same parity as the first,
+\begin{equation}\label{eq:history}
+                             x_i L_i\ge0.47 .
+\end{equation}
+Indeed at the first it is one. Given $u=x_{i-2}L_{i-2}$, the
+two-step bound is $u/(u+0.72^2)$ from below, since
+$c_{i-1}/c_{i-2}\le1$ at these steps. This preserves $0.47$.
+
+To compare with the geometric calculation, extend the tail
+leftwards from $80$ or $81$ according to the first parity, using
+that parity to start the extended ray. The right messages agree
+on the tail. The two logarithms of $L$ at the comparison site
+differ by at most one by \eqref{eq:history}. In propagating
+towards $i-1$, the log derivative has magnitude $1-x_kL_k\le1$,
+at most $0.53$ on every second step, also for intermediate initial
+messages. Thus for $i\ge260$ the price integrands are within a
+factor $\exp(0.53^{\lfloor(i-82)/2\rfloor})$ in both directions.
+Pass to the geometric limit and average. The asserted error
+follows from $30(0.53)^{88}<10^{-20}$ and $0.53<\gamma^2$.
+
+
+For $i<260$ use the rational profile at $R$. With $B=6/5$ replace
+each price by
+\[
+      \frac{2\log B}{\pi}\sum_{k=-1000}^{215}
+                   \frac{x_i Z_i}{x_i+Z_i}\bigg|_{t=B^k}.
+\]
+The routine \texttt{samples} bounds the average to within
+$3\cdot10^{-13}$ of $t_0$ before quadrature errors. It uses sites
+$0$ through $429$ with final right message in $[0,1/x_{429}]$,
+outward rounding at scale $10^{100}$, the arctangent series in
+Machin's identity and $\log B=2\operatorname{arctanh}(1/11)$.
+For the infinite sum the relative error is at most
+$4/(\exp(2\pi/\log B)-1)<8\cdot10^{-15}$, by the spectral
+periodization argument in \cite[\S5]{R}. Each ray contribution
+is at most $3$ by $\|H e_i^{\rm std}\|/p_i$ and
+\eqref{eq:box}, with $e_i^{\rm std}$ a coordinate vector.
+Bound the omitted summands by $B^k/p_i$ at the low end and
+$4B^{-k}$ at the high end. Since $B^{-1000}/p_i<10^{-18}$
+and $12B^{-215}<10^{-15}$ the additional error is below
+$10^{-14}$. This proves the uniform comparison.
+\end{proof}
+
+For the upper bound on $\tau$ apply concavity to any finite
+variation of this strictly positive profile at $R$. Euler's
+identity $\sum_i p_i g_i=E(p)$ holds by the trace formula.
+The supporting inequality $E(q)\le\sum_i q_i g_i$ therefore
+extends by $\ell^1$ continuity to arbitrary summable nonnegative
+symmetric masses. The lower bound follows by taking $q=p$
+at this same profile. This proves the norm and root assertions
+of Theorem~\ref{th:mass}.
+
+\section{Controlling the infinite system}\label{sec:system}
+Still keep $p_0=1$, with free log ratios $\xi$. Define
+\[
+ \eps=10^{-6},\qquad
+ \mathcal D=\{\|\xi-\xi(R)\|_\infty\le1.01\eps\},\qquad
+ \mathcal B=\{|\xi_j-\xi_j(r)|\le\eps e_j\ \text{for all }j\}.
+\]
+By \eqref{eq:box}, $\mathcal B\subset\mathcal D$.
+For $j\le k$ let $K_{jk}=K_{kj}$ be the mixed derivative of $E$
+for log scalings of masses on the disjoint sets $i\le j$ and
+$i>k$. We give details on the uniform estimate because the
+multiplicities and even the two initial parities matter.
+
+\begin{lemma}\label{lem:cuts}
+On $\mathcal D$ one has, for each $j\ge0$,
+\[
+ K_{jj}-\sum_{k\ne j}\gamma^{-\max(j-k,0)}|K_{jk}|\ge0.09p_j,
+ \qquad \sum_k|K_{jk}|\le4p_j .
+\]
+\end{lemma}
+\begin{proof}
+Apply the mixed derivative formula of \cite[Lemma 2.1]{R} to
+each ray containing the cut. For reference, put
+\[
+ v_i=-\frac{d\log L_i}{d\log t},\quad
+ w_i=-\frac{d\log R_i}{d\log t},\quad
+ \kappa_i=1-x_iL_i,\quad \kappa'_i=1-x_iR_i .
+\]
+We have $v_i=1-\kappa_i(1+v_{i-1})$ with the reverse recursion
+for $w_i$, so both have modulus at most one. Define
+\[
+ \begin{split}
+ U_i&=|v_i|+\gamma^{-1}\kappa_i U_{i-1},\qquad
+ V_i=|w_i|+\kappa'_i V_{i+1},\\
+ B_j&=\gamma^{-1}\kappa_j U_{j-1}|w_{j+1}|
+                 +\kappa'_{j+1} V_{j+2}|v_j|,\qquad
+ W_j=\frac{c_j L_j R_{j+1}}{(1+c_j L_j R_{j+1})^2}.
+ \end{split}
+\]
+The two bounds follow by bounding from below and above,
+respectively, the sums over rays with multiplicity of
+\[
+ \int W_j(v_j w_{j+1}-B_j)\frac{2\,dt}\pi,\qquad
+ \int W_j(1+B_j)\frac{2\,dt}\pi .
+\]
+Indeed each off-diagonal derivative at fixed frequency contains
+the product of the intervening $\kappa$'s or $\kappa'$'s, as
+in \cite[\S4]{R}. By \eqref{eq:history},
+\[
+              U_i\le\frac{1+\gamma^{-1}}{1-0.53/\gamma^2}<5.
+\]
+Also $V_i\le2$ once $i\ge1$ and $p_i<t/2$, by
+$\kappa'_i\le p_i p_{i+1}/t^2$ there.
+
+The routine \texttt{integral} uses \texttt{side} and
+\texttt{contribution} of \texttt{ratios.py} with weight one
+and decay $\gamma$ to enclose both integrals, normalized by
+$p_j$, on a finite frequency range. It uses the following
+windows, with the index in the normalization column having mass
+one. Cuts are indexed by the vertex just before the edge.
+\[
+\begin{array}{ccccc}
+\toprule
+\text{sites}&\text{cuts}&\text{normalization}&
+        t_{\min}&t_{\max}\text{ at least}\\
+\midrule
+ 0,\ldots,174&0,\ldots,59&0&10^{-17}&512\\
+ m,\ldots,m+127&m+40,m+41&m+40&10^{-5}&512\\
+\bottomrule
+\end{array}
+\]
+Here $m$ ranges over all even integers at least $20$.
+Enclose the ratios within relative $2\eps$ of their targets at
+$R$. In the second window take the hull for each parity from
+index $20$ onwards. Start the constant ray at $m$ and the two
+other rays at $m+1$, allowing the whole initial ranges
+$x_iL_i\in[0.47,1]$, $|v_i|\le1$, $U_i\le5$. At the right
+edge the last mass is below $t_{\min}/5$, so use
+$R_i\in[0,1/x_i]$, $|w_i|\le1$, $V_i\le2$.
+The routine advances $t$ by $t/40$ rounded down at scale
+$10^{38}$ and sums interval bounds over the closed steps with
+outward rounding at the same scale, as in \cite[\S4]{R}.
+The lower bound exceeds $0.11$ and the upper is below $3$.
+
+Writing $y=t/p_j$, the checks leave only $y<10^{-4}$ and
+$y>256$ untreated. At the low end use $W_j\le1/4$ and
+$V_{j+2}\le3+\log(3/y)/\log(1/0.72)$ by counting steps to
+$p_i<t/2$. The normalized cost for either tail integrand at
+the low end is at most
+\[
+ \frac{3}{2\pi}\int_0^{10^{-4}}
+     \left(10+\frac{\log(3/y)}{\log(1/0.72)}\right)dy<0.01.
+\]
+At the high end $W_j\le3/y^2$, both $\kappa_j,\kappa'_{j+1}$
+are at most $6/y^2$, and $V_{j+2}\le2$. The signed integrand
+is nonnegative there and the absolute bound is at most $2W_j$,
+with normalized integral below $36/(256\pi)<0.05$ over all
+rays. This proves the lemma.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{th:mass}, continued]
+For $j\ge0$ put $q_j=p_{j+1}$ and
+\[
+ f_j=q_j^{-1}\sum_{i>j}p_i(g_i-\tau d_i).
+\]
+With $\eta$ a bounded velocity in the coordinates $\xi$,
+\[
+ \dot f_j=-q_j^{-1}\sum_k K_{jk}\eta_k+
+                     q_j^{-1}\sum_{k>j}q_k f_k\eta_k .
+\]
+This is \cite[Lemma 2.2]{R} with all directions terminal.
+The first term follows by homogeneity on replacing one of two
+nested sets by its complement in the ordinary Hessian. The
+second is the explicit change of weights in the quotient.
+The passage to infinite tails and continuity of each $f_j$ in
+the coordinate topology follow as there, since all ratios are
+bounded between $0.60$ and $0.72$.
+
+At $\xi(R)$ Lemma~\ref{lem:price} gives
+$\|f\|_\infty\le1.2\cdot10^{-11}$. The supremum $M$ of
+$\|f\|_\infty$ over $\mathcal D$ is finite by the uniform price
+bound. Integrating on segments and using Lemma~\ref{lem:cuts}
+gives
+\[
+ M\le1.2\cdot10^{-11}+1.01\eps(4/0.60+3M)<7\eps
+\]
+where the last inequality follows by solving the first.
+Thus by \eqref{eq:box} for $j<260$, and by the tail estimate of
+Lemma~\ref{lem:price} for all other $j$,
+\[
+                  |f_j(\xi(r))|\le 3\cdot10^{-10} e_j .
+\]
+On the segment from $\xi(r)$ to any upper face $j$ of
+$\mathcal B$ the first term of $\dot f_j$ is at most
+$-0.09\eps e_j$, since $e_k/e_j\le\gamma^{-\max(j-k,0)}$.
+The absolute value of the second is at most $21\eps^2 e_j$.
+So $f_j$ is strictly negative on this face and similarly positive
+on the lower face. Fix all but finitely many coordinates at the
+center. Adding $f$ in the free coordinates and clipping to the
+box has a fixed point by Brouwer's theorem, necessarily a zero
+in these coordinates. Taking increasing initial segments and
+a diagonal subsequence yields a simultaneous zero in $\mathcal B$.
+
+Now $g_i=\tau d_i$ for all $i>0$. By concavity these masses
+maximize $E(p)-\tau\sum d_i p_i$ with $p_0=1$, first for finite
+variations and then for all summable competitors.
+The maximum here is zero. Indeed maximizing probabilities are
+tight along any maximizing sequence. Cut each arm between
+distances $N$ and $2N$ at an edge of endpoint mass sum at most
+$2/N$. This costs at most $6/N$ in total trace norm and the
+separated tails have norm at most $4/\pi<\tau$. Thus mass beyond
+$2N$ is bounded by $(\tau-E+6/N)/(\tau-4/\pi)$.
+Compactness and continuity give a maximizing probability,
+and it has positive mass at the root since deletion leaves
+only paths. Average and rescale to get the assertion.
+Normalize our solution to a probability. Summing the log ratio
+errors on the shrinking box gives the stated formulas.
+
+Finally let $p'$ be any maximizing probability, possibly
+asymmetric. Let $G$ be the matrix of inner products within
+each side of an optimal Hilbert factorization, zero across the
+two sides. The residual computation of \cite[\S2]{S} gives
+$D_p G D_p=|H_p|$, $G_{ii}=\tau$ and
+\[
+  c_{i-1}' x_{i-1}-\tau x_i+\tau x_{i+1}-c_i' x_{i+2}=0,
+  \qquad c_i'=G_{i,i+2}
+\]
+along any one arm for $i\ge1$ and $x=p,p'$, by the residual
+inequality there even at zero masses. We have $c_i'\ge
+2/\tau-\tau>0$. The proof of \cite[Lemma 2.1]{S} gives
+exponential convergence to a two-periodic sequence with
+distinct entries, using $a(r)\ne b(r)$ and both ratios below
+one. The transfer matrices on triples towards the root
+therefore have limiting two-step products with eigenvalues
+$r^2,1,r^{-2}$ \cite[Lemma 2.2]{S}. Their second exterior powers
+have the same limiting two-step eigenvalues, so their products
+over $N$ steps are $O(r^{-N})$ by the summable perturbation
+argument there. At distance $N$ the exterior product of the two
+triples has norm $o(r^N)$ since $p'_i\to0$. Transferring back
+makes every pair of triples proportional, as in
+\cite[Lemma 6.1]{E}. The common root and normalization force
+$p'=p$. Tightness proves the final assertion.
+\end{proof}
+
+\begin{thebibliography}{T}
+\bibitem{F} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/reflection.tex}{A local variational formula for Schur norms on trees and a sharp spacing theorem for pendant vertices}.
+\bibitem{G} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/geometric.tex}{The polar factor of a geometric path and a decay equation for Schur multipliers}.
+\bibitem{R} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/ratios.tex}{An exact decay equation for the optimizing weights at the first perfect Schur norm}.
+\bibitem{S} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/rates.tex}{Sharp rates of accumulation on both sides of the first perfect Schur norm}.
+\bibitem{E} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/even.tex}{The leading interaction of sparse leaves at the first perfect Schur norm}.
+\end{thebibliography}
+\end{document}

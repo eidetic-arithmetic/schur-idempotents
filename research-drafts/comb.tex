@@ -1,0 +1,298 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\title{The first perfect point of the Schur idempotent norm spectrum}
+\date{Research draft. Not independently reviewed or Lean-verified.}
+\begin{document}
+\begin{abstract}
+The least element of the perfect kernel of the Schur idempotent norm
+spectrum is the norm $\sigma$ of a double ray with a single leaf.
+It remains so for connected masks with at most two ones per row and
+three per column. We prove that repeating any nonempty finite pattern
+of leaves at a nonzero translation strictly increases its norm.
+In every right neighborhood of $\sigma$ we construct a Cantor set of
+norms carried by connected trees with arbitrarily sparse leaves.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+For a mask, a zero--one matrix, let $s$ denote its Schur multiplier
+norm on operators between the corresponding complex $\ell^2$ spaces.
+Let $\N$ be the set of finite such norms. Use the bipartite graph
+description of a mask, with restrictions given by induced subgraphs.
+
+For $S\subseteq\Z$ let $C(S)$ have columns indexed by $\Z$, a row
+supported on $\{i,i+1\}$ for every $i\in\Z$, and a row supported
+on $\{i\}$ for each $i\in S$. Write
+\[
+ f(S)=s(C(S)),\qquad c=f(\varnothing)=4/\pi,\qquad
+ \sigma=f(\{0\})>c,
+\]
+using \cite[\S8]{EG}. These are connected reduced trees. Their
+spine is the double ray of columns and two-entry rows.
+Let $\N^{(\alpha)}$ denote the Cantor--Bendixson derivatives,
+starting at $\N$ and taking intersections at limit ordinals.
+
+\begin{theorem}\label{th:perfect}
+The smallest point in a perfect subset of $\N$ is $\sigma$.
+For every ordinal $\alpha\ge2$,
+\[
+ \min\N^{(\alpha)}=\sigma.
+\]
+Both statements remain true if we restrict to connected masks with
+row degree at most two and column degree at most three.
+In fact, for every $\eps>0$ and any prescribed positive integers
+$g_1,g_2,\dots$, there is a continuous strictly increasing map
+from the binary sequences in lexicographic order, with their product
+topology, into $[\sigma,\sigma+\eps)$, sending the zero sequence
+to $\sigma$. Its values are norms $f(S)$ where $S$ begins at zero
+and consecutive sites have gaps at least $g_1,g_2,\ldots$ in order.
+\end{theorem}
+
+For the assertion about all derivatives of the connected spectrum,
+which need not be closed, we use the ambient derived set and
+intersection convention above. The conclusion also holds for
+derivatives relative to that spectrum, since the constructed
+perfect sets are contained in it.
+
+The bound from below follows from \cite[Theorem D]{EG}, which
+gives only finitely many accumulation points below each $t<\sigma$.
+The second derivative was treated by a two-edge argument in \cite{P}.
+Here we need a strict increase by a \emph{single} leaf, arbitrarily
+far out. This will follow from rigidity under translation.
+
+\section{Mass on the spine}\label{sec:mass}
+Fix a finite nonempty $S$. Put $T=f(S)$. We have
+$c<\sigma\le T<\sqrt2$. Indeed, as in \cite[\S3]{P}, on each finite
+restriction use column Gram $I+B/24$ where $B$ is adjacency between
+consecutive columns retained from the line. Its norm perturbation
+is at most $3/24$; the inverse differs from $I-B/24$ by at most
+$1/56$ in operator norm. Representing the rows by the dual vectors
+gives squared lengths at most $2-2/24+2/56=41/21$ for pairs,
+and at most $1+1/56$ for singletons. Thus $T\le\sqrt{41/21}$.
+
+Let $A$ be symmetric adjacency on all vertices. For a probability
+$p$ on these vertices define
+\[
+ E(p)=\|D_{\sqrt p} A D_{\sqrt p}\|_1,
+\]
+where $D$ denotes diagonal multiplication and $\|\cdot\|_1$ is
+trace norm. The supremum of $E$ over finite probabilities is $T$
+by trace duality. In the rectangular formula one tests a masked
+contraction on two unit vectors and absorbs coordinate phases.
+Splitting probability equally between rows and columns gives the
+symmetric formula, since the two off-diagonal blocks have equal
+trace norm \cite[\S4]{T}. The functional is continuous in $\ell^1$:
+square roots converge in $\ell^2$ and $A$ is bounded. We also use
+the Hilbert factorization formula for the Schur norm, including on
+countable masks by Gram compactness \cite[\S2]{G}.
+
+\begin{lemma}\label{lem:prob}
+There exists $p$ with $E(p)=T$ and exponentially decreasing tails.
+Every such optimizer is strictly positive at every spine vertex.
+\end{lemma}
+\begin{proof}
+We give the localization argument since exponential decay will
+be used in the strictness proof. Include all the leaves in a fixed
+finite central segment with two bare tails. Choose $r>1$ with
+$c'=c(r+r^{-1})/2<T$ and $K>0$ with $\sqrt{1+K^{-2}}\le c'/c$.
+For $n\ge1$ put $b=\sqrt{1+K^2r^{2-2n}}$. A factorization
+of cost $bT$ can be arranged with squared lengths at most $c'$
+beyond $n$ steps from that segment.
+
+Here are details of the construction, extending \cite[Lemma 2.1]{T}.
+On the central segment and the first $n$ steps of each tail, start
+with a factorization of cost $bT$ having entries one on central
+edges and $b$ on the tails, including the two edges out of the
+segment. This is possible because one can attenuate any edges of
+a tree independently by averaging vertex signs. In detail, assign
+independent edge signs with the desired means and propagate signs
+from a root. Each outcome multiplies rows and columns by signs,
+preserving the norm. Apply this to the mask scaled by $b$.
+
+Use angle zero on the segment, $\tan\theta_j=Kr^{j-n}$ at distance
+$1\le j\le n$ and $\theta_j=\pi/2$ beyond. Multiply the first vectors
+by the cosines. The first edges are correct since $b\cos\theta_1=1$.
+On each tail excluding the segment add a path factorization weighted
+by the sines in its own orthogonal space. The required entries before
+weighting are
+\[
+ \frac{1-b\cos\theta_j\cos\theta_{j+1}}
+      {\sin\theta_j\sin\theta_{j+1}},\qquad j\ge1.
+\]
+They belong to $[0,c'/c]$ by
+$\sqrt{(1+x^2)(1+y^2)}\le 1+(x^2+y^2)/2$ for adjacent tangents
+and the choice of $K$ at the transition. Thus the path cost is at
+most $c'$ by sign averaging. Squared lengths have the required bounds.
+
+For a finite probability $q$, the $q$-average of the squared lengths
+in any factorization bounds $E(q)$ by Hilbert--Schmidt Cauchy--Schwarz
+on the two blocks and $2ab\le a^2+b^2$. Therefore, writing $R_n$
+for the vertices farther than $n$ steps from the segment,
+\[
+ E(q)\le bT-(bT-c')q(R_n).
+\]
+For a maximizing sequence this gives
+$\limsup q(R_n)\le (b-1)T/(T-c')=O(r^{-2n})$.
+Pointwise subsequential convergence now gives a probability limit,
+convergence in $\ell^1$ and the claimed tail bound.
+
+The positive support of an optimizer splits into connected components.
+Each component of positive mass has norm $T$, since the weighted
+trace norm adds and the normalized value on each component is at
+most $T$. If one such component misses any spine vertex, it lies on
+one side of the break or is a singleton. Thus some vertex of the
+ambient graph has distance at least two from it.
+Corollary 2.2 of \cite{P} would preserve its norm after deletion of
+any finite set. Deleting the finitely many leaves leaves norm at
+most $c$, a contradiction.
+\end{proof}
+
+\section{Translation rigidity}\label{sec:translation}
+\begin{lemma}\label{lem:gram}
+All factorizations of $C(S)$ of cost at most $T$ have the same
+column Gram matrix $G$. It has diagonal $T$ and
+$(-1)^{i+j}G_{ij}<0$ for $i\ne j$. With $p_i$ the probability at
+column $i$ in Lemma~\ref{lem:prob}, it satisfies
+\[
+ \sum_z p_z G_{iz}G_{zj}=0\qquad(|i-j|\ge2),
+\]
+where $z$ runs over the columns.
+\end{lemma}
+\begin{proof}
+Let $F$ be the block diagonal matrix of the two within-side Grams.
+Then $F\pm A\ge0$ on finite sets. Put $D=D_{\sqrt p}$ and $H=DAD$.
+The positive trace class matrix $DFD$ dominates $\pm H$ and has
+trace at most $T=\Tr|H|$. It is trace class since it is a Gram of
+vectors with summable squared lengths. In a complete eigenbasis of
+the compact self-adjoint $H$ equality holds in each diagonal
+inequality. Positivity of the corresponding difference makes it
+kill the basis vector. Thus $DFD=|H|$. Since all column masses
+are positive, $G$ is unique, and equality in the trace bound forces
+diagonal $T$ there. Squaring and canceling the positive factors
+at the two columns gives the stated equation, since nonconsecutive
+columns have no common row.
+
+Conjugate the column block of $H^2$ by the diagonal sign $(-1)^i$.
+The result $B$ has strictly negative entries on the two neighboring
+diagonals by positivity of the two-entry row masses, and all other
+off-diagonal entries vanish. For $M>\|B\|$, the matrix $I-B/M$
+is nonnegative entrywise with norm at most one. The series
+$\sqrt{1-z}=1-\sum_{j\ge1}c_jz^j$ has positive $c_j$ of sum one.
+Applying it in operator norm, every off-diagonal entry of $\sqrt B$
+is strictly negative by the connecting path. Undo the positive
+diagonal weights to obtain the sign assertion.
+\end{proof}
+
+
+\begin{theorem}\label{th:union}
+For every finite nonempty $S\subset\Z$ and every integer $l\ne0$,
+\[
+ f(S\cup(S+l))> f(S).
+\]
+In fact there exists $i\in S+l$ with $f(S\cup\{i\})>f(S)$.
+\end{theorem}
+\begin{proof}
+If the union had norm $T$, an optimal factorization would restrict
+to optimal factorizations for both patterns on their common spine.
+By uniqueness this implies $G_{x+l,y+l}=G_{xy}$ for all $x,y$.
+For every positive multiple $n$ of $|l|$ set $a_n=|G_{0,n}|>0$.
+Use the equation of Lemma~\ref{lem:gram} at $-n,n$ after the
+alternating change of signs. All terms except the two endpoints
+are nonnegative. The term at zero and the two endpoint terms give
+\[
+ p_0 a_n^2\le T(p_{-n}+p_n)a_{2n}
+\]
+by periodicity. Exponential decay therefore gives
+$a_{2n}\ge C e^{\delta n}a_n^2$ for some $C,\delta>0$. Along dyadic
+multiples the quantity $(\log a_n)/n$ would grow without bound,
+since at each doubling it increases by at least
+$\delta/2+(\log C)/(2n)$. This contradicts $a_n\le T$.
+
+If every individual addition preserved $T$, its optimal factorization
+would have the same column Gram $G$. Identify each closed column
+span isometrically with a fixed one by matching the columns, and
+project each additional row onto that span. These rows can all be
+used at once, since there are no prescribed row--row inner products.
+The union would have norm $T$, a contradiction.
+\end{proof}
+
+\section{A Cantor set on a line}\label{sec:cantor}
+If $i$ tends to positive infinity, then
+\[
+ f(S\cup\{i\})\longrightarrow f(S).
+\]
+Indeed put consecutive spine vertices in consecutive integer layers
+and each leaf one layer after its attachment. For fixed $n$ and
+large $i$, each window of $n$ consecutive layers is a restriction
+of $C(S)$ or of $C(\{i\})$. The sine window estimate
+\cite[Proposition 3.2]{T} bounds the norm by
+$T\sec(\pi/(n+1))$. Send $n$ to infinity and use inclusion.
+
+Thus, starting from any finite nonempty $S$, there are strictly
+larger norms arbitrarily close, obtained by adding a single leaf
+arbitrarily far to the right. Start with $S=\{0\}$ and a closed
+interval $[\sigma,\sigma+\eps/2]$. At a node with finite set $S$,
+left endpoint $f(S)$, and interval length $d>0$, take a new site
+$i>\max S$ with $i-\max S\ge g_{|S|}$ and
+\[
+ 0<h=f(S\cup\{i\})-f(S)<d/2 .
+\]
+Make the children $S$ and $S\cup\{i\}$ with intervals of length $h/2$
+starting at their respective norms. The intervals are disjoint,
+ordered, and shrink uniformly. Their unique limiting point along a
+branch is the norm of the union of the finite sets on it, since every
+finite restriction occurs at a finite stage. The map from branches
+is continuous and strictly increasing in lexicographic order, hence
+a homeomorphism onto its image by compactness.
+
+This proves Theorem~\ref{th:perfect}. Indeed every perfect subset
+survives every derivative by transfinite induction. The second
+derivative of the full closed spectrum has no point
+below $\sigma$ by \cite[Theorem D]{EG}. Monotonicity of taking
+derived sets gives the same lower bound for the smaller spectra.
+In particular $(\tau-\sigma)$, where $\tau$ is the infinite tripod
+norm, separates the first perfect point from the threshold for
+failure of uniform recovery in \cite{T}. The strict inequality
+$\sigma<\tau$ also follows from \cite[Corollary 2.2]{P}: the
+infinite tripod extends the single pendant by two or more edges,
+and deleting the pendant reduces the smaller norm to $c$.
+
+\begin{cor}
+Every $f(S)$ with $S$ nonempty, finite or infinite, belongs to the
+perfect kernel of $\N_{2,3}$. In fact the closure of all these values
+is a perfect set.
+\end{cor}
+\begin{proof}
+The finite-pattern values have no isolated point by
+Theorem~\ref{th:union} and the window estimate. Their closure is
+perfect, lies in the closed spectrum $\N_{2,3}$ by \cite[\S4]{EG},
+and contains every infinite-pattern value by exhaustion.
+\end{proof}
+
+The construction does not establish an interval in this perfect
+set. Its freely prescribed gap bounds can, for example, tend to
+infinity, so the density of the attachment sites can be zero.
+
+\begin{thebibliography}{EG}
+\bibitem{EG} N. Etz and J. Gray, \emph{Row degree and the set of norms
+of idempotent Schur multipliers}, version 1.0,
+\href{https://doi.org/10.5281/zenodo.25303561}{doi:10.5281/zenodo.25303561}.
+\bibitem{G} J. Gray, \emph{Strict separation of idempotent multiplier norms},
+\href{https://github.com/Jason1649/Math/tree/main/papers/07-Fourier-Norm-Spectra/Separation-of-Idempotent-Norms}{Fourier norm spectra manuscripts}.
+\bibitem{P} \emph{Two more edges and the second accumulation point
+of Schur idempotent norms},
+\href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/accumulation.pdf}{research note in this directory}.
+\bibitem{T} \emph{The tripod threshold for Schur idempotent norms},
+\href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/tripod.tex}{research note in this directory}.
+\end{thebibliography}
+\end{document}

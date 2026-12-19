@@ -1,0 +1,242 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\title[An interval below the infinite tripod]{An interval of Schur idempotent norms below the infinite tripod}
+\date{Research draft. Not independently reviewed or Lean-verified.}
+\begin{document}
+\begin{abstract}
+Every number between $1.2840755$ and $1.28407572$ is the norm
+of a Schur idempotent whose graph is a single path with leaves.
+The right endpoint can be taken to be the norm of the periodic
+pattern with one leaf every seven sites. Consequently the onset of
+intervals precedes the failure of uniform approximation by small
+submatrices. We give a computer-assisted proof. The finite certificate
+compares two rooted matrices in every surrounding matrix.
+\end{abstract}
+\maketitle
+
+\section{The interval}
+For $S\subseteq\Z$ let $P(S)$ be a double ray with one leaf
+attached at each site of $S$. Write $s$ for the Schur multiplier
+norm on operators between complex Hilbert spaces with the
+indicated coordinate bases, using the biadjacency matrix of a
+bipartite graph. Put $T_7=s(P(7\Z))$.
+
+\begin{theorem}\label{th:interval}
+For every
+\[
+                  1.2840755\le t\le T_7
+\]
+there is an $S\subseteq\Z$ with minimum zero, all successive gaps
+odd and at least seven, such that $s(P(S))=t$. Here
+$1.28407572<T_7<1.28407574$. In particular these norms occur on
+connected trees of pathwidth one with both degrees at most three.
+\end{theorem}
+
+Let $a_*$ be the infimum of left endpoints of nondegenerate
+intervals in the full spectrum. The least point of its perfect
+kernel is $\sigma=s(P(\{0\}))$ \cite{C}. Write $\tau$ for the
+infinite tripod norm. Combining the theorem with \cite{T,L} gives
+\[
+  \sigma\le a_*\le 1.2840755<1.2902427<\tau .
+\]
+In this interval there is uniform recovery of the norm within
+$O(m^{-2})$ by submatrices of at most $m$ rows and $m$ columns.
+Uniform recovery therefore does not prevent a continuum of exact
+values with nonempty interior.
+
+\subsection{Reduction to a finite comparison}
+Use the constants
+\[
+ l=1.2840755,\qquad h=1.28407574.
+\]
+On each of the following paths rooted at site zero use rows for
+even sites. All edges have entry one except as specified.
+\begin{itemize}
+\item $A$ has spine $0,\ldots,55$ and one leaf at $3$.
+The edges $(j,j+1)$ for $3\le j<55$ have entry $1.000064$.
+\item $B$ has spine $0,\ldots,58$ and one leaf at each
+$5+7j$, $0\le j<8$.
+\end{itemize}
+Join a finite real matrix $E$ with a distinguished column to the
+root by an entry one. Denote the resulting matrix by $E+A$ or $E+B$.
+
+\begin{lemma}\label{lem:finite}
+For every such $E$ and $l\le t\le h$,
+\[
+                   s(E+B)\le t\ \Longrightarrow\ s(E+A)\le t .
+\]
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{th:interval} from Lemma~\ref{lem:finite}]
+Use \cite[Theorem 2.2]{G}, including its convolution certificates.
+For clarity, the rule starts at zero, and at each stage takes the
+smallest permitted gap keeping the norm of the marked double ray
+at most $t$. The extra weight in $A$ pays for a bare infinite
+continuation by the overlap argument of \cite[Proposition 2.1]{G}.
+Thus a rejected site cannot be followed two sites later by the
+start of eight successive marks at spacing seven.
+If the limiting norm fell short of $t$, every sufficiently late
+rejected trial would have long windows bounded by the larger of
+that limiting norm and $1.283761$, using reflection for interrupted
+runs. The locality estimate of \cite[Theorem 1.2]{G} rules this
+out. At $T_7$ one may take the nonnegative multiples of seven.
+\end{proof}
+
+\section{Proof of the comparison}\label{sec:proof}
+We specify the finite checks in detail. Use the notation and
+Theorem 3.2 of \cite{P}. The hypothesis $s(B)\le h$ follows by
+restriction from $P(7\Z)$ up to translation. The lower witnesses
+below include positive definite Grams for $A$ with diagonal $l$,
+so $s(A)\le l$.
+
+Use $x=(w_0,w_1,w_2,u_1,u_2)\ge0$ and put $z_0=0$,
+$z_i=u_i/(w_i+u_i)$ for $i=1,2$, with $0/0=0$.
+The upper function is
+\[
+ \Psi(x)=\sup_{G\in\mathcal G(B,h)}
+       \sum_{i=0}^2 w_i F_G(z_i).
+\]
+Recall that $F_G(z)$ is the infimum of the quadratic form of
+the Gram with its cross block multiplied by $-\sqrt z$, at root
+coordinate one. For lower forms we use
+\[
+ p(y)=c_0+c_1 U+c_2 U^2+c_3 V+c_4 V^2,\qquad
+ U=\frac{45y}{100+45y},\quad V=\frac{y}{100+y}.
+\]
+This belongs to the two-pole space of \cite[\S2]{P}.
+The variable $y$ is $z/(1-z)$.
+
+\subsection{Upper bounds}
+For each point in the first list of the certificate, use the
+point $x$, the concatenated vectors $r,c$ and row-major matrix of
+root coefficients from \cite[Lemma 3.1]{P}, and the upper bound
+$b$. All are divided by $10^{12}$. The checker \texttt{upper}
+verifies both positive block tests and the trace inequality in
+that lemma. In the second test it rounds each $w_i(1-z_i)$
+upward to the next grid point, which decreases the top-left block
+in the positive matrix order. The free block is obtained by
+rounding a trial at the same scale. For each positivity check the
+program finds a square integer matrix $K$ such that conjugation by
+$K$ gives strict diagonal dominance with positive diagonal.
+This proves positive definiteness, including invertibility of $K$.
+All matrix products in these tests are exact.
+
+The first point is $e_0$ with bound $b_0$. Use $b_0$ also for
+$e_1,e_2$ since these give the same measure. The last two
+coordinate rays have zero upper bound since their masses vanish.
+For all further entries include also the point interchanging
+$(w_1,u_1)$ with $(w_2,u_2)$ with the same bound.
+
+\subsection{Lower forms}
+For each entry of the second list, take the strict upper triangles
+of the two diagonal blocks of a Gram for $A$, divided by $10^{10}$.
+The program \texttt{lower} fills the diagonals with $l$ and uses
+the prescribed cross block. The remaining fields give the five
+coefficients of $p$ and a list of forms, all divided by $10^{12}$.
+
+To check the Gram inequality for the whole continuum $0\le z\le1$,
+make a block diagonal congruence with the root fixed and
+independent square changes in the remaining rows and columns.
+A singular value decomposition after whitening the two principal
+blocks suggests the changes, rounded at scale $10^{14}$.
+In the transformed matrix keep the entries between each
+non-root row and its paired column, as well as all entries incident
+to the root. Erase every other off-diagonal entry, subtracting
+its absolute value at $z=1$ from both corresponding diagonals.
+This gives a lower matrix in positive order, because each erased
+pair contributes a positive semidefinite difference even at smaller
+$z$. There are 28 pairs.
+
+A remaining pair has matrix and root coupling
+\[
+  \begin{pmatrix}d&-\sqrt z\,g\\-\sqrt z\,g&e\end{pmatrix},
+  \qquad (a,-\sqrt z\,b).
+\]
+We check $d,e>0$, $de>g^2$. In the root Schur complement the
+amount to subtract for this pair is
+\[
+ \frac{ea^2+(ea^2+db^2-2abg)y}{de+(de-g^2)y}.
+\]
+The checker uses a common integer scaling $10^{10}(10^{14})^2$
+on all matrix entries. Subtracting all fractions from the root
+diagonal gives a quotient with positive denominator. Its limit at
+infinity is checked strictly positive via the leading coefficient.
+This proves positive definiteness at $z=1$ of the reduced matrix,
+hence of the transformed and original Grams. In particular the
+changes are invertible. The quotient after undoing the common scale
+is a lower bound on $F_G$.
+
+We check that this bound dominates $p$ for all $y\ge0$.
+For each listed form $(\alpha_0,\alpha_1,\alpha_2,\beta_1,\beta_2)$
+check $\alpha_0\le p(0)$ and
+$\alpha_i+\beta_i y\le p(y)$ for $i=1,2$. Include the interchange
+of the two atoms here too. All the tests clear positive denominators.
+The routine \texttt{nonnegative} proves polynomial nonnegativity by
+nonnegative coefficients, cancelling factors of $y$ and subdividing
+as necessary. After a positive rescaling, the substitutions $1+y$
+and $1/(1+y)$ cover the half-line apart from zero, checked
+separately. For the latter substitution multiply by $(1+y)^n$
+in degree $n$. No test uses an approximate root.
+
+\subsection{Coverage}
+The last list gives simplicial cones by five vertex indices, then
+pairs of form indices and positive integer weights. Indices start
+at zero in the expanded lists just described, with the original
+preceding the interchange. The checker verifies independence by
+integer determinants and tests that the weighted average of the
+forms is at least the recorded upper bound at each generator.
+The following are the counts in the certificate.
+\[
+\begin{array}{lr}
+ \text{original upper entries}&1389\\
+ \text{lower Grams}&1355\\
+ \text{forms after interchange}&6080\\
+ \text{five-generator cones}&65047
+\end{array}
+\]
+The procedure \texttt{parity} cancels equal facets in pairs,
+checks that every remaining facet is on the coordinate boundary,
+and recurses on the last coordinate face, ending in odd
+multiplicity in dimension one for cones. By \cite[Lemma 4.1]{P}
+this proves coverage. Theorem 3.2 of \cite{P} now proves
+Lemma~\ref{lem:finite}. \hfill$\square$
+
+\section{Reproduction and search}\label{sec:search}
+Use \texttt{python3 greedy.py} and \texttt{python3 interval7.py}
+from this folder. The second checker opens \texttt{interval7.json.xz},
+a compressed JSON array with the three lists above. Tested with
+Python 3.12, NumPy 2.3.5 and python-flint 0.9.0. Floating point
+arithmetic supplies trial matrices only. Every successful run
+proves the same inequalities.
+
+The search exploited both sides of the comparison. At sampled
+directions we minimized the upper objective with logarithmic
+barriers, eliminating the free block by its weighted polar
+factor. On the other side the corresponding multipliers for $A$
+suggested Grams. The rational minorants and supporting lines came
+from linear programming on a grid, followed by corrections and
+exact tests. We refined the directions where the convex upper
+interpolation exceeded the maximum of the lower forms. Finally
+we triangulated the upper interpolation and sought a mixture
+of lower forms on each cone by solving a finite matrix game.
+The proof needs no assumption about convergence, optimality or
+triangulation in this search.
+
+\begin{thebibliography}{C}
+\bibitem{C} \emph{The first perfect point of the Schur idempotent
+norm spectrum}, \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/comb.tex}{companion note on the perfect kernel}.
+\bibitem{G} \emph{A greedy criterion for Schur norm intervals on
+a path with leaves}, \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/greedy.tex}{companion note on the greedy rule}.
+\bibitem{L} \emph{Linear growth and sharp local recovery at the tripod threshold for Schur idempotents},
+\href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/linear.tex}{companion note on local recovery}.
+\bibitem{P} \emph{Rooted comparison for Schur multipliers by
+a finite convex containment test}, \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/ports.tex}{companion note on rooted comparison}.
+\bibitem{T} \emph{The tripod threshold for Schur idempotent norms},
+\href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/tripod.tex}{companion note on the tripod}.
+\end{thebibliography}
+\end{document}

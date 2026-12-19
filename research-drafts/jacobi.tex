@@ -1,0 +1,246 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\diag}{\operatorname{diag}}
+\title[Rigidity of fractional Jacobi powers]{Diagonal rigidity of fractional powers\\of two-sided Jacobi matrices}
+\date{Research draft. Not independently reviewed or Lean-verified.}
+\begin{document}
+\begin{abstract}
+For a bounded nonnegative two-sided Jacobi matrix with nonzero
+off-diagonal entries, a power strictly between zero and one determines
+the matrix up to scale even if the power is given only up to bounded
+invertible positive diagonal congruence. We recover the zero-energy
+recurrence from distant columns. When the two limiting directions
+coincide, a first difference recovers a second direction unless zero
+is an eigenvalue, where the kernel supplies a second test. The
+result applies to compact matrices and requires no uniform lower
+bound on the off-diagonal entries.
+\end{abstract}
+\maketitle
+
+\section{The inverse problem}
+A Jacobi matrix here is a bounded real self-adjoint operator $B$
+on $\ell^2(\Z)$ of the form
+\[
+             (Bu)_i=b_i u_i-a_{i-1}u_{i-1}-a_i u_{i+1},
+                 \qquad a_i>0 .
+\]
+We assume $B\ge0$. In particular $b_i>0$. The sign convention
+can be achieved by a diagonal change of signs.
+
+\begin{theorem}\label{th:main}
+Let $B,\widetilde B$ be two such matrices. Let $0<\theta<1$
+and let $L=\diag(l_i)$ have positive entries bounded above
+and bounded away from zero. If
+\[
+                     \widetilde B^\theta=L B^\theta L ,
+\]
+then $L=lI$ and $\widetilde B=l^{2/\theta}B$.
+\end{theorem}
+
+For example the result applies to the matrix of correlations
+$(B^\theta)_{ij}/\sqrt{(B^\theta)_{ii}(B^\theta)_{jj}}$
+when the ratios of the diagonals of the two powers are bounded
+above and away from zero. Our application uses $\theta=1/2$
+and two probabilities on the vertices of a tree. Changing
+the probability rescales the two sides of an absolute value
+matrix by the same diagonal.
+
+We first recover two directions from distant columns. All
+statements about solutions of $Bu=0$ below are for sequences,
+without a summability requirement unless one is stated.
+
+\section{The two ends}
+Write $R(t)=(B+tI)^{-1}$ for $t>0$. All entries are positive,
+by the geometric series for the inverse using
+$\|B\|I-B\ge0$ entrywise and the path joining the two sites.
+The same argument applies to interval compressions.
+
+\begin{lemma}\label{lem:profile}
+For fixed $i$ and $j>\max(i,0)$ the quotient
+\[
+                      h_i(t)=R_{ij}(t)/R_{0j}(t)
+\]
+is independent of $j$. It has a finite strictly positive limit
+$h_i^+$ as $t\downarrow0$. We have $h_0^+=1$, $Bh^+=0$ and
+\begin{equation}\label{eq:column}
+             \lim_{j\to+\infty}
+              \frac{(B^\theta)_{ij}}{(B^\theta)_{0j}}=h_i^+ .
+\end{equation}
+There is a corresponding solution $h^-$ at the negative end.
+\end{lemma}
+
+\begin{proof}
+Let $R_{<k}(t)$ denote the resolvent formed after compressing
+to $(-\infty,k)$. Solving the equation on this interval gives
+\[
+       \frac{R_{k-1,j}(t)}{R_{kj}(t)}
+                 =a_{k-1}(R_{<k}(t))_{k-1,k-1}\qquad(j\ge k).
+\]
+The quotient increases as $t$ decreases to zero and is at most
+$(b_k+t)/a_{k-1}$ by the equation at $k$. Products and reciprocals
+give the first assertions. For each fixed $i$, use $j$ large
+enough to get $(B+tI)h(t)=0$ at $i$, then let $t\downarrow0$.
+
+For $i\ne j$ the spectral theorem and the scalar integral for a
+fractional power give
+\begin{equation}\label{eq:power}
+   -(B^\theta)_{ij}=\frac{\sin(\pi\theta)}{\pi}
+                     \int_0^\infty t^\theta R_{ij}(t)\,dt .
+\end{equation}
+Indeed integrate $B(B+tI)^{-1}$ against $t^{\theta-1}\,dt$
+and take the off-diagonal entry. For any fixed $\delta>0$ and
+fixed $i$,
+\begin{equation}\label{eq:conc}
+   \int_{\delta}^\infty t^\theta R_{ij}(t)\,dt
+       =o\left(\int_{\delta/4}^{\delta/2}
+                           t^\theta R_{0j}(t)\,dt\right)
+                              \qquad(j\to+\infty).
+\end{equation}
+To see this, expand from the other end of the interval, using
+the right half-line resolvents $R_{\ge k}$,
+\[
+       R_{ij}(t)=R_{ii}(t)
+         \prod_{k=i+1}^j a_{k-1}(R_{\ge k}(t))_{kk}.
+\]
+For $s\in[\delta/4,\delta/2]$ and $t\ge\delta$, each diagonal
+resolvent factor at $t$ divided by the same factor at $s$
+is at most $(\|B\|+\delta/2)/(\|B\|+t)$ by spectral calculus.
+This number is uniformly less than one, and two factors
+suffice for integrability at infinity. Compare to
+$R_{ij}(s)=h_i(s)R_{0j}(s)$, with $h_i$ bounded on this
+compact interval, and average over $s$. This proves
+\eqref{eq:conc}. Applying it also at $i=0$, the ratio in
+\eqref{eq:column} is thus a weighted average concentrating at
+the limiting value of $h_i(t)$, as claimed. Reflect the indices
+for the other end.
+\end{proof}
+
+\begin{lemma}\label{lem:second}
+Suppose $\sum_{i<0}(h_i^+)^2=\infty$. Let $k$ be the solution
+of $Bk=0$ with $k_0=0$, $k_{-1}=1$. Then
+\begin{equation}\label{eq:second}
+  \lim_{j\to+\infty}
+  \frac{(B^\theta)_{ij}-h_i^+(B^\theta)_{0j}}
+       {(B^\theta)_{-1,j}-h_{-1}^+(B^\theta)_{0j}}=k_i .
+\end{equation}
+The reflected assertion holds with the two ends interchanged.
+\end{lemma}
+\begin{proof}
+On the negative half-line,
+$h(t)|_{i<0}=a_{-1}R_{<0}(t)e_{-1}$. Thus
+\[
+            -h_{-1}'(t)=\frac1{a_{-1}}\sum_{i<0}h_i(t)^2
+                                      \longrightarrow\infty .
+\]
+The divergence follows already by taking finite partial sums.
+Consequently $d(t)=h_{-1}^+-h_{-1}(t)>0$ and $t/d(t)\to0$.
+Apply the recurrence to $v(t)=(h^+-h(t))/d(t)$. We have
+$v_0=0$, $v_{-1}=1$ and $(Bv(t))_i=t h_i(t)/d(t)\to0$
+at every fixed site. Induction in both directions gives
+$v_i(t)\to k_i$.
+
+By \eqref{eq:power} the ratio in \eqref{eq:second} is the
+average of $v_i(t)$ with weight $t^\theta R_{0j}(t)d(t)$
+for all large $j$. The weight is positive. For the tails of
+the numerator use \eqref{eq:conc} at $i$ and zero. For the
+denominator use the same estimate at $-1$ and zero. The
+integral over $[\delta/4,\delta/2]$ in \eqref{eq:conc} is
+bounded by a constant times the new denominator since $d$
+is bounded below there. This proves \eqref{eq:second}.
+\end{proof}
+
+\section{Recovering the matrix}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+By Lemma~\ref{lem:profile} the two normalized solutions for
+$\widetilde B$ are $Lh^\pm/l_0$. If $h^+,h^-$ are independent
+then $L$ maps a basis of solutions for $B$ to one for
+$\widetilde B$. Otherwise $h^+=h^-=h$.
+
+If $h\in\ell^2(\Z)$, both $Lh$ and $L^{-1}h$ belong to
+$\ker\widetilde B$, the latter by the power identity. The
+kernel has dimension at most one. Indeed for two square
+summable solutions $u,v$ the quantity
+$a_i(u_i v_{i+1}-u_{i+1}v_i)$ is constant by the recurrence,
+and tends to zero since $a_i$ is bounded. The recurrence then
+gives dependence. As $h$ is strictly positive, $L$ is scalar,
+as desired.
+
+In the other case, after possibly reflecting the indices,
+$h$ fails to be square summable at the negative end. The
+same is true of $Lh/l_0$. Lemma~\ref{lem:second} on the two
+matrices gives $\widetilde k=Lk/l_{-1}$, yielding the required
+second solution. This deals also with a spectral endpoint
+where the resolvent has no bounded limit.
+
+The solution spaces have dimension two since two neighboring
+values determine a solution. Restricted to any three consecutive
+sites, the two basis vectors remain independent. The linear
+equations from the corresponding middle rows of $\widetilde B L$
+and $B$ are therefore proportional. Symmetry of $L\widetilde B L$
+and nonvanishing of every off-diagonal connecting entry make the
+proportionality factors for this last matrix constant on $\Z$.
+Thus for some $\lambda>0$,
+\begin{equation}\label{eq:jac}
+                   \widetilde B=\lambda L^{-1}B L^{-1}.
+\end{equation}
+Up to this step the argument uses only ratios of off-diagonal
+entries of the powers, apart from the square summable case.
+
+Put $D=L^2$, $m=\inf_i l_i^2>0$, $M=\sup_i l_i^2<\infty$.
+For fixed $B\ge0$ the operator
+\[
+       X^{1/2}(X^{-1/2} B X^{-1/2})^\theta X^{1/2}
+\]
+increases in the positive definite operator $X$ bounded below.
+Indeed its integral with measure
+$(\sin(\pi\theta)/\pi)t^{\theta-1}\,dt$ has integrand
+\[
+     X-tX(B+tX)^{-1}X
+         =t^{-1}\big(B-B(B+tX)^{-1}B\big),
+\]
+which increases by the inverse order. Apply this fact between
+$mI,D,MI$. Equation~\eqref{eq:jac} and the assumed identity give
+\[
+ \lambda^\theta m^{1-\theta} B^\theta
+       \ \le\ D B^\theta D\
+       \le\lambda^\theta M^{1-\theta} B^\theta .
+\]
+Each diagonal entry of $B^\theta$ is positive, since that of $B$
+is positive. Divide the diagonal inequalities and take the
+infimum and supremum to obtain
+\[
+                 M^{1+\theta}\le\lambda^\theta\le m^{1+\theta}.
+\]
+Hence $m=M$, proving the assertion by positive functional calculus.
+\end{proof}
+
+\section{A variant using only distant entries}
+\begin{cor}\label{cor:distant}
+Suppose $B,\widetilde B$ are injective, and let
+$0<\theta,\eta<1$. Suppose that for every fixed $i$ and
+all sufficiently large $|j|$ we have
+\[
+     \frac{(\widetilde B^\eta)_{ij}}{(\widetilde B^\eta)_{0j}}
+       =\frac{l_i}{l_0}\,
+                     \frac{(B^\theta)_{ij}}{(B^\theta)_{0j}},
+\]
+where $L=\diag(l_i)$ has the bounds of Theorem~\ref{th:main}.
+Then $L\widetilde B L$ is a positive scalar multiple of $B$.
+\end{cor}
+\begin{proof}
+The square summable case cannot occur. Both column limit
+formulas give the same relations between solutions, independently
+of the two exponents. The row argument proves \eqref{eq:jac}.
+\end{proof}
+Thus the distant columns alone retain the local equation up to
+a change of scale at every site. The diagonal information in
+the full power identity forces these scales to agree.
+\end{document}

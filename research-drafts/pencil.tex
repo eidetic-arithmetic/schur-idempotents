@@ -1,0 +1,296 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Imag}{\operatorname{Im}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\dd}{\,d}
+\title[Trace norm and a signed pencil]{The curvature of a trace norm from the nonreal\\
+eigenvalues of a signed pencil}
+\date{Research draft. Not independently reviewed or Lean-verified.}
+\begin{document}
+\begin{abstract}
+For a Hermitian trace class operator, vary the positive
+weight in a congruence along any affine line. The entire loss
+from the tangent is a Stieltjes integral with an explicit
+continuous density. At a real parameter this density is the
+sum of the absolute imaginary parts of the eigenvalues of an
+indefinite product, divided by $\pi$. Its integral is the
+harmonic-mean quadratic form governing the curvature. We
+obtain a reality criterion for affine chords, positivity
+constraints on the whole Taylor series and a fourth-order
+formula under partial optimization.
+\end{abstract}
+\maketitle
+
+\section{A formula for the full loss}
+Let $H$ be a self-adjoint trace class operator on a complex
+separable Hilbert space and let $V$ be bounded self-adjoint,
+$\alpha I\le V\le\beta I$. Neither operator has to be
+invertible. Write
+\[
+ \E_H(X)=\Tr|X^{1/2}H X^{1/2}|\quad(X\ge0),\qquad
+ k_V(t)=\frac1\pi\sum_{\lambda\in\operatorname{spec}(H(V-tI))}
+                                      |\Imag\lambda|.
+\]
+Here $X$ is bounded and nonzero eigenvalues are counted with
+algebraic multiplicity. In particular $k_V$ uses an ordinary
+product, which need not be self-adjoint. We write $k_V$ with
+the dependence on $H$ understood.
+
+\begin{theorem}\label{th:area}
+The function $k_V$ is continuous, nonnegative and supported on
+$[\alpha,\beta]$. Whenever $1+s\alpha,1+s\beta>0$ one has
+\begin{equation}\label{eq:moment}
+ \Tr\big(|H|(I+sV)\big)-\E_H(I+sV)
+           = s^2\int_\alpha^\beta\frac{k_V(t)}{1+st}\dd t.
+\end{equation}
+The integral of the density is
+\begin{equation}\label{eq:sum}
+ \int_\alpha^\beta k_V(t)\dd t
+   =\sum_{i,j}\frac{2a_i b_j}{a_i+b_j}
+                  |\langle e_i,Vf_j\rangle|^2 ,
+\end{equation}
+where $e_i,f_j$ are orthonormal eigenbases of the strictly
+positive and strictly negative spaces of $H$, with eigenvalues
+$a_i,-b_j$, respectively. The formula extends to endpoints
+of the interval in $s$ by limits.
+\end{theorem}
+
+For example if $H$ exchanges two coordinates and $V$ has
+diagonal $(1,-1)$, the density is
+$2\sqrt{1-t^2}/\pi$ on $[-1,1]$. Its mass is one and the
+left side is $2-2\sqrt{1-s^2}$. For a general line $X+sY$
+with $X$ positive invertible, replace $H$ by $X^{1/2}H X^{1/2}$
+and $V$ by $X^{-1/2}Y X^{-1/2}$. The nonzero eigenvalues in
+the density are then those of $H(Y-tX)$.
+
+In the Schur multiplier problem $H$ is a weighted symmetric
+adjacency and $I+sV$ is a diagonal change in vertex masses.
+In particular the mass of the density is a quarter of the
+quadratic form of \cite[Theorem 1.2]{U}. The identity gives
+the relative bounds of that theorem even on a single Fourier
+fiber, including a singular one.
+
+\section{Proof via the two spectral half-planes}
+\subsection{Finite dimension}
+It suffices first to take $H$ invertible. Indeed compress $V$
+to the support of $H$. In the product $H(V-tI)$ this simply
+drops a diagonal zero block in a triangular matrix. Also
+$\E_H(X)$ is the sum of absolute values of the eigenvalues
+of $HX$, by interchanging factors. Compression thus leaves
+both sides unchanged.
+
+For $\Imag z>0$ consider $A(z)=H(zI-V)$. The equation
+$A(z)u=\lambda u$ gives
+\[
+       (\Imag z)\|u\|^2=(\Imag\lambda)\langle u,H^{-1}u\rangle .
+\]
+No eigenvalue is real. Let $F(z)$ be the sum of the eigenvalues
+in the upper half-plane minus the sum in the lower half-plane.
+This is holomorphic by local spectral projections, including
+at multiple roots. In particular
+\[
+       \Imag F(z)=\sum_{\lambda\in\operatorname{spec} A(z)}
+                                      |\Imag\lambda| .
+\]
+At a real point $t$ the last expression tends to $\pi k_V(t)$
+by continuity of roots as multisets. It vanishes outside the
+stated support. For $t>\beta$, $A(t)$ is similar to a Hermitian
+matrix and the sign of any eigenvalue equals the sign of the
+form of $H^{-1}$ on its eigenvectors. This follows by pairing
+$(tI-V)u=\lambda H^{-1}u$ with $u$. Thus the spectral groups
+defining $F$ extend across this interval, with value
+$\E_H(tI-V)$. For $t<\alpha$ the value is $-\E_H(V-tI)$
+by the opposite sign rule.
+
+Reflect $F$ by complex conjugation to the lower half-plane.
+Near infinity it satisfies
+\[
+          F(z)=z\Tr|H|-\Tr(|H|V)+O(1/z).
+\]
+Indeed divide $A(z)$ by $z$ and expand the two separated
+spectral sums of $H-HV/z$ at $1/z=0$, starting on the
+positive real axis. Their signed linear coefficient is
+$-\Tr((\sgn H)HV)$. This expansion agrees with $F$ throughout
+the exterior by continuation. Cauchy's formula about the slit
+now gives
+\begin{equation}\label{eq:cauchy}
+          F(z)=z\Tr|H|-\Tr(|H|V)
+                      +\int_\alpha^\beta\frac{k_V(t)}{t-z}\dd t .
+\end{equation}
+For detail, subtract the linear polynomial. The large circle
+then contributes zero in the limit. On the two long sides of
+a thin rectangle around the slit the difference of boundary
+values at equal height in modulus is $2\mathrm i\Imag F$
+on the upper side. It converges uniformly on compact real
+intervals. The short sides disappear by the local bound by
+the sum of absolute eigenvalues. This also proves the formula
+without any assumption on the multiplicities on the slit.
+Putting $z=-1/s$ gives \eqref{eq:moment}.
+
+The coefficient of $1/z$ in $F$ is minus the right side of
+\eqref{eq:sum}. Indeed in the expansion of the sum of positive
+eigenvalues of $H-\zeta HV$ at $\zeta=0$ the quadratic
+coefficient is
+\[
+ \sum_{i,j}
+ \frac{(-a_i\langle e_i,V f_j\rangle)
+        (b_j\langle f_j,V e_i\rangle)}{a_i+b_j}.
+\]
+For simple eigenvalues this follows by solving for the
+first derivative of the eigenvector in each other eigenspace.
+Pairs inside the positive space cancel by opposite denominators.
+The negative sum has opposite coefficient since the full trace
+is linear. One may split repeated eigenvalues in the chosen
+basis and pass to the limit, since the contour for the positive
+group stays separated. Comparing with \eqref{eq:cauchy} proves
+the sum rule.
+
+\subsection{Trace class}
+Take finite-rank spectral truncations $H_n$ of $H$.
+For $|t|\le R$, the eigenvalues of $H_n(V-tI)$, ordered
+by decreasing modulus and padded by zeros, satisfy
+\[
+  |\lambda_j|\le (\|V\|+R)
+       \left(\prod_{i=1}^j s_i(H)\right)^{1/j}
+     \le \frac{e(\|V\|+R)}{j^2}\sum_{i=1}^j i\,s_i(H)
+\]
+where $s_i$ are decreasing singular values. The first
+inequality follows by comparing spectral radius and norm on
+the $j$-th exterior power. For the second apply arithmetic
+and geometric means to $i s_i(H)$ and use
+$(j!)^{1/j}\ge j/e$. The same estimates hold for $H$.
+The majorant is summable by reversing the order of summation.
+The nonzero eigenvalues converge locally with multiplicities
+by compact operator spectral projections. This applies also
+with $t$ converging to a fixed real number. The summable bound
+therefore gives continuity of the density and convergence
+of the integrals. The traces on the left converge by trace
+norm convergence. The double sum converges by monotonicity.
+Finally at a semidefinite endpoint the trace converges by
+norm continuity of the square root, and the integral has
+the corresponding limit by splitting at $t=0$.
+
+
+\section{Consequences}
+\begin{cor}\label{cor:real}
+The following are equivalent.
+\begin{enumerate}
+\item $\E_H(I+sV)$ agrees with its tangent at zero at some
+nonzero $s$ with $I+sV$ positive invertible.
+\item It is affine on the whole positive interval.
+\item $H(V-tI)$ has real spectrum for every real $t$.
+\item On the support of $H$, the compression of $V$ commutes
+with the spectral sign of $H$.
+\end{enumerate}
+\end{cor}
+\begin{proof}
+By continuity and nonnegativity, zero loss at even one such
+$s$ means $k_V=0$. Apply the sum rule. The last condition
+is exactly absence of matrix elements between the positive
+and negative spaces.
+\end{proof}
+
+\begin{cor}\label{cor:derivatives}
+Let $m_j(V)=\int t^j k_V(t)\dd t$. The coefficients in the
+loss from the tangent are $(-1)^j m_j(V)$ at order $j+2$.
+Unless the chord is affine, at every interior point all even
+derivatives of the energy of positive order are strictly
+negative. All finite Hankel matrices $(m_{i+j})_{i,j=0}^N$
+are then positive definite, as are the corresponding moment
+matrices for $(t-\alpha)k_V$ and $(\beta-t)k_V$.
+\end{cor}
+\begin{proof}
+Expand \eqref{eq:moment} at zero. The second derivative of
+$s^2/(1+st)$ is $2/(1+st)^3$, and its derivative of order
+$2j+2$ is $(2j+2)!\,t^{2j}/(1+st)^{2j+3}$.
+A nonzero continuous density is positive on an open interval,
+giving all the strict inequalities by integration.
+\end{proof}
+
+For instance, if $m_0(V)>0$, the loss $L(s)$ satisfies
+\[
+ \frac{s^2 m_0(V)}{1+s m_1(V)/m_0(V)}
+             \le L(s)\le
+      \frac{s^2 m_0(V)}{\min(1+s\alpha,1+s\beta)} .
+\]
+The first bound is Jensen's inequality. Both are strict in
+the interior for $s\ne0$. Also $s\mapsto\E_H(I+sV)$ is
+operator concave there, since $s^2/(1+st)$ is affine plus a
+nonnegative multiple of a reciprocal when $t\ne0$, and is a
+square when $t=0$.
+
+\subsection{What survives optimization}
+Here is a formula for the next coefficient when some weights
+are optimized. Let $\mathcal W$ be a finite-dimensional real
+space of bounded self-adjoint variations, and use
+\[
+       L(W)=\Tr(|H|(I+W))-\E_H(I+W).
+\]
+The expansion $L(W)=m_0(W)-m_1(W)+m_2(W)+O(\|W\|^5)$
+uses homogeneous polynomials of degrees two, three and four.
+Indeed the coefficients for finite-rank truncations are
+polynomials by the contour expansion, hence so are their
+pointwise limits on a fixed finite-dimensional vector space.
+Since $m_0(W)\le 2\|H\|_1\|W\|^2$ and the density is supported
+in $[-\|W\|,\|W\|]$, the same argument at all orders gives
+a real analytic expansion near zero. For clarity, the
+homogeneous terms converge normally on a small complex ball
+by the polarization identity, which costs at most $C^j$
+at degree $j$ in fixed dimension.
+
+\begin{prop}\label{prop:four}
+Let $\mathcal U\subseteq\mathcal W$ be a linear subspace on
+which $m_0$ is positive definite. Given an affine constraint
+$W\in sV_0+\mathcal U$, choose $V\in V_0+\mathcal U$
+minimizing $m_0$. Then, as $s\to0$,
+\begin{align*}
+ \inf_{W\in sV_0+\mathcal U,\ I+W>0} L(W)
+   ={}&s^2m_0(V)-s^3m_1(V)\\
+     &+s^4\left(m_2(V)-\tfrac14
+             \|Dm_1(V)|_{\mathcal U}\|_{m_0,*}^2\right)+O(|s|^5).
+\end{align*}
+The norm is dual to $\sqrt{m_0}$ on $\mathcal U$.
+\end{prop}
+\begin{proof}
+The Hessian in the free variables is positive definite at
+zero. The analytic implicit function theorem gives a stationary
+solution $sV+s^2 Z+O(s^3)$ with $Z\in\mathcal U$, since
+the derivative solves the quadratic problem.
+It minimizes by convexity, which follows from
+\eqref{eq:moment} based at every positive invertible weight.
+The linear term of $m_0$ at $V$ vanishes on $\mathcal U$.
+Thus the quartic coefficient is the minimum over $Z$ of
+\[
+           m_2(V)+m_0(Z)-Dm_1(V)[Z].
+\]
+This follows also by comparison with each exact competitor
+$sV+s^2Z$. Completing the square gives the answer.
+\end{proof}
+
+All the formulas for $L$ and the moments, including
+Proposition~\ref{prop:four}, pass to averages over finite
+Hermitian fibers of integrable trace norm with uniformly
+bounded variations. In particular they apply to the two-cell
+calculation of \cite[Theorem 1.2]{A}, with the two central
+weights prescribed and all others free. The first variation
+$V$ is the harmonic-mean quadratic minimizer and cell exchange
+eliminates the cubic term for opposite changes at the centers.
+The quartic term contains a relaxation correction. Strict
+positivity of the fixed-line fourth moment alone does not
+decide the fourth derivative of the optimized interaction.
+
+\begin{thebibliography}{T}
+\bibitem{A} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/analytic.tex}{Analyticity and strict curvature of the Schur interaction at all positive mass ratios}.
+\bibitem{U} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/uniform-loss.tex}{Uniform bounds on the loss from a periodic Schur norm as both the run and the spacing grow}.
+\end{thebibliography}
+\end{document}

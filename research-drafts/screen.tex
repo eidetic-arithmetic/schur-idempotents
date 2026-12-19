@@ -1,0 +1,434 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=.94in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\meas}{\,d\nu}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\Z}{\mathbb Z}
+\title[A free arm with an arbitrary exterior]{Local recovery and projections on a free arm\\
+of a Schur idempotent with an arbitrary exterior}
+\date{Research draft. Not independently reviewed or Lean-verified.}
+\begin{document}
+\begin{abstract}
+Normalize the mass at a leaf-bearing branch to a fixed
+positive value. If the branch has a long bare neighborhood
+and one infinite bare arm, a small loss at the given price
+controls every fixed neighborhood, on both sides. One can
+optimize the infinite continuation without changing any of
+the exterior masses. Its canonical factorization has a useful
+projection bound even with unbounded total mass. After
+division by the geometric mass on the arm the squared
+projections left over from the dual vectors have uniformly
+small tails in sum. We prove this by spectral integration
+using a single leaf.
+\end{abstract}
+\maketitle
+
+\section{The free arm}
+Use the setup of \cite{J}. A piece is a finite tree with
+finitely many bare rays, including a distinguished ray
+from a branch with an extra leaf. The ball of radius $R$
+about that branch agrees with the corresponding ball in
+the double ray $Y$ with a single extra leaf. Index its spine
+by sites, with the branch at zero and the entire positive
+arm free. Even sites $2i$ are columns of index $i$. Positive
+odd sites are the rows $h_i=e_i+e_{i+1}$ for $i\ge0$.
+Write $*$ for the extra leaf row. All rows other than
+these $h_i$ will be called exterior rows, including $*$.
+
+Write $s$ for Schur multiplier norm on operators,
+$\sigma=s(Y)$, and $p$ for the maximizing probability at
+$Y$. Thus $p_0$ is at the branch. Use
+\[
+ M(x)=\sum_v x_v,\quad E(x)=\Tr|D_x A D_x|,\qquad
+ D_x=\diag(\sqrt{x_v})
+\]
+on nonnegative summable masses, with $A$ symmetric adjacency.
+At price $t\ge s(\text{piece})$ put
+\[
+ b=\inf_{x_0=1}\{t M(x)-E(x)\},\qquad
+          \Delta(x)=t M(x)-E(x)-b x_0 .
+\]
+Throughout, $R\to\infty$, $t\to\sigma$ and
+\[
+ z=z(t)\to r=0.88883153133\ldots,\qquad q=z^2\to\rho=r^2,
+             \qquad \eta=0.86 ,
+\]
+where $z$ is the local inverse geometric price of \cite[\S1]{J}.
+All assertions are uniform in this regime.
+
+\begin{theorem}\label{th:recover}
+If $x_0=p_0$ and $\Delta(x)\to0$, then $x$ converges
+locally on the entire marked spine to $p$, including the leaf.
+More precisely, for $y^0$ a minimizer of $\Delta$ with
+$y^0_0=p_0$ and fixed $l$,
+\[
+              \max_{v\in B_l(0)}|x_v-y^0_v|
+                                \le C_l\sqrt{\Delta(x)} .
+\]
+No upper bound on $M(x)$ or $M(y^0)$ is needed.
+\end{theorem}
+
+For a mass $y$ retain just its positive sites. Its canonical
+factorization is the one on the weighted polar spaces, with
+the two within-side Grams given by the diagonal blocks of
+$D_y^{-1}|D_y A D_y|D_y^{-1}$, with the inverses used entrywise
+on positive sites. Use a common Hilbert space equal to the
+closed span of either family. This is possible by polar
+decomposition of the weighted rectangular mask. It realizes
+exactly the entries on these sites, and the sum of the
+squared norms weighted by $y$ is $E(y)$.
+
+\begin{theorem}\label{th:screen}
+Let $x$ satisfy the hypotheses of Theorem~\ref{th:recover}.
+For a fixed sufficiently large odd $J$ there is a mass $y$
+agreeing with $x$ except possibly on free sites $j>J$,
+with $\Delta(y)\le\Delta(x)$. It is positive on the whole
+free arm and leaf. In its canonical factorization all
+squared lengths beyond $J$ on that arm are $t$. We have
+\[
+   y_j\asymp z^j,\qquad y_{2i}=a_y q^i(1+O(\eta^i)),\qquad
+ a_y\to a=\lim_{i\to\infty}p_{2i}/\rho^i .
+\]
+Write $v_i$ for column vectors and $w_h$ for row vectors.
+Use the dual vectors on the free arm,
+\[
+  u_0=w_*,\qquad u_{i+1}=w_{h_i}-u_i,\qquad
+    C=(\langle u_i,u_j\rangle)_{i,j\ge0}.
+\]
+They pair to $\delta_{ij}$ against the columns and to
+zero against all exterior columns. Let $X$ be the optimal
+column Gram on $Y$, $B_t$ the Laurent Gram from \cite{L}
+at parameter $z$, $\Pi$ compression to the nonnegative indices.
+The following hold.
+\begin{enumerate}
+\item $C\to\Pi X^{-1}\Pi^*$ in norm. The matrices $C,H=C^{-1}$
+are uniformly bounded and uniformly positive. For $0\le i\le j$,
+\begin{align}
+  |\langle v_i,v_j\rangle-(B_t)_{ij}|
+       &\le C_1\eta^i q^{2(j-i)},\label{eq:primal}\\
+  |C_{ij}-(B_t^{-1})_{ij}|&\le C_1\eta^i q^{j-i}.\label{eq:dual}
+\end{align}
+\item Let $S$ be the Gram of the projections of the $v_i$
+onto the orthogonal complement of the closed span of the $u_j$.
+Then $(\langle v_i,v_j\rangle)=H+S$, and
+\begin{equation}\label{eq:screen}
+ \sum_{i\ge0} q^{-i} S_{ii}\le C_2,\qquad
+      \lim_{l\to\infty}\limsup\sum_{i\ge l} q^{-i} S_{ii}=0 .
+\end{equation}
+Here and below the inner limit runs along the stated regime.
+\item For the exterior rows the matrix
+\[
+          D_{ij}=\sum_{h\ {\rm exterior}} y_h
+           \langle u_i,w_h\rangle\langle w_h,u_j\rangle
+\]
+satisfies $D_{ii}\le C_3(q\eta)^i$ and converges entrywise to
+the corresponding matrix at $p$ on $Y$.
+\end{enumerate}
+\end{theorem}
+In particular the complement used in part 2 contains
+all exterior column vectors. We do not need a bound on
+their number or a lower spectral bound on their Gram.
+
+\section{Recovering the other side from one arm}
+By \cite[\S2]{J} the infimum is attained at the indicated
+normalization by rescaling, and there is a factorization
+with squared lengths at most $t$, except at zero with bound
+$t-b$. Fix any such factorization and denote its pair of
+within-side Grams by $F$, zero between sides. As $R\to\infty$
+these converge locally to the Grams on $Y$ by compactness
+and the absolute value identity there with $p>0$.
+On the free arm \cite[Lemmas 2.1--2.2]{J} gives the desired
+convergence for $y^0$ and the desired comparison for $x$.
+We must recover the leaf and the opposite arm.
+
+In the limit write $U_i$ for the singleton representatives
+on all columns of $Y$. They have Gram $X^{-1}$ by \cite{L}.
+Thus the row at the leaf is $U_0$ and the spine row of
+index $i$ is $U_i+U_{i+1}$. In projection onto the closed
+span of the rows with $i\ge0$, the two rows $U_0$ and
+$U_{-1}+U_0$ are linearly independent. Indeed that span is
+the closed span of the $U_i$, $i\ge0$, since the sums of
+consecutive basis vectors span a dense subspace of the
+half-line $\ell^2$. We claim
+\begin{equation}\label{eq:strict}
+     (X^{-1})_{00}(X^{-1})_{-1,1}>(X^{-1})_{0,1}^2 .
+\end{equation}
+Use the resolvent
+$W(w)=D_p(w+\mathrm i D_p A_Y D_p)^{-1}D_p$.
+By \cite[\S4]{T}, the inverse entries are the integrals
+of $W_{2i,2j}/w$ against $d\nu=2\,dw/\pi$. By separation
+at site zero and reflection,
+\[
+      W_{-2,2}=W_{0,2}^2/W_{00}.
+\]
+The real function $W_{0,2}/W_{00}$ is nonconstant, since
+it is strictly negative by elimination and tends to zero at
+infinity. Strict Cauchy--Schwarz gives \eqref{eq:strict}.
+
+\begin{proof}[Proof of Theorem~\ref{th:recover}]
+The matrix $A\diag(x)F$ has skew difference at sites $i,j$
+bounded by
+\begin{equation}\label{eq:comm}
+ C_4\sqrt{\Delta(x)}
+     \left(\sqrt{\sum_{k\sim i}x_k}+\sqrt{\sum_{k\sim j}x_k}\right).
+\end{equation}
+Indeed use the proof of \cite[Lemma 2.1]{H} with the
+given prices. In the two-copy factorization $VW^*=A$,
+$VV^*=WW^*=F$, the squared Hilbert--Schmidt norm of
+$D_x V-\operatorname{sgn}(D_x A D_x)D_x W$ is at most
+$2\Delta(x)$. The skew difference follows by multiplying
+on the left by $A D_x$ and on the right by $V^*$.
+For $y^0$ the skew difference vanishes.
+
+Apply this at column zero and two fixed free spine rows
+chosen so the limiting two-by-two matrix of pairings with
+the leaf and row $h_{-1}$ is invertible, as just proved.
+All masses involved are known on the free arm except the
+two unknowns $x_*,x_{-1}$. The coefficient matrix for these
+unknowns is uniformly invertible. With $\Delta=0$ this
+shows first that the corresponding two entries of $y^0$
+converge to those of $p$, since $p$ solves the limiting system.
+For general $x$ subtract the system for $y^0$. The resulting
+bound on the errors is
+$C_5\sqrt{\Delta(x)}(1+\sqrt{x_*+x_{-1}})$.
+This first bounds both masses and then gives the stated rate.
+
+Now use the skew difference on the pair of sites $0,-1$,
+then $-1,-2$, and continue. At each step there is just one
+new mass. Its coefficient is an inner product of two
+vectors at distance two, at least $2/t-t$ by the unit
+entries at the common neighbor. The same absorption argument
+and induction prove both assertions.
+\end{proof}
+
+\section{Choosing the continuation}
+Apply the construction of \cite[\S3]{T} with the left
+history through an odd site $J$ fixed by $x$. We give the
+precise inputs. In the elimination with messages
+$(w/y_j+\sum M)^{-1}$, $w>0$, the outgoing message at zero
+is at most $w/x_*$, uniformly by Theorem~\ref{th:recover}.
+Its logarithmic derivative in frequency has modulus at most
+one by recursion, with truncation for infinite histories.
+Scaling the whole history just rescales frequency.
+For odd $j$, writing $a_j=w/y_j$ and $L_j$ for the
+outgoing message,
+\[
+   (a_jL_j)^{-1}\le
+    1+(y_j/y_{j-2})(a_{j-2}L_{j-2})^{-1}
+\]
+from $j=3$ onwards, with bounded initial quantity at one.
+Every fixed initial string converges to the corresponding
+string of $p$. Thus the last fixed block before $J$ can
+be taken as accurate as required by \cite[Lemma 3.1]{T},
+first choosing $J$ large and then taking the regime far
+enough. The two-step ratios on that block are near
+$\rho<0.8$, so the reciprocal bound five applies there
+after a fixed number of accurate pairs. As explained in
+\cite[proof of Lemma 2.1]{J}, the margin and the reference
+bound apply for $t$ on either side of $\sigma$.
+
+The box argument of \cite[\S3]{T} now gives a continuation
+with all prices $t$ beyond $J$ and
+\[
+ \frac{y_{j+1}}{y_j}=
+ \begin{cases}
+ 2z^2/(1+z^2)+O((37/40)^j)&j\text{ even},\\
+ (1+z^2)/2+O((37/40)^j)&j\text{ odd}.
+ \end{cases}
+\]
+This is the construction up to the zero of the cut equations
+there. The history need not itself be optimal. Concavity
+for finite variations in the continuation, then continuity
+in summable masses, gives $\Delta(y)\le\Delta(x)$.
+The prices are the squared lengths of the canonical vectors
+by the absolute value formula. Theorem~\ref{th:recover}
+applies to $y$ as well. Summation of the log errors gives
+the assertion about $y_{2i}$, since $(37/40)^2<\eta$,
+with the limit of $a_y$ determined by local convergence.
+
+On fixed windows the canonical Grams converge to those of
+$Y$. Indeed pair a row of the residual used for \eqref{eq:comm}
+at $y$ with the corresponding family of factor vectors.
+At positive sites $i,j$ this bounds the difference of
+canonical and priced Gram entries by
+$\sqrt{2t\Delta(y)/y_i}$. This proves the assertion by
+Theorem~\ref{th:recover}. In particular $C$ converges
+entrywise to the indicated compression by finite alternating
+sums of rows.
+
+\section{Resolvents and the projection}
+On the active column coordinates let $N$ be the rectangular
+weighted mask (columns of the graph as first index), and
+$L=NN^*$. The column vectors can be taken to be
+$L^{1/4}e_i/\sqrt{y_{2i}}$ on the free arm, in
+$(\ker L)^\perp$. The dual vectors are
+$\sqrt{y_{2i}}L^{-1/4}e_i$. Indeed each $e_i$ on this arm
+lies in the range of $N$ by the finite alternating row
+sum from the leaf. Negative powers here and below are on
+the orthogonal complement of the kernel. The column block
+of $W=D_y(w+\mathrm i D_y A D_y)^{-1}D_y$ equals
+$wD(w^2+L)^{-1}D$, with $D$ the column part of $D_y$.
+For $i\ne j$ the primal entries are
+$-\int w W_{2i,2j}\meas/(y_{2i}y_{2j})$.
+For all $i,j$ the dual entries are $\int W_{2i,2j}\meas/w$,
+using the spectral theorem.
+
+We recall the estimates in \cite[\S4]{T} to specify their
+uniformity here. In the formula
+\[
+ W_{2i,2j}=(-1)^{j-i} W_{2j,2j}
+                  \prod_{l=i}^{j-1}L_{2l}L_{2l+1}
+                      \qquad (0\le i\le j),
+\]
+the product is bounded by $C_6 q^{j-i}$ by the odd
+reciprocal recursion, whose geometric bound is
+$(1-q)^{-1}+O(\eta^l)$ at site $2l+1$. The last pair,
+when present, gives an additional factor
+$O(\min(1,y_{2j}^2/w^2))$. Also
+$W_{2j,2j}\lesssim\min(w/y_{2j},y_{2j}/w)$ using the
+preceding odd message, or the leaf at zero. These bounds
+hold for the geometric model too. On $1\le i\le j$ the
+logarithms of absolute values in the product formula
+differ from those of that model by $O(\eta^i)$ in total,
+using the matching amplitude $a_y$. Indeed right message
+errors sum the log mass errors, and left message errors
+contract by $0.8$ at sufficiently distant odd sites. At
+one the initial log error is bounded since $L_0\le w/y_*$.
+These are precisely the inputs to that resolvent comparison.
+Integration gives \eqref{eq:primal} and \eqref{eq:dual} with
+$q=z^2$ kept in the product bound. For $i=0$ the size bounds
+suffice. For the primal diagonal use the prices, which are
+$t$ beyond $J$ and locally bounded elsewhere. The geometric
+Gram and its inverse are $B_t,B_t^{-1}$ by \cite[\S4]{T}.
+Since $B_t^{-1}$ converges in norm to $B_\sigma^{-1}$
+by the Laurent formula and the errors in \eqref{eq:dual}
+are uniformly absolutely summable, this proves the norm
+convergence of $C$. Uniform invertibility follows from
+that of $X$. The Gram of the projections onto the closed
+span of the $u_i$ is $H$ by biorthogonality.
+
+\subsection{A weighted projection estimate}
+Write $P$ for projection onto the orthogonal complement
+of this span inside $(\ker L)^\perp$. For $i\ge1$ put
+\[
+ f_i(w)=\frac{W_{2i,0}}{W_{00}},\qquad
+ T_w=w^2(w^2+L)^{-1}.
+\]
+We claim
+\begin{equation}\label{eq:f}
+ |f_i(w)|\le C_7\min(1,q^{2i}/w^2),\qquad
+ P T_w L^{-1/4}e_i=
+ \sqrt{y_0/y_{2i}}\, f_i(w) P T_w L^{-1/4}e_0 .
+\end{equation}
+For the first bound, $W_{00}\gtrsim\min(w,1/w)$ since
+the three neighboring masses are bounded. Use the product
+bounds just given, including the last pair for $w\ge1$.
+For the identity the submatrix of $L$ from the strictly
+positive arm to its complement has only the edge to zero.
+Elimination, or block inversion at $w^2+L$, therefore gives
+\[
+     (T_w e_i)_k=\frac{(T_w)_{0i}}{(T_w)_{00}}(T_w e_0)_k
+                           \qquad(k\text{ exterior}).
+\]
+The ratio is the scalar in \eqref{eq:f}. After subtracting,
+the remaining vector is supported on free indices and killed
+by $P L^{-1/4}$. For this last passage the series converges
+in the graph norm. Indeed $\|L^{-1/4}e_j\|\lesssim q^{-j/2}$
+by the bound on $C$, and for fixed $w>0$ the resolvent
+column on the free tail decays faster than any exponential.
+To see the latter, restrict $w^2+L$ to indices from $j$
+onwards. Its inverse has norm at most $w^{-2}$, and the
+incoming off-diagonal entry of $L$ is $O(q^{2j})$.
+Iteration proves the required decay.
+
+Let $\mu$ be the spectral measure at $e_0$ of $L^{1/2}$.
+The following bound is tight at the low end:
+\begin{equation}\label{eq:measure}
+ \int \lambda^{-2}\,d\mu\le\frac1{y_0 y_*},\qquad
+ \lim_{\delta\downarrow0}\limsup
+              \int_{(0,\delta]}\lambda^{-2}\,d\mu=0 .
+\end{equation}
+Indeed the leaf gives a preimage under $N$ of $e_0$ with
+squared norm $1/(y_0 y_*)$. In the limiting problem on
+$Y$ this preimage is unique. The equation at each nonzero
+column in a kernel vector forces the weighted row entries
+on that arm to alternate with fixed modulus, so summability
+forces them all to vanish and then also the leaf entry.
+Thus the limiting integral attains the bound. The measures
+converge weakly to the corresponding measure on $Y$:
+all moments of $L$ at $e_0$ converge by local convergence,
+giving tightness, convergence of moments on subsequential
+limits by the higher moments, and uniqueness since the
+limiting operator is bounded. This also gives weak convergence
+for $L^{1/2}$. The upper bound tends to the limiting
+integral, proving the second assertion by continuous
+truncation.
+
+Put $g(w)=\|T_w L^{-1/4} e_0\|$. Integration of
+$L(w^2+L)^{-1}$ against $d\nu$ gives $L^{1/2}$.
+Since $P L^{-1/4}e_i=0$, \eqref{eq:f} gives
+\[
+ \sqrt{S_{ii}}=\|P v_i\|
+      \le C_8 q^{-i}\int_0^\infty
+                    \min(1,q^{2i}/w^2)\,g(w)\,dw.
+\]
+For $k\in\Z$ put $d_k=q^{-k/2}g(q^k)$. By monotonicity
+of $g$ and splitting the integral at powers of $q$,
+\[
+       q^{-i/2}\sqrt{S_{ii}}\le C_9\sum_{k\in\Z}
+                                          q^{|i-k|/2} d_k .
+\]
+By the spectral formula,
+\[
+ \sum_k d_k^2=\int \sum_{k\in\Z}
+     \frac{q^{3k}}{\lambda(q^{2k}+\lambda^2)^2}\,d\mu
+     \le C_{10}\int\lambda^{-2}\,d\mu.
+\]
+Split at $q^k=\lambda$ for the bound. Moreover the sum
+over $k\ge l$ tends uniformly to zero in the successive
+limits by \eqref{eq:measure}, since away from zero the
+tail converges uniformly. Convolution with the displayed
+summable kernel proves \eqref{eq:screen}.
+
+\subsection{The exterior rows}
+The two weighted vector covariances agree by the canonical
+polar factorization. Evaluating on the $u_i$ therefore gives
+\begin{equation}\label{eq:ext}
+ D=\diag(y_{2i})_{i\ge0}-
+             \sum_{k\ge0} y_{2k+1}(C h_k)(C h_k)^* .
+\end{equation}
+This proves the entrywise limit. For the diagonal use the
+geometric identity on the whole line,
+\[
+ \sum_{k\in\Z}\frac{2q}{1+q}q^k
+                 ((B_t^{-1}h_k)_i)^2=q^i .
+\]
+Indeed by translation it suffices to take $i=0$. The
+entries for $k=l,-1-l$, $l\ge0$, have modulus
+$t(1-q)q^l/(2(1-q^{2l+1}))$ by \cite[Theorem 1.2]{L}
+at parameter $z$. Summation is exactly the price equation
+of \cite[\S1]{J}. Multiply the identity by $a_y$.
+Omitting the negative indices costs $O(q^{2i})$.
+The remaining errors by \eqref{eq:dual} and the ratio
+estimate are at most
+\[
+ C_{11}\left((q\eta)^i+\sum_{k\ge0}
+                    q^k q^{2|i-k|}\eta^{\min(i,k)}\right)
+              \le C_{12}(q\eta)^i .
+\]
+This proves part 3 and completes Theorem~\ref{th:screen}.
+\hfill$\square$
+\begin{thebibliography}{T}
+\bibitem{J} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/joining.tex}{A product test for joining two trees at a given Schur norm}.
+\bibitem{L} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/localization.tex}{Localization of an optimal Gram at the first perfect Schur norm}.
+\bibitem{T} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/tail.tex}{Optimal factorizations on a ray with one distinguished column}.
+\bibitem{H} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/hellinger.tex}{Hellinger stability at the first perfect Schur norm and an energy bound for arbitrary spacings}.
+\end{thebibliography}
+\end{document}

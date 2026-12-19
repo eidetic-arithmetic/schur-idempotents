@@ -1,0 +1,364 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=0.97in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\meas}{\,d\nu}
+\newcommand{\eps}{\varepsilon}
+\title[Certifying a Schur interaction]{A quadratic error bound for the Schur interaction\\
+across a long odd gap}
+\date{Research draft. Not independently reviewed or Lean-verified.}
+\begin{document}
+\begin{abstract}
+We bound the error of any trial in the interaction problem by
+a weighted sum of its local stationarity errors, squared. The
+bound is explicit, valid with no prior enclosure of the optimizing
+masses. In particular the untested infinite exterior contributes
+exponentially little to the error although the trial masses there
+grow exponentially. We give a value formula using the change of
+occupation at just two edges and the interior stationarity errors.
+\end{abstract}
+\maketitle
+
+\section{The trial and its error}
+Use symmetric adjacency $A$, $D_x=\diag(x)$ and
+\[
+ E(p)=\Tr|D_{\sqrt p} A D_{\sqrt p}|,\qquad
+                 \Phi(p)=E(p)-\sigma\sum_s p_s .
+\]
+Here $\sigma$ is the Schur norm of the double ray with one pendant
+vertex, the first perfect point of the Schur idempotent norms.
+Use the decay parameter and tail amplitude of the maximizing
+probability in \cite[Section 2]{O}. Its mass on the spine at
+distance $j$ from the branching site is
+\[
+ A_* r^j d_j(1+o(1)),\quad d_{2l}=(r+r^{-1})/2,\quad
+ d_{2l+1}=1,\qquad 0.88883<r<0.88884 .
+\]
+The interaction for a gap $2n+1$ between two such sites, at
+parity $\eta=n\bmod2$ and amplitudes $a,b$, is
+$r^n\JJ_\eta(a,b)$ to leading order \cite[Theorem 1.1]{O}.
+We work in units of $A_*$, writing $J_\eta(a,b)=\JJ_\eta(a,b)/A_*$.
+
+Index the middle of the gap by the edge $(0,1)$ on $\Z$. Put
+\[
+ m(s)=\operatorname{dist}(s,\{0,1\}),\quad
+ l_s=a r^s d_{\eta+s},\qquad h_s=b r^{1-s}d_{\eta+1-s}.
+\]
+A trial $P$ is positive and equal to $l_s$ for $s\le-D$ and
+$h_s$ for $s\ge1+D$, for an integer $D\ge1$. Put
+$I=\{1-D,\ldots,D\}$. The gain $G(P)$ is the change of
+$\Phi$ when the separate left and right profiles $l,h$ are
+joined with $P$ on $I$, using the limiting difference at the
+two cuts. We recall the precise formula below. By definition
+and extension of the internal string by the unchanged profiles,
+\begin{equation}\label{eq:sup}
+                     J_\eta(a,b)=\sup_{D,P} G(P)
+\end{equation}
+by \cite[Section 4]{O}, rescaling all masses by $1/A_*$.
+Zero internal masses may be approached by positive ones.
+
+At each $t>0$ a path site sends a message
+$(t/P_s+U)^{-1}$ toward the next site, where $U$ is the incoming
+message from the other side, zero at a free endpoint.
+Truncate on $1-N,\ldots,N$ with $N\equiv\eta\bmod 2$ and
+let $N\to\infty$. For the left and right incoming messages at
+$s$ with sum $Z_s$, set
+\begin{equation}\label{eq:error}
+ H_s(t)=\frac{Z_s}{t/P_s+Z_s},\qquad
+ \eps_s=\int_0^\infty H_s(t)\meas-\sigma P_s,\qquad
+ d\nu=2\,dt/\pi .
+\end{equation}
+Thus $\eps_s$ is the derivative of $\Phi$ in the log mass.
+
+\begin{theorem}\label{th:residual}
+Assume $0.88\le a,b\le1.14$ and
+\begin{align}
+ 0.8 r^{-m(s)}&\le P_s\le 8 r^{-m(s)},&
+                  1/2&\le P_{s+1}/P_s\le 2, \label{eq:trial}\\
+ |P_s-l_s|&\le6\quad(s\le0),&
+ |P_s-h_s|&\le6\quad(s\ge1).\nonumber
+\end{align}
+Write
+\[
+ L_j=120\sqrt{256+6j}\,r^{j/2},\qquad
+ B=\sum_{s\in I} L_{m(s)}|\eps_s|+(24D+20)L_D .
+\]
+If $B\le1/16000$, then
+\[
+                  G(P)\le J_\eta(a,b)\le G(P)+2B^2.
+\]
+Only the trial is subject to \eqref{eq:trial}. The bound holds
+against competitors of arbitrary length and arbitrary masses.
+\end{theorem}
+
+In particular if the internal equations are solved to negligible
+error under these bounds, the untested exterior costs at most
+$O(D^3 r^D)$. Large variations far out on the two arms are
+expensive in the trace norm loss. This compensates for the
+long region that a competitor may change.
+
+\section{Two boundary terms}
+For an edge with facing messages $U,V$ its probability of
+occupation in the matching model with activities $P_iP_j/t^2$ is
+$\pi=UV/(1+UV)$. The probability of coverage at a vertex is
+$H_s$ in \eqref{eq:error}. Use subscripts $-,+$ for the two edges
+$(-D,1-D),(D,D+1)$. Let $U_\pm$ be the messages sent in from
+the unchanged exteriors, $V_\pm$ the opposing messages, and
+$V_\pm^\circ$ the latter computed instead in the separate pure
+profiles. Let $\pi_\pm,\pi_\pm^\circ$ denote the corresponding
+occupations. Put
+\[
+               v_\pm=-d\log U_\pm/d\log t .
+\]
+
+\begin{lemma}\label{lem:flux}
+For every trial,
+\begin{equation}\label{eq:flux}
+ G(P)=\sum_{s\in I}\eps_s+
+           \int_0^\infty\sum_{\tau\in\{-,+\}}
+                 v_\tau(\pi_\tau-\pi_\tau^\circ)\meas .
+\end{equation}
+Under the assumptions \eqref{eq:trial} of
+Theorem~\ref{th:residual}, including the amplitude bounds,
+\begin{equation}\label{eq:tail}
+                \sum_{s\notin I}|\eps_s|\le24D+20 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The finite formulas for the matching sums and their derivatives
+are in \cite[Section 2]{R} and \cite[Section 2]{O}. We justify
+the boundary convention. On a growing exterior, start at a site
+of odd physical parity, that is, odd index of $d$ in the profile.
+If $Y=(t/P_s)U$ for the outgoing message there, then at the next
+such site inward the new $Y$ is
+\begin{equation}\label{eq:step}
+        \frac{X+Y/\rho}{1+X+Y/\rho},\qquad
+          X=\frac{t^2}{P_{s'}P_{s''}},\qquad \rho=r^2 ,
+\end{equation}
+where $s',s''$ are the next two sites. Starting with one,
+$1-\rho\le Y\le1$ and this update has derivative at most
+$\rho$ in $Y$. This gives the same messages as \cite[Lemma 4.1]{O}.
+The derivative $v$ for each single message obeys
+$v_{\rm new}=1-U_{\rm old}U_{\rm new}(1+v_{\rm old})$
+and has modulus at most one. The differentiated two-step
+recursion converges too, since its coefficient on the previous
+derivative of $Y$ is at most $\rho$ and the forcing converges
+uniformly on compact frequency intervals. On a decreasing tail
+the assertion follows by ordinary summable truncation.
+The integrals of $H_s$ pass to the limit by the bound
+$\min(1,P_s(P_{s-1}+P_{s+1})/t^2)$. For each pure profile these
+integrals equal $\sigma$ times the mass by \cite[Theorem 1.1]{G}.
+Indeed the starting sites of odd physical parity are the columns
+there, and the next mass ratio is $(1+\rho)/2$.
+
+For the gain take the difference of $\Phi$ for the joined
+path on $[1-N,N]$ and the two separate profiles, with the left
+one truncated at $1-N$ and the right one at $N$. Let
+$N\to\infty$ in the prescribed parity. This gives precisely
+$G(P)$ of \eqref{eq:sup}, since the matching determinants of
+the two retained pieces cancel, leaving the internal path
+with two incoming messages divided by the two deleted tail
+determinants as in \cite[Section 4]{O}. The left and right
+removed tails may first be truncated on their decreasing ends.
+For convergence of this formula, each remaining log determinant
+is bounded by a sum of $\log(1+c_j/t^2)$ with
+$\sum_j\sqrt{c_j}<\infty$, using the fixed internal masses
+and the geometric tails.
+
+In a finite path $E$ is also the integral of the sum of the
+coverage probabilities by homogeneity. The deleted tails
+therefore contribute zero to $\Phi$ in the limit by pure
+stationarity and summability, using the preceding bound on $H_s$.
+The contribution from the inserted sites is the first sum
+in \eqref{eq:flux}. On either retained piece the change in
+the sum of coverages equals the derivative of the log ratio
+of matching sums in a log scaling of that piece. The only
+dependence after cancellation is through $U$ at the cut,
+whose log derivative is $v$ by simultaneous scaling of the
+frequency. The log derivative of $1+UV$ in $U$ is $\pi$.
+This proves \eqref{eq:flux}, with integrable domination by
+the sum of cut probabilities, each at most
+$\min(1,P_iP_j/t^2)$ using its respective masses.
+
+In fact the sum on a retained piece of the absolute differences
+of coverage probabilities is at most $|\pi-\pi^\circ|$ at
+its cut. Conditional on the use or omission of this cut edge,
+the law inside is the same in the two models. Given that the
+incoming edge at a site is absent, let $z$ be the conditional
+probability of the next edge into the piece. When the incoming
+occupation changes by $w$, the coverage changes by $(1-z)w$
+and the outgoing occupation by $-zw$. Sum along the path.
+The same argument bounds the change on any one edge farther
+into the piece by $|w|$.
+
+For the left cut compare the two models by first deleting the
+edge $(0,1)$ in each. Each deletion changes occupation at the
+cut by at most the original occupation of $(0,1)$. Its integral
+is at most the square root of the product of its endpoint masses
+since the occupation is at most that for the isolated edge.
+The two bounds together cost less than $10$. In the separated
+left part interpolate the masses at $1-D,\ldots,0$ linearly.
+The derivative of cut occupation in a log mass is the covariance
+of its indicator with coverage at the changed site. Its absolute
+value is at most that coverage. Integrating in frequency and
+dividing by mass gives at most two by Cauchy--Schwarz, since
+consecutive ratios stay in $[1/2,2]$. Thus the integral of the
+absolute occupation change is at most $10+12D$. The other cut
+gives the same bound. These estimates hold on finite truncations.
+Using pure stationarity and passing to the limit first on any
+finite collection of exterior sites proves \eqref{eq:tail}.
+\end{proof}
+
+\section{A cost for relative changes}
+Work on a finite path $[1-N,N]$ with trial masses $P$ satisfying
+\eqref{eq:trial}. Put
+\[
+ H=D_{\sqrt P} A D_{\sqrt P},\qquad K=H^{-1},\qquad
+                         J=\operatorname{sgn} H .
+\]
+Use any relative masses $w_s\ge0$, so the competitor has masses
+$w_s P_s$. Write $C=[J,D_w]$ and define
+\[
+ \QQ(w)=\sum_{a,b}
+   \frac{|\langle e_a,C e_b\rangle|^2}
+            {|\lambda_a|^{-1}+|\lambda_b|^{-1}},
+\]
+using an orthonormal eigenbasis for $H$ with eigenvalues
+$\lambda_a$. The path has even size and is invertible.
+
+\begin{lemma}\label{lem:slope}
+For nonzero $w$,
+\begin{align}
+ \Tr(|H|D_w)-E(Pw)&\ge \frac{\QQ(w)}{4\max w},\label{eq:loss}\\
+ |J_{st}(w_s-w_t)|^2
+        &\le\QQ(w)\big(|K|_{ss}+|K|_{tt}\big).\label{eq:pair}
+\end{align}
+\end{lemma}
+\begin{proof}
+Apply the signed pencil formula \cite[Theorem 1.1]{P} with
+direction $D_w-I$ at parameter one. The integrated density
+equals $\QQ(w)/4$, since only pairs of opposite signs contribute,
+with the commutator doubling their entries up to sign. The
+denominator on its support is at most $\max w$. This gives
+\eqref{eq:loss}, also by continuity at zero coordinates.
+For \eqref{eq:pair} expand the site entry of $C$ in the same
+basis and apply weighted Cauchy--Schwarz. The complementary
+factor is the sum of the two diagonal entries of $|K|$.
+\end{proof}
+
+\begin{lemma}\label{lem:edge}
+At every consecutive pair $s,t$ and every site $s$,
+\[
+            J_{st}\ge 1/6,\qquad
+   |K|_{ss}\le (70+3m(s)) r^{m(s)} .
+\]
+\end{lemma}
+\begin{proof}
+Let $p,q$ be the endpoint masses of the edge and $p',q'$
+those of its outer neighbors, zero when absent.
+The integral of the edge occupation is $\sqrt{pq}\,J_{st}$,
+by differentiating the energy in the log of the edge entry
+in both the trace and matching formulas. At frequency $u$ the
+two messages are at least $pu/(u^2+pp')$ and $qu/(u^2+qq')$.
+Thus the occupation is bounded below by
+\[
+                \frac{pq\,u^2}{(u^2+pp'+qq'+pq)^2}.
+\]
+Integrating gives $J_{st}\ge\sqrt{pq}/(2\sqrt{pp'+qq'+pq})$,
+at least $1/6$ by the ratio bounds.
+
+For the second assertion put $j=m(s)$. Inverting the path
+by alternating substitution on the two colors gives
+$|K_{si}|\le1/\sqrt{P_s P_i}$. Thus
+\[
+   \|K e_s^{\rm site}\|^2\le\frac{2}{0.8(1-r)P_s}
+                        <\frac{23}{P_s}.
+\]
+Here $e_s^{\rm site}$ is the site basis vector. By the diagonal
+resolvent formula of \cite[Section 2]{R},
+\[
+ |K|_{ss}=\int_0^\infty\frac{1-H_s(u)}{u^2}\,\frac{2\,du}{\pi},
+\]
+with $H_s$ the coverage on this finite path. Up to frequency
+one bound the integrand before $2/\pi$ by $\|K e_s^{\rm site}\|^2$.
+Above $\max(1,P_s)$ use $1/u^2$.
+
+It remains to bound the incoming message from the center
+for $1\le u\le P_s$. By reflection consider $s=j+1>0$.
+At $j=0$ the message from zero is at least $1/20$, since
+$u/P_0\le10$ and $P_{-1}/u\le8/r$ when that neighbor is
+present. For $j\ge1$, if $u\ge r^{1-j}$, use
+$u/P_j\le10/r$ and $P_{j-1}/u\le8$ to get the same bound.
+Otherwise let $i\ge1$ be largest with $r^{1-i}\le u$, so
+$i<j$. The message from $i$ toward $i+1$ is between $1/10$
+and $8$ since $u/P_i<1/(0.8r)$ and $P_{i-1}/u\le8$.
+The maximum of a message and its reciprocal can increase at
+each subsequent site $k$ by at most $u/P_k$, whose sum
+through $j$ is at most $1/(0.8(1-r))<12$. In every case
+the incoming message is at least $1/25$. Hence $1-H_s(u)$
+is at most $25u/P_s$. Combining the ranges gives
+\[
+ |K|_{ss}\le\frac{2}{\pi P_s}
+        (24+25\max(0,\log P_s))\le(70+3j)r^j
+\]
+as claimed.
+\end{proof}
+
+\begin{cor}\label{cor:point}
+If $w$ is one at the two outer endpoints, then
+\[
+                 |w_s-1|\le L_{m(s)}\sqrt{\QQ(w)} .
+\]
+\end{cor}
+\begin{proof}
+Sum \eqref{eq:pair} after taking square roots along the
+outward path, using Lemma~\ref{lem:edge}. The factor for a
+site of depth $j$ is at most
+\[
+ 6\sum_{k\ge j}\sqrt{(143+6k)r^k}
+ \le\frac{6 r^{j/2}}{1-\sqrt r}
+         \sqrt{143+6j+6\sqrt r/(1-\sqrt r)}\le L_j .
+\]
+The middle inequality is Jensen's inequality with geometric
+weights.
+\end{proof}
+
+\section{Arbitrary competitors}
+\begin{proof}[Proof of Theorem~\ref{th:residual}]
+Any competitor in \eqref{eq:sup} agrees with $P$ outside
+a fixed finite set. On the finite truncations take $w$ to
+be its ratio to $P$. Put $X=\sqrt{\QQ(w)}$ and let $B_N$
+be the sum of $L_{m(s)}$ times the absolute finite-path
+log mass residual over just the changed sites. For large $N$,
+by \eqref{eq:loss} and Corollary~\ref{cor:point},
+\[
+ \Phi(Pw)-\Phi(P)
+ \le B_N X-\frac{X^2}{4(1+2000X)} .
+\]
+Here $L_j$ decreases from $1920$. As $N$ tends to infinity,
+the left side tends to the difference of the two gains, by
+cancellation of the same separate profiles. The limit of
+$B_N$ is at most $B$ by \eqref{eq:tail}.
+The displayed inequality and boundedness of the left side
+force $X$ to stay bounded, since $B\le1/16000$. Pass to
+a subsequence with $X$ convergent. For a limit $X\ge1/2000$
+the limiting upper bound is nonpositive. For $X\le1/2000$
+it is at most $BX-X^2/8\le2B^2$. This proves the result
+by taking the supremum over all competitors.
+\end{proof}
+\begin{thebibliography}{T}
+\bibitem{G} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/geometric.tex}{The polar factor of a geometric path and a decay equation for Schur multipliers}.
+\bibitem{O} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/odd.tex}{A nearest-neighbor formula for Schur norms at sparse odd spacings}.
+\bibitem{P} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/pencil.tex}{The curvature of a trace norm from the nonreal eigenvalues of a signed pencil}.
+\bibitem{R} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/ratios.tex}{An exact decay equation for the optimizing weights at the first perfect Schur norm}.
+\end{thebibliography}
+\end{document}

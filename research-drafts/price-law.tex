@@ -1,0 +1,372 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=0.97in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\R}{\mathbb R}
+\newcommand{\meas}{\,d\nu}
+\newcommand{\eps}{\varepsilon}
+\title[The join at prescribed masses]{Joining two trees at prescribed branch masses\\
+at a given Schur norm}
+\date{Research draft. Not independently reviewed or Lean-verified.}
+\begin{document}
+\begin{abstract}
+After subtracting the exact costs of two separate pieces,
+the gain in joining their free arms has a universal limit
+at prescribed masses of the two branch points. The distance
+can be split arbitrarily into two diverging lengths. At odd
+distance this recovers the sharp asymptotic product of the two
+savings at the joined norm, including a nonconstant periodic
+correction. The size of each tree, the other branches and the
+ratio of the two savings are unrestricted.
+\end{abstract}
+\maketitle
+
+\section{The normalized join}
+Use the setting of \cite{J}. For a tree with symmetric
+adjacency $A$ use summable nonnegative vertex masses $x$,
+total $M(x)$, and
+\[
+ E(x)=\Tr|D_x A D_x|,\qquad D_x=\operatorname{diag}(\sqrt x),
+ \qquad \Phi_t(x)=E(x)-tM(x).
+\]
+The supremum of $E$ on probabilities is the Schur multiplier
+norm $s$ of the biadjacency mask. The energy is homogeneous
+and concave in $x$ by \cite[\S2]{O}. A piece is a finite tree
+with finitely many bare rays attached, one the distinguished
+free arm starting at a branch point $v$ with a leaf. The ball
+of radius $R$ there must agree with the corresponding ball
+in the double ray $Y$ with one extra leaf. Put
+\[
+ \sigma=s(Y),\qquad r=0.88883153133\ldots,\quad \rho=r^2,
+ \qquad p_j\sim A_* r^j d_j,\quad
+ d_{2l}=(r+r^{-1})/2,\quad d_{2l+1}=1.
+\]
+Here $p$ is the one-leaf maximizing probability and $p_j$
+is the mass on the spine at distance $j$ from the branch.
+Write $z=z(t)$ for the local inverse price of \cite[\S1]{J},
+so $z(\sigma)=r$.
+
+Take pieces $G_1,G_2$ with $t\ge\max_i s(G_i)$ and define
+their savings by
+\[
+            b_i=\inf_{x(v_i)=1}(-\Phi_t^{G_i}(x)).
+\]
+Join the two pieces by replacing their free arms by a path
+of length $d=n_1+n_2+1$ between $v_1,v_2$. Call the result
+$G$. Define a function of two prescribed masses by
+\begin{align*}
+ V(a_1,a_2)=\sup\big\{&
+    \Phi_t^G(x)+b_1x(v_1)+b_2x(v_2):\\
+                  &x(v_i)=p_0 a_i z^{-n_i}\ (i=1,2)\big\}.
+\end{align*}
+The two large multipliers are allowed to grow at completely
+different rates. We take $t\to\sigma$ and $R,n_1,n_2\to\infty$.
+
+\begin{theorem}\label{th:join}
+Uniformly on $a_1+a_2=1$, $a_i\ge0$, and over the pieces,
+\[
+ V(a_1,a_2)=
+ \begin{cases}
+    \JJ_{\eta}(a_1,a_2)+o(1)&d\text{ odd},\quad
+                              \eta=n_1\bmod2,\\
+    o(1)&d\text{ even}.
+ \end{cases}
+\]
+Here $\JJ_\eta$ is the odd-gap interaction of \cite{O},
+with the normalization of probability at a single leaf.
+\end{theorem}
+
+The sharp product and division of optimizing mass at the
+joined norm for odd distance were proved in \cite{D}. We
+extend the moving-cut proof there to all prescribed pairs
+at any admissible price in this regime, including the axes
+and even distances.
+
+This gives a price test. One has $s(G)\le t$ exactly when
+\[
+      V(a_1,a_2)\le p_0\sum_i b_i z^{-n_i}a_i
+                    \quad(a_i\ge0,\ a_1+a_2=1).
+\]
+Indeed use homogeneity, approximating zero mass at both
+centers by positive masses.
+
+\section{The sharp product}
+Put $h=-\log r$ and use the even function of period two
+$g(x)=\JJ_0(r^{-x},r^x)/A_*$ of \cite{P}. Define
+\[
+                   Q(y)=\max_{x\in\R}
+                    \frac{g(x)}{\cosh(h(x-y))}.
+\]
+This positive continuous function is even of period two.
+It satisfies
+\begin{equation}\label{eq:osc}
+ Q(0)=g(0),\qquad Q(1)=g(1),\qquad
+        |Q(y)-0.15925162858549104014838648258|<4\cdot10^{-20}.
+\end{equation}
+In particular $Q(0)\ne Q(1)$ by \cite{H}. Indeed the bound
+follows by \cite[Theorem 1.1]{P} using $x=y$ for the lower
+bound. At zero use concavity and symmetry of $\JJ_0$ on
+pairs of given sum. At one use the same argument with
+$\JJ_1$, since $g(x+1)=\JJ_1(r^{-x},r^x)/A_*$.
+
+\begin{cor}[\cite{D}]\label{cor:product}
+Let $d$ be odd and tend to infinity, $R\to\infty$ and
+$s(G_i)\to\sigma$. Evaluate the savings and $z$ at
+$t=T=s(G)$. Choose integers $n_i$ with $n_1+n_2=d-1$ and
+$z^{n_i}\asymp b_i$. Then
+\begin{equation}\label{eq:product}
+ \boxed{\displaystyle
+  \frac{2p_0\sqrt{b_1 b_2}}{A_* z^{(d-1)/2}}
+    =Q\left(n_1+\frac{\log(\beta_1/\beta_2)}{2\log r}\right)+o(1),
+                 \qquad \beta_i=b_i z^{-n_i}.}
+\end{equation}
+Equivalently one can use the argument
+$(d-1)/2+\log(b_1/b_2)/(2\log z)$, with no choice of split.
+\end{cor}
+\begin{proof}
+By \cite[Corollary 1.2]{J}, $T\to\sigma$ strictly exceeds
+both separate norms eventually, and $b_1 b_2\asymp z^d$.
+Both $b_i=o(1)$ by testing at a truncated copy of $p/p_0$.
+Thus such $n_i$ exist by rounding, and both diverge. The
+supremum of $V-p_0(\beta_1 a_1+\beta_2 a_2)$ on the simplex
+is zero. Indeed at $T$ there is a maximizing probability on
+the joined tree, positive at both centers, by the tightness
+and projection argument of \cite[\S2]{J}. Hence Theorem~\ref{th:join}
+gives
+\[
+      \max_{a_1+a_2=1}\frac{\JJ_\eta(a_1,a_2)}
+                              {\beta_1 a_1+\beta_2 a_2}=p_0+o(1).
+\]
+Use proportional masses $(r^{-x},r^x)$ and the translation
+of $g$ by $\eta$ to obtain \eqref{eq:product}. In the
+argument we may replace $\log r$ by $\log z$ because
+$\beta_1/\beta_2$ stays in a compact positive interval.
+This gives the second version even when $|\log(b_1/b_2)|$
+is unbounded.
+\end{proof}
+
+\section{Estimates at arbitrary prescribed masses}
+For each piece take its priced optimizer $y$ with $y(v)=p_0$,
+so $\Phi_t(y)+b p_0=0$ (indices on pieces suppressed).
+Use \cite[Lemmas 2.1 and 2.2]{J}. On the free arm, indexed
+from $v$,
+\begin{equation}\label{eq:arm}
+ y_j\asymp z^j,\qquad
+ \sum_{j\ge0}(\sqrt{u_j}-\sqrt{u_0 y_j/p_0})^2
+    \le C\Delta(u),\qquad
+ \Delta(u)=-\Phi_t(u)-b u_0\ge0 .
+\end{equation}
+The mass at the leaf is comparable to one. Moreover for
+$j\to\infty$,
+\begin{equation}\label{eq:profile}
+                  y_j/z^j=A_* d_j+o(1).
+\end{equation}
+Indeed the deviations of the two alternating ratios from
+the geometric ratios at $z$ are $O((37/40)^j)$.
+Use convergence on a fixed initial string to the one-leaf
+probability and then let the string length tend to infinity.
+
+\begin{lemma}\label{lem:bound}
+The value $V$ is uniformly bounded above and below. In any
+trial of score bounded below, all masses within a fixed distance
+of the splitting edge $(n_1,n_1+1)$ in left coordinates are
+bounded, and cutting this edge and extending each piece by zero
+gives $\Delta_i=O(1)$ on both pieces.
+\end{lemma}
+\begin{proof}
+Truncate $a_i z^{-n_i}y^i$ at the splitting edge and use both
+truncations. The costs of the lost tails and the cut edges
+are $O(1)$ by \eqref{eq:arm}. Adding the joining edge cannot
+lower the trace by the matching integral \cite[\S2]{O}.
+
+For the upper bound cut an edge minimizing twice the geometric
+mean of the two endpoint masses. Write $w$ for this minimum.
+Then the score is at most $w-\Delta_1-\Delta_2$. For fixed
+large $K$ the sum of masses within $K$ sites on each side
+of the splitting edge is at most
+$C_K+2C(\Delta_1+\Delta_2)$, since each site belongs to
+one of the two pieces at the minimizing cut and the reference
+masses there are bounded in terms of $K$. Averaging edge costs
+in this window gives $w\le C'_K+(\Delta_1+\Delta_2)/2$ for
+sufficiently large $K$. This gives the upper bound and controls
+both losses for trials of score bounded below. All indicated
+masses are then bounded by \eqref{eq:arm}, so cutting instead
+at the stated edge again gives bounded losses.
+\end{proof}
+
+\section{Replacing an entire piece}
+We can first confine attention to trials with both $a_i$
+bounded away from zero and both leaves of mass at least a
+fixed positive multiple of $z^{-n_i}$. A mixing argument
+below will remove both assumptions.
+
+\begin{lemma}\label{lem:replace}
+In such a trial of score bounded below, for large fixed $L$
+one can replace the whole portion on side $i$ through distance
+$k_i=n_i-R_i$, $L\le R_i\le2L$, by the corresponding part of
+$a_i z^{-n_i} y^i$. The loss of score is at most
+$C/\sqrt L+o_L(1)$, where $o_L(1)$ tends to zero at fixed
+$L$. The two replacements may be made in succession.
+\end{lemma}
+\begin{proof}
+Use the one-arm argument of \cite[Lemma 3.1]{O}. We give
+details for variable $z$ and an arbitrary piece. Work on
+one side in units of $a_i z^{-n_i}$, and write $n=n_i$,
+$k=k_i$. Denote the normalized original trial by $u$.
+By Lemma~\ref{lem:bound} and \eqref{eq:arm}, $u_{n+1}=O(z^n)$
+and
+\[
+ e_s=\frac{|u_s-y_s|}{\sqrt{y_s z^n}},\qquad
+                      \sum_{s=1}^n e_s^2=O(1).
+\]
+In fact the square-root estimate first gives $u_s/y_s=O(1)$
+through $n$. Through $n-H$ for large fixed $H$ the ratios
+are bounded away from zero and
+$|\log(u_s/y_s)|\le C z^{(n-s)/2}e_s$.
+Choose $k$ as stated with
+$\sum_{s\le k}z^{(k-s)/2}e_s\le C/\sqrt L$, by the
+square-sum bound for convolution with a summable kernel.
+
+At frequency $w>0$ each site of mass $u$ sends
+$(w/u+\sum M)^{-1}$ with other incoming messages $M$.
+Write $M,\widetilde M$ for messages from site $k$
+towards $k+1$ before and after replacement. Then
+\[
+       |\log(M/\widetilde M)|\le C\theta^k+
+                             C z^{(n-k)/2}/\sqrt L
+\]
+for some $\theta<1$. To see this, at zero both messages
+are at most $C\min(w,1/w)$ by the leaf lower bound and the
+prescribed center mass. Thus at one both are comparable to
+$1/w$, even without an upper bound on the other incoming
+message at zero. On subsequent odd sites the outgoing message
+is comparable to $z^s/w$ by summing the reciprocal bounds
+over odd indices as in \cite[\S2]{O}. Hence the log derivative
+in the preceding message is bounded in modulus strictly below
+one there, and at most one elsewhere. The log mass derivative
+is at most one in modulus. Use these estimates on the whole
+log interpolation starting with site one.
+
+Let $N,\widetilde N$ be incoming messages from the actual
+exterior and from the priced continuation of $y$, respectively.
+For any $0<v\le C z^k/w$ we have
+\[
+ \int_0^\infty\left|\frac{vN}{1+vN}-
+          \frac{v\widetilde N}{1+v\widetilde N}\right|
+                            \meas\le C z^{(n+k)/2},
+                \qquad d\nu=2\,dw/\pi .
+\]
+Indeed truncate both at $n-H$. This costs $O_H(z^n)$ by
+the bound $\min(1,C_H z^{2n}/w^2)$ on the change of the
+fractions, propagating log errors from that site. For
+$k<s\le n-H$ changing the log mass at $s$ has derivative
+at most $\min(1,C z^{2s}/w^2)$ in the fraction. Use the
+step at $s-1$ or the bound on $v$ when $s=k+1$.
+Integrate and sum the resulting
+$C z^s z^{(n-s)/2}e_s$ to prove the inequality.
+
+With the priced continuation, replacing the retained part
+cannot decrease the score, by the defining extremum for $b$.
+The difference between the effects for the two continuations
+is the integral of the difference of the fractions along
+$\log v$ from $\log M$ to $\log\widetilde M$ by the joining
+formula of \cite[\S2]{O}. The estimates hold pointwise for
+all intermediate choices of $v$, so the loss is at most
+$(C/\sqrt L+o_L(1))z^n$. Return to the original units.
+All the estimates for the other side use its masses only
+through its splitting endpoint and the next mass. These
+remain unchanged under the first replacement.
+\end{proof}
+
+\section{The limiting gain}
+\begin{proof}[Proof of Theorem~\ref{th:join}]
+First take sequences with fixed parities $\eta_i=n_i\bmod2$
+and $a_i\to A_i>0$. Consider the restricted trials obtained
+from the two scaled $y^i$ by cutting at $n_i-R_i$ and
+inserting a string of $R_1+R_2$ internal masses, with
+$R_i$ fixed nonnegative integers and the inserted masses
+converging to $w$. The entire initial score on the two
+separate pieces is zero. The limiting change is determined
+solely by $\eta_i,A_i,R_i,w$. Indeed at offsets $l$ from
+$n_i$ the masses of the two continuations converge to
+\[
+                         A_i A_* r^l d_{\eta_i+l}
+\]
+by \eqref{eq:profile}. Outgoing messages converge to those
+of these profiles by the contraction on odd sites in
+Lemma~\ref{lem:replace}. For clarity, start a fixed large
+even number of steps back at an odd site, with the message
+set equal to mass over frequency. The log error at that
+odd site is bounded, and at the cut decays geometrically
+in the number of steps. Take limits on this fixed string
+and then let its length tend to infinity.
+
+The removed tails converge in $\ell^1$ by uniform geometric
+bounds. As in \cite[Lemma 4.1]{O}, the energy change is the
+integral of the log of the matching sum on the inserted
+string with the two incoming messages, divided inside the log
+by the product of the matching sums of the two removed tails
+with the same respective messages. Each of the three logs
+is bounded by a sum of $\log(1+C_j/u^2)$ at frequency $u$,
+with $\sum_j\sqrt{C_j}$ uniformly bounded by a geometric
+majorant and a finite sum for the inserted sites. The mass
+change is multiplied by $t\to\sigma$. Thus the limiting
+change is precisely the expression of \cite[(11)]{O}
+with the two parities specified independently.
+
+Write $W$ for the supremum of these limiting changes
+over the fixed cuts and inserted masses. We have
+$\liminf V\ge W$, and $W$ is finite by Lemma~\ref{lem:bound}.
+Conversely, first take trials satisfying the leaf bounds of
+Lemma~\ref{lem:replace}. Make both replacements. The remaining
+string is bounded at fixed $L$ by Lemma~\ref{lem:bound}.
+Extract fixed cuts and converging inserted masses. The
+limsup of the original score is at most $W+C/\sqrt L$.
+Send $L$ to infinity. To remove the leaf bounds mix a
+near maximizing trial with a fixed small proportion of the
+two truncations in the proof of Lemma~\ref{lem:bound}, using
+the same prescribed $a_i$. These have bounded scores and
+supply the two leaf lower bounds. Concavity gives the required
+upper estimate by sending the mixing proportion to zero.
+Hence $V\to W$.
+
+For equal parities $W=\JJ_{\eta_1}(A_1,A_2)$ by definition
+in \cite[\S4]{O}. For opposite parities evaluate the same
+universal $W$ using two copies of $Y$, $t=\sigma$, $n_1=n$,
+$n_2=n+1$ with the prescribed parities. The savings vanish.
+Every restricted trial has total mass $O(r^{-n})$ and the
+joined graph has norm $\sigma+O(r^{2n+2})$ by
+\cite[Theorem 1.1]{E}. This gives $W\le0$. Conversely use
+the sum of two positive multiples of the translates of $p$
+at the centers, each extended by zero at the other leaf.
+The coefficients can be chosen to give the prescribed
+center masses for all large $n$, since the system has diagonal
+$p_0$, off-diagonal $p_{2n+2}\to0$, and the prescribed ratio
+stays bounded above and below. Homogeneity and concavity give
+score at least zero, so $W=0$.
+
+Finally suppose $a_2\to0$. Truncate the left profile $L$
+steps later and the right one $L$ steps earlier, with no
+inserted masses. The losses are $O(z^L+a_2 z^{-L})$, so
+$\liminf V\ge0$. For the upper bound mix with the bounded
+trial for $(1/2,1/2)$ instead, at proportion $\delta>0$.
+The mixed trial is bounded above by the just established
+interior limit up to $o(1)$. This limit tends to zero
+as $\delta\downarrow0$ by continuity of $\JJ$ and its zero
+values on the axes. Use concavity again and reflect for
+$a_1\to0$. This covers every sequence and proves uniformity.
+\end{proof}
+\begin{thebibliography}{T}
+\bibitem{D} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/phase.tex}{A sharp product formula for Schur norms and the division of mass across an odd gap}.
+\bibitem{J} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/joining.tex}{A product test for joining two trees at a given Schur norm}.
+\bibitem{O} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/odd.tex}{A nearest-neighbor formula for Schur norms at sparse odd spacings}.
+\bibitem{P} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/period.tex}{Bounding a full period of the Schur interaction by interpolating trial masses}.
+\bibitem{H} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/oscillation.tex}{An oscillation of order $10^{-35}$ in the approach to the first perfect Schur norm}.
+\bibitem{E} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/even.tex}{The leading interaction of sparse leaves at the first perfect Schur norm}.
+\end{thebibliography}
+\end{document}

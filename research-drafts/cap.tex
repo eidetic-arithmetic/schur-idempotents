@@ -1,0 +1,237 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=.98in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\meas}{\,d\nu}
+\title[A fixed end at a variable price]{Closing a free arm of an arbitrary tree\\
+and resolving the smaller of two end effects}
+\date{Research draft. Not independently reviewed or Lean-verified.}
+\begin{document}
+\begin{abstract}
+The effect of attaching a fixed subcritical end beyond
+a long bare arm is universal at a prescribed branch mass,
+even with an unbounded tree behind the branch. The geometric
+rate must be evaluated at the price being tested. With one
+interior leaf on a path this gives a relative asymptotic
+for the difference from either exact one-ended norm, however
+small this difference is compared with the other correction.
+\end{abstract}
+\maketitle
+
+\section{Capping an arm}
+Write $s$ for the Schur multiplier norm of a biadjacency
+mask on operators, $Y$ for a double ray with one extra leaf,
+$\sigma=s(Y)$, and $p$ for its maximizing probability.
+Use spine distance $j$ from the branch and the normalization
+\[
+ r=0.88883153133\ldots,\quad\rho=r^2,\quad
+ p_j\sim a d_j r^j,\qquad d_{2i}=1,\quad d_{2i+1}=2r/(1+\rho).
+\]
+Write $z(t)$ for the inverse geometric price of \cite[\S1]{J}
+near $\sigma$, with $z(\sigma)=r$ and $z'(\sigma)<0$.
+
+Let $G$ be a finite tree with finitely many bare rays attached.
+One is a free arm from a branch $v$ with a leaf. The ball of
+radius $R$ at $v$ agrees with the corresponding ball in $Y$.
+Write $x$ for nonnegative summable vertex masses, $M$ for
+their sum and $A$ for symmetric adjacency. At price $t\ge s(G)$
+put
+\[
+ \Phi_t(x)=\Tr|D_x A D_x|-tM(x),\quad D_x=\operatorname{diag}(\sqrt x),
+ \qquad b=\inf_{x(v)=1}(-\Phi_t^G(x)).
+\]
+Recall $s(G)=\sup_{M(x)=1}(\Phi_t^G(x)+t)$.
+
+Take a fixed end $B$ of norm strictly below $\sigma$, i.e.,
+a fixed finite tree with a bare ray attached at label $b_0$
+continuing with labels $b_0+1,b_0+2,\ldots$. In $G$ replace
+the free arm after $v$ by $B$ truncated at label $k$,
+identifying that label with $v$. Keep the leaf at $v$.
+Call the result $G_k$. Let $G_\eta(B)$ be the nonzero
+coefficient of \cite[Theorem 1.1]{E} for parity $\eta$.
+
+\begin{theorem}\label{th:main}
+As $R,k\to\infty$, $t\to\sigma$, $t\ge s(G)$, uniformly
+in the pieces $G$, with $z=z(t)$ and $\eta=k\bmod 2$,
+\[
+ \boxed{\displaystyle
+ \sup_{x(v)=p_0}\big(\Phi_t^{G_k}(x)+b p_0\big)=
+             a d_\eta z^k\big(G_\eta(B)+o(1)\big).}
+\]
+In particular when $t=s(G)$ the change of norm has the
+strict sign of $G_\eta(B)$ eventually. There is no condition
+on the size of $k$ relative to $R$ or to $1/|t-\sigma|$.
+\end{theorem}
+
+For two fixed such ends $B_1,B_2$ and labels $k_1,k_2$,
+write $t_i$ for the norm of $B_i$ with a leaf at $k_i$,
+keeping its entire ray. Write $T$ for the norm after
+truncating both rays at these labels, identifying the two
+sites and putting a single leaf there.
+
+\begin{cor}\label{cor:tiny}
+As both labels tend to infinity, with $\eta_i=k_i\bmod2$,
+\[
+             T-t_1=a d_{\eta_2}z(t_1)^{k_2}
+                          \big(G_{\eta_2}(B_2)+o(1)\big),
+\]
+and likewise with the roles interchanged. Thus, for instance,
+if $k_2 r^{k_1}\to\infty$ and $\eta_1$ is fixed, replacing
+$z(t_1)$ by $r$ changes the predicted magnitude by an
+unbounded factor in one direction or the other.
+\end{cor}
+
+\section{The estimate at prescribed mass}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Put $\Delta(u)=-\Phi_t^G(u)-b u(v)$. By \cite[\S2]{J}
+and \cite[\S3]{P} there is a mass $y$ with $y(v)=p_0$
+and $\Delta(y)=0$. Number the free arm by distance from $v$.
+Uniformly,
+\begin{align}
+ y_j&\asymp z^j,\qquad y_j/z^j=a d_j+o(1)\quad (j\to\infty),
+                                                        \label{eq:profile}\\
+ \sum_{j\ge1}(\sqrt{u_j}-\sqrt{y_j})^2&\le C\Delta(u)
+                  \qquad (u(v)=p_0).                    \label{eq:free}
+\end{align}
+The leaf mass in $y$ is bounded below. None of these bounds
+involves the total mass.
+
+\smallskip
+\noindent\emph{Fixed replacements.}
+Use the trial formula \cite[Eq.~(1)]{E} for $G_\eta(B)$.
+A trial specifies a label $L\ge b_0$ and masses $w$ on the
+part of the end through $L$. Put $c_k=a d_\eta z^k$. In
+$y$ replace the free arm from distance $k-L$ onward by
+$c_k w$. The score $\Phi_t^{G_k}+b p_0$ is
+\begin{equation}\label{eq:test}
+                       c_k\big(G(L,w)+o(1)\big)
+\end{equation}
+for fixed $L$ and converging trial masses, with $w$ the
+limit. Indeed after division by $c_k$ the masses of $y$
+at fixed labels $j$ converge to $r^{-j}d_{\eta-j}/d_\eta$.
+On the removed tail this holds in $\ell^1$ by
+\eqref{eq:profile}. At frequency $u>0$ a vertex of mass $m$
+sends $(u/m+\sum M)^{-1}$ to its successor using its
+other incoming messages $M$. The outgoing message of the
+interior converges in the rescaled masses to the pure
+message of \cite[\S1]{E}. At odd distances the original
+message at frequency $c_k u$ is comparable to $y_j/(c_k u)$
+in distance coordinates by the reciprocal two-step
+bound, starting with the leaf at $v$. Hence a log error
+contracts by a fixed factor below one per pair. Start a
+fixed large number of pairs back, take limits on the fixed
+string, then let its length grow, as in \cite[\S5]{P}.
+The two joining logs are dominated by $\log(1+C_L/u^2)$
+for bounded trials, integrable against $2\,du/\pi$.
+Using $t\to\sigma$ on the changed masses proves
+\eqref{eq:test}. Taking the supremum of fixed trial gains
+proves the lower estimate.
+
+\smallskip
+\noindent\emph{A uniform bound on the changed part.}
+It suffices to consider masses $x$ of score at least $-C z^k$
+and $x(v)=p_0$. Choose a fixed integer $C_0>b_0+2$ and set
+$D=k-C_0$. For $h\le D$ on the common arm cut just after
+distance $h$, leaving mass $u^h$ on $G$ by zero extension.
+Let $m_h$ be the detached mass. Since the detached part
+has norm at most $s(B)\le t-\delta$ for fixed $\delta>0$,
+the cost of a cut by the edge bound gives
+\[
+              \Delta(u^h)+\delta m_h
+                   \le C z^k+x_h+x_{h+1}.
+\]
+For $D-K<h\le D$ and fixed $K$ put
+\[
+ Z=m_D+\sum_{j=1}^D(\sqrt{x_j}-\sqrt{y_j})^2
+        \le C_1(\Delta(u^h)+\delta m_h)+O_K(z^k).
+\]
+Here $C_1$ is independent of $K$ by \eqref{eq:free}
+and the geometric bound on the omitted $y_j$. The sum
+of the endpoint pairs over these cuts is at most
+$4Z+O_K(z^k)$. Average and take $K>8C_1$. It follows
+that $Z=O(z^k)$, $x_{D+1}=O(z^k)$ and $\Delta(u^D)=O(z^k)$.
+By \cite[Theorem 1.1]{S}, the leaf mass in $x$ is bounded
+away from zero.
+
+\smallskip
+\noindent\emph{Replacing the interior.}
+We spell out the use of \cite[Lemma 4.1]{P} here. At a cut
+after distance $h=D-l$, $H\le l\le2H$ for fixed large $H$,
+replace the entire interior by the interior of $y$.
+With the original exterior of $y$ this can only increase
+the score by $\Delta\ge0$. With the actual exterior the
+loss is at most
+\begin{equation}\label{eq:error}
+                  (C_2/\sqrt H+o_H(1))z^D
+\end{equation}
+for a suitable choice of $l$, where the little-oh tends
+to zero for fixed $H$. Indeed the preceding bounds give
+\[
+ e_j=|x_j-y_j|/\sqrt{y_j z^D},\qquad
+              \sum_{j=1}^D e_j^2=O(1).
+\]
+Choose $h$ with $\sum_{j\le h}z^{(h-j)/2}e_j\le C_3/\sqrt H$
+by convolution. Through $h$, $x_j\asymp y_j$.
+The two interior messages at frequency $u$ then have log
+difference at most $C_4(\theta^h+z^{(D-h)/2}/\sqrt H)$
+for some $\theta<1$, by the odd-site contraction and the
+leaf bounds. For the two incoming exterior messages $N,N_0$
+and any pointwise intermediate interior message $F$ one has
+\[
+ \int_0^\infty\left|\frac{FN}{1+FN}-
+            \frac{FN_0}{1+FN_0}\right|\frac{2\,du}{\pi}
+                               \le C_5 z^{(D+h)/2}.
+\]
+These are exactly the two estimates in the proof of
+\cite[Lemma 4.1]{P}, with $n=D$. They use the exterior
+only through the displayed square sum and the bound on
+$x_{D+1}$. For the latter estimate one truncates at $D-H_0$
+for fixed large $H_0$, at cost $O_{H_0}(z^D)$, then sums
+$C z^j z^{(D-j)/2}e_j$ from $h+1$ to $D-H_0$.
+Integrating the difference along $\log F$ gives
+\eqref{eq:error} by the tree joining formula.
+
+After this replacement $L=k-h-1$ ranges over a fixed
+finite set. All exterior masses divided by $c_k$ are
+bounded in terms of $H$ by the bound on $Z$. Passing
+to a subsequence with fixed $L$ and convergent masses
+we can apply \eqref{eq:test}. The limiting trial gain
+is at most $G_\eta(B)$. Let $H\to\infty$ in
+\eqref{eq:error} to prove the upper estimate.
+
+At $t=s(G)$ we have $b=0$ by \cite[\S2]{J}. A positive
+score gives $s(G_k)>t$. For the converse sign,
+$s(G_k)\to\sigma$ by restriction to growing central
+windows and the upper estimate by homogeneity, including
+zero branch mass by continuity. If $s(G_k)\ge t$ a
+maximizing probability exists with positive branch mass
+by the tightness and projection argument of \cite[\S2]{J}
+(or compactness in the finite case and the same projection).
+That would give a nonnegative score after normalization.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:tiny}]
+Take $G=B_1$ with an extra leaf at $k_1$, and use
+$t=t_1$, $k=k_2$, $B=B_2$. The maximizing probabilities
+of $G$ and $G_k$ have branch mass $p_0+o(1)$ by
+\cite[Theorem 1.1 and Lemma 2.1]{E}. After normalizing
+to branch mass $p_0$ they have total mass $1+o(1)$.
+For the upper bound test the supremum in
+Theorem~\ref{th:main} with the second such mass.
+For the lower bound use the fixed trials \eqref{eq:test}
+on the first such mass. Each changes its total by $O_L(z^k)$.
+Divide by the new total before taking the supremum of the
+limiting gains. The last assertion follows from
+$t_1-\sigma\sim p_{k_1}G_{\eta_1}(B_1)$ and
+$(\log z)'(\sigma)\ne0$.
+\end{proof}
+\begin{thebibliography}{T}
+\bibitem{J} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/joining.tex}{A product test for joining two trees at a given Schur norm}.
+\bibitem{E} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/end-law.tex}{The leading effect of a fixed end on the norm of a Schur idempotent}.
+\bibitem{P} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/price-law.tex}{Joining two trees at prescribed branch masses at a given Schur norm}.
+\bibitem{S} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/screen.tex}{Local recovery and projections on a free arm of a Schur idempotent with an arbitrary exterior}.
+\end{thebibliography}
+\end{document}

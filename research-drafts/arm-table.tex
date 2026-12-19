@@ -1,0 +1,274 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\title[The two Grams on a ray]{Computing both Grams on an infinite ray\\
+at the first perfect Schur norm}
+\date{Research draft. Not independently reviewed or Lean-verified.}
+\begin{document}
+\begin{abstract}
+For a double ray with one extra leaf, we enclose the entire
+optimizing mass profile to relative accuracy $3\cdot10^{-16}$.
+We give a finite table rule for the unique optimal column Gram
+and its inverse on any thirty consecutive columns of either
+open arm. The inverse gives the costs of prescribing singleton
+rows against all the columns of the infinite graph.
+\end{abstract}
+\maketitle
+
+\section{Masses at every distance}
+Let $Y$ be a double ray with a pendant vertex at its origin,
+and let $\sigma$ be its Schur multiplier norm on operators.
+Write $r$ for the decay parameter of \cite{R}. Use first the
+indices of that paper. The pendant vertex has index $0$, the
+branch has index $1$, and each of the two sites at distance
+$i-1\ge1$ from the branch on the double ray has index $i$.
+Write $p_i$ for the mass per site in the positive symmetric
+maximizer of \cite[Theorem 1.1]{R}, rescaled to $p_1=1$.
+The energy is $\Tr|DAD|$, with $A$ symmetric adjacency and
+$D=\diag(\sqrt p)$. Use the coordinates
+\[
+ \xi_0=\log p_0,\qquad \xi_i=\log(p_{i+1}/p_i)\quad (i>0).
+\]
+Define $m_i$ through index $1900$ by the finite trial of
+\cite[\S2]{P}, in \texttt{precision.json}, without normalizing.
+Continue at all $i\ge1900$ using ratios
+\[
+ m_{i+1}/m_i=\begin{cases}
+ (1+r^2)/2&i\ \text{even},\\
+ 2r^2/(1+r^2)&i\ \text{odd}.
+ \end{cases}
+\]
+Denote its coordinates by $\zeta_i$.
+
+\begin{theorem}\label{th:mass}
+For $h_0=2$ and all other $h_i=1$,
+\[
+ |\xi_i-\zeta_i|<10^{-20}h_i,\qquad
+                 |\log(p_i/m_i)|<2\cdot10^{-16}
+                           \quad (i\ge0).
+\]
+\end{theorem}
+\begin{proof}
+In the notation of \cite[\S3]{R}, let $b_i(r)$ be the
+ratios from \texttt{ratios.json} through index $160$, then
+the two geometric ratios above. The finite checks in
+\texttt{arm\_table.py} using \cite[Theorem 1.1]{P} give
+\begin{equation}\label{eq:ref}
+ |\zeta_i-\log b_i(r)|<
+ \begin{cases}
+ 4\cdot10^{-11}&i\ge0,\\
+ 2\cdot10^{-23}&i\ge400,\\
+ 2\cdot10^{-33}&i\ge600.
+ \end{cases}
+\end{equation}
+In particular $\zeta$ belongs to the box $\mathcal D$ of
+\cite[\S3]{R}.
+
+Write $g_i$ for the derivative of the energy in the common
+mass at index $i$ and $d_i$ for the multiplicity. We first show
+\begin{equation}\label{eq:price}
+                 |g_i(m)-\sigma d_i|<10^{-22}\quad(i\ge0).
+\end{equation}
+For $i<1200$ compare with the finite trial of \cite{P}, where
+the corresponding error is less than $10^{-122}$. Cut both
+arms after index $1900$ in each graph. In the matching integral
+of \cite[\S2]{R} the derivative times the mass is the integrated
+probability of coverage, with measure $d\nu=2\,dt/\pi$.
+Conditioning a cut edge to be absent changes any such probability
+by at most its probability of presence. This is at most
+$uv/(t^2+uv)$ for endpoint masses $u,v$, by deleting that
+edge in matchings containing it. The integrated change is at
+most $\sqrt{uv}$. Cut successively and pass to limits. The error
+on dividing by $m_i$ and summing over the multiplicity is at most
+$60(0.91)^{700}$ by the ratio bounds and $m_0>0.16$.
+
+For $i\ge1200$ use the two paths given by reflection as in
+\cite[\S2]{R}. On the common ordinary part of each path the
+message from the left is $L_a=1/(t/m_a+L_{a-1})$ and that from
+the right is $R_a=1/(t/m_a+R_{a+1})$. For a left step the two
+absolute logarithmic derivatives in the mass and the incoming
+message are $y_a=tL_a/m_a$ and $1-y_a$. Their sum is one.
+The same holds in reverse. Compare with a pure geometric
+path starting at an even site arbitrarily far to the left,
+rescaled to agree at $i$. On the part starting at the first
+even $j\ge i-600$ all log mass differences are below $3\cdot10^{-30}$
+by \eqref{eq:ref}. This bounds the log error in $R_{i+1}$
+as well, first by truncating at the same right endpoint.
+
+At $j$ in both models $0.08\le y_j\le1$ by the two-step estimate
+of \cite[\S4]{R}. The initial log error in $L_j$ is below three.
+Interpolate logarithmically in this initial value and the masses.
+At each subsequent even site
+\[
+        1/y_{a+2}\le1+0.791/y_a
+\]
+since the two-step mass ratio is below $0.791$. Thus after
+twenty pairs $y_a\ge0.19$. At $i-1$ the log error is below
+$3(0.81)^{275}+3\cdot10^{-30}<3\cdot10^{-25}$, using the
+sum of the absolute derivatives for the persistent mass error.
+The price integrand
+$Z/(t/m_i+Z)$ before division by $m_i$, with $Z=L_{i-1}+R_{i+1}$,
+has at most this logarithmic error. On sending the left endpoint
+to infinity the pure price is $\sigma$ by \cite[Theorem 1.1]{G}.
+This proves \eqref{eq:price}.
+
+Finally use the cut equations of \cite[\S3]{R},
+\[
+ f_0=g_0-\sigma,\qquad
+ f_j=\frac{\sum_{i>j}p_i(g_i-\sigma d_i)}{p_{j+1}}\quad (j>0),
+\]
+evaluated with the masses of the argument. We have
+$\|f(\zeta)\|_\infty\le12\cdot10^{-22}$ and $f(\xi)=0$.
+Put $z=\xi-\zeta$. Unless $z=0$, $D_0=\max |z_j|/h_j$
+is attained since $z_j\to0$. At a maximizing coordinate $j$
+the derivative of $f_j$ along the segment from $\zeta$ to $\xi$,
+multiplied by $\operatorname{sign}(z_j)$, is at most
+$-(0.16-44\cdot10^{-6})D_0$. Indeed the first sum in
+\cite[Lemma 2.2]{R} gives $-0.16D_0$ by diagonal dominance
+\cite[Proposition 3.1]{R}, and the nested sum costs at most
+$44\cdot10^{-6}D_0$ since $\|f\|_\infty<4\cdot10^{-6}$ on
+$\mathcal D$ by the proof of \cite[Theorem 1.1]{R}.
+Integration gives $D_0<10^{-20}$. Sum the log errors through
+index $12000$ and bound the rest by
+$10^{-6}\sum_{i>12000}(200/201)^{i-800}<10^{-26}$ using the
+original shrinking box. This proves the claim.
+\end{proof}
+
+\section{Computing the two Grams}
+Switch to distance on one arm. Put $P_j=p_{j+1}$ for $j\ge0$,
+$P_*=p_0$. Use column index $i$ for distance $2i$. Let $X$
+be the optimal column Gram on the full double ray, including
+its origin as a column, and put $C=X^{-1}$, both as bounded
+positive operators by \cite[Theorem 1.1]{L}. In particular there
+are column vectors $v_i$ and vectors $u_i$ in their closed span
+with
+\[
+ (\langle v_i,v_j\rangle)=X,\quad
+ (\langle u_i,v_j\rangle)=I,\quad
+ (\langle u_i,u_j\rangle)=C.
+\]
+One may use $X^{1/2}e_i$ and $X^{-1/2}e_i$.
+
+\begin{theorem}\label{th:table}
+On columns $i,\ldots,i+29$ of the same arm, for every $i\ge1$,
+the following finite rule gives $X$ and $C$ to entrywise
+absolute error below $10^{-10}$. Use $i'= \min(i,400)$
+as the starting index, use $m$ instead of $p$ and stop each arm
+at distance $1850$. Use the log grid $t=(9/7)^k$,
+$-670\le k\le160$, in \eqref{eq:entries} below, replacing
+$d\nu$ by $(2/\pi)t\log(9/7)$. Use $\sigma$ on the diagonal
+of $X$.
+\end{theorem}
+
+\begin{proof}
+Let $H=DAD$ and $W=D(t+\mathrm iH)^{-1}D$. For $j\ge1$ use
+\[
+ R_j=(t/P_j+R_{j+1})^{-1},\qquad
+ O_0=(t/P_0+P_*/t+R_1)^{-1},\qquad O_j=(t/P_j+O_{j-1})^{-1}.
+\]
+Here $R_1$ in the middle formula comes from the other arm.
+By elimination as in \cite[\S3]{L}, for even distances $2\le a\le b$,
+\[
+ W_{bb}=(t/P_b+O_{b-1}+R_{b+1})^{-1},\qquad
+ W_{ab}=(-1)^{(b-a)/2} W_{bb}\prod_{j=a}^{b-1}O_j.
+\]
+For these indices
+\begin{equation}\label{eq:entries}
+ X_{a/2,b/2}=-\int\frac{t W_{ab}}{P_a P_b}\,d\nu
+      \quad(a<b),\qquad
+ C_{a/2,b/2}=\int\frac{W_{ab}}{t}\,d\nu .
+\end{equation}
+Indeed $DXD=|H|$ on the column side by \cite[\S4]{L}.
+The first identity follows by integrating $H^2/(t^2+H^2)$
+and dividing out the diagonal factors. For the second, on
+a finitely supported column vector $z$,
+\[
+ \langle z,Cz\rangle
+ =\sup_w(2\operatorname{Re}\langle Dz,w\rangle-\langle w,|H|w\rangle)
+ =\int\langle Dz,(t^2+H^2)^{-1}Dz\rangle\,d\nu .
+\]
+In the supremum one can take finitely supported $w$, for which
+$Dw$ ranges over all finite vectors. Then use the spectral
+theorem, or regularize $|H|$ by adding a positive constant and
+pass to the limit. This proves the formula by polarization.
+
+At every odd $j$, $y_j=tO_j/P_j\ge0.08$. Indeed $O_0\le t/P_*$
+gives this at $1$, and use $1/y_{j+2}\le1+0.91^2/y_j$.
+Hence $W_{bb}/t\le1/(t^2/P_b+0.08P_b)$ and $C_{b/2,b/2}<4$.
+The two integrands in \eqref{eq:entries} have fixed sign.
+Their absolute integrals are at most $\sigma$ and $4$ respectively,
+by positivity of the matrices.
+
+\subsection{Uniformity in the starting point}
+For even $h\ge800$ compare the arm beginning at distance $h$
+with the one beginning at distance $800$. Normalize the two
+profiles by their masses there. This leaves both integrals
+unchanged by scaling frequency. At all relative distances
+$\ell\ge-400$ the two normalized masses agree within $10^{-15}$
+in logarithm. Indeed for each use Theorem~\ref{th:mass} twice
+and at most $1500$ errors $2\cdot10^{-23}$ from \eqref{eq:ref}
+to compare with the same geometric sequence.
+At relative distance $-399$ the two $O$ messages have log
+difference below three. On logarithmic interpolation, $y_j\ge0.19$
+there and at subsequent odd sites by the two-step argument
+of Theorem~\ref{th:mass} applied already from distance $201$
+on each arm. The log errors of $O$ from relative distance
+$-1$ onwards are thus at most $10^{-15}+3(0.81)^{199}$.
+The $R$ errors obey the mass bound. The products and diagonal
+factors in \eqref{eq:entries} now give log errors on the
+absolute integrands below $2\cdot10^{-13}$. This costs less
+than $10^{-12}$ on either Gram.
+
+\subsection{Finite rule}
+Apply the infinite log grid to the true operators at $i'\le400$.
+For a spectral value $\lambda$ the two positive kernels
+$\lambda^2/(t^2+\lambda^2)$ and $1/(t^2+\lambda^2)$ have relative
+quadrature error at most
+\[
+               4/(\exp(\pi^2/\log(9/7))-1)<4\cdot10^{-17}
+\]
+when $\lambda\ne0$, by the Fourier integral of
+$1/(2\cosh s)$ in \cite[\S2]{P}. The inverse integral is
+finite on the vectors used here, so no zero atom contributes.
+Cauchy--Schwarz on the spectral measure therefore gives
+absolute errors below $2\cdot10^{-16}$ for entries of either
+Gram. For the tails use the diagonal bounds before the grid weight
+\[
+  \min(1/P_j,3/t^2)\quad\text{and}\quad
+  \min(13/P_j,P_j/t^2)
+\]
+respectively and Cauchy--Schwarz. We have $P_j>10^{-47}$ for
+$j\le860$ by the finite checks and Theorem~\ref{th:mass}.
+Summing the geometric tails costs less than $10^{-15}$.
+
+At retained nodes $t>10^{-75}$, discarding the far part of
+an arm changes $\log R_{1850}$ by at most
+$P_{1850}P_{1851}/t^2<10^{-30}$ by the check
+$m_{1851}<10^{-94}$. Replacing the masses by $m$ now costs at
+most $2\cdot10^{-16}$ in each log message by the sum of absolute
+derivatives, including at the branch. In the products of at most
+$58$ factors and the other terms of \eqref{eq:entries} the
+resulting log errors are below $10^{-13}$. Since the integrands
+have fixed sign, their sums cost less than $10^{-12}$ in absolute
+error from these changes. The sum of all errors is below the
+claimed bound.
+\end{proof}
+
+The function \texttt{verify()} in \texttt{arm\_table.py} checks
+the scalar inequalities on the data using python-flint.
+The implementation \texttt{Columns().block(i)} includes the
+$10^{-10}$ enlargement on top of interval arithmetic and uses
+the enclosure of \cite{P} on the diagonal of $X$.
+
+\begin{thebibliography}{T}
+\bibitem{R} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/ratios.tex}{An exact decay equation for the optimizing weights at the first perfect Schur norm}.
+\bibitem{P} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/precision.tex}{High precision enclosures of the first perfect Schur norm and its geometric decay parameter}.
+\bibitem{G} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/geometric.tex}{The polar factor of a geometric path and a decay equation for Schur multipliers}.
+\bibitem{L} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/localization.tex}{Localization of an optimal Gram at the first perfect Schur norm}.
+\end{thebibliography}
+\end{document}

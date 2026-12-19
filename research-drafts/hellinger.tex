@@ -1,0 +1,253 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\eps}{\varepsilon}
+\title[Hellinger stability for one leaf]{Hellinger stability at the first perfect Schur norm\\
+and an energy bound for arbitrary spacings}
+\date{Research draft. Not independently reviewed or Lean-verified.}
+\begin{document}
+\begin{abstract}
+On the double ray with one extra leaf the deficit of the
+weighted trace norm is comparable globally to the squared
+Hellinger distance from its maximizing probability. This applies
+to all weights, including zeros and arbitrarily long tails.
+Cutting any marked path at a light edge in each gap then gives
+a quadratic upper bound in the square roots of the cell masses
+with explicit exponential rates. A mark near a finite endpoint
+incurs a negative term on the same scale as its missing tail.
+\end{abstract}
+\maketitle
+
+\section{Stability}
+Write $A$ for the symmetric adjacency of a bounded degree
+bipartite graph and $s$ for the Schur multiplier norm of
+its biadjacency mask on operators between complex coordinate
+Hilbert spaces. For nonnegative summable vertex masses $x$ put
+\[
+ M(x)=\sum_v x_v,\qquad D_x=\diag(\sqrt{x_v}),\qquad
+ E(x)=\Tr|D_x A D_x| .
+\]
+Thus $s$ is the supremum of $E$ on probabilities. We measure
+distance by $\|\sqrt x-\sqrt y\|_2$. Denote the double ray
+$\Z$ with a leaf $*$ at zero by $Y$, its norm by $\sigma$
+and its optimizing probability by $p$. We use the one-leaf
+asymptotics of \cite{P} and uniqueness from \cite{E}.
+In particular $p>0$ and $p_j\asymp r^{|j|}$ along the spine,
+where $0.8888315309<r<0.8888315316$.
+
+\begin{theorem}\label{th:H}
+On $Y$, for every $x$ and $M=M(x)$,
+\begin{equation}\label{eq:H}
+ c_0\|\sqrt x-\sqrt{M p}\|_2^2\le
+       \sigma M-E(x)\le 2\sigma\|\sqrt x-\sqrt{M p}\|_2^2
+\end{equation}
+for some absolute $c_0>0$.
+\end{theorem}
+
+For the upper bound take $U=\operatorname{sgn}(D_p A D_p)$,
+zero on the kernel. Then $B=A\circ U$ has norm at most
+$\sigma$ by the Schur bound on both off-diagonal blocks.
+Trace duality gives $E(x)\ge\langle B\sqrt x,\sqrt x\rangle$,
+with equality at $p$. Thus $(\sigma I-B)\sqrt p=0$ and
+the upper bound follows by subtraction.
+
+\section{Local errors and the cost of an arm}
+Use real factor vectors of squared lengths at most $\sigma$ for
+the mask, with prescribed cross inner products. Let $G$ be the
+block diagonal matrix of the two within-side Grams. For $j\ge0$
+let $a_j=G_{j,j+2}$ on the positive arm and
+\[
+ L_j(x)=a_j x_j-\sigma x_{j+1}+\sigma x_{j+2}-a_{j+1}x_{j+3}.
+\]
+By \cite[Lemma 2.1]{R} the $a_j$ are bounded away from zero,
+$L_j(p)=0$, and $G$ has diagonal $\sigma$. In particular
+$G$ is fixed and reflection invariant. Write $x[j]$ for
+$(x_j,x_{j+1},x_{j+2})^\top$. The backwards transfer
+$x[j+1]\mapsto x[j]$ for $L_j(x)=0$ has second exterior
+power products over $k$ consecutive steps bounded by $C r^{-k}$
+uniformly in the starting point \cite[Lemma 6.1]{E}.
+This uses two-step limiting eigenvalues $r^{-2},1,r^2$
+and summable errors.
+
+\begin{lemma}\label{lem:res}
+Write $\Delta=\sigma M-E(x)$. There are $e_j\ge0$ such that
+\[
+    |L_j(x)|\le e_j\sqrt{x_j+\cdots+x_{j+3}},
+                     \qquad \sum_{j\ge0}e_j^2\le C\Delta.
+\]
+Moreover
+\begin{equation}\label{eq:d}
+   |x_{j+1}-(p_{j+1}/p_j)x_j|
+      \le C\sum_{l\ge j}e_l\sqrt{x_l+\cdots+x_{l+3}} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+As in \cite[Section 2]{R} use two orthogonal copies to
+make families $V,W$ with $VW^*=A$ and $VV^*=WW^*=G$.
+Set $U_x=\operatorname{sgn}(D_x A D_x)$ and
+$Z=D_x V-U_xD_x W$. Expanding the square gives
+$\|Z\|_{\HS}^2\le 2\Delta$. Thus the skew part of
+$A\diag(x)G$ is the skew part of $A D_x ZV^*$, since
+$A D_x U_x D_x A$ is symmetric. Take the difference of the
+entries at $(j+1,j+2)$ and its transpose to get $L_j(x)$.
+Use Cauchy--Schwarz with $e_j=C(\sum_{l=j}^{j+3}\|Z_l\|^2)^{1/2}$.
+This gives the first assertion.
+
+Transfer $p[j]\wedge x[j]$ backwards. Each error $L_l(x)$
+enters $x[l]$ in the first coordinate divided by $a_l$,
+so the error in the wedge there is bounded by $C r^l|L_l(x)|$.
+It reaches $j$ with multiplier at most $C r^{j-l}$. The
+terminal wedge at $N$ is $o(r^N)$ by summability. Thus
+$\|p[j]\wedge x[j]\|\le C r^j\sum_{l\ge j}|L_l(x)|$.
+Use the first minor and $p_j\asymp r^j$.
+\end{proof}
+
+\begin{lemma}\label{lem:arm}
+On either arm, with indices increasing away from zero,
+\begin{equation}\label{eq:arm}
+ \sum_{j\ge0}\left(\sqrt{x_{j+1}}-
+                  \sqrt{p_{j+1}/p_j}\sqrt{x_j}\right)^2\le C\Delta .
+\end{equation}
+\end{lemma}
+\begin{proof}
+It suffices to consider $\Delta>0$ by uniqueness. Put
+$R_j=\sum_{l\ge j}x_l$ on this half-spine. Cutting the edge
+$j,j+1$ leaves a bare path of norm at most $c=4/\pi<\sigma$.
+The energy changes by at most $2\sqrt{x_j x_{j+1}}$ by
+the trace norm of the deleted entries, so
+\[
+  (\sigma-c)R_{j+1}\le\Delta+2\sqrt{x_jx_{j+1}}.
+\]
+Consequently $R_j\le C_1(x_j+\Delta)$ with fixed $C_1>1$.
+Take $m$ least with $R_m\le 2C_1\Delta$. For $j<m$ we
+have $x_j\ge R_j/(2C_1)$, hence $R_{j+1}\le\theta R_j$
+for some fixed $\theta<1$.
+
+For $j<m$ divide \eqref{eq:d} by
+$\sqrt{x_{j+1}}+\sqrt{p_{j+1}/p_j}\sqrt{x_j}\ge c_1\sqrt{R_j}$.
+The part from $l\ge m$ in the sum before division is $O(\Delta)$
+by Cauchy--Schwarz. Thus the absolute error in \eqref{eq:arm}
+is bounded by
+\[
+ C\sum_{l=j}^{m-1}\theta^{(l-j)/2} e_l
+           + C\sqrt\Delta\,\theta^{(m-1-j)/2}.
+\]
+These bounds have sum of squares at most $C\Delta$ by the
+summable geometric kernel. From $m$ onwards the same estimate
+for the sum of squares follows directly from $R_m=O(\Delta)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:H}]
+Normalize $M=1$, omitting the trivial case $M=0$.
+Set $\lambda=\sqrt{x_0/p_0}$. By \eqref{eq:arm} and
+$\sqrt{p_{j+k}/p_j}\le C r^{k/2}$, iteration and another
+summable convolution give
+$\sum_{j\in\Z}(\sqrt{x_j}-\lambda\sqrt{p_j})^2\le C\Delta$.
+For the leaf use the two bipartition masses $u,1-u$.
+Their geometric mean gives $E(x)\le 2\sigma\sqrt{u(1-u)}$
+by rescaling both sides to mass $1/2$, with the zero cases
+immediate. Thus $|u-1/2|\le C\sqrt\Delta$ and the corresponding
+masses of $p$ are exactly $1/2$. Take the side without
+the leaf. Comparing norms on this side gives
+$|1-\lambda|\le C\sqrt\Delta$. Hence
+$|x_*-p_*|\le C\sqrt\Delta$ by subtraction of the spine
+masses and Cauchy--Schwarz. Since $p_*>0$ this gives the
+same bound on the difference of their square roots.
+\end{proof}
+
+\begin{cor}\label{cor:deletion}
+For any set of vertices $D$ deleted from $Y$,
+\[
+       \sigma-s(Y\setminus D)\asymp p(D) .
+\]
+More generally for any costs $b_v\ge0$,
+\[
+ \inf_{M(x)=1}\left(\sigma-E(x)+\sum_v b_v x_v\right)
+       \ \asymp\ \sum_v p_v\min(1,b_v)
+\]
+provided $b_v\le1$ at some vertex.
+\end{cor}
+\begin{proof}
+For deletion the minimum squared distance over probabilities
+off $D$ equals $2-2\sqrt{1-p(D)}$, by projection. The empty
+graph has norm zero. For costs minimize
+$c_0(z-\sqrt{p_v})^2+b_v z^2$ separately at each vertex
+for the lower bound. For the upper bound delete the sites
+with $b_v>1$ and use $p$ conditioned on the retained sites
+if they have mass at least $1/2$. Otherwise use a single
+vertex of cost at most one.
+\end{proof}
+
+\section{A bound for many marks}
+Use a finite, one-sided or two-sided path with a nonempty
+finite list of distinct marked sites $v_1<\cdots<v_k$, each
+with one extra leaf. Let $d_i=v_{i+1}-v_i$. Let $a,b$ be
+the left and right distances of the extreme marks to the
+respective endpoints, using $r^\infty=0$.
+For any summable masses $x\ge0$, in each gap cut at an edge
+minimizing $\sqrt{x_j x_{j+1}}$ in that gap, with arbitrary
+tie breaking. Write $x^i$ for the masses in piece $i$,
+extended by zero on a copy of $Y$ centered at $v_i$. Put
+$M_i=M(x^i)$, $H_i=\|\sqrt{x^i}-\sqrt{M_i p}\|_2^2$.
+
+\begin{theorem}\label{th:many}
+With absolute constants $c_2,C_2>0$,
+\begin{equation}\label{eq:many}
+ E(x)-\sigma M(x)
+ \le C_2\sum_{i=1}^{k-1}r^{d_i/2}\sqrt{M_i M_{i+1}}
+         -c_2\left(\sum_{i=1}^k H_i+r^a M_1+r^b M_k\right).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The two boundary terms are bounded by $C\sum H_i$ by the
+missing tails of $p$. In view of Theorem~\ref{th:H} and the
+trace cost of each cut, it suffices to show, for every
+$\eps>0$ and with the gap indexed $0,\ldots,d$,
+\begin{equation}\label{eq:gap}
+ 2\min_{0\le j<d}\sqrt{x_j x_{j+1}}
+ \le C_\eps r^{d/2}\sqrt{A B}+\eps(H_i+H_{i+1}),
+ \qquad A=M_i,\quad B=M_{i+1}.
+\end{equation}
+If either mass vanishes the minimum is zero. For a fixed
+integer $K$ large in terms of $\eps$, gaps $d<2K$ satisfy
+the estimate directly at the chosen cut. Otherwise let $u$
+be real with $A r^u=B r^{d-u}=r^{d/2}\sqrt{A B}=:P$.
+When $K\le u\le d-K$, take all sites with $|j-u|\le K$.
+On whichever piece such a site lies, its model mass is
+at most $C r^{-K}P$. Thus the sum of masses on these sites
+is at most $C K r^{-K}P+2(H_i+H_{i+1})$. Average over the
+internal edges, using $2\sqrt{x_j x_{j+1}}\le x_j+x_{j+1}$.
+This gives \eqref{eq:gap} for sufficiently large $K$.
+
+If $u<K$, then $A\le r^{-K}P$. Use the first edge.
+When site one lies in piece $i$ the cost is at most $A$.
+Otherwise $x_1\le C B r^{d-1}+2H_{i+1}$, hence the cost is
+at most $C P+C\sqrt{A H_{i+1}}\le C_\eps P+\eps H_{i+1}$.
+The case $u>d-K$ follows by reversal. This proves
+\eqref{eq:gap}. Take $\eps<c_0/4$ and sum.
+\end{proof}
+
+Thus an upper bound on the norm uses the top eigenvalue
+of a tridiagonal matrix with the indicated edge weights
+and negative diagonal terms at the two ends. The half-distance
+exponent is sharp for odd spacings \cite{R}. For even spacings
+there is a further cancellation \cite{E}. In particular
+\eqref{eq:many} should be used before trying to distinguish
+the two parities.
+
+\begin{thebibliography}{T}
+\bibitem{E} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/even.tex}{The leading interaction of sparse leaves at the first perfect Schur norm}.
+\bibitem{P} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/ratios.tex}{An exact decay equation for the optimizing weights at the first perfect Schur norm}.
+\bibitem{R} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/rates.tex}{Sharp rates of accumulation on both sides of the first perfect Schur norm}.
+\end{thebibliography}
+\end{document}

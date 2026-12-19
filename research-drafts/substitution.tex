@@ -1,0 +1,325 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=.96in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\meas}{\,d\nu}
+\title[Substituting an end in an arbitrary tree]{Substituting a distant end at a Schur branch\\
+even when its optimizing mass tends to zero}
+\date{Research draft. Not independently reviewed or Lean-verified.}
+\begin{document}
+\begin{abstract}
+A relative estimate at a leaf-bearing branch lets us compare
+two distant end decorations in the presence of an arbitrary
+tree on the other arm. The effect can be much smaller than
+the norm deficit of the tree. For the negative ends of the
+Schur spectrum the same fifteen classes determine exact
+equality and strict order as on an isolated ray. In particular
+one can change the diameter of a long finite tree without
+changing its norm.
+\end{abstract}
+\maketitle
+
+\section{A relative comparison}
+Write $s$ for Schur multiplier norm on operators,
+$Y$ for a double ray with a single extra leaf,
+$\sigma=s(Y)$ and $p$ for its maximizing probability.
+Use $r=0.88883153133\ldots$, $\rho=r^2$,
+$a=\lim p_{2I}/\rho^I$, with $p_j$ at distance $j$ on
+the spine from the branch.
+
+As in \cite{E}, an end $B$ is a fixed finite tree with
+one bare ray, indexed in increasing site coordinates toward
+infinity. Assume $s(B)<\sigma$. Attach this end to a
+vertex $v$ by identifying its site $k$ with $v$, discarding
+sites past $k$. Add a leaf at $v$ and on the other side
+continue from $v$ by a path of length at least $k-C$
+without any branch before its last site, for fixed $C$.
+Allow any finite tree thereafter. Write $G$ for the result.
+Only this last tree and the two lengths may vary.
+Suppose $k\to\infty$ through a fixed parity $\eta$ and
+\begin{equation}\label{eq:price}
+                      T=s(G)\le\sigma+C r^k .
+\end{equation}
+This also gives $T\ge\sigma-O(r^k)$ by truncating $p$.
+Use the end coefficient $G_\eta(B)$ of \cite[Theorem 1.1]{E},
+so the ray $B$ with an extra mark at $k$ has norm
+$\sigma+p_k G_\eta(B)+o(p_k)$.
+
+\begin{theorem}\label{th:change}
+Replace $B$ by a second fixed end $B'$ of norm below
+$\sigma$ with the same indexing at $v$. Denote the new
+norm by $T'$. For any maximizing probability $x$ on $G$,
+$x(v)>0$ eventually and
+\[
+ T'-T\ge\frac{x(v)}{p_0} p_k
+        \left(G_\eta(B')-G_\eta(B)+o(1)\right).
+\]
+In particular a strictly larger coefficient gives a
+strictly larger norm. No lower bound on $x(v)$ is needed.
+A fixed offset in length is allowed by translating the site
+coordinates of the end before applying the theorem.
+\end{theorem}
+
+We give the exact equality statement in the negative case.
+Use $k=2I$ and start the end at column zero. Its marks
+are $W\subseteq\{0,2,\ldots,24\}$ with
+$\{20,22,24\}\not\subseteq W$. Each adds a leaf at that
+site. In particular a mark at zero extends the path by
+one edge. These are exactly the negative choices with
+this indexing \cite{E,C}. Put
+\[
+ H(W)=W\cap\{18,20,22,24\},\qquad
+ A(W)=
+ \begin{cases}
+ \{16,22,24\}&H(W)=\{22,24\},\quad16\in W,\\
+ H(W)&\text{otherwise}.
+ \end{cases}
+\]
+Write $\alpha(W)$ for the index of $A(W)$ in
+\cite[Table 1]{S} and $D_{\alpha(W)}=-G_0(B)$.
+These positive numbers depend only on $A(W)$ by \cite{F}.
+
+\begin{theorem}\label{th:equal}
+At fixed surroundings as above, replacing $W$ by $A(W)$
+leaves the norm unchanged for all sufficiently large $I$.
+More generally take the same surroundings at two lengths
+$2I,2I'$ and two such choices $W,W'$, with
+$\min(I,I')\to\infty$. Suppose the two path conditions
+and \eqref{eq:price} hold for the respective trees. Their
+norms are ordered exactly as
+\[
+               -D_{\alpha(W)}\rho^I,\quad
+                     -D_{\alpha(W')}\rho^{I'} .
+\]
+Equality holds precisely when $I=I'$ and $A(W)=A(W')$.
+\end{theorem}
+
+\section{Keeping the tree beyond the branch}
+Use the trace energy $E(u)=\Tr|D_u A D_u|$ for symmetric
+adjacency $A$ and $D_u=\diag(\sqrt u)$ on nonnegative masses,
+and write $\Phi_t=E-tM$, where $M$ is total mass.
+Rescale $x$ to $u$ with $u(v)=p_0$. Let $s=0,1,\ldots$
+now measure distance from $v$ toward $B$, so the label
+on $B$ is $k-s$. For a sufficiently large fixed $C_0$
+put $D=k-C_0$.
+
+\begin{lemma}\label{lem:relative}
+The normalization is possible. One has
+\[
+ u_{\rm leaf}\asymp1,\qquad
+ \sum_{s=1}^{D}\frac{(u_s-p_s)^2}{p_s}\lesssim r^k,\qquad
+ \sum_{\text{outward beyond }s}u_j\lesssim r^s\quad(0\le s\le D).
+\]
+\end{lemma}
+\begin{proof}
+Use \cite[Lemma 2.1]{P} on just the indicated arm. We
+specify why its hypotheses on the second arm can be relaxed.
+The projection and deletion argument at a nonterminal
+vertex gives positivity and bounds the sum of neighboring
+masses by a constant times its mass, since $T$ stays
+bounded below $\sqrt2$. This bounds the mass of the first
+site of the other arm. The bound on the outward mass past
+each cut relative to the mass at the cut uses only
+$s(B)<\sigma$.
+
+The Gram comparison \cite[Eq.~(3)]{P} uses the copy of
+the marked spine through $D+4$ sites on both sides with
+all other sites discarded. The two missing tails in the
+test with $p$ cost $O(r^k)$ and $T-\sigma=O(r^k)$.
+It follows that the weighted sum of squared errors in the
+Gram entries at distance two through $D+1$ is $O(r^k)$.
+The same test gives convergence on the fixed central
+window, so the nine-site obstruction there gives the
+leaf lower bound. The remainder of that lemma uses only
+the mass recurrence on this arm, the weighted Gram bound,
+the bound on the outward mass and $|T-\sigma|=O(r^D)$.
+Specifically the backward transfer gives $u_s\lesssim r^s$
+and the half-line inverse estimate applied to $u-p$ gives
+the displayed square sum. No estimate about the remote
+part of the other arm is used.
+\end{proof}
+
+A trial on an end $B'$ means a finite replacement through
+some fixed label $L$ with masses $w$, in the notation of
+\cite[Eq.~(1)]{E} (the variational definition of the
+coefficient). Denote its gain there by $G(L,w)$.
+For the current $k$ it prescribes masses $p_k w$ on the
+replacement and $p_s$ on the preceding segment.
+
+\begin{lemma}\label{lem:trial}
+For any fixed such trial there is a new mass $u'$ on the
+substituted tree, keeping the actual interior including $v$
+and its leaf, with
+\[
+ \Phi_T(u')-\Phi_T(u)\ \ge\
+          p_k\big(G(L,w)-G_\eta(B)-o(1)\big),\qquad
+ M(u')=M(u)+o(1).
+\]
+The part with masses $p_s$ before the replacement can be
+taken of length tending to infinity.
+\end{lemma}
+\begin{proof}
+Cut the outward arm after site $h=D-R$ with $H\le R\le2H$
+for large fixed $H$. Call the actual exterior past this
+cut $N$, the bare extension with masses $p_s$ there $N_0$,
+and the extension using these same masses through
+$s=k-L-1$ followed by $p_k w$ the new exterior $N_1$.
+Compare the costs of these changes for the actual
+interior and for the interior of $Y$ with masses $p$.
+
+For the change from $N_0$ to $N$, by
+\cite[proof of Lemma 3.1]{P} one can choose $R$ so the
+two changes of $\Phi_\sigma$ differ by at most
+$(C_1/\sqrt H+o_H(1))r^k$. Here $o_H(1)$ tends to zero at
+fixed $H$. We recall precisely the mixed estimate. At
+frequency $t>0$ use messages computed by
+$(t/u_i+\sum M_j)^{-1}$ from the other incoming messages.
+With $M,\widetilde M$ the two outgoing interior messages,
+\[
+ |\log (M/\widetilde M)|\le C_2\theta^h+
+                   C_2 r^{(D-h)/2}/\sqrt H
+\]
+for some $\theta<1$ by Lemma~\ref{lem:relative} and
+the choice of cut in \cite[proof of Lemma 3.1]{O}.
+The first odd message from the center is comparable to
+$1/t$ since the leaf mass is bounded below. This gives
+the uniform initial log bound regardless of the other arm.
+For $F$ between the two interior messages use $N,N_0$
+also for the incoming exterior messages. The bound
+\[
+ \int_0^\infty\left|\frac{FN}{1+FN}
+                -\frac{FN_0}{1+FN_0}\right|\frac{2\,dt}{\pi}
+                         \le C_3 r^{(D+h)/2}
+\]
+follows from the square sum through $D$ and
+$u_{D+1}=O(r^D)$ as there. Integration in $\log F$ proves
+the mixed estimate.
+
+For $N_0$ to $N_1$ the same mixed estimate holds with
+the same cut, enlarging $C_0$ in advance so the trial
+starts beyond $D+1$. In fact the exteriors agree through
+$D+1$. Truncating both at $D$ changes the fractions by
+at most $\min(1,C_4 r^{2D}/t^2)$ by the one-step message
+formula there and the subsequent log Lipschitz bounds.
+This costs $O(r^D)$ after integration.
+
+On $Y$ the first change is at most
+$p_k(G_\eta(B)+o_H(1))$, by the end law since the mass
+after that change is $1+O_H(r^k)$. The second change is
+$p_k(G(L,w)+o(1))$ by the trial formula of \cite{E}.
+Subtract the first from the second. The cost of using
+$\Phi_T$ here instead of $\Phi_\sigma$ is $O_H(r^{2k})$
+since the mass change is $O_H(r^k)$. Let $H$ tend slowly
+to infinity, retaining $h\to\infty$. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:change}]
+Use $\Phi_T(u)=0$ and
+$(T'-T)M(u')\ge\Phi_T(u')$. Since $M(u)=p_0/x(v)\ge p_0$,
+the relative change in mass is $o(1)$. Take the supremum
+over the fixed trials, or first take their gains within
+an arbitrary fixed tolerance of $G_\eta(B')$ and then let
+the tolerance decrease.
+\end{proof}
+
+\section{Exact coincidences}
+\begin{proof}[Proof of Theorem~\ref{th:equal}]
+Remove the optional marks, leaving the set $A=A(W)$.
+The smaller graph satisfies \eqref{eq:price} by restriction
+and retains the stated path. Call its norm $T$. Apply
+Lemma~\ref{lem:trial} with both original and substituted
+end $A$ and the trial $P$ of \cite[Theorem 4.1]{S}
+on sites through $L=1100$. Its gain differs from
+$G_0(A)$ by less than $10^{-18}$. Thus for the new masses
+$z=u'$, $m=M(z)$, $H=D_z A_{\rm graph}D_z$ and
+$l=\Tr|H|/m$,
+\[
+                0\le m(T-l)\le 10^{-15}p_k
+\]
+eventually. Notice that $m$ need not stay bounded.
+
+Take any optional site $j\in W\setminus A$ in end labels.
+The singleton there is the alternating sum of the intervening
+two-entry rows through the singleton at $v$. Use coefficients
+$a_i$ of this combination, $J=\operatorname{sgn}H$, and
+\[
+ K_j=\sqrt{z_j}\sum_i a_i J_{ij}/\sqrt{z_i},\qquad
+ V_j=m\sum_i a_i^2/z_i .
+\]
+Orient the sides at this end as needed. All involved
+masses are positive by the trial and Lemma~\ref{lem:relative}.
+We claim
+\[
+         p_k V_j/m\le400,\qquad
+                K_j\longrightarrow C_j(P)<\sigma-10^{-4}.
+\]
+Indeed count toward $v$ in end labels. On the replaced
+part $p_k/z_i=1/P_i$. The remaining spine ratios are
+bounded by $C_5 r^i$, using the geometric bound on $p$
+and, before the cut, the relative error estimate in
+Lemma~\ref{lem:relative}, which gives $u_s\asymp p_s$
+through $h$. They converge at fixed labels to the reciprocals
+of the reference geometric masses. The singleton at $v$
+contributes $o(1)$. Dominated convergence gives the first
+bound as in \cite[Eq.~(2)]{F}, using $P_i\ge .03 r^{-i}$
+on the trial spine.
+
+For the second bound, the vector $b$ on the row coordinates
+with entries $a_i/\sqrt{z_i z_j}$ satisfies $Hb=e_j$.
+Consequently
+\[
+ K_j=z_j\int_0^\infty
+      \langle e_j,(t^2+H^2)^{-1}e_j\rangle\,\frac{2\,dt}{\pi}.
+\]
+After $t=p_k u$ the integrand with factor $z_j p_k$
+is bounded by $\min(400,P_j/u^2)$. At fixed $u>0$
+the incoming message from the long segment with masses
+$p_s$ converges to the pure message of \cite[\S1]{E}.
+Indeed at odd distances from $v$ the ratio of that message
+to the site mass divided by frequency is bounded below
+uniformly. Use the leaf lower bound and sum the reciprocal
+two-step recursion along the common segment, whose masses
+are comparable to $r^s$ throughout. Thus each pair contracts
+the initial log error by a fixed factor below one, and
+arbitrarily long fixed strings just before the trial
+converge to the pure masses after division by $p_k$.
+Elimination on the fixed trial then gives the integral
+$C_j(P)$ as in \cite[\S2]{F}. The strict bound follows
+from \cite[Theorem 4.1]{S} since every optional $j$
+is within its certified range.
+
+Now $0\le K_j<l$ and $2V_j(T-l)T<(l-K_j)^2$
+eventually. By \cite[Lemma 4.1]{R} all the optional
+singletons can be adjoined simultaneously at no increase
+in norm. This proves equality, including when the extra
+site is zero.
+
+For strict order, on any subsequence with $I'-I$ fixed
+use Theorem~\ref{th:change} with a translation by this
+fixed number of column steps. The coefficient in units
+of $p_{2I}$ for the second end is $-\rho^{I'-I}D_{\alpha(W')}$.
+The two numbers are distinct unless the lengths and
+representatives agree, by \cite[Theorem 4.1]{S}. If
+$I'-I\to+\infty$, keep a bare end of length $2I+2l$
+in the longer tree, with $l$ fixed large enough that
+its coefficient $-\rho^l D_0$ is above $-D_{\alpha(W)}$.
+It is available by restriction and has strictly larger norm
+than the shorter choice by Theorem~\ref{th:change}.
+Reflect the roles for the opposite divergence. Subsequences
+exhaust all cases.
+\end{proof}
+\begin{thebibliography}{T}
+\bibitem{E} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/end-law.tex}{The leading effect of a fixed end on the norm of a Schur idempotent}.
+\bibitem{C} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/one-end.tex}{An accumulation point requiring two ends in the Schur idempotent norm spectrum}.
+\bibitem{F} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/fifteen.pdf}{Fifteen sequences give all accumulation points just below the first Schur interval}.
+\bibitem{S} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/scattering.tex}{Computing the end coefficients for Schur idempotents by a finite system and an alternating sum}.
+\bibitem{P} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/path-law.tex}{Signed end corrections and nearest neighbors for Schur norms of finite paths with sparse leaves}.
+\bibitem{O} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/odd.tex}{A nearest-neighbor formula for Schur norms at sparse odd spacings}.
+\bibitem{R} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/rays.tex}{The first twenty-four accumulation points of the Schur idempotent norm spectrum}.
+\end{thebibliography}
+\end{document}

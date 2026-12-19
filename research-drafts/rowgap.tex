@@ -1,0 +1,1061 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\oo}{0^*}
+\newcommand{\La}{\Lambda}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cl}{\operatorname{cl}}
+\title[Row degree at the first interval]{Three ones per row are necessary\\
+at the first interval of Schur idempotent norms}
+\date{Research draft. Not independently reviewed or Lean-verified.}
+\begin{document}
+\begin{abstract}
+At the first perfect point $\sigma$ of the Schur idempotent norm
+spectrum an interval begins, and three ones per row and per
+column suffice. We prove that two ones per row leave gaps
+arbitrarily close to $\sigma$, with no column bound assumed.
+In fact the row-two spectrum has zero right logarithmic
+density there. Along suitable geometric scales its accumulation
+points have only countably many rescaled limits. For the
+one-ended graphs in the proof we reduce an arbitrary sparse
+sequence of attachments to the response of the finite end to
+one distinguished column, together with the nearest-neighbor
+contributions on the rest of the ray.
+\end{abstract}
+\maketitle
+
+\section{The threshold for row degree}
+Let $\N$ be the set of finite norms of Schur multiplication by
+zero--one masks, on operators between complex coordinate Hilbert
+spaces. Write $\N_2$ for the subset with at most two ones per
+row. Take all sizes, including infinite masks. Both sets are
+closed by finite restriction and disjoint union. A prime on
+a set denotes its derived set. Write $\sigma$ for the norm
+of the double ray with a single extra leaf. Thus
+$1.27470512367<\sigma<1.27470512368$ by \cite{D}.
+It is the minimum of both perfect kernels by \cite{C}.
+
+\begin{theorem}\label{th:main}
+For any fixed $u\in(0,1)$,
+\[
+       \lim_{L\to\infty}\frac1L\sum_{N=1}^L
+        \frac{|\N_2\cap[\sigma,\sigma+u^N]|}{u^N}=0 .
+\]
+In particular $\N_2$ has zero right logarithmic density at
+$\sigma$. There are $c>0$ and arbitrarily small positive $h$
+such that $[\sigma+h/2,\sigma+h]$ contains an open interval
+of length $ch$ disjoint from $\N_2'$. In particular
+there are open gaps in $\N_2$ arbitrarily close on the right.
+\end{theorem}
+
+\begin{cor}\label{cor:three}
+The least integer $k$ such that the norms attainable with
+at most $k$ ones per row contain $[\sigma,\sigma+\eps]$
+for some $\eps>0$ is three. Even with the additional bound
+of three ones per column this remains true. On a right
+neighborhood of $\sigma$ the set of values for which three
+is the minimum has right logarithmic density one.
+\end{cor}
+\begin{proof}
+The upper bound with both degree bounds three is
+\cite[Theorem 1.1]{O}. Apply Theorem~\ref{th:main}.
+\end{proof}
+
+In particular the least starting point of a half-line of norms
+in $\N_2$ up to $\sqrt2$, in the sense of the smallest $a$
+with $[a,\sqrt2]\subseteq\N_2$, is strictly greater than
+$\sigma$. It is at most $1.309539$ by \cite[Theorem 6.1]{H}.
+No conclusion about the absence of smaller intervals above
+$\sigma$ is needed here.
+
+\subsection{A stronger conclusion about scales}
+In the proof we use the constants
+\[
+ 0.8888315309<r<0.8888315316,\quad \rho=r^2,\quad
+ \eta=0.86,\quad \alpha=1.049,\quad \chi=\alpha^{-4}
+\]
+of \cite{L,E}. The number $r$ is determined by the geometric
+path equation \cite{G}. We will prove the following statement.
+\begin{theorem}\label{th:scale}
+From any set of positive integers of positive upper natural
+density one can select a sequence $N\to\infty$ for which
+all finite nonnegative subsequential limits of numbers in
+$(\N_2'-\sigma)/\rho^N$ form a countable set.
+\end{theorem}
+This allows exceptional scales and makes no claim that all
+possible ends have a common leading asymptotic.
+
+\section{The ray calculation}
+On a marked path a mark means one extra leaf. Index marked
+vertices on the column side, writing $i$ for the column at
+spine site $2i$. Spine rows are $h_i=e_i+e_{i+1}$ and the
+leaf at a mark $k$ is the singleton row $e_k$. A finite
+end consists of a ray starting at column $-d$ with a fixed
+finite set of marks at fixed offsets from its start. We also
+allow two extra two-edge arms at $-d$, in which case the
+start itself is unmarked. Let $s_*$ be the norm of this
+fixed decoration with a bare continuation. Require $s_*\le\sigma$.
+
+Write $G_d$ for this ray with one new mark at column zero,
+and $G_d(\La)$ for the graph with the new marks
+\[
+                 \La=\{0=k_1<k_2<\cdots\}
+\]
+in column indices. The list may be finite. We take $d\to\infty$.
+For vertex masses $x\ge0$ of finite sum $M(x)$ put
+\[
+ E(x)=\Tr|D_x A D_x|,\qquad D_x=\diag(\sqrt x)
+\]
+where $A$ denotes symmetric adjacency on the relevant graph.
+This concave homogeneous energy has supremum on probabilities
+equal to the Schur norm \cite{C,F}. Define on $G_d$
+\begin{equation}\label{eq:bonus}
+        t_d(v)=\sup_{M(x)=1}\big(E(x)+v x_0\big),\qquad v\ge0.
+\end{equation}
+It is continuous, nondecreasing and $1$-Lipschitz.
+
+Use $p$ for the unique maximizing probability on the
+one-leaf double ray $Y$, and $p^k$ for its translate to
+column $k$. As in \cite{E}, write $P_i=p_{2i}$ and
+$P_i\sim a\rho^{|i|}$ with $a>0$. Here and below a subscript
+on a mass at a spine site counts edges unless the vertex is
+denoted by a row or column name. Denote by $X$ the optimal
+column Gram on $Y$, by $B$ its limiting Laurent matrix, and
+by $X_k$ its translate. Set
+\[
+ K=X-B,\qquad \cA=a\sum_{i\in\Z}\rho^i
+         \langle K e_i,X^{-1}K e_i\rangle>0,\qquad
+ L_k=\sum_{j\in\La,\ j\ne k}\rho^{|k-j|}.
+\]
+For the double ray with marks $\La$, \cite[Theorem 1.1]{E}
+gives norm $\sigma+\cA\sup_k L_k+o(\rho^n)$ for minimum
+column spacing $n\to\infty$.
+
+\begin{theorem}\label{th:ray}
+Let $d,N\to\infty$ along any sequence on which
+$T=s(G_d(\La))$ satisfies
+\[
+                 c\rho^N\le T-\sigma\le C\rho^N
+\]
+for fixed $0<c<C$. Every gap of $\La$ is at least $N-O(1)$.
+With $v=\cA\rho^{k_2}/p_0$ (zero if there is only one mark),
+\begin{equation}\label{eq:ray}
+ T=\max\left\{ t_d(v),\
+                \sigma+\cA\sup_{k\in\La,\ k>0} L_k\right\}
+                         +o(\rho^N),
+\end{equation}
+using zero for the empty supremum. The errors are uniform
+along these sequences, with the finite end fixed.
+\end{theorem}
+
+The two sides of the maximum have different roles. At all
+marks after the first, the left boundary is too far to enter
+the main term. At the first mark even a very small change
+in the norm of the one-ended problem could be visible.
+Formula \eqref{eq:ray} keeps this problem intact and replaces
+all subsequent marks by a change of a single column price.
+
+\section{The isolated end}\label{sec:end}
+A finite decoration followed by a bare ray has a maximizing
+probability whenever the supremum in the trace test is
+strictly greater than $4/\pi$, including with a nonnegative
+bonus at a fixed site. Indeed cutting the bare arm between
+distances $j,2j$ costs at most $2/j$ at a suitable edge,
+and the detached part has norm at most $4/\pi$. This gives
+tightness of near maximizers and the assertion by
+$\ell^1$ continuity. The same argument works with two bare
+arms.
+
+\begin{lemma}\label{lem:isolated}
+For a fixed end with $s_*\le\sigma$ there are constants
+$c_1,C_1>0$ such that
+\begin{equation}\label{eq:one}
+        \sigma-C_1\rho^d\le t_d(0)\le\sigma+C_1 e^{-c_1d}.
+\end{equation}
+If $s_*=\sigma$, then in fact $t_d(0)\ge\sigma+c_1\rho^d$
+for all sufficiently large $d$, decreasing $c_1$ if necessary.
+\end{lemma}
+\begin{proof}
+For the first lower bound truncate $p$ at the left end,
+ignoring all extra vertices. The edge lost and the removed
+tail cost $O(\rho^d)$, since $p_j\asymp r^{|j|}$ on the
+spine \cite{P}. For the upper bound, apply the bare-interval
+estimate \cite[(6)]{T} to a maximizing probability if the
+norm exceeds $\sigma$. A cut in the middle between the finite
+end and zero costs exponentially little. Both resulting
+components have norm at most $\sigma$.
+
+Suppose $s_*=\sigma$. Let $q$ maximize on the fixed end with
+its bare continuation. It has positive masses on all sufficiently
+late spine sites. Indeed all nonterminal sites on this path
+are positive once one has positive mass, by the projection
+argument in \cite[\S2]{T}. A component of the positive support
+confined to the finite end could not attain this norm by
+\cite[Corollary 2.2]{A}. The optimal Gram on positive sites
+is unique by the weighted absolute value identity
+\cite[(5)]{T}. Write $F_*$ for its spine entries there.
+
+We detail the rigidity argument needed if $t_d(0)-\sigma$
+is small. Use any factorization of $G_d$ of cost $t_d(0)$,
+and let $F$ be the two within-side Grams. In coordinates
+of the fixed end, its entries tend to $F_*$ on the positive
+sites. In coordinates about the new mark the estimate
+\begin{equation}\label{eq:pin}
+    |F_{ij}-G_{ij}|
+        \le C_2\sqrt{(t_d(0)-\sigma+C_2\rho^d)/p_i}
+\end{equation}
+holds on the retained one-leaf subgraph, where $G$ denotes
+both one-leaf Grams. Indeed extend the two factor families
+by zero on the missing part of $Y$ in the symmetric
+two-copy factorization. Write $V,W$ for these families and
+$U=\operatorname{sgn}(D_p A_Y D_p)$. Then
+\[
+ \|D_p V-U D_p W\|_{\HS}^2
+                       \le 2(t_d(0)-\sigma)+O(\rho^d).
+\]
+The trace pairing loses only the missing edges. Pair row
+$i$ with $V_j$ as in \cite[\S3]{R}. At the cut the one
+missing neighbor contributes at most $O(\rho^{d/2})$
+before division by $\sqrt{p_i}$. This proves \eqref{eq:pin}.
+
+It suffices to consider the case where $t_d(0)-\sigma\le
+\rho^d$ infinitely often. Pass along such a subsequence,
+holding the spine distance $l$ from the fixed end constant.
+The entries of $F_*$ at separation two then differ from the
+limiting two-periodic values of the one-leaf Gram by
+$O(r^{l/2})$, by \eqref{eq:pin} and the convergence of the
+one-leaf entries \cite[Lemma 2.1]{R}. The coordinates of
+the new mark are even relative to the start. Apply the
+commutation recurrence for $q$ on the bare continuation.
+Its backward products over $j$ steps are bounded by $C_3 r^{-j}$
+since the coefficients are summably close to the limiting
+ones and the limiting two-step eigenvalues are
+$\rho,1,\rho^{-1}$, as in \cite[Lemma 2.2]{R}. Transferring
+a triple back to a fixed positive triple and using neighbor
+comparability gives
+\[
+                     q_l\ge c_2 r^l
+\]
+for all large $l$ in these end coordinates.
+
+Finally $F_*$ and $G$ about the new mark differ by a fixed
+amount on the nine central sites for every sufficiently large
+$d$. Otherwise normalize the local $q$ by the largest of
+its nine masses and pass to the bare commutation equations
+on the inner seven sites. The resulting nonzero nonnegative
+solution for $G$ is excluded by \cite[Lemma 3.1]{S}.
+Applying the untruncated version of \eqref{eq:pin} with $q$
+on the original end gives
+$|F_{ij}-(F_*)_{ij}|\le C_4\sqrt{(t_d(0)-\sigma)/q_i}$
+there. Since $F\to G$ locally at the new mark, this yields
+$t_d(0)-\sigma\ge c_3\rho^d$ as required.
+\end{proof}
+
+
+\begin{lemma}\label{lem:slopes}
+For any $v_d\ge0$ tending to zero,
+\[
+     0\le t_d(v_d)-t_d(0)\le(p_0+o(1))v_d .
+\]
+If $s_*<\sigma$, equality holds in the second relation in
+the sense that $t_d(v_d)=t_d(0)+(p_0+o(1))v_d$.
+If $s_*=\sigma$, $v_d=O(\rho^N)$ and
+$t_d(0)-\sigma=o(\rho^N)$, then
+\[
+              t_d(v_d)=\sigma+p_0 v_d+o(\rho^N).
+\]
+\end{lemma}
+\begin{proof}
+For either bonus, the mass at zero of a maximizing probability
+is at most $p_0+o(1)$, and is $p_0+o(1)$ if $s_*<\sigma$.
+Indeed split at an edge of cost $O(1/d)$ between distances
+$d/2$ and $3d/2$ in spine sites from zero toward the finite
+end. On the part at the new mark use the one-leaf double
+ray, extending by zero. The two conditional deficits below
+$\sigma$ have weighted sum $o(1)$ by Lemma~\ref{lem:isolated}
+and $v_d=o(1)$. The one-leaf stability
+\cite[Lemma 6.1]{E} proves the mass assertion, since the
+end has vanishing share in the strict case. Testing each
+bonus on the other optimizer proves the first statements.
+In the last case $\rho^d=o(\rho^N)$ by
+Lemma~\ref{lem:isolated}. Truncation of $p$ then gives
+the matching lower bound.
+\end{proof}
+
+\section{Lower bounds and spacing}\label{sec:lower}
+It suffices to prove Theorem~\ref{th:ray} for finite lists,
+with no dependence on their lengths. Indeed an infinite list
+can be exhausted by initial segments, approximating both its
+norm and the supremum of the $L_k$ to any desired accuracy,
+and retaining any prescribed gap.
+
+Take a factorization of the full graph of cost $T$. Write
+$F$ for its column Gram. For a column function $w$ put
+\[
+       J_F(w)=\sup_{z\ {\rm finitely\ supported}}
+             \big(2\langle z,w\rangle-\langle z,Fz\rangle\big).
+\]
+First the minimum spacing $l$ of at least two new marks
+must tend to infinity. Otherwise a bounded nonzero pair of
+marks with arbitrarily long spine buffers forces a limit
+strictly above $\sigma$ by \cite[Theorem 1.2]{S}.
+
+For each $k\in\La$ the factorization on the truncated copy
+of $Y$ at $k$ gives the estimate
+\begin{equation}\label{eq:pin2}
+ |F_{ij}^{\rm both}-G^k_{ij}|
+ \le C_5\sqrt{(T-\sigma+C_5\rho^{d+k})/p^k_i}
+\end{equation}
+in vertex indices on this copy, by \eqref{eq:pin}. In particular
+the local column Gram at every new mark approaches $X$.
+For $k>0$ put $J_F^+$ for the same supremum with tests
+restricted to the ordinary spine columns strictly after
+$-d$. The sharper column residual estimate is
+\begin{equation}\label{eq:jlower}
+ T-\sigma+o(\rho^l)\ge
+    \sum_{i\ge-d} P_{i-k}
+      J_F^+\big((F-X_k)e_i\big).
+\end{equation}
+Here the difference uses ordinary spine columns. To verify the estimate,
+take rectangular column and row families $V,W$ of the
+truncated copy extended by zero and let $U$ be the polar
+factor of the one-leaf weighted columns-by-rows matrix.
+Use $D_P,D_Q$ for the square roots of its column and row
+mass diagonals. As in \cite[Lemma 2.1]{E},
+\[
+     \|D_P V-U D_Q W\|_{\HS}^2\le
+                              T-\sigma+O(\rho^{d+k}).
+\]
+The omitted edge contributions cost $O(\rho^{d+k})$.
+In the pairings with retained column vectors only the entry
+at the leftmost column has an error, from the missing incident
+row just beyond the end. This column is excluded from the tests.
+Expand the squared difference of residual row $i$ and
+$\sqrt{P_{i-k}}\sum_j z_j v_j$ and optimize over $z$.
+The sole error $O(\rho^{d+k})$ is $o(\rho^l)$ since $k\ge l$.
+
+Pass to a subsequence where each adjacent distance minus $l$ tends
+to infinity or is fixed. For a neighbor at distance $l+b$
+with bounded $b$, in its coordinates $F$ converges locally
+to $X$ and $X_k$ to $B$. Keep in the sum bounded windows
+of indices $i$ about such neighbors. At offset $j$ we have
+$P_{i-k}/\rho^l\to a\rho^b\rho^{\pm j}$.
+Test with fixed finitely supported $z$ relative to the
+neighbor, increasing the windows afterwards. The limiting
+lower bound for the $J$ term is
+$\langle K e_j,X^{-1}K e_j\rangle$ by invertibility and
+density. Reflection gives the same total with either sign.
+Thus
+\[
+        T-\sigma\ge \cA L_k-o(\rho^l)\qquad(k>0)
+\]
+uniformly. A pair of minimum gap gives $l\ge N-O(1)$ as
+claimed. We can henceforth take $n=N-O(1)$ tending to infinity
+as a common lower bound on gaps, with $\delta=\rho^n$
+comparable to $T-\sigma$. All more distant contributions
+to each $L_k$ beyond the first neighbor on either side are
+$O(\delta^2)$.
+
+For the other lower bound suppose $s=t_d(v)>T+\epsilon\delta$
+for a fixed $\epsilon>0$. Then $k_2=n+O(1)$ since
+$t_d(0)\le T$. A maximizing probability in \eqref{eq:bonus}
+has mass at zero bounded below since $v=O(\delta)$.
+Rescale to $y_0=p_0$, so $M(y)$ is bounded.
+Apply \cite[Theorem 1.1]{T} with price deficit $b=v$.
+Now the rectangular residual argument with $y$ on the
+entire $G_d$, no truncation, gives
+\[
+ (T-s)M(y)+v p_0\ \ge\
+          \sum_i y_{2i} J_F((F-F^y)e_i),
+\]
+retaining ordinary spine indices and tests, where $F^y$ is
+the optimal column Gram for the priced problem. This follows
+from the weighted absolute value identity for $y$, with
+$E(y)=sM(y)-v p_0$. At $i=k_2+j$ with fixed $j$,
+$y_{2i}\sim a\rho^{k_2+j}$ because
+$z=r+O(\delta)$ and $k_2=n+O(1)$. Also $F^y\to B$
+locally there by the same theorem. The window argument
+now gives the lower bound $\cA\rho^{k_2}-o(\delta)$ on
+the sum. This contradicts the choice of $v$ and $s$.
+
+\section{Optimal masses for a full list}\label{sec:mass}
+Take a maximizing probability $x$ on $G_d(\La)$. The
+nonterminal spine sites are positive by the projection
+argument of \cite[\S2]{T}, since a positive component has
+norm $T$ and must meet such a site. Thus the exact commutation
+equations apply on these sites. When a neighboring leaf
+has zero mass its term simply vanishes. Put
+\[
+       \lambda_k=x_{2k}/p_0,\qquad
+       m=\lfloor n/2\rfloor,\qquad
+       \mu_k=x_{2k}+\sum_{j\text{ adjacent to }k}x_{2j}
+\]
+where adjacency in the last sum means consecutive marks in
+$\La$. Thus $\sum\mu_k\le3$.
+\begin{lemma}\label{lem:mass}
+On fixed neighborhoods of zero, $x=\lambda_0 p+o(1)$.
+At all $k>0$ in $\La$, uniformly for $|i|\le n$,
+\[
+     |x_{2k+i}-\lambda_k p_i|\le C_7\mu_k\chi^m ,
+ \qquad
+     |x(e_k)-\lambda_k p(\oo)|\le C_7\mu_k\chi^m .
+\]
+The total mass on the right beyond distance $n$ in spine
+sites from every mark is $O(\chi^m)$.
+\end{lemma}
+\begin{proof}
+The first assertion follows by cutting at the midpoints
+between successive marks and between the finite end and the
+first mark. Indeed the total cost is $o(1)$ by the attenuation
+estimate \cite[(6)]{T} applied to the open bare intervals,
+since each marked mass occurs at most twice as boundary data.
+The pieces have norm at most $\sigma$, and the one-leaf
+stability \cite[Lemma 6.1]{E} applies at the first mark if
+its piece has nonvanishing mass. The same attenuation estimate
+gives the last assertion and, for $k>0$ and $|i|\le n+2$,
+\[
+                        x_{2k+i}\le C_8\mu_k\alpha^{-2|i|}.
+\]
+For a terminal infinite arm pass to the limit in the far
+endpoint. The displayed estimate uses the lower gap bound
+$2n$ in spine sites.
+
+For the quantitative claim take one side and translate
+$k$ to zero, writing $u_i=x_{2k+i}$ on the positive side.
+The recurrence with the one-leaf coefficients has errors
+\[
+ |D_i u|=|a_{i-1}u_{i-1}-\sigma u_i+
+                         \sigma u_{i+1}-a_i u_{i+2}|
+ \le C_9\mu_k r^n(\alpha^{-2}/\sqrt r)^i
+                              \qquad(1\le i\le n-1)
+\]
+by the exact commutation equation and \eqref{eq:pin2}.
+Here $k\ge n$ and $p_i\asymp r^i$. The geometric ratio
+is less than one. Let $p[i]$ and $u[i]$ denote consecutive
+triples starting at $i$. The backward second exterior powers
+for the unperturbed recurrence over $l$ steps have norm
+at most $C_{10}r^{-l}$ by \cite[Lemma 6.1]{E}.
+Therefore
+\[
+ \|p[i]\wedge u[i]\|
+   \le C_{11}r^i\Big(\|u[n-1]\|+\sum_{j=1}^{n-1}|D_j u|\Big)
+   \le C_{12}r^i\mu_k\chi^m
+                           \quad(0\le i\le n-1).
+\]
+Indeed an error at step $j$ enters the wedge multiplied
+by a triple of size $O(r^j)$ and propagates at most $j-i$
+steps. We used $r^n\le C\chi^m$.
+Divide the first minor by $p_i$ to bound
+$|u_{i+1}-(p_{i+1}/p_i)u_i|$ by $C_{13}\mu_k\chi^m$.
+Iterating from zero proves the estimate. Use reflection on
+the other arm and then the commutation equation at sites
+$0,1$ in translated indices. The coefficient of the leaf
+mass is an inner product of two vectors sharing a neighbor,
+at least $2/T-T$, so \eqref{eq:pin2} gives the leaf estimate.
+\end{proof}
+
+
+\section{Adding marks to the priced ray}\label{sec:perturb}
+For the upper bound in Theorem~\ref{th:ray}, suppose that $T$
+exceeds the proposed maximum by at least $2\epsilon\delta$,
+with $\epsilon>0$ fixed. Put $s=T-\epsilon\delta$, and choose
+$b\ge v$ with $t_d(b)=s$. Such a $b$ exists by continuity
+and $t_d(b)\ge b$. Testing with the truncated one-leaf
+probability gives $b=O(\delta+\rho^d)=o(1)$.
+A maximizing probability $y$ for $t_d(b)$ has $y_0$ bounded
+below. For $s_*<\sigma$ use Lemma~\ref{lem:slopes} and
+its mass proof. For $s_*=\sigma$, Lemma~\ref{lem:isolated}
+and $T\ge t_d(0)$ imply $\rho^d=O(\delta)$, so $b=O(\delta)$.
+Now use $b y_0\ge s-t_d(0)\ge\epsilon\delta$.
+Rescale $y$ to $y_0=p_0$. These are precisely the hypotheses
+of \cite[Theorem 1.1]{T}. Write
+\[
+ C=(\langle u_i,u_j\rangle)_{i,j\ge0},\quad H=C^{-1},
+ \quad C_*=\Pi X^{-1}\Pi,\quad H_*=C_*^{-1}
+\]
+on the nonnegative column indices. Here $u_i$ are the
+representatives of the right singletons given there and
+$\Pi$ denotes the right projection or compression.
+We will use constants $c_j$ and implicit constants uniform
+along the sequence.
+
+\subsection{A perturbation supported on the right}
+Apply the trial construction of \cite[\S\S3--4]{E} on the
+full line to $\La_+=\La\setminus\{0\}$ with the common lower
+bound $n$ on gaps. Write $Z=B+D_0$ for this trial, and
+$D=\Pi D_0\Pi$, extending it by zero on the full line
+when needed. A single center is allowed, using the same
+truncation radius $m$. For reference, $D_0$ is the sum over
+$k\in\La_+$ of translations of $K$ restricted to
+$|i|,|j|<m$ plus a correction on adjacent off-diagonals,
+with zero diagonal. We record the estimates we use from
+\cite[Lemmas 3.2, 4.1 and Proposition 4.2]{E}. They hold
+with any lower bound on the spacing by the same estimates,
+which use only disjointness and distances at least $2m$.
+Put $\mu=0.66$, $\beta=\rho^2/\eta$, $\omega=0.80$ and
+$q_i(M)=\sum_j|M_{ij}|$.
+\begin{enumerate}
+\item $Z$ is uniformly bounded and positive invertible with
+uniform inverse bound. For any spine or marked row $h$ for
+$\La_+$, $|\langle h,Z^{-1}h\rangle-\sigma|=O(\eta^{2m})$.
+\item With $l$ the distance of $i$ to a chosen center $k$
+in $\La_+$, we have
+\begin{align}
+ q_i(Z-X_k)&\lesssim
+   \begin{cases}
+   \eta^m\beta^{m-l}+\rho^{2m-l},& l\le m,\\
+   \eta^{(2m-l)_+},&l\ge m .
+   \end{cases}\label{eq:zin}
+\end{align}
+\item For $i<m$ only adjacent entries of $D_0$ occur, and
+\begin{equation}\label{eq:adj}
+ q_i(D_0)\lesssim \rho^{2m-i}+\eta^m\mu^{m-i}.
+\end{equation}
+For $i\ge m$ we have $q_i(D_0)\lesssim\eta^{(2m-i)_+}$.
+Indeed sum the adjacent correction bounds from the centers
+at positions at least $2m$ and use the retained squares.
+In particular $\|D-D_0\|=O(\delta)$.
+\item With $z_j=B^{-1}h_j$ we have
+\begin{equation}\label{eq:cancel}
+             |\langle z_j,D_0 z_j\rangle|
+                       \lesssim \eta^{2(2m-j)}\qquad(j\le m)
+\end{equation}
+by preservation of the linear term and the bound on
+$\mathcal F(K)$ in \cite[Lemma 3.2]{E}.
+\end{enumerate}
+Here $A\lesssim B$ means $|A|\le c_j B$ with a fixed
+constant independent of the sequence index, also uniform in
+the marks.
+
+The auxiliary full-line Gram $X^\#=X+D$ is uniformly positive
+invertible. Indeed it differs by $o(1)$ in operator norm from
+the trial of \cite{E} for all centers, including zero. We
+have only undone the truncation and correction at zero,
+of norm $O(\eta^m)$, and made the compression of $D_0$.
+It follows that $H_*+D$ is uniformly positive invertible
+on the right by taking the Schur complement over the left.
+Indeed $H_*$ is the corresponding Schur complement of $X$
+by block inversion, and taking the infimum over the left
+variables preserves the positive lower bound.
+The same conclusion holds for $H+D$ by norm convergence.
+
+\begin{lemma}\label{lem:ideal}
+For every $k\in\La$, uniformly,
+\[
+ \sum_{h\text{ in }Y^k}p^k(h)
+                  \big(\langle h,(X^\#)^{-1}h\rangle-\sigma\big)
+                   =\cA L_k+o(\delta).
+\]
+Here $Y^k$ uses all spine rows and just the singleton at $k$.
+\end{lemma}
+\begin{proof}
+By \cite[Lemma 2.2]{E} the left side is
+\[
+  \sum_{i\in\Z}P_{i-k}
+           \langle (X^\#-X_k)e_i,(X^\#)^{-1}(X^\#-X_k)e_i\rangle ,
+\]
+using the common diagonal $\sigma$. We check the bounds for
+the limiting calculation. For $l=|i-k|\le m$ the column
+norm of $X^\#-X_k$ is at most a constant times
+\[
+            \eta^m\beta^{m-l}+\rho^{2m-l}
+                                   +\eta^{2m-l}.
+\]
+For $k>0$ use \eqref{eq:zin}, the row bound
+$q_i(K)\lesssim\eta^{|i|}$ from \cite{L}, and
+$\|D-D_0\|=O(\delta)$. For $k=0$ use \eqref{eq:adj}.
+The weighted sum of squares in this range is
+$O(\rho^m\eta^{2m}+\rho^{3m})=o(\delta)$, since
+$\beta^2,\eta^2<\rho$. For $l\ge m$ the bound is
+$O(\eta^{(2m-l)_+})$ by the same estimates. Dividing the
+weighted squares by $\delta$ gives a summable majorant
+$O(\rho^{l-n}\eta^{2(n-l)_+})$ in $l-n$.
+
+Translate about any neighbor at distance $n+O(1)$.
+The trial converges strongly there to $X$ on fixed columns,
+so its inverse does too by uniform invertibility. The original
+$X_k$ tends strongly there to $B$. If there is no such neighbor
+on one side, passing to a subsequence where the excess distance
+diverges gives $B$ for both operators at offsets $n+O(1)$ in
+that direction, by the trial bounds and the decay of $K$.
+Dominated convergence on each side gives the stated formula
+as in \cite[Lemma 5.1]{E}.
+\end{proof}
+
+\subsection{Changing the actual vectors}
+Write $U e_i=u_i$ on the right and take
+$M_0=I+U D U^*$ on the factor space of $G_d$, restricted
+to the right index set for $D$. This is uniformly positive
+invertible since $U^*U=C$ and $H+D$ is uniformly positive
+invertible. Multiply every column vector by $M_0^{1/2}$
+and every row vector by $M_0^{-1/2}$. Adjoin new rows with
+vectors $M_0^{-1/2}u_k$ at the remaining marks.
+These vectors realize the entire mask. All column squared
+lengths are unchanged since the diagonal of $D$ vanishes.
+For a right row $h$ (spine $h_j$, $j\ge0$, or singleton
+at any new mark) the excess of squared length over $s$ is
+\[
+                      d(h)=\langle h,(H+D)^{-1}h\rangle-s
+\]
+since $U^*M_0^{-1}U=(H+D)^{-1}$. For a left row $h$ including
+$h_{-1}$ let $d(h)$ be the change in squared length, an
+upper bound for this excess. On any old row of vector $w_h$,
+including every right spine row, the change is
+\begin{equation}\label{eq:change}
+       -\langle y',D y'\rangle+
+                     \langle D y',(H+D)^{-1}D y'\rangle ,
+                        \qquad y'=U^* w_h ,
+\end{equation}
+by the resolvent identity. On the right $y'=C h$ and all
+old right rows have price $s$. Denote the analogous change
+on $Y$ by $d_*(h)$ for the same $D$, with $C_*,H_*$.
+On $Y$ this is exactly $\langle h,(X^\#)^{-1}h\rangle-\sigma$,
+also for left rows, by applying the same transformation to
+the optimal one-leaf factorization. We use this last formula
+as the definition on other full-line rows too.
+
+\begin{lemma}\label{lem:point}
+The cost changes obey
+\begin{align}
+ |d(h)|&\lesssim \delta
+       &&\text{on the left and at the first singleton},\label{eq:small}\\
+ |d(h_j)|&\lesssim \eta^{2m}\omega^{m-j}+
+                                \eta^j\rho^{2m-j}
+       &&(0\le j\le m),\label{eq:near}\\
+ |d(h)|&\lesssim (n+1)\eta^{2m}
+       &&\text{on all right rows}.\label{eq:all}
+\end{align}
+On any fixed rows about zero, $d(h)=d_*(h)+o(\delta)$.
+For left rows receding to infinity, $d(h)=o(\delta)$.
+The same bounds hold for $d_*$ on the corresponding rows.
+\end{lemma}
+\begin{proof}
+On left rows and at the first singleton we have
+$|y'_i|\lesssim\rho^i$ by \cite[Theorem 1.1]{T}.
+The same estimate for the one-leaf graph follows by taking
+limits for fixed left rows. Using \eqref{eq:adj} and the bound
+beyond $m$, we obtain
+\[
+ \sum_i q_i(D)|y'_i|^2\lesssim
+       \sum_{i<m,\ i\ge0}\big(\rho^{2m-i}+\eta^m\mu^{m-i}\big)
+                   \rho^{2i}
+                  +\eta^m\rho^{2m}\lesssim\delta .
+\]
+Here $\rho^2<\mu$ and $\eta\mu<\rho^2$.
+The part beyond any fixed $J$ costs
+$O(\rho^J\delta)+o(\delta)$. Also
+$\|D y'\|^2=o(\delta)$ by first taking a fixed initial block of $y'$, where the column norms are $O_J(\delta)$, then bounding the remaining part with the preceding tail sum and bounded absolute row sums.
+This proves \eqref{eq:small} and the local comparisons by
+\eqref{eq:change}, finite entry convergence and the vanishing
+at distant rows in \cite[Theorem 1.1]{T}. For each fixed
+right spine row the proof is identical with constants
+depending on the row.
+
+
+For $0\le j\le m$ extend $y'=Ch_j$ by zero to the left
+and compare with $z_j=B^{-1}h_j$. By \cite[(2),(16)]{T},
+\begin{align*}
+ |y'_i|+|(z_j)_i|&\lesssim\rho^{|i-j|},\\
+ |y'_i-(z_j)_i|&\lesssim
+ \left(\eta^{\min(i,j)}+\delta(1+|i-j|)\right)\rho^{|i-j|}
+                                                   \quad(i\ge0).
+\end{align*}
+Since $y'$ is supported on the right we can use $D_0$ in
+the linear term of \eqref{eq:change}. For $i<m$ the adjacent
+correction terms in the difference from
+$\langle z_j,D_0z_j\rangle$ are bounded in sum by a constant
+times
+\[
+ \delta\rho^{2j}
+ +\sum_{i=0}^m(\rho^{2m-i}+\eta^m\mu^{m-i})
+                       \eta^{\min(i,j)}\rho^{2|i-j|}
+ \lesssim \eta^j\rho^{2m-j}+\eta^{m+j}\mu^{m-j}.
+\]
+Indeed the negative part costs the first term, and for
+$0\le i\le m$ the term $\delta(1+|i-j|)$ is absorbed.
+Sum the two geometric series on either side of $j$, using
+$\rho^2<\mu$. On indices $i,l\ge m$ use
+\[
+ \rho^{i-j}\rho^{l-j}
+       \big(\eta^j+\delta(2+i+l)\big)
+\]
+times the absolute entry. Summation costs
+$O(\eta^{m+j}\rho^{2(m-j)})$. Here we use the bound
+$\sum_{i\ge m} (1+i)q_i(D_0)\rho^{i-m}\lesssim (m+1)\eta^m$
+from the row sums, using $\rho<\eta$. Also
+\[
+       \|D y'\|\lesssim
+            \sum_{i\ge0}q_i(D)\rho^{|i-j|}
+                             \lesssim\eta^m\rho^{m-j}
+\]
+by \eqref{eq:adj} since $\mu<\rho<\eta$ and $(m+1)\rho^m=O(\eta^m)$.
+Together with \eqref{eq:cancel} this proves \eqref{eq:near}. Indeed the
+three ratios $\eta^2$, $\mu/\eta$ and $\rho^2/\eta$ are below $\omega$.
+
+Finally extend $C$ by the compression of $B^{-1}$ on the
+negative half-line with zero mixed blocks, obtaining $C'$.
+Put $W=C'-B^{-1}$. Then
+\[
+             \|W D\|=\|D W\|\lesssim(n+1)\eta^{2m}.
+\]
+Indeed on positive indices $i\le 2m$ use
+$\|W e_i\|\lesssim \eta^i+\delta$ and
+$\|D e_i\|\lesssim\eta^{2m-i}$. On $i>2m$ the restriction
+of $W$ to these input columns has norm $O(\eta^{2m}+\delta)$
+by \cite[(2),(16)]{T}, summing the column norms of the
+localized error and using the operator bound for
+$B_s^{-1}-B^{-1}$. The omitted mixed block of $B^{-1}$
+has exponentially decreasing columns there.
+For a positive invertible $Q$ write
+\[
+       \mathcal R(Q)=(Q^{-1}+D)^{-1}-Q
+                              =-QD(I+QD)^{-1}Q .
+\]
+At $C'$ and $B^{-1}$ all inverses here are uniformly bounded,
+the latter by $\|D-D_0\|=O(\delta)$ and the bounds on $Z$.
+Subtracting the two expressions, or using
+$D(I+QD)^{-1}=(I+DQ)^{-1}D$, bounds the difference
+in norm by $O(\|WD\|)$. Thus on right spine rows the change
+agrees to this accuracy, plus $O(\delta)$, with the row
+change from $B$ to $Z$. On new singletons at $k>0$ add
+the initial difference $|C_{kk}-(B^{-1})_{kk}|+|s-\sigma|
+=O(\eta^{2m})$. This proves \eqref{eq:all} by the row bound
+for $Z$. All arguments apply at $C_*$ as well by the
+one-leaf estimates or by taking the corresponding limits.
+\end{proof}
+
+\section{Averaging at the later marks}\label{sec:average}
+The pointwise estimate \eqref{eq:all} by itself is larger
+than the required error. Averaging uses the squared projection
+bound of \cite{T}.
+
+\begin{lemma}\label{lem:average}
+For any $k>0$ in $\La$ we have, uniformly,
+\[
+       \sum_{h\text{ right in }Y^k}p^k(h)d(h)
+                   =\cA L_k-(s-\sigma)+o(\delta).
+\]
+\end{lemma}
+\begin{proof}
+Let $Q_k=\Pi X_k\Pi$, $P^k$ the diagonal matrix of
+$P_{i-k}$ on $i\ge0$, and $\Delta H=H-H_*$.
+The compressed weighted row square is
+\[
+    \sum_{h\text{ right in }Y^k} p^k(h)hh^\top
+               =Q_k P^k Q_k + O_1(\delta),
+\]
+where $O_1$ denotes a trace norm bound. In fact the full
+row square is $X_k\diag(P_{i-k})X_k$ by the one-leaf
+absolute value identity. Compression loses only the crossing
+row term and the part from negative columns, of total trace
+$O(\rho^k)$.
+
+For a matrix $V$ on the right put
+$\|V\|_k^2=\sum_{i\ge0}P_{i-k}\|V e_i\|^2$. We claim
+\begin{equation}\label{eq:weighted}
+   \|H_*+D-Q_k\|_k^2=O(\delta),\qquad
+   \|\Delta H\|_k^2=o(\delta),\qquad
+   \Tr(P^k\Delta H)=\tfrac12(s-\sigma)+o(\delta).
+\end{equation}
+First,
+\[
+ \|(H-\Pi B\Pi)e_i\|+\|(H_*-\Pi B\Pi)e_i\|
+                                  \lesssim\eta^i+\delta .
+\]
+For $H$ use $I-C\Pi B\Pi$ on $e_i$ and multiply by $H$.
+The missing negative tail of $Be_i$ is $O(\rho^{2i})$.
+The columns of $C-\Pi B^{-1}\Pi$ have norms
+$O(\eta^i+\delta)$ by \cite{T}, and convolution with the
+entries $O(\rho^{2|j|})$ of $B$ preserves this bound.
+For $H_*$ the same estimate holds without $\delta$.
+The first assertion of \eqref{eq:weighted} follows by
+\eqref{eq:zin} and summation as in Lemma~\ref{lem:ideal},
+using $\sum_{i\ge0}P_{i-k}\eta^{2i}=O(\rho^k)$.
+For the second assertion use also norm convergence $H\to H_*$.
+After division by $\delta$, the $\eta^{2i}$ terms are
+dominated by $O((\eta^2/\rho)^i)$, while the $\delta^2$
+terms sum to $O(\delta)$ after division. For the last
+assertion use \cite[(3)]{T}. The two diagonals differ by
+$s-\sigma-b\mathbf1_{\{i=0\}}$ plus an error tending to zero
+at each fixed site and bounded by $O((1+i)^4\rho^{2i})$.
+Use the same summation, $b=o(1)$, and the column mass of
+$p$, which is $1/2$.
+
+Write $V=H+D$, $V_*=H_*+D$. Then
+\[
+       Q_k V^{-1}Q_k=2Q_k-V+(V-Q_k)V^{-1}(V-Q_k).
+\]
+Subtract the corresponding identity for $V_*$ and take
+the trace against $P^k$. The difference of the quadratic
+terms is $o(\delta)$ by Cauchy--Schwarz in $\|\cdot\|_k$,
+\eqref{eq:weighted}, and $\|V^{-1}-V_*^{-1}\|=o(1)$.
+The compressed row-square error also contributes $o(\delta)$.
+Thus the difference of right squared lengths averaged over
+the rows in $Y^k$ is $-(s-\sigma)/2+o(\delta)$.
+In $d-d_*$ we further subtract $s-\sigma$ against row
+mass $1/2+O(\delta)$. The omitted left rows of the ideal
+calculation cost $O(\delta^2)$ by \eqref{eq:small}.
+Lemma~\ref{lem:ideal} proves the result.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{th:ray}]
+Use the new factorization against the maximizing probability
+$x$ of the full graph. This gives
+\begin{equation}\label{eq:upper}
+                 T-s\le -b x_0+\sum_h x(h)d(h).
+\end{equation}
+For each $k>0$ on the right take its rows within $m$ in
+column indices, including the singleton. For zero take the
+first singleton and spine rows through $m$, with all left
+rows. Break any ties toward the earlier mark. By
+Lemma~\ref{lem:mass} and \eqref{eq:all}, replacement of the
+weights about $k>0$ by $\lambda_k p^k$ costs in total
+\[
+                   O((n+1)^2\chi^m\eta^{2m})=o(\delta)
+\]
+since $\chi\eta^2<\rho^2$. The same bound covers all right
+rows left over and extension of these replacement sums to
+all right rows in their respective one-leaf graphs. Shifting
+a boundary by one row changes only the implicit constant.
+
+The contribution about zero is
+$\lambda_0\cA L_0+o(\delta)$. To verify this, compare to
+$\lambda_0 p$ in Lemma~\ref{lem:ideal}. On fixed rows use
+Lemmas~\ref{lem:mass} and \ref{lem:point}. For the left
+tails use the uniform vanishing after division by $\delta$
+as the distance tends to infinity. For right rows from a
+fixed $J$ through $m$ use \eqref{eq:near} and the attenuation
+bound $O(\chi^j)$ at row $j$. The total cost there is
+\[
+ O\left(\eta^{2m}\sum_{j=0}^m\chi^j\omega^{m-j}
+              +\rho^{2m}\sum_{j\ge J}(\chi\eta/\rho)^j\right).
+\]
+Here $\omega<\chi$ and $\chi\eta<\rho$. The ideal tail beyond
+$m$ costs $O((n+1)\chi^m\eta^{2m})$ by \eqref{eq:all}.
+Let $J\to\infty$ after the scaled limit.
+
+Since $L_0=\rho^{k_2}+O(\delta^2)$ and $\sum_k\lambda_k$
+is bounded, Lemma~\ref{lem:average} now gives
+\[
+  T-s\le (v-b)x_0+
+    \sum_{k>0,\ k\in\La}\lambda_k\big(\cA L_k-(s-\sigma)\big)
+                                     +o(\delta)\le o(\delta).
+\]
+This contradicts $T-s=\epsilon\delta$. The one-mark case
+is immediate, and the exhaustion in Section~\ref{sec:lower}
+completes the proof.
+\end{proof}
+
+
+\section{Which graphs can contribute?}\label{sec:graphs}
+\begin{lemma}\label{lem:graphs}
+Every $t\in\N_2'$ with $\sigma<t<1.275$ is the norm of
+a marked double ray or a marked ray with the optional fork
+at the start. All marks and fork centers are on the column
+side. The ray can be written in the column indexing of
+Section~2, allowing infinitely many marks.
+\end{lemma}
+\begin{proof}
+Choose finite connected reduced masks with row bound two
+and distinct norms tending to $t$. This is possible by
+finite restriction, taking a component of maximum norm
+and removing twins and zeros. The reduced degree bound
+below $\sqrt2$ \cite[Appendix A]{B} implies diameters
+tending to infinity. The shape proof of
+\cite[\S\S2--3]{M} preceding the spacing restrictions
+uses only the four finite exclusions there. All have norm
+at least $1.275170$. Thus these large graphs are paths with
+marks and optional forks, or cycles with marks. On a cycle
+remove a spine vertex at a cost $o(1)$ in the trace test.
+Indeed for a maximizing probability one can find a vertex
+with the sum of its mass and its neighboring masses $O(1/L)$
+on a cycle of length $L$, by bounded degree. Drop any
+isolated leaf. Keep the resulting path for localization.
+
+We justify the existence of a single pointed limit giving
+the norm. On a path use integer layers increasing along the
+spine, placing leaves in the following layer and the two
+fork arms in layers along their respective extensions.
+All edges join consecutive layers, with bounded layer sizes.
+On any restriction the best window of $l$ consecutive layers
+has norm at least $\cos(\pi/(l+1))$ times the restriction
+norm \cite[Proposition 3.2]{U}. Indeed use the
+normalized positive sine vector of length $l$ as the weights
+of the vector families in the orthogonal sum of window
+factorizations. Each vertex gets total squared weight one
+and each edge gets the stated cosine.
+Start above the full length with a power of two, and choose
+successive best windows inside the previous restriction down
+to a fixed length $2^j$, then on down to length four.
+Any final retained vertex can serve as a root. For each
+$j\ge2$ the corresponding restriction at length $2^j$ lies
+in a ball of radius $2^j+10$ about this vertex in the original
+graph and has norm at least the path norm times
+$\prod_{i\ge j}\cos(\pi/(2^i+1))$.
+This product tends to one as $j\to\infty$.
+A pointed subsequential limit of the original graphs is
+infinite, connected and reduced by locality and bounded
+degrees. Its norm is $t$ by the ball estimates and finite
+restriction. Its shape follows from the same finite exclusions,
+or directly by taking limits on the spines.
+
+A vertex of degree three must be a column. If an initial
+vertex is a row it is a terminal singleton and can be
+written as a mark on the following column. Reduction precludes
+duplication. This yields the asserted indexing.
+\end{proof}
+
+\section{Counting the possible limits}\label{sec:count}
+For clarity we include the elementary scale selection
+used for the one-ended part of the proof. This is where
+allowing a set of exceptional scales is useful.
+
+\begin{lemma}\label{lem:count}
+Consider countably many sequences $a_e(d)$, $d\ge1$, with
+$|a_e(d)|\le C_e\exp(-c_e d)$, $c_e>0$. From any set of
+positive integers of positive upper natural density one
+can select $N\to\infty$ on which, for every fixed $e$
+and integer $j\ge1$, the lists
+\[
+             \{d:1/j\le |a_e(d)|/\rho^N\le j\}
+\]
+have bounded lengths, with the bound allowed to depend on
+$e,j$. They can all be made of eventually constant length
+on a further subsequence.
+\end{lemma}
+\begin{proof}
+Each length has bounded averages on the intervals $1\le N\le L$.
+Indeed a contributing $d$ is $O_{e,j}(L+1)$ and each $d$
+contributes at most $1+2\log(j)/|\log\rho|$ times.
+Index all pairs by $i\ge1$, and write $B_i$ for upper bounds
+on their averages, increased to at least one.
+The sum of the lengths weighted by $2^{-i}/B_i$ has averages
+at most one. On infinitely many members of the given set the
+sum is bounded by a common constant, by the positive upper
+density. Select these and then diagonalize over the integer
+lengths.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:scale}]
+Apply Lemma~\ref{lem:count} with $e$ ranging over all fixed
+ends of Section~2 with $s_*\le\sigma$ and
+$a_e(d)=t_d(0)-\sigma$, using Lemma~\ref{lem:isolated}.
+One may omit the finitely many initial $d$ on which the
+new mark is inside the fixed decoration. Order each list
+by increasing $d$. For each eventually present entry $d(N)$
+select further so that all the following limits exist:
+\begin{equation}\label{eq:list}
+ \lim_N
+    \frac{t_{d(N)}\big(\cA\rho^{N+b}/p_0\big)-\sigma}{\rho^N},
+                   \qquad b\in\Z\cup\{\infty\},
+             \qquad \rho^\infty=0 .
+\end{equation}
+For fixed $e,j,b$ these terms are bounded by the Lipschitz
+estimate. There are only countably many choices, so this
+is one more diagonal extraction.
+
+Let $x$ be a positive finite limit along a subsequence, given
+by $t_N\in\N_2'$ with $(t_N-\sigma)/\rho^N\to x$.
+Use Lemma~\ref{lem:graphs}. In the double-ray case
+\cite[Corollary 7.1]{E} places $x$ in the countable set
+\begin{equation}\label{eq:double}
+       \{\cA(\rho^a+\rho^b):a,b\in\Z\cup\{\infty\}\}.
+\end{equation}
+For rays, root at the initial column. By local convergence
+on a subsequence their limiting end with its continuation has
+norm at most $\sigma$. It has only finitely many marks
+by \cite[Theorem 1.2]{S}. Thus we have one fixed end,
+followed by a first new mark at column distance $d\to\infty$
+from the start and then possibly further marks. Indeed the
+fixed marks eventually all occur, and without further marks
+the norm could not exceed $\sigma$. Translate the first new
+mark to zero.
+
+Apply Theorem~\ref{th:ray}. The limits from the second
+entry of the maximum lie in \eqref{eq:double}, since the
+gaps are at least $N-O(1)$ and terms after the first
+neighbor in each direction cost $o(\rho^N)$. An unattained
+supremum can be approximated to this same accuracy.
+In the first entry we may suppose $k_2-N$ is constant or
+tends to infinity, including absence of that mark.
+If $|t_d(0)-\sigma|/\rho^N$ tends to infinity, then the
+signed excess tends to minus infinity after normalization,
+since $t_d(0)\le t_N$. A bonus $O(\rho^N)$ cannot bring it
+into consideration. If the ratio tends to zero,
+Lemma~\ref{lem:slopes} gives a limit in \eqref{eq:double}
+with at most one nonzero summand. Otherwise pass to a fixed
+band $[1/j,j]$ on a subsequence and then to a fixed list
+position. The limit is one of \eqref{eq:list} by the Lipschitz
+bound. This accounts for all positive finite limits. Adjoining
+zero gives the theorem.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Suppose the averages for $u=\rho$ do not tend to zero.
+On a set of positive upper natural density of scales the
+fractions are then bounded below by a positive constant.
+The same holds for $\N_2'$ since the difference consists of
+countably many isolated points. Select the sequence from
+Theorem~\ref{th:scale}. The set of subsequential limits in
+$[0,1]$ of the rescaled derived sets intersected with
+$[0,1]$ is compact and countable. The sets are eventually
+contained in any open neighborhood of it by compactness.
+Taking neighborhoods of arbitrarily small measure gives
+a contradiction.
+
+For $h>0$ put $f(h)=|\N_2\cap[\sigma,\sigma+h]|/h$.
+Throughout $[\rho^{N+1},\rho^N]$ we have
+$f(h)\le f(\rho^N)/\rho$. Thus
+\[
+    \lim_{a\downarrow0}\frac1{|\log a|}
+                        \int_a^1 f(h)\,\frac{dh}{h}=0 ,
+\]
+and sampling at $u^N$ gives the same zero average since
+each such geometric annulus contains boundedly many samples.
+Also the usual right logarithmic density vanishes, since
+\[
+ \int_a^1 {\bf1}_{\N_2}(\sigma+h)\frac{dh}{h}
+                = f(1)-f(a)+\int_a^1 f(h)\frac{dh}{h}.
+\]
+
+Finally, to obtain gaps in $\N_2'$ choose a scale
+sequence from Theorem~\ref{th:scale}. A closed interval
+of positive length in $(1/2,1)$ misses the compact countable
+limit set, hence eventually misses the rescaled derived
+sets. On this closed interval there are eventually only finitely
+many rescaled points of $\N_2$ at each scale by compactness.
+This also gives open gaps in $\N_2$, without asserting a
+uniform relative length for these latter gaps.
+\end{proof}
+
+\begin{thebibliography}{U}
+\bibitem{A} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/accumulation.pdf}{Two more edges and the second accumulation point of Schur idempotent norms}.
+\bibitem{B} Etz--Gray, \href{https://doi.org/10.5281/zenodo.25303561}{Row degree and the set of norms of idempotent Schur multipliers}.
+\bibitem{C} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/comb.tex}{The first perfect point of the Schur idempotent norm spectrum}.
+\bibitem{D} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/rays.tex}{The first twenty-four accumulation points of the Schur idempotent norm spectrum}.
+\bibitem{E} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/even.tex}{The leading interaction of sparse leaves at the first perfect Schur norm}.
+\bibitem{F} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/reflection.tex}{A local variational formula for Schur norms on trees and a sharp spacing theorem for pendant vertices}.
+\bibitem{G} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/geometric.tex}{The polar factor of a geometric path and a decay equation for Schur multipliers}.
+\bibitem{H} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/decorated.tex}{A Schur norm half-line from decorated paths in high-girth graphs}.
+\bibitem{L} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/localization.tex}{Localization of an optimal Gram at the first perfect Schur norm}.
+\bibitem{M} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/growth.tex}{Counting reduced Schur idempotents by diameter at the first perfect point}.
+\bibitem{O} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/onset.tex}{Intervals of Schur idempotent norms start at the first perfect point}.
+\bibitem{P} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/ratios.tex}{An exact decay equation for the optimizing weights at the first perfect Schur norm}.
+\bibitem{R} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/rates.tex}{Sharp rates of accumulation on both sides of the first perfect Schur norm}.
+\bibitem{S} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/spacing.tex}{Logarithmic accumulation at the first perfect point of the Schur idempotent norm spectrum}.
+\bibitem{T} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/tail.tex}{Optimal factorizations on a ray with one distinguished column}.
+\bibitem{U} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/tripod.tex}{The tripod threshold for Schur idempotent norms}.
+\end{thebibliography}
+\end{document}

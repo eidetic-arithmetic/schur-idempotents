@@ -1,0 +1,13 @@
+# Schur idempotent norms: research drafts
+
+**Work in progress.** These notes are separate from [Paper I](../README.md#paper-i--row-degree-and-the-set-of-norms-of-schur-idempotent-multipliers). The new mathematical claims have not been independently reviewed or formalized in Lean. The numerical checker tests the Bridge inequalities given the formulas; it does not verify the analytic proof.
+
+| Draft | Files |
+| --- | --- |
+| A Schur norm interval across the square root of two and one-sided accumulation | [PDF](bridge.pdf) · [TeX](bridge.tex) · [numerical checker](bridge.py) |
+| Two more edges and the second accumulation point | [PDF](accumulation.pdf) · [TeX](accumulation.tex) |
+| The second derivative of the Schur norm spectrum | [PDF](kernel.pdf) · [TeX](kernel.tex) |
+| Fifteen sequences just below the first Schur interval | [PDF](fifteen.pdf) · [TeX](fifteen.tex) |
+| Fifteen sequences below each late accumulation point | [PDF](recur.pdf) · [TeX](recur.tex) |
+
+Cited companion notes are included as draft LaTeX sources, along with the [incidence interval guide](incidence-intervals.md). Some citations refer to earlier work outside this collection. Paper I’s citable version remains unchanged. To rebuild a selected PDF, run `latexmk -pdf -halt-on-error NAME.tex` in this directory. The Bridge checker uses Python 3 and NumPy.

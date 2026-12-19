@@ -1,0 +1,271 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Ball}{\mathsf B}
+\title{Connected interpolation for Schur idempotent norms}
+\date{Research draft. Not independently reviewed or Lean-verified.}
+\begin{document}
+\begin{abstract}
+We realize every $x\ge1.37786$ by a connected, locally finite,
+one-ended mask with the least possible row bound $\lceil x^2\rceil$.
+Every finite restriction has strictly smaller norm, and every cofinite
+restriction has norm $x$. The girth may be prescribed from below.
+The proof turns a gap between ball norms and whole-graph norms into
+connected interpolation, even when the degrees grow.
+\end{abstract}
+\maketitle
+
+\section{A connected half-line}
+Write $s(G)$ for the operator norm of Schur multiplication by a
+zero--one matrix on operators between complex $\ell^2$ spaces.
+We identify the matrix with its bipartite graph $G$, and restrictions
+with induced subgraphs. A locally finite connected graph is one-ended
+if removing any finite vertex set leaves exactly one infinite component.
+
+\begin{theorem}\label{th:half}
+Let $x\ge1.37786$ or $1.31399\le x\le1.31432$.
+For any $g\ge1$ there is a countable, locally finite, connected,
+one-ended mask $G$ of girth at least $g$ with
+\[
+ s(G)=x,\qquad \max\deg_{\rm row}(G)=\lceil x^2\rceil .
+\]
+Every finite restriction has norm strictly below $x$.
+Every cofinite restriction has norm $x$. Columns have uniformly
+bounded degree if $x^2$ is not an integer. On $[1.31399,1.31432]$
+we can take column degree at most three, and on $[1.37786,1.407]$
+at most $52$.
+\end{theorem}
+The row bound is optimal since a row with at most $k$ ones has
+Euclidean norm at most $\sqrt k$, giving a factorization against the
+column coordinate vectors. The mask is a sum of $\lceil x^2\rceil$
+blocky masks by assigning different colors to the ones in each row.
+The conclusion includes the limiting values $\sqrt k$.
+
+For $R\in\mathbb N$ set
+\[
+ B_R(H)=\sup_v s(H[\Ball_R(v)]),
+\]
+where $\Ball_R(v)$ is the closed ball in graph distance.
+Let $\tau$ be the norm of three infinite rays with a common endpoint.
+We use $\tau<1.291$ from \cite[Theorem 1.1]{T}.
+
+\begin{theorem}[Connected interpolation]\label{th:general}
+Fix finite $x>\tau$, integer $g\ge1$ and degree bounds
+$2\le k\le\infty$ for rows and $3\le l\le\infty$ for columns.
+Suppose there are numbers $u_i<h_i<x$, $h_i\to x$, such that
+for each $i$ and every $R$ there is a finite graph $H$ of girth
+at least $g$ satisfying these degree bounds and
+\[
+ B_R(H)\le u_i<h_i<s(H).
+\]
+Then $x$ is attained with the stated bounds, girth, connectivity
+and finite and cofinite restriction properties of
+Theorem~\ref{th:half}. Moreover, there is a factorization with
+every individual squared vector length strictly below $x$.
+\end{theorem}
+
+In particular if arbitrarily large radii admit a ball bound $U$ and
+a whole-graph lower bound $L>U$, this applies on
+$(\max\{\tau,U\},L]$. No bound on the sizes of balls is required.
+Section~\ref{sec:proof} constructs the graph from a ray and finite
+graphs attached by long paths. We first prepare the attachments.
+
+\section{Opening a finite graph}
+
+We use the Hilbert space factorization formula for the Schur norm
+\cite[\S2]{G}. Cost at most $t$ means that row and column vectors
+of squared lengths at most $t$ have the prescribed cross inner
+products. The norm equals the least such cost, also for countable
+masks by finite restrictions and compactness of Gram matrices.
+
+\begin{lemma}\label{lem:glue}
+Suppose all edges join consecutive integer layers. Assign an angle
+$0\le\theta_j\le\pi/2$ to each layer, differing by at most
+$\alpha<\pi/2$ across neighboring layers. Suppose the restrictions
+to the supports of cosine and sine each have norm at most $t$.
+Then the graph has norm at most $t+2t(1-\cos\alpha)$.
+\end{lemma}
+\begin{proof}
+Take the orthogonal sum of the two factorizations multiplied at
+each vertex by its cosine and sine, using zero outside the supports.
+The squared lengths are at most $t$. The entry on an edge between
+layers $j,j+1$ is $\cos(\theta_j-\theta_{j+1})$, and nonedges are
+still zero. Split the correction into edges with the row one layer
+before or one layer after the column. Each part is a disjoint sum
+of scalar multiples of restrictions between two successive layers.
+Each such restriction lies in one of the two supports since
+$\alpha<\pi/2$, giving cost at most $t(1-\cos\alpha)$ per part.
+\end{proof}
+
+\begin{lemma}\label{lem:port}
+Fix $u<h<x$, $\eta>0$. Suppose that for every $R$ there is a finite graph
+$H$ with $B_R(H)\le u$ and $s(H)>h$.
+For every sufficiently large integer $m$ there is a finite connected
+restriction $K$ of such an $H$, with a vertex $w$, such that
+\[
+ h-\eta<s(K)\le h,
+ \qquad s(K\text{ with a path of length }m\text{ added at }w)
+       \le (h+x)/2 .
+\]
+The extra edge at $w$ uses a degree available in $H$.
+The appended path may use new vertices.
+\end{lemma}
+\begin{proof}
+Choose $m\ge2$ so large that $2h(1-\cos(\pi/(2m)))\le(x-h)/2$.
+Take a graph as in the hypothesis for $R$ sufficiently large in
+terms of $m,h,\eta$. Choose an inclusion-minimal restriction $J$
+of norm above $h$. It is connected by the maximum rule for
+components, and its diameter exceeds $R$, since otherwise it fits
+inside an $R$-ball. Its norm is at most $h+1$ by deleting one vertex
+and adding back its incident star.
+
+There is a probability $p$ on $J$ such that for every vertex set $W$,
+\begin{equation}\label{eq:loss}
+ s(J-W)\ge s(J)-2s(J)\sqrt{p(W)}.
+\end{equation}
+In fact take a contraction achieving the Schur norm and a left
+and right pair of unit singular vectors for its masked output.
+Put half the squared masses on each side. Zeroing the coordinates
+in $W$ changes the tested value by at most $s(J)$ times the sum
+of the two deleted Euclidean norms, at most $2s(J)\sqrt{p(W)}$.
+The surviving vectors and compressed contraction test $J-W$.
+
+A long geodesic supplies arbitrarily many disjoint balls of radius
+$2m$ when $R$ is large. Take one with center $v$ and mass so small
+that the loss in \eqref{eq:loss} is below $\eta$. Choose a component
+$K_0$ of $J-\Ball_{2m}(v)$ with largest norm. A shortest path from
+$v$ to $K_0$ passes through a vertex $w$ at distance $2m$ just before
+entering $K_0$. Set $K=J[K_0\cup\{w\}]$. It is proper in $J$ and
+has the desired norm by minimality and the deletion estimate.
+
+The next $m$ steps from $w$ back toward $v$ form an induced path
+without any edges to $K_0$, by their distances from $v$. Thus $K$
+with its added path embeds as a restriction of $J$. On this graph
+use distance layers from $w$ on $K$ and negative layers $-1,\ldots,-m$
+on the added path. Use angle
+$\theta_z=(\pi/2)\min(1,d(w,z)/m)$ on $K$, zero on the added path.
+The cosine support lies in an $m$-ball about $w$, so has cost at
+most $u$. The sine support lies in $K$. All two-layer restrictions
+have cost at most $h$ since each lies in one support or the other.
+Lemma~\ref{lem:glue} gives the claim.
+\end{proof}
+
+\section{The common ray}\label{sec:proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:general}]
+Fix $n\ge2$ large enough that
+\[
+ t_0=\tau\sec(\pi/(n+1))<x.
+\]
+Take a ray with distinct marked column vertices $b_i$, spaced more
+than $n$ edges apart. The ray with any one finite path hanging from
+each mark has norm at most $t_0$. In fact, layer the ray by distance
+from its endpoint, continuing with increasing layer numbers on each
+hanging path. Each component in a window of $n$ consecutive layers
+embeds in the infinite tripod. For the window bound, take all
+translates of the sine weights
+$\sqrt{2/(n+1)}\sin(\pi j/(n+1))$ for $1\le j\le n$, zero elsewhere.
+In the orthogonal sum of window factorizations multiply each vector by
+the weight of its layer. The squared weights sum to one, and adjacent
+layers have inner product $\cos(\pi/(n+1))$ between their weight
+vectors. Rescale to prove the bound \cite[Prop.~3.2]{T}.
+
+For each $i$ use Lemma~\ref{lem:port} with $h_i,u_i,\eta=1/i$ and
+an integer $m_i\ge4$ so large that
+\[
+ 2\left(1-\cos\frac{\pi}{2(m_i-1)}\right)
+  < x-\max\{t_0,(h_i+x)/2\}.
+\]
+Join the resulting vertex $w_i$ in $K_i$ to $b_i$ by a path of length
+$d_i=m_i$ or $m_i-1$, choosing the parity to preserve the sides.
+This respects both degree bounds. The new edges are bridges.
+All attachments are finite, so the graph is locally finite and
+one-ended. Each $K_i$ is an induced subgraph, so the norm after any
+finite deletion is at least $x$.
+
+The ray with the paths stopping one step before each $w_i$ has
+cost at most $t_0$. Each $K_i$ with its path stopping one step before
+$b_i$ has cost at most $(h_i+x)/2$. Take these factorizations in
+orthogonal summands. At distance $j$ along path $i$ from $b_i$,
+multiply the ray vector by $\cos(\pi j/(2d_i))$ and the $K_i$ vector
+by $\sin(\pi j/(2d_i))$, using zero for missing vectors. Elsewhere
+keep the original vectors. All entries are correct except along the
+joining paths, where a correction $1-\cos(\pi/(2d_i))$ is needed
+on each edge. Use one new orthogonal coordinate per such edge,
+putting the square root of the correction at both ends. At most two
+corrections occur at any vertex, so the displayed strict inequality
+puts every squared length strictly below $x$. The whole norm is at
+most $x$ and each finite restriction has strictly smaller norm.
+\end{proof}
+
+\begin{cor}\label{cor:tripods}
+Every $(\tau,\tau+\eps)$ contains a closed interval of positive length
+with all the conclusions of Theorem~\ref{th:half} and column bound three.
+\end{cor}
+\begin{proof}
+Use \cite[\S7]{T}. The finite masks there have row bound two, column
+bound three, arbitrarily large girth and whole norms converging to
+$b_k>u_k\ge\tau$, with $b_k\to\tau$. Every fixed-radius ball
+eventually lifts to the tree of norm $u_k$. Apply
+Theorem~\ref{th:general} on $(u_k,b_k]$.
+\end{proof}
+
+\section{The explicit ranges}
+\begin{proof}[Proof of Theorem~\ref{th:half}]
+We detail the endpoints since closing a set of norms by taking disjoint
+unions would lose connectivity. Each family below supplies graphs of
+arbitrarily high girth with a ball bound $U$ at every fixed radius
+for all sufficiently large girths and a whole-graph lower bound $L$.
+Indeed each ball then embeds as an induced subtree in the corresponding
+covering tree. Hence we may use $(U,L]$. We may also reach a common
+limit $x$ of such intervals from below by choosing $h_i$ in their
+interiors with $h_i<x$ tending to $x$, and $u_i$ the corresponding
+ball bounds.
+
+\begin{itemize}
+\item The incidence bounds in \cite{I} give
+$U\le1.313981$, $L\ge1.314328$ in degrees $(2,3)$ and overlapping
+intervals from $U\le1.377854$ up to $L\ge1.407061$ in degrees
+$(2,52)$. These are the certified roundings in the output of
+\texttt{check.py}.
+\item Section 6.2 of \cite{EG} gives $U_{26}<1.407$ and
+$U_{a+1}<\Lambda_a$ for $a\ge26$, tending to $\sqrt2$.
+Transpose to take row bound two. Use the common limit argument
+for $\sqrt2$ itself.
+\item With row bound three the five families of \cite[\S2]{B}
+cover $[1.414,1.471]$, strictly overlapping at each transition.
+In particular they contain $(\sqrt2,1.471]$. Then the pairs
+$(3,3),(3,4),(3,6)$ of \cite[\S6.1]{EG} cover $(1.4645,1.634]$.
+\item For row bounds $k=3,4$ and $k\ge5$ the same section of
+\cite{EG} gives respectively $U=1.619,1.722,2$ and lower bounds
+approaching $\sqrt k$ as the column bound grows. This reaches
+$\sqrt k$ by the common limit argument. For $k\ge4$ we only need
+$x>\sqrt{k-1}$.
+\end{itemize}
+For each nonintegral $x^2$ a single pair of degree bounds works.
+The girth of incidence masks tends to infinity with that of the
+original graphs, and the private columns in \cite{B} add no cycles.
+Thus every application meets the girth condition.
+\end{proof}
+
+\begin{thebibliography}{EG}
+\bibitem{EG} N. Etz and J. Gray, \emph{Row degree and the set of norms
+of idempotent Schur multipliers}, version 1.0,
+\href{https://doi.org/10.5281/zenodo.25303561}{doi:10.5281/zenodo.25303561}.
+\bibitem{G} J. Gray, \emph{Strict separation of idempotent multiplier norms},
+\href{https://github.com/Jason1649/Math/tree/main/papers/07-Fourier-Norm-Spectra/Separation-of-Idempotent-Norms}{Fourier norm spectra manuscripts}.
+\bibitem{I} \emph{Explicit intervals from incidence masks of biregular
+graphs}, \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/incidence-intervals.md}{proof and checker in this directory}.
+\bibitem{B} \emph{A Schur norm interval across the square root of two and one-sided accumulation},
+\href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/bridge.pdf}{research note in this directory}.
+\bibitem{T} \emph{The tripod threshold for Schur idempotent norms},
+\href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/tripod.tex}{research note in this directory}.
+\end{thebibliography}
+\end{document}

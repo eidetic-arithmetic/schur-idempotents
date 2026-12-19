@@ -1,0 +1,529 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in,top=0.95in,bottom=0.95in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\e}{\varepsilon}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\Jx}{\mathcal J}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\dd}{\,d}
+\title[Analyticity of the Schur interaction]{Analyticity and strict curvature of the Schur interaction\\
+at all positive mass ratios}
+\date{Research draft. Not independently reviewed or Lean-verified.}
+\begin{document}
+\begin{abstract}
+The limiting interaction of two sparsely spaced leaves at
+odd distance is real analytic on the positive quadrant.
+Its negative Hessian is comparable in both directions to
+that of the geometric mean. We prove local holomorphic
+convergence of the value functions obtained by prescribing
+the central masses of a two-cell period. The dimensions
+diverge and the spectral gap tends to zero. Cutting at the
+two middle edges and estimating a complex determinant
+separates the small scale of the interaction from the
+order-one variation of the masses in the two cells.
+\end{abstract}
+\maketitle
+
+\section{Curvature away from the axes}
+For the double ray with a leaf attached at each site of
+$S\subseteq\Z$, write $f(S)$ for the Schur multiplier norm
+of its biadjacency matrix on operators between complex
+coordinate Hilbert spaces. Let $\sigma=f(\{0\})$ and
+$T_q=f(q\Z)$. Take
+\[
+ q=2n+1,\quad \eta=n\bmod2,\quad
+ 0.8888315309\le r\le0.8888315316,\quad \rho=r^2,\quad \e=r^n
+\]
+with the decay parameter $r$ of \cite{A,O}.
+The functions $\Jx_\eta$ of \cite[Theorem 1.1]{O} describe
+the leading interaction at odd spacings. In a finite string
+of marks with gaps $q+2g_i$, $g_i\ge0$ integral, one has
+\[
+  f(S)-\sigma=\e\sup_{\substack{a_i\ge0\\ \sum a_i=1}}
+               \sum_i\Jx_\eta(a_i,\rho^{g_i}a_{i+1})+o(\e)
+\]
+uniformly. These functions are symmetric, homogeneous of
+degree one and concave. Write $J_\eta=\Jx_\eta(1,1)>0$.
+By \cite{S,J} their gradients are locally Lipschitz and the
+second derivative in the transverse direction exists and
+is strictly negative at $(1,1)$.
+
+\begin{theorem}\label{th:analytic}
+For each $\eta$, $\Jx_\eta$ is real analytic on $(0,\infty)^2$.
+At every $a,b>0$ and for every $(v,w)\in\R^2$,
+\begin{equation}\label{eq:curv}
+     -D^2\Jx_\eta(a,b)[(v,w),(v,w)]
+                 \asymp \sqrt{ab}\,(v/a-w/b)^2
+\end{equation}
+with absolute constants. In particular
+\begin{equation}\label{eq:loss}
+     J_\eta(a+b)/2-\Jx_\eta(a,b)\asymp(\sqrt a-\sqrt b)^2
+                                               \quad (a,b\ge0).
+\end{equation}
+\end{theorem}
+
+Thus the periodic function of the log ratio in the sparse
+interaction is analytic, with exponentially decreasing Fourier
+coefficients. We do not determine here whether it is constant.
+The key estimate for the proof, Lemma~\ref{lem:cut}, applies to
+arbitrary Hermitian matrices.
+
+\subsection{The two-cell problem}
+Use the comb of spacing $q$, with one cell consisting of
+$q$ spine sites centered at a mark and the leaf $*$. Let $p$
+be its stationary probability per cell as in \cite{P,U},
+repeated periodically. With $D_v=\diag(v)$ set
+\[
+                H=D_{\sqrt p} A D_{\sqrt p}
+\]
+for symmetric adjacency $A$. Use the unnormalized trace
+$\tr_2$ per two cells, equivalently the integral of the
+finite matrix trace over Fourier angle with normalized
+measure. For two-periodic site data $w\ge0$ define
+\begin{equation}\label{eq:L}
+ L(w)= T_q\sum_i^{(2)} p_i w_i-
+                           \tr_2|D_{\sqrt w} H D_{\sqrt w}| ,
+\end{equation}
+where the sum takes two cells. This loss is nonnegative
+and convex, vanishing with zero derivative at the constant
+one. The two centers are denoted by $c_0,c_1$ and the
+two cells by $I_0,I_1$. For $z=(z_0,z_1)>0$ prescribe
+$w_{c_j}=z_j$. Write
+\begin{equation}\label{eq:M}
+                  M_q(z)=\e^{-1}\inf_{w_{c_j}=z_j}L(w).
+\end{equation}
+
+\begin{theorem}\label{th:value}
+On every compact subset of $(0,\infty)^2$ the functions
+$M_q$ for all sufficiently large $q$ have uniformly bounded
+holomorphic extensions to a common complex neighborhood.
+For fixed parity of $n$ they converge locally there, after
+shrinking the neighborhood if needed, to the extension of
+\begin{equation}\label{eq:limit}
+                   J_\eta(z_0+z_1)-2\Jx_\eta(z_0,z_1).
+\end{equation}
+Their Hessians in a real direction $h$ satisfy
+\[
+         D^2M_q(z)[h,h]\asymp
+                              (h_0/z_0-h_1/z_1)^2
+\]
+uniformly on that compact set. In particular every order
+of real differentiation commutes with the limit.
+\end{theorem}
+We prove the statements for a compact box $[a,b]^2$ with
+$0<a<b$, allowing constants below to depend on that box.
+
+\section{Bounds under prescribed central masses}
+Put $B=|H|$, $J=\sgn H$. Recall from \cite[Theorem 1.2]{U}
+the quadratic form
+\[
+ \Q(v)=\tfrac12\min_{Y=Y^*}
+       \tr_2 B\,(Y+[J,D_v])^*(Y+[J,D_v])
+        \asymp\sum_{i\sim k}^{(2)}\sqrt{p_i p_k}\,(v_i-v_k)^2
+\]
+with real two-periodic $Y$, counting unoriented edges.
+For nonzero $w\ge0$,
+\begin{equation}\label{eq:quad}
+         \frac{\Q(w)}{4\max_i w_i}\ \le L(w)\le\
+                               \frac{\Q(w)}{4\min_i w_i}
+\end{equation}
+with the upper estimate used for positive $w$. Also
+$p_i\asymp r^{|i-c_j|}$ on the spine in $I_j$ and
+$p_*\asymp1$ by \cite[Lemma 3.1]{U}. We use the norm
+\begin{equation}\label{eq:norm}
+       \|\xi\|_\e^2=\e^{-1}\sum_i^{(2)}p_i|\xi_i|^2 .
+\end{equation}
+It controls $\|\xi\|_\infty$ with an absolute constant.
+Write $\bar z$ for $z_j$ extended constantly on each $I_j$.
+
+\begin{lemma}\label{lem:bounds}
+Uniformly on the box, $M_q(z)$ is bounded, the minimum is
+attained, and each minimizing $w$ satisfies
+\begin{equation}\label{eq:bounds}
+             w_i\asymp1,\qquad \|w-\bar z\|_\e\le C
+\end{equation}
+for sufficiently large $n$.
+\end{lemma}
+\begin{proof}
+Testing $\bar z$ costs $O(\e)$ in \eqref{eq:L} by
+\eqref{eq:quad}, since the two edges between cells have
+weight $\sqrt{p_i p_k}=O(\e)$. Any competing field doing
+as well has $\Q(w)\le C\e\max_i w_i$. Cauchy--Schwarz
+on paths and the geometric bound on $p$ give
+$\max|w_i-z_j|\le C\sqrt{\max w_i}$ for sites in cell
+$j$, since the reciprocal edge weights have sum $O(1/\e)$.
+This gives compactness and a uniform upper bound.
+The norm estimate in \eqref{eq:bounds} now follows by
+\cite[Lemma 4.1]{U}.
+
+To get a lower bound up to the midpoint, use a supporting
+linear function $g\cdot z$ of the convex homogeneous
+minimum $\e M_q(z)$, exact at the prescribed $z$. Applying
+the upper bound on a slightly larger box gives $|g|\le C\e$.
+Define site prices
+\[
+          t_{c_j}=T_q-g_j/p_{c_j},\qquad t_i=T_q
+                                             \quad\text{elsewhere}.
+\]
+All prices are $\sigma+O(\e)$, and for arbitrary nonnegative
+two-periodic masses $x$,
+\begin{equation}\label{eq:price}
+      \tr_2|D_{\sqrt x} A D_{\sqrt x}|
+                       \le\sum_i^{(2)}t_i x_i
+\end{equation}
+with equality at $x=pw$ for a minimizer. The inequality
+at zero center masses follows by continuity. By the period
+formula \cite[Lemma 4.1]{F}, the mask scaled by
+$1/\sqrt{t_i t_k}$ on entries $ik$ has Schur norm one.
+Hence the original mask has factorization vectors of
+squared norms at most $t_i$, padded to equality.
+
+We give the adjacent mass bound for these prices. Delete
+one spine site $v$ and all its translates by $2q$.
+If $M=\sum_{u\sim v}x_u$, the trace cost per period is
+at most $2\sqrt{x_v M}$, by the trace norm of a weighted
+star. In each surviving component project the vector at a
+neighbor $u$ of a deleted site off the vector at a different
+neighbor of that site. This preserves all entries in
+the component, since the different neighbor is outside it
+and has no edges to it. All deleted sites have the same
+color, so all the projections change vectors on only one
+side of the bipartition.
+The two vectors at any such pair of neighbors have inner
+product at least $2/t_*-t_*$ with $t_*=\max t_i<\sqrt2$,
+by resolving along the common vertex. Thus the projection
+saves at least a fixed positive amount of squared length
+at each neighbor, counted once for large $q$. Testing the
+factorizations on the surviving finite components gives
+\[
+                c M\le 2\sqrt{x_v M}
+\]
+for a fixed $c>0$, by equality in \eqref{eq:price}. These
+trace comparisons per period can also be made on long
+finite strings and divided by the number of periods, since
+the end costs are bounded at fixed $q$.
+
+Thus successive spine masses are comparable. The norm estimate
+already yields $|w_i-z_j|\le C\sqrt{\e/p_i}$ in cell $j$.
+It bounds $w_i$ below on the leaf and up to a fixed number of
+sites from the ends of the cell. The adjacent mass bounds
+and comparability of neighboring $p_i$ finish the proof.
+\end{proof}
+
+
+\section{The Hessian at the constrained optimum}
+For positive $w$ from Lemma~\ref{lem:bounds} put
+$x=pw$, $H_x=D_{\sqrt x} A D_{\sqrt x}$,
+$B_x=|H_x|$, $J_x=\sgn H_x$. Because $H_x$ is invertible
+and \eqref{eq:price} is exact, differentiation gives
+$(B_x)_{ii}=t_i x_i$. The within-color Gram
+$G_x=D_{1/\sqrt x}B_x D_{1/\sqrt x}$ satisfies
+$G_x\pm A\succeq0$ and has diagonal $t$. Denote the
+analogue of $\Q$ formed using $B_x,J_x$ by $\Q_x$.
+
+\begin{lemma}\label{lem:hess}
+For the minimizers in Lemma~\ref{lem:bounds} the Hessian
+of the loss satisfies
+\begin{equation}\label{eq:second}
+ D^2 L(w)[y,y]=\tfrac12\Q_x(y/w)
+      \asymp \sum_{i\sim k}^{(2)}\sqrt{p_i p_k}
+                           (y_i/w_i-y_k/w_k)^2 .
+\end{equation}
+In particular for $y$ vanishing at the two centers,
+$D^2 L(w)[y,y]\ge c\e\|y\|_\e^2$.
+\end{lemma}
+\begin{proof}
+Subtract the supporting linear function to get the loss at
+prices $t$. The relative comparison \cite[Theorem 1.2,
+Eq.~(3)]{U} for $H_x$ gives the first equality by applying
+it to $1+s y/w$ and sending $s$ to zero. Indeed the proof
+of that comparison uses $\tr_2(B_x D_{1+s y/w})$ for
+the linear term and permits unequal diagonal prices.
+
+Here are details of uniformity for the difference bounds
+under the changed masses. As in \cite[Lemma 3.2]{U}, the
+formula for $H_x^{-1}=D_{1/\sqrt x}A^{-1}D_{1/\sqrt x}$
+and the integral at an edge give
+\[
+         (B_x^{-1})_{ii}\le C/\sqrt{p_i\e},
+                       \qquad (J_x)_{ik}\ge c\quad(i\sim k)
+\]
+since $x_i\asymp p_i$. With $R$ the minimizing sum of a
+symmetric matrix and $[J_x,D_v]$ in $\Q_x(v)$, the row
+inequality $|R_{ik}|^2\le\|e_i^\top R B_x^{1/2}\|^2
+(B_x^{-1})_{kk}$ and the skew part give
+\begin{equation}\label{eq:coarse}
+           \sum_{i\sim k}^{(2)}\sqrt{p_i\e}(v_i-v_k)^2
+                                                   \le C\Q_x(v).
+\end{equation}
+Also $M=A D_{xv}G_x-G_x D_{xv}A$ satisfies
+\[
+             \sum_{i\sim k}^{(2)} |M_{ik}|^2/p_i\le C\Q_x(v).
+\]
+Indeed $M=D_{1/\sqrt x}B_x(R-R^*)B_xD_{1/\sqrt x}/2$.
+Use the bounded operator $D_{1/x}B_x=D_{1/x}H_x J_x$
+on the left and $(B_x)_{kk}\le C p_k$ on the right
+as in \cite[Eq.~(9)]{U}.
+
+The arm estimate now gives
+\begin{equation}\label{eq:variance}
+        \sum_j\sum_{i\in I_j}p_i(v_i-v_{c_j})^2
+                                                 \le C\Q_x(v).
+\end{equation}
+We spell out why the proof of \cite[Lemma 4.1]{U} applies.
+On a bare arm use local indices from the center and put
+$u_i=x_i(v_i-v_0)$ up to distance $n$, zero thereafter.
+For $1\le i\le n-2$ the residual at the pair $i,i+1$
+is, up to sign,
+\[
+     (G_x)_{i-1,i+1}u_{i-1}-T_q u_i+T_q u_{i+1}
+                                 -(G_x)_{i,i+2}u_{i+2}.
+\]
+The changed price is only at the center, so the two
+diagonal prices in this expression remain $T_q$.
+On restriction to the one-leaf comb $G_x$ gives a
+factorization at cost $\sigma+O(\e)$, hence
+\cite[Eq.~(5)]{A} gives the same coefficient errors
+$O(r^{(n-i)/2})$ as in \cite[Eq.~(11)]{U}.
+Apply the one-arm inverse bound \cite[Eq.~(10)]{U},
+absorbing those errors up to $n-L$ for fixed large $L$.
+The last $L+2$ terms contribute at most
+$C_L\e\max_i|v_i-v_0|^2$, controlled by \eqref{eq:coarse}
+and the reciprocal weight sum. This proves \eqref{eq:variance}
+on the spine. For the leaf use $M_{0,1}$ after subtracting
+$v_0$, since $(G_x)_{*,1}\ge 2/t_*-t_*$.
+
+Together \eqref{eq:variance} and \eqref{eq:coarse}
+give the required lower bound on edges within a cell
+and between cells, respectively. The upper bound uses
+zero symmetric part in $\Q_x$ and expansion as in
+\cite[Section 4]{U}. The last assertion follows from
+\eqref{eq:variance} at $v=y/w$.
+\end{proof}
+
+In particular the real minimizing $w$ is unique. Otherwise
+the line between two minimizers would have zero second
+derivative in a nonzero direction vanishing at the centers.
+
+\section{Complex estimates at a cut}
+For a finite Hermitian $N$ and positive real $w$ let
+$E_N(w)=\Tr|D_{\sqrt w} N D_{\sqrt w}|$.
+Write $m_i=(|N|)_{ii}$. We use the following two bounds
+with constants depending only on $a_0,b_0>0$ in the
+conditions $\Re w_i\ge a_0$, $|w_i|\le b_0$.
+
+\begin{lemma}\label{lem:cut}
+$E_N$ extends holomorphically to $\Re w_i>0$. If a Hermitian
+$N_0$ is block diagonal and $N-N_0$ has zero diagonal blocks,
+rank at most $k$ and norm at most $\delta$, then
+\begin{equation}\label{eq:cut}
+                 |E_N(w)-E_{N_0}(w)|\le C k\delta.
+\end{equation}
+For any complex vector $y$,
+\begin{equation}\label{eq:hess}
+              |D^2 E_N(w)[y,y]|\le C\sum_i m_i |y_i|^2.
+\end{equation}
+Neither assertion requires invertibility.
+\end{lemma}
+\begin{proof}
+Use
+\[
+ E_N(w)=\frac1\pi\int_0^\infty
+        \sum_\pm \log\det(I\pm\mathrm i N D_w/t)\dd t ,
+\]
+with the logarithms tending to zero at infinity. At positive
+real $w$ this follows by diagonalization. For complex $w$
+in the stated region, $R=(I\pm\mathrm i N D_w/t)^{-1}$
+has uniformly bounded norm, by factoring out $D_w$ on
+the right and using $\Re D_w^{-1}\ge(a_0/b_0^2)I$.
+The logarithms are holomorphic on the product of half-planes.
+The sum is $O_N(t^{-2})$ at infinity and
+$O_N(1+|\log t|)$ at zero, locally uniformly. For the latter
+bound use the inverse estimate for the real part of the
+logarithm and follow the matrices from zero to $N$ on a
+straight line for the argument. Each factor $1+s\lambda$
+in the determinant, $0\le s\le1$, changes its continuous
+argument by at most $\pi$.
+
+For \eqref{eq:cut} consider each log determinant difference
+with the same sign. It is the log determinant of $I+P$ with
+\[
+                 P=(\pm\mathrm i/t)(N-N_0)D_w R_0 ,
+\]
+using the inverse $R_0$ for $N_0$. The matrix $P$ has rank at most $k$
+and norm at most $C\delta/t$, with
+$\Tr P=0$ by the block assumption. The inverse of $I+P$
+has the same type of bound for its perturbation of identity
+by reversing $N,N_0$. Along the segment from $N_0$ to $N$
+we again avoid zero determinants by the inverse estimate,
+so the log difference is bounded by
+$k(\pi+\log(1+C\delta/t))$. For $t\ge2C\delta$ the
+vanishing trace and the logarithmic series improve this
+to $C'k\delta^2/t^2$. Integration gives \eqref{eq:cut}.
+
+For \eqref{eq:hess} the absolute value of the second derivative
+under the integral for one sign is bounded by
+$\|R(\mathrm i N/t)D_y\|_{\HS}^2$. Write
+$R_1=(I\pm\mathrm i N/t)^{-1}$. The norm of $R R_1^{-1}$
+is bounded since $R(\pm\mathrm i N/t)=(I-R)D_w^{-1}$.
+It therefore suffices to integrate
+\[
+         C\|R_1(\mathrm i N/t)D_y\|_{\HS}^2
+          = C\sum_i |y_i|^2
+             \left(\frac{N^2}{t^2 I+N^2}\right)_{ii}.
+\]
+This gives the asserted bound and justifies differentiation.
+\end{proof}
+
+
+\begin{prop}\label{prop:scale}
+Use coordinates $w=\bar z+\xi$ with $\xi$ zero at both
+centers, in the complex norm $|z|+\|\xi\|_\e$. At any
+minimizer over the real box the function
+\[
+                      F_q(z,\xi)=L(\bar z+\xi)/\e
+\]
+has a holomorphic extension bounded by a common constant
+on a ball of common positive radius.
+\end{prop}
+\begin{proof}
+On a sufficiently small ball the components of $w$ and $z$
+have real parts bounded below by a positive constant and
+absolute values bounded above. Also $\|\xi\|_\e\le C$.
+This follows from Lemma~\ref{lem:bounds} and the sup norm
+estimate following \eqref{eq:norm}.
+
+At any Fourier angle in the two-cell formula take $N$ to
+be the symbol of $H$ and $N_0$ to be its block diagonal
+part on the two cells. Their difference has rank at most
+four and norm $O(\e)$ since the two middle edges have this
+size. The integrated tangent of $E_N$ at the constant one
+is the linear term of \eqref{eq:L}, by stationarity.
+By \eqref{eq:cut} replacing $E_N$ by $E_{N_0}$ changes
+the value by $O(\e)$. It also changes the tangent evaluated
+at $w$ by $O(\e)$, by the same estimate and Cauchy's
+inequality along the complex line $1+s(w-1)$ for small $s$.
+These bounds are uniform in the Fourier angle.
+
+On each diagonal block the tangent at the constant one
+is also the tangent at the constant $z_j$, by homogeneity
+at positive real constants and holomorphic extension.
+The error from this tangent at $w$ has absolute value at
+most
+\[
+           C\sum_i (|N_0|)_{ii}|\xi_i|^2
+                         \le C'\sum_i p_i|\xi_i|^2=O(\e)
+\]
+by \eqref{eq:hess} along the segment from $\bar z$.
+Here $(|N_0|)_{ii}\le\|N_0 e_i\|\le C p_i$ by bounded
+degree and comparable adjacent masses. Integrate and divide
+by $\e$ to prove the claim.
+\end{proof}
+
+\section{Minimization and passage to the limit}
+\begin{proof}[Proof of Theorem~\ref{th:value}]
+In orthonormal real coordinates for $\|\cdot\|_\e$ on the
+space of $\xi$, take the holomorphic gradient of $F_q$
+in those coordinates. Denote it by $G$. At a real minimizing
+pair $(z_*,\xi_*)$ we have $G=0$ and the inverse of
+$H_*=D_\xi G$ there has norm bounded by a common constant
+by Lemma~\ref{lem:hess}. The derivatives of $F_q$ through
+order three have uniform operator norm bounds on a smaller
+ball by Proposition~\ref{prop:scale}. Indeed the complex
+Cauchy estimates can be applied along unit directions and
+polarized with constants depending only on the order.
+
+Thus $\xi\mapsto \xi-H_*^{-1}G(z,\xi)$ is a contraction
+with factor at most $1/2$ in a sufficiently small ball
+about $\xi_*$, uniformly for $z$ close enough to $z_*$.
+By reducing the latter radius it maps this ball into
+itself, since $D_z G$ is uniformly bounded. The iteration
+gives a holomorphic solution on a common radius. At real
+$z$ it remains real and gives a positive field, hence
+the global minimum by convexity. We may work in a slightly
+larger original box so all these real neighborhoods are
+covered. Substitution into $F_q$ gives the asserted uniform
+boundedness and holomorphic extension, with agreement on
+overlaps by uniqueness from the real slice.
+
+Differentiating at the minimizing field gives
+\[
+       D^2 M_q(z)[h,h]=\min_{y_{c_j}=h_j}\e^{-1}D^2L(w)[y,y].
+\]
+Indeed the derivative of the minimizing field satisfies
+the linear stationarity equations for that minimum, and
+the second derivative of the field has zero center values
+so contributes nothing. By Lemma~\ref{lem:hess} this is
+comparable to the minimum weighted sum of squared
+differences of $y/w$ divided by $\e$. Its boundary values
+are $h_j/z_j$. Cauchy--Schwarz along a gap gives the
+lower bound, and extending $h_j/z_j$ constantly over the
+respective cells gives the upper bound.
+
+Finally the real limit \eqref{eq:limit} follows by the
+two-cell argument \cite[Lemma 4.3]{J}. We specify the
+hypotheses for applying that proof at arbitrary positive
+$z_0,z_1$. The masses $x_i=p_i w_i$ are comparable to the
+single-leaf profile on each cell, with center amplitudes
+$\mu z_j$, $\mu=p_0/p_0^\circ\to1$. The squared error
+weighted by the reciprocal single-leaf masses is $O(\e)$
+per cell by \eqref{eq:bounds} and \cite[Lemma 3.1]{U}.
+Thus one can replace the cores of any fixed number of
+cells at the cost in \cite[Lemma 3.1]{O}. The proof of
+\cite[Lemma 4.3]{J} then gives limiting gain
+$2\Jx_\eta(z_0,z_1)$ in units of $\e$ per two cells above
+$\sigma$ times mass, with the reverse bound by gluing
+near-optimal joins of these same amplitudes. The total
+mass tends to $z_0+z_1$. Since $(T_q-\sigma)/\e\to J_\eta$,
+this gives \eqref{eq:limit}.
+
+Locally bounded holomorphic functions have convergent
+subsequences on smaller balls, by Cauchy estimates and
+compactness in the two parameter variables. The real limit
+determines the extension uniquely, so the whole sequence
+at this parity converges there, with all derivatives.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:analytic}]
+Theorem~\ref{th:value} gives analyticity and strict transverse
+curvature, and proves \eqref{eq:curv} on compact boxes. Both
+sides of \eqref{eq:curv} are unchanged by applying the linear
+map $(a,b)\mapsto(\rho a,b/\rho)$ to the base point and
+direction together, by \cite[Theorem 1.1]{O}. Under a common
+dilation of both point and direction both sides scale by the
+same factor. These operations put any positive base point
+in a single fixed compact box, proving the global comparison.
+
+The right side is four times the negative Hessian of
+$\sqrt{ab}$ in that direction. Integrate the bounds along
+the segment from the equal pair with entries $(a+b)/2$
+to $(a,b)$. Both first variations vanish there by symmetry.
+This proves \eqref{eq:loss}, including the boundary by
+continuity. Finally $\Jx_\eta(e^s,e^{-s})$ is analytic
+and periodic on the real line, hence extends to a common
+strip by compactness of a period. A contour shift there
+gives the assertion on Fourier coefficients.
+\end{proof}
+
+\begin{thebibliography}{T}
+\bibitem{A} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/arms.tex}{Relative estimates at every leaf of a sparsely marked double ray}.
+\bibitem{F} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/reflection.tex}{A local variational formula for Schur norms on trees and a sharp spacing theorem for pendant vertices}.
+\bibitem{J} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/joint.tex}{The curvature of the interaction of two leaves and a joint limit for Schur idempotent norms}.
+\bibitem{O} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/odd.tex}{A nearest-neighbor formula for Schur norms at sparse odd spacings}.
+\bibitem{P} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/periodic-loss.tex}{The sharp loss at a periodic Schur norm and the longest run of equally spaced leaves}.
+\bibitem{S} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/smooth.tex}{A spectral gap for two adjacent odd spacings and regularity of the Schur interaction}.
+\bibitem{U} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/uniform-loss.tex}{Uniform bounds on the loss from a periodic Schur norm as both the run and the spacing grow}.
+\end{thebibliography}
+\end{document}

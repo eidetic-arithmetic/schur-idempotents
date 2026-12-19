@@ -1,0 +1,487 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathcal N}
+\newcommand{\B}{\mathcal B}
+\newcommand{\C}{\mathcal C}
+\title[Decorated paths in high-girth graphs]{A Schur norm half-line from decorated paths\\ in high-girth graphs}
+\date{Research draft. Not independently reviewed or Lean-verified.}
+\begin{document}
+\begin{abstract}
+Every real $x\ge1.290464$ occurs as the norm of an idempotent
+Schur multiplier. From $1.309539$ on the minimum maximum row
+degree is $\lceil x^2\rceil$.
+For the interval from $1.327974$ to $1.37786$ the column bound
+ten suffices. We give an interpolation test for arbitrary
+biregular graphs with each edge replaced by a fixed path and
+finite rooted trees attached at prescribed positions. An
+oriented tree calculation gives the local bound. The global
+bound uses two copies of the path interior and a single
+squared singular value. The logarithm of an affine determinant
+gives a quadrature bound of either parity.
+\end{abstract}
+\maketitle
+
+\section{The interval}
+Write $s(M)$ for the Schur multiplier norm of a zero--one mask
+on operators between complex coordinate Hilbert spaces. We
+identify masks with their bipartite graphs. Write $\N_{u,v}$
+for the set of such norms when there are at most $u$ ones
+in any row and $v$ in any column. Countable masks suffice.
+
+\begin{theorem}\label{th:interval}
+                $[1.327974,1.37786]\subset\N_{2,10}$.
+\end{theorem}
+\begin{cor}\label{cor:half}
+Every $x\ge1.327974$ occurs and the smallest possible maximum
+row degree is $\lceil x^2\rceil$.
+\end{cor}
+\begin{proof}
+Use Theorem~\ref{th:interval} up to $1.37786$, then
+\cite[Corollary 1.2]{B}. The lower bound follows by factoring
+each row against coordinate vectors, giving $s(M)\le\sqrt u$
+at row degree $u$.
+\end{proof}
+
+The stronger bounds in the abstract use the further
+intervals in Theorem~\ref{th:more}.
+
+\subsection{General construction}
+Choose integers $2\le a\le b$, $b\ge3$, $k\ge1$, and finite
+rooted trees $C_0,\ldots,C_k$, allowing singletons. Take a
+finite simple $(a,b)$-biregular bipartite graph with parts
+$A,B$, edge set $E$ of size $m$, and large girth. Replace
+each edge by a path of length $k$ from its $A$ endpoint to
+its $B$ endpoint. At each vertex of position $j$ on this
+backbone attach $C_j$ by identifying its root with that vertex,
+using only one copy at each original vertex. Call the resulting
+bipartite graph $X$. The bipartition is position plus distance
+from the corresponding root, modulo two. Let $\widetilde X$
+be the same substitution on the infinite biregular tree.
+
+We give two tests:
+\begin{itemize}
+\item Section~\ref{sec:tree} gives $s(\widetilde X)\le U$.
+\item Sections~\ref{sec:block} and \ref{sec:quad} give $s(X)\ge L$
+for all sufficiently large girths.
+\end{itemize}
+
+\begin{theorem}\label{th:test}
+Whenever $U<L$, the full closed interval $[U,L]$ belongs
+to $\N_{u,v}$ for the maximum degrees of the two parts of $X$,
+in either order.
+\end{theorem}
+\begin{proof}
+Use the existence of finite simple biregular graphs of
+arbitrarily large girth and the stable-class interpolation
+argument of Etz--Gray \cite[\S\S4--5]{E}. In detail, a
+missing interior norm would give a gap $(s,t)$ strictly
+inside $(U,L)$ by closedness of the degree-bounded class.
+Any finite $X$ as above with norm at least $L$ would have
+a restriction of norm at least $t$ on at most
+$t^2/(t^2-s^2)$ rows and as many columns. With the girth
+large enough this restriction is a forest. Each component
+embeds as an induced subgraph of $\widetilde X$, by lifting
+along the tree from an arbitrary vertex. Indeed $\widetilde X$
+covers each component of $X$, and no extra edge can arise
+inside a lifted connected tree. This contradicts the upper
+bound and the maximum rule for disjoint components.
+Closedness includes the endpoints.
+\end{proof}
+
+\section{The local upper bound}\label{sec:tree}
+Orient the infinite backbone toward a fixed end and write
+$p(v)$ for the parent of a backbone vertex $v$. A type
+$t$ modulo $h=2k$ increases by one on moving from parent
+to child. Original vertices in $A,B$ have types $0,k$
+respectively. Thus the trees carried on a downward ray
+repeat in the order
+\[
+         D_0,\ldots,D_{h-1}=C_0,C_1,\ldots,C_k,C_{k-1},
+                                                \ldots,C_1
+\]
+with the last descending list empty if $k=1$. Each child
+of a type $t$ vertex starts the same sequence. Put
+\[
+ d_0=(a-1)^{-1},\quad d_k=(b-1)^{-1},\quad
+ d_t=1\quad(t\notin\{0,k\}).
+\]
+These are the reciprocals of the numbers of children.
+
+A role consists of a type and a vertex of its carried tree.
+Choose a positive multiple $n$ of $h$ and set
+$e=((a-1)(b-1))^{-n/h}$. For $t=0,k$ with $d_t<1$ form a
+weighted bipartite graph $H^t$ on levels $i=0,\ldots,n$.
+Level $i<n$ carries $D_{t+i+1}$, while level $n$ has just
+its root. Join successive roots. Give each edge in level
+$i$ and the edge to the following root the common weight
+\[
+                     \gamma_i^t=\prod_{j=1}^i d_{t+j}.
+\]
+Use any Hilbert factorization of the rectangular matrix of
+$H^t$, labeling each vertex by its factor vector $u^t_{i,l}$,
+where $l$ is its vertex in the carried tree. Root labels are
+used at level $n$.
+
+For a role $(v,l)$ let $b(v,l)$ be the degree within $D_v$,
+plus two if it is a root. For a root the additional two count parent and
+child directions, independently of the number of children.
+Put $b_*=\max_{v,l}b(v,l)$.
+
+\begin{lemma}\label{lem:tree}
+A valid local bound is
+\begin{equation}\label{eq:tree}
+ U=e b_*+\max_{v,l}
+   \sum_{\substack{t,i:\ d_t<1,\ t+i+1\equiv v\ (h)\\
+                            l\text{ present at level }i}}
+                    (1-d_t)\|u^t_{i,l}\|^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For an orthonormal basis indexed by the backbone let
+\[
+    z_x=e_x-d_t\sum_{p y=p x}e_y,\qquad
+                          t=\operatorname{type}(p x).
+\]
+Then $\|z_x\|^2=1-d_t$ and
+\[
+       [x=y]=\langle z_x,z_y\rangle+d_t[p x=p y].
+\]
+The formula remains valid when the parent types differ.
+Along an ancestor chain the vectors $z$ are orthogonal.
+For the vertex with label $l$ at backbone site $x$ take
+the sum over $i=0,\ldots,n$ of
+\[
+               u^t_{i,l}\otimes z_{p^i x},\qquad
+                        t=\operatorname{type}(p^{i+1} x),
+\]
+omitting absent labels and terms with $d_t=1$. Use orthogonal
+spaces for distinct $t$. This gives exactly the squared
+lengths in the sum of \eqref{eq:tree}.
+
+An edge within a carried tree uses the equality indicator
+$[x=y]$ of the two sites. An edge between roots uses
+$[x=p y]+[p x=y]$. Expand each equality by the centering
+identity $n$ times. For the first indicator the term at
+depth $i$ compares $p^i x$ with $p^i y$. For the second
+it compares $p^i x$ with $p^{i+1}y$, and for the third use
+the reverse order. When the centered inner product can be
+nonzero, the common parent has type $t$. The preceding
+$i$ factors, read back along the chain from that parent,
+have product $\gamma_i^t$. These are precisely the entries
+prescribed in $H^t$. All other products between opposite
+sides have zero coefficient by the same factorization.
+
+Each remaining term is $e$ times an equality of ancestors
+at depths $n,n$ or $n,n+1$ in one of the orders. For each
+carried-tree edge and type use a separate copy of the
+ancestor basis with vectors scaled by $\sqrt e$ at its
+two labels. For the two directions between roots use the
+same construction, in separate spaces by directed type
+pair, at the indicated unequal depths. Since $n$ is a
+multiple of $h$, these give all remainders exactly.
+Each vertex uses at most $b_*$ such vectors. Hilbert
+factorization gives \eqref{eq:tree}.
+\end{proof}
+
+\section{The global bound from small blocks}\label{sec:block}
+Choose nonnegative role weights $w_{jl}$ for the vertices
+of $C_0,\ldots,C_k$ with total one. At a copy of a vertex
+in $C_j$ use mass $m^{-1}w_{jl}$, multiplied by $a$ for
+$j=0$ and by $b$ for $j=k$. The total mass on $X$ is one.
+Write $H$ for symmetric adjacency weighted on both sides
+by the square roots of these masses, and multiplied by $m$.
+Trace duality gives $s(X)\ge m^{-1}\Tr|H|$ \cite{F}.
+
+In the following blocks an edge of coefficient $c$ between
+roles $p,q$ means the actual entry $c\sqrt{w_p w_q}$
+in both directions. Let an interior be the chain of
+$C_1,\ldots,C_{k-1}$ with successive roots joined and
+all coefficients one. Use three block types:
+\begin{enumerate}
+\item $H_*$ consists of an interior, empty for $k=1$.
+\item $H_A$ consists of $C_0$ with internal coefficients
+$a$, and an interior with its first root joined to that of
+$C_0$ by coefficient $a$ if present.
+\item $H(x)$ uses $C_0,C_k$ with internal coefficients $a,b$
+respectively, and two separate interiors. Join the first
+interior to $C_0$ as above. Join their last roots to $C_k$
+by coefficients $b\sqrt x,b\sqrt{1-x}$ respectively.
+If $k=1$, simply join the two endpoint roots by $ab\sqrt x$.
+\end{enumerate}
+
+Let $M$ be the base biadjacency matrix with rows in $A$.
+Use the uniform probability $\mu$ on the eigenvalues
+with multiplicity of $M^\top M/(ab)$ on $B$. They lie in
+$[0,1]$. Write $g(x)=\Tr|H(x)|$.
+
+\begin{lemma}\label{lem:block}
+The exact weighted trace is
+\begin{equation}\label{eq:block}
+ \frac{\Tr|H|}{m}
+  =\Big(1-\frac1a-\frac1b\Big)\Tr|H_*|
+   +\Big(\frac1a-\frac1b\Big)\Tr|H_A|
+   +\frac1b\int g(x)\,d\mu(x).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The two isometries from the endpoint spaces into
+$\ell^2(E)$ repeat the value at each endpoint on its
+incident edges, divided by $\sqrt a$ or $\sqrt b$.
+Their cross product is $M/\sqrt{ab}$. Choose singular
+bases so that each image of a $B$ basis vector has inner
+product $\sqrt x$ with its paired $A$ image and zero
+with the others. Since $m\ge |A|+|B|$, in an orthonormal
+basis of edge space these pairs can be written
+\[
+             e_i,\qquad \sqrt x\,e_i+\sqrt{1-x}\,e'_i.
+\]
+For $x=1$ choose an unused orthogonal coordinate $e'_i$.
+There are also $|A|-|B|$ unpaired $A$ coordinates and
+$m-|A|-|B|$ remaining coordinates.
+
+Use the endpoint bases on each label at the endpoints
+and the edge basis on each interior label. All within-label
+space identities, including the links between interior
+levels, stay diagonal in these bases. The first link has
+coefficient $a$ on the $A$ isometry, one factor $\sqrt a$
+from the masses and one from repetition. Similarly the
+last uses $b$ on the $B$ isometry. This gives the blocks
+above. For $k=1$ the endpoint matrix is directly
+$\sqrt{ab}\,M$ times the root weight factor. Counting
+blocks gives \eqref{eq:block}.
+\end{proof}
+
+
+\section{A lower quadrature rule}\label{sec:quad}
+Choose $N\ge2$. If the base girth exceeds $4N$, the moments
+$\mu_i=\int x^i\,d\mu$ for $0\le i\le 2N$ equal the numbers
+of closed walks of length $2i$ at a vertex of type $B$ on
+the biregular tree divided by $(ab)^i$. Indeed all walks
+returning in these lengths lift to closed walks. One can
+compute the counts by recording just the distance from the
+starting point. At positive distance there is one step inward
+and degree minus one choices outward.
+
+Let $h$ be the monic orthogonal polynomial of degree $N-2$
+for $x(1-x)\,d\mu(x)$, constructed by Gram--Schmidt from the
+moments. Assume the construction is nonsingular and $h$ has
+$N-2$ distinct roots in $(0,1)$. Put
+$p(x)=x(x-1)h(x)$, and use its $N$ roots as nodes. Let
+\[
+       w_c=\int\frac{p(x)}{(x-c)p'(c)}\,d\mu(x)
+\]
+for each node $c$.
+
+\begin{lemma}\label{lem:lower}
+The weights are nonnegative of sum one, and
+\begin{equation}\label{eq:quad}
+                   \int g(x)\,d\mu(x)\ge\sum_c w_c g(c).
+\end{equation}
+Thus replacing the integral in \eqref{eq:block} by the
+right side gives a valid $L$.
+\end{lemma}
+\begin{proof}
+The quadrature formula is exact through degree $2N-3$.
+Divide by $p$ and use orthogonality on the quotient and
+Lagrange interpolation on the remainder. For $N=2$ only
+the latter is needed. To see positivity, for the endpoint
+zero use $(1-x)h(x)^2$ and for one use $xh(x)^2$.
+For each interior node $c$ use
+$x(1-x)(h(x)/(x-c))^2$. Each test is nonnegative, vanishes
+at all other nodes and has positive value at its own node.
+Exactness on one gives the sum.
+
+For $t>0$ consider the determinant
+\[
+                   Z_t(x)=\det(I+\mathrm i H(x)/t).
+\]
+The support of the block is a forest. Hence this determinant
+is the sum over matchings of products of squared entries
+divided by $t^2$ per edge, including the empty matching.
+Since the two variable edges share the same root, at most
+one appears in each matching. Thus $Z_t(x)$ is affine in
+$x$ and at least one throughout the interval. The same
+holds for $k=1$ with just one variable edge.
+
+The derivative of order $2N-2$ of $\log Z_t(x)$ is
+nonpositive, irrespective of the sign of the affine slope.
+Interpolate $\log Z_t$ at all nodes, also matching first
+derivatives at the interior nodes. The error of this
+polynomial of degree at most $2N-3$ has the sign of the
+derivative times $x(x-1)h(x)^2$ by repeated Rolle, so
+the polynomial is a minorant. Integrate it against $\mu$
+and use exactness to obtain the quadrature lower bound
+for $\log Z_t$. Finally
+\[
+                     g(x)=\frac2\pi\int_0^\infty
+                                         \log Z_t(x)\,dt
+\]
+by pairing eigenvalues of the bipartite symmetric matrix.
+This proves \eqref{eq:quad}.
+\end{proof}
+
+\section{The certificates}\label{sec:cert}
+\begin{proof}[Proof of Theorem~\ref{th:interval}]
+Use \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/decorated.json}{\texttt{decorated.json}}
+with the verifier
+\href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/decorated.py}{\texttt{decorated.py}}.
+The list contains 64 records in descending order of
+intervals. A record gives $a,b$, the list of $C_j$, the
+centering depth $n$, the quadrature order $N$, the local
+trial weights and the whole-graph weights. A tree is coded
+by the parents of vertices $1,2,\ldots$ with root zero.
+The weight orders are the tree lists in order of type
+and then vertex label, using the period of length $2k$
+for the local test and positions $0$ through $k$ for the
+global test. The length of the latter list of trees gives
+$k+1$.
+
+Here are the verification details. Only candidate generation
+uses floating point. For \eqref{eq:tree} take the weighted
+singular value decomposition on $H^t$ with the square roots
+of trial weights on the two sides. Split the singular
+values equally between factors by taking square roots,
+undo the row weightings, and round to multiples of $10^{-10}$.
+Test their squared lengths and dot products by integer
+arithmetic. Correct each entry error $d$ by its own
+orthogonal coordinate, adding $|d|$ to both squared lengths
+using factors $\sqrt{|d|}$ and
+$\operatorname{sgn}(d)\sqrt{|d|}$. The verifier rounds
+each positive target down in units of $10^{-20}$ and
+allows one more such unit of error. It uses the resulting
+upper costs in \eqref{eq:tree}.
+
+For the global bound the integer weights are divided by
+their sum. Compute the orthogonal polynomial exactly,
+using numerical roots only to suggest separating points.
+Check sign changes and bisect over rationals to intervals
+of length at most $10^{-30}$, verifying all $N$ nodes.
+For $p(x)=\sum p_i x^i$ the numerator in $w_c$ is
+\[
+         \int p(x)/(x-c)\,d\mu(x)
+            =\sum_{j=0}^{N-1} c^j\sum_{i=j+1}^N
+                                           p_i\mu_{i-j-1}.
+\]
+For each polynomial in the ratio, evaluate at the left
+end of the enclosure and allow an error of its width
+times the sum of the absolute derivative coefficients.
+Use a lower bound on the absolute numerator and an upper
+bound on the absolute denominator. This is legitimate by
+nonnegativity of the weights.
+
+For each block with rectangular part $Q$ use the lower
+bound $2\langle Q,V\rangle$ on its absolute trace for any
+real rectangular contraction $V$. Round a candidate polar
+factor to an integer matrix $Z$ at scale $10^{10}$.
+Use $V=Z/b'$ with $b'$ an integer strictly above the
+square root of the largest absolute row sum of the smaller
+of $Z^\top Z,ZZ^\top$. Enclose each entry of $Q$ over the
+node interval by integer square roots with outward rounding
+in units of $10^{-16}$. Use the lower end of each signed
+product in the trace test, replacing any negative final
+bound by zero. These bounds and the lower weights are used
+in \eqref{eq:block}.
+
+Writing $U_i,L_i$ for the resulting upper and lower
+certificates in file order and $U_0=1.37786$, the exact
+tests give
+\[
+       U_i<U_{i-1}<L_i\quad(1\le i\le64),\qquad
+                          U_{64}<1.327974 .
+\]
+Every case has the two degree bounds $2,10$ up to
+transposition. For example the first uses degrees $2,10$
+and paths of length two with no additional trees. The last
+uses degrees $2,4$ and paths of length four with a further
+two-edge path at each original degree-four vertex.
+Apply Theorem~\ref{th:test} to each interval.
+\end{proof}
+
+\begin{cor}\label{cor:one}
+For every $x\ge1.327974$ and every $g\ge1$ there is a
+locally finite connected one-ended realization of girth at
+least $g$ with maximum row degree $\lceil x^2\rceil$.
+Every cofinite restriction has norm $x$ and every finite
+restriction has strictly smaller norm. Up to $1.37786$
+one can take maximum column degree at most ten.
+\end{cor}
+\begin{proof}
+Above $1.37786$ this is \cite[Theorem 1.1]{C}. In the new
+range the overlap tests give $U_i<x<L_i$ for some $i$.
+For every fixed radius, all balls of $X$ are trees for
+sufficiently large base girth, so their norms are at most
+$U_i$. Use \cite[Theorem 1.2]{C}, which applies since the
+tripod threshold is below $1.291$.
+\end{proof}
+
+\section{Further chains}\label{sec:more}
+\begin{theorem}\label{th:more}
+\[
+ [1.309539,1.34282]\subset \N_{2,5},
+ \qquad [1.290464,1.34282]\subset \N_{3,5}.
+\]
+On $[1.290464,1.303639]$ both degrees can be at most three.
+In particular the full Schur norm spectrum contains
+$[1.290464,\infty)$. The optimal row bound
+$\lceil x^2\rceil$ holds throughout $[1.309539,\infty)$.
+All these conclusions hold for one-ended connected masks
+with any prescribed lower bound on the girth.
+\end{theorem}
+\begin{proof}
+Use Theorem~\ref{th:test} and the verification in
+Section~\ref{sec:cert} on the following lists. The new files
+are
+\href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/row-two.json}{\texttt{row-two.json}},
+\href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/row-three.json}{\texttt{row-three.json}}
+and
+\href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/sparse.json}{\texttt{sparse.json}}.
+Each row in the table has its own starting value $U_0$.
+With $m$ records use the listed upper bound on $U_m$ and
+the strict inequalities $U_i<U_{i-1}<L_i$ at every step.
+\[
+\begin{array}{lrrrc}
+\toprule
+\text{Records}&m& U_0&\text{bound on }U_m&
+                         \text{degree bounds}\\
+\midrule
+\texttt{decorated.json}\text{, 28--64}&37&1.34282&1.327974&(2,5)\\
+\texttt{row-two.json}&328&1.327974&1.309539&(2,5)\\
+\texttt{row-three.json}&43&1.309539&1.303639&(3,4)\\
+\texttt{sparse.json}&572&1.303639&1.290464&(3,3)\\
+\bottomrule
+\end{array}
+\]
+All tests are in \texttt{decorated.py}. To accelerate long
+dot products the verifier writes each scaled integer as
+$10^6 x+y$ with $0\le y<10^6$ and tests that the vector
+length times the largest absolute limb squared is below
+$2^{63}$. Each of the four dot products thus fits in signed
+64-bit arithmetic including every partial sum. They are
+combined over unbounded integers.
+
+For the second inclusion use the freedom to increase the
+row bound from two to three on the upper part. The half-line
+claims follow from Corollary~\ref{cor:half} and the same
+strict overlap argument as in Corollary~\ref{cor:one}.
+For the new lowest records use the sharper bound
+$\tau<1.290243$ from \cite[Theorem 1.1]{S} to apply
+\cite[Theorem 1.2]{C} on the entire indicated range.
+\end{proof}
+
+
+\begin{thebibliography}{F}
+\bibitem{B} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/bridge.pdf}{A Schur norm interval across the square root of two and one-sided accumulation}.
+\bibitem{C} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/connected.tex}{Connected realizations of Schur idempotent norms}.
+\bibitem{E} Etz--Gray, \href{https://doi.org/10.5281/zenodo.25303561}{Row degree and the set of norms of idempotent Schur multipliers}.
+\bibitem{F} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/reflection.tex}{A local variational formula for Schur norms on trees and a sharp spacing theorem for pendant vertices}.
+\bibitem{S} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/star.tex}{The Schur norm and mass profile of the infinite tripod}.
+\end{thebibliography}
+\end{document}

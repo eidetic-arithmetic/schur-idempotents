@@ -1,0 +1,371 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HS}{\mathrm{HS}}
+\title[Sharp accumulation rates]{Sharp rates of accumulation on both sides\\
+of the first perfect Schur norm}
+\date{Research draft. Not independently reviewed or Lean-verified.}
+\begin{document}
+\begin{abstract}
+Let $\sigma$ be the norm of the double ray with one leaf. A single
+boundary $n$ sites from the leaf lowers the norm by order $r^n$.
+A second leaf at distance $2n+1$ raises it by the same order,
+as does periodization at this spacing. The constant $r$ is
+determined by the geometric path equation at $\sigma$. The
+proof converts the optimizing mass profile of the isolated
+leaf to estimates for other graphs by a linear recurrence with
+a controlled error.
+\end{abstract}
+\maketitle
+
+\section{The rates}
+For a bipartite graph use $s$ for the Schur multiplier norm of its
+biadjacency matrix on operators between complex $\ell^2$ spaces.
+Use $P(S)$ for a double ray with a pendant vertex at each site of
+$S\subseteq\Z$. Write
+\[
+ Y=P(\{0\}),\quad \sigma=s(Y),\quad
+ s_d=s(P(\{0,d\})),\quad T_d=s(P(d\Z)).
+\]
+Let $\lambda_n$ be the norm of the ray with a leaf attached at
+distance $n$ from its endpoint. The following rate uses the
+specific $r\in[0.8888315309,0.8888315316]$ solving
+\begin{equation}\label{eq:r}
+ \sigma^2=\frac{2(1+r^2)}{(1-r^2)^2}
+ \left(\sum_{j\ge0}\frac{r^{2j}(1+r^{4j+2})}
+                          {(1-r^{4j+2})^2}\right)^{-1}
+\end{equation}
+from \cite{P}. Write $a_n\asymp b_n$ to mean both ratios are
+bounded above for all sufficiently large $n$, with positive terms.
+
+\begin{theorem}\label{th:main}
+As $n\to\infty$,
+\[
+ \sigma-\lambda_n\asymp r^n,\qquad
+ s_{2n+1}-\sigma\asymp T_{2n+1}-\sigma\asymp r^n.
+\]
+In particular, for any set of marks with minimum separation at
+least $2n+1$ and with at least one gap of length $2n+1$,
+\[
+                    s(P(S))-\sigma\asymp r^n
+\]
+uniformly over the other marks.
+\end{theorem}
+
+Each of these quantities tends to $\sigma$ from the indicated
+side when the deficit or excess is undone. The logarithmic rates
+are exact. For example
+\[
+ \#\{n\ge0:\lambda_n\le\sigma-\delta\}
+       =\frac{\log(1/\delta)}{|\log r|}+O(1)
+                      \qquad(\delta\downarrow0).
+\]
+Here one counts indices, without identifying coincidences
+of norms. On each fixed parity the ray norms are eventually
+strictly increasing \cite[Proposition 3.1]{A}. The $T_{2n+1}$
+are strictly decreasing by \cite[Theorem 1.1]{R}, so the
+corresponding count of periodic values at least $\sigma+\delta$
+has the same asymptotic. We make no matching lower claim for
+$s_{2n}-\sigma$.
+
+\section{A recurrence on a bare arm}\label{sec:rec}
+Index the spine of $Y$ by $\Z$ with the mark at zero. Use $A$
+for symmetric adjacency and for a vertex probability $x$ write
+\[
+ D_x=\operatorname{diag}(\sqrt{x_i}),\qquad H_x=D_x A D_x,
+ \qquad E(x)=\Tr|H_x| .
+\]
+The norm $\sigma$ is the maximum of $E$. By \cite[Theorem 1.1]{P}
+there is a strictly positive symmetric maximizer $p$, with
+$p_i\asymp r^i$ on the positive arm. Its consecutive ratios
+$p_{i+1}/p_i$ tend exponentially to a two-periodic sequence
+$b_i$ with $b_i b_{i+1}=r^2$ and $b_0\ne b_1$. In this
+indexing $b_0=2r^2/(1+r^2)$ and $b_1=(1+r^2)/2$.
+
+Take Hilbert factor vectors for the mask of $Y$ of squared
+lengths at most $\sigma$. Use two orthogonal copies of the
+space to form families $X,Z$ for the symmetric adjacency,
+placing the two sides in separate copies in $X$ and exchanging
+the copies in $Z$. Thus $XZ^*=A$ and $XX^*=ZZ^*=G$ is the
+block diagonal matrix of the two within-side Grams. We take
+real vectors by realification. Put $U_x=\operatorname{sgn} H_x$
+with value zero on the kernel. Then
+\begin{equation}\label{eq:res}
+ \|D_x X-U_x D_x Z\|_{\HS}^2\le 2(\sigma-E(x)).
+\end{equation}
+This follows by expanding the square, using the contraction
+bound and the trace pairing. All calculations can be made with
+Hilbert--Schmidt operators after weighting. Equality of costs
+at $p$ forces every diagonal of $G$ to be $\sigma$, and
+\[
+                    D_p G D_p=U_p H_p=|H_p|
+\]
+by \eqref{eq:res}. In particular $G$ is fixed and reflection
+invariant.
+
+\begin{lemma}\label{lem:comm}
+Write $a_i=G_{i,i+2}$ for $i\ge0$ on the positive arm. For
+any probability $x$ on $Y$, $\Delta=\sigma-E(x)$ and $i\ge1$,
+\begin{equation}\label{eq:comm}
+ \left|a_{i-1}x_{i-1}-\sigma x_i+\sigma x_{i+1}-a_i x_{i+2}\right|
+ \le C\sqrt{\Delta}\sqrt{x_{i-1}+x_i+x_{i+1}+x_{i+2}} .
+\end{equation}
+The coefficients $a_i$ are bounded below by a positive
+constant. They converge exponentially to a two-periodic
+sequence $A_i$ with $A_0\ne A_1$.
+\end{lemma}
+\begin{proof}
+Take the inner product of row $k$ of the residual in
+\eqref{eq:res} with $X_j$ to get
+\[
+ \left|\sqrt{x_k}G_{kj}-
+       \sum_{l\sim j}(U_x)_{kl}\sqrt{x_l}\right|
+               \le\sqrt{2\sigma\Delta}.
+\]
+Multiply by $\sqrt{x_k}$ and sum over $k$ adjacent to site $i$.
+The double sum is symmetric in $i,j$. Subtract the transposed
+equation with $j=i+1$ and use Cauchy--Schwarz to obtain
+\eqref{eq:comm}. Both vertices have just their two spine
+neighbors, even at $i=1$. Also $a_i\ge2/\sigma-\sigma>0$
+by resolving the two unit edge conditions along the common
+neighbor's vector.
+
+At $x=p$ the recurrence is exact, giving
+\[
+ a_{i-1}=\sigma\frac{p_i-p_{i+1}}{p_{i-1}}
+                         +\frac{p_{i+2}}{p_{i-1}}a_i .
+\]
+Its limiting recurrence has a unique bounded two-periodic
+solution
+\[
+ A_{i-1}=\sigma b_{i-1}(1-b_i)+r^2 b_{i-1}A_i .
+\]
+Both limiting multipliers are strictly less than one. Iterating
+backwards from infinity and summing the exponentially decreasing
+errors proves $a_i=A_i+O(\gamma^i)$ for some $0<\gamma<1$.
+The two $A_i$ are positive, and if equal, subtracting the
+equations gives $(b_1-b_0)(\sigma+r^2 A_0)=0$, impossible.
+\end{proof}
+
+
+\subsection{Transfer from a cut}
+The next estimate is useful for both open and periodic boundaries.
+The constants in it are independent of the probability and the
+position of the cut.
+
+\begin{lemma}\label{lem:transfer}
+Suppose $x$ is supported on $Y$ with $x_i=0$ for $i>n$ on the
+positive arm, $x_n\le a$ and $\Delta\le C_0 a$, where $a>0$
+and $C_0$ is fixed. Then
+\begin{equation}\label{eq:fromend}
+                x_{n-k}\le C a r^{-k}\qquad (0\le k\le n).
+\end{equation}
+Moreover suppose $a=x_n$ and for fixed $D>0$, $0<\theta<\sqrt r$,
+\begin{equation}\label{eq:growth}
+              a\le D\theta^k x_{n-k}\qquad(0\le k<n).
+\end{equation}
+Then $a\le C' r^n$.
+\end{lemma}
+\begin{proof}
+The transfer matrix from $(x_i,x_{i+1},x_{i+2})$ to
+$(x_{i-1},x_i,x_{i+1})$ for the homogeneous recurrence is
+\[
+ M_i=\begin{pmatrix}
+ \sigma/a_{i-1}&-\sigma/a_{i-1}&a_i/a_{i-1}\\
+ 1&0&0\\
+ 0&1&0
+ \end{pmatrix}.
+\]
+Let $M_i^*$ here denote its two-periodic limit, replacing
+$a_j$ by $A_j$. The product $M_{i-1}^*M_i^*$ has eigenvalues
+$r^{-2},r^2,1$. Indeed the positive sequence with ratios $b_i$
+satisfies the limiting recurrence. Its reflection satisfies it
+as well, because $A_{-i-2}=A_i$. They give the first two
+multipliers and the determinant is one. Hence the products of
+$rM_i^*$ in the transfer direction are uniformly bounded by
+diagonalization of the two possible two-step matrices. So are
+the products of $rM_i$, since the errors have summable norms.
+Explicitly, if $B$ bounds the products for the limiting matrices,
+expansion in the perturbations bounds the actual products by
+$B\prod_{i\ge1}(1+Br\|M_i-M_i^*\|)$, taking $B\ge1$.
+
+Define
+\[
+ Z_k=\frac{r^k}{a}(x_{n-k},x_{n-k+1},x_{n-k+2})^\top,\qquad
+ D_*=\max_{0\le k\le n}\|Z_k\|_\infty .
+\]
+Then $\|Z_0\|_\infty\le1$ and \eqref{eq:comm} yields
+\[
+ Z_k=rM_{n-k+1} Z_{k-1}+O\big(\sqrt{D_*}\,r^{k/2}\big).
+\]
+The bounded products and geometric summation give
+$D_*\le C(1+\sqrt{D_*})$, proving \eqref{eq:fromend}.
+
+For the second part, put $Z'_j=Z_{2j}$. Replacing the two
+matrices at each step by their limiting values gives
+\begin{equation}\label{eq:block}
+ Z'_j=B_* Z'_{j-1}+O(r^j+\gamma^{n-2j}),
+ \quad B_*=r^2 M_{n-1}^* M_n^* .
+\end{equation}
+Let $P$ be the spectral projection of $B_*$ at $1$. On the
+complement the powers are $O(r^{2j})$. Summing \eqref{eq:block}
+forward on this complement gives
+\[
+                 \|(I-P)Z'_j\|\le C(r^j+\gamma^{n-2j}) .
+\]
+For an integer $J\ge1$ let $m=\lfloor(n-J)/2\rfloor$.
+In the remaining direction sum backwards from $m$, using
+the probability bound on the coordinates there. Thus for
+$0\le j\le m$,
+\[
+ \|P Z'_j\|\le C\big(r^{n-J}/a+r^j+\gamma^J\big).
+\]
+By \eqref{eq:growth} we obtain
+\[
+            D^{-1}(r/\theta)^{2j}
+                  \le C\big(r^{n-J}/a+r^j+\gamma^J\big).
+\]
+First choose $j$ so large that $Cr^j$ is below one third of
+the left side, possible since $\theta^2<r$. Next choose $J$
+so that $C\gamma^J$ is likewise small. The resulting bound is
+$a\le C'r^n$ for all sufficiently large $n$.
+\end{proof}
+
+\section{The one-sided and two-leaf estimates}\label{sec:two}
+\subsection{The ray}
+For the upper bound on $\sigma-\lambda_n$ remove the positive
+arm past site $n$ from $Y$. Test on the remaining graph with
+the compression of $U_p$ and the vector $\sqrt p$ on those
+vertices. Indeed $B=A\circ U_p$ satisfies $\|B\|\le\sigma$
+and $B\sqrt p=\sigma\sqrt p$ by equality in the Rayleigh
+quotient. There is just one crossing edge, so
+\[
+ \lambda_n \ge \sigma-
+ \frac{\sqrt{p_n p_{n+1}}}{1-\sum_{i>n}p_i}
+                         \ge \sigma-Cr^n .
+\]
+
+Conversely use any probability $x$ supported on this restriction.
+The bound $x_n\le C\Delta$ follows by projection. The vector for
+site $n+2$ is orthogonal to all opposite-side vectors retained,
+but has inner product $a_n\ge2/\sigma-\sigma$ with the vector
+at site $n$. Project the latter off the former. The resulting
+family keeps all prescribed entries, decreasing the squared
+length at site $n$ by at least $(2/\sigma-\sigma)^2/\sigma$.
+The $x$-average of the squared lengths bounds $E(x)$ by the
+Hilbert--Schmidt trace inequality applied to the symmetric
+factorization. This gives the claimed bound on $x_n$.
+
+If $E(x)$ is close to $\sigma$ then $x_0$ is bounded below.
+Indeed deleting the origin leaves only paths and an isolated
+vertex, with norm at most $c=4/\pi<\sigma$. The removed row
+and column cost at most $2\sqrt{x_0}$ in trace norm.
+Lemma~\ref{lem:transfer} with $a=C\Delta$ therefore gives
+$\Delta\ge c_1 r^n$ for a fixed $c_1>0$ (one can first add
+a positive arbitrarily small amount to $a$). Taking the supremum
+of $E(x)$ proves the ray estimate.
+
+\subsection{Two leaves at odd distance}
+Write $d=2n+1$ and restrict a factorization of cost $s_d$ on the
+two-leaf graph to each of its single-leaf subgraphs. The within-side
+Gram $F$ on the spine is common to the two restrictions. For the
+first one, the same residual as in \eqref{eq:res} with $x=p$
+has norm at most $\sqrt{2(s_d-\sigma)}$.
+Taking its row $i$ against the factor vector at $j$ gives
+\[
+        |F_{ij}-G_{ij}|\le\sqrt{2s_d(s_d-\sigma)/p_i}
+\]
+since $U_p H_p=D_p G D_p$. The second restriction gives the
+same estimate with indices translated to the other center.
+Apply both to $i=n$, $j=n+2$. The target entries are $a_n$
+and $a_{n-1}$ by reflection, separated by a constant for large
+$n$ by Lemma~\ref{lem:comm}. The two masses at site $n$ have
+order $r^n$, and $s_d$ is bounded by $\sqrt3$ by the row bound.
+Thus $s_d-\sigma\ge c_2 r^n$.
+
+
+\section{Bounding the periodic excess}\label{sec:period}
+Let $q=2n+1$. Work with a period centered at the marked site
+zero, with spine $-n,\ldots,n$. By the periodic trace formula
+\cite[Lemma 4.1]{R}, $T_q$ is attained as energy per period
+for nonnegative periodic masses $x$ of sum one per period.
+Concavity and reflection allow $x_i=x_{-i}$. Here energy per
+period is the trace of the absolute value per cell, equivalently
+the integral of the traces of the Fourier symbols with normalized
+circle measure.
+
+Let $H$ be the corresponding bounded weighted adjacency on the
+whole periodic graph, $U=\operatorname{sgn}H$, and $B$ the
+unweighted adjacency multiplied entrywise by $U$. These are real
+symmetric periodic operators and $\|B\|\le T_q$ since $U$ is a
+contraction. The periodic vector $f=\sqrt x$ satisfies
+\begin{equation}\label{eq:eigen}
+                            Bf=T_q f .
+\end{equation}
+Indeed the quadratic form of $B$ per cell on $f$ is the trace per
+cell of $UH=|H|$, namely $T_q$. The finite real symmetric matrix
+acting on periodic vectors has norm at most $\|B\|$ by truncating
+a periodic test to long strings of cells and dividing by the
+number of cells. Its Rayleigh quotient therefore gives
+\eqref{eq:eigen}, without assuming positivity of every mass.
+
+Set $a=x_n=x_{n+1}$. Viewing just the one cell as a probability
+on $Y$ gives
+\[
+                   \sigma\ge E(x|_{\rm cell})\ge T_q-2a .
+\]
+In fact each weighted Fourier symbol differs from the isolated
+weighted cell by two entries of modulus $a$. We know
+$T_q>\sigma$ from \cite[Theorem 1.1]{R}, so $a>0$ and
+the deficit on $Y$ is at most $2a$.
+
+It remains to check \eqref{eq:growth}. Take $\alpha=1.049$,
+so $c(\alpha+\alpha^{-1})/2<\sigma$ and
+$\theta=\alpha^{-2}<\sqrt r$. For $1\le i<n$ take the open
+interval of spine sites $J=(i,q-i)$ between the two indicated
+sites. The compression $B_J$ has norm at most $c$, since $J$ is
+bare and the corresponding compression of $U$ is contractive.
+Write
+\[
+             g_j=\alpha^{\min(j-i,q-i-j)},\qquad j\in J.
+\]
+Let $D$ denote the diagonal of $g_j$. The symmetric part of
+$D B_J D^{-1}$ has norm at most $c(\alpha+\alpha^{-1})/2$.
+Indeed each nonzero entry is multiplied by one or by
+$(\alpha+\alpha^{-1})/2$, and on a path the absolute value
+taken entrywise has the same norm by diagonal sign changes.
+Equation~\eqref{eq:eigen} on $J$ now implies
+\[
+ \big(T_q-c(\alpha+\alpha^{-1})/2\big)\|D f_J\|_2
+                                      \le 2\alpha\sqrt{x_i}.
+\]
+Only the two exterior neighbors contribute to the right side.
+Using the term at $n$ gives
+$a\le C\alpha^{-2(n-i)}x_i$, as required. The second part of
+Lemma~\ref{lem:transfer} proves $a\le C'r^n$ and therefore
+$T_q-\sigma\le2C'r^n$.
+
+By restriction $s_q\le T_q$, and the sharp spacing theorem
+\cite[Theorem 1.1]{R} puts every norm in the final assertion of
+Theorem~\ref{th:main} between $s_q$ and $T_q$. This completes
+the proof. \hfill$\square$
+
+\begin{thebibliography}{R}
+\bibitem{A} \emph{Two more edges and the second accumulation point
+of Schur idempotent norms},
+\href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/accumulation.pdf}{deletion and ray estimates}.
+\bibitem{P} \emph{An exact decay equation for the optimizing
+weights at the first perfect Schur norm},
+\href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/ratios.tex}{one-leaf mass theorem}.
+\bibitem{R} \emph{A local variational formula for Schur norms
+on trees and a sharp spacing theorem for pendant vertices},
+\href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/reflection.tex}{reflection and periodic formula}.
+\end{thebibliography}
+\end{document}

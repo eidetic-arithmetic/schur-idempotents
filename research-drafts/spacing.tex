@@ -1,0 +1,355 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HS}{\mathrm{HS}}
+\title[Accumulation at the first perfect point]{Logarithmic accumulation at the first perfect point\\
+of the Schur idempotent norm spectrum}
+\date{Research draft. Not independently reviewed or Lean-verified.}
+\begin{document}
+\begin{abstract}
+The number of accumulation points at least $\delta$ below the first
+perfect point $\sigma$ has order $\log(1/\delta)$. In fact on a
+ray of norm at most $\sigma$ at most one leaf can be attached at
+distance $290$ or more from the endpoint. On a finite path there
+can be at most two such interior attachments with buffer $300$.
+The proof detects a leaf in the optimal inner products of just
+nine consecutive spine vertices. A weighted path inequality controls
+the error of this test even at an unbounded distance from a second leaf.
+\end{abstract}
+\maketitle
+
+\section{Statements}
+Let $s$ be the Schur multiplier norm of a zero--one mask on operators
+between complex $\ell^2$ spaces. Regard a mask as a bipartite graph.
+Let $\N$ denote all finite values of $s$, including those on infinite
+graphs, and $\N'$ its set of accumulation points. A mark at a vertex
+of a path means a new leaf joined to that vertex. Distances and
+lengths are measured in edges along the original path.
+Let $Y^k$ be the double ray $\Z$ marked at $k$ and let
+\[
+ c=4/\pi,\qquad \sigma=s(Y^0),\qquad r=1.049.
+\]
+Here $c$ is the first accumulation point \cite{EG} and $\sigma$ is
+the first point of the perfect kernel \cite{P}. We use the bounds
+$1.273239<c<1.273240$ and $1.27470512367<\sigma<1.27470512368$
+from \cite{F,E}.
+
+\begin{theorem}\label{th:count}
+As $\delta\downarrow0$,
+\[
+ \#\big(\N'\cap[0,\sigma-\delta]\big)=\Theta\big(\log(1/\delta)\big).
+\]
+The same holds for the spectrum restricted to connected trees of
+row degree at most two and column degree at most three.
+\end{theorem}
+
+\begin{theorem}\label{th:marks}
+Suppose a path with marks has norm at most $\sigma$.
+\begin{enumerate}
+\item On a ray $0,1,\ldots$ at most one mark has index $\ge290$.
+\item On a finite path $0,\ldots,L$ at most two marks have indices
+in $[300,L-300]$. In fact for any such two $i<j$,
+\[
+ j-i>\max\{i,L-j\}-300.
+\]
+\item On a double ray there is at most one mark. If $s_d$ is the norm
+with marks at $0,d$, there are positive absolute constants $a,b,A,B$
+such that
+\[
+ a e^{-b d}\le s_d-\sigma\le A e^{-B d}\qquad(d=1,2,\ldots).
+\]
+\end{enumerate}
+\end{theorem}
+
+There is no parity condition in this theorem. The estimates are
+uniform over all choices of other marks, by restriction, except that
+the upper estimate in (3) is for exactly two marks. The cutoffs here
+are sufficient. The proofs use a fixed finite certificate, independent
+of the distances, in Section~\ref{sec:nine}.
+
+\section{Mass and inner products on the double ray}\label{sec:mass}
+Take $Y^0$ with symmetric adjacency $A$. The symmetric mask has the
+same Schur norm as the original one, by treating its off-diagonal
+blocks separately. In a real Hilbert factorization of the original
+mask use a vector at each vertex, with the prescribed inner products
+between sides and squared lengths at most the norm. Such vectors
+exist by Schur factorization and Gram compactness \cite{G}.
+We may realify since the entries are real. On the symmetric mask
+place the vectors on the two sides in different orthogonal copies,
+giving vectors $X_i$, and interchange copies for $Z_i$. Thus
+$\langle X_i,Z_j\rangle=A_{ij}$ and the Gram of $X$ consists of
+the two within-side Grams.
+
+There is a probability $p$, positive on every spine vertex, with
+\[
+ D=\operatorname{diag}(\sqrt{p_i}),\qquad H=DAD,\qquad \Tr|H|=\sigma
+\]
+by \cite[Lemma 2.1]{P}. We can take $p$ invariant under reflection.
+Indeed $\Tr|H|$ is concave in $p$. On a finite set with all $p_i>0$
+it is the infimum of $\sum p_i F_{ii}$ over $F\ge\pm A$, by conjugating
+with $D$ and using the positive and negative spectral spaces of $H$.
+Pass to general probabilities by truncation and continuity in $\ell^1$
+from Hilbert--Schmidt Cauchy--Schwarz. Thus averaging with the reflected
+probability preserves optimality.
+
+Put $f_i=\sqrt{p_i}$, $U=\operatorname{sgn}H$ with value zero on
+the kernel, and $B=A\circ U$. Then
+\[
+ \|B\|\le\sigma,\qquad Bf=\sigma f.
+\]
+Indeed the contraction $U$ gives $\langle Bf,f\rangle=\Tr|H|$.
+Let $G$ be the Gram of $X$ in any optimal factorization. We have
+\begin{equation}\label{eq:sqrt}
+ DGD=|H|,\qquad G\operatorname{diag}(p)A=A\operatorname{diag}(p)G
+ \quad\text{on spine pairs}.
+\end{equation}
+For the first identity $DGD$ dominates $\pm H$ and has trace at
+most $\sigma$. In an eigenbasis of $H$ equality in each diagonal
+bound forces the corresponding positive difference to kill the
+basis vector. For the second identity commute $|H|$ with $H$
+and cancel the outside weights. In particular the spine Gram is
+unique and reflection invariant. Denote the translated spine Gram
+on $Y^k$ by $G^k$.
+
+\section{A nine-vertex separation test}\label{sec:nine}
+\begin{lemma}\label{lem:nine}
+For every nonzero integer $d$,
+\[
+ \max_{-4\le i,j\le4}|G^0_{ij}-G^d_{ij}|>10^{-4}.
+\]
+\end{lemma}
+\begin{proof}
+By reflection take $d>0$. For $d\ge4$ none of $-3,\ldots,3$
+is marked in $Y^d$. Write $q_i=p_{i-d}$ on the nine vertices.
+For $a,b$ in the inner seven of opposite parity, \eqref{eq:sqrt}
+gives $C_{ab}(G^d,q)=0$ where
+\[
+ C_{ab}(M,q)=\sum_{s=\pm1}(M_{a,b+s}q_{b+s}-M_{a+s,b}q_{a+s}).
+\]
+Suppose the maximum in the lemma is at most $10^{-4}$. Scale $q$
+to maximum one. All $|C_{ab}(G^0,q)|$ are at most $4\cdot10^{-4}$.
+The same holds on replacing $q$ by its average $u$ with its reversal,
+as $G^0$ is reflection invariant. We have $\sum_{i=0}^4 u_i\ge1/2$.
+
+Use the following linear functional, writing $C_{ab}=C_{ab}(M,u)$,
+\[
+ \Phi(M,u)=209106 C_{-1,2}+129938 C_{0,1}
+       +293085 C_{0,3}+201208 C_{1,2}+53740 C_{2,3}.
+\]
+The finite certificate below gives a rational matrix $K$ with
+$|K_{ij}-G^0_{ij}|<1/25000$ on all same-side pairs in the window.
+Every coefficient of $u_0,\ldots,u_4$ in $\Phi(K,u)$ after folding
+$u_{-i}=u_i$ exceeds $999$. Thus
+\[
+ 999/2<\Phi(K,u)\le4\cdot887077(10^{-4}+1/25000)<999/2.
+\]
+For $d=1,2,3$ the same certificate gives
+$K_{-1,1}-K_{-1-d,1-d}>3/200$, which proves the lemma directly.
+\end{proof}
+
+\subsection{The finite certificate}\label{sec:check}
+Use the finite part of $Y^0$ through distance $360$ on each arm,
+with symmetric adjacency $A_0$. Let $Q$ be a real contraction on
+it, $z_i>0$, $W=\sum_i z_i^2$. Set
+\[
+ L=\frac1W\sum_{ij}Q_{ij}z_i z_j(A_0)_{ij},
+ \qquad K_{ij}=z_i^{-1}\sum_l Q_{il}z_l(A_0)_{jl}.
+\]
+Restrict the optimal vectors of $Y^0$ to the test graph and write
+$D_z=\operatorname{diag}(z_i)$. Then
+\[
+ \|D_z X-QD_z Z\|_{\HS}^2\le2W(\sigma-L),
+ \qquad |G^0_{ij}-K_{ij}|\le z_i^{-1}\sqrt{2\sigma W(\sigma-L)}.
+\]
+Expand the square, bounding both squared norms by $\sigma W$.
+For the second inequality take the inner product of row $i$ of
+the difference with $X_j$. This is the same contraction estimate
+as in \cite[Lemma 4.1]{E}.
+
+Run \texttt{python3 sigma.py} and \texttt{python3 spacing.py}
+in this directory with NumPy and SciPy. The file \texttt{sigma.weights}
+gives $z$ on the leaf, center and consecutive arm sites, using the
+same weights on both arms. The off-diagonal blocks of $Q$ are
+$V/h$ and its transpose for the integer trial matrix $V$ of
+\cite[\S5]{E}. Here $h$ is an integer strictly larger than the square
+root of the maximum absolute row sum of $VV^\top$, so $\|Q\|\le1$.
+The diagonal blocks are zero. With $U_0=1.27470512368$ the integer
+checks give $L>1.27470512367$ and
+$2U_0 W(U_0-L)<(z_i/25000)^2$ for the needed rows. They also
+check the five coefficients and three differences above. Floating
+point supplies trial integers only.
+
+\section{Loss at a cut}\label{sec:loss}
+For an edge $uv$ put $t_{uv}=B_{uv} f_u f_v$, and write
+$t_i=t_{i,i+1}$. Every edge weight is nonnegative, since a negative
+one would allow a sign change of $f$ on one component after cutting
+that edge, raising $\langle Bf,f\rangle$. At each vertex $v$,
+\begin{equation}\label{eq:balance}
+ \sigma p_v=\sum_{u\sim v}t_{uv}.
+\end{equation}
+
+\begin{lemma}\label{lem:decay}
+For integers $a\le b\le0$ on the left arm,
+\[
+ 2\sigma t_{a-1}\le 38^2 r^{-2(b-a)}p_b.
+\]
+The reflected inequality holds on the right arm.
+\end{lemma}
+\begin{proof}
+The compression of $B$ to the bare path $(-\infty,b]$ has norm at
+most $c$ by the contraction test. Use the vector $f_i g_i$ there,
+where $g_i=1$ up to $a$ and $g_i=r^{a-i}$ from $a$ through $b$.
+Multiply the Rayleigh inequality by $\sigma$ and use
+\eqref{eq:balance} to obtain
+\[
+ \sum_{i<b}t_i\{2\sigma g_i g_{i+1}-c(g_i^2+g_{i+1}^2)\}
+ \le c(\sigma p_b-t_{b-1})g_b^2.
+\]
+Each brace is nonnegative since $c(r+r^{-1})<2\sigma$.
+The one at $a-1$ equals $2(\sigma-c)$. The result follows from
+$\sigma^2 c/(\sigma-c)<38^2$.
+\end{proof}
+
+Here is how to compare a truncated factorization with the uniquely
+determined spine Gram of an infinite graph. Translate all the
+quantities just defined to $Y^k$. Keep an interval $I$ containing
+the center $k$, finite or infinite on either side, and the pendant
+there. In a factorization of this restriction of cost $T\ge\sigma$
+write $M$ for the spine Gram. Let $J$ be the set of cut edges of
+the spine at the ends of $I$.
+
+\begin{lemma}\label{lem:compare}
+If $v,w\in I$ and $w$ is not incident to a cut edge, then
+\[
+ |M_{vw}-G^k_{vw}|\le
+ \frac{\sqrt{2T\big(T-\sigma+\sum_{e\in J}t_e\big)}}{f_v}.
+\]
+\end{lemma}
+\begin{proof}
+Extend the vectors $X,Z$ of the symmetric factorization by zero off
+the restriction. Let $f_+$ be $f$ zeroed there too. Then
+\[
+ \|DX-UDZ\|_{\HS}^2
+ \le 2T\|f_+\|^2-2\langle Bf_+,f_+\rangle
+ =2(T-\sigma)\|f_+\|^2+2\sum_{e\in J}t_e.
+\]
+The equality uses $Bf=\sigma f$. Take the inner product of row $v$
+with $X_w$. Since all neighbors of $w$ remain, the second term of
+this inner product is $(UH)_{vw}/f_w=f_v G^k_{vw}$ by
+\eqref{eq:sqrt}. This proves the bound.
+\end{proof}
+
+\section{Counting marks and accumulation points}\label{sec:count}
+Take two marks $i<j$ on a path of norm at most $\sigma$. Let
+$d=j-i$. Keep a factorization of cost at most $\sigma$ on both marks.
+Its spine Gram $M$ is unchanged on retaining just one of them.
+Consider the nine vertices centered at $i$. For the mark at $k=i$
+or $j$, the mass of a vertex $v$ in this window equals the mass
+at $k-|v-k|$, by reflection about $k$. This site is at least $i-4$.
+Thus if the path begins at zero, the contribution of the left cut to
+the squared bound of Lemma~\ref{lem:compare} with $T=\sigma$ is at
+most $38^2r^{-2(i-4)}$. At a right endpoint $L$ the corresponding
+bound is $38^2 r^{-2(L-j-d-4)}$ provided $L-j\ge d+4$,
+by using $k+|v-k|\le j+d+4$.
+
+On the ray with $i\ge290$ each comparison has error at most
+$38r^{-286}<1/20000$. On a finite path with $i\ge300$ and
+$L-j\ge d+300$, each error is at most
+$\sqrt2\cdot38r^{-296}<1/20000$. Both contradict
+Lemma~\ref{lem:nine} by the triangle inequality. On reversing a
+finite path the same reasoning excludes $i\ge d+300$ when
+$L-j\ge300$. If there were three interior marks, take the closer
+consecutive pair. The other gap and the outer buffer supply the
+excluded length on one side. This proves parts (1) and (2) of
+Theorem~\ref{th:marks}.
+
+On the double ray the same comparison has no cut error. To quantify
+the strict inequality we give a lower bound on $f_v$. Fix a spine
+vertex $v$, put $P=\sum_{u\sim v}p_u$, and let
+$\rho=2/\sigma^2-1>0$. We claim
+\[
+ \sigma\le \sigma(1-p_v)-\sigma\rho^2 P+2\sqrt{p_vP}.
+\]
+Indeed remove $v$ from $H$. The lost row and column contribute
+at most $2\sqrt{p_vP}$ to its trace norm. On each remaining
+component its one neighbor $u$ of $v$ can be represented with squared
+length at most $\sigma(1-\rho^2)$, keeping the other bounds $\sigma$.
+To see this, take a different neighbor $w$ of $v$. It has no neighbor
+in this component. In the full factorization padded to squared length
+$\sigma$ the vectors at $u,w$ have inner product at least
+$2/\sigma-\sigma$ by resolving along the vector at $v$. Project the
+vector at $u$ off that at $w$. This preserves the required entries.
+The sum of squared lengths weighted by $p$ bounds the weighted trace
+norm on each component, as in \cite[Lemma 2.1]{P}. This proves the claim.
+
+Hence $f_v\ge\gamma f_u$ at every spine edge in either direction
+with $\gamma=\sigma\rho^2/2\in(0,1)$. For the two marks at $0,d$
+in the window around zero we have $f_v\ge f_0\gamma^{d+4}$ in both
+single-mark comparisons, where $f_0$ is the original mass square
+root at the center. Lemmas~\ref{lem:nine} and \ref{lem:compare}
+with $T=s_d\le\sqrt3$ imply
+\[
+ 10^{-4}<2\sqrt{2\sqrt3(s_d-\sigma)}/(f_0\gamma^{d+4}).
+\]
+Here $\sqrt3$ follows by using coordinate vectors on one side.
+The upper exponential bound follows from the spacing theorem of
+\cite[Theorem 1.1]{R}, taking the largest odd spacing at most $d$.
+This proves Theorem~\ref{th:marks}.
+
+\begin{proof}[Proof of Theorem~\ref{th:count}]
+By \cite[Theorem 1.2]{E}, every accumulation point strictly
+between $c$ and $\sigma$ comes from a ray with finitely many
+marks, possibly with two additional arms of length two at its
+start. There are only a fixed finite number of choices on indices
+below $290$. By Theorem~\ref{th:marks}, after these choices only
+one index $k$ may remain. A mark at $k$ forces a lower bound
+$\lambda_k$ on the norm, where $\lambda_k$ is the norm of the ray
+marked just at $k$. By \cite[\S3]{A} there are constants
+$C_1,C_2,\alpha,\beta>0$ such that, for large $k$,
+\[
+ C_1 e^{-\alpha k}\le\sigma-\lambda_k\le C_2 e^{-\beta k}.
+\]
+In fact the upper bound also follows by testing with $f_+$ as in
+Lemma~\ref{lem:compare} and using Lemma~\ref{lem:decay}.
+Thus $k=O(\log(1/\delta))$ when the norm is at most
+$\sigma-\delta$. There are no accumulation points below $c$.
+
+Conversely, every sufficiently large even $k$ up to
+$\log(C_1/\delta)/\alpha$ supplies such a point $\lambda_k$,
+and these are distinct by \cite[Proposition 3.1]{A}. Each is
+approached strictly from below by finite subtrees, which have
+row degree at most two and column degree at most three with the
+marked side as columns.
+\end{proof}
+
+\begin{thebibliography}{EG}
+\bibitem{EG} N. Etz and J. Gray, \emph{Row degree and the set of norms
+of idempotent Schur multipliers}, version 1.0,
+\href{https://doi.org/10.5281/zenodo.25303561}{doi:10.5281/zenodo.25303561}.
+\bibitem{G} J. Gray, \emph{Strict separation of idempotent multiplier norms},
+\href{https://github.com/Jason1649/Math/tree/main/papers/07-Fourier-Norm-Spectra/Separation-of-Idempotent-Norms}{Fourier norm spectra manuscripts}.
+\bibitem{A} \emph{Two more edges and the second accumulation point
+of Schur idempotent norms},
+\href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/accumulation.pdf}{research note in this directory}.
+\bibitem{F} \emph{The fifteen ends at the first accumulation point
+of Schur idempotent norms},
+\href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/ends.tex}{research note in this directory}.
+\bibitem{P} \emph{The first perfect point of the Schur idempotent norm
+spectrum},
+\href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/comb.tex}{research note in this directory}.
+\bibitem{R} \emph{A local variational formula for Schur norms on
+trees and a sharp spacing theorem for pendant vertices},
+\href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/reflection.tex}{research note in this directory}.
+\bibitem{E} \emph{The first twenty-four accumulation points of the Schur idempotent norm spectrum},
+\href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/rays.tex}{research note in this directory}.
+\end{thebibliography}
+\end{document}

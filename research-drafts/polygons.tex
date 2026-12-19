@@ -1,0 +1,224 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\A}{\mathcal A}
+\newcommand{\R}{\mathbb R}
+\title[Two polygons for reduced Schur idempotents]{Two polygons count the reduced Schur idempotents\\
+at the first perfect point}
+\date{Research draft. Not independently reviewed or Lean-verified.}
+\begin{document}
+\begin{abstract}
+Among connected reduced graphs of diameter $L$ and Schur norm
+below the first perfect point, the fraction admitting at most
+two ones per row tends to $4/7$. We compute the leading
+coefficient of the quadratic count, also with a moving norm
+bound approaching the threshold exponentially fast in $L$.
+The distribution of logarithmic deficits is piecewise quadratic.
+Two different laws for joining trees give the two polygons
+in the count.
+\end{abstract}
+\maketitle
+
+\section{The count}
+Use the convention of \cite{G}. Count finite connected
+bipartite graphs without isolated vertices or repeated rows or
+columns, up to isomorphism allowing interchange of the sides.
+Write $s$ for Schur multiplier norm of the mask on operators,
+and $\sigma=s(Y)=1.27470512367\ldots$ where $Y$ is a double
+ray with a single extra leaf. Use its mass decay parameter
+$r=0.88883153133\ldots$ per edge from \cite{P}.
+Write $g(L)$ for the number of these graphs with diameter
+exactly $L$ and norm $s\le\sigma$, and $g_2(L)$ for the
+subcount admitting at most two ones per row. Count graph
+types, allowing equal norms.
+
+\begin{theorem}\label{th:count}
+With $b=3584$ we have
+\[
+ g(L)=\frac{7b^2}{96} L^2+O(L),\qquad
+ g_2(L)=\frac{b^2}{24} L^2+O(L).
+\]
+The formulas hold also with strict inequality. They hold
+if one counts only trees of maximum degree three.
+\end{theorem}
+
+Here is a version with the norm bound varying with $L$.
+For $x\ge0$ count just $s\le\sigma-r^{xL}$, writing
+$g(L,x),g_2(L,x)$. Use $z_+=\max(z,0)$ and put
+\[
+ \begin{split}
+ V_e(x)&=x^2-3(x-1/3)_+^2+2(x-1/2)_+^2,\\
+ V_o(x)&=x^2-2(x-1/4)_+^2+(x-1/2)_+^2 .
+ \end{split}
+\]
+
+\begin{theorem}\label{th:law}
+Uniformly for $0\le x<\infty$,
+\[
+ \begin{split}
+ g_2(L,x)&=\tfrac14 b^2 L^2 V_e(x)+O(L),\\
+ g(L,x)-g_2(L,x)&=\tfrac14 b^2 L^2 V_o(x)+O(L).
+ \end{split}
+\]
+Consequently, under uniform counting with $s<\sigma$,
+$\log(\sigma-s)/(L\log r)$ has limiting distribution
+function $\tfrac{24}7(V_e+V_o)$ on $[0,\infty)$.
+\end{theorem}
+
+\section{The two long arms}
+A mark adds one leaf to the indicated site. By
+\cite[Theorem 1.2]{G}, for large $L$ the cycles with leaves
+contribute $O(1)$ to $g(L)$. Other graphs are paths of length
+$L$ with marks and optional forks (a second arm of length two
+from the vertex two steps in from an endpoint). There are
+at most two marks between $300$ and $L-300$ inclusive.
+Zero or one there gives only $O(L)$ types. For two, write
+$i,j$ for their distances from the left and right ends,
+respectively, and $d=L-i-j$ for the gap. Then
+\[
+                         d>\max(i,j)-300 .
+\]
+We can discard all cases where one of $i,j,d$ is below
+any fixed constant at a cost of $O(L)$.
+
+Fix the data in the first and last $300$ sites. The two
+corresponding ends, taken separately with bare continuation
+to infinity, have norm strictly below $\sigma$ whenever they
+occur with $i,j,d$ arbitrarily large. Indeed their finite
+restrictions persist, and equality is impossible by
+\cite[Theorem 1.1]{C}. Reduction persists as well since twins
+in a tree are leaves with a common neighbor. There are only
+finitely many end data, so all exceptions cost $O(L)$.
+
+Write $s_i,s_j$ for the separate ray norms with the respective
+interior marks added and a free bare arm beyond the mark.
+By \cite[Theorem 1.1]{E} on each fixed parity
+\[
+        s_i-\sigma\sim c_1 r^i,\qquad
+        s_j-\sigma\sim c_2 r^j,\qquad c_1c_2\ne0 .
+\]
+By \cite[Corollary 1.2]{J} the joined norm strictly exceeds
+both for all sufficiently large $i,j,d$. Thus both coefficients
+must be negative.
+
+\begin{lemma}\label{lem:decorations}
+For each parity of $i$ there are exactly $b$ choices of left
+end with negative coefficient, and similarly on the right.
+All branches in such an end are on the side of the adjacent
+interior mark.
+\end{lemma}
+\begin{proof}
+By \cite[\S3]{E} a fork or any branch of the wrong parity
+gives positive coefficient. For even $i$ keep the actual
+endpoint as site zero. For odd $i$ start at site one and
+represent the old endpoint by a mark at the new zero.
+The interior mark is now at the even site $i'=2\lfloor i/2\rfloor$.
+For negative sign the earlier marks must be a subset of
+$0,2,\ldots,24$ omitting at least one of $20,22,24$.
+The status at zero is fixed by parity, since a branch at
+distance one would duplicate a leaf. Every one of the
+$2^9(2^3-1)=3584$ remaining choices works by \cite{C,E}.
+\end{proof}
+
+\section{The two joining rules}
+Assume the negative choices and let $m=\max(i,j)$.
+There is an absolute constant $K$ such that, for
+$i,j,d\ge K$, the following hold with
+\[
+                      h=\begin{cases}
+                           m& d\text{ even},\\
+                           i+j& d\text{ odd}.
+                         \end{cases}
+\]
+\begin{lemma}\label{lem:test}
+If $d<h-K$ then $s>\sigma$. If $d>h+K$ then
+$\sigma-s\asymp r^m$. In fact if $d-h\to\infty$ as
+$i,j\to\infty$, then
+\[
+                    \sigma-s\sim\min(\sigma-s_i,\sigma-s_j).
+\]
+\end{lemma}
+\begin{proof}
+If $d$ is even all marks are on one side. The finite path
+formula of \cite[Theorem 1.1]{L} with two new marks gives
+\[
+ s-\sigma=\A r^d-\min(\sigma-s_i,\sigma-s_j)
+                              +o(r^d+r^m),\qquad\A>0 .
+\]
+Here the two end distances in column coordinates are
+$\lfloor i/2\rfloor,\lfloor j/2\rfloor$, and the relative
+errors in the two deficits give a relative error in their
+minimum even when they have different orders. This proves
+all assertions in this case.
+
+For odd $d$ use the product test of \cite[Theorem 1.1]{J}.
+At a price $t\ge\max(s_i,s_j)$ close to $\sigma$, the greatest
+savings in squared length at the two marks in the separate
+problems are comparable to $t-s_i,t-s_j$, respectively,
+by \cite[Lemma 2.1]{B}. At $t=\sigma$, necessity for
+$s\le\sigma$ implies $r^d\lesssim r^{i+j}$.
+For sufficiency, fix $0<\theta<1$ and use
+\[
+               t=\sigma-(1-\theta)\min(\sigma-s_i,\sigma-s_j).
+\]
+The product of savings is at least a positive constant times
+$\theta^2 r^{i+j}$. The inverse price function in \cite{J}
+satisfies $z(t)=r+O(r^m)$. Hence for any fixed $r<q<1$,
+when $d\ge i+j$ and $i,j$ are sufficiently large,
+\[
+ z(t)^d\le r^{i+j}\exp(O((i+j)r^m))q^{d-i-j}.
+\]
+A sufficiently large $d-i-j$ depending on $\theta$ thus gives
+$s\le t$. Taking $\theta=1/2$ gives the fixed constant test,
+using $s>\max(s_i,s_j)$ for the reverse bound on the deficit.
+Taking arbitrarily small fixed $\theta$ gives the equivalence.
+The choices are uniform by finiteness of the end lists.
+\end{proof}
+
+\section{Lattice count}
+Put $(u,v)=(i/L,j/L)$. Up to $O(L)$ choices the two regions
+are the following polygons in the positive quadrant,
+intersected for the moving bound with $[0,x]^2$:
+\[
+ \begin{array}{rll}
+ d\ \mathrm{even}: &u+v+\max(u,v)<1,&\text{row bound two},\\
+ d\ \mathrm{odd}: &u+v<1/2,&\text{row bound three necessary}.
+ \end{array}
+\]
+Indeed the two strips $|d-h|\le K$ each have only $O(L)$
+lattice points. The condition $\sigma-s\ge r^{xL}$ changes
+the cutoff on $\max(i,j)$ from $xL$ by at most a constant
+off these strips. These errors are uniform in $x$. Conversely
+all the indicated choices away from the strips give reduced
+trees of the required diameter, by the lemma. The parity
+claim follows from Lemma~\ref{lem:decorations} and the two
+interior branches.
+
+In the half $u\ge v$ at coordinate $u$, the sections have
+lengths $\min(u,(1-2u)_+)$ and $\min(u,(1/2-u)_+)$.
+Integrate up through $x$ and double to get $V_e,V_o$.
+The parity constraint on $L-i-j$ divides the count by two
+up to $O(L)$, by counting in each vertical line. The same
+error suffices for lattice area by bounded perimeter.
+There are $b^2$ independent end choices. The diameter path
+is unique here since every mark has distance at least two
+from the ends and there is no fork. Its orientations count
+each type twice except for $O(L)$ symmetric cases with $i=j$.
+This gives the factor $b^2/4$ and proves
+Theorem~\ref{th:law}. For the fixed bound the two areas are
+$1/6$ and $1/8$, with the same error count for either strict
+or weak inequality. This proves Theorem~\ref{th:count}.
+\begin{thebibliography}{T}
+\bibitem{G} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/growth.tex}{Counting reduced Schur idempotents by diameter at the first perfect point}.
+\bibitem{P} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/precision.tex}{High precision enclosures of the first perfect Schur norm and its geometric decay parameter}.
+\bibitem{C} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/one-end.tex}{An accumulation point requiring two ends in the Schur idempotent norm spectrum}.
+\bibitem{E} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/end-law.tex}{The leading effect of a fixed end on the norm of a Schur idempotent}.
+\bibitem{J} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/joining.tex}{A product test for joining two trees at a given Schur norm}.
+\bibitem{L} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/path-law.tex}{Signed end corrections and nearest neighbors for Schur norms of finite paths with sparse leaves}.
+\bibitem{B} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/first-gap.tex}{The first gap on a marked ray at the first perfect Schur norm}.
+\end{thebibliography}
+\end{document}

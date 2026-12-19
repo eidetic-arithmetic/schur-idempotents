@@ -1,0 +1,292 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\N}{\mathcal N}
+\newcommand{\F}{\mathcal F}
+\newcommand{\eps}{\varepsilon}
+\title[Connected realization of the Schur spectrum]{Connected realization of the entire Schur idempotent\\
+spectrum and its accumulation points}
+\date{Research draft. Not independently reviewed or Lean-verified.}
+\begin{document}
+\begin{abstract}
+Every positive norm of a Schur idempotent is the norm of a
+connected, locally finite, reduced mask. Its being an accumulation
+point is equivalent to the existence of such a realization which
+is infinite. We prove a version preserving any simultaneous upper
+bounds on the two degrees and any prescribed lower bound on girth.
+In fact every left limit in these classes admits a connected
+realization whose every finite restriction has strictly smaller
+norm. Either small induced subgraphs suffice to build a nested
+sequence, or failure of local recovery forces a full interval of
+connected norms ending at the given value.
+\end{abstract}
+\maketitle
+
+\section{The realization problem}
+Write $s(G)$ for the norm of Schur multiplication by a zero--one
+matrix on operators between complex coordinate Hilbert spaces.
+We use the bipartite graph $G$ of the mask with its specified row
+and column classes. A restriction is an induced subgraph. The set
+of finite norms is $\N$ and its derived set is $\N'$. Reduced
+means that there are no equal rows or equal columns or isolated
+vertices. A left limit of a real set is a limit of a strictly
+increasing sequence in it.
+
+\begin{theorem}\label{th:global}
+Every positive member of $\N$ is the norm of a connected reduced
+locally finite mask. Moreover
+\[
+ \N'=\{s(G):s(G)<\infty,\ G\text{ connected, infinite, reduced, locally finite}\}.
+\]
+Every member of $\N'$ has such a realization with all finite
+restrictions of strictly smaller norm. Equivalently it is a
+limit along a nested sequence of finite connected reduced
+masks with strictly increasing norms, the embeddings being
+induced and preserving the sides.
+\end{theorem}
+
+An arbitrary countable disjoint sum can take a supremum without
+any component attaining it. The theorem permits replacing that
+sum by one connected graph, even if the value is not on a known
+interval. We give the more precise statement which does the work.
+
+Write $\N(a,b;g)$ for the spectrum allowing row degree at most $a$, column degree at
+most $b$ and girth at least $g$. Here $a,b$ can independently
+be positive integers or infinity, and $g$ is any positive
+integer. A forest has girth infinity.
+
+\begin{theorem}\label{th:class}
+Within each class $\N(a,b;g)$ the following hold.
+\begin{enumerate}
+\item Every positive value has a connected reduced locally
+finite realization.
+\item $x$ is a left limit if and only if it has a connected
+infinite reduced locally finite realization with every finite
+restriction of norm strictly less than $x$.
+\item Every accumulation point has a connected infinite reduced
+locally finite realization. Below $\sqrt2$ all such realizations
+have every finite restriction of strictly smaller norm.
+\end{enumerate}
+The conclusions hold also for $g=\infty$ when $a,b$ are finite.
+\end{theorem}
+
+In particular, passing to connected masks preserves all attainable
+pairs of degree bounds at a positive norm. When such a pair is
+minimal, both degree suprema are as prescribed. We
+exclude zero since the empty mask has no edge.
+
+\section{Nested restrictions or an interval}
+Let $\F$ be any family of finite bipartite graphs closed under
+restriction and isomorphism preserving the two classes. Write
+$L_m(G)$ for the largest norm on at most $m$ rows and at most
+$m$ columns. We say the norm is locally recovered from below at
+$x>0$ if
+\begin{equation}\label{eq:recover}
+ \forall u<x\quad\exists v<x,\ m<\infty\quad
+      G\in\F,\quad v<s(G)<x\ \Longrightarrow\ L_m(G)>u.
+\end{equation}
+One can restrict to $0<u<v<x$. In this section $x$ is a left
+limit of the norms in $\F$.
+
+\begin{lemma}\label{lem:chain}
+If \eqref{eq:recover} holds, there is a countable connected
+infinite reduced mask of norm $x$ all of whose finite restrictions
+belong to $\F$ and have norm strictly less than $x$.
+It is the union of a nested sequence of finite connected
+reduced members of $\F$ with norms strictly increasing to $x$.
+\end{lemma}
+\begin{proof}
+Choose $0<u_1<u_2<\cdots$ tending to $x$, and integers $m_i$,
+so that each graph with norm in $(u_{i+1},x)$ has a restriction
+of size at most $m_i$ on each side and of norm in $(u_i,x)$.
+Indeed choose $m_i,v_i$ in \eqref{eq:recover} for $u_i$, then
+take $u_{i+1}>\max(v_i,u_i,x-1/i)$ below $x$. On the small
+restriction take a component of largest norm and reduce it.
+This takes another restriction of the same norm by
+\cite[Section 3]{E}, preserving connectivity. In detail,
+retaining one representative per nonempty neighborhood maps
+walks in a nontrivial connected graph to walks between the
+retained representatives.
+
+For each $k$ start with a graph of norm in $(u_{k+1},x)$ and
+work backwards to get a nested chain of $k$ connected reduced
+graphs with the prescribed bounds. There are finitely many
+choices up to relabeling at each level, including the embedding
+into the next level once it is chosen. Diagonal selection gives
+an infinite chain with induced embeddings. Identify its members
+along these embeddings. The union is connected and reduced,
+since two vertices already distinguished at some finite stage
+remain so. Every finite restriction lies in one stage, and the
+supremum of the norms is $x$. This also proves infinitude and
+permits passage to a strictly increasing subsequence.
+\end{proof}
+
+\begin{prop}\label{prop:alternative}
+If \eqref{eq:recover} fails, there is $0<u<x$ such that
+for every $m$ and every $h<x$ some $G\in\F$ satisfies
+\[
+                   L_m(G)\le u,\qquad h<s(G)<x.
+\]
+The closure of the norms in $\F$ then contains $[u,x]$.
+In particular a left limit without a left interval in the
+closure always has the realization of Lemma~\ref{lem:chain}.
+\end{prop}
+\begin{proof}
+The first assertion just negates \eqref{eq:recover}. For any
+$u<y<x$ and $0<\delta<y-u$, choose $h=y$ and
+$m>y^2/(y^2-(y-\delta)^2)$. In the resulting graph take a
+minimal restriction $J$ of norm at least $y$. It must exceed
+$m$ on some side. Deleting one vertex there gives a restriction
+of norm at least $s(J)\sqrt{1-1/m}>y-\delta$, by the light
+row argument of \cite[Section 4]{E}. Indeed in a maximizing
+test contraction and pair of unit vectors for the masked
+output, some coordinate on that side has squared modulus
+at most $1/m$. Project the output or input away from the
+coordinate and renormalize, using the singular vector
+equations. The new norm is below $y$ by minimality.
+Let $\delta\downarrow0$ and use closedness of the closure.
+\end{proof}
+
+For example, consider any class specified by forbidden finite
+induced masks. The first alternative yields an actual member of
+the class, even without a degree bound. The second conclusion
+only concerns its norm closure in this generality.
+
+
+\section{Keeping degree and girth bounds}
+Let $\tau$ be the norm of three infinite rays from a common
+endpoint. We use $\tau<1.291<\sqrt2$.
+
+\begin{lemma}\label{lem:bounded}
+Suppose the members of $\F$ have both degrees bounded by finite
+constants $a,b$ and girth at least $g$, allowing $g=\infty$.
+If \eqref{eq:recover} fails, then $x>\tau$ and there is a
+$w<x$ such that every $y\in(w,x]$ has a connected locally finite
+one-ended realization within these degree and girth bounds.
+Every finite restriction has norm strictly below $y$ and every
+cofinite restriction has norm $y$.
+\end{lemma}
+\begin{proof}
+If $x\le\tau$, uniform local recovery on $s(G)\le\tau$ from
+\cite[Theorem 1.1]{T} gives \eqref{eq:recover}. Thus $x>\tau$.
+Both degree bounds are at least two, since a bound of one on
+either side allows only norms zero and one. With both bounds
+two a connected component is a path or a cycle. For a fixed
+large $n$ and cycle length larger than $2n$, use cyclic
+windows of $n$ consecutive vertices. The usual sine overlap
+\cite[Proposition 3.2]{T} works on the cycle by taking all
+cyclic translates, giving norm at most
+$(4/\pi)\sec(\pi/(n+1))$. Thus the only possible limit of
+unbounded lengths is at most $4/\pi<\tau$, which excludes
+this case. Transpose if needed so that $b\ge3$.
+
+Take $u$ from Proposition~\ref{prop:alternative} and
+$w=\max(u,\tau)$. At each fixed radius $R$ the number of
+vertices in a ball is bounded in terms of $a,b,R$. Thus for
+every $h<x$ there are graphs in $\F$ with norm above $h$ and
+every $R$-ball of norm at most $u$. Given $w<y\le x$ take
+$u<h_i<y$ increasing to $y$ and apply connected interpolation
+\cite[Theorem 1.2]{C} with ball bounds $u_i=u$. That construction
+takes induced subgraphs and joins them to a common ray by
+bridges, so it also preserves the forest condition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:class}]
+The class is stable under restrictions and countable disjoint
+sums, so its set of finite norms is closed by \cite[Section 4]{E}.
+Here finite norms allow infinite matrices. Finite graphs
+give a dense set by exhaustion. A positive value which is not
+a left limit already occurs on a finite restriction, and we
+can take a connected component and reduce it. Conversely an
+infinite realization as in assertion 2 gives a left limit
+by exhaustion.
+
+Let $x$ be a left limit. Choose finite graphs of norms tending
+to $x$ from below. Retain one component of largest norm and
+reduce each graph. For $x<\sqrt2$ the degrees in this sequence
+are uniformly bounded even if the specified bounds are not,
+by \cite[Appendix A]{E} and its transpose. For $x\ge\sqrt2$
+with at least one degree bound infinite we can instead apply
+\cite[Theorem 1.1]{C} at once, since $x>1.37786$ and $g$
+is then finite. In fact if the finite bound is $a$, we have
+$x\le\sqrt a$ by factoring each row against column coordinate
+vectors, so $\lceil x^2\rceil\le a$. Use transposition if
+necessary. The same construction works if both bounds are
+infinite. This argument applies at any such value $x$, even
+without the left limit hypothesis.
+
+In the remaining cases take $\F$ to be the finite restrictions
+of the reduced sequence, up to isomorphism. Its degree bounds
+are finite and no larger than the prescribed bounds. Apply
+Lemma~\ref{lem:chain} if \eqref{eq:recover} holds and
+Lemma~\ref{lem:bounded} otherwise. In the latter case, as in
+the direct use of \cite{C}, reduce the infinite realization by
+taking one representative per nonempty neighborhood. It remains
+connected and locally finite, has the same norm, and cannot be
+finite since every finite restriction had strictly smaller norm.
+This proves assertions 1 and 2.
+
+Suppose now that $x$ is an accumulation point but not a left
+limit. The direct use of \cite{C} above already handles the
+case $x\ge\sqrt2$ with an infinite degree bound. Otherwise
+there is a sequence of finite connected reduced graphs $G_i$
+of uniformly bounded degrees with $s(G_i)>x$ tending to $x$.
+Indeed use exhaustion from above $x$, components, reduction
+and, if $x<\sqrt2$, the degree bound at a fixed number between
+$x$ and $\sqrt2$. There is a gap $(z,x)$ with $0<z<x$.
+By \cite[Section 4, finite witness proposition]{E}, each $G_i$
+has a restriction of norm at least $x$ on at most
+$x^2/(x^2-z^2)$ vertices on each side. Since these sizes
+give finitely many values, for all large $i$ the norm of
+the restriction is exactly $x$. Take a connected component
+of that value. After passage to a subsequence it is a fixed
+finite graph $H$ embedded in each $G_i$.
+
+Root each graph inside $H$. Uniform degree bounds permit diagonal
+extraction on integer balls about the root with $H$ distinguished.
+This gives a connected rooted graph containing $H$. It is
+infinite since the orders, hence diameters, tend to infinity.
+It is reduced since any distinctions between two vertices
+in a fixed ball are visible one layer farther out. Every finite
+restriction occurs in arbitrarily late $G_i$, so its norm
+is at most $x$. The copy of $H$ gives equality for the full
+graph. All degree and girth bounds pass to the limit.
+Finally, below $\sqrt2$ a finite restriction of equal norm
+must dominate a connected graph \cite[Theorem 1.1]{A}, which
+is impossible on an infinite locally finite graph.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:global}]
+Theorem~\ref{th:class} applies with both bounds infinite
+and $g=1$. Every accumulation point is a left limit, by the
+last assertion below $\sqrt2$ and the half-line of
+\cite[Theorem 1.1]{C} above $1.37786$. Conversely any
+infinite connected locally finite realization has its value
+in $\N'$ by the same two facts, assuming finite norm.
+
+To get reduced nested finite witnesses from an infinite reduced
+realization with all finite costs strictly smaller, exhaust by
+connected finite restrictions. At each step include vertices
+distinguishing all same-side pairs of the previous finite graph.
+Reduce the enlarged restriction keeping the previous vertices
+as the preferred representatives of their classes. To ensure
+exhaustion if desired, before the reduction also protect any
+prescribed finite set by including its distinguishing vertices,
+and include paths to keep the restriction connected. By finite
+exhaustion require the new norm to exceed the previous one
+and tend to the given value. This gives the stated induced
+embeddings. The converse follows just by taking norms.
+\end{proof}
+
+\begin{thebibliography}{T}
+\bibitem{A} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/accumulation.pdf}{Two more edges and the second accumulation point of Schur idempotent norms}.
+\bibitem{C} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/connected.tex}{Connected interpolation for Schur idempotent norms}.
+\bibitem{E} Etz--Gray, \href{https://doi.org/10.5281/zenodo.25303561}{Row degree and the set of norms of idempotent Schur multipliers}.
+\bibitem{T} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/tripod.tex}{The tripod threshold for Schur idempotent norms}.
+\end{thebibliography}
+\end{document}

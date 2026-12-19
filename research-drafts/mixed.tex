@@ -1,0 +1,705 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\ep}{\epsilon}
+\newcommand{\dd}{\delta}
+\title[Mixed spacings for Schur norms]{Mixed spacings of sparse leaves\\
+and the sharp even spacing problem for Schur norms}
+\date{Research draft. Not independently reviewed or Lean-verified.}
+\begin{document}
+\begin{abstract}
+The effect of a long gap between leaves on a double ray depends
+on its parity. An even gap of length $n$ can compete with an
+odd gap of length $2n+1$. We compute the leading term uniformly
+for arbitrary mixtures at these two scales. In the limiting
+optimization the odd gaps couple the masses across them, while
+the even gaps add a linear term on each side and separate the
+problem into independent pieces. We deduce that among all sets of
+marks of minimum spacing at least $2n$, for all sufficiently
+large $n$, the exact maximum Schur multiplier norm is attained by
+spacing $2n+1$. We also characterize all maximizers.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+
+Denote by $P(S)$ the double ray with a leaf at each mark in
+$\varnothing\ne S\subseteq\Z$. Write $f(S)$ for the norm of
+Schur multiplication by its biadjacency mask on operators
+between complex coordinate Hilbert spaces. Put
+\[
+   Y=P(\{0\}),\qquad \sigma=f(\{0\}),\qquad T_q=f(q\Z).
+\]
+The number $\sigma$ is the first perfect point of the spectrum
+\cite{C}. Use $r\approx 0.88883153$,
+$\rho=r^2$ from \cite{P} and $\cA>0$ from \cite[(2)]{E},
+and the functions $\cJ_0,\cJ_1$ of \cite[\S4]{O}. Recall that
+$\cJ_e$ is symmetric, concave, continuous and homogeneous of
+degree one on the closed positive quadrant, with
+\[
+ J_e=\cJ_e(1,1)>0,\qquad
+ \omega^{-1}\sqrt{ab}\le\cJ_e(a,b)/J_e\le\omega\sqrt{ab},
+ \qquad \omega=(r+r^{-1})/2<1.007 .
+\]
+For an integer $n$ set
+\[
+       q=2n+1,\qquad \dd=r^n,\qquad e=n\bmod2 .
+\]
+Throughout, $\cO,\cE$ are the consecutive pairs $i<j$ of $S$
+with odd and even differences, respectively. For the odd
+pairs write $j-i=q+2g_{ij}$.
+
+\begin{theorem}\label{th:mixed}
+Fix an integer $D\ge0$. Suppose every odd gap is at least
+$2n+1$ and every even gap at least $n-D$. Then
+\begin{align}
+ f(S)&=\sigma+\dd\,\cV_n(S)+o(\dd),\label{eq:main}\\
+ \cV_n(S)&=\sup_{\lambda}\left\{
+   \sum_{\cO}\cJ_e(\lambda_i,\rho^{g_{ij}}\lambda_j)
+     +\cA\sum_{\cE}r^{j-i-n}(\lambda_i+\lambda_j)
+                                     \right\},\label{eq:model}
+\end{align}
+uniformly in all such sets, finite or infinite, as $n\to\infty$.
+The supremum is over probabilities on $S$.
+\end{theorem}
+
+For example a chain of odd gaps contributes its own optimization,
+with a linear term at either end incident with an even gap.
+Take the supremum of these values over the chains, counting
+an isolated mark as a chain. This is exactly \eqref{eq:model}
+by homogeneity. A probability need only use one chain to
+approach the supremum. The even term can detect a leaf at which
+the limiting probability is zero.
+
+\begin{theorem}\label{th:sharp}
+For all sufficiently large $n$, among sets with minimum spacing
+at least $2n$ the maximum is $T_{2n+1}$. Equality holds precisely
+for sets containing arbitrarily long arithmetic progressions of
+common difference $2n+1$.
+\end{theorem}
+
+The odd case holds for every spacing by \cite[Theorem 1.1]{F}.
+We give a version with two independently prescribed spacings
+in Section~\ref{sec:max}.
+
+\subsection{Notation for the proof}
+For a nonnegative summable vertex weight $w$, with symmetric
+adjacency $A$, put
+\[
+ D_w=\diag(\sqrt{w_v}),\quad H_w=D_w A D_w,\quad
+ E(w)=\Tr |H_w|,\qquad \Phi(w)=E(w)-\sigma\|w\|_1 .
+\]
+The norm is the supremum of $E$ over probabilities.
+$E$ is homogeneous and concave \cite{F}. The one-mark maximizer
+$p$ is unique and positive, with $p_i\asymp r^{|i|}$ on the
+spine \cite{P,E}. Write $p^k$ for its translate to mark $k$,
+using zero at all other leaves. At finite $S$ take a maximizing
+probability $x$. As in \cite[\S2]{A}, there is such a maximizer
+by tightness on the two bare ends. The odd spacing theorem
+applied at the largest odd integer at most $n-D$ gives
+$f(S)=\sigma+o(1)$ uniformly.
+
+A \emph{cluster} will mean a maximal string of marks joined
+by even gaps, including singleton strings. We first separate
+these clusters by cuts in the odd gaps. This is the opposite
+partition to the one used to optimize \eqref{eq:model}.
+All constants in the proof can depend on $D$.
+
+
+\section{Testing a cluster on prescribed masses}\label{sec:trial}
+
+A \emph{free arm} on the double ray of a cluster starts at its
+first or last mark and runs outwards. Use the bipartition
+with the marks of that cluster on the columns, so that the
+column index counts two spine edges. Set
+\[
+ N=\lceil(n-D)/2\rceil,\quad m=\lfloor N/2\rfloor,\quad
+ \alpha=1.049,\quad\chi=\alpha^{-4},\quad\eta=0.86.
+\]
+Thus $\rho^N\asymp\dd$ and $\chi\eta^2<\rho^2$.
+On each separate cluster use the trial factorization with
+column Gram $Z$ of \cite[(9)]{E}, using the lower spacing
+bound $N$ in column indices. The rows are represented by
+their least-length vectors. Denote the two within-side
+Grams together by $F$ and set $d(v)=F_{vv}-\sigma$.
+Both the trial and its bounds apply with a lower bound in
+place of the minimum spacing, including to a singleton.
+Indeed the retained blocks are still disjoint, and
+a neighboring mark farther away than $N+O(1)$ contributes
+zero in the normalized limit in \cite[Lemma 5.1]{E}.
+
+We take disjoint copies of these double rays. Assign sites
+to nearest marks within their own cluster in spine distance,
+breaking ties arbitrarily, and leaves to their marks.
+For a vertex $v$ write $l(v)$ for this distance, zero at a leaf.
+Write $G$ for the two within-side Grams of the optimal
+factorization of $Y$ at $\sigma$.
+
+\begin{lemma}\label{lem:trial}
+Suppose a nonnegative weight $u$ on these copies satisfies
+\begin{equation}\label{eq:exp}
+            \sum_{l(v)\ge j}u_v\le C_0\alpha^{-2j}
+                      \qquad (j\ge0).
+\end{equation}
+Then $\sum_v u_v|d(v)|=O(\dd)$. If also
+$\|u-\sum_k b_k p^k\|_1=o(1)$ with $b_k\ge0$, then
+\begin{equation}\label{eq:cost}
+    \sum_v u_v d(v)=\cA\sum_{\cE} r^{j-i}(b_i+b_j)+o(\dd).
+\end{equation}
+On each free arm index sites from its own mark by $s\ge0$.
+With $F$ in these coordinates,
+\begin{equation}\label{eq:local}
+ \sum_{\text{free arms}}\sum_{s\ge0}u_s
+    \max_{t\ge0,\ |t-s|\le2}|F_{st}-G_{st}|^2=o(\dd).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Column index distance $a$ differs by at most one from
+$l(v)/2$ when using the convention of \cite[\S4]{E} on rows.
+The price estimates of \cite[Proposition 4.2]{E} give
+$|d(v)|=O_J(\rho^N)$ for $a\le J$. Their total absolute cost
+for $a>J$ is at most a constant times
+\[
+ (\chi\eta^2)^m+\rho^{2m}\sum_{a>J}(\chi\eta/\rho)^a ,
+\]
+as in the proof of \cite[Theorem 1.1]{E}. This proves the
+first assertion, and allows replacement by the mixture in
+the second, since the mixture satisfies \eqref{eq:exp} too.
+The pure costs are given by \cite[Lemma 5.1]{E}, with total
+error $o(\dd)\sum b_k=o(\dd)$. Terms beyond a nearest
+neighbor on either side cost $O(\dd^2)$ in total.
+
+For \eqref{eq:local}, at column distance $a=\lfloor s/2\rfloor$
+the entry errors are at most
+\begin{equation}\label{eq:entries}
+                       C\eta^m\rho^{(m-a)_+}.
+\end{equation}
+For $a\le m$ this follows on columns from \cite[(10)]{E},
+and on rows by
+\[
+  Z^{-1}h-X^{-1}h=-Z^{-1}(Z-X)X^{-1}h ,
+\]
+where $h$ is a spine row and $X$ the one-mark Gram.
+Use the bound on $\|(Z-X)X^{-1}h\|$ just after
+\cite[(15)]{E}. For $a\ge m$ both column Grams are within
+$C\eta^m$ of the bare limiting Gram $B$ on that column by
+\cite[Lemma 4.1 and (3)]{E}, since the arm is free. For the
+row estimates compare both inverses on $h$ to $B^{-1}h$.
+Its entries decay as $\rho^{|j-a|}$ in outward coordinates
+up to a constant. The absolute row sums of $Z-B$ at $j$
+are bounded by $C\eta^{(m-|j-a|)_+}$ by the same lemma,
+and this holds for $X-B$ as well. Summation and uniform
+invertibility prove \eqref{eq:entries}. Unit shifts at the
+endpoints of the rows are harmless.
+Now sum the squares using \eqref{eq:exp}, with at most two
+counts of any site, to obtain $O((\chi\eta^2)^m)=o(\dd)$.
+\end{proof}
+
+\begin{lemma}\label{lem:pure}
+For a cluster with a fixed number of marks and fixed
+$b_k>0$, the mixture $w=\sum b_k p^k$ satisfies
+\[
+           \Phi(w)=\cA\sum_{\cE}r^{j-i}(b_i+b_j)+o(\dd)
+\]
+with the sum over that cluster, uniformly in its gaps.
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{lem:trial} bounds $\Phi$ from above by this
+expression, since the weighted sum of squared lengths bounds
+the trace energy. For the reverse bound use a factorization
+of weighted cost exactly $E(w)$, possible since $w>0$.
+Indeed use the positive square root of $|H_w|$ and its
+product with $\operatorname{sgn}H_w$, dividing each vector at
+$v$ by $\sqrt{w_v}$, to obtain factors of $A$. Equivalently
+use the singular value decomposition on the bipartite block.
+Let $Q$ be the column Gram and $c_k$ the average squared
+length on $p^k$ minus $\sigma$. Then
+\[
+      c_k\ge0,\qquad \sum b_k c_k=\Phi(w)=O(\dd).
+\]
+The residual calculation of \cite[Lemma 2.1]{E} gives, in
+column indexing centered at $k$,
+\[
+ c_k\ge\sum_{l\in\Z}p_{2l}\sup_{z\ {\rm finite}}
+    \big(2\langle z,(Q-X)e_l\rangle-\langle z,Qz\rangle\big).
+\]
+Indeed expansion of that squared residual only needs the
+weighted cost. All weighted factors are Hilbert--Schmidt
+because $w\ge b_kp^k$. Near each mark the individual factors
+have bounded lengths on each fixed window by the same inequality
+and bounded total cost. Thus $Q$ tends entrywise to $X$
+in coordinates at \emph{each} mark, by testing one coordinate
+in the displayed supremum and using $c_k=O(\dd)$.
+
+Now keep windows at the two neighboring marks that have
+column distance $N+O(1)$ from $k$. As in
+\cite[Lemma 5.1]{E}, there $Q-X$ in the display tends locally
+to $X-B$ in coordinates at the neighbor. Testing any fixed
+finite $z$ there, then taking the supremum and increasing the
+windows, gives
+\[
+  c_k\ge \cA\sum_{\substack{j\ \text{neighbor of }k\\
+                         \text{in the cluster}}}r^{|j-k|}-o(\dd)
+\]
+in spine indexing. More explicitly, along a subsequence with
+fixed column excess over $N$ on a given side, the mass
+$p_{2l}/r^{|j-k|}$ at offset $h$ in columns tends to
+$(\lim_{a\to\infty}p_{2a}/\rho^a)\rho^{\pm h}$. The local
+supremum in the limit is the squared $X^{-1}$ norm of
+$(X-B)e_h$, giving precisely \cite[(2)]{E}. A side with
+excess tending to infinity contributes $o(\dd)$ to the target.
+This proves the bound by subsequences and hence the lemma.
+\end{proof}
+
+
+\section{The total mass at the odd midpoints}\label{sec:fold}
+
+Return to the maximizer $x$ on the original graph with
+finitely many marks. Assign each spine site to a nearest mark,
+with any tie rule. Denote the cell masses by $b_k$.
+We have
+\begin{equation}\label{eq:conv}
+      \sum_{l(v)\ge j}x_v\le C\alpha^{-2j},\qquad
+                    \|x-\sum b_k p^k\|_1=o(1),
+\end{equation}
+where $l$ now uses all marks. In fact the bare interval
+estimate \cite[Lemma 2.1]{A} gives
+\[
+ \sum_{a<i<b}\alpha^{2\min(i-a,b-i)}x_i\le C(x_a+x_b)
+\]
+on each interval with no interior mark, also with an
+infinite end. The proof only uses $f(S)\ge\sigma$.
+This proves the tail bound. Cutting between cells costs
+$o(1)$ in trace norm by that bound, since each edge costs
+at most the sum of its endpoint masses. The conditional cell
+probabilities on $Y$ therefore have weighted mean deficit
+$o(1)$, and \cite[Lemma 6.1]{E} gives \eqref{eq:conv}.
+We also use comparability of neighboring spine masses from
+the projection inequality of \cite[Lemma 2.1]{A}, valid
+since $f(S)\le1.28$ for large $n$.
+
+At each odd gap take its two arms of length $n$, one
+from each bounding mark into the gap. Write $x_s^u$ for
+the mass at distance $s$ on such an arm $u$ and
+$a_u=x_0^u/p_0$. We count a mark twice if it has two arms.
+
+\begin{prop}\label{prop:fold}
+Uniformly in the finite pattern,
+\begin{align}
+  f(S)-\sigma &\le C\dd,\qquad
+                \sum_u x_s^u\le C r^s\quad(0\le s\le n),
+                                                 \label{eq:bound}\\
+  \sum_u\sum_{s=1}^n\frac{(x_s^u-a_u p_s)^2}{p_s}
+                        &\le C\dd.               \label{eq:sq}
+\end{align}
+\end{prop}
+
+\begin{proof}
+Set $y_s=\sum_u x_s^u$ for $0\le s\le n$ and zero for
+$s>n$. Write $b=y_n$. Cut at the end of every such arm,
+just after site $n$. When the arms meet at an edge cut it
+only once. The total cutting cost is $O(b)$ by the neighbor
+bound. Leftover middle pieces are bare and have norm at most
+$4/\pi<\sigma$. The other pieces are restrictions of separate
+clusters. Extend their weights by zero on the respective
+double rays, and call this family of weights $w$.
+It satisfies \eqref{eq:exp}, so the trial cost on $w$
+is at most $\sigma\|w\|_1+C\dd$. Thus
+\begin{equation}\label{eq:def}
+   f(S)-\sigma\le C(\dd+b),\qquad
+   \sum_v w_v F_{vv}-E(w)\le C(\dd+b)
+\end{equation}
+by $f(S)\ge\sigma$, summing on the disjoint cluster copies.
+
+On a free arm let $a_i'=G_{i,i+2}$ and
+\[
+ \mathcal D_i(z)=a'_{i-1}z_{i-1}-\sigma z_i+
+                      \sigma z_{i+1}-a_i'z_{i+2},\qquad i\ge1 .
+\]
+Hereafter extend each $x^u$ by zero past $n$. We claim
+\begin{equation}\label{eq:err}
+  |\mathcal D_i(x^u)|\le C\sum_{s=i-1}^{i+2} e_s^u\sqrt{x_s^u},
+        \qquad \sum_{u,s}(e_s^u)^2\le C(\dd+b)
+\end{equation}
+for some nonnegative errors. Indeed, use the two copies
+of the trial vectors to write $A=VW^*$ and $F=VV^*=WW^*$
+as in \cite[\S2]{R}. Take the row norms of
+$D_wV-(\operatorname{sgn}H_w)D_w W$. Their squares sum to
+at most twice the second left side of \eqref{eq:def}.
+Pairing the residual at a neighbor of $i$ with the vector
+at $i+1$, multiplying by the square root of the neighbor's
+mass, summing and antisymmetrizing gives the commutator
+$A\diag(w)F-F\diag(w)A$, as in \cite[Lemma 4.1]{A}.
+This proves the desired bound with trial entries in the
+four coefficients. To change them to $G$ add to each error
+the maximum in \eqref{eq:local} times $\sqrt{x_s^u}$.
+Equation \eqref{eq:local} and bounded multiplicities
+give \eqref{eq:err}.
+
+Folding the arms by addition and using Cauchy--Schwarz now gives
+\begin{equation}\label{eq:fold}
+        |\mathcal D_i(y)|\le
+            C\sqrt{\dd+b}\,\sqrt{y_{i-1}+y_i+y_{i+1}+y_{i+2}} .
+\end{equation}
+For $0<k<n$ apply the bare interval estimate between
+the two sites at distance $n-k$ in each odd gap and add.
+Both sites at distance $n$ are at least $k$ from the new ends, so
+\begin{equation}\label{eq:grow}
+            b\le C(\alpha^{-2})^k y_{n-k}.
+\end{equation}
+We can now use the transfer estimate \cite[Lemma 2.2]{R}.
+Its proof uses only the recurrence error \eqref{eq:fold},
+a uniform bound on the entries, and, for its second assertion,
+the growth condition \eqref{eq:grow} with
+$\alpha^{-2}<\sqrt r$. If $b\ge\dd$ use the second assertion
+with cut parameter $b$, obtaining $b\le C r^n$.
+In all cases use the first assertion with cut parameter
+$C'\dd\ge b$ to get $y_{n-k}\le C\dd r^{-k}$.
+Together with \eqref{eq:def} this proves \eqref{eq:bound}.
+
+Finally \eqref{eq:err} and $x_s^u\le Cr^s$ give
+$\sum_u\sum_{i\ge1}r^{-i}|\mathcal D_i(x^u)|^2\le C\dd$. Apply the half-line
+inverse estimate in \cite[Lemma 4.1]{A} to each
+$r^{-s/2}(x_s^u-a_u p_s)$, which vanishes at zero.
+The one-mark recurrence is exact on $p$, proving \eqref{eq:sq}.
+\end{proof}
+
+\begin{cor}\label{cor:cut}
+For every $B,M\ge1$ we have
+\begin{align*}
+     f(S)&\le\max_I f(I)+C\dd(\alpha^{-2B}+1/M),\\
+     \cV_n(S)&\le\max_I\cV_n(I)+C(r^B+1/M),
+\end{align*}
+where $I$ runs through consecutive blocks containing at most
+$M$ clusters with all odd offsets $g_{ij}\le B$.
+\end{cor}
+\begin{proof}
+At the middle edge of an odd gap the two masses sum to
+at most $C\alpha^{-2g_{ij}}$ times the sum at the two arm
+ends, by bare interval attenuation. Cut all odd gaps with
+$g_{ij}>B$ and also every $M$th odd gap, choosing the residue
+class of least total cost. Proposition~\ref{prop:fold} proves
+the first assertion by bounding each piece by its mass times
+the corresponding block norm. For the second use the same
+averaging with a maximizing probability in \eqref{eq:model}.
+Each cut removes at most $C r^{g_{ij}}(\lambda_i+\lambda_j)$.
+\end{proof}
+
+
+\section{Separating the two contributions}\label{sec:separate}
+
+Consider a cut on an arm at distance $h=n-R$ from its mark.
+Write the weighted graph as $(U,V)$, joined by the edge at
+the cut, with $U$ containing the mark. Write $(U_0,V_0)$
+for the same cut on $Y$ with masses $a p$ for some $a>0$.
+The operation we need is
+\[
+         (U,V)\longmapsto (U,V_0)\ \sqcup\ (U_0,V).
+\]
+It adds mass $a$ and separates the cluster on the $U$ side
+from the odd gap on the $V$ side. The full reference profile
+has $\Phi=0$.
+
+\begin{lemma}\label{lem:cut}
+Suppose $a$, the mark mass and its leaf mass are bounded
+above and away from zero, the neighboring masses are bounded,
+and the arm masses $u_s$ satisfy
+\[
+  \sum_{s=1}^n\frac{(u_s-a p_s)^2}{p_s}\le C\dd,\qquad
+                                     u_{n+1}\le C\dd .
+\]
+Suppose also that the arm is bare through $n+1$.
+For every sufficiently large fixed $L$ one can choose
+$L\le R\le2L$ so that
+\[
+       |\Phi(U,V)-\Phi(U,V_0)-\Phi(U_0,V)|
+                \le (C'/\sqrt L+o_L(1))\dd .
+\]
+Here $o_L(1)\to0$ as $n\to\infty$ at fixed $L$.
+The bounds are independent of the continuation on the
+other side of the mark.
+\end{lemma}
+
+\begin{proof}
+This is the absolute four-term estimate in the proof of
+\cite[Lemma 3.1]{O}, before using the sign of the reference
+comparison. To spell out its applicability, divide all masses
+by $a$. Write $M,M_0$ for the outgoing messages of $U,U_0$
+at the cut and $N,N_0$ for those of $V,V_0$ in the opposite
+direction at frequency $t>0$. The message of a site of mass
+$z$ with incoming messages $m_l$ is $(t/z+\sum m_l)^{-1}$,
+zero for $z=0$. Since $\Phi(U_0,V_0)=0$, the signed difference
+in the assertion is, after scaling,
+\[
+     \frac2\pi\int_0^\infty
+        \log\frac{(1+MN)(1+M_0N_0)}{(1+MN_0)(1+M_0N)}\,dt .
+\]
+Choose $h$ as in \cite[(9)]{O}. The bound there on
+$|\log(M/M_0)|$ uses only the leaf, the mass at its mark,
+the bounded first mass on the other side and the arm through
+$h$. It is at most $C(\theta^h+r^{(n-h)/2}/\sqrt L)$ with
+$\theta<1$. The integral of the absolute logarithmic derivative
+in the outgoing argument, along any logarithmic interpolate
+of $M,M_0$, is at most $Cr^{(n+h)/2}$ by \cite[(10)]{O}
+since that interpolate is at most $Cr^h/t$.
+Integrating along this interpolation proves the estimate.
+\end{proof}
+
+\subsection{Upper bound in Theorem~\ref{th:mixed}}
+By Corollary~\ref{cor:cut} we may fix $M,B$. The number of
+even gaps is unrestricted. If there is only one cluster the
+upper bound is \cite[Theorem 1.1]{E}. Otherwise fix a small
+$\zeta>0$. Replace $x$ by
+\[
+       u=(1-\zeta)x+\zeta\sum_{k\in K}p^k/|K|,
+\]
+where $K$ consists of all marks incident with odd gaps. By
+concavity $\Phi(u)\ge (1-\zeta)(f(S)-\sigma)$. Now every
+member of $K$ and its leaf have mass bounded away from zero.
+At such a mark $k$ put $a_k=u_k/p_0$. Equations
+\eqref{eq:bound}--\eqref{eq:sq} imply the hypotheses of
+Lemma~\ref{lem:cut} at every arm. Indeed the pure profiles
+added from behind a mark other than their own are $O(\dd r^s)$
+there, and those from across the gap are $O(r^{2n-s})$
+through $s=n+1$. Their squared weighted errors are $O(\dd)$
+by summation, including the adjustment at $s=0$.
+For the original $x$ at $n+1$ use neighbor comparability.
+
+Perform the operation of Lemma~\ref{lem:cut} on every arm
+in the odd gaps. The data needed through $n+1$ on a facing
+arm are unchanged by a previous operation, since $L\ge2$.
+The result is a family of separate clusters with the new
+bare tails, and one two-mark graph per odd gap. Each two-mark
+graph has exact profiles $a_i p,a_j p$ up to the cuts on
+the approaching arms, with the original intervening string
+and full bare arms on the outside. Thus
+\begin{equation}\label{eq:detach}
+ \Phi(u)\le \sum_{\rm clusters}\Phi+\sum_{\rm odd\ gaps}\Phi
+                    +(C_{M,\zeta}/\sqrt L+o_L(1))\dd .
+\end{equation}
+
+Put $\lambda_k=(1-\zeta)b_k+\zeta\mathbf{1}_{k\in K}/|K|$,
+where $b_k$ is as in \eqref{eq:conv}. These form a probability.
+By \eqref{eq:conv}, $|a_k-\lambda_k|=o(1)$ on $K$ since
+all other profiles at a mark have masses $O(\dd)$.
+The new weights on the disjoint clusters are within $o(1)$
+in $\ell^1$ of $\sum\lambda_k p^k$ there. Indeed before the
+cuts this holds on the full graph. Restriction loses only
+tails of the profiles at distance at least $n-2L$ from their
+respective marks, and the newly introduced bare tails have
+mass $O_{M,L}(\dd)$. Estimate \eqref{eq:exp} holds as well,
+since every retained site has a nearest mark in its own cluster.
+By Lemma~\ref{lem:trial} the first sum in \eqref{eq:detach}
+is at most the even term of $\dd\,\cV_n$ evaluated at
+$\lambda$, up to $o_L(\dd)$.
+
+Every intervening string has bounded length for fixed $B,L$,
+and its masses are $O_{B,L}(\dd)$ by \eqref{eq:bound}
+and neighbor comparability, including the pure additions.
+Take subsequences on which $e$, the offsets and the cut
+positions relative to $n$ are fixed and all amplitudes and
+rescaled intervening masses converge. By \cite[Lemmas 4.1
+and 4.3]{O} each two-mark graph contributes at most
+$\dd\cJ_e(\lambda_i,\rho^{g_{ij}}\lambda_j)+o_L(\dd)$ by
+continuity. Thus the upper bound follows by sending first
+$n$, then $L$ to infinity, and then $\zeta$ to zero,
+using \eqref{eq:bound}. All estimates are uniform with $B,M$
+fixed by the subsequence criterion.
+
+\subsection{Lower bound}
+In \eqref{eq:model} take the best chain of odd gaps.
+By the averaging in Corollary~\ref{cor:cut}, losing at most
+$C(r^B+1/M)$, use a part with at most $M$ marks and offsets
+at most $B$. Retain one immediate even neighbor at either
+end whenever its edge contributed a linear term. Formally
+one can first make the cuts in that corollary, then take
+the best odd chain of the resulting block and adjoin those
+neighbors. Giving them mass zero retains the value. Hence
+we need only a bounded number of marks, and the lower bound
+for the resulting consecutive block suffices by restriction.
+
+Pass to subsequences with fixed combinatorics, parity, odd
+offsets and limits of $r^{j-i-n}$ on the even gaps. The
+limiting objective is continuous on the finite simplex,
+and the objectives converge uniformly there. Fix any strictly
+positive probability $\lambda$ on these marks. On the
+separate clusters put the mixtures of Lemma~\ref{lem:pure}
+with $b_k=\lambda_k$. This realizes the entire even term
+in $\Phi$ to within $o(\dd)$.
+
+Join the clusters successively along the odd gaps. At a gap
+of length $2n+1+2g$ use fixed cuts $n-R,n-S$ on its two
+arms, discarding the bare tails, and insert $R+S+2g$ sites
+of masses $\dd z_l$ with fixed $z_l\ge0$. The gain divided
+by $\dd$ has the same limit as for joining the two pure
+profiles at the incident marks. To see this, on each free
+arm the mixture is $\lambda_k p_s(1+O_\lambda(\dd))$
+uniformly for all $s\ge0$, since every other mark of
+its cluster is behind it at distance at least $n-D$.
+The leaf has its pure mass. Hence the endpoint messages
+at frequencies $\dd t$ have the same limits by
+\cite[(6)]{O}, since the first nonfacing masses stay bounded.
+The removed tails divided by $\dd$ have the same $\ell^1$
+limits. This gives the assertion by the matching integral
+and domination in \cite[Lemma 4.1]{O}. Previous joins
+change only the nonfacing side.
+
+By \cite[Lemma 4.3]{O} the supremum of the limiting gains
+over these choices is the sum of the odd terms at $\lambda$.
+The final total mass tends to one, so dividing by that mass
+gives the lower bound. Approximate boundary probabilities by
+positive ones, then let $B,M$ grow. This proves both bounds
+uniformly for finite sets. Exhaustion by finite consecutive
+blocks gives the result for infinite sets by finite restriction
+for $f$ and nonnegativity and homogeneity for $\cV_n$.
+\hfill$\square$
+
+
+\section{The exact maximum}\label{sec:max}
+
+Let $d=d(n)$ be even, $d\ge n-D$, and impose the constraints
+\begin{equation}\label{eq:rules}
+       \text{odd gaps at least }q=2n+1,\qquad
+       \text{even gaps at least }d .
+\end{equation}
+Write $M(q,d)$ for the supremum of the corresponding norms.
+
+\begin{theorem}\label{th:maximum}
+Uniformly under these hypotheses,
+\begin{equation}\label{eq:compare}
+ M(q,d)-\sigma=\max\{J_e r^n,2\cA r^d\}+o(r^n).
+\end{equation}
+Fix $\kappa>0$. If $2\cA r^{d-n}\le(1-\kappa)J_e$,
+then for all sufficiently large $n$,
+\[
+                         M(q,d)=T_q .
+\]
+The maximizers are precisely the admissible sets containing
+arbitrarily long progressions of step $q$. Moreover all values
+in $[\sigma,T_q]$ are attained in this class.
+\end{theorem}
+
+\begin{proof}
+An odd gap contributes at most
+$J_e(\lambda_i+\lambda_j)/2$ by monotonicity in the arguments
+and concavity and symmetry. Monotonicity follows from
+superadditivity and nonnegativity. An even gap contributes
+at most $\cA r^{d-n}(\lambda_i+\lambda_j)$.
+Using the two incident sides at each site and the two
+periodic examples gives \eqref{eq:compare} by
+Theorem~\ref{th:mixed}.
+
+For the exact result first take finitely many marks.
+Group together maximal runs whose internal gaps are
+strictly less than $q$, hence even. For each run use the
+piece from $n$ sites before its first mark to $n$ sites after
+its last, inclusively, with all the leaves. The pieces are
+disjoint. Complete the partition by bare single sites.
+For a singleton run the periodic reflection is $P(q\Z)$.
+For a longer run, in its periodic reflection the internal
+gaps are repeated in alternating order and gaps between
+copies have length $q$. Each mark is incident with at
+least one even gap. The preceding bounds and the uniformity
+in Theorem~\ref{th:mixed} therefore give a norm at most
+\[
+       \sigma+\dd\left((1-\kappa/2)J_e+o(1)\right)<T_q
+\]
+with a common strict bound for all longer runs. Use
+\cite[Corollary 1.2]{O} for the last comparison.
+By reflection \cite[Theorem 3.1]{F} this proves the upper
+bound, also for arbitrary sets by exhaustion.
+
+Suppose now the lengths of progressions of step $q$ are
+bounded by $l$. For each finite consecutive block of marks,
+call the bare pieces and the pieces of longer runs bad.
+All bad pieces have reflected norm at most $t_0<T_q$
+independent of the block, at fixed $n$. Removing them leaves
+at most $l$ successive singleton pieces per component, each
+component a finite restriction of $P(q\Z)$. Their norms have
+a common bound $t_1<T_q$ by the finite domination argument
+of \cite[\S4]{F}. If a sequence of blocks had norms tending
+to $T_q$, the local variational formula and reflection
+\cite[\S\S2--3]{F} would supply probabilities $v$ there with
+$E(v)\to T_q$ and mass $b$ of the bad pieces tending to zero.
+Indeed the bound on their normalized logarithmic objective is
+$(1-b)\log T_q+b\log t_0$ and the trial energy is at least
+the exponential of that objective. But separating the bad
+coordinates in both diagonal factors gives
+$E(v)\le t_1+6\sqrt b$, a contradiction. Conversely arbitrarily
+long progressions suffice by restriction. Finally the subclass
+using just odd gaps fills $[\sigma,T_q]$ by \cite[Theorem 1.1]{I}.
+\end{proof}
+
+Taking $d=2n$ proves Theorem~\ref{th:sharp}. In particular a
+single extra allowed spacing can leave the whole norm set
+unchanged.
+
+\section{Two consecutive spacings under magnification}
+
+There is a different effect if we require \emph{only} the two
+spacings $2n,2n+1$. For $l\ge1$ write
+\[
+  w_{e,l}=\max_{\lambda\ \text{probability on }[1,l]}
+             \sum_{j=1}^{l-1}\cJ_e(\lambda_j,\lambda_{j+1})/J_e,
+            \qquad w_{e,\infty}=1.
+\]
+
+\begin{cor}\label{cor:binary}
+For two-sided infinite sequences of gaps in $\{2n,2n+1\}$,
+the sets of values of $(f(S)-\sigma)/(T_{2n+1}-\sigma)$
+converge in Hausdorff distance, along $n\bmod2=e$, to
+\[
+                 \{0=w_{e,1}<w_{e,2}=\tfrac12
+                      <w_{e,3}<\cdots\}\cup\{1\}.
+\]
+More precisely the value is $w_{e,l}+o(1)$ uniformly, where
+$l$ is the supremum of the number of marks on a chain with
+gaps $2n+1$.
+\end{cor}
+\begin{proof}
+The even terms are uniformly $O(r^n)$ in the model, so the
+description follows by the chain interpretation. Each possible
+length occurs by repeating a chain with a single even gap
+between copies, or taking all odd gaps. Equal masses show
+$w_{e,l}\ge 1-1/l$, and the linear bound gives $w_{e,l}\le1$.
+Every finite-chain maximizer is positive, since giving a small
+mass $h$ to a vacant neighbor of positive mass after scaling
+the others by $1-h$ gains order $\sqrt h$ and loses $O(h)$.
+The same argument upon appending one mark proves strict
+increase. Symmetry and concavity give $w_{e,2}=1/2$.
+\end{proof}
+
+Thus this pair of spacings has a countable limit, while two
+odd spacings differing by two or four give a limit containing
+an interval \cite{B}. The behavior very close to the top
+at fixed $n$ is a separate question.
+
+\begin{thebibliography}{T}
+\bibitem{A} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/arms.tex}{Relative estimates at every leaf of a sparsely marked double ray}.
+\bibitem{C} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/comb.tex}{The first perfect point of the Schur idempotent norm spectrum}.
+\bibitem{E} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/even.tex}{The leading interaction of sparse leaves at the first perfect Schur norm}.
+\bibitem{F} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/reflection.tex}{A local variational formula for Schur norms on trees and a sharp spacing theorem for pendant vertices}.
+\bibitem{O} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/odd.tex}{A nearest-neighbor formula for Schur norms at sparse odd spacings}.
+\bibitem{I} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/onset.tex}{Intervals of Schur idempotent norms start at the first perfect point}.
+\bibitem{P} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/ratios.tex}{An exact decay equation for the optimizing weights at the first perfect Schur norm}.
+\bibitem{R} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/rates.tex}{Sharp rates of accumulation on both sides of the first perfect Schur norm}.
+\bibitem{B} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/binary.tex}{Intervals of Schur idempotent norms with just two spacings}.
+\end{thebibliography}
+\end{document}

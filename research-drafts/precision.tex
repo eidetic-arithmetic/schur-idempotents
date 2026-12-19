@@ -1,0 +1,170 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=0.97in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\title[Enclosing the first perfect Schur norm]{High precision enclosures of the first perfect Schur norm\\
+and its geometric decay parameter}
+\date{Research draft. Not independently reviewed or Lean-verified.}
+\begin{document}
+\begin{abstract}
+The first perfect point of the Schur idempotent norms and its
+geometric decay parameter are enclosed to over one hundred twenty decimal
+places. A single positive vector on a finite tree gives both
+bounds. The upper bound uses only an envelope for the unknown
+maximizer on the infinite tree. The frequency sum for the
+gradient is independent of the smallest nonzero eigenvalue.
+\end{abstract}
+\maketitle
+
+\section{A certificate from one vector}
+Let $Y$ be the double ray with one extra leaf and let $\sigma$
+be the norm of Schur multiplication by its biadjacency mask on
+operators between complex Hilbert spaces. This is the first
+perfect point of the norm spectrum \cite{C}. Let $r$ be the
+parameter giving exponential decay of the optimizing masses
+in \cite[Theorem 1.1]{R}. The two numbers control the leading
+interaction of distant leaves \cite{O}. Throughout, writing successive
+lines of digits for a number means concatenation.
+
+\begin{theorem}\label{th:prec}
+For the decimal numbers $T,B$ below,
+\[
+                  |\sigma-T|<10^{-123},\qquad |r-B|<10^{-121}.
+\]
+\begin{align*}
+ T&=\texttt{1.274705123672569848197662337164922306413467}\\
+ &\phantom{=\texttt{0.}}\texttt{894894395871692761219497052991929316664033}\\
+ &\phantom{=\texttt{0.}}\texttt{086475695807150490966612472569164843889971}\\
+ B&=\texttt{0.888831531331128612050196902396609892405032}\\
+ &\phantom{=\texttt{0.}}\texttt{348347384987990421492365866364954498046866}\\
+ &\phantom{=\texttt{0.}}\texttt{4511574464017896477001478950716511514350}
+\end{align*}
+\end{theorem}
+
+To explain the precision certificate, use symmetric adjacency
+$A$, masses $p\ge0$, $D=\diag(\sqrt p)$ and the energy
+$E(p)=\Tr|DAD|$. The Schur norm is the supremum of this energy
+over vertex probabilities. On a finite graph $E$ is concave
+and homogeneous, with derivative at each positive mass equal
+to $|DAD|_{ii}/p_i$ \cite{R,G}. We record a general estimate.
+
+\begin{lemma}\label{lem:one}
+Suppose a bipartite graph of maximum degree $\Delta$ has a maximizing
+probability $p^*$. Let $I\subseteq V$ be finite sets of vertices
+and $p$ a strictly positive probability on the induced graph on
+$V$. Assume both probabilities give mass at most $\delta$ to
+the complement of $I$. Suppose that on $V$ the derivatives
+at $p$ satisfy
+\[
+       |g_i-T|\le e\quad(i\in I),\qquad 0\le g_i\le M
+                         \quad(i\in V),\qquad T\ge0.
+\]
+For the norm $s$ on the whole graph,
+\[
+ T-e-T\delta\le s\le T+e+(M+\Delta)\delta
+\]
+provided the neighbors of $I$ all lie in $V$.
+\end{lemma}
+\begin{proof}
+Use $s\ge E(p)=\sum_i g_i p_i$ for the lower bound. In
+$E(p^*)$ delete the edges not entirely in $V$, at cost at
+most $p^*_i+p^*_j$ per edge $ij$ by the trace triangle
+inequality. Both endpoints lie outside $I$. Use concavity
+and homogeneity on the remaining finite graph to get the
+upper bound $\sum_{i\in V} g_i p_i^*$ there.
+\end{proof}
+
+\section{Finite tests}
+Number the pendant vertex $0$, the branching vertex $1$ and
+each of the two vertices at distance $i-1$ along the arms by
+$i\ge2$. Take indices $0\le i<2850$ for $V$ and $0\le i<2600$
+for $I$. The first two integers in \texttt{precision.json}
+are $10^{126}T$ and $10^{124}B$. The third entry is a list of
+$2850$ positive integers. Divide by $10^{302}$ to give the mass
+at each vertex of the corresponding index, before normalizing.
+This gives mass one at the branch. The gradient is scale invariant.
+
+For $p^*$ use the maximizing profile within the box of
+\cite[Section 3]{R}. With branch mass one the mass at index
+$161$ is below $5(0.889)^{161}$ by direct multiplication of
+the first $160$ arm ratios, each bounded above by $1.000002$
+times the reference ratio from \texttt{ratios.json}. Each
+subsequent pair of ratios has product at most
+$(1.000002r)^2<0.889^2$, and a remaining single ratio is below
+$0.91$. Hence at every $i\ge161$ the mass is at most
+$10(0.889)^i$. The mass outside $I$ is below
+$200(0.889)^{2600}<2\cdot10^{-126}$, also after normalization.
+The same final bound for the trial follows by summation.
+
+\subsection{The marginal prices}
+Reflection splits the weighted adjacency into two paths.
+The symmetric path starts at $0$ and has squared edge factor
+$a_1=2$ between $1$ and $2$ and $a_i=1$ elsewhere.
+The other path starts at $2$ and has all $a_i=1$. Each edge
+of the path matrix $H$ has weight $\sqrt{p_i a_i p_{i+1}}$.
+Average the path gradients at each index over the paths
+containing that index. This gives the individual vertex gradient
+by reflection. By Cauchy--Schwarz each path gradient is at most
+$\|H e_i\|/p_i<4$ since the trial has $0.16<p_0<0.17$ and
+$0.85<p_{i+1}/p_i<0.91$ for $i\ge1$.
+
+Use $b=32/31$, $h=\log b$. At each $t=b^k$ use $x_i=t/p_i$
+and compute from the two ends
+\[
+ L_i=1/(x_i+a_{i-1}L_{i-1}),\quad R_i=1/(x_i+a_i R_{i+1}),
+ \quad Z_i=a_{i-1}L_{i-1}+a_i R_{i+1}
+\]
+with missing terms zero. By \cite[Section 2]{R} the $i$-th
+diagonal entry of $H^2/(t^2+H^2)$ is $Z_i/(x_i+Z_i)$.
+The test for a path gradient uses
+\begin{equation}\label{eq:sum}
+          \frac{2h}{\pi}\sum_{k=-19150}^{9600}
+                    \frac{x_i Z_i}{x_i+Z_i}.
+\end{equation}
+For the infinite sum the relative error is at most
+$4/(\exp(\pi^2/h)-1)<10^{-130}$.
+Indeed each eigenvalue $\lambda\ne0$ contributes a nonnegative
+multiple of samples of translates of $1/(2\cosh s)$ after
+$t=\exp s$. The Fourier transform at angular frequency $w$
+is $\pi/(2\cosh(\pi w/2))$ by shifting through the pole at
+$\mathrm i\pi/2$. Periodize with period $h$ and sum the
+nonconstant Fourier coefficients in absolute value relative
+to the constant term.
+
+For the omitted frequencies in \eqref{eq:sum} bound each
+summand before the prefactor by $b^k/p_i$ at the low end and
+$3b^{-k}$ at the high end. The latter uses the sum of adjacent
+masses with the edge factors. The test checks
+$b^{-19150}<10^{-128}\min_{i\in I} p_i$ and
+$b^{-9600}<2\cdot10^{-130}$. Thus the omitted terms contribute
+less than $2\cdot10^{-128}$ on each path after the prefactor.
+
+\begin{proof}[Proof of Theorem~\ref{th:prec}]
+Run \texttt{python3 precision.py} with python-flint. The test
+uses Arb balls at $544$ bits. It verifies the finite inequalities
+above and that each averaged sum differs from $T$ by less than
+$10^{-125}$ on $I$. Use Lemma~\ref{lem:one} with $e=2\cdot10^{-125}$,
+$\delta=2\cdot10^{-126}$, $M=4$ and $\Delta=3$. Finally, by
+\cite[Theorem 1.1]{R}, $r$ is the unique solution in
+$[0.8888315309,0.8888315316]$ of
+\[
+ \sigma^2=\frac{2(1+z)}{(1-z)^2}
+       \left(\sum_{j\ge0}
+                  \frac{z^j(1+z^{2j+1})}{(1-z^{2j+1})^2}\right)^{-1},
+                      \qquad z=r^2 .
+\]
+The same script checks the opposite signs at $B\pm10^{-121}$,
+using $1420$ terms and bounding the rest by the first omitted
+term divided by $1-z$.
+\end{proof}
+\begin{thebibliography}{T}
+\bibitem{C} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/comb.tex}{The first perfect point of the Schur idempotent norm spectrum}.
+\bibitem{G} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/geometric.tex}{The polar factor of a geometric path and a decay equation for Schur multipliers}.
+\bibitem{O} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/odd.tex}{A nearest-neighbor formula for Schur norms at sparse odd spacings}.
+\bibitem{R} \href{https://github.com/eidetic-arithmetic/schur-idempotents/blob/main/research-drafts/ratios.tex}{An exact decay equation for the optimizing weights at the first perfect Schur norm}.
+\end{thebibliography}
+\end{document}
