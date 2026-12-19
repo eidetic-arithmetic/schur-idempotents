@@ -43,7 +43,7 @@ unions, invariance under removing repeated or zero rows and columns
 (reduction), and the Hilbert space factorization bound from \cite[\S3]{EG}.
 For a finite mask the least common bound on the squared lengths of
 vectors factoring its entries by inner products equals $s(A)$
-\cite[\S2]{G}. The infinite version follows by compactness of bounded
+\cite[Appendix]{G}. The infinite version follows by compactness of bounded
 Gram entries and positivity on finite sets.
 
 Let $T_n$ have three arms of $n$ edges from one center, $T_0$ a single
@@ -85,7 +85,7 @@ components are paths and cycles, whose finite norms have only $4/\pi$
 as a possible limit along growing lengths \cite[\S8]{EG}.
 
 Our starting points are the high-girth interpolation method of \cite{EG}
-and the polar criterion in \cite{G}. We replace the regular incidence
+and the polar decomposition argument developed below. We replace the regular incidence
 graph by arbitrarily long subdivisions. The main problem is strictness
 when the polar operator has a kernel. Section~\ref{sec:strict} proves it
 using entries of a Gram difference far from the diagonal.
@@ -190,7 +190,7 @@ If $i\le R-k-1$, we get an induced $T_k$. Indeed $v$ has either one
 neighbor on $P$, or two at distance two, by bipartiteness and geodesicity.
 In the first case use the two directions of $P$ and the connector.
 In the second replace the vertex between those neighbors by $v$ and
-use the remaining connector as the third arm, as in \cite[Prop.~4]{G}.
+use the remaining connector as the third arm.
 The new center has at least $k$ steps in both directions. Earlier
 connector vertices have distance at least two from $P$ and the connector
 is chordless. Thus $i\ge R-k$, whence $d(z,x)\le2k+1$ and
@@ -395,7 +395,7 @@ Write $R=D_{p/w}$, and $r_v=p_v/w_v$. We first claim
 \begin{equation}\label{eq:gram}
  \big\||H|R|H|-HRH\big\|_1\longrightarrow0.
 \end{equation}
-This is a version of the Gram argument in \cite{G}. With $D,S$ as
+Here is the Gram argument. With $D,S$ as
 above put $U=R^{1/2}D$, $V=R^{1/2}SD$. Both squared Hilbert--Schmidt
 norms equal $b$ by Proposition~\ref{prop:diag}, and
 $\|UV^*\|_1=E_{A_X}(p)$. Choose a unitary $Q$ with
@@ -711,7 +711,6 @@ subdivision length and $u_k\to\tau$.
 \bibitem{EG} N. Etz and J. Gray, \emph{Row degree and the set of norms
 of idempotent Schur multipliers}, version 1.0,
 \href{https://doi.org/10.5281/zenodo.25303561}{doi:10.5281/zenodo.25303561}.
-\bibitem{G} J. Gray, \emph{Strict separation of idempotent multiplier norms},
-\href{https://github.com/Jason1649/Math/tree/main/papers/07-Fourier-Norm-Spectra/Separation-of-Idempotent-Norms}{Fourier norm spectra manuscripts}.
+\bibitem{G} J. Gray, \emph{Two more edges and the second accumulation point of Schur idempotent norms}, appendix on factorization and compactness (\texttt{accumulation.pdf}).
 \end{thebibliography}
 \end{document}

@@ -70,7 +70,7 @@ rows and columns may be deleted without changing the norm. See
 \cite[\S3]{EG}. For finite masks the norm is the least common bound
 on the squared vector lengths in an inner product factorization
 $A_{ij}=\ip{u_i}{v_j}$, by the Schur factorization theorem
-(see \cite[\S2]{G} for a short proof). All uses of factorization
+(proved in the appendix). All uses of factorization
 below can be made on finite sets.
 
 \section{A quantitative projection estimate}\label{sec:projection}
@@ -272,14 +272,58 @@ row above the identity matrices, whose norms
 $\sqrt{2j/(j+1)}$ increase to $\sqrt2$.
 This proves Theorem~\ref{th:main}(2).
 
+\section*{Appendix. The factorization and compactness step}
+\label{factorproof}
+Let $A$ be a finite real rectangular mask and $M$ its Schur
+multiplier norm, measured with the operator norm on test matrices.
+If $A_{ij}=\langle u_i,v_j\rangle$ and the squared lengths are
+at most $t$, compressing $X\otimes I$ between the maps
+$e_j\mapsto e_j\otimes v_j$ and $e_i\mapsto e_i\otimes u_i$
+gives the entrywise product with $A$, of norm at most $t\|X\|$.
+
+For the reverse inequality consider the set of coordinatewise
+upper bounds for the diagonals of real positive semidefinite
+block matrices with cross block $A$. It is convex and upward
+closed. It is closed since bounded diagonals bound all entries
+by the two-by-two principal minors. If the constant vector $M$
+were outside, strict separation would give weights $a_i,b_j$
+such that every such Gram matrix has weighted diagonal sum
+strictly greater than $M(\sum_i a_i+\sum_j b_j)$, with a
+uniform positive gap. Upward closure makes all weights
+nonnegative. Increasing them by a sufficiently small constant
+preserves strict separation by nonnegativity of the diagonal.
+
+Write $D_a,D_b$ for the diagonals of the square roots of the
+positive weights. By trace duality,
+\[
+ \|D_a A D_b\|_1
+ =\sup_{\|X\|\le1}\left|\sum_{ij}\sqrt{a_i}A_{ij}X_{ij}\sqrt{b_j}\right|
+ \le M\sqrt{\sum_i a_i}\sqrt{\sum_j b_j},
+\]
+where the left norm is the sum of singular values. Split the
+singular values of $D_a A D_b$ equally between two real factors
+$U,V$ so $UV^{\mathsf T}=D_a A D_b$. The rows of
+$D_a^{-1}U,D_b^{-1}V$ give a completion with weighted sum
+$2\|D_a A D_b\|_1\le M(\sum_i a_i+\sum_j b_j)$, a contradiction.
+
+For an infinite mask with all finite restrictions bounded by $M$,
+take the product of intervals $[-M,M]$ for the Gram entries.
+Symmetry, diagonal bounds, prescribed cross entries and positivity
+on every finite subset are closed conditions. Each finite family
+is feasible by the finite result applied to the union of its
+indices. Compactness gives a simultaneous Gram matrix. Quotient
+the space of finitely supported vectors by the null space of its
+form and complete to obtain the desired vectors. Alternatively
+complex factor vectors for a real mask can be viewed as real
+vectors with inner product the real part of the complex one,
+preserving both lengths and cross entries.
+
 \begin{thebibliography}{EG}
 \bibitem{EG} N. Etz and J. Gray, \emph{Row degree and the set of norms
 of idempotent Schur multipliers}, version 1.0,
 \href{https://doi.org/10.5281/zenodo.25303561}{doi:10.5281/zenodo.25303561}.
 \bibitem{F} J. Gray, \emph{Finite obstructions and one-sided Schur norm limits},
 \href{https://github.com/Jason1649/Math/tree/main/papers/07-Fourier-Norm-Spectra/Amenability-and-Schur-Obstructions}{Fourier norm spectra manuscripts}.
-\bibitem{G} J. Gray, \emph{Strict separation of idempotent multiplier norms},
-\href{https://github.com/Jason1649/Math/tree/main/papers/07-Fourier-Norm-Spectra/Separation-of-Idempotent-Norms}{Fourier norm spectra manuscripts}.
 \bibitem{L} R. H. Levene, \emph{Norms of idempotent Schur multipliers},
 New York J. Math. 20 (2014), 325--352.
 \bibitem{T} \emph{The tripod threshold for Schur idempotent norms},
