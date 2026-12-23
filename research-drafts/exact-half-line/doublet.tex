@@ -1,0 +1,387 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.96in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\title[Two spacings with uniform branching]{Two spacings, a fixed Schur norm, and a choice\\
+within every forty-five outward gaps}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+Throughout an explicit interval beginning at the first
+perfect Schur norm, just two spacings four apart suffice
+for a continuum of pairwise nonisomorphic trees at a
+fixed norm, each with a unique positive maximizing
+probability. The mass can increase locally but contracts
+by a common factor in blocks. A second recursion in the
+finite check forces a binary choice in each block without
+losing contraction. We also determine the logarithmic
+frequency with which a difference of two is insufficient.
+\end{abstract}
+\maketitle
+
+\section{The result}
+Use a double ray with a leaf at each of infinitely many marks
+in both directions. The norm is that of Schur multiplication
+by its biadjacency mask. The trace energy at a probability
+$p$ is $\operatorname{Tr}|D A_{\rm tree} D|$, with symmetric
+adjacency and $D=\operatorname{diag}(\sqrt p)$.
+Retain the notation of \cite[\S1]{N}. In particular
+$\sigma=1.274705123672569848\ldots$ is the one-mark norm,
+$r=.888831531331\ldots$, and
+\[
+ w=t-\sigma,\qquad v=Mw,\qquad
+ C_n=\frac{.15925 A r^n}{2v}
+\]
+where $M$ is the one-mark mass at mark normalization one
+and $A$ the corresponding tail amplitude.
+
+\begin{theorem}\label{th:full}
+Fix $0<w\le10^{-12}$. Choose any $n$ such that
+\[
+                   .258\le Q=C_n^2\le .328 .
+\]
+Such an $n$ exists. Using only the two spacings
+\[
+                       2n+1,\qquad 2n+5
+\]
+there are continuum many pairwise nonisomorphic trees of
+norm exactly $t$, symmetric about a single mark. Each has
+a unique maximizing probability $p$, positive everywhere,
+exponentially localized, with a strict gap at infinity.
+For fixed $t$ the gap is uniform in the family.
+
+More precisely, there is a common length $1\le L\le45$
+and a coding by all binary sequences. Any two codes first
+differing at bit $k\ge1$ give different outward spacings
+somewhere in block $k$ and agree through block $k-1$.
+Blocks have $L$ gaps starting from the central mark.
+The mass ratio across each block is at most $.9$ outwards,
+and each individual ratio lies in $[.3,10/3]$.
+\end{theorem}
+
+Existence of $n$ uses $.258/.328<r^2$.
+For comparison, \cite{B,X} prove binary intervals at all
+sufficiently large spacings, with exact endpoints for the
+whole set of words and many recurrent realizations. The
+present conclusion has explicit price range, persistent
+branching and localization simultaneously.
+
+Put the central mark at zero. Embed each tree in the
+double ray with a leaf at every integer, extending $p$
+by zero on unused leaves. Use the $\ell^2$ metric on
+$z=\sqrt p$.
+\begin{theorem}\label{th:dim}
+For $\alpha=2\log 2/(45\log(10/3))$, at each such $t$ the
+family in Theorem~\ref{th:full} gives a compact set of
+positive $\HH^\alpha$ measure. Over any nondegenerate
+closed subinterval in this price range, the union has
+positive $\HH^{2+\alpha}$ measure.
+\end{theorem}
+
+\section{A narrower bound on the gap cost}
+The ingredient for coding is the following strengthening
+of \cite[Lemma 2.1]{N}. Keep the same inputs and normalized
+cost $F$ at mark masses $1,b$. Thus both inputs may vary
+in the one set \cite[Eq.~(3)]{N}, and cutting an ordinary
+link costs between the bounds on $F$ times the inner mass.
+As before $P$ is the mass of one bare arm and $c$ the
+leaf mass in the one-mark profile.
+
+\begin{lemma}\label{lem:cost}
+For a spacing $2m+1$, put $b=y^2$ and $\lambda=A r^m y$.
+Assume
+\[
+    .3\le b\le 10/3,\qquad
+          3\le\lambda/v,\ \lambda/(bv)\le10
+\]
+where both quantities in the second condition lie in
+$[3,10]$. Then the same conclusions on solutions and
+outputs hold, with
+\[
+ F-w[P+b(1+c+P)]+.15925\lambda
+                         \in[-.000115,.000015]\lambda.
+\]
+\end{lemma}
+\begin{proof}
+We record the substitutions to the proof of
+\cite[Lemma 2.1]{N}. First normalize by the larger mark
+mass, dividing the cost and $\lambda$ by it as well.
+In this proof write $a_1,a_2,\lambda$ for the resulting
+masses and join scale, so $\max a_i=1$, $\min a_i\ge.3$.
+Keep the same outward order. The two scale ratios
+$\lambda/(a_i v)$ are unchanged. The even half lengths and
+phase are as in that proof. The main linear term of the
+cost in this normalization is $w[a_1P+a_2(1+c+P)]$.
+
+By the sharpened \cite[Theorem 1.1]{T} the trial error
+in the cost is at most $(.0000046+1000w)\lambda$.
+The gradient bound $.00592\sqrt\lambda$ and the
+coordinate, weight and Hessian bounds of \cite[\S2]{N}
+still hold. In particular
+\[
+ E_{\rm mix}\le
+ \frac{340\lambda^2 e^2}{\sqrt{a_1a_2}(.99969)^2(1-10^{-22})}
+ <2\lambda^2 v,\qquad e=.022\sqrt v .
+\]
+The length bound $d+1\le20|\log\lambda|$ follows from
+$\lambda=A r^m\sqrt{a_1a_2}$. In the two bounds for $g$,
+use
+\begin{align*}
+ g/\sqrt\lambda
+ &\le .00592+10^{-8}+.022(.001/\sqrt3+.4102\sqrt{2/3})
+                                                         <.0134,\\
+ g/\sqrt{a_i v}
+ &\le .00592\sqrt{10}+10^{-8}
+   +.022\left(.0005(1+1/\sqrt{.3})
+                   +.4102\sqrt{1+1/.3}\right)<.039 .
+\end{align*}
+Consequently all solution and output bounds apply with
+the same numerical tolerances. The common error remains
+below $.000007\lambda$, with additional leaf errors below
+$10^{-10}\lambda$ each. The optimization error is now at
+most $1.095(.0134)^2\lambda/(2\cdot.9947)<.000099\lambda$.
+Add these bounds and undo the normalization.
+\end{proof}
+
+\section{A choice with guaranteed mass loss}
+Use the normalized half-cost state $X$ of \cite[\S3]{N}.
+It starts in $(.499,.5]$. Given $X$, take a letter with
+coefficient $H=Q$ or $H=r^4 Q$, corresponding to $m=n$
+or $m=n+2$. As the allowed interval of square roots of
+outward mark mass ratios take
+\[
+          y=s X/\sqrt H,\qquad .954\le s\le1.045 .
+\]
+Only use this letter if throughout the interval
+\begin{equation}\label{eq:test}
+ .3\le s^2 X^2/H\le10/3,\qquad
+                   sX,\ H/(sX)\in[.238875,.79625].
+\end{equation}
+This is precisely the range of Lemma~\ref{lem:cost}.
+As in \cite[Eq.~(6)]{N} the new state before minimizing
+over the ratio lies in
+\[
+   1-H/X+(H/X)(1-1/s)^2+
+                    \frac{2H}{.15925 s X}[-.000115,.000015].
+\]
+At $s=.954,1.045$ one has
+\[
+          (1-1/s)^2>\frac2{.15925}(.000115/s+.000015).
+\]
+Thus either endpoint is strictly worse than $s=1$,
+a comparison valid also with a frozen later segment.
+For the upper bound on the minimized state take $s=1$.
+For the lower bound minimize the quadratic in $1/s$
+on the whole real line. Since
+$(1+.000115/.15925)^2<1.00145$ and
+$1-.000030/.15925>.99981$, the new state $Y$ satisfies
+\begin{equation}\label{eq:state}
+        1-1.00145\, H/X\le Y\le 1-.99981\, H/X .
+\end{equation}
+
+\begin{lemma}\label{lem:block}
+At each $.258\le Q\le.328$ there is an interval containing
+$[.499,.5]$ and a length $L\in[1,45]$ with the following
+property. From every state in the interval a rule takes
+$L$ steps obeying \eqref{eq:test}, allowing every next
+state in \eqref{eq:state}, and staying in the interval.
+It offers a choice between both letters at least once.
+With either choice and arbitrary allowed ratios their
+product over the $L$ steps is less than $.9$.
+\end{lemma}
+\begin{proof}
+Run the integer computation
+\begin{verbatim}
+g++ -std=c++17 -O3 doublet.cpp -o doublet
+./doublet
+\end{verbatim}
+Here are the recursions and the finite bounds. Put $D=4000$
+and split the parameter interval into $280$ closed intervals
+$[i,i+1]/D$. For $r^4$ use $[.624133,.624135]$.
+Use state cells $[j,j+1]/D$. For either letter, enclose
+$H$ by $[p,P']/ (10^6 D)$ using endpoints. Check
+\eqref{eq:test} by endpoints and take the upper bound
+$B$ for $s^2 X^2/H$, rounded up in units $10^{-7}$.
+Use all successor cells from the floor of $D$ times
+the least left endpoint of \eqref{eq:state} to the floor
+of $D$ times the greatest right endpoint, inclusive.
+
+Use the cells from an index $j_0$ through $.66 D-1$.
+Choose the first $j_0\ge.254D$ for which the longer
+letter passes \eqref{eq:test} at $j_0$ with all successor
+indices in $[j_0+1,.66D)$. The check gives
+$j_0<D/2-5$. Disallow a letter at a cell if it fails
+\eqref{eq:test} or any successor index falls outside
+$[j_0,.66D)$. Shared endpoints of closed cells present
+no restriction since either incident cell containing a
+point can be used when it belongs to the prescribed list.
+
+At a cell $j$ define $D_a f$ for a letter $a$ as its
+$B$ times the maximum of $f$ on the successor cells,
+rounded up in the same units, and infinity for a disallowed
+letter. Start with $f=1$, $g=\infty$ and update simultaneously:
+\[
+      f'=\min_a D_a f,\qquad
+      g'=\min\big\{\max_a D_a f,\ \min_a D_a g\big\}.
+\]
+A finite $f$ bounds the product for ordinary play and
+a finite $g$ bounds it with one choice still required.
+Indeed the first option for $g'$ offers both letters now
+and the second takes a common step and defers the choice.
+Each update adds one step, proving the interpretation
+by induction. Values at least $100$ may be discarded as
+infinite. All divisions giving enclosures use integer floors
+or ceilings, with signed 128-bit products for the enlarged
+numerators. Across the $280$ intervals the first length
+with $\max_j g(j)<.9$ is at most $45$ and the largest
+such maximum is $8996568/10^7$. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:full}]
+Repeat the rule on successive blocks. Use the actual
+state of the growing symmetric minimizing prefix after
+each step. Break ties deterministically and offer both
+letters at the step specified by the recursion, using
+the next bit only at that time. At the first different
+bit the two constructions therefore have the same prefix
+through the preceding step and take different spacings.
+
+All ratio constraints are interior at every later
+minimizer by the strict comparison above and the
+frozen outer segment argument of \cite[\S3]{N}.
+As in that proof this gives the upper bound $t$ on
+all finitely supported tests by convexity. For the
+opposite bound normalize the central mass to one.
+A block contracts even for the ratios at \emph{later}
+minimizers, since the product bound used the entire
+ratio intervals. Thus after $k$ blocks the mark mass
+is at most $.9^k$ and the intervening growth is at most
+$(10/3)^{45}$. The positive solution bounds and bounded
+spacings give a common exponential majorant at this fixed
+$t$. The same compactness argument as in \cite[\S3]{N}
+gives a positive maximizing probability and the matching
+lower bound. Odd spacings give uniqueness there.
+
+The ratios on adjacent vertices are uniformly bounded
+in both directions, by the solution boxes and the
+finitely many lengths at fixed $t$. The mass of each
+outward tail is bounded by a constant times the mass
+of its initial mark by the block bounds. Hence the gap at
+infinity and the quadratic Hellinger stability are uniform
+by \cite[Corollary 4.1]{D}. Finally any isomorphism
+preserves the spine. Two reflection centers would yield
+a nontrivial translation preserving a unique positive
+summable maximizer. So the center is intrinsic, and the
+different codes give nonisomorphic trees.
+\end{proof}
+
+\section{Sizes of the sets}
+\begin{proof}[Proof of Theorem~\ref{th:dim}]
+Apply the prefix argument of \cite[\S2]{H}. For clarity,
+on any closed subinterval of prices bounded away from
+$\sigma$ there are only finitely many possible lengths.
+All adjacent ratio bounds, block decay bounds and the
+positive lower bound on central mass are then uniform.
+The same holds for the stability constants.
+
+At one price, convergence of the bit sequences implies
+convergence on every fixed prefix of the trees. The
+uniform tail bound gives compactness in $\ell^1$ of the
+probabilities up to subsequences. Any such limit has
+energy $t$ on the limit tree by trace norm continuity.
+Uniqueness gives convergence of the whole sequence.
+Thus we have a compact image.
+
+A first difference at bit $k$ gives a leaf present in
+exactly one tree by the first differing gap. Its mass
+is at least $c_0(.3)^{45k}$ with uniform $c_0>0$,
+by the mark ratio bounds and the leaf bounds.
+Consequently the preimage of a set of diameter $d$
+at fixed price has fair-coin outer measure at most
+$C d^\alpha$, by taking the longest common bit prefix.
+This proves the assertion for one price.
+
+For two distinct prices use the longest common symmetric
+gap prefix. If $m$ is the larger terminal mark mass,
+the first differing gap gives squared distance at least
+$c_1 m$. Indeed the earlier of the two possible next
+marks has mass comparable to the terminal mass on its
+tree, and an extra leaf. If the two terminal masses
+are not within a factor four, the common terminal
+coordinate itself gives the bound. Truncating both
+trees at the common terminal marks, keeping their leaves,
+loses at most $C m$ in norm by the tail bound and
+\cite[\S3]{D}. Hence
+\[
+                        |t(z)-t(z')|\le C'\|z-z'\|^2.
+\]
+This also covers divergence at the very first gap.
+For a countable cover, each member of diameter $d$ therefore
+needs to be counted only on a price interval of length at
+most $C'd^2$. At each price the sum of $C d^\alpha$ for
+members whose intervals cover that price is at least
+one. Integrate to obtain the second assertion.
+\end{proof}
+
+\subsection{How often is a spacing difference of four necessary?}
+For a norm $\sigma+w$ in the range of Theorem~\ref{th:full},
+let $d(w)$ be the least possible difference between the
+largest and smallest spacing over \emph{all} two-sided
+words of bounded odd spacings giving this norm.
+No symmetry or attainment is imposed.
+\begin{theorem}\label{th:freq}
+For $\delta=10^{-12}$,
+\[
+ \lim_{\eps\downarrow0}\frac1{\log(\delta/\eps)}
+       \int_\eps^\delta {\bf1}_{d(w)=4}\frac{dw}{w}
+              =1-\frac{\log((1+r^2)/2)}{\log r}
+              =.05878789\ldots .
+\]
+The set where four is necessary contains open intervals
+arbitrarily close to zero. The same formula holds for
+any smaller fixed positive $\delta$.
+\end{theorem}
+\begin{proof}
+Write $T_q$ for constant spacing $q$ and $U_q$ for a
+single spacing $q$ on a background of $q+2$. By
+\cite[Theorem 1.1]{X} the attainable norms with spacings
+$q,q+2$ are precisely $\{T_{q+2}\}\cup[U_q,T_q]$
+for every sufficiently large odd $q$.
+Any fixed finite collection of smaller pairs stays a
+positive distance above $\sigma$. Indeed with bounded odd
+spacings one can select two marks an odd number of gaps
+apart at a sufficiently large distance from a fixed
+finite range. Compression to two marks and
+\cite[Theorem 1.1]{R} suffice. For measurability on the remaining
+compact part, the norm is lower semicontinuous on
+each finite alphabet shift, as a supremum of finite
+local tests. Images of these compact metric spaces under
+the Borel norm map are analytic sets and hence Lebesgue
+measurable.
+
+Now $T_{q+2}<U_q<T_q$ for large $q$. In each band
+$T_{q+2}<\sigma+w\le T_q$ the only part with $d(w)\le2$
+is $[U_q,T_q]$ in price coordinates. All remaining
+prices in the band have $d(w)=4$ by
+Theorem~\ref{th:full}. The logarithmic length of the
+included part tends to $-\log((1+r^2)/2)$ by
+\cite[Theorem 1.3]{B}. The total length over the first
+$k$ complete bands from any fixed sufficiently large
+index is $-k\log r+O(1)$, by telescoping and
+\cite[Theorem 1.1]{R}. Partial bands have bounded length
+by the same estimates. This proves the formula.
+\end{proof}
+\begin{thebibliography}{T}
+\bibitem{N} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/nearby.pdf}{An effective interval at the first perfect Schur norm using three consecutive odd gaps}.
+\bibitem{B} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/binary.pdf}{Intervals of Schur idempotent norms with just two spacings}.
+\bibitem{X} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/binary-exact.pdf}{An isolated point and a closed interval for two spacings of a Schur idempotent}.
+\bibitem{T} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/tension.pdf}{Joining actual one-leaf optimizers with an effective error on every long link}.
+\bibitem{D} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/dirichlet.pdf}{A Dirichlet energy for the deficit of a Schur norm and the cost of deleting vertices}.
+\bibitem{H} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/bits.pdf}{A Schur norm interval with prescribed gap residues and the dimension of its maximizing probabilities}.
+\bibitem{R} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/rates.pdf}{Sharp rates of accumulation on both sides of the first perfect Schur norm}.
+\end{thebibliography}
+\end{document}

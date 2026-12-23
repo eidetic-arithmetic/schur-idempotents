@@ -1,0 +1,156 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\NN}{\mathcal N}
+\title[Joining periodic bands]{Joining periodic bands of Schur idempotent norms}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+The Schur idempotent norms contain the half-line starting at the
+norm of the double ray with a leaf at every thirteenth vertex. We give
+certificates for a run criterion that joins three more periodic
+bands to the half-line. A single mark per period suffices for
+both endpoints of each band.
+\end{abstract}
+\maketitle
+
+\section{Joining the intervals}
+Let $\NN$ be the set of finite norms of Schur multiplication by
+zero--one matrices on operators between complex coordinate Hilbert
+spaces. Identify a mask with its bipartite graph. For $S\subseteq\Z$
+attach one leaf at each site of $S$ to the double ray, call the
+resulting Schur norm $f(S)$ and set $T_q=f(q\Z)$.
+
+\begin{theorem}\label{th:main}
+For $q=7,9,11$ and every $t\in[T_{q+2},T_q]$ we have $t=f(S)$
+for some $S$ with minimum zero and odd successive gaps at least $q$.
+In particular
+\[
+            1.2790083<T_{13}<1.2790084,\qquad [T_{13},\infty)\subseteq\NN .
+\]
+Every $t\in[T_{13},1.290464]$ is realized on a double ray with
+single leaves. Every $t\ge T_{13}$ has a connected one-ended
+realization of arbitrarily large prescribed girth, with both
+degrees at most three if $t\le 1.303639$.
+\end{theorem}
+
+Write $p=q+2$, $r=q+4$, $b=(q+1)/2$. Define
+\[
+   R_i=f\big(\{0,q,\ldots,(i-1)q\}+(iq+2)\Z\big),
+\]
+which lengthens every $i$-th gap from $q$ to $p$.
+At $q=7,9$ use the already proved interval $[R_7,T_q]$ at the top.
+By \cite[Theorem 1.1]{E}, at $q=7$ we have $R_7<1.2837087$.
+At $q=9$ we have $R_7<1.28138813$ by \cite[Theorem 1.1]{N}
+and its endpoint bounds. At $q=11$ the run tests alone reach $T_q$.
+
+\section{Proof and certificate specifications}
+The following table gives the price ranges $[\ell,h]$,
+the run parameters $n,k$ of \cite[Proposition 2.1]{R} and the
+parameters for comparison in an arbitrary prefix.
+\[
+\begin{array}{rrrcccccc}
+\toprule
+ q&n& k&\ell&h&N&\alpha&L&\cosh v\\
+\midrule
+ 7&0& -&1.2816112&1.28199 &60&14&16&1.0065\\
+ 7&1& 2&1.28199 &1.282737&58&14&16&1.0068\\
+ 7&2& 0&1.282737&1.283172&56&16&16&1.0074\\
+ 7&3& 0&1.283172&1.283709&56&16&14&1.0078\\
+\midrule
+ 9&0& -&1.2800636&1.280303&62&12&18&1.0053\\
+ 9&1& 2&1.280303 &1.280788&62&12&18&1.0055\\
+ 9&2& 0&1.280788 &1.281059&60&12&16&1.0059\\
+ 9&3& 0&1.281059 &1.2813882&60&12&14&1.0061\\
+\midrule
+11&0& -&1.2790083&1.27916 &70&10&20&1.00451\\
+11&1& 1&1.27916&1.27951 &66&10&20&1.00464\\
+11&2& 0&1.27951&1.279694 &66&10&18&1.0049\\
+11&3& 0&1.279694&1.279848 &66&10&16&1.00505\\
+11&5& -1&1.279848&1.28006367 &66&10&14&1.00516\\
+\bottomrule
+\end{array}
+\]
+We spell out all tests, using the same certificate format,
+bandwidths and checks as in \cite[Section 3]{R}.
+To verify run \texttt{python3 bands.py} with NumPy and
+python-flint. The numerical search is unnecessary.
+
+\subsection{Periodic upper bounds}
+For a word $w$ let $S(w)$ comprise zero and its successive
+partial sums, and write $U(a,w,c)$ for the cost of taking the
+segment spanned by $S(w)$ with $a,c$ bare sites on its left and
+right, repeated periodically with its reflection. A word
+superscript denotes concatenation. Set $d=22$.
+For each $q$ the integer weights file \texttt{runs}$q$\texttt{.json}
+starts with $T_q,T_p$ in that order, enclosing them as in the
+theorem and
+\[
+  1.2840757<T_7<1.28407574,\quad 1.2816112<T_9<1.28161126,\quad
+  1.2800636<T_{11}<1.28006367.
+\]
+It then gives upper tests in this order.
+\begin{enumerate}
+\item For $n=0$,
+$U(b,q,b+4),U(b,qr,b+2),U(b,q,d),U(b,qp,d)$ are all below
+the first $\ell$.
+\item Test $R_i$ for $1\le i\le\max n$ in the band, up to three
+for $q=7,9$ and five for $q=11$. Each is below the $\ell$ of
+every row in that band with $n\ge i$.
+\item For rows with $n>0$ in table order, the following costs are
+below that row's $\ell$. First test $U(b,q^n,d)$. Then for
+$j=0,\ldots,k$ in order test
+\[
+           U(b,q^np^j,b+2),\qquad U(b,q^np^{j+1},d).
+\]
+\end{enumerate}
+
+\subsection{Arbitrary prefixes}
+For $n=0$ use the words $qrp,qq,qp,qrq$. For $n>0$ use
+$q^np^{k+1}$ followed by $q^np^jq$ for $0\le j\le k$ in
+order. Thus when $k=-1$ only $q^n$ occurs. Put $\delta=10^{-6}\alpha$. Start at a row site zero.
+Use a path $A$ with one mark at three, followed by $N$ spine
+edges of weight $1+\delta$, and a path $B_w$ with marks at
+$5+S(w)$, followed by $L$ spine edges. Remaining edges have
+entry one. For any finite real matrix $E$ with one column joined
+to the root by an entry one, the file
+\texttt{runs}$q$\texttt{-}$n$\texttt{.json.xz} proves
+\[
+       s(E+B_w)\le t\quad\Longrightarrow\quad s(E+A)\le t
+                     \qquad(\ell\le t\le h)
+\]
+for the Schur norm $s$. Indeed it verifies the two endpoint
+tests of \cite[Section 3]{R} in five coordinates, with upper
+tests for the words in the order just listed. Interpolation
+applies since the upper tests are affine in the price and the
+root response is concave in its Gram matrix. The checker also
+verifies $1.27324\cosh v<\ell$ and $2\delta\sinh^2(Nv)>1$.
+Consequently the boosted terminal path can be replaced by an
+infinite unit ray by \cite[Lemma 2.2]{E}. Taking the root at
+$-3$ and the earlier marks in $E$ gives precisely the comparison
+of \cite[Section 2]{R} after exhaustion to the left.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+On each row use $t\in[\ell,h]\cap(T_p,T_q)$. For $n=0$
+apply \cite[Proposition 2.1]{A} and otherwise apply
+\cite[Proposition 2.1]{R}. The rows abut. The last reaches $R_7$
+at $q=7,9$ and exceeds $T_q$ at $q=11$. Take the nonnegative
+multiples of $q$ for $T_q$. At $T_p$
+take the nonnegative multiples of $p$, preserving the norm
+by finite restriction. For a one-ended realization above
+$T_p$ up to $T_q$ apply \cite[Lemma 4.1]{I} with values
+tending to $t$ from below. At $T_p$ take a ray with the
+periodic tail. From $T_7$ onwards use \cite[Theorem 1.1]{R}.
+\end{proof}
+
+\begin{thebibliography}{T}
+\bibitem{A} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/asymmetric.pdf}{A Schur norm half-line from spacing five by asymmetric reflection}.
+\bibitem{E} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/extension7.pdf}{A connected Schur norm interval between two periodic patterns}.
+\bibitem{I} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/interval3.pdf}{A Schur idempotent norm interval through the tripod}.
+\bibitem{N} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/interval9.pdf}{A Schur norm interval for leaves at spacing at least nine}.
+\bibitem{R} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/runs.pdf}{A Schur norm half-line from spacing seven by comparing runs of short gaps}.
+\end{thebibliography}
+\end{document}

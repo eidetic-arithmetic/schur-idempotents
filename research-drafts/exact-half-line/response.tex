@@ -1,0 +1,242 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\,d\nu}
+\newcommand{\KK}{\mathcal K}
+\title[Centered link responses]{Centered response bounds for a box of link parameters}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+Projection before the link calculation improves both the size
+of the incident gradient and the outgoing uniform estimate.
+We give the estimates on an interval of endpoint masses and
+an interval of prices, including a finite test with only a
+path matrix and two incident measures.
+\end{abstract}
+\maketitle
+
+\section{Projecting the derivatives}
+Use an odd path link and the notation of \cite[Sections 1--2]{M},
+with the option of fixed reference leaves from \cite[Section 1]{G}.
+In particular $R_i=\nabla V_i$ and $L_i=\nabla D_i$ in an
+orthonormal frame for the chosen metric on free relative changes.
+The difference $L_i-R_i$ is a constant row.
+The weighted norm, supremum, centering and mean are
+\[
+ \|F\|_i=\|F/D_i^*\|_{L^2(\nu)},\quad [F]_i=\|F/D_i^*\|_\infty,
+ \quad\Pi_i F=F-\bar F,\quad
+ \bar F=\frac1{N_i}\int\frac{F}{(D_i^*)^2}\dd,\quad N_i=\|1\|_i^2.
+\]
+For a vector use its Euclidean length inside the norms.
+\begin{theorem}\label{th:center}
+In both the solution and output bounds we may use
+\[
+  S_i=\|\Pi_iR_i\|_i,\qquad C_i'=\sqrt{N_i}\,|\bar L_i|,
+ \qquad \chi=\|\langle\Pi_1 R_1(s),\Pi_2 R_2(t)\rangle\|_{1,2},
+\]
+with the product of the two weighted measures in the last norm.
+We may replace $[P_i+\bar P_i]_i$ in the uniform response
+estimate by $[\Pi_i R_i]_i$.
+\end{theorem}
+\begin{proof}
+In the single-end contribution to the gradient split
+$L_i=\Pi_i R_i+\bar L_i$.
+The part with the constant row times the unmodified weight
+is zero against the centered input. The rest from that row
+is at most $a_i e_i(b_i'-1)\sqrt{N_i}|\bar L_i|$ as in
+\cite[Section 4]{M}. The remaining operator now has rows
+$\Pi_i R_i$. Its Hilbert--Schmidt norm and the bound on
+the product with the opposite adjoint are exactly those
+displayed. No change is made in the Hessian estimate.
+On output the linear term under the projection is
+$(\Pi_i R_i)r$ for the displacement $r$. Use the same
+diameter argument in the weighted norm, and the norm
+of the centered row itself for the supremum.
+\end{proof}
+
+\section{An enclosure on two intervals}
+We give details of the checker \texttt{response.hpp}.
+All estimates refer to one cell. The mark masses are
+$1,a(1+\lambda)$, $|\lambda|\le l$. The free masses are
+\[
+             p_j(1+u_j\lambda+(Bz)_j).
+\]
+Thus $p$ is a trial at the center and $B$ is an invertible
+upper triangular matrix. Both $B$ and $u$ may be chosen
+arbitrarily. In the code an approximate factorization and
+linear solve supply these numbers. All subsequent bounds
+use the supplied numbers as exact binary rationals.
+The coordinate norms $m_j$ are the row lengths of $B$,
+$m=\max m_j$. Put $\omega=l\max(1,\max |u_j|)$.
+Use the interval $|t-t_0|\le s$ for the price.
+
+\subsection{Energy and derivatives}
+The class \texttt{Chart} applies \cite[Theorem 2.1]{V} at
+$t_0$. Let $H$ be the negative joint Hessian in $(z,\lambda)$
+at the center. Compute $\eta\ge\|H_{zz}-I\|$ by the maximum
+absolute row sum and $v\ge|H_{z\lambda}|$. With scale $b>0$,
+use
+\[
+ C=1+\eta+v/b+\max(0,|H_{\lambda\lambda}|/b^2-1),\quad
+ \gamma=l\max\big(1,\max_j\sqrt{m_j^2 b^2+u_j^2}\big).
+\]
+The first bounds the operator norm in the product metric,
+by splitting off the mixed block. With $K$ the objective
+at price $t_0$, valid bounds for the trial gradient and
+Hessian error at any $(0,\lambda)$ and price $t$ are
+\begin{align*}
+ g_0={}&|\nabla_z K(0,0)|+s|B^\top p|+lv+
+       Cbl[(1-\gamma/2)/(1-\gamma)^2-1],\\
+ \eta_0={}&\eta+C[(1-\gamma)^{-3}-1].
+\end{align*}
+The value needed for the lower test at price $t$ uses
+\begin{align*}
+ \KK(0,\lambda)={}& E-tM+
+       \lambda(K_\lambda-(t-t_0)M')-\tfrac12\lambda^2 H',\\
+   |H'-H_{\lambda\lambda}|&\le Cb^2\gamma/(1-\gamma),
+\end{align*}
+with central additional energy $E$, free mass $M=\sum p_j$
+and $M'=\sum p_j u_j$. The leaf shifts for input means
+are accounted for separately by \cite{M}.
+
+\subsection{One end}
+Drop the subscript of the end. Use $\kappa=0,1$ according
+as the receiving mark is the first or second.
+Write $f=1+\kappa\lambda$, $f_0=1-\kappa l$ and $A=l/f_0$.
+At fixed local frequency consider the open path and everything
+beyond it. Extend $u_k$ to the opposite mark and its exterior
+by the slope $1-\kappa$, retaining its leaf's own slope.
+With individual relative partials $R_k$ (before applying $B$)
+put
+\begin{align*}
+ X&=V-\text{comparison input},&
+ J&=\sum_k R_k(u_k-\kappa),&
+ Y&=\sum_k |R_k|(u_k-\kappa)^2,\\
+ W&=\sum_{k\text{ free}} |R_k| m_k^2,&
+ r&=\frac{A}{1-A\max_k|u_k-\kappa|}.
+\end{align*}
+Here $R$ as a row in the free metric uses only the free
+partials transformed by $B$. At the moved trial use the
+metric of \cite[Section 3]{V} so the orthonormal coordinates
+are still $z$.
+That reference gives the pointwise bounds
+\[
+ \left|\widehat X-X-\frac{\lambda}{f}J\right|\le ArY,\qquad
+ |f\widehat R-R|=|f\widehat L-L|\le D,\qquad
+ \widehat W\le\frac{W+mD}{f_0(1-\omega)},\quad
+ D=2r\sqrt{WY}+mr^2Y .
+\]
+For $D$ use these same expressions for the mean, weighted
+norm and weighted supremum, with $W,Y$ each replaced by
+the respective mean, norm or supremum, by Cauchy--Schwarz.
+Call the resulting numbers $D_1,D_2,D_\infty$.
+
+More explicitly \texttt{Side} bounds
+$\|\Pi\widehat X\|$ and $[\Pi\widehat X]$ by
+\begin{align*}
+ &\|\Pi X\|+A\|\Pi J\|+Ar\|Y\|,\\
+ &[\Pi X]+A[\Pi J]+Ar([Y]+\bar Y/b_*),
+\end{align*}
+where $b_*$ denotes the fixed reference leaf.
+For the change of denominator let $c$ be the trial leaf ratio
+at the center, $\ell$ that free index and set
+$U=|\bar X+c-b_*|+A|\bar J+c(u_\ell-\kappa)|$.
+Then $\|\widehat D_{\rm link}-D^*\|$ and
+$[\widehat D_{\rm link}-D^*]$ are at most
+\begin{align*}
+ &\sqrt{(\|\Pi X\|+A\|\Pi J\|)^2+NU^2}+Ar\|Y\|,\\
+ &[\Pi X]+A[\Pi J]+U/b_*+Ar[Y] .
+\end{align*}
+This uses orthogonality to constants in the first inequality.
+For $S,Z,C'$ add $D_2$ to the central quantity and divide by
+$f_0$, and for $[\Pi R]$ add $D_\infty+D_1/b_*$ and divide
+by $f_0$. For $\chi$ apply the product estimate of
+\cite[Section 3]{V} with centered rows. The initial
+product norm can be bounded with uncentered rows by
+orthogonal projection in the two-variable space.
+With the bound on $\tau$ of \cite[Corollary 3.1]{V} this
+supplies all the inputs to \cite[Theorem 2.1 and
+Corollary 2.2]{M}, modified by Theorem~\ref{th:center}
+and \cite[Theorem 1.2]{G}.
+
+\section{Integration bounds in \texttt{Stats}}
+Use the grid of \cite{S} at local frequencies, scaled from
+the global grid by the inverse mark mass. The parameters
+satisfy the bounds of \cite{G}, $|u_j|\le2$. The suprema
+of the analytic extensions on $|\arg z|\le4/3$ are bounded by
+\[
+ |X|\le17.2,\quad |J|\le114,\quad |Y|\le342,\quad
+ |W|\le38m^2,\quad \sum_k |R_k|\le38 .
+\]
+For the last bound use \cite[Section 3]{S} and $V\le2$
+on the positive axis. In $W,Y$ use the fixed signs of
+the partials there, given by bipartiteness in
+\cite[Theorem 1.1]{V}. The real-axis bounds for $X,J$
+and the sum of absolute partials are $2,6,2$ respectively.
+The reciprocal squared comparison denominator is bounded by
+$1850\min(1,|z|^{-4})$. These bounds by multiplication
+give the constants used with \texttt{integral}, including
+for the centered squares of $X,J$. The uncentered free
+Gram matrix is integrated before changing frame by $B$.
+Taking traces and subtracting the mean contribution gives
+$S^2$, with the leaf contribution to the mean giving
+$(C')^2$ and $Z^2=S^2+(C')^2$.
+
+The stencil for the supremum uses
+$\Pi X,\Pi J,Y,W$ divided by the comparison denominator,
+and the sum of squares of the entries of $\Pi R$ divided
+by its square. Here the complex extension uses squares
+without conjugates. The preceding sector estimates give
+bounds $1000,5500,15000,1700m^2,3\cdot10^6m^2$,
+respectively. The upper tail begins at local frequency
+above $10^6$. In the lower tail use
+$V(s)+B_*(s)\le 10^{-10}$ for the comparison input $B_*$,
+by testing at the cutoff. Indeed $B_*(s)$ is bounded by
+$s^2\sum w_j/\mu_j^2$, and $V(s)$ by $s^2$ times the
+receiving mass times the sum of the reciprocal masses
+at even distances along the path and the opposite leaf,
+excluding the receiver. This follows by pairing successive
+cavity steps. Use the same $10^{-10}$ for the sum of
+absolute response partials there. These estimates cover
+the two tails including the mean contributions. The
+stencil takes eleven extra nodes on each side of the
+intervening interval.
+
+\section{Final test in \texttt{Report}}
+All weights at a label are fixed. For an incident box with
+radii $e,h$ use mean radius $q\ge h b_*$ with outward
+rounding, as permitted by the zero-frequency assertion of
+\cite[Corollary 2.2]{M}. Test the sum of both input boxes at
+each label by \cite[Lemma 1.1]{G}. The coordinate bound
+for a shifted leaf in \cite{M} uses its new coordinate
+norm times $\widehat c/(\widehat c-q)$, evaluated from the
+lower bound for $\widehat c$. The trial radius is selected
+numerically, followed by verification of both strict
+inequalities of the ball test. The quantity \texttt{load}
+is the maximum ratio of an outgoing bound to the corresponding
+allowed radius. All four output bounds hold when it is at
+most one. The common cap-mass bound for compactness can
+be chosen after a finite successful calculation by taking
+the largest incoming cap mass and the bounds on the first
+neighbor mass divided by the incident mark mass. This is
+finite since the ratios and displacements are bounded.
+
+The lower and upper penalties use \cite[Theorem 1.2]{G}.
+When the inputs are the nominal caps at the central link,
+the increase in $\KK$ from optimization is bounded by
+$(1+\theta)g_0^2/(2\kappa_{\rm ball})$, where
+$\kappa_{\rm ball}$ is the curvature in the ball test of
+\cite{M}. This is its radial bound with the actual trial
+gradient bounded by $g_0$.
+
+\begin{thebibliography}{T}
+\bibitem{M} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/matched.pdf}{Certifying the response of a path to two unknown boundary functions}.
+\bibitem{G} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/linkgrid.pdf}{Fixed comparison leaves over a price interval and verified calculations on a single link}.
+\bibitem{V} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/vary.pdf}{Changing all the masses at once in a Schur response test}.
+\bibitem{S} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/stencil.pdf}{One frequency grid for integrals and uniform bounds}.
+\end{thebibliography}
+\end{document}

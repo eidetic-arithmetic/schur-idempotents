@@ -1,0 +1,228 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\N}{\mathcal N}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title[Fifteen sequences of Schur norms]{Fifteen sequences give all accumulation points\\
+just below the first Schur interval}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+Just below the first perfect Schur idempotent norm, the
+accumulation points are exactly fifteen interlacing sequences.
+The ordered deficits have fifteen distinct limiting successive
+ratios in cyclic order. We obtain the exact leading coefficient
+for the count with bounded remainder and classify all
+coincidences between the corresponding infinite graph norms.
+\end{abstract}
+\maketitle
+
+\section{The fifteen sequences}
+Let $\N$ be the set of finite norms of Schur multiplication by
+zero--one matrices on operators between complex coordinate
+Hilbert spaces. Allow infinite matrices. Write $\N'$ for its
+derived set. Let $\sigma$ be the norm of a double ray with
+one extra leaf, and $r=0.88883153133\ldots$ its optimizing
+mass decay parameter \cite{P}. This norm $\sigma$ is the first
+point of the perfect kernel and the least possible left
+endpoint of a nondegenerate interval of norms \cite{O}.
+By \cite{E,C} we may enumerate
+\[
+                \N'\cap[0,\sigma)=\{x_1<x_2<\cdots\},
+             \qquad x_1=4/\pi,\qquad x_i\to\sigma .
+\]
+Put $\delta_i=\sigma-x_i$.
+
+\begin{theorem}\label{th:main}
+The accumulation points satisfy
+\[
+ \lim_{i\to\infty}\frac{\delta_{i+15}}{\delta_i}=r^2,\qquad
+ \#\big(\N'\cap[0,\sigma-\delta]\big)
+     =\frac{15}{2|\log r|}\log(1/\delta)+O(1)
+                   \qquad(\delta\downarrow0).
+\]
+The consecutive ratios $\delta_{i+1}/\delta_i$ converge on
+each residue class modulo $15$, to fifteen distinct numbers.
+The assertions are unchanged if one takes the derived set of
+the norms of finite connected trees with at most two ones per
+row and three per column.
+\end{theorem}
+
+The bounded remainder here counts \emph{different norms}.
+The logarithmic order was obtained in \cite{S}. If one
+counts connected infinite reduced graph types, the numerator
+in the same formula becomes $7168$ by \cite[Corollary 3.1]{C}.
+
+\subsection{Which graphs give the same number?}
+Marking a site means adding a leaf. Write $s_k(W)$ for the
+norm of the ray $0,1,\ldots$ with marks at $k$ and at the
+sites of $W$. Use the even indexing of \cite{C}, allowing
+the mark at zero to extend the ray. For sufficiently large
+even $k$ the full list of possibilities below $\sigma$ is
+\[
+       W\subseteq\{0,2,\ldots,24\},\qquad
+                            \{20,22,24\}\not\subseteq W.
+\]
+Define
+\[
+ H(W)=W\cap\{18,20,22,24\},\qquad
+ A(W)=
+ \begin{cases}
+   \{16,22,24\} & H(W)=\{22,24\},\ 16\in W,\\
+   H(W)&\text{otherwise}.
+ \end{cases}
+\]
+There are fourteen possible $H$ and fifteen possible $A$.
+
+\begin{theorem}\label{th:equal}
+For all sufficiently large even $k,l$ and the allowed earlier
+sets,
+\[
+             s_k(W)=s_l(V)\quad\Longleftrightarrow\quad
+                   k=l\ \text{ and }\ A(W)=A(V).
+\]
+In particular, the ray norms with just one leaf at distance
+$2n$ and $2n+1$ are equal for all sufficiently large $n$.
+\end{theorem}
+
+Thus the thirteen ordinary cases have multiplicity $512$ each
+and the two with $H=\{22,24\}$ have multiplicity $256$ each,
+among infinite connected reduced graphs up to transposition.
+For example the marks at $16$ and $18$ behave differently.
+A mark at $18$ always matters at this scale. A mark at $16$
+matters precisely when both $22$ and $24$ occur without $18$
+or $20$.
+
+\section{Exact equalities from a limiting gap}
+We prove the implication to equality. Fix one of the fifteen
+sets $A=A(W)$. For even $k$ let $p_k$ be the mass at distance
+$k$ on one arm of the optimizing probability of the double
+ray with one leaf. Write $P$ for the trial of
+\cite[Theorem 4.1]{T} for $A$. Using the indexing from the ray
+endpoint, make the replacement in \cite[Eq.~(2)]{L}. Start
+with the double ray with its leaf at $k$ and replace its
+entire part through site $D=1100$ on the left by the segment
+$0,\ldots,D$ and leaves at $A$, of masses $p_k P_s$.
+The unchanged part has the original optimizing masses.
+Call the resulting masses $z$, with $m=\sum_s z_s\to1$,
+and use symmetric adjacency $B$ of this ray. Set
+\[
+          H=D_{\sqrt z}B D_{\sqrt z},\quad J=\sgn H,\qquad
+          L=\Tr|H|/m,\qquad U=s_k(A).
+\]
+By the end law \cite[Theorem 1.1]{L}, the trial formula there
+and the error estimate of \cite{T},
+\begin{equation}\label{eq:err}
+          L\to\sigma,\qquad
+          0\le U-L=p_k(G(A)-G(P)+o(1))\le10^{-15}p_k
+\end{equation}
+for sufficiently large $k$. Indeed the ray marked only at
+$A$ has norm below $\sigma$ by \cite[Theorem 2.1]{C}.
+The notation $G(A)$ uses the coefficient on the even parity,
+and $G(P)$ denotes the trial gain.
+
+Each optional site $j\in W\setminus A$ is even and at most
+$h_A$ from \cite[Theorem 4.1]{T}. Express the singleton at
+column $j$ by alternating subtraction of the rows with two
+entries from $j$ up to $k$, ending with the singleton at $k$.
+Denote these row coefficients by $a_i$. Put
+\[
+ K_j=\sqrt{z_j}\sum_i a_i J_{ij}/\sqrt{z_i},
+           \qquad V_j=m\sum_i a_i^2/z_i .
+\]
+We claim
+\begin{equation}\label{eq:kv}
+       p_k V_j\le400,\qquad K_j\to C_j(P)<\sigma-10^{-4}.
+\end{equation}
+For the first bound, $p_k/z_i=1/P_i$ on the replaced spine.
+On the unaltered part through $k$, this ratio is $p_k/p_{k-i}$,
+bounded by $C r^i$ and converging to $1/q_i$ with
+$q_i=r^{-i}d_i/d_0$ as in \cite{T,L}. The term from the leaf
+at $k$ tends to zero. By dominated convergence and the trial
+bound $P_i\ge0.03r^{-i}$ the limsup is at most
+$1/(0.03(1-r))<300$.
+
+For the second bound, the vector $h$ with row coordinates
+$a_i/\sqrt{z_i z_j}$ and zeros elsewhere satisfies $Hh=e_j$.
+Thus by spectral integration
+\[
+        K_j=z_j\langle h,J e_j\rangle
+           =z_j\int_0^\infty\langle e_j,(t^2+H^2)^{-1}e_j\rangle
+                                                  \frac{2\,dt}{\pi}.
+\]
+After $t=p_k u$ the integrand including $z_j p_k$ is at most
+$z_j p_k\|h\|^2=p_k V_j/m$ and also at most $P_j/u^2$.
+It converges pointwise to the integrand for $C_j(P)$ in
+\cite[\S4]{T} by the incoming message convergence in
+\cite[\S1]{L} and elimination over the finite segment.
+This proves \eqref{eq:kv}.
+
+Now $0\le K_j<L$ and $2V_j(U-L)U<(L-K_j)^2$ by
+\eqref{eq:err}--\eqref{eq:kv}. By the singleton criterion
+\cite[Lemma 4.1]{R} these rows can all be added simultaneously
+without increasing the norm. To spell out the use of that
+finite criterion, restrict to growing finite subtrees
+containing the row combinations and use the corresponding
+compressions of the contraction $J$. The lower tests converge
+to $L$ by trace norm convergence of the compressed $H$.
+The $K_j$ stay fixed and the corresponding $V_j$ converge.
+Thus the strict tests hold already on one finite restriction,
+with all singleton identities valid on the full graph.
+This proves $s_k(W)=s_k(A(W))$. In particular the mark at
+zero is free, giving the assertion on consecutive single-leaf
+rays.
+
+
+\section{Order, distinctness and counting}
+For even $k=2n$ the mass satisfies
+$p_k=c_* r^{2n}(1+o(1))$ with $c_*>0$. Hence
+\begin{equation}\label{eq:order}
+ \frac{\log((\sigma-s_{2n}(A))/c_*)}{2\log r}
+       =n+\frac{\log(-G(A))}{2\log r}+o(1).
+\end{equation}
+The left side increases with the norm. The fifteen fractional
+parts on the right are separated on the unit circle by more
+than $0.002$ by \cite[Theorem 4.1]{T}. Since there are only
+fifteen cases, the errors are uniformly small for all large
+$n$. Thus no equality is possible between different cases
+or different large indices. This finishes Theorem~\ref{th:equal}.
+
+By \cite[Theorem 2.1]{C} the remaining accumulation points
+below $\sigma$ outside these sequences form a finite set.
+After absorbing the integer parts of the constants in
+\eqref{eq:order} into the indices, the increasing order consists
+eventually of a repeated list of fifteen, one for each phase.
+In the indices of \cite[Table 1]{T} their cyclic order is
+\[
+                   7,1,2,4,11,9,3,12,14,10,6,5,8,13,0.
+\]
+If the increasing phases are $\theta_1,\ldots,\theta_{15}$
+and $\theta_{16}=1+\theta_1$, the limiting successive
+deficit ratios in this order are
+\[
+              r^{2(\theta_{j+1}-\theta_j)}\quad (1\le j\le15).
+\]
+They are pairwise distinct by the same numerical theorem.
+Their product is $r^2$. Counting the fifteen sequences up to
+$\log(\delta/c_*)/(2\log r)$ with bounded endpoint errors
+proves the counting formula. The degree assertion follows
+from the equality of derived sets through $\sigma$ in
+\cite[Theorem 2.1]{C}. This proves Theorem~\ref{th:main}.
+
+\begin{thebibliography}{T}
+\bibitem{E} Etz--Gray, \href{https://github.com/Jason1649/Math/blob/main/staging/idempotent-norms/papers/row-degree/Row-Degree-and-Schur-Idempotent-Norms.tex}{Row degree and the set of norms of idempotent Schur multipliers}.
+\bibitem{C} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/one-end.pdf}{An accumulation point requiring two ends in the Schur idempotent norm spectrum}.
+\bibitem{L} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/end-law.pdf}{The leading effect of a fixed end on the norm of a Schur idempotent}.
+\bibitem{O} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/onset.pdf}{Intervals of Schur idempotent norms start at the first perfect point}.
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/precision.pdf}{High precision enclosures of the first perfect Schur norm and its geometric decay parameter}.
+\bibitem{R} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/rays.pdf}{The first twenty-four accumulation points of the Schur idempotent norm spectrum}.
+\bibitem{S} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/spacing.pdf}{Logarithmic accumulation at the first perfect point of the Schur idempotent norm spectrum}.
+\bibitem{T} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/scattering.pdf}{Computing the end coefficients for Schur idempotents by a finite system and an alternating sum}.
+\end{thebibliography}
+\end{document}

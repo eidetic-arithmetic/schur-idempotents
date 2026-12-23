@@ -1,0 +1,135 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\title[One boundary function]{Intervals of Schur norms from a single boundary function}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+A scalar state interval that changes with price permits a
+single nominal exterior at all marks and on both sides.
+The same $39$-atom formula gives a certified interval very
+near the least perfect point. Each norm in the interval is
+attained with positive exponentially localized masses.
+\end{abstract}
+\maketitle
+
+\section{Result}
+Write $\sigma$ for the Schur multiplier norm of the
+biadjacency mask of the double ray with one extra leaf.
+By \cite{K,P} it is the least perfect point of the norm
+spectrum and $1.2747051236725698<\sigma<1.2747051236725699$.
+
+\begin{theorem}\label{th:main}
+For every
+\[
+                1.274705123826176\le t\le 1.274937642416162
+\]
+there is a double ray with a single extra leaf at each
+of a sequence of marks unbounded in both directions,
+of Schur norm $t$. The tree is symmetric about the middle
+of a gap and has only odd gaps in $[51,311]$.
+Its maximizing probability in the trace formula is unique
+and positive everywhere. The mass at each successive mark
+outwards lies between $0.150$ and $0.975$ times that at
+the preceding mark. For each $t$ one can use a list of
+at most $15$ ordinary spacings, plus a central spacing.
+\end{theorem}
+
+We use the one-gap tests of \cite{L} in the form
+of \cite[Sections 2--3]{A}. For a single label the two
+nominal exterior functions coincide:
+\[
+           U(s)=\sum_{j=1}^{39} w_j\frac{s^2}{s^2+x_j}.
+\]
+All $w_j,x_j$ are positive. The same atoms, comparison
+leaf and charge $\beta$ are used over the entire interval.
+One may view $U$ as a finite approximation to the function
+sent by one bare arm of the optimizer at $\sigma$. No error
+estimate in this approximation is needed.
+
+\section{Changing the state interval}\label{sec:change}
+The scale of the state is suggested by separating two
+marks. In terms of the optimized value $C_t(U,U)$ at a
+single mark with its leaf, the charge
+$\beta=(C_t(U,U)-t)/2$ splits the two directions evenly.
+We fix $\beta$ near this choice at $\sigma$.
+At price $t$ this produces a drift of order $t-\sigma$
+up to the initial mismatch. The interaction across a gap
+$d$ has scale $r^{(d-1)/2}$ in the sparse limit
+\cite{O}, where $r=0.88883153\ldots$.
+Allowing both the gap and the state interval to change
+with the price accommodates the two scales.
+
+Here is the exact rule. Use a whole range with midpoint
+$m$ for the response and cost error bounds.
+Divide that range into price pieces. For each piece
+of midpoint $u$, take the supplied endpoints of the
+state interval and multiply both by
+\[
+                           (u-s_0)/(m-s_0)
+\]
+where $s_0$ is a supplied number near $\sigma$.
+Use the rounded products as the endpoints of an interval
+$J$ fixed throughout the piece. They need only be finite
+and strictly ordered. Check the central choice and the
+ordinary covering for this $J$ over the closed piece.
+All minima and all cost inequalities use these same
+endpoints, so \cite[Section 3]{A} applies verbatim.
+An unsuccessful central choice can simply be omitted,
+provided a successful one remains on each piece.
+There is no compatibility condition between states for
+different prices. This proves Theorem~\ref{th:main}
+from the checks below, including the assertion about the
+probability by \cite[Lemma 2.1]{A}.
+
+\section{Reproduction}\label{sec:test}
+Use the files of \cite{A} and the rounding assumptions
+of \cite[Sections 4--5]{S}. Set the number of price
+pieces negative in the input format of \cite{A} to
+activate the state rule, using its absolute value as
+the count. Append $s_0$ after the two pairs of radii.
+Each price range uses $512$ pieces.
+\begin{verbatim}
+g++ -O3 -std=c++17 -ffp-contract=off -fno-fast-math paving.cpp -o pave
+xz -dc scales-a.dat.xz | ./pave
+g++ -O3 -std=c++17 -ffp-contract=off -fno-fast-math \
+    -DSCHUR_WIDE paving.cpp -o wide
+xz -dc scales-b.dat.xz | ./wide
+\end{verbatim}
+The first file contains the first 33 ranges. Its lower
+endpoint and the upper endpoint of the second file are
+the same binary64 number, read from \texttt{1.2747053811750213}.
+Within each file the verifier also checks the union is
+an interval. The outer endpoints enclose the displayed
+decimal interval strictly.
+Each row combines consecutive ranges. We give the count of
+ranges, approximate lower endpoint, maximum number of ordinary
+spacings per range, total retained cells and range of all
+spacings including central candidates.
+\[
+\begin{array}{rrrrr}
+ \text{ranges}&\text{lower}&\text{ordinary}&
+         \text{cells}&\text{spacings}\\\hline
+ 6&1.2748999677220&8&1047&51\text{--}73\\
+ 6&1.2748545857160&8&1032&55\text{--}77\\
+ 6&1.2747930701509&9&1030&59\text{--}89\\
+ 6&1.2747539119761&9&1065&71\text{--}97\\
+ 6&1.2747094799397&13&1170&79\text{--}139\\
+ 3&1.2747053811750&15&640&125\text{--}185\\
+ 2&1.2747051545422&15&480&173\text{--}221\\
+ 2&1.2747051273733&15&480&209\text{--}257\\
+ 2&1.2747051241162&15&480&245\text{--}293\\
+ 1&1.2747051238262&15&240&281\text{--}311\\
+\end{array}
+\]
+\begin{thebibliography}{T}
+\bibitem{A} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/paving.pdf}{Certified intervals of Schur idempotent norms with unique localized maximizers}.
+\bibitem{K} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/kernel.pdf}{The second derivative of the Schur idempotent norm spectrum is perfect}.
+\bibitem{L} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/links.pdf}{A local criterion for exact Schur norms using one spacing at a time}.
+\bibitem{O} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/odd.pdf}{A nearest-neighbor formula for Schur norms at sparse odd spacings}.
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/precision.pdf}{High precision enclosures of the first perfect Schur norm and its geometric decay parameter}.
+\bibitem{S} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/stencil.pdf}{One frequency grid for integrals and uniform bounds}.
+\end{thebibliography}
+\end{document}

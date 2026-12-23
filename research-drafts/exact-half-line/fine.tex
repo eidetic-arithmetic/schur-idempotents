@@ -1,0 +1,164 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.94in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\title[Joining the near interval]{From the first perfect Schur norm to $1.274937642416162$}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+Five finite ranges join a two-spacing theorem at the
+first perfect point to the intervals certified by a
+single comparison function. We keep extra precision
+only in three scalar integrals. The full interval has
+connected realizations with a unique positive maximizing
+probability and exponential decay.
+\end{abstract}
+\maketitle
+
+\section{The interval}
+Let $\sigma$ be the Schur multiplier norm of the biadjacency
+mask of a double ray with one leaf. This is the first
+perfect point of the idempotent spectrum \cite{K}.
+\begin{theorem}\label{th:full}
+Every $t\in[\sigma,1.274937642416162]$ is the exact
+Schur norm of a double ray with single leaves, with a
+unique positive exponentially localized maximizing
+probability in the trace formula. For
+$1.274705123673335\le t\le1.274937642416162$ one can
+take a symmetric tree with all spacings odd and between
+$51$ and $401$, at most $15$ outward spacings plus
+a central spacing, and outward mark mass ratios in
+$[.15,.975]$.
+\end{theorem}
+
+At $\sigma$ use the single mark \cite{P}. For
+$0<t-\sigma\le10^{-12}$ use \cite[Theorem 1.1]{B}.
+The upper end of this interval exceeds
+$1.274705123673335$ by \cite{P}.
+The finite ranges of \cite{A} start at the binary64
+number read from \texttt{1.2747051238261755}. We add five
+ranges downwards using the same pair of nominal functions,
+one $39$-atom formula on both sides. The state intervals
+may change with price as in \cite[\S2]{A}.
+
+\section{Three scalar integrals}
+Use the notation of \cite[\S3]{F} for the single-link
+test. At inner and outer labels $i,j$ write
+$A=L_i-tb_i-\beta_i$, $B=t+\beta_j$. The comparison
+leaf at $i$ is $b_i$. At a cell center the two mark masses
+are $1,b$ and the free masses are $p_k$ ($0\le k\le d$,
+the two end indices being leaves). For relative ratio
+change $\lambda$ the second mass becomes $b(1+\lambda)$
+and the free masses $p_k(1+u_k\lambda)$, with
+$|u_k|\le2$ enforced by \texttt{Chart} of \cite{R}.
+
+Let $E$ be the link energy increment, $G_k$ its individual
+relative free derivatives and $G_{\rm right}$ the derivative
+scaling the right mark with its exterior. The three integrals
+are $E,L_i$ and
+\[
+                  Z=G_{\rm right}+\sum_k u_k G_k .
+\]
+Specifically, use the positive real recursions and
+integrands of \cite[\S2]{G}. Each exterior contributes
+$U=\sum w_l F_l$ and $Q_U=\sum w_l F_l^2$, with
+$F_l=s^2/(s^2+\mu_l^2)$ at the normalized frequency.
+The comparison integrand is $2(b_i+Q_U+Q_V)/D^*$ for
+the two nominal functions. For the link, use the two
+one-sided inverse diagonal sweeps on the spine. At an
+open site the gradient integrand is the sum of the two
+incoming messages divided by that sum plus frequency
+over mass. At a mark with leaf ratio $c$, input $U$
+and outgoing function $V$, the leaf and grouped mark
+integrands are
+\[
+        \frac{c}{s^2+c+U+V},\qquad
+        \frac{c+2Q_U+V}{s^2+c+U+V}.
+\]
+By homogeneity $E$ is the integral of the sum over all
+free and both grouped mark integrands. With the sector
+bounds of \cite{G}, multipliers of $\min(1,|u|^{-2})$
+in the global frequency $u$ are $500(d+3)$ for $E$,
+$10^4$ for $L_i$ and $1000(d+3)$ for $Z$.
+
+\subsection{Moving the linear terms}
+Write $M=\sum p_k$ and $M'=\sum p_k u_k$. In an ordinary
+cell replace $K$ by $K-A-b(1+\lambda)B$.
+Consequently the constant and linear terms for the
+Taylor test of \cite{F} are
+\begin{align*}
+    E-L_i+\beta_i-b\beta_j+t(b_i-M-b),\qquad
+    Z-b\beta_j-t(M'+b).
+\end{align*}
+Now set $A=B=0$ in all covering inequalities of
+\cite[\S3]{F}. This is an identity even for the endpoint
+tests, since the same $B$ cancels when comparing two
+ratios. The curvature, response and penalty bounds are
+unchanged. At a central cell, before subtracting the
+possible gain divided by two, the initial state is
+\[
+                  \beta_i-E/2+t(1+M/2).
+\]
+Enclose this at the midpoint of the whole tested price
+range. Then use the displayed slope times displacement
+from that midpoint over each price piece. This order keeps
+the cancellations in higher precision.
+
+\section{Certificate}
+Use \texttt{fine.hpp} with the verifier of \cite{F}
+and the hypotheses of \cite[\S\S4--5]{S}. In addition
+use binary \texttt{long double} with at least $64$
+significand bits, exponent range at least that of
+binary64, nearest rounding for arithmetic and conversions,
+and correctly rounded literals. For these operations
+expand each endpoint $x$ outwards by
+$2^{-62}|x|+2^{-970}$, sufficient for rounding of the
+operation, the guard and the expansion, including underflow.
+Take balanced sums in frequency and across sites.
+The mesh mantissas and the multiplier $2\log2/(7\pi)$
+are enclosed by expanding the supplied literals once.
+The check below verifies their decimal values to relative
+error $2^{-70}$ by seventh powers and $40$ terms of the
+series in \cite[\S4]{S}. Use mesh indices $-672$ through
+$672$. Add $2^{-90}$ times the corresponding sector
+multiplier to each side of each integral enclosure
+by \cite[\S5]{S}. Convert the combined expressions outwards
+to binary64 using the guard of \cite[\S4]{S}.
+\begin{verbatim}
+python3 fine_grid.py
+g++ -std=c++17 -O3 -ffp-contract=off -fno-fast-math \
+    -DSCHUR_FINE paving.cpp -o fine
+xz -dc fine.dat.xz | ./fine
+\end{verbatim}
+This option also activates the wider grid of \cite{S}.
+The input convention is \cite[\S3]{A}, $512$ price pieces
+per range. The five rows give lower endpoints (read as
+binary64), retained ordinary arrows and cells, and bounds
+on all spacings supplied.
+\[
+\begin{array}{rrrr}
+ \text{lower}&\text{arrows}&\text{cells}&\text{spacings}\\\hline
+ 1.274705123725754 &15&225&299\text{--}329\\
+ 1.2747051236909843&15&225&317\text{--}347\\
+ 1.2747051236789457&15&225&335\text{--}365\\
+ 1.2747051236747775&15&225&353\text{--}383\\
+ 1.2747051236733342&15&225&371\text{--}401
+\end{array}
+\]
+The Python check also verifies equality of all consecutive
+price endpoints, including the joins to the two data files
+of \cite{A}, the common nominal data, and the strict outer
+decimal enclosures. These checks and the covering argument
+of \cite[\S\S2--3]{F} prove Theorem~\ref{th:full}.
+\begin{thebibliography}{T}
+\bibitem{K} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/kernel.pdf}{The second derivative of the Schur idempotent norm spectrum is perfect}.
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/precision.pdf}{High precision enclosures of the first perfect Schur norm and its geometric decay parameter}.
+\bibitem{B} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/doublet.pdf}{Two spacings, a fixed Schur norm, and a choice within every forty-five outward gaps}.
+\bibitem{A} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/scales.pdf}{Intervals of Schur norms from a single boundary function}.
+\bibitem{F} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/paving.pdf}{Certified intervals of Schur idempotent norms with unique localized maximizers}.
+\bibitem{R} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/response.pdf}{Centered response bounds for a box of link parameters}.
+\bibitem{G} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/linkgrid.pdf}{Fixed comparison leaves over a price interval and verified calculations on a single link}.
+\bibitem{S} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/stencil.pdf}{One frequency grid for integrals and uniform bounds}.
+\end{thebibliography}
+\end{document}

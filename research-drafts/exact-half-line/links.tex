@@ -1,0 +1,378 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\meas}{\,d\nu}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\GG}{\mathcal G}
+\title[Checking just one interval at a time]{A local criterion for exact Schur norms\\
+using one spacing at a time}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+We give conditions on individual finite paths that produce
+an infinite tree of prescribed Schur norm. Each condition uses
+two boundary functions and the scalar ratio of the endpoint
+masses. The tests can depend on a finite directed graph.
+A fixed point supplies compatible optimizing masses for
+arbitrary finite chains. Scalar interval covering then chooses
+the next path, leaving every earlier ratio free to optimize.
+Temporary end conditions disappear from the infinite tree.
+We also compute the exact mixed second variation at a vertex
+with a leaf, which explains the choice of boundary functions.
+\end{abstract}
+\maketitle
+
+\section{An interface at a mark}
+Attach a leaf at every marked site of a path.
+Use the trace formula for Schur multiplier norm with symmetric
+adjacency $A$, nonnegative vertex masses $p$ and
+$E(p)=\Tr|D_p A D_p|$, $D_p=\diag(\sqrt p)$.
+The norm of the biadjacency mask is the supremum of $E$ on
+probabilities. The functional is concave and homogeneous
+\cite[Section 2]{O}. Fix a price $t>4/\pi$.
+Our aim is to allow only tests on a \emph{single} spacing in
+a criterion of the kind in \cite[Proposition 2.1]{L}.
+In particular the length of the earlier word should never
+occur in a test.
+
+Use $d\nu=2\,du/\pi$ for positive frequency $u$.
+From one side of a cut edge a finite tree sends a message
+\[
+             M(u)=\Big(u/p+\sum_j M_j(u)\Big)^{-1}
+\]
+from its incident vertex of mass $p$, with the sum over
+the other incoming messages. Use zero for zero mass.
+If the receiver is a mark of mass $a>0$ use the function
+$U$ defined by
+\[
+                         M(u)=U(u/a)/(u/a).
+\]
+A cap is a finite forest joined to a mark by one edge
+from each component, with fixed masses times the mass of
+the mark. We allow positive edge weights in caps and
+their links. Use the sum of messages with each multiplier
+the square of the corresponding edge weight. Its function
+in these units is independent of $a$. Call functions so
+obtained physical.
+
+With functions $U,V$ on the two sides, the additional
+energy at a unit mark and leaf of mass $c$, less the price
+of the leaf, has maximum
+\begin{equation}\label{eq:C}
+ C(U,V)=\max_{c\ge0}
+ \left\{\int\log\left(1+\frac{c+U(u)+V(u)}{u^2}\right)\meas-tc\right\}.
+\end{equation}
+Indeed this follows by the matching determinant formula of
+\cite[Section 2]{O}. For bounded nonnegative functions the
+maximum is attained and unique by strict concavity in $c$.
+It is positive in the leaf coordinate when the integral of
+$1/(u^2+U+V)$ exceeds $t$.
+
+\begin{lemma}\label{lem:cov}
+Suppose the leaf stays positive along a rectangle of changes of
+$U,V$ by $h,k$, respectively, all functions bounded and continuous
+on $(0,\infty)$, with nonnegative inputs throughout. At every
+point in this rectangle put
+$D=u^2+U+V+c$, $d\mu=D^{-2}d\nu$ and denote $\mu$-averages
+by a bar. Then
+\[
+       \partial_h\partial_k C=-\int (h-\bar h)(k-\bar k)\,d\mu .
+\]
+In particular if $D\ge bD_0>0$ throughout, the absolute mixed
+difference across the unit rectangle is bounded by
+\[
+       b^{-2}\inf_\lambda\|(h-\lambda)/D_0\|_{L^2(\nu)}
+                \inf_\lambda\|(k-\lambda)/D_0\|_{L^2(\nu)} .
+\]
+\end{lemma}
+\begin{proof}
+Differentiate $\int D^{-1}\meas=t$ to get
+$\partial_k c=-\bar k$. The first derivative in $h$ is
+$\int h/D\meas$ by stationarity. Differentiating once more
+gives the formula. The leaf stays bounded below on the compact
+rectangle, so these differentiations use integrable majorants.
+Apply Cauchy--Schwarz with best constant subtraction for each
+weight and then integrate over the rectangle.
+\end{proof}
+
+\section{One gap}
+Take a path of $d\ge1$ edges with two marked endpoints
+of masses $a,b>0$, including their leaves. Call this the
+link. Its free masses $p$ are those of the $d-1$ open path
+vertices and the two leaves. Supply functions $U,V$ from
+outside the two marks, respectively, in their own units.
+Write
+\[
+           K_d(a,b;U,V;p)=\text{additional energy of the link}
+                                          -t\sum_j p_j .
+\]
+More precisely, on the link alone form $I+\mathrm i D A D/u$,
+where $D$ contains the square roots of all its masses,
+including the two prescribed ones. Add
+$U(u/a)/(u/a)^2$, $V(u/b)/(u/b)^2$ to the respective
+endpoint diagonals. Integrate the log determinant against
+$\nu$ to get the additional energy. This definition is valid
+for bounded nonnegative inputs, and agrees with the energy
+increment for physical inputs by Schur complementation.
+Common scaling of $a,b,p$ scales $K$ by the same factor.
+
+A solution on this link is a positive choice of $p$ with
+all derivatives of $K$ in $p$ zero. Such derivatives follow
+by ordinary differentiation under the integral, since the
+determinant is a positive matching sum with nonnegative
+terms, separately affine in each free mass. On compact
+positive mass intervals a log derivative is bounded near
+zero frequency and $O(u^{-2})$ at infinity.
+With the solution use the message sent \emph{back} to the
+first mark from the direction of the second, in the first
+mark's units, as the first output. This includes the message
+from $V$ through the second mark and its leaf. The second
+output is defined by reflection. At the first mark the
+leaf mass divided by $a$ therefore maximizes \eqref{eq:C}
+for $U$ and the first output. The assertion at the other
+end is identical.
+
+\subsection{Data for the test}
+Use finitely many labels $i$. For each $i$ specify
+\begin{itemize}
+\item compact convex sets $\LL_i,\RR_i$ of bounded nonnegative
+continuous functions in the topology of local uniform
+convergence, with a common bound,
+\item physical functions $A_i\in\LL_i$, $B_i\in\RR_i$
+and real numbers $\alpha_i,\beta_i$ satisfying
+\begin{equation}\label{eq:balance}
+                 t+\alpha_i+\beta_i=C(A_i,B_i),
+\end{equation}
+\item a compact interval $J_i$ of real states.
+\end{itemize}
+Assume positivity of the leaf in \eqref{eq:C} on
+$\LL_i\times\RR_i$. Orient paths away from the center,
+calling this direction right on either half. An arrow $i\to j$
+specifies a spacing $d$ and a nontrivial compact interval
+$I\subset[1,\infty)$ of allowed mass ratios $r=a/b$.
+Multiple arrows are allowed. Require the following single-link
+tests for each arrow.
+\begin{enumerate}
+\item For $U\in\LL_i$, $V\in\RR_j$, $r\in I$, there is
+a solution on the link $(r,1;U,V)$, chosen continuously in
+the functions at each fixed $r$. Its first output is in
+$\RR_i$, its second in $\LL_j$.
+\item There are continuous bounds $l(r),h(r)$ on $I$
+such that on those solutions
+\begin{align}
+ l(r)&\le r[C(U,B_i)-\beta_i]+C(A_j,V)-\alpha_j
+                          -K_d(r,1;U,V;p)\le h(r). \label{eq:h}
+\end{align}
+\end{enumerate}
+No test for other ratios or for any concatenation is required.
+
+\subsection{Initial link and scalar covering}
+There is one central gap $d_*$ between equal unit marks of
+a starting label $i_*$. Write $i=i_*$ here. With any
+two exterior functions in $\RR_i$ require a continuous
+solution whose two outputs are in $\LL_i$. For the inputs
+$B_i,B_i$ require
+\begin{equation}\label{eq:start}
+        X_* =t+\beta_i-\tfrac12 K_{d_*}(1,1;B_i,B_i;p)
+                                                       \in J_i .
+\end{equation}
+Finally, at every $i$ and $X\in J_i$ require some outgoing
+arrow $i\to j$ passing
+\begin{align}
+ [\min_I(rX+l(r)),\min_I(rX+h(r))]&\subset J_j,\label{eq:test}\\
+       \min_{\partial I}(rX+l(r))&>\min_I(rX+h(r)). \label{eq:int}
+\end{align}
+All scalar minima in these tests are over $r$.
+
+
+\section{The criterion}
+\begin{theorem}\label{th:main}
+If these data pass the tests, there is a double ray with
+leaves of Schur norm exactly $t$. Its central gap is $d_*$
+and on either side the spacings are given by the same infinite
+path of arrows from $i_*$. After any initial segment produced
+by the proof, \emph{any} arrow passing \eqref{eq:test} and
+\eqref{eq:int} at the current state can be taken next.
+The states need not be positive.
+\end{theorem}
+
+\subsection{An auxiliary value}
+Use two types of finite chains of marks. The first consists
+of the central link and any two, possibly different, finite
+paths of arrows attached to it. Close each outer end of
+label $i$ with cap $B_i$. The second type is a single path
+of arrows, with the left end of label $i$ closed by $A_i$
+and the right end of label $j$ by $B_j$. Paths can have
+length zero. Fix positive mark masses satisfying the
+corresponding ratio conditions, with equal masses on
+the central link when present.
+
+Define $D$ to be the infimum over all other real sites
+(including the leaves) of
+\begin{equation}\label{eq:D}
+ tM_{\rm real}-E_{\rm total}+
+          \sum_{\rm caps}\big(E_{\rm cap}
+                           +\text{charge times incident mark mass}\big).
+\end{equation}
+Here the real sites are those in the chain before adding caps.
+$E_{\rm cap}$ uses the cap alone, without the incident mark.
+The charge is $\alpha_i$ on $A_i$, $\beta_j$ on $B_j$.
+This value is zero for a single mark of the second type by
+\eqref{eq:balance}. It extends to a finite convex homogeneous
+function on the nonnegative mark orthant without ratio
+constraints. Indeed cap masses are linear in the mark masses
+and each separate cap energy is linear. On deleting the
+marks all remaining real components have norm at most
+$4/\pi$, and at fixed mark masses the cost of the deleted
+edges grows at most as the square root of the remaining
+mass plus a constant. This proves finiteness. Use concavity
+of the total energy and partial minimization for convexity.
+
+\begin{lemma}\label{lem:glue}
+On either type of chain at the allowed masses there is a
+minimizer with every left and right input at every mark in
+the prescribed sets, using the arrow orientation and viewing
+the central link as supplying left inputs on both sides.
+On every link its free masses are given by the selected
+solution scaled to the prescribed pair.
+\end{lemma}
+\begin{proof}
+For a lone mark use \eqref{eq:C}. Otherwise use the product
+of the allowed function sets over interior directed connections
+between links. Supply the fixed caps where needed, solve
+each link, and return its two outgoing functions to the
+neighboring links. Discard outputs at outer ends.
+The test hypotheses make this a continuous self-map of a
+compact convex set in a locally convex space. Continuity
+of message propagation follows from its finite recurrence
+on every compact subinterval of $(0,\infty)$. Take a fixed
+point by the Schauder--Tychonoff theorem.
+
+At a shared mark the two solutions prescribe the same
+leaf mass by uniqueness in \eqref{eq:C}, since each
+sees the same two inputs at the fixed point. Hence they
+supply a single mass assignment. Propagating inward from
+the two ends now gives exactly the assigned messages.
+Every free derivative of \eqref{eq:D} vanishes by the
+single-link equations, since the contributions outside
+the link are independent of its free masses. The assignment
+is positive on those sites and the function is convex,
+so it minimizes globally.
+\end{proof}
+
+\begin{lemma}\label{lem:cost}
+Cut an ordinary link $i\to j$ between marks of masses
+$a,b$, replacing its interior by two caps $B_i,A_j$
+at the respective exposed marks. The change from
+the two separate values to the joined one satisfies
+\[
+           b\, l(a/b)\le D_{\rm joined}-D_1-D_2
+                                         \le b\, h(a/b) .
+\]
+\end{lemma}
+\begin{proof}
+Use the joined minimizer of Lemma~\ref{lem:glue}.
+Keep the exteriors beyond the marks, and replace the
+link and its leaves by the two capped marks, optimizing
+their leaves by \eqref{eq:C}. The cost before less
+that after is $b$ times the middle term of \eqref{eq:h},
+since all other terms cancel. Each new cost is at least
+its separate infimum. This gives the lower bound.
+Conversely take the two separate minimizers from the
+lemma. Their exterior inputs belong to $\LL_i,\RR_j$.
+Remove the caps and form the joined trial using the
+selected solution for these inputs. Subtraction gives
+the upper bound. No claim about an unchanged optimizer
+on either exterior has been used.
+\end{proof}
+
+\section{Proof of Theorem~\ref{th:main}}
+Use the first type of chain with identical arrow paths.
+Constrain its mark masses to be symmetric and satisfy the
+ratio intervals. Define its state $X$ by minimizing $D/2$
+with terminal masses one. The minimum exists by compactness
+in the positive orthant and continuity there. By
+Lemma~\ref{lem:glue} its initial value is \eqref{eq:start}.
+
+Suppose we add an arrow $i\to j$ on each side.
+For any allowed common ratio $r$ at this step apply
+Lemma~\ref{lem:cost} twice, cutting one side first and
+then the other. The intermediate chain can be asymmetric.
+Both detached single marks have value zero. After
+minimizing over the earlier symmetric prescriptions,
+the resulting half cost lies in
+\[
+                          [rX+l(r),rX+h(r)] .
+\]
+Hence \eqref{eq:test} continues the construction forever.
+
+Now take a minimizing vector at any later stage, and
+look back at that same arrow. Keep the prescriptions
+from its outer mark onward fixed, writing $b$ for this
+outer mass. Minimize over all earlier symmetric prescriptions
+for a given ratio $r$ at the arrow. The same two cuts bound
+the half cost between
+\[
+      D_{\rm outer}+b[rX+l(r)]\qquad\text{and}\qquad
+      D_{\rm outer}+b[rX+h(r)] ,
+\]
+where $D_{\rm outer}$ is the second-type value of one
+fixed outer chain and $X$ is exactly the state just
+before this step. By \eqref{eq:int} the minimizing
+ratio cannot be at either endpoint. Thus \emph{all}
+ordinary ratios at the minimizing vector are interior.
+
+At each stage, writing $X'$ for its final state and $a,b$
+for the terminal masses, we consequently have
+\begin{equation}\label{eq:lower}
+                        D\ge X'(a+b)
+\end{equation}
+on \emph{all} prescriptions. Indeed for symmetric ones
+a violation gives a violation near the minimizing vector
+by taking a small convex mixture, where all constraints
+are inactive. Rescaling contradicts the minimum.
+For arbitrary prescriptions average with their reflection,
+using convexity and symmetry of the value function.
+In particular any finitely supported trial on the infinite
+tree can be tested on a sufficiently long chain with zero
+terminal masses and vanishing caps. This gives $E\le tM$.
+
+Conversely take the optimizing real masses at each stage
+with terminal masses one. Their total tends to infinity
+since every mark has mass at least one. The state is
+bounded and deleting the caps changes the energy by
+a bounded amount by the trace norm triangle inequality
+and finiteness of the list of caps. Thus $E/M\to t$
+on these trials extended by zero elsewhere. This gives
+the opposite bound and completes the proof.
+
+\subsection*{A useful form of the value test}
+For physical inputs the middle expression of \eqref{eq:h}
+is convex in $r$. Indeed optimizing over the open path
+and both leaves is partial minimization of the negative
+energy plus linear terms, with all masses in each exterior
+scaled linearly by its endpoint prescription. A positive
+stationary solution gives the actual minimum. Thus for
+fixed admissible physical exteriors one may use chords
+for upper bounds, and continuations of chords outside
+their defining intervals for lower bounds. In particular
+the value bounds in \eqref{eq:h} are needed only at
+physical inputs if the existence and output tests are
+verified on the full sets. Indeed every input in the
+minimizers in Lemma~\ref{lem:cost} comes from a finite
+tree with caps.
+
+\begin{thebibliography}{T}
+\bibitem{L} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/localized.pdf}{A whole interval of Schur norms with unique exponentially localized maximizers}.
+\bibitem{O} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/odd.pdf}{A nearest-neighbor formula for Schur norms at sparse odd spacings}.
+\end{thebibliography}
+\end{document}

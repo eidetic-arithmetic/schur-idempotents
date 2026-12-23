@@ -1,0 +1,160 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\title[Escape to the ends]{Escape to the ends in the variational formula\\
+for the Schur multiplier norm}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+On a locally finite support graph, the trace energy of a probability
+has a precise range of possible limits when the probability converges
+on the end compactification. Each end contributes an independent
+interval from zero to its limiting Schur norm, in proportion to the
+mass escaping there. This describes all limits of maximizing
+sequences, including partial escape when a maximizer exists.
+The argument works for complex entries and unbounded degrees.
+\end{abstract}
+\maketitle
+\section{A variational formula with boundary mass}
+Let $M$ be a complex matrix of finite Schur multiplier norm $s$,
+acting by entrywise multiplication on operators from the column
+space to the row space, with their coordinate Hilbert norms.
+Suppose its bipartite support graph $G$ is connected, infinite
+and locally finite. For an induced subgraph $C$ write $s(C)$ for
+the norm on the corresponding restriction. With $V=V(G)$ put
+\[
+ A=\begin{pmatrix}0&M\\M^*&0\end{pmatrix},\qquad
+ D_p=\diag(\sqrt{p_v}),\qquad
+ \EE(p)=\Tr |D_p A D_p|\quad(0\le p\in\ell^1(V)).
+\]
+Only the weighted matrix is needed as an operator.
+
+Fix a root. Remove the closed ball $B_j$ of radius $j$ and
+record the finitely many remaining components. An end $\xi$
+is a nested choice $C_j(\xi)$ of infinite components.
+Give $X=V\sqcup\partial G$ the topology with isolated vertices
+and neighborhoods of each end formed from these components,
+including all ends choosing the same component. The partitions
+by the components and the singletons in $B_j$ are finite,
+clopen and refining. Their inverse limit gives the compact
+metrizable space $X$, independent of the root. Put
+\[
+        b(\xi)=\inf_j s(C_j(\xi)).
+\]
+This is upper semicontinuous, being the decreasing limit of
+locally constant functions. It can equivalently be defined
+by deleting arbitrary finite vertex sets.
+
+\begin{theorem}\label{th:energy}
+Fix a probability $\mu=p+\nu$ on $X$, split into vertex and
+end parts. Over all sequences of finitely supported vertex
+probabilities $p_n$ converging weakly to $\mu$ on $X$ the set of
+possible limits of $\EE(p_n)$ is exactly
+\[
+ \boxed{\displaystyle
+       \left[\EE(p),\ \EE(p)+\int_{\partial G} b\,d\nu\right].}
+\]
+The same holds allowing arbitrary vertex probabilities in the
+sequence. In either version every subsequential limit belongs
+to the indicated interval.
+\end{theorem}
+
+\begin{cor}\label{cor:limits}
+A probability $p+\nu$ on $X$ is a limit of maximizing sequences
+if and only if
+\[
+           \EE(p)=s\|p\|_1,\qquad
+           \nu\big(\{\xi:b(\xi)<s\}\big)=0 .
+\]
+In particular all maximizing sequences are relatively compact in
+$\ell^1$ if and only if $\max b<s$. In this case a maximizing
+probability exists. If none exists, the limiting distributions
+of maximizing sequences are precisely all probabilities on the
+closed nonempty set $\{b=s\}$.
+\end{cor}
+
+\section{Proof}
+We recall the elementary trace duality. On finite sets, for
+any rectangular matrix $B$ with Schur norm $s(B)$,
+\[
+ \|\diag(u) B\diag(v)\|_1\le s(B)\|u\|_2\|v\|_2 ,
+\]
+where the left side denotes trace norm. Test against contractions
+and use the operator norm after entrywise multiplication.
+The supremum for unit $u,v$ equals $s(B)$ by the same argument
+in reverse, and phases may be removed by diagonal unitaries.
+The estimate extends by truncation to infinite sets. Norms are
+the suprema on finite restrictions, by testing on finitely
+supported vectors. Thus on any vertex set $W$
+\[
+ \EE(q)=2\|\diag(\sqrt{q_{\rm row}})\,M\,\diag(\sqrt{q_{\rm col}})\|_1,
+ \qquad
+ \sup_{\substack{\|q\|_1=1,\ q\ge0\\\operatorname{supp}q\subset W}}
+       \EE(q)=s(G[W]).
+\]
+For the lower bound give each side half the mass. In particular
+finite probabilities suffice. The triangle inequality, applied
+after changing one side at a time, also gives
+\begin{equation}\label{eq:cut}
+ |\EE(q)-\EE(q')|\le4s\sqrt{\|q-q'\|_1}
+ \qquad(\|q\|_1,\|q'\|_1\le1),
+\end{equation}
+using $(\sqrt a-\sqrt b)^2\le|a-b|$. Compression is monotone
+under discarding coordinates, and energy adds over disjoint
+sets with no joining edges.
+
+For the lower estimate in Theorem~\ref{th:energy} compress to
+$B_j$, take the limit at fixed $j$, then let $j\to\infty$.
+For the upper estimate discard the sphere $B_j\setminus B_{j-1}$.
+The error from \eqref{eq:cut} in the limit superior is at most
+$4s\sqrt{p(B_j\setminus B_{j-1})}$. There remain $B_{j-1}$ and
+the components $C$ of $G-B_j$. Their total energy in the limit
+superior is at most
+\[
+ \EE(p|_{B_{j-1}})+s\,p(V\setminus B_j)
+                +\int_{\partial G}s(C_j(\xi))\,d\nu(\xi).
+\]
+Indeed the mass of each clopen part converges. Let $j\to\infty$
+and use bounded convergence.
+
+For recovery at level $0\le a\le1$ work first with
+subprobabilities. Keep $p$ on $B_{j-1}$. In each infinite
+component $C$ of $G-B_j$ let $m$ be the $\nu$-mass of its ends.
+Place mass $am$ on a finite witness of energy per unit mass
+at least $s(C)-1/j$, and mass $(1-a)m$ on one vertex of $C$
+outside the closed one-neighborhood of the witness. Such a
+vertex exists by local finiteness. These contributions add
+exactly, and the isolated atom contributes zero. The missing
+mass tends to zero and can be put at the root by \eqref{eq:cut}.
+The measures converge to $\mu$ by the clopen partitions. Their
+energies converge to $\EE(p)+a\int b\,d\nu$, as required.
+
+Finally $\EE(p)\le s\|p\|_1$ and $b\le s$ give the two equality
+conditions of Corollary~\ref{cor:limits}. Compactness of probability
+measures on $X$ gives subsequences. Weak convergence with all mass
+on vertices in the limit implies $\ell^1$ convergence by restricting
+first to a large finite set. When $b$ reaches $s$, recovery at a
+single maximizing end produces complete escape. This proves all
+claims.
+
+\section{The norm after finite deletion}
+A related scalar is the smallest norm left by finite deletions,
+with infimum understood. It satisfies
+\[
+  \inf_{F\subset V\ {\rm finite}}s(G-F)
+                =\max_{\partial G} b .
+\]
+Indeed the inequality $\ge$ holds on every end. For the converse
+fix $h>\max b$. By compactness, at some common $j$ all infinite
+components of $G-B_j$ have norm below $h$. Include the finitely
+many finite components in the deletion. The maximum rule gives
+the result. Thus the scalar identifies the threshold for escape,
+while the function $b$ determines how escape can split.
+
+\end{document}

@@ -1,0 +1,247 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\NN}{\mathcal N}
+\title[The half-line from spacing five]{A Schur norm half-line from spacing five\\
+by asymmetric reflection}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+Every value at least the norm of a double ray with a leaf at
+every fifth site occurs as the norm of a Schur idempotent.
+The new interval starts at this periodic norm and uses only
+trees of pathwidth one. The main device is to divide the bare
+sites in a long gap unequally. This gives a greedy interpolation
+criterion with four forbidden words and four periodic inequalities,
+uniform in the minimum spacing. We give integer certificates
+for the application to spacing three.
+\end{abstract}
+\maketitle
+
+\section{From every fifth site to the tripod}
+Let $\NN$ be the finite norms of Schur multiplication by zero--one
+matrices between complex coordinate Hilbert spaces. We identify
+a mask with its bipartite graph. On the double ray with sites
+$\Z$, attach one leaf at each site of $S\subseteq\Z$. Denote
+the resulting Schur norm by $f(S)$, and put $T_q=f(q\Z)$.
+
+\begin{theorem}\label{th:main}
+We have
+\[
+ 1.288544<T_5<1.28854401,\qquad [T_5,\infty)\subseteq\NN .
+\]
+Every $t\in[T_5,1.290464]$ equals $f(S)$ with $\min S=0$
+and odd gaps at least three. Every $t\ge T_5$ has a connected
+one-ended realization of arbitrarily large prescribed girth,
+with both degrees at most three if $t\le1.303639$.
+\end{theorem}
+
+The upper portion from $R=f(\{0,3\}+10\Z)$ follows from
+\cite[Theorem 1.1 and Corollary 1.2]{I}, which gives
+$1.2891658<R<1.289166$. We join the periodic pattern with
+gap five to this pattern of alternating gaps three and seven.
+Even one gap of three, with all remaining gaps five, is
+difficult to bound from above by the spacing-five norm.
+Instead we arrange enough room on its right that a reflected
+piece containing the three fits below this norm. It can then
+be followed by arbitrarily many fives without any further loss.
+
+\section{A criterion for any odd minimum spacing}
+Fix an odd $q\ge3$. Set
+\[
+             p=q+2,\qquad r=q+4,\qquad b=(q+1)/2.
+\]
+For a word $w$ of positive integer gaps, let $S(w)$ consist
+of zero and the successive partial sums. Use $U(a,w,c)$ for
+the norm obtained by taking the segment spanned by $S(w)$,
+including its leaves, with $a,c$ additional bare sites on its
+left and right, then repeating this piece and its reverse
+periodically. Thus the joining gaps are $2a+1,2c+1$. Write
+words by juxtaposition of letters, with $q$ also denoting the
+one-letter word in this argument of $U$.
+
+\begin{prop}\label{prop:asym}
+Let $T_p<t<T_q$. Suppose that for every finite $W$ of marks
+in $(-\infty,-q]$ with odd successive gaps at least $q$ and
+$-\max W$ odd when $W\ne\varnothing$, the following implication
+holds for each of the four indicated words
+\begin{equation}\label{eq:comp}
+ f(W\cup(2+S(w)))\le t\ \Longrightarrow\ f(W\cup\{0\})\le t,
+ \qquad w\in\{qq,qp,qrq,qrp\}.
+\end{equation}
+Assume for some nonnegative integer $d$ that
+\begin{equation}\label{eq:tests}
+ \max\{U(b,q,b+4),U(b,qr,b+2),U(b,q,d),U(b,qp,d)\}<t .
+\end{equation}
+Then $t=f(S)$ for some $S$ with $\min S=0$ and odd gaps
+at least $q$.
+\end{prop}
+
+\begin{proof}
+From zero successively choose the smallest odd gap at least $q$
+keeping the norm at most $t$, stopping on equality. The initial
+norm is at most $T_p$. Each strict stage permits a next mark
+since a receding mark gives convergence to the old norm, by
+the window estimate of \cite[Section 1]{G}. Suppose this yields
+an infinite set $S$. Then $f(S)\le t$ by finite restriction.
+An eventual progression with step $q$ gives norm at least $T_q$,
+so infinitely many gaps are enlarged, meaning strictly above $q$.
+
+Starting at the right endpoint of any enlarged gap, none of
+the four words in \eqref{eq:comp} is possible. Indeed the site
+two places earlier was rejected and translation to that site
+puts all earlier marks in the allowed set for $W$. Restricting
+the accepted marks and applying \eqref{eq:comp} contradicts
+rejection. Starting at the first enlarged endpoint we therefore
+have no consecutive pair $qq$, and every $q$ starts at an
+enlarged endpoint. Every $q$ is followed either by a gap at
+least $r+2$ or by $r$ and then a gap at least $r$.
+
+Partition this late portion from left to right, beginning each
+piece at the first unused mark before adding the indicated bare
+sites. For each row of the following table keep the marks of
+the indicated word together. The gap leaving its final mark
+is used only to separate pieces.
+\[
+\begin{array}{lccl}
+\toprule
+\text{condition at first unused mark}&\text{word kept}&
+ \text{bare sites, left and right}&\text{leaving gap}\\
+\midrule
+\text{first gap larger than }q&\varnothing&(b,b)&\ge p\\
+q\ \text{then a gap at least }r+2&q&(b,b+4)&\ge r+2\\
+q\ \text{then }r&qr&(b,b+2)&\ge r\\
+\bottomrule
+\end{array}
+\]
+The empty word keeps a single mark. Every piece starts with
+$b$ bare sites, so the leaving gap always has enough space
+for both pieces, using $p=2b+1$. The first reflected cost is
+$T_p$. The other two are in \eqref{eq:tests}. Fill any
+remaining sites with individual bare vertices of cost $4/\pi$.
+Reflection \cite[Theorem 3.1]{F} bounds the resulting late
+norm by the maximum of these costs.
+
+Suppose $f(S)<t$. Take arbitrarily late rejected trials as
+follows. If $q$ occurs only finitely often, work past its last
+occurrence. Shortening an enlarged gap by two, and keeping no
+later marks, gives only singleton pieces except possibly for
+a final pair with gap $q$. Use $U(b,q,d)$ for this pair.
+Otherwise take a late occurrence of $q$ and shorten the gap
+immediately following it by two. The occurrence is the start
+of a piece in the table, because every gap between pieces is
+larger than $q$, and the only internal $q$ is first. If the
+shortened gap is $p$, use $U(b,qp,d)$ at the end. If it is
+$r$, use the third row, with no restriction on the right.
+If it is larger than $r$, use the second row and a final
+singleton. In all cases the earlier pieces still fit since
+every terminal replacement has the same left allowance.
+
+Let $c<t$ be the maximum of $T_p$, the four bounds
+\eqref{eq:tests} and $f(S)$. Take $n$ with
+$c\sec(\pi/(n+1))<t$. In a sufficiently late such trial
+each window of $n$ consecutive layers either misses the
+new leaf or sees only this late portion. Here spine sites
+are indexed by their positions and leaves by the next
+integer. The window estimate bounds the norm of this trial
+by $c\sec(\pi/(n+1))$, contradicting rejection.
+\end{proof}
+
+\section{The four words at spacing three}
+Write $l=1.288544$, $h=1.289166$ and take $q=3$.
+We verify the hypotheses of Proposition~\ref{prop:asym}
+for the entire range $T_5<t\le h$. All tests below are
+integer or rational inequalities verified by
+\texttt{python3 asymmetric.py} using NumPy and python-flint.
+We give the inputs to the finite certificates of
+\cite[Section 5]{I} explicitly.
+
+\subsection{Periodic tests}
+The file \texttt{asymmetric.json} gives the integer site
+weights for $T_5$ followed by the four reflected pieces in
+\eqref{eq:tests} with $d=22$. Use the period five with one
+mark at zero, then for each piece the period twice the
+length of the piece. The bandwidths in the Laurent polynomial
+tests of \cite[Section 3]{G} are $22,7,7,5,5$, respectively.
+These give
+\[
+  l<T_5<1.28854401,\qquad
+  \max\{U(2,3,6),U(2,3\,7,4),U(2,3,22),U(2,3\,5,22)\}<l .
+\]
+In particular the full spacing-five pattern bounds every
+type of piece used in the proof. We have $h<T_3$ by
+\cite[Lemma 2.2]{I}.
+
+\subsection{Rooted tests}
+Take $A$ from \cite[Section 5]{I}, the path on $0,\ldots,43$
+with a mark at one and the 42 subsequent spine edges given
+entry $1.000006$. For $w$ in the list
+\[
+               (3,7,5),\quad (3,3),\quad (3,5),\quad (3,7,3)
+\]
+take $B_w$ with marks at $3+S(w)$ and spine starting at zero
+and ending 16 sites beyond the last mark. The root is at
+zero. All unspecified edge entries are one. For a real
+matrix $E$ with a designated column let $E+M$ adjoin $M$
+with an edge of entry one from that column to the root row.
+The certificate in \texttt{asymmetric.json.xz} proves
+\begin{equation}\label{eq:fin}
+ s(E+B_w)\le t\quad\Longrightarrow\quad s(E+A)\le t
+ \qquad(l\le t\le h).
+\end{equation}
+
+Precisely, take the functions $45y/(100+45y)$ and $y/(100+y)$
+in the five-coordinate test of \cite[Theorem 3.2]{P} as in
+\cite[Section 5]{I}. The file gives 457 upper test points
+and upper data at $h$ in the word order displayed above.
+For each $t=h,l$ subtract $(h-t)$ times the sum of the diagonal
+multipliers from the certified upper value, round upwards
+and take the largest of the four bounds at each point.
+Use the same interchanges and coordinate rays as in \cite{I}.
+The file gives 17784 cones. At $h$ it supplies 432 lower
+Grams, at $l$ it supplies 105. At each price the checker verifies
+the polynomial minorants and mixtures on each cone, as well
+as the parity test for covering the orthant. Thus the lower
+tests dominate the affine upper bounds at both prices. As
+in \cite[Lemma 2.1]{E} interpolate the lower Grams and forms
+with product weights on the mixtures. Concavity in the Gram
+preserves the domination at every intermediate price,
+proving \eqref{eq:fin}.
+
+To obtain \eqref{eq:comp}, take the root at $-1$ and the
+prefix through $-2$. Apply \eqref{eq:fin} on finite left
+truncations and extend the boosted tail of $A$ to a bare
+infinite unit path by \cite[Lemma 2.2]{E}. Indeed with
+$\cosh v=1.0119$ the checker gives
+\[
+  1.27324\cosh v<l,\qquad 2(0.000006)\sinh^2(42v)>1 .
+\]
+Taking all finite restrictions proves the desired implication.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Apply Proposition~\ref{prop:asym} on $(T_5,h]$ and
+\cite[Theorem 1.1 and Corollary 1.2]{I} from $R$ on.
+For $T_5$ take the nonnegative multiples of five, which
+contain translations of every finite window of the full
+periodic pattern. The same one-sided pattern on a ray
+gives a one-ended realization. For $T_5<t\le h$ use
+\cite[Lemma 4.1]{I} on a sequence in the new interval
+approaching $t$ from below. This gives continuum many
+one-ended realizations with every finite restriction
+of strictly smaller norm.
+\end{proof}
+
+\begin{thebibliography}{T}
+\bibitem{E} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/extension7.pdf}{A connected Schur norm interval between two periodic patterns}.
+\bibitem{F} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/reflection.pdf}{A local variational formula for Schur norms on trees and a sharp spacing theorem for pendant vertices}.
+\bibitem{G} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/greedy.pdf}{A greedy criterion for Schur norm intervals on a path with leaves}.
+\bibitem{I} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/interval3.pdf}{A Schur idempotent norm interval through the tripod}.
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/ports.pdf}{Rooted comparison for Schur multipliers by a finite convex containment test}.
+\end{thebibliography}
+\end{document}

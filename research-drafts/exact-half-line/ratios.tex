@@ -1,0 +1,516 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\meas}{\,d\nu}
+\newcommand{\diag}{\operatorname{diag}}
+\title[Decay at a single leaf]{An exact decay equation for the optimizing weights\\
+at the first perfect Schur norm}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+For a double ray with one leaf we construct a maximizing
+probability for the Schur trace-norm formula whose successive
+mass ratios converge exponentially to a two-periodic sequence.
+The geometric mean of the two limits solves an explicit scalar
+equation. The proof uses the polar factor of a geometric path,
+the Hessian across two edge cuts and a finite rational enclosure
+of an infinite system of stationarity equations.
+\end{abstract}
+\maketitle
+
+\section{The mass profile}
+Let $Y$ be a double ray with one pendant vertex at its origin.
+Let $\sigma$ be the Schur multiplier norm of the biadjacency
+matrix on operators between complex $\ell^2$ spaces. This is
+the least point of the perfect kernel of Schur idempotent norms
+\cite{C}. We use the bounds
+\[
+                1.27470512367<\sigma<1.27470512368
+\]
+of \cite{S}. With $A$ symmetric adjacency and $D_{\sqrt p}$
+diagonal multiplication, the maximum of
+\[
+             E(p)=\Tr|D_{\sqrt p} A D_{\sqrt p}|
+\]
+over vertex probabilities is $\sigma$ \cite[Lemma 2.1]{C}.
+
+Index the leaf by $0$, the origin by $1$, and the vertices at
+distance $i-1$ on the two arms by $i\ge2$. Thus a symmetric
+mass assignment has mass $p_i$ at each of $d_i$ vertices, where
+$d_0=d_1=1$ and $d_i=2$ for $i\ge2$. Let $r$ be the unique
+solution in $[0.8888315309,0.8888315316]$ of
+\begin{equation}\label{eq:T}
+ T(r)=\sigma,\qquad T(r)^2=\frac{2(1+r^2)}{(1-r^2)^2}
+ \left(\sum_{j\ge0}\frac{r^{2j}(1+r^{4j+2})}
+                          {(1-r^{4j+2})^2}\right)^{-1}.
+\end{equation}
+Existence and uniqueness in this interval are in \cite[Corollary 3.1]{G}.
+
+\begin{theorem}\label{th:main}
+There is a strictly positive symmetric maximizing probability $p$
+with, for $\gamma=200/201$,
+\[
+ \frac{p_{i+1}}{p_i}=
+ \begin{cases}
+ (1+r^2)/2+O(\gamma^i)&i\ \text{even},\\
+ 2r^2/(1+r^2)+O(\gamma^i)&i\ \text{odd}.
+ \end{cases}
+\]
+In particular for some $C>0$,
+\[
+ p_{2j}=C r^{2j}(1+O(\gamma^{2j})),\qquad
+ p_{2j+1}=C r^{2j}\frac{1+r^2}{2}(1+O(\gamma^{2j})).
+\]
+\end{theorem}
+
+Here and below $p$ may be rescaled by a common scalar until the
+final normalization. To prove the theorem we work on a box of
+logarithmic ratios rather than individual masses. Scaling a whole
+terminal part of a path then varies just one coordinate.
+
+\section{Differentiation across cuts}\label{sec:cuts}
+Reflection splits the weighted adjacency of $Y$ into the orthogonal
+sum of two path operators. The symmetric part starts at $0$, with
+the edge from $1$ to $2$ multiplied by $\sqrt 2$. The antisymmetric
+part starts at $2$, with ordinary edges. In either path write $a_i$
+for the \emph{square} of the unweighted edge entry from $i$ to $i+1$,
+so the actual entry of the weighted adjacency $H$ is
+$\sqrt{a_i p_i p_{i+1}}$. The energy is the sum for these paths.
+Write $g_i=\partial E/\partial p_i$, including both occurrences
+when $i\ge2$.
+
+We use the positive frequency $t$, the measure $d\nu=2\,dt/\pi$
+and $x_i=t/p_i$. Define the left and right quantities
+\begin{equation}\label{eq:lr}
+ L_i=\frac1{x_i+a_{i-1}L_{i-1}},\qquad
+ R_i=\frac1{x_i+a_i R_{i+1}},
+\end{equation}
+omitting terms outside a path. We always use summable positive
+masses on a ray. The quantities are limits from finite paths.
+For example $R_i\le1/x_i$ and the maps for the backward recursion
+have Lipschitz constants at most $a_i/x_i^2$, tending to zero
+locally uniformly for $t>0$.
+
+For each path its contribution to $g_i$ is
+\begin{equation}\label{eq:g}
+ \int\frac{Z_i}{x_i+Z_i}\frac{\meas}{p_i},
+ \qquad Z_i=a_{i-1}L_{i-1}+a_iR_{i+1}.
+\end{equation}
+Indeed $E$ on a finite path is $\int\log\det(I+\mathrm iH/t)\meas$
+by pairing eigenvalues of opposite signs \cite[\S2]{R}. The
+determinant expands as the matching sum with activities
+$a_i p_i p_{i+1}/t^2$. Differentiating in $\log p_i$ gives
+the probability of coverage at $i$, namely $Z_i/(x_i+Z_i)$
+by the recursion. Equivalently this probability is the $i$-th
+diagonal of $H^2/(t^2+H^2)$ by the cofactor identity, since the
+diagonal of $(I+\mathrm i H/t)^{-1}$ equals the probability
+of being uncovered. Integration gives $|H|_{ii}/p_i$ in
+\eqref{eq:g}. The integrand before division by $p_i$ is
+bounded by
+$\min(1,\sum_{k\sim i} H_{ik}^2/t^2)$.
+These formulas extend to the rays by truncation, including
+differentiation by integrating the finite derivatives over a
+compact range of variation. In particular when adjacent ratios
+are bounded in both directions, $g_i$ is uniformly bounded by
+Cauchy--Schwarz on the spectral measure at $i$.
+
+\subsection{The cut matrix}
+For a path put
+\[
+ v_i=-\frac{d\log L_i}{d\log t},\quad
+ \kappa_i=1-x_iL_i,\quad
+ w_i=-\frac{d\log R_i}{d\log t},\quad
+ \kappa'_i=1-x_iR_i .
+\]
+Then $v_i=1-\kappa_i(1+v_{i-1})$, with the analogous right
+recursion for $w_i$. In particular $|v_i|,|w_i|\le1$,
+since $0\le\kappa_i,\kappa'_i\le1$. The right recursion
+converges also for the derivatives, by the same tail bound
+and $\kappa'_i\le a_i/(x_i x_{i+1})$.
+
+For cuts $j\le k$ (immediately after the indicated sites) define
+$K_{jk}=K_{kj}$ on each path by differentiating the energy in
+the two logarithmic scalings of the masses on the disjoint
+sets $i\le j$ and $i>k$, once in each. A path contributes zero
+if either cut is absent. We sum these matrices over the two paths.
+Set
+\[
+ P_j=a_j L_j R_{j+1},\qquad W_j=P_j/(1+P_j)^2 .
+\]
+\begin{lemma}\label{lem:cut}
+Each path contributes
+\begin{align*}
+ K_{jk}
+ &=(-1)^{k-j}\int W_k v_j w_{k+1}
+                     \prod_{s=j+1}^k\kappa_s\meas\\
+ &=(-1)^{k-j}\int W_j v_j w_{k+1}
+                     \prod_{s=j+1}^k\kappa'_s\meas .
+\end{align*}
+\end{lemma}
+\begin{proof}
+Cut at $k$. The matching sum factors into the product of the
+two separate sums times $1+P_k$. Only this last factor enters
+the mixed derivative of the log. Scaling the right side changes
+$\log R_{k+1}$ at rate $w_{k+1}$, since $t$ on that side
+is divided by the scale factor. The left scaling first changes
+$\log L_j$ at rate $v_j$ and the rate is multiplied by
+$-\kappa_s$ at each subsequent step. Differentiating
+$\log(1+P_k)$ gives the first formula. Cutting at $j$ gives
+the second. The bound $W_j\le\min(1/4,a_j p_jp_{j+1}/t^2)$
+permits passage to infinite paths.
+\end{proof}
+
+
+\subsection{The equations}
+Normalize $p_1=1$. Use coordinates
+\[
+ \xi_0=\log p_0,\qquad \xi_j=\log(p_{j+1}/p_j)\quad(j\ge1).
+\]
+Write $I_0=\{0\}$ and $I_j=\{i:i>j\}$ for $j\ge1$. Define
+\begin{equation}\label{eq:f}
+ q_0=p_0,\quad q_j=p_{j+1}\ (j\ge1),\qquad
+ f_j=\frac1{q_j}\sum_{i\in I_j}p_i(g_i-\sigma d_i).
+\end{equation}
+Their vanishing is equivalent to $g_i=\sigma d_i$ for all $i\ne1$.
+Let $s_0=-1$, $s_j=1$ for $j\ge1$.
+
+\begin{lemma}\label{lem:df}
+Along a line segment of logarithmic ratios with bounded velocity
+$\eta$ in the box specified below, the differential satisfies
+\begin{equation}\label{eq:der}
+ \dot f_j=-\frac1{q_j}\sum_k s_js_k K_{jk}\eta_k
+       +\frac{\mathbf1_{j\ne0}}{q_j}\sum_{k>j}q_k f_k\eta_k .
+\end{equation}
+\end{lemma}
+\begin{proof}
+First vary only finitely many coordinates. Differentiating the
+explicit mass factors in \eqref{eq:f} and its denominator leaves
+exactly the second sum, by nesting for $j,k>0$ and disjointness
+at zero. For the variation of the derivatives $g_i$, multiplying
+all masses by the same scalar leaves them unchanged. The mixed
+ordinary Hessian in directions $p\mathbf1_{I_j},p\mathbf1_{I_k}$
+is therefore $-s_js_k K_{jk}$ by replacing one of the nested
+sets by its complement, or using the two disjoint sets directly.
+This reasoning uses only differentiation under separate scalings
+of finitely many path pieces. It follows also by truncating the
+paths, where homogeneity gives the same identity, and integrating
+the identity along the segment.
+
+For arbitrary bounded velocities pass to the limit in this last
+argument. The mass ratios beyond the root are bounded above by
+$0.91$, giving summable bounds for the second sum, with all
+$f_k$ bounded. For fixed $j$ the first sum is absolutely convergent
+uniformly in the truncation. Indeed in the second formula of
+Lemma~\ref{lem:cut}, for $k>j$ one may keep just the last factor
+$\kappa'_k\le\min(1,a_k p_kp_{k+1}/t^2)$ in the product.
+Its integral is $O(p_k)$, uniformly on the segment. Equations
+\eqref{eq:lr}--\eqref{eq:g} also give continuity of $f_j$ under
+coordinatewise convergence in this box. Thus the integrated
+identity passes to the limit and its right side is continuous.
+\end{proof}
+
+\section{Solving the infinite system}\label{sec:solve}
+For $0<z<1$ define reference ratios $b_i(z)$ by the $161$
+integers of \texttt{ratios.json} divided by $10^{13}$ for
+$0\le i\le160$, and thereafter by
+\[
+ b_i(z)=
+ \begin{cases}
+ (1+z^2)/2 & i\ \text{even},\\
+ 2z^2/(1+z^2)&i\ \text{odd}.
+ \end{cases}
+\]
+Use $\xi(z)=(\log b_i(z))_i$, $z_0=0.8888315313$ and
+$\eps=10^{-6}$. Put $h_0=2$, $h_j=1$ for $j\ge1$ and set
+\[
+ e_j=\gamma^{\max(j-800,0)},\qquad
+ \mathcal B=\{\xi:|\xi_j-\xi_j(r)|\le\eps h_j e_j\}.
+\]
+The reference $\xi(z_0)$ may fall outside this shrinking box.
+For estimates use also the larger box $\mathcal D$ given by
+$|\xi_j-\xi_j(z_0)|\le1.01\eps h_j$. The data and scalar bracket
+give
+\begin{equation}\label{eq:box}
+ \|\xi(r)-\xi(z_0)\|_\infty<10^{-9},\qquad
+ 0.16<p_0<0.17,\qquad 0.85<p_{i+1}/p_i<0.91\quad(i\ge1)
+\end{equation}
+on $\mathcal D$ for the mass bounds. In particular
+$\mathcal B\subset\mathcal D$.
+
+\begin{prop}\label{prop:cert}
+The following estimates hold.
+\begin{enumerate}
+\item Throughout $\mathcal D$ and at each cut,
+\begin{align}
+ h_jK_{jj}-\sum_{k\ne j}h_k\gamma^{-\max(j-k,0)}
+                 |K_{jk}|&\ge0.16p_j,\label{eq:positive}\\
+ \sum_k h_k |K_{jk}|&\le 2.6p_j .\label{eq:absolute}
+\end{align}
+\item At $\xi(z_0)$, $|g_i-\sigma d_i|\le10^{-9}$ for every $i$.
+At $\xi(r)$ the stronger bound $|g_i-\sigma d_i|\le10^{-9}e_i$
+holds for $i\ge800$.
+\end{enumerate}
+\end{prop}
+The finite checks and the estimates off their ranges are proved
+in Sections~\ref{sec:hess} and \ref{sec:sample}. We first give the
+argument that these bounds suffice.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+At $\xi(z_0)$, \eqref{eq:f} and the geometric sum give
+$\|f\|_\infty\le12\cdot10^{-9}$. Let $M$ be the supremum
+of $\|f\|_\infty$ on $\mathcal D$, finite by the uniform bounds
+following \eqref{eq:g}. If $|\eta_j|\le d h_j$ then
+\eqref{eq:der}, \eqref{eq:absolute} and \eqref{eq:box} give
+\[
+                     |\dot f_j|\le d(3.1+11M).
+\]
+Here $p_j/q_j\le1/0.85$ for $j>0$ and
+$\sum_{k>j}q_k/q_j\le0.91/0.09$ for $j>0$.
+Integrating on segments from $\xi(z_0)$ gives
+$M\le12\cdot10^{-9}+1.01\eps(3.1+11M)$, hence $M<4\eps$.
+Using \eqref{eq:box} to move from $z_0$ to $r$ and using the
+second part of Proposition~\ref{prop:cert} for $j\ge800$ yields
+\[
+                   |f_j(\xi(r))|\le 2\cdot10^{-8} e_j .
+\]
+
+On the upper face in coordinate $j$ of $\mathcal B$, write
+$\eta=\xi-\xi(r)$, so $\eta_j=\eps h_j e_j$. Along the segment
+with this velocity the first term of \eqref{eq:der} is at most
+$-0.16\eps e_j$ by \eqref{eq:positive}, since
+$e_k/e_j\le\gamma^{-\max(j-k,0)}$ and $p_j/q_j\ge1$.
+The second term has absolute value at most $44\eps^2 e_j$,
+as $e_k\le e_j$ for $k>j$. Hence $f_j<0$ on this face.
+The opposite face has $f_j>0$.
+
+There is a simultaneous zero. Indeed freeze all but the first
+$n$ coordinates at the reference point. Apply the finite
+dimensional fixed point theorem to the map adding the first
+$n$ components of $f$ and clipping to the box. A fixed point
+is interior in every varying coordinate by the signs, hence
+solves these $n$ equations. A diagonal subsequence converges
+coordinatewise, giving a zero by continuity.
+
+The resulting masses maximize $E-\sigma\sum d_i p_i$ among
+symmetric masses with $p_1=1$. To see this first vary finitely
+many masses keeping the origin fixed. Concavity of the trace
+functional in the masses \cite[Lemma 4.1]{R} and the equations
+$g_i=\sigma d_i$ for $i\ne1$ give the assertion. Pass to arbitrary
+summable masses by $\ell^1$ continuity. A maximizing probability
+for $Y$ exists and is positive at the origin \cite[Lemma 2.1]{C}.
+Averaging with its reflection and rescaling makes the maximum
+in question zero. Thus our masses after normalization are
+maximizing as well. The ratio bounds follow from $\mathcal B$.
+Summing the exponentially small errors in their logarithms
+gives the two asymptotic formulas.
+\end{proof}
+
+
+\section{Verifying the cut estimates}\label{sec:hess}
+All the finite inequalities here and in Section~\ref{sec:sample}
+are checked by \texttt{python3 ratios.py}, using the standard
+library and \texttt{geometric.py}. Only integers and fractions
+are used for acceptance. We give the reduction and details of the
+enclosures so that the finite computations can be reproduced.
+
+For a path define
+\[
+ U_i=h_i |v_i|+\gamma^{-1}\kappa_i U_{i-1},\qquad
+ V_i=|w_i|+\kappa'_i V_{i+1}.
+\]
+Start with zero off the path. Define the nonnegative expression
+\[
+ B_j=\gamma^{-1}\kappa_j U_{j-1}|w_{j+1}|
+                   +\kappa'_{j+1}V_{j+2}|v_j|.
+\]
+For $k<j$ use the first formula in Lemma~\ref{lem:cut} at
+the cut $j$, and for $k>j$ use the second there. Expanding
+the recursions shows that the integrals below, summed over
+the contributing paths, respectively bound the left sides of
+\eqref{eq:positive} from below and \eqref{eq:absolute} from above:
+\begin{equation}\label{eq:margins}
+ \int W_j(h_j v_j w_{j+1}-B_j)\meas,\qquad
+ \int W_j(h_j+B_j)\meas .
+\end{equation}
+
+\subsection{Left history and right truncation}
+At every even $i$ on either path
+\[
+                     x_iL_i\ge 2/25 .
+\]
+This holds at the starting site. At $i=2$ on the symmetric
+path, $x_2L_2\ge 1/(1+2p_2/p_0)>2/25$. For later even sites
+put $z=x_{i-2}L_{i-2}$. By two steps of \eqref{eq:lr},
+\[
+                 x_i L_i\ge \frac{z}{z+p_i/p_{i-2}}
+                           \ge \frac{z}{z+0.91^2}.
+\]
+Consequently $\kappa_i\le0.92$ at every even site. In particular
+\[
+ U_i\le\sum_{n\ge0}\gamma^{-n}\,0.92^{\lfloor n/2\rfloor}+2<32 .
+\]
+The extra term covers the weight two at zero.
+On the right $\kappa'_i\le a_i p_i p_{i+1}/t^2$. Thus once the
+masses are below $t/2$ and decreasing, $V_i\le2$.
+
+\subsection{Finite integrals}
+We verify that the portions of \eqref{eq:margins} on the
+computational ranges, divided by $p_j$, give respectively
+a lower bound $0.18$ and an upper bound $2.4$.
+Multiplying all masses and the frequency by the same constant
+does not change these normalized tests. Two computations suffice.
+\begin{itemize}
+\item For $0\le j\le101$ use sites $0,\ldots,307$ normalized
+at site $1$, taking both paths when present. Start at $t=10^{-10}$.
+\item For the remaining cuts it suffices to use $240$ consecutive
+sites, starting at an even index at least $24$. Test the
+cuts at offsets $78,79$, with the mass at offset $78$ set to
+one. All such cuts are covered by translation by even integers.
+Use both paths, allowing at the first site $x_iL_i\in[2/25,1]$,
+$|v_i|\le1$ and $U_i\le32$. For each ratio use the full range
+over indices of the given parity at least $24$. Start at
+$t=10^{-5}$.
+\end{itemize}
+Enclose the consecutive mass ratios about their rational targets
+at $z_0$ by relative error $2\eps$ and the leaf mass relative to
+the origin by $3\eps$. These enclose $\mathcal D$ by the
+exponential series. The checks in \texttt{parameters} include
+\eqref{eq:box}, using monotonicity of the two reference functions
+and relative error $9\cdot10^{-10}$ between $z_0$ and the
+endpoints when comparing their values.
+
+In each computation advance the frequency by $1/40$ of its value
+rounded down in units of $10^{-38}$, stopping upon reaching
+or exceeding $512$. Use closed intervals between successive
+frequencies. The last right message can be enclosed by
+$0\le R_i\le1/x_i$, $|w_i|\le1$, $V_i\le2$, since the final
+mass is less than one fifth of the starting frequency.
+The routine \texttt{side} propagates the intervals by
+\eqref{eq:lr} and the derivative recursions. For example, with
+$y=a_{i-1}L_{i-1}$ it bounds
+$\kappa_i=y/(x_i+y)$ using monotonicity in both variables.
+The routine \texttt{contribution} bounds $W_j$ using its
+endpoint values in $P_j$ and the possible maximum $1/4$ at one.
+Each operation rounds outwards at scale $10^{38}$. Summing
+the rectangular integral bounds and multiplying by $2/\pi$
+between $0.63661$ and $0.63663$ gives the claimed inequalities.
+
+\subsection{Tails}
+Write $y=t/p_j$. The omitted low frequencies have $y\le10^{-4}$
+and the high ones have $y\ge256$, by the mass checks. At low
+frequencies,
+\[
+ V_{j+2}\le 3+\frac{\log(14/y)}{\log(1/0.91)}
+\]
+since $p_{j+n}\le 7(0.91)^{n-1}p_j$ for $n\ge1$.
+Using $W_j\le1/4$ the absolute contribution to either normalized
+test over both paths is below
+\[
+ \frac{1}{\pi}\int_0^{10^{-4}}
+       \left(38+\frac{\log(14/y)}{\log(1/0.91)}\right)\,dy<0.01 .
+\]
+At high frequencies $W_j\le7/y^2$, $\kappa_j\le3/y^2$,
+$\kappa'_{j+1}\le98/y^2$ and $V_{j+2}\le2$ by
+\eqref{eq:box}, taking $\kappa_j=0$ at a starting site.
+Both $v_j$ and $w_{j+1}$ are at least $1-196/y^2$.
+Hence the first integrand is nonnegative and the second is
+at most $3W_j$. The normalized upper tail over both paths is
+less than $84/(256\pi)<0.11$. These bounds prove the first
+part of Proposition~\ref{prop:cert}.
+
+
+\section{Verifying the reference values}\label{sec:sample}
+\subsection{The first 800 sites}
+Use the rational profile $\xi(z_0)$ and put $b=5/4$, $h=\log b$.
+For each path approximate \eqref{eq:g} by the sum
+\begin{equation}\label{eq:sample}
+          \frac{2h}{\pi}\sum_{k=-620}^{140}
+                \frac{x_i Z_i}{x_i+Z_i}\bigg|_{t=b^k}.
+\end{equation}
+We justify the accuracy, including for arbitrarily small spectral
+values. For a nonzero eigenvalue $\lambda$ of $H$ the diagonal
+formula after $t=\exp s$ uses translates of
+$\varphi(s)=e^s/(1+e^{2s})$, multiplied by $|\lambda|$ and a
+nonnegative spectral weight. For real $\omega$,
+\[
+ \left|\int_{\mathbb R}\varphi(s)e^{-\mathrm i\omega s}\,ds\right|
+    \le 2e^{-|\omega|}\int_{\mathbb R}\varphi(s)\,ds .
+\]
+Indeed shift the contour by height one in the decaying direction
+and use $|\cosh(s+\mathrm i)|\ge\cos(1)\cosh s$. The periodization
+$h\sum_{k\in\Z}\varphi(kh+s)$ has exactly these Fourier integrals
+as coefficients at frequencies $2\pi n/h$, by absolute convergence.
+The nonconstant terms thus give relative error at most
+$4/(\exp(2\pi/h)-1)<4\cdot10^{-12}$ for the infinite sum.
+This applies to the whole spectral measure by positivity, the
+kernel contributing zero. Each individual path contribution
+to $g_i$ is below four by the bound $\|He_i\|/p_i$
+and \eqref{eq:box}.
+
+For $i<800$ the check gives $b^{-620}/p_i<10^{-15}$.
+At low frequencies bound the summands in \eqref{eq:sample}
+by $b^k/p_i$. At high frequencies bound them by
+$3b^{-k}$, since the sum of neighboring masses with the edge
+multipliers $a_j$ is at most three. The two tails together
+contribute less than $2\cdot10^{-12}$ per path by the geometric
+series. The program encloses the finite sums at scale $10^{120}$,
+using sites $0,\dots,1199$, the final right message between
+zero and $1/x_{1199}$, and monotonicity of $xZ/(x+Z)$.
+It uses the alternating arctangent series in
+$\pi=16\arctan(1/5)-4\arctan(1/239)$ and
+$\log(5/4)=2\operatorname{arctanh}(1/9)$.
+The sum over contributing paths differs from $d_i\sigma$ by
+less than $9\cdot10^{-10}$ before the preceding errors. This
+gives the required $10^{-9}$ estimate.
+
+\subsection{All subsequent sites}
+Use either $z=r$ or $z=z_0$. Starting at the even vertex $162$
+the ratios of $\xi(z)$ are precisely those of the geometric
+model \cite[Theorem 1.1]{G} with columns at even sites and
+$b/a=(1+z^2)/2$ in that notation. Extend these geometric
+weights to the left with starting site any nonpositive even
+index. On the common tail, $R_i$ is unchanged and both values
+of $x_{162}L_{162}$ are in $[2/25,1]$ by the two-step argument
+of Section~\ref{sec:hess}. Thus the initial logarithms of $L_{162}$
+differ by at most three. The derivative of $\log L_i$ in
+$\log L_{i-1}$ is $-\kappa_i$, of magnitude at most $0.92$
+at even sites throughout the comparison. Hence for $i\ge800$
+the logarithms of the two values of $L_{i-1}$ differ by at most
+\[
+                     \delta_i=3(0.92)^{\lfloor(i-1-162)/2\rfloor}.
+\]
+In \eqref{eq:g} this changes the integrand by a factor between
+$e^{-\delta_i}$ and $e^{\delta_i}$. Taking the limit in the
+geometric model, each path contributes between
+$T(z)e^{-\delta_i}$ and $T(z)e^{\delta_i}$.
+The scalar check gives $|T(z_0)-\sigma|<10^{-10}$.
+Since $20(0.92)^{318}<10^{-10}$ and $\sqrt{0.92}<\gamma$,
+the bounds imply the second part of Proposition~\ref{prop:cert}.
+
+The integers in the reference table were obtained by optimizing
+on long finite paths in the two reflection subspaces, then taking
+ratios of the squared coordinates. No accuracy assumption on
+that optimization enters the proof.
+
+\begin{thebibliography}{S}
+\bibitem{C} \emph{The first perfect point of the Schur idempotent
+norm spectrum},
+\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/comb.pdf}{perfect kernel note}.
+\bibitem{G} \emph{The polar factor of a geometric path and a decay
+equation for Schur multipliers},
+\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/geometric.pdf}{geometric model}.
+\bibitem{R} \emph{A local variational formula for Schur norms on
+trees and a sharp spacing theorem for pendant vertices},
+\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/reflection.pdf}{reflection note}.
+\bibitem{S} \emph{The first twenty-four accumulation points of the
+Schur idempotent norm spectrum},
+\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/rays.pdf}{note on single defects}.
+\end{thebibliography}
+\end{document}

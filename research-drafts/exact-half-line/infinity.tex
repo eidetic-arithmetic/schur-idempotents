@@ -1,0 +1,245 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.96in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bd}{\partial}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\title[Prescribing the norm at infinity]{Prescribing the Schur norm at infinity\\
+with an arbitrary graph as a minor}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+Above the norm of the infinite tripod one can prescribe an
+arbitrary connected locally finite graph as a minor and realize
+any upper semicontinuous function on its ends with values at
+least the tripod norm. The total norm is the prescribed maximum,
+every finite restriction has strictly smaller norm, and all
+distributions of escaping maximizing mass are determined.
+The realization can have arbitrarily large girth. On a half-line
+we retain the optimal row degree.
+\end{abstract}
+\maketitle
+\section{Prescription}
+Write $s(G)$ for the norm of the zero--one biadjacency mask as
+a Schur multiplier. On a connected locally finite infinite graph
+the end space $\bd G$ records the nested infinite components
+left by deleting increasing finite balls. A component and its ends
+give a basic neighborhood at infinity. Write
+\[
+ b_G(\xi)=\inf_{F\ {\rm finite}} s(C_\xi(G-F))
+\]
+where $C_\xi$ is the component containing the end. This function
+is upper semicontinuous. The norm of the infinite tripod (three
+rays with a common endpoint) is $\tau=1.29024274856\ldots$
+by \cite{S}. Up to and including $\tau$ the distance spheres
+of reduced masks have absolutely bounded size and only the
+tripod has three or more ends \cite[Theorem 1.2]{R}.
+
+\begin{theorem}\label{th:main}
+Let $H$ be any infinite connected locally finite simple graph,
+$g$ any positive integer, and
+$b:\bd H\to[\tau,\infty)$ upper semicontinuous with maximum
+$t>\tau$. There is a connected locally finite reduced bipartite
+graph $G$ of girth at least $g$ such that
+\begin{enumerate}
+\item $G$ contains $H$ as a minor. The model identifies their
+end spaces homeomorphically and $b_G=b$ under this identification.
+If $H$ has maximum degree at most three we can use a subdivision
+of $H$ as an induced subgraph.
+\item $s(G)=t$ with a Schur factorization in which every
+individual squared length is strictly below $t$.
+\item The row bound is $\max(3,\ceil{t^2})$. One can use
+$\ceil{t^2}$ if $\inf b>1.309539$. For $t\le1.303639$ both
+degrees can be at most three. For $t\le1.290464$ and $H$ a
+tree, $G$ can also be a tree.
+\end{enumerate}
+\end{theorem}
+Here reduced means no repeated vertices with the same neighborhood
+and no isolated vertices. The minimum row bound possible for a
+mask of norm $t$ is at least $\ceil{t^2}$ by factoring its rows
+against coordinate vectors.
+
+\begin{cor}\label{cor:escape}
+Every cofinite restriction has norm $t$ and every finite
+restriction has strictly smaller norm. In the trace formula
+there is no maximizing probability. The set of weak limits of
+maximizing sequences on the vertex and end compactification is precisely
+the set of all probability measures on $\{b=t\}$.
+In particular this closed subset of $\bd H$ can be specified
+arbitrarily subject only to being nonempty.
+\end{cor}
+\begin{proof}
+Any Schur factorization by vectors $v_i$ bounds the symmetric
+trace energy at a probability $p$ by $\sum p_i\|v_i\|^2$.
+Indeed the two weighted factors have Hilbert--Schmidt norms
+whose product bounds the rectangular trace norm. Twice this
+product is bounded by the sum of their squares.
+Theorem~\ref{th:main} thus excludes both attainment and finite
+equality. The remaining assertions follow from \cite[Corollary
+1.2 and \S3]{E}. For a nonempty closed set take $b=t$ there and
+$b=\tau$ elsewhere.
+\end{proof}
+
+\section{Two operations}
+All factorizations below represent the entries as cross inner
+products of row and column vectors. A cost bound is a common
+bound on their squared lengths. We use the Schur factorization
+formula and compactness for infinite masks as in \cite{C}.
+
+\begin{lemma}\label{lem:port}
+For $\tau\le u\le t$, any $\eps>0$ and prescribed girth,
+there is a finite connected graph $K$ with a vertex $w$ such
+that
+\[
+ s(K)>u-\eps,\qquad
+ s(K\text{ with a ray added at }w)\le v<t,
+ \qquad v\le u.
+\]
+One can impose the degree bounds of Theorem~\ref{th:main} when
+$u$ is a value of $b$, and take a tree if $t\le1.290464$.
+\end{lemma}
+\begin{proof}
+Choose $u-\eps<v<u$ sufficiently close to $u$.
+For $u\le1.290464$ take an infinite double ray with leaves of
+norm $v$ by \cite[Theorem 1.1]{B}. For $u>1.290464$ take a
+connected infinite realization of norm $v$ and the given girth
+by \cite[Theorem 6.1]{D} and \cite[Theorem 1.1]{C}. These
+give both degrees at most three through $1.303639$ and row
+bound three up to $1.309539$. Above $1.309539$ take $v$ above
+that threshold and use the optimal row bound there.
+Take a finite connected induced witness of norm greater than
+$u-\eps$. From this set take a ray with its $j$-th new vertex
+at distance $j$ from the set, by local finiteness and shortest
+paths. Adjoin its first new vertex $w$ to the witness to
+obtain $K$. The rest gives the required ray as an induced
+extension, even if $w$ has several neighbors in the witness.
+\end{proof}
+
+The following form of the path gluing in \cite[\S3]{C} will
+be useful. Take disjoint vertex sets called pieces, with
+edges between pieces replaced by internally disjoint paths
+of lengths $d_e\ge 4$. On each piece use a factorization
+of cost $a_i$ including all incident paths through their
+penultimate vertices, omitting the other endpoint.
+Use mutually orthogonal spaces. Put
+\[
+                \delta_d=1-\cos(\pi/(2d)).
+\]
+On the $j$-th interior site of a path from $i$ to $k$ take
+the sum of the two vectors with multipliers
+$\cos(\pi j/(2d_e))$ and $\sin(\pi j/(2d_e))$, respectively.
+The endpoints retain their own vectors. Every cross inner
+product is correct except for a loss $\delta_{d_e}$ at each
+edge of a joining path. Give each such edge its own new
+coordinate with entry $\sqrt{\delta_{d_e}}$ at both ends.
+This proves the bounds
+\begin{align}
+ \text{on a piece }i:\quad&
+       a_i+\sum_{e\ {\rm incident\ at\ the\ vertex}}\delta_{d_e},
+       \label{eq:glue}\\
+ \text{inside a path }e=ik:\quad&
+       \max(a_i,a_k)+2\delta_{d_e}.\nonumber
+\end{align}
+These are bounds on individual squared lengths, valid for
+any locally finite pattern of connections. In particular
+there is no dependence on the number of paths elsewhere.
+
+\section{The construction}\label{sec:main}
+Expand each vertex of $H$ into a finite tree of degree at
+most three, with an attachment for each incident edge,
+to obtain a graph $L$ of maximum degree three. For example
+use a path with a separate vertex for each attachment.
+Do nothing at vertices of degree at most three. These changes
+preserve the end space. Indeed the unions of the finite
+trees over increasing balls form a cofinal exhaustion, with
+remaining components corresponding exactly. We use the same
+identification for arbitrary finite subdivisions and for
+adding one finite graph by a bridge at each of a locally
+finite set of sites. Include all finite attachments at the
+deleted sites in the exhaustion, and subdivided edges with
+both endpoints deleted. The remaining stubs do not change
+the infinite components.
+
+For each $n\ge1$, in each infinite component $C$ outside the
+$n$-ball of $L$, select a fresh edge and insert a site there.
+Choices avoid earlier selections. Give the site the label
+\[
+                  u_C=\max_{\xi\in\bd C} b(\xi),
+\]
+using the clopen set of ends in $C$. At the site add a
+connection to a finite piece from Lemma~\ref{lem:port} with
+$u=u_C$, $\eps=1/n$ and girth at least $\max(g,6)$.
+This is the only connection to this piece. Every vertex of
+the expanded graph including the selected sites forms its
+own singleton piece, of degree at most three including the
+new connections. Give the singleton pieces the column color.
+
+Now replace all connections by paths as above. Between column
+sites take even lengths. For each attached graph choose the
+parity respecting its colors. Every singleton piece with
+its incident paths truncated before their far endpoints is
+a restriction of the tripod, so take $a_i=\tau$. For an
+attached piece use its $v$ in Lemma~\ref{lem:port}. Thus
+all $a_i<t$. Choose lengths sufficiently large that
+\[
+ d_e\ge \max(6,g),\qquad
+      3\delta_{d_e}<t-\max(a_i,a_k),
+\]
+and so that the lengths tend to infinity off finite sets of
+connections. Equation~\eqref{eq:glue} proves the strict
+factorization assertion. No new short cycles arise. The
+degree bounds hold because branching on the subdivided
+graph is confined to columns.
+
+Fix an end $\xi$. Far out in any component toward $\xi$
+there are attached witnesses with
+$s(K)>b(\xi)-1/n$ for arbitrarily large $n$, by the choices
+in the nested components of $L$. Hence $b_G(\xi)\ge b(\xi)$.
+Conversely fix a component $C$ containing $\xi$ outside
+an $m$-ball of $L$. Except for finitely many pieces, all
+labels in it are at most $u_C$, by nesting. The squared
+lengths in the part toward this end are then at most
+$u_C+o(1)$ off finite sets, by \eqref{eq:glue}. The finite
+boundary paths may be included in the deletion. Thus
+$b_G(\xi)\le u_C$. As $m$ increases these maxima decrease
+to $b(\xi)$ by upper semicontinuity. This proves equality
+and, by maximizing over $\xi$, gives $s(G)=t$.
+
+Finally girth at least six implies that any twins have
+degree one. Remove all but one leaf in each such class.
+These changes occur in the finite attachments, since all
+other possible degree-one sites have distinct neighbors on
+long paths and $w$ has degree at least two (take $\eps$
+smaller if necessary). The attached norms used for lower
+bounds persist, since duplicating a leaf never changes the
+Schur norm by factorization. The upper bounds pass to
+restrictions. The finite attachments remain connected
+and the model of $H$ is unchanged. This completes the proof
+of Theorem~\ref{th:main}.
+
+\section{A single mask containing all finite graphs as minors}
+For every $t>\tau$ choose $H$ to be a ray with a separate
+finite complete graph of order $n$ joined by a bridge at
+site $n$, and take $b=t$. One obtains a one-ended reduced
+mask of exact norm $t$ containing every finite graph as a
+minor even after arbitrary finite deletion. Another choice
+of $H$, the infinite binary tree, gives the full Cantor space
+of ends. Both examples admit the asserted degree and girth
+bounds. If a prescribed graph of degree at most three is
+used instead, every one of its edges survives as a path and
+there are no extra edges between vertices of the resulting
+subdivision.
+
+\begin{thebibliography}{T}
+\bibitem{B} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/bands.pdf}{Joining periodic bands of Schur idempotent norms}.
+\bibitem{C} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/connected.pdf}{Connected interpolation for Schur idempotent norms}.
+\bibitem{D} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/decorated.pdf}{A Schur norm half-line from decorated paths in high-girth graphs}.
+\bibitem{E} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/escape.pdf}{Escape to the ends in the variational formula for the Schur multiplier norm}.
+\bibitem{S} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/star.pdf}{The Schur norm and mass profile of the infinite tripod}.
+\bibitem{R} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/rigid.pdf}{Rigidity inside a tripod and bounded distance spheres at the Schur branching threshold}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,585 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\meas}{\,d\nu}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\FL}{\mathcal F}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\ep}{\epsilon}
+\title[The interaction for odd spacings]{A nearest-neighbor formula for Schur norms\\
+at sparse odd spacings}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+We compute the leading Schur norm increase for arbitrary
+configurations of widely separated leaves on a line when
+consecutive attachments switch sides of the bipartition.
+The answer is a variational problem on the ordered marks.
+Each gap contributes a symmetric concave function of two
+masses after rescaling one argument. Translation by two sites
+at the midpoint gives an exact symmetry of the function,
+pinning it within one percent of a geometric mean. We prove
+the asymptotic formula uniformly and give a separate local
+estimate relative to the mass at a single attachment.
+\end{abstract}
+\maketitle
+
+\section{The formula}
+For $S\subseteq\Z$ let $P(S)$ be the double ray with a leaf
+at each site of $S$. Write $f(S)$ for the Schur multiplier
+norm of its biadjacency matrix on operators between complex
+coordinate Hilbert spaces. Call the sites of $S$ marks, and put
+\[
+ Y=P(\{0\}),\quad
+ \sigma=f(\{0\}),\quad s_d=f(\{0,d\}),\quad T_d=f(d\Z).
+\]
+The one-leaf norm $\sigma$ is the first perfect point of the
+Schur idempotent norm spectrum \cite{C}. Use the unique $r$
+in $[0.8888315309,0.8888315316]$ given by
+\[
+ \rho=r^2,\qquad
+ \sigma^2(1-\rho)^2\sum_{j\ge0}
+          \frac{\rho^j(1+\rho^{2j+1})}{(1-\rho^{2j+1})^2}
+             =2(1+\rho),\qquad \omega=\frac{r+1/r}{2}.
+\]
+In particular $1<\omega<1.007$.
+
+Let $q=2n+1$, $\ep=n\bmod 2$. Consider any nonempty set
+$S$ with successive gaps odd and at least $q$. Write $i\sim j$
+for consecutive elements of $S$ and $g_{ij}=(j-i-q)/2$ when
+$i<j$, $i\sim j$. Use $x$ for a probability on $S$.
+
+\begin{theorem}\label{th:odd}
+There are two continuous nonnegative functions
+$\JJ_0,\JJ_1$ on $[0,\infty)^2$ such that
+\begin{equation}\label{eq:odd}
+ f(S)-\sigma=r^n\sup_x
+              \sum_{i<j,\ i\sim j}\JJ_\ep(x_i,\rho^{g_{ij}}x_j)
+                     +o(r^n)
+\end{equation}
+uniformly over these sets, finite or infinite, as $n\to\infty$.
+The functions are concave, symmetric, homogeneous of degree one
+and satisfy
+\begin{equation}\label{eq:shift}
+ \JJ_\ep(a,b)=\JJ_\ep(\rho a,\rho^{-1} b),\qquad
+ r\JJ_{1-\ep}(a,b)=\JJ_\ep(a,\rho b).
+\end{equation}
+With $J_\ep=\JJ_\ep(1,1)>0$,
+\begin{equation}\label{eq:sandwich}
+      \omega^{-1}\sqrt{ab}\le \JJ_\ep(a,b)/J_\ep
+                                      \le\omega\sqrt{ab}.
+\end{equation}
+\end{theorem}
+
+The variational definition of $\JJ_\ep$ is in
+Section~\ref{sec:patch}. It uses only the one-leaf profile
+and finite weighted paths. In particular the normalized
+contribution of a gap has a dependence on the log ratio
+of the two masses that is periodic, possibly constant.
+The functions for the two parities need not be computed to
+use the estimates.
+
+\begin{cor}\label{cor:period}
+As $n\to\infty$, with the same parity convention,
+\[
+       T_{2n+1}-\sigma=r^n J_\ep+o(r^n),\qquad
+       s_{2n+1}-\sigma=\tfrac12 r^n J_\ep+o(r^n).
+\]
+Moreover
+\[
+ \liminf_{q\to\infty,\ q\ {\rm odd}}
+       \frac{T_{q+2}-\sigma}{T_q-\sigma}\ge r/\omega>0.88 .
+\]
+\end{cor}
+\begin{proof}
+By symmetry, homogeneity and concavity,
+$\JJ_\ep(a,b)\le (a+b)J_\ep/2$. Equal masses on two marks
+give the two-mark formula. For the full progression use
+equal masses on longer and longer runs, and the same upper
+bound. Apply \eqref{eq:shift} and \eqref{eq:sandwich} with
+$(a,b)=(1,\rho)$.
+\end{proof}
+
+\subsection{Why a relative comparison is needed}
+Even if $f(S)-\sigma$ has order $r^n$, changing one gap
+in a long pattern can have an effect arbitrarily small compared
+with $r^n$. For applications we will also need a comparison
+on a single mark with error proportional to its own optimizing
+mass. We prove this in Lemma~\ref{lem:replacement}.
+The argument uses the logarithm of a matching sum at each
+positive frequency. A change in a long segment contributes
+at a boundary through just one positive scalar function of
+frequency.
+
+\section{Energy at a cut}\label{sec:cut}
+For nonnegative summable vertex weights $u$ put
+\[
+  E(u)=\Tr|D_{\sqrt u} A D_{\sqrt u}|,\qquad
+  \Phi(u)=E(u)-\sigma\sum_v u_v ,
+\]
+using symmetric adjacency $A$. We refer to a weighted tree
+and its weights interchangeably. The Schur norm is the supremum
+of $E$ on probabilities. The functional $E$ is homogeneous
+of degree one, continuous in $\ell^1$ on a fixed bounded-degree
+mask, and concave in the masses \cite{C,F}. Let $p$ be the
+maximizing probability on $Y$. In spine coordinates we use
+\begin{equation}\label{eq:p}
+ p_i=A_* r^{|i|} d_i(1+o(1)),\qquad
+ d_{2k}=\omega,\quad d_{2k+1}=1,\qquad A_*>0
+\end{equation}
+by \cite{P}. In particular $p_i\asymp r^{|i|}$ on the spine
+and the leaf mass is positive.
+
+For two weighted trees $U,V$ joined by one edge between their
+distinguished sites, write $(U,V)$ for the result. At frequency
+$t>0$ let $L,R$ be the messages of these sites toward the joining
+edge, computed in the respective separate trees. The message
+at a site of mass $u$ with incoming messages $M_b$ is
+\[
+                        (t/u+\sum_b M_b)^{-1},
+\]
+zero if $u=0$. With $d\nu=2\,dt/\pi$, we have
+\begin{equation}\label{eq:join}
+       \Phi(U,V)=\Phi(U)+\Phi(V)+
+                                  \int_0^\infty\log(1+LR)\meas .
+\end{equation}
+Indeed for finite trees $E$ is the integral of the log matching
+sum with activities $u_i u_j/t^2$ on the edges \cite[\S2]{F}.
+The ratio of the matching sum to the product of the separate
+sums is $1+LR$ by separating matchings using the edge.
+The message equals the ratio of the matching sum excluding
+its site to the unrestricted one, multiplied by $u/t$.
+Pass to infinite trees by truncation. Matching sums converge
+by monotonicity and the bound by the product over edges of
+one plus the activity. The joining integral is dominated by
+the integral of $\log(1+u_i u_j/t^2)$ for the two endpoint
+masses. In particular a cut costs at most $2\sqrt{u_i u_j}$.
+
+\subsection{Control of a message}
+Index a bare arm by $1,\ldots,h$ starting at a mark $0$.
+For the next estimates suppose after common normalization
+that the mark and its leaf have masses bounded above and
+below by fixed positive constants, and the first mass on
+the other side of the mark is bounded above. This other side
+may have any continuation. Write $u_s$ for the masses on
+the arm and suppose $u_s\asymp r^s$ through $h$. The outgoing
+message $L_0$ is comparable to $(t+1/t)^{-1}$, since the
+leaf contributes its mass divided by $t$. Therefore
+$L_1=(t/u_1+L_0)^{-1}\asymp u_1/t$. At later odd $s$ we have
+\[
+       L_s^{-1}\le t/u_s+L_{s-2}^{-1},\qquad
+                    L_s\ge c u_s/t
+\]
+with a fixed $c>0$, by summing the reciprocals.
+The derivative of $\log L_s$ with respect to $\log L_{s-1}$
+has modulus $1-t L_s/u_s$, at most $1-c$ on odd $s$.
+The derivative in $\log u_s$ has modulus at most one.
+These bounds apply throughout a logarithmic interpolation
+of two such mass strings and initial messages. In particular,
+for some $0<\theta<1$ the final messages satisfy
+\begin{equation}\label{eq:log}
+       |\log L_h-\log\widetilde L_h|
+         \le C\theta^h+C\sum_{s=1}^h\theta^{h-s}
+                                    |\log(u_s/\widetilde u_s)|.
+\end{equation}
+All constants may depend on the comparison bounds, and
+the estimate is uniform for $t>0$.
+
+
+\section{Replacing a single center}\label{sec:replacement}
+For a large positive integer $L$ choose a cut at
+$h=n-R$ on an arm with $L\le R\le2L$. In this section $n$
+tends to infinity with $L$ fixed. We write $o_L(1)$ for a
+quantity tending to zero in this limit. In estimates with
+a separate $C/\sqrt L$ term, $C$ is independent of $L$.
+
+\begin{lemma}\label{lem:replacement}
+Consider a center with one or both arms to be cut.
+Normalize masses by a common factor so that the mark and
+its leaf have masses comparable to one, and the first site
+on each side has bounded mass. On each arm to be cut, assume
+there are no other marks through $n+1$ and
+\begin{equation}\label{eq:hyp}
+              \sum_{s=1}^n\frac{(u_s-p_s)^2}{p_s}\le C_0 r^n,
+                     \qquad u_{n+1}\le C_0 r^n .
+\end{equation}
+We allow zero masses beyond the arm and take absent sites to
+have mass zero. For all sufficiently large $L$ there is a
+choice of $R$ on each cut arm as above, depending only on
+the weights through $n$, with the following property.
+
+Keep all exterior parts, starting at $h+1$ on each cut arm.
+Replace the center, its leaf and its arms up to the cuts by
+the restriction of $p$. If just one arm is cut, the entire
+other side must be bare and is replaced by the infinite
+bare arm of $p$. Then
+\begin{equation}\label{eq:replace}
+         \Phi(\text{old})\le \Phi(\text{new})+
+                      (C/\sqrt L+o_L(1))r^n .
+\end{equation}
+The constants and convergence are uniform in the exterior
+parts. In the original normalization with reference
+$\lambda p$, all errors in \eqref{eq:replace} are multiplied
+by $\lambda$.
+\end{lemma}
+
+\begin{proof}
+Fix one side. By \eqref{eq:hyp} there is a fixed $H$ such
+that $u_s\asymp r^s$ up to $n-H$ and $u_{n-H+1}\le C r^n$.
+Write
+\[
+         e_s=\frac{|u_s-p_s|}{\sqrt{p_s r^n}},
+             \qquad b_h=\sum_{s=1}^h r^{(h-s)/2}e_s .
+\]
+The sum of the $e_s^2$ is bounded, and so is the sum of
+$b_h^2$, by the triangle inequality for the $\ell^2$ norm
+of the shifted sequences. Choose $h$ in the specified range
+with $b_h\le C/\sqrt L$.
+For $s\le n-H$ we have
+$|\log(u_s/p_s)|\le C r^{(n-s)/2}e_s$.
+Thus the messages $M,\widetilde M$ from the old and new centers
+at the cut satisfy
+\begin{equation}\label{eq:small}
+       |\log(M/\widetilde M)|\le C\theta^h+
+                                 C r^{(n-h)/2}/\sqrt L
+\end{equation}
+by \eqref{eq:log}. This comparison holds with the other
+exterior part either unchanged or replaced by the bare
+continuation of $p$.
+
+Let $N,\widetilde N$ denote the incoming messages from the
+actual exterior and from the continuation of $p$ at $h+1$.
+We need the following estimate, uniform for $0<v\le C r^h/t$,
+including choices of $v$ depending on $t$:
+\begin{equation}\label{eq:incoming}
+ \int\left|\frac{vN}{1+vN}-\frac{v\widetilde N}{1+v\widetilde N}\right|
+                          \meas\le C r^{(n+h)/2}.
+\end{equation}
+First truncate just after $n-H$. At that site the discarded
+incoming message is at most $C r^n/t$, so this changes its
+log message by at most $\log(1+C r^{2n}/t^2)$.
+Each subsequent map has logarithmic derivative of modulus
+at most one. The change in the displayed fraction is therefore
+at most $\min(1,C r^{2n}/t^2)$, with integral $O(r^n)$.
+The same estimate holds for the bare reference. Now vary
+the masses on the truncated string. The derivative of the
+fraction in the log mass at $s$, $h+1\le s\le n-H$, has
+modulus at most
+\[
+                         \min(1,C r^{2s}/t^2).
+\]
+For $s=h+1$ use the derivative of the fraction with respect
+to the log message, at most $v N$ at a current value $N$.
+For later sites use the step at $s-1$, where the modulus
+of the log derivative in the incoming log message is at
+most $u_{s-1}u_s/t^2$, also along the interpolation.
+Integrating the derivative bounds and summing gives
+\[
+        C\sum_{s=h+1}^{n-H}r^s r^{(n-s)/2} e_s
+                                             \le C' r^{(n+h)/2},
+\]
+as asserted.
+
+By \eqref{eq:join}, the difference between the effect of
+adjoining the actual exterior in place of the reference to
+the old center and the same effect for the new one is
+\[
+       \int \log\frac{(1+MN)(1+\widetilde M\widetilde N)}
+                        {(1+M\widetilde N)(1+\widetilde M N)}\meas .
+\]
+Integrate in $\log v$ between the two center messages.
+Those messages and their logarithmic interpolates are at
+most $C r^h/t$. Equations \eqref{eq:small} and
+\eqref{eq:incoming} bound the absolute value by
+$(C/\sqrt L+o_L(1))r^n$. If both sides are cut, change the
+two exteriors in succession. With all reference exteriors
+the old weights are on $Y$, hence have $\Phi\le0$, while
+the new weights give $\Phi(p)=0$. This proves the lemma.
+\end{proof}
+
+
+\section{Joining two profiles}\label{sec:patch}
+Consider two independent copies of $Y$ with center weights
+$a p,b p$, where $a,b>0$. Remove the bare continuations
+past distances $h=n-R$ and $k=n-S$ on the two facing arms,
+with fixed nonnegative integers $R,S$. Insert $m=R+S$
+internal spine sites between the exposed endpoints. Give
+these sites masses $r^n z_1,\ldots,r^n z_m$ in order, with
+$z_i\ge0$. This puts the centers $q=2n+1$ sites apart.
+Call the change in $\Phi$ the gain of the join. Since the
+initial $\Phi$ is zero this is just $\Phi$ of the resulting
+weighted two-mark graph. We will also allow the nonfacing
+sides to be arbitrary continuations in the separate components,
+with the first mass there bounded in units of the corresponding
+profile. In this case keep the center, leaf and facing arms
+exactly as prescribed, and subtract the actual initial $\Phi$.
+
+\begin{lemma}\label{lem:join}
+Along $n\bmod 2=\ep$ the gain divided by $r^n$ has a limit
+$F_\ep(a,b;R,S,z)$. This holds also for sequences of
+parameters $a,b,z$ converging to the indicated arguments.
+The limit is independent of the nonfacing continuations and
+convergence is uniform in them under the given bounds.
+\end{lemma}
+
+\begin{proof}
+Use frequency $r^n t$. The scaled endpoint masses and their
+profiles at every fixed distance from the endpoints converge
+by \eqref{eq:p}. For example on the first arm at $h+j$
+the limit in units of $r^n$ is
+\[
+              a A_* r^{j-R}d_{\ep-R+j}.
+\]
+The two outgoing messages at the cuts converge to limits
+$l(t),u(t)$ determined by the corresponding profiles.
+To see this, begin a fixed large even number of steps before
+the cut. At an odd arm site the message is bounded above and
+below by constant multiples of mass divided by frequency
+by the argument of \eqref{eq:log}. Start at such a site
+within one step of the indicated position, replacing its
+message by mass divided by frequency. The change at the end
+in log coordinates is exponentially small in the number of
+steps, uniformly. For the fixed remaining string convergence
+now follows by finite recursion. The removed tails, in units
+of $r^n$, converge in $\ell^1$ by geometric domination.
+
+For explicitness define $D_m(l,u;z,t)$ as the matching
+sum on the path with successive vertex factors
+\[
+                        l,z_1/t,\ldots,z_m/t,u
+\]
+and activities the products of adjacent factors.
+Thus $D_0=1+lu$. For a summable tail $v=(v_j)_{j\ge1}$
+let $D_\infty(l;v,t)$ use the factors
+$l,v_1/t,v_2/t,\ldots$. With $v,w$ the two limiting removed
+tails, both indexed from their cuts, the limit is
+\begin{align}
+ F_\ep(a,b;R,S,z)
+   &=\int_0^\infty\log
+       \frac{D_m(l,u;z,t)}
+            {D_\infty(l;v,t) D_\infty(u;w,t)}\meas
+             \nonumber\\
+   &\quad -\sigma\left(\sum_i z_i-\sum_i v_i-\sum_i w_i\right).
+                       \label{eq:F}
+\end{align}
+Indeed this is the ratio of matching sums after canceling
+the two retained parts, by the elimination in \eqref{eq:join}.
+For domination each positive log is bounded by the sum over
+its edges of $\log(1+C_j/t^2)$ with $\sum_j\sqrt{C_j}<\infty$
+uniformly, by the geometric tails and the upper bounds on
+the endpoint messages. This proves convergence and the
+continuation assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:translation}
+The following identities hold for the join limits.
+\begin{enumerate}
+\item Increasing either $R$ or $S$ and inserting the corresponding
+limiting geometric masses from that profile into $z$ leaves the
+gain unchanged.
+\item If $S\ge2$ then
+\[
+       F_\ep(a,b;R,S,z)
+            =F_\ep(\rho a,\rho^{-1}b;R+2,S-2,z).
+\]
+\item If $S\ge1$ then
+\[
+       F_\ep(a,\rho b;R,S,z)
+        =r F_{1-\ep}(a,b;R+1,S-1,z/r).
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first part the same join may be described at the
+earlier cut using the actual intervening profile masses,
+which have the asserted limits. For the second the limiting
+profiles around the two cuts are unchanged since moving two
+steps preserves the parity and contributes a factor $\rho$
+or $1/\rho$. For the third use $n+1$ on the right. In units
+of $r^n$ the left cut is unchanged and the right cut has
+advanced two steps along its arm. Thus all limiting factors
+in \eqref{eq:F} agree after returning to common units.
+This uses ordinary homogeneity, or the change of variable
+in frequency by the same factor.
+\end{proof}
+
+For positive $a,b$ define
+\begin{equation}\label{eq:def}
+                 \JJ_\ep(a,b)=\sup_{R,S,z}F_\ep(a,b;R,S,z).
+\end{equation}
+It is finite above by $f(\{0,q\})\le \sigma+C r^n$ from
+\cite{R} and total mass tending to $a+b$. It is finite
+below by taking an empty intervening string.
+
+\begin{lemma}\label{lem:properties}
+On the positive quadrant $\JJ_\ep$ is homogeneous of degree
+one, symmetric and concave, and satisfies \eqref{eq:shift}.
+For a gap $q+2g$ with fixed $g\ge0$, the same construction
+with the same cut distances $n-R,n-S$ and $R+S+2g$
+internal sites has limiting supremum in units of $r^n$ equal to
+$\JJ_\ep(a,\rho^g b)$.
+\end{lemma}
+\begin{proof}
+For homogeneity and reflection use the original two copies
+of $Y$. For concavity bring any two choices to the same
+cut distances by Lemma~\ref{lem:translation}(1), and
+interpolate their masses. Concavity of $E$ gives the result
+on taking the limits and suprema. For the shifts apply
+parts (2) and (3) in either direction, using (1) to make
+the offsets sufficiently large beforehand. For a gap
+$q+2g$ the corresponding expression is
+$F_\ep(a,\rho^g b;R,S+2g,z)$ since the profile at distance
+$n-S$ for mass $b$ agrees in the limit with that at
+$n-(S+2g)$ for mass $\rho^g b$. Again (1) allows the offset
+constraint to be dropped in taking the supremum.
+\end{proof}
+
+\section{Assembling the gaps}\label{sec:finite}
+We first prove \eqref{eq:odd} for a fixed finite number of
+marks and fixed nonnegative offsets $g_i$ in the successive
+gaps $q+2g_i$. Use the supremum over strictly positive
+probabilities for now. With just one mark the assertion is
+immediate.
+
+For a lower bound choose any positive amplitudes $a_i$ of
+sum one. Begin with independent copies of $Y$ carrying
+$a_i p$. Perform joins at the consecutive gaps from left to
+right with fixed choices of cuts and inserted masses as above.
+The previous join affects only a nonfacing arm, so
+Lemma~\ref{lem:join} and its fixed-offset version apply at
+each step. The total mass tends to one and the initial $\Phi$
+is zero. Taking the supremum of the limiting gains gives
+the lower bound for $f(S)-\sigma$ after dividing by $r^n$.
+
+For the upper bound take a maximizing probability $u$.
+At mark $i$ use the amplitude $a_i$ given by its mass divided
+by $p_0$. By \cite[Theorem 1.1]{A} every pair of successive
+amplitudes has bounded ratio in either direction, since their
+offset is fixed. The neighborhoods through distance $n$
+are disjoint. By the squared error estimate there and
+Cauchy--Schwarz their masses are $a_i(1+O(r^{n/2}))$.
+The bounded extra strings in the gaps cost $O(r^n\sum a_i)$
+by the adjacent mass bounds of \cite[Lemma 2.1]{A},
+as do the bare tails beyond the outside neighborhoods by
+the same theorem. Hence $\sum a_i\to1$. Pass to a subsequence
+of fixed parity for which all the $a_i$ converge, necessarily
+to strictly positive numbers.
+
+Apply Lemma~\ref{lem:replacement} at each mark with reference
+$a_i p$, cutting only on the sides facing other marks.
+The hypotheses follow from \cite[Theorem 1.1]{A} and its
+neighbor bounds. All cuts are chosen at distances from $n-2L$
+to $n-L$, so the next mark's data through $n+1$ remain
+unchanged for $L\ge2$. Therefore, up to a loss of at most
+$(C/\sqrt L+o_L(1))r^n$ in the upper estimate, we can use
+exact profile cores at every mark. For fixed $L$ the remaining
+strings have bounded length and their masses in units of
+$r^n$ are bounded, by the same profile and neighbor estimates.
+Extract a further subsequence with all cuts fixed relative
+to $n$ and all scaled intervening masses convergent.
+The changed graph is obtained by the successive joins just
+analyzed. Its limiting scaled $\Phi$ is at most the sum of
+the corresponding $\JJ_\ep$ terms evaluated at the limiting
+amplitudes. Since the original $\Phi$ is $f(S)-\sigma$,
+letting $L\to\infty$ proves the required upper bound by
+the subsequence criterion.
+
+
+\subsection{The geometric mean bounds}
+For two marks at distance $q$, the maximum of $\JJ_\ep$
+on positive arguments of sum one is $J_\ep/2$ by symmetry
+and concavity. By the result just proved and the lower
+bound $s_q-\sigma\ge c r^n$ of \cite[Theorem 1.1]{R}, both
+$J_\ep$ are strictly positive.
+
+For arbitrary $a,b>0$ symmetry and concavity give
+\[
+              \JJ_\ep(a,b)\le \tfrac12(a+b)J_\ep.
+\]
+Use \eqref{eq:shift} repeatedly to replace $(a,b)$ by
+$(\rho^k a,\rho^{-k} b)$ with their ratio in $[\rho,1/\rho]$.
+This proves the upper bound in \eqref{eq:sandwich}.
+For the lower bound, by homogeneity and the same shift it
+suffices to take $a=1$, $\rho^2\le b\le1$.
+At the two ends the ratios $\JJ_\ep(1,b)/J_\ep$ are $\rho$
+and $1$. Thus by the chord bound
+\[
+           \frac{\JJ_\ep(1,b)}{J_\ep}
+                    \ge\frac{b+\rho}{1+\rho}
+                    \ge\frac{\sqrt b}{\omega}.
+\]
+The asserted extension by zero on the axes is continuous
+and concave, using continuity of finite concave functions
+in the open quadrant. The supremum over probabilities on
+a fixed finite string now allows zero coordinates too.
+
+\section{Uniformity}\label{sec:uniform}
+We complete the proof of Theorem~\ref{th:odd}. Denote the
+variational supremum on the right of \eqref{eq:odd}, before
+multiplication by $r^n$, by $V(S)$. It is enough first to
+consider arbitrary finite $S$. In either the norm or $V$
+we may restrict to a consecutive block of marks and obtain a
+lower bound. We show that a bounded number of marks and
+bounded offsets give approximations from below, to arbitrary
+accuracy on the respective scales.
+
+Take a maximizing probability $u$ for the norm. As in the
+finite case use $a_i=u_i/p_0$ at mark $i$,
+so $\sum a_i\le1/p_0$. Across a gap of length $2n+1+2g$
+the masses at the two sites of the middle edge are each at
+most
+\begin{equation}\label{eq:middle}
+                    C r^n\alpha^{-2g}(a_i+a_j),
+                         \qquad \alpha=1.049 .
+\end{equation}
+Indeed the two sites at distance $n$ from the bounding
+marks have masses $O(r^n a_i),O(r^n a_j)$ by
+\cite[Theorem 1.1]{A}. For $g>0$ apply the bare interval
+estimate \cite[Lemma 2.1]{A} between these two sites.
+Thus the total trace cost of cutting all gaps with $g>B$
+is at most $C r^n\alpha^{-2B}$. We can also cut every $M$th
+gap, choosing the residue class of the original gap index
+for which the total additional cost is at most $Cr^n/M$,
+by averaging. Each resulting piece is a restriction of the
+double ray on its own consecutive block of at most $M$ marks,
+with offsets at most $B$. Its contribution is at most its mass
+times that norm. Therefore
+\[
+             f(S)\le \max_I f(I)
+                       +Cr^n(\alpha^{-2B}+1/M),
+\]
+where $I$ ranges over such blocks. The identical argument on
+probabilities on marks gives
+\[
+             V(S)\le \max_I V(I)+C(r^B+1/M).
+\]
+Indeed each term of the sum is at most
+$C r^{g_{ij}}(x_i+x_j)$ by \eqref{eq:sandwich}, and on a
+piece use homogeneity. There are finitely many block types
+for fixed $B,M$ apart from the common parameter $n$, so
+Section~\ref{sec:finite} applies uniformly to these maxima.
+Let $B,M$ increase to obtain the required uniform convergence.
+
+Finally exhaust any infinite pattern by finite consecutive
+blocks. Its norm is the supremum of the block norms by finite
+restriction. The same holds for $V$ by nonnegativity,
+homogeneity and summing over increasing blocks for each
+probability. This proves Theorem~\ref{th:odd}.
+\hfill$\square$
+
+\begin{thebibliography}{R}
+\bibitem{A} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/arms.pdf}{Relative estimates at every leaf of a sparsely marked double ray}.
+\bibitem{C} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/comb.pdf}{The first perfect point of the Schur idempotent norm spectrum}.
+\bibitem{F} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/reflection.pdf}{A local variational formula for Schur norms on trees and a sharp spacing theorem for pendant vertices}.
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/ratios.pdf}{An exact decay equation for the optimizing weights at the first perfect Schur norm}.
+\bibitem{R} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/rates.pdf}{Sharp rates of accumulation on both sides of the first perfect Schur norm}.
+\end{thebibliography}
+\end{document}

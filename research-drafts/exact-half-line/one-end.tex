@@ -1,0 +1,302 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=0.99in]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Z}{\mathbb Z}
+\title[An accumulation point requiring two ends]{An accumulation point requiring two ends\\
+in the Schur idempotent norm spectrum}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+The double ray with one leaf is determined up to isomorphism
+by its Schur multiplier norm among infinite connected reduced
+masks. This is the first accumulation point for which one end
+is impossible. We classify all infinite connected reduced
+masks of at most this norm. All accumulation points up to
+and including it occur already with at most two ones per row
+and three per column. On the one-ended side we find the sharp
+bound of twelve branch points and the exact leading coefficient
+for the number of graph types approaching the threshold.
+\end{abstract}
+\maketitle
+
+\section{A missing one-ended value}
+Let $s$ be the Schur multiplier norm of a zero--one matrix on
+operators between complex coordinate Hilbert spaces. Identify
+the matrix with its bipartite graph, allowing transposition.
+Reduced means no isolated vertices or repeated rows or columns.
+Write $\N$ for all finite values of $s$, including norms on
+infinite graphs, and $\N'$ for the derived set. Put
+\[
+ c=4/\pi,\qquad Y=\text{double ray with one leaf},\qquad
+ \sigma=s(Y)=1.274705123672569848\ldots .
+\]
+These are the first accumulation point $c$ \cite{E} and
+the first perfect point $\sigma$ \cite{O,P}. Every accumulation
+point is the norm of a connected infinite reduced locally finite
+graph \cite{R}. We ask when such a graph can have just one end,
+meaning that after deletion of an arbitrary finite set it has
+exactly one infinite component.
+
+\begin{theorem}\label{th:ends}
+Among connected infinite reduced graphs the only one of norm
+$\sigma$ is $Y$. Every $x\in\N'$ below $\sigma$ has a one-ended
+realization. For some $\epsilon>0$ every $x\in(\sigma,\sigma+\epsilon]$
+has continuum many pairwise nonisomorphic one-ended realizations,
+even with the same norm after any finite deletion.
+\end{theorem}
+
+Thus $\sigma$ is an isolated exception in the accumulation set
+to realization with one end. The classification giving the
+theorem also shows exactly how to approach it from the left.
+
+\section{All graphs through the threshold}
+A mark means one new leaf at a specified vertex.
+Write $R(S)$ for the ray $0,1,\ldots$ with marks at the sites
+of $S$. A mark at $0$ just extends the ray by one edge.
+Write $F$ for a ray with two extra arms of length two at zero.
+The following table uses even indices throughout. A comma
+separates members of one forbidden set. Each parenthesized set
+acts separately, including the singletons.
+
+\begin{table}[t]
+\centering
+\caption{Forbidden subsets of earlier marks. In every row
+also forbid any earlier site $\ge28$.}\label{tab:all}
+\small
+\begin{tabular}{rl}
+\toprule
+last mark $k$ & forbidden sets\\
+\midrule
+$2$--$24$ & none\\
+$26$ & $(18,20,22)\ (20,24)\ (16,22,24)\ (18,22,24)$\\
+$28$ & $(16,22)\ (18,22)\ (20,22)\ (24)\ (18,26)\ (20,26)\ (22,26)$\\
+$30$--$38$ & $(22)\ (24)\ (26)$\\
+$40$ & $(18,22)\ (20,22)\ (24)\ (26)$\\
+$42$ & $(20,22)\ (24)\ (26)$\\
+$44$ & $(18,20,22)\ (24)\ (26)$\\
+$46$--$52$ & $(24)\ (26)$\\
+$54$ & $(18,24)\ (20,24)\ (22,24)\ (26)$\\
+$56$--$62$ & $(20,24)\ (22,24)\ (26)$\\
+$64$ & $(18,20,24)\ (22,24)\ (26)$\\
+$66$ & $(22,24)\ (26)$\\
+$68$--$80$ & $(18,22,24)\ (20,22,24)\ (26)$\\
+$\ge82$ & $(20,22,24)\ (26)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}\label{th:class}
+The connected infinite reduced graphs of norm at most
+$\sigma$ are precisely
+\begin{enumerate}
+\item the double ray, $Y$, the ray and $F$,
+\item $R(W\cup\{k\})$ with $k\ge2$ even,
+$W\subseteq\{0,2,\ldots,k-2\}$ containing no forbidden
+subset from Table~\ref{tab:all}.
+\end{enumerate}
+Apart from $Y$ all have norm strictly below $\sigma$.
+In particular $\N'\cap[0,\sigma]$ consists exactly of the norms
+on this list. It agrees there with the derived set of the norms
+of finite connected trees with row degree at most two and column
+degree at most three.
+\end{theorem}
+
+For example $R(\{24,k\})$ for even $k>24$ is below at $26$,
+above from $28$ through $52$, and below forever from $54$ on.
+At $k=80$ the set $\{18,22,24\}$ is still forbidden. At $82$
+it becomes allowed, while $\{20,22,24\}$ remains forbidden forever.
+
+\begin{proof}
+We use the following strict tests, justified in Section~\ref{sec:tests}.
+\begin{enumerate}
+\item $R(\{2,k\})$ has norm above $\sigma$ for every odd $k\ge3$.
+The graph $F$ with a mark at $k$ has norm above $\sigma$ for
+every even $k\ge2$.
+\item In the even indexing, with all earlier sites $\le26$,
+the norms are strictly above $\sigma$ for the forbidden sets,
+and strictly below for every maximal allowed earlier set.
+Also $R(\{28,30\})$ has norm above $\sigma$.
+\end{enumerate}
+By \cite[Theorem 1.2]{G} the only possible infinite forms
+at this bound are a double ray with at most one mark and a
+ray with finitely many marks and an optional fork as in $F$.
+A mark at the fork center is excluded by the four-arm test
+$(1,2,2,20)$ of \cite[\S2]{G}. For a mark at odd positive
+distance from the fork keep one short arm and shorten the other
+to length one. Counting from the retained tip gives the
+first odd test. The even test leaves only the unmarked $F$,
+whose norm is below $\sigma$ by \cite[Theorem 1.1]{T}.
+
+On an ordinary ray count first from the actual endpoint, so
+a branch has index at least two by reduction. If two branch
+sites have opposite parity, start two steps before the earlier
+one and keep just the two marks, giving the odd test.
+For all sites odd, start instead at site one and record the
+old endpoint as a mark at zero. Thus a nonempty branch set
+has the even indexing of the theorem. If an earlier mark is
+at $i\ge28$, put $d=k-i$. For $d=2$ start at $i-28$.
+For $d\ge4$ start at $i-26$. This gives the forbidden pair
+$28,30$ or $26,26+d$ since $26$ is forbidden for every even
+last site $\ge30$. The second group of tests now proves the
+assertions by restriction.
+
+Every listed graph is reduced and has the stated degree
+bounds after taking branching sites as columns. The equality
+of derived sets follows from \cite[Theorems 1.1 and 1.2]{R}.
+Indeed below $\sqrt2$ all finite restrictions of these connected
+infinite reduced graphs have strictly smaller norm. Use
+exhaustion by finite connected subtrees, reducing twins if needed,
+which in a tree can occur only at leaves.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:ends}]
+For $c$ use the ray. For $c<x<\sigma$ use Theorem~\ref{th:class}.
+The statement at $\sigma$ follows from the strict bounds and
+the two ends of $Y$. On the right take a sufficiently large
+odd $q$ and $\epsilon=s(P(q\Z))-\sigma$, where $P(S)$ is the
+double ray marked on $S$. By \cite[Theorem 1.1]{O} each value
+in the stated half-open interval is approached from below by
+norms of such double rays with odd gaps at least $q$. Apply
+\cite[Lemma 4.1]{I} to obtain the one-ended realizations.
+\end{proof}
+
+\section{Sharp size bounds}
+Count isomorphism types, forgetting which side is called the row side.
+Let $N(\delta)$ be the number of connected infinite reduced
+graphs with norm at most $\sigma-\delta$.
+
+\begin{cor}\label{cor:count}
+A ray with extra leaves and norm at most $\sigma$, in reduced form,
+has at most twelve branch points. At most one can be at distance
+$\ge28$ from the actual endpoint of the underlying ray. Both bounds
+are sharp. With $r=0.88883153133\ldots$ from \cite{P},
+\[
+     N(\delta)=\frac{3584}{|\log r|}\log(1/\delta)+O(1)
+                               \qquad(\delta\downarrow0).
+\]
+\end{cor}
+\begin{proof}
+The nonzero earlier indices in any allowed set number at most
+eleven, by Table~\ref{tab:all}. This follows by inspection for
+$k\le26$ and for $k=28$ by excluding $24$ and at least one of
+$22,26$. For $k\ge30$ exclude $26$ and at least one of
+$20,22,24$. At $k=24$ all twelve positive sites are possible.
+The earlier indices are at most $26$ in the table and hence
+at most $27$ in the original count. The set $\{0,26,28\}$
+is allowed and gives branches at $27,29$.
+
+At each even $k\ge126$ there are $2^{13}-2^{10}=7168$ choices.
+The indexing is intrinsic. The first branch has one finite
+arm of length one and another of length at least two. The
+longer identifies the actual endpoint, and parity now fixes
+whether to use the mark at zero. Later branches and their
+positions are intrinsic along the unique continuing ray.
+The norm deficits are uniformly comparable with $r^k$ by
+\cite[Theorem 1.1]{B}. Counting even indices through
+$\log(1/\delta)/|\log r|+O(1)$ proves the formula.
+\end{proof}
+
+The count here distinguishes graphs, even when their norms agree.
+The corresponding count of distinct accumulation points has
+logarithmic order \cite{S}. Exact coincidences already occur
+in the first twenty-four values \cite{T}.
+
+\section{Finite sign tests}\label{sec:tests}
+Run \texttt{python3 ray\_signs.py} with python-flint and
+\texttt{ray\_signs.json.xz}, using the two independent long-ray
+certificates of \cite{B}. The following describes all checks.
+
+\subsection{Coverage}
+For even $k\ge126$ and the two infinite families in the first
+test starting at $127$ odd and $126$ even, use \cite[Theorem 1.1]{B}.
+For $k\le24$ every allowed even pattern is a restriction of
+the ray marked at $0,2,\ldots,24$. For even $24\le k\le124$
+test the minimal forbidden sets in the table. A lower test can
+be omitted if a previously tested set including its last mark
+translates to a subset by adding a nonnegative constant.
+For upper tests start with the entire set of earlier even sites
+$\le26$. For each forbidden set still contained in a candidate,
+branch over deleting one of its members, keeping only maximal
+candidates after each stage. This gives all maximal allowed
+sets by induction. Test each except those already covered by
+the two shorter ranges of \cite[Theorem 1.1]{B}.
+Include the pair $28,30$ and all remaining odd and fork tests
+from the proof. This leaves $236$ strict lower and $101$ strict
+upper tests.
+
+\subsection{Certificates}
+For a last site $k$ the finite test retains $n$ spine edges
+after it. The data give $n$ followed by strictly positive
+masses scaled by $10^{40}$. Order the spine from $k$ down
+to zero, with earlier leaves immediately after their parents.
+Append the short arms for a fork, in order from the branch
+outwards. Next list the leaf at $k$ and then the sites
+$k+1,\ldots,k+n$. The test checks $40\le n\le400$ and that
+each mass $p_i$ lies between $10^{-30}$ and $100$.
+
+Write $H=D_{\sqrt p} A D_{\sqrt p}$ with $A$ symmetric adjacency.
+For the finite tree compute the derivatives
+$g_i=|H|_{ii}/p_i$ of $\Tr|H|$ with respect to masses.
+By homogeneity, concavity and the trace formula
+\cite[\S1]{P}, its Schur multiplier norm lies between
+$\sum p_i g_i/\sum p_i$ and $\max_i g_i$.
+At frequency $t$ each site sends
+$p_i/(t+p_i Z)$ towards a neighbor, with $Z$ the sum of messages
+from its other neighbors. For $Z_i$ the sum from all neighbors,
+the diagonal of $H^2/(t^2+H^2)$ is $p_i Z_i/(t+p_i Z_i)$ by
+tree elimination. As in \cite[\S2]{P} use the sums
+\[
+ D_i=\frac{2\log b}{\pi}
+   \sum_{j=-465}^{145}\frac{t Z_i}{t+p_i Z_i}\bigg|_{t=b^j},
+                       \qquad b=4/3.
+\]
+With $e=10^{-14}$ we have
+\[
+             D_i/(1+e)\le g_i\le(D_i+10^{-15})/(1-e).
+\]
+Indeed the full sum has relative error at most
+$4/(\exp(\pi^2/\log b)-1)<e$ by the Poisson estimate of
+\cite{P}. At low frequencies the summands before the prefactor
+are at most $10^{30}t$, and at high frequencies at most $300/t$.
+The two geometric tails after the prefactor sum to less than
+$10^{-15}$.
+
+For a lower test the weighted average lower bound is strictly
+above $\sigma$, using the enclosure of \cite[Theorem 1.1]{P}.
+For each upper test set $v=0.047$, $a=1+3\exp(-2nv)$, and $t_0=\sigma-10^{-14}$.
+The maximum upper bound times $a$ is strictly below $t_0$.
+Hence so is the finite norm if the final $n$ edges are weighted
+by $a$. Indeed one can weight the whole tree by $a$ and
+then decrease the other edges independently by averaging
+vertex signs propagated from the root.
+The checks also verify
+\[
+           t_0>(4/\pi)\cosh v,\qquad
+                     2(a-1)\sinh^2(nv)>1.
+\]
+By the overlap lemma \cite[Lemma 2.2]{U} one may replace
+the weighted terminal path by an infinite unweighted tail
+at cost at most $t_0$. This gives the required strict sign.
+The numerical trials were generated by adjusting prices away
+from a fixed branch mass. No optimality test for them is needed.
+
+\begin{thebibliography}{T}
+\bibitem{E} Etz--Gray, \href{https://github.com/Jason1649/Math/blob/main/staging/idempotent-norms/papers/row-degree/Row-Degree-and-Schur-Idempotent-Norms.tex}{Row degree and the set of norms of idempotent Schur multipliers}.
+\bibitem{B} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/graft.pdf}{Replacing the end of an infinite ray at the first perfect Schur norm}.
+\bibitem{G} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/growth.pdf}{Counting reduced Schur idempotents by diameter at the first perfect point}.
+\bibitem{O} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/onset.pdf}{Intervals of Schur idempotent norms start at the first perfect point}.
+\bibitem{I} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/interval3.pdf}{A Schur idempotent norm interval through the tripod}.
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/precision.pdf}{High precision enclosures of the first perfect Schur norm and its geometric decay parameter}.
+\bibitem{R} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/realization.pdf}{Connected realization of the entire Schur idempotent spectrum and its accumulation points}.
+\bibitem{S} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/spacing.pdf}{Logarithmic accumulation at the first perfect point of the Schur idempotent norm spectrum}.
+\bibitem{T} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/rays.pdf}{The first twenty-four accumulation points of the Schur idempotent norm spectrum}.
+\bibitem{U} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/extension7.pdf}{A connected Schur norm interval between two periodic patterns}.
+\end{thebibliography}
+\end{document}

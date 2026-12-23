@@ -1,0 +1,359 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\title[The first twenty-four accumulation points]{The first twenty-four accumulation points of\\
+the Schur idempotent norm spectrum}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+We determine all accumulation points of Schur idempotent norms up
+to $1.2745$. There are twenty-four. The second is the norm of a ray
+with two additional two-edge arms at its initial vertex. The third
+comes from a single leaf eight steps from the end. Several distinct
+patterns can give exactly the same norm. We certify coincidences
+by proving that a signed sum of existing vectors supplies a new leaf
+in every optimal factorization. All accumulation points strictly
+between $4/\pi$ and the first perfect point are approached from both
+sides by finite trees.
+\end{abstract}
+\maketitle
+
+\section{Statement and conventions}
+Let $\N$ be the set of finite Schur multiplier norms of zero--one
+matrices on operators between complex $\ell^2$ spaces, and $\N'$
+its derived set. Use the bipartite graph of a mask and write $s(G)$
+for its norm. Set $c=4/\pi$, the least point of $\N'$, and let
+$\sigma$ be the norm of the double ray with one additional leaf.
+By \cite{P} this is the first point of the perfect kernel.
+
+Use the ray with vertices $0,1,\ldots$ and edges between successive
+integers. Write $R(S)$ for this ray with an extra leaf at every
+$i\in S$, and $F$ for the ray with two additional arms of length two
+at zero. For a finite $S$, a mark at zero just extends the path by
+one, shifting all the other marks one step away from its new end.
+
+\begin{theorem}\label{th:main}
+We have $1.27470512367<\sigma<1.27470512368$. The first
+twenty-four points of $\N'$ in increasing order are $c$ followed
+by Table~\ref{table}. These are exactly the points at most $1.2745$.
+The list stays the same if we require row degree at most two and
+column degree at most three.
+\end{theorem}
+
+\begin{theorem}\label{th:both}
+Every $x\in\N'$ with $c<x<\sigma$ is approached strictly from
+below and strictly from above by finite tree norms. Each such $x$
+is the norm of either a ray with finitely many extra leaves or a
+copy of $F$ with finitely many extra leaves along the ray.
+\end{theorem}
+
+Two features of the list concern the one-leaf family.
+The value from $F$ is below all one-leaf values greater than $c$.
+The marks at eight and nine give equal values, as do those at ten
+and eleven. The double mark at ten and twelve then gives a new
+value strictly between the single marks at twelve and fourteen.
+The list therefore involves both extra shapes and exact coincidences.
+
+\begin{table}[t]
+\centering
+\caption{The points after $c$. Multiply the bounds by $10^{-9}$.
+Row 2 is $s(F)$. The other rows give $s(R(\{k\}\cup S))$.
+One may also add any subset of $0,2,\ldots,m$ without changing
+that value.}\label{table}
+\small
+\begin{tabular}{rcrcrr}
+\hline
+index & $k$ & $S$ & $m$ & lower & upper\\
+\hline
+
+2 & -- & -- & -- & 1273349109 & 1273350006\\
+3 & 8 & $\varnothing$ & 6 & 1273409864 & 1273409869\\
+4 & 10 & $\varnothing$ & 8 & 1273695719 & 1273695720\\
+5 & 12 & $\varnothing$ & 8 & 1273941418 & 1273941419\\
+6 & 12 & $\{10\}$ & 8 & 1273948955 & 1273948956\\
+7 & 14 & $\varnothing$ & 8 & 1274130304 & 1274130306\\
+8 & 14 & $\{10\}$ & 8 & 1274133308 & 1274133309\\
+9 & 14 & $\{12\}$ & 10 & 1274152746 & 1274152748\\
+10 & 16 & $\varnothing$ & 8 & 1274271437 & 1274271438\\
+11 & 16 & $\{10\}$ & 8 & 1274271567 & 1274271568\\
+12 & 16 & $\{12\}$ & 10 & 1274289827 & 1274289828\\
+13 & 16 & $\{14\}$ & 10 & 1274308842 & 1274308844\\
+14 & 16 & $\{12,14\}$ & 10 & 1274311124 & 1274311125\\
+15 & 18 & $\varnothing$ & 10 & 1274376358 & 1274376359\\
+16 & 18 & $\{12\}$ & 10 & 1274386320 & 1274386321\\
+17 & 18 & $\{14\}$ & 10 & 1274413884 & 1274413885\\
+18 & 18 & $\{12,14\}$ & 10 & 1274413887 & 1274413888\\
+19 & 18 & $\{16\}$ & 10 & 1274426291 & 1274426292\\
+20 & 18 & $\{12,16\}$ & 10 & 1274427330 & 1274427331\\
+21 & 18 & $\{14,16\}$ & 12 & 1274435565 & 1274435566\\
+22 & 20 & $\varnothing$ & 10 & 1274454586 & 1274454587\\
+23 & 20 & $\{12\}$ & 10 & 1274458282 & 1274458283\\
+24 & 20 & $\{14\}$ & 12 & 1274482178 & 1274482179\\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Rays and their reflected doubles}\label{sec:doubles}
+Every point of $\N'$ below $\sigma$ is $c$ or the norm of a finite
+connected bipartite graph with a ray attached. This is the argument
+of \cite[\S8.5]{EG}. Indeed, for a bound strictly below $\sigma$,
+large connected reduced graphs consist of cycles or two of finitely
+many possible ends joined by a long path. The norm limit is $c$
+for cycles, and the maximum of the two corresponding ray norms
+otherwise. The ends can be taken reduced after adjoining the ray,
+by reduction of any twins. Conversely each such ray of norm below
+$\sigma$ has norms approaching it strictly from below by finite
+restrictions \cite[Theorem 1.1]{E}.
+
+Suppose $G$ is a tree consisting of a finite end and a ray.
+Let $G_n$ contain the end and $n$ steps of ray after the last
+attachment, and $D_n$ two copies of $G_n$ with their terminal
+vertices joined by one edge. Then
+\begin{equation}\label{eq:double}
+ s(G_n)\le s(G)\le\max\{c,s(D_n)\},\qquad
+ s(D_{n+1})\le\max\{c,s(D_n)\}.
+\end{equation}
+To see this use the vertex formula of \cite[Theorem 2.1]{R}.
+For any assignment of edge functions on $G_n$ including its
+outgoing edge, reflect across that edge into $D_n$.
+Thus the sum of vertex contributions $\mathcal L_T$ over $G_n$
+is at most $\log(s(D_n)/T)$ times its integrated vertex mass.
+A bare vertex contributes at most $\log(c/T)$ times its mass.
+Summing gives both inequalities. Also $s(D_n)\to s(G)$ by
+\cite[\S8.5]{EG}.
+
+If $c<s(G)<\sqrt2$ the first upper bound is strict for every $n$.
+Indeed, equality would force probabilities approaching the maximum
+weighted trace norm of $G$ to have vanishing mass beyond $G_n$,
+by the strict bare-vertex coefficient for $T=s(G)$ and
+\cite[Theorem 2.1, (1)]{R}. Removing mass $\eps$ changes this
+weighted trace norm by at most $2\|A\|\sqrt{\eps}$ for symmetric
+adjacency $A$, by Hilbert--Schmidt Cauchy--Schwarz. This would give
+$s(G_n)=s(G)$, impossible by \cite[Corollary 2.2]{E}, since a finite
+restriction of equal positive norm below $\sqrt2$ must dominate
+the connected graph. Hence $s(D_n)>s(G)$ and one may take a strictly
+decreasing subsequence.
+
+\section{Restricting the shape}\label{sec:shape}
+Let $G$ be a reduced finite end with a ray attached, $s(G)<\sigma$.
+Start on the bare tail and proceed back through the end. At a current
+vertex $x$, let $W$ be its neighbors away from the tail and put
+$A_w=N(w)\setminus\{x\}$ for $w\in W$. As in \cite[\S3]{Fifteen},
+the sets are distinct and at most one is empty. Two intersecting
+distinct sets would give an induced square with a pendant at one
+vertex and a length-ten path at an adjacent vertex, using a common
+neighbor and a neighbor in their symmetric difference. This is
+$Q$ of \cite[Lemma 2.1]{Fifteen}, of norm above $1.278304$.
+
+If there is at most one nonempty set, all we can leave behind is a
+single pendant, and we continue through the one continuing neighbor,
+if present. Subsequent restrictions ignore the pendants left behind.
+If two sets are nonempty they are disjoint. A third neighbor of $x$
+away from the tail would give the four-arm tree $(1,2,2,20)$.
+Also if a point of one nonempty set has a further neighbor, use that
+point and a point of the other set. We get either an induced
+six-cycle if the further neighbor joins both points, or the tree
+$(2,3,48)$. Here the long arm goes toward the bare tail. The
+six-cycle has norm $4/3$ and the two trees have norms greater than
+$1.278215$ and $1.275170$ respectively, by the checks in
+Section~\ref{sec:check}. All these exceed $\sigma$. Thus each set
+has just one point by reduction, and the end terminates in the
+two arms of $F$. This proves the shape assertion of
+Theorem~\ref{th:both}, and Section~\ref{sec:doubles} gives its
+two directions of approach.
+
+We now require $s(G)\le t=1.2745$. The following further finite
+exclusions all have norm $>t$ by the same checker.
+\begin{enumerate}
+\item A path $0,\ldots,162$ with a mark at $22$.
+\item A path $0,\ldots,j+96$ with marks at $2,j$ for odd
+$3\le j\le21$.
+\item The first $j+90$ steps of $F$ with a mark at $j$, for
+$1\le j\le19$, retaining both short arms.
+\item A path $0,\ldots,148$ with marks at $20$ and at $16$ or $18$.
+\end{enumerate}
+The first test bounds every marked distance from an endpoint by $21$.
+For $F$ use a short-arm tip as endpoint. Thus the third test leaves
+only $F$ itself in that case. For a decorated ray there can be
+no mark at distance one by reduction, and all marks have the same
+parity by the second test, applied two steps before the first of any
+two opposite-parity marks. Remove the initial vertex if the marks
+are odd, representing it by a mark at zero in the new indexing.
+We obtain a set of even marks with maximum $k\le20$. For $k\le6$,
+or in the absence of any marks, the norm is $c$ by
+\cite[Corollary 1.2]{Fifteen}. For $k=20$ exclude $16$ and $18$
+by the fourth test. There remain $1264$ possible sets, counting
+the optional site zero. Each has the form of one row of
+Table~\ref{table}, including any allowed subset of $0,2,\ldots,m$.
+
+All the displayed ray patterns have at most two ones per row and
+three per column after choosing the side of the marked vertices
+as the columns. In the fork case use the center as a column.
+Finite restrictions inherit this choice.
+
+
+\section{Certifying a leaf at zero additional cost}\label{sec:inert}
+The following estimate turns short tests into exact equality
+statements for an infinite graph. Write $A$ for the symmetric
+adjacency of a finite restriction of a bipartite mask, $Q$ for
+a real contraction of the same size, and $z_i>0$. Put
+\[
+ W=\sum_i z_i^2,\qquad
+ L=\frac1W\sum_{ij}z_i z_j Q_{ij}A_{ij}.
+\]
+The full norm $T$ satisfies $T\ge L$ by the contraction test on
+symmetric adjacency, whose Schur norm equals the rectangular one
+by treating the two off-diagonal blocks separately.
+
+\begin{lemma}\label{lem:inert}
+Let $0<L\le T\le U$. Suppose $a$ is a real vector supported on
+row vertices of the restriction and their signed combination
+with coefficients $a_i$ gives the singleton at a column $j$,
+also in the full mask. Set
+\[
+ K=z_j\sum_i a_i Q_{ij}/z_i,\qquad
+ V=W\sum_i a_i^2/z_i^2.
+\]
+If
+\begin{equation}\label{eq:check}
+ 0\le K<L,\qquad 2V(U-L)U<(L-K)^2 ,
+\end{equation}
+then adjoining the singleton as a new row preserves $T$.
+All rows satisfying these tests for a fixed original mask may
+be adjoined simultaneously.
+\end{lemma}
+\begin{proof}
+Choose a real optimal Hilbert factorization with all squared lengths
+at most $T$ by \cite[\S2]{G} and Gram compactness. Realification is
+permitted since the entries are real. On the symmetric adjacency
+use two orthogonal copies of the space, obtaining row vectors $X_i$
+and column vectors $Y_j$ with cross inner products $A_{ij}$.
+Writing $X,Y$ for the matrices of these vectors,
+\[
+ \|D_z X-QD_zY\|_{\rm HS}^2\le 2W(T-L).
+\]
+This uses the contraction inequality on the second term and the
+prescribed cross inner products in the mixed term. Define
+\[
+ f=\sum_i a_i X_i,\qquad g=\sum_{i,h}(a_i/z_i)Q_{ih} z_h Y_h.
+\]
+Then $\|f-g\|\le\sqrt{2V(T-L)}$, and $\langle f,g\rangle=K$
+by the singleton identity. Thus
+$\|f\|^2\le K+\|f\|\sqrt{2V(U-L)}$. If $\|f\|\ge\sqrt L$, division by $\|f\|$ gives
+$\sqrt L\le K/\sqrt L+\sqrt{2V(U-L)}$, contradicting
+\eqref{eq:check} since $L\le U$. Thus $\|f\|^2<L$.
+The vector $f$ then supplies the row, with no constraints between
+new rows.
+\end{proof}
+
+For the ray patterns, take $a$ by starting with the singleton at
+$k$ and subtracting it from the row on $\{k-2,k\}$. This gives
+the singleton at $k-2$. Repeat toward zero, at each step
+subtracting the previous singleton from the next two-entry row.
+These are identities on the infinite mask. Each optional mark in
+the table passes \eqref{eq:check} for the indicated mandatory set.
+
+\section{Enclosures and reproducibility}\label{sec:check}
+Run \texttt{python3 ends.py}, \texttt{python3 rays.py} and
+\texttt{python3 sigma.py} in this directory with NumPy and SciPy.
+The trial weights are in \texttt{ends.json}, \texttt{rays.json}
+and \texttt{sigma.weights}. Floating point supplies vectors and
+matrices. All comparisons use integers or fractions.
+
+\subsection{The finite tests and the table}
+The exclusions use the integer tests in \cite[\S2]{Fifteen}.
+For each nonconstant entry of the table take $G_n$ as in
+Section~\ref{sec:doubles}, with no optional marks. Write $A$
+for its symmetric adjacency. If $u$ is the last vertex, the
+rectangular mask of $D_n$ can be ordered as
+\[
+ B=A+e_u e_u^\top.
+\]
+Indeed keep the row vertices from the first copy and the mirrors
+of its column vertices on one side, in the order of $V(G_n)$.
+Use their reflected partners on the other side.
+
+For a positive trial vector $w$ the program diagonalizes
+$D_wBD_w=V\Lambda V^\top$, and rounds
+$D_w^{-1}V|\Lambda|^{1/2}$ and its signed counterpart to give
+integer row and column factors on scale $10^{15}$. The exact
+residual at each entry is corrected by its own coordinate as in
+\cite[\S2]{Fifteen}. This gives $U\ge s(D_n)>c$, hence an upper
+bound on the infinite norm by \eqref{eq:double}. For a lower bound
+use $A$ itself, the separate weights $z$ of the file and a rounded
+$V\operatorname{sgn}(\Lambda)V^\top$. Divide this integer matrix by
+an integer larger than the square root of the largest absolute row
+sum of its product with its transpose. This gives the contraction
+$Q$ of Section~\ref{sec:inert}. The checker tests $L,U$ against
+\texttt{rays.table}, checks the optional marks by Lemma~\ref{lem:inert},
+and checks coverage of every remaining set of marks. Distinct rows
+have disjoint enclosures. In particular the gap between rows 17 and
+18 exceeds $3384\cdot10^{-12}$ by the unrounded tests.
+
+The products used to verify factors and contractions split integer
+entries into two digits in base $10^8$. Each dot product of digits
+has length at most $512$ and absolute intermediate sums bounded by
+$512\cdot10^{16}<2^{63}$. Recombination uses arbitrary precision
+integers. No eigensolver accuracy assumption is used.
+
+\subsection{Bounding the double ray with one leaf}
+Let $Y_n$ have arms $1,n,n$. The integer tests in
+\texttt{sigma.py} give a lower and upper bound $l,u$ on
+$s(Y_{360})$. To generate candidates, split the two equal arms
+into their symmetric and antisymmetric parts. In the vertex order
+starting at the pendant and continuing through the center the first
+part is a path with the center-to-arm coefficient $\sqrt2$.
+The second part is the arm alone. The two bidiagonal masks,
+weighted by the supplied square roots of vertex masses, give trial
+factors and a polar contraction by singular value decomposition.
+All checks are on the original $361$ by $361$ mask.
+
+For $r=1047/1000$, $K=22$ we have
+\[
+ c\sqrt{1+K^{-2}}\le c(r+r^{-1})/2<l.
+\]
+The path overlap of \cite[\S3]{E} then gives
+\[
+ 1.27470512367<l\le\sigma\le
+ u\sqrt{1+K^2r^{2-720}}<1.27470512368 .
+\]
+In detail, use angles zero at the center and pendant, with tangents
+$Kr^{i-360}$ on the arms out to step $360$, and angle $\pi/2$
+afterwards. Scale the finite factorization by the displayed
+square-root factor in cost, keeping the pendant entry at one by sign
+averaging. Multiply these vectors by the cosines and add path
+vectors weighted by the sines. The required pre-weighting path
+entries are at most $(r+r^{-1})/2$ on adjacent finite levels and
+$\sqrt{1+K^{-2}}$ at the transition, giving the asserted estimate.
+
+Together with the shape reduction, the table and the strict
+approximation from below, this proves Theorem~\ref{th:main}.
+
+\begin{thebibliography}{EG}
+\bibitem{EG} N. Etz and J. Gray, \emph{Row degree and the set of norms
+of idempotent Schur multipliers}, version 1.0,
+\href{https://doi.org/10.5281/zenodo.25303561}{doi:10.5281/zenodo.25303561}.
+\bibitem{G} J. Gray, \emph{Strict separation of idempotent multiplier norms},
+\href{https://github.com/Jason1649/Math/tree/main/papers/07-Fourier-Norm-Spectra/Separation-of-Idempotent-Norms}{Fourier norm spectra manuscripts}.
+\bibitem{E} \emph{Two more edges and the second accumulation point
+of Schur idempotent norms},
+\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/accumulation.pdf}{research note in this directory}.
+\bibitem{Fifteen} \emph{The fifteen ends at the first accumulation point
+of Schur idempotent norms},
+\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/ends.pdf}{research note in this directory}.
+\bibitem{P} \emph{The first perfect point of the Schur idempotent norm
+spectrum},
+\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/comb.pdf}{research note in this directory}.
+\bibitem{R} \emph{A local variational formula for Schur norms on
+trees and a sharp spacing theorem for pendant vertices},
+\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/reflection.pdf}{research note in this directory}.
+\end{thebibliography}
+\end{document}

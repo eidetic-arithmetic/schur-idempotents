@@ -1,0 +1,336 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=.93in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\A}{\mathcal A}
+\newcommand{\W}{\mathcal W}
+\newcommand{\N}{\mathcal N}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dist}{\operatorname{dist}}
+\title[Two limits for the full row-two spectrum]{Two limits for the full row-two Schur spectrum\\
+at the first perfect point}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+At the norm of a double ray with a single leaf, rescale all
+Schur idempotent norms of row degree at most two by the successive
+powers of the two-step mass decay ratio. There are exactly two
+limits, alternating with parity, even on either side separately.
+The limiting set for forests is their intersection. It is the
+arithmetic sum of the end set with itself. The extra points come
+from cycles with one leaf, and their norms determine those graphs
+among connected reduced masks of row degree at most two for all
+sufficiently large lengths. We obtain gaps of fixed relative
+size on both sides at every sufficiently small scale.
+\end{abstract}
+\maketitle
+
+\section{The two limits}
+Let $\N_2$ denote the set of Schur multiplier norms on operators
+of zero--one matrices with at most two ones per row and no
+column bound. Write $\mathcal F_2$ for the same set restricted
+to forests. Allow infinite matrices. For a graph write $s$ for
+its norm, and mark a vertex by attaching one extra leaf there.
+Let $Y$ be a double ray with one mark, $\sigma=s(Y)$ the
+first perfect point \cite{C}, and $p$ the one-leaf optimizing
+probability. Use columns at even sites $2i$ with column index $i$.
+Write
+\[
+ r=0.88883153133\ldots,\qquad \rho=r^2,\qquad
+ a=\lim_{i\to\infty}p_{2i}/\rho^i,
+\]
+with $p_{2i}$ at distance $2i$ from the branch.
+Use $\A,\W$ of \cite{M}. The excess over $\sigma$ of two marks
+a column distance $m$ apart on a double ray is asymptotic to
+$\A\rho^m$, and for one mark on a cycle of $2m$ sites it is
+asymptotic to $(2\A+(-1)^{m+1}\W)\rho^m$. Put
+\[
+                  w_+=2\A+\W>0,\qquad w_-=2\A-\W<0 .
+\]
+
+Use the list $\B$ of ends of \cite[\S1]{T}. An end is a ray
+starting at column zero with finitely many marks on columns and
+norm strictly below $\sigma$, or the bare fork (two additional
+arms of length two at column zero). A mark at zero extends the
+path by one edge. For $B\in\B$ let
+\[
+          c_B=\lim_{m\to\infty}
+    \frac{s(B\text{ with an extra mark at column }m)-\sigma}{\rho^m}.
+\]
+The list is explicit by \cite[Table 1]{U}, and $c_B\ne0$ by
+\cite[Theorem 1.1]{L}. Define
+\begin{align*}
+ Z&=\{0\}\cup\{\A\rho^j:j\in\Z\},\\
+ E&=Z\cup\{c_B\rho^j:B\in\B,\ j\in\Z\},\qquad S=E+E,\\
+ K_\eta&=S\cup\{(2\A+(-1)^{j+\eta+1}\W)\rho^j:j\in\Z\}
+                                       \qquad(\eta=0,1).
+\end{align*}
+All set sums are arithmetic. In \cite{T} the notation was
+$E=F\cup D$, where $F=E\cap(-\infty,0]$ and
+$D=E\cap[0,\infty)$.
+
+\begin{theorem}\label{th:limit}
+Locally on $\R$, as $n\to\infty$,
+\[
+  \frac{\N_2-\sigma}{\rho^{2n+\eta}}\ \longrightarrow K_\eta,
+             \qquad
+  \frac{\mathcal F_2-\sigma}{\rho^{2n+\eta}}\ \longrightarrow S .
+\]
+The limits are unchanged by imposing column bound three.
+The countable closed sets $K_0,K_1$ have intersection exactly $S$.
+Every subsequential limit under arbitrary rescalings
+$(\N_2-\sigma)/h$, $h\downarrow0$, is a positive multiple
+of $K_0$, and the space of limits is a circle parametrized
+by $\R_{>0}/\rho^{2\Z}$. This last assertion holds on either
+closed half-line separately.
+\end{theorem}
+
+Local convergence means convergence of the distance functions
+uniformly on compact sets, equivalently that all finite limits
+along subsequences lie in the displayed set and every member
+is approached along the full specified sequence. We also obtain
+the same limits for just finite connected reduced graphs with
+the respective restrictions. A graph is reduced if it has no
+twins on either side and no isolated vertices.
+
+\begin{theorem}\label{th:cycle}
+For all sufficiently large $m$, in the interval
+\[
+   \sigma+\rho^m
+       \big[\,2\A+(-1)^{m+1}\W-10^{-10}a,\
+              2\A+(-1)^{m+1}\W+10^{-10}a\,\big]
+\]
+there is just one value of $\N_2$, the norm of the cycle with
+$2m$ vertices and one extra leaf. Among connected reduced
+graphs with row degree at most two only that graph realizes it.
+The reflected choice of sign, keeping the same $m$, gives an
+interval disjoint from $\N_2$.
+\end{theorem}
+
+\begin{cor}\label{cor:gaps}
+For every sufficiently small $h>0$ each of
+$[\sigma-h,\sigma-h/2]$ and $[\sigma+h/2,\sigma+h]$
+contains a closed interval of length $10^{-10}h$ disjoint
+from $\N_2$. Every value of the positive interval has minimum
+possible maximum row degree three, even with column bound three.
+\end{cor}
+
+\section{Upper limits}
+It suffices to analyze finite connected reduced graphs.
+Indeed every norm in either class is approached to arbitrary
+precision by finite restrictions, passing to a component of
+largest norm and deleting twins and isolated vertices.
+Thus an approximation error $o(\rho^N)$ suffices on the
+scale indexed by $N$. For Theorem~\ref{th:cycle} we handle
+infinite connected graphs separately.
+
+Consider graphs with
+\[
+                     (s-\sigma)/\rho^N\to x\ne0
+\]
+on a sequence $N\to\infty$ of fixed parity $\eta$.
+By the uniform reduced degree bound below $\sqrt2$
+\cite[Appendix A]{B} the diameters tend to infinity.
+By the shape argument of \cite[\S5]{Q} these graphs are
+marked paths with optional forks or marked cycles. The
+argument uses only finite exclusions with norms strictly
+above $\sigma$ and applies on both sides. All branching is
+at columns.
+
+\subsection{Cycles}
+The bare cycles tend to $4/\pi$. With at least two marks
+the minimum cyclic column gap tends to infinity, since
+two marks at fixed separation on a double ray give norm
+strictly above $\sigma$ by \cite[Theorem 3.2]{C}. A fixed
+finite restriction already witnesses this strict bound.
+For cyclic gaps $l_j$, \cite[Theorem 1.1]{W} gives
+\[
+       s-\sigma=\A\max_j(\rho^{l_j}+\rho^{l_{j+1}})
+                           +o(\rho^{\min_j l_j}).
+\]
+Thus $\min_j l_j=N+O(1)$ and $x\in Z+Z$. With just one mark
+the cycle formula of \cite[Theorem 1.1]{M} gives $m=N+j$
+for bounded $j$. This accounts for the extra points of $K_\eta$.
+
+\subsection{Paths}
+Index from the first and last columns, using a mark at a
+terminal column for a terminal row. At a fork use its center
+as the start and record both short arms. Take limits on bounded
+intervals from each end. By restriction the two infinite
+limits have norm at most $\sigma$, hence are fixed ends
+$B_1,B_2\in\B$ by \cite[Theorem 2.1]{U}. Indeed each is a
+one-ended infinite reduced graph. Therefore after taking a
+subsequence the decorations are those of the two fixed ends
+and $m$ further marks, with the distances $d_1,d_2$ from
+the respective starts to the nearest further mark tending
+to infinity when present. All gaps between these further
+marks tend uniformly to infinity by the same two-mark
+argument as for cycles. There must be a further mark.
+Otherwise cutting at an edge with small endpoint masses
+near the middle bounds the limsup by
+$\max(s(B_1),s(B_2))<\sigma$ in the trace formula.
+
+For $m=1$ the two-end law of \cite{L} gives
+\[
+    s-\sigma=c_{B_1}\rho^{d_1}+c_{B_2}\rho^{d_2}
+                         +o(\rho^{d_1}+\rho^{d_2}).
+\]
+By \cite[Corollary 1.2]{O}, for all $u,v\in E$,
+\begin{equation}\label{eq:sum}
+             |u+v|\ge 10^{-11}(|u|+|v|).
+\end{equation}
+Hence both displayed leading terms are $O(\rho^N)$.
+Divide by $\rho^N$ and take limits to get $x\in S$.
+
+For $m\ge2$ the path law \cite[Theorem 1.1]{P} gives
+\[
+ s-\sigma=\max_{1\le j\le m}
+   \left(\A(\rho^{l_{j-1}}+\rho^{l_j})
+        +\mathbf1_{j=1}c_{B_1}\rho^{d_1}
+        +\mathbf1_{j=m}c_{B_2}\rho^{d_2}\right)+o(\Delta),
+\]
+where $l_j$ is the gap between further marks $j,j+1$,
+$l_0=l_m=\infty$ and $\rho^\infty=0$. Here $\Delta$ is
+the maximum of the gap powers, the end powers corresponding
+to positive coefficients, and also the smaller end power
+if $m=2$ and both coefficients are negative.
+
+The absolute value of this maximum of sums is comparable
+to $\Delta$. For $m\ge3$ an interior site meets a shortest
+gap and positive ends contribute at least their own effect.
+For $m=2$ a positive end meets the only gap. If both ends
+are negative the maximum uses the smaller deficit and the
+gap, and \eqref{eq:sum} applies. Thus $\Delta\asymp\rho^N$
+even for unbounded $m$. Each maximizing sum belongs to $S$.
+As $S$ is closed and invariant under powers of $\rho$,
+$x\in S$ as claimed.
+
+\section{Realization and separation}
+Given $B_1,B_2$ and integers $j_1,j_2$, place one further
+mark at distances $N+j_1,N+j_2$ from the starts of the
+two ends. The same two-end law gives limiting value
+$c_{B_1}\rho^{j_1}+c_{B_2}\rho^{j_2}$. These sums are
+dense in $S$. Indeed zero is a limit of translates and
+\cite[Lemma 4.1]{T} gives
+$\rho^m c_{B^{(m)}}\to\A$ for bare rays with one mark at
+column $m$. Use a diagonal sequence to realize any member
+of the closure on the full sequence of scales. All trials
+here are finite trees with column bound three, reduced for
+sufficiently large $N$. For the other points take the cycles
+of size $2(N+j)$ with one mark. This proves both local
+convergence statements.
+
+By \cite[Theorem 1.1]{O},
+\begin{equation}\label{eq:dist}
+        \dist(w_-,S)>10^{-9}a,\qquad
+        \dist(w_+,S)>10^{-10}a .
+\end{equation}
+Thus the additional points are disjoint from $S$ at all
+scales. Those at the two different parities are disjoint
+from each other, since each sign occurs at opposite parities
+of $j$. This proves the assertion on intersection.
+
+\begin{proof}[Proof of Theorem~\ref{th:cycle}]
+First consider the sign that corresponds to $m$. The cycle
+itself is in the indicated interval for all large $m$ by
+\cite{M}. An infinite connected reduced realization in the
+interval for arbitrarily large $m$ would give a sequence of
+accumulation points by \cite[Theorem 1.2]{R}. Their normalized
+limits belong to $F\cup(D+Z)\subset S$ by
+\cite[Theorem 1.1]{T}, contrary to \eqref{eq:dist}. For finite
+connected reduced graphs the upper-limit proof likewise
+leaves only a cycle with a single mark. A cycle with $m+j$
+columns has a subsequential limit in this interval after
+normalization only for $j=0$, since
+$0.37a<|w_\pm|<0.47a$ by \cite{M,I} and
+$|1-\rho^j|>0.2$ for $j\ne0$. The same proof excludes all
+graphs for the other sign. For arbitrary masks use connected
+reduced realization by \cite[Theorem 1.2]{R}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:gaps}]
+For each sign use the empty intervals of
+Theorem~\ref{th:cycle}, thus even $m$ for $w_+$ and odd $m$
+for $w_-$. Choose $m$ so that
+\[
+             0.95\rho^2 h<|w_\pm|\rho^m\le0.95h .
+\]
+Since $0.95\rho^2>0.59$, the interval fits inside the band
+and has length greater than $10^{-10}h$. The minimum row
+bound on the positive interval follows from \cite{A}.
+\end{proof}
+
+\section{Scale symmetries and the derivatives of the limit}
+For $K=K_\eta$ or $K=S$ one has
+\begin{equation}\label{eq:rank}
+ \begin{split}
+   K'&=E+Z,\qquad K''=E\cup(Z+Z),\\
+   K'''&=Z,\qquad K^{(4)}=\{0\},\qquad K^{(5)}=\varnothing .
+ \end{split}
+\end{equation}
+Indeed $E'=Z$ by \cite[Theorem 1.1]{T} and the finite list
+of negative orbits. Every bounded sum from $E+E$ has
+bounded summands by \eqref{eq:sum}. Thus a limit of distinct
+sums has a subsequence with both summands convergent, at least
+one along distinct values. Conversely any limiting summand
+can be approached with the other held fixed. This proves
+$(E+E)'=E'+E$ and the same rule applies at subsequent
+steps. The additional orbits accumulate only at zero.
+This proves \eqref{eq:rank}.
+
+The two half-lines also detect the scale. Any positive
+dilation taking $K_0$ to itself on the positive side must
+preserve $Z\setminus\{0\}$ by the third derivative there,
+so is $\rho^j$. On the negative side the second derivative
+is $F\setminus\{0\}$ away from zero. Its fifteen fractional
+logarithms to base $\rho$ have pairwise different cyclic gaps
+by \cite[Theorem 4.1]{V}. A rotation preserving this finite
+set is the identity, so again the dilation must be $\rho^j$.
+By \eqref{eq:dist} odd powers exchange the two distinct sets
+on either side. Thus the symmetry group of $K_0$ is
+$\rho^{2\Z}$ even when restricted to either half-line.
+For $S$ it is $\rho^\Z$.
+
+Given $h\downarrow0$ write $h=\rho^{2n}/b$ with
+$1\le b<\rho^{-2}$. On subsequences with $b\to b_0$ the
+limit is $b_0 K_0$. All such limits occur, and dilation
+is continuous for local convergence. The symmetry result
+makes the map from the compact circle of scale parameters
+bijective to this space of limits, hence a homeomorphism.
+This completes Theorem~\ref{th:limit}.
+
+\subsection{Taking the derivative before rescaling}
+For comparison, at either parity \cite{T} gives the limit
+of the rescaled $\N_2'$ as $F\cup(D+Z)$. Its negative part
+has just fifteen orbits. By \eqref{eq:rank} the derivative
+of the rescaled limit also contains $F+Z$, which approaches
+every nonzero member of $F$ by a sequence of distinct
+negative points from the right. In particular these two operations
+give different answers. The perfect kernel and all derivatives
+of $\N_2$ starting with the second have rescaled limit
+$D+Z$ by \cite[Theorem 1.2]{H}, since locally at $\sigma$
+they agree with the nonnegative side of the first derivative
+in translated coordinates.
+\begin{thebibliography}{T}
+\bibitem{C} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/comb.pdf}{The first perfect point of the Schur idempotent norm spectrum}.
+\bibitem{M} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/monomer.pdf}{Alternating monomers, a moment problem, and the exact winding correction for Schur idempotents}.
+\bibitem{T} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/tangent.pdf}{The tangent set of row-two Schur accumulation points at the first perfect point}.
+\bibitem{U} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/one-end.pdf}{An accumulation point requiring two ends in the Schur idempotent norm spectrum}.
+\bibitem{L} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/end-law.pdf}{The leading effect of a fixed end on the norm of a Schur idempotent}.
+\bibitem{B} Etz--Gray, \href{https://github.com/Jason1649/Math/blob/main/staging/idempotent-norms/papers/row-degree/Row-Degree-and-Schur-Idempotent-Norms.tex}{Row degree and the set of norms of idempotent Schur multipliers}.
+\bibitem{Q} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/cover.pdf}{A local covering theorem for all row-two Schur norms at the first perfect point}.
+\bibitem{W} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/winding.pdf}{Winding around a cycle with sparse leaves in the Schur multiplier norm}.
+\bibitem{O} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/opposite.pdf}{Opposite signs at the two ends of a path in the row-two Schur spectrum}.
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/path-law.pdf}{Signed end corrections and nearest neighbors for Schur norms of finite paths with sparse leaves}.
+\bibitem{R} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/realization.pdf}{Connected realization of the entire Schur idempotent spectrum and its accumulation points}.
+\bibitem{I} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/interaction.pdf}{Computing the even interaction constant for Schur idempotents}.
+\bibitem{A} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/onset.pdf}{Intervals of Schur idempotent norms start at the first perfect point}.
+\bibitem{V} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/scattering.pdf}{Computing the end coefficients for Schur idempotents by a finite system and an alternating sum}.
+\bibitem{H} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/kernel.pdf}{The second derivative of the Schur idempotent norm spectrum is perfect}.
+\end{thebibliography}
+\end{document}

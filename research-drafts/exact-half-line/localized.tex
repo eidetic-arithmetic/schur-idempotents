@@ -1,0 +1,336 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\title[An interval with unique maximizers]{A whole interval of Schur norms with\\
+unique exponentially localized maximizers}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+Every norm in a right neighborhood of the first perfect point
+has continuum many connected tree realizations with a unique
+maximizing probability for the trace formula. The branch
+masses fall by a factor at least $1.44$ per spacing after
+the first. Deleting a single leaf removes at least $2\%$
+of the excess above the first perfect point. The construction
+encodes one arbitrary bit at each successive choice of spacing.
+We use an exact constrained variational test in which the
+constraints on all earlier mass ratios can be removed at once.
+\end{abstract}
+\maketitle
+
+\section{The interval}
+For $S\subseteq\Z$ let $P(S)$ be the double ray with a leaf
+at every mark in $S$. Write $f(S)$ for the Schur multiplier
+norm of the biadjacency mask. Put $Y=P(\{0\})$ and
+$\sigma=f(\{0\})=1.27470512367\ldots$, the first perfect
+point \cite{C}. To say that a vertex probability $m$ is
+maximizing means
+\[
+     E(m)=\Tr|D_m A D_m|=f(S),\qquad D_m=\diag(\sqrt m)
+\]
+for symmetric adjacency $A$. The supremum over probabilities
+is $f(S)$ by trace duality \cite{O}.
+
+\begin{theorem}\label{th:main}
+For some $\eps>0$ and every $\sigma<t<\sigma+\eps$ there
+is an odd $q=q(t)\to\infty$ as $t\downarrow\sigma$ with
+the following properties. Start the marks at $0,q$. At
+each subsequent step there are two choices of consecutive
+odd spacings in $[q+6,q+42]$, depending only on the marks
+so far. \emph{Every} infinite sequence of choices gives
+\begin{equation}\label{eq:gain}
+       f(S)=t,\qquad f(S\setminus\{0\})
+                       \le \sigma+0.98(t-\sigma).
+\end{equation}
+Each tree has a unique maximizing probability $m$, positive
+everywhere and exponentially decreasing in the sense that
+$m_v\le C_t e^{-c_t\,\operatorname{dist}(0,v)}$ with $c_t>0$.
+For marks $s_0=0,s_1=q,s_2,\ldots$,
+\begin{equation}\label{eq:fall}
+       10.1^{-2}<\frac{m_{s_{j+1}}}{m_{s_j}}<1.2^{-2}
+                       \qquad (j\ge1).
+\end{equation}
+\end{theorem}
+
+In particular these are continuum many pairwise nonisomorphic
+trees for the same $t$. The spine is the unique double ray,
+and its marked end fixes the orientation. In the metric
+$2^{-j}$ for a first differing choice at step $j$, the
+set of realizations contains an isometric binary sequence
+space. This complements realizations having full norm on
+both tails and no maximizing probability \cite{B}.
+We first give a test that does not require a limiting regime.
+
+\section{A constrained test at fixed spacing}
+Use mass coordinates $x_i$ at the consecutive marks, in units
+of the one-leaf maximizing mass $p_0$ at the mark. For a word
+$w$ of spacings use $P_t(w,x)$ from \cite{P}, the infimum of
+$tM(m)-E(m)$ when the mark masses are prescribed as $p_0x_i$
+and $M(m)=\sum_v m_v$. The associated graph always has
+two infinite bare arms outside its marks. For $t>\sigma$
+normalize by
+\[
+ D(w,x)=P_t(w,x)/B(t),\qquad B(t)=P_t(\varnothing,1)>0.
+\]
+The function $D$ is convex, homogeneous and finite, and
+$D(\varnothing,x)=x$ for a single mark.
+
+For each letter (spacing) $d$ fix a compact nontrivial
+interval $I_d\subset(0,\infty)$ and allow the ratios
+\[
+             s=\sqrt{x_i/x_{i+1}}\in I_d .
+\]
+Repeated spacings may have different labels with different
+intervals. Take positive coordinates. For every cut $w=udv$
+write $x$ for the coordinates on the left including its last
+one $a$, and $y$ for those on the right starting with $b$.
+Suppose
+\begin{equation}\label{eq:cut}
+ G_d^-(s)\le
+   \frac{D(u,x)+D(v,y)-D(udv,(x,y))}{b}
+                        \le G_d^+(s),\qquad s=\sqrt{a/b}
+\end{equation}
+on all allowed data, with continuous bounds. For state $X$
+write
+\[
+       L_d(s)=1+Xs^2-G_d^+(s),\qquad
+       H_d(s)=1+Xs^2-G_d^-(s).
+\]
+Call a step to a closed interval $J$ valid if
+\begin{equation}\label{eq:test}
+ [\min_{I_d} L_d,\min_{I_d} H_d]\subset J,\qquad
+              \min_{\partial I_d} L_d>\min_{I_d} H_d .
+\end{equation}
+
+\begin{prop}\label{prop:test}
+Start at $X=1$. After each letter update the state to
+\[
+    X_w=\min\{D(w,x): x_{\rm last}=1,\text{ all ratios allowed}\}.
+\]
+A valid step takes the state into $J$. On any path of valid
+steps with nonnegative states every prefix has norm at most
+$t$. Every minimizing ratio lies in the interior of its interval,
+including the ratios at earlier steps. If the states stay bounded
+and the lower endpoints of the ratio intervals are at least
+one from some step onwards, the infinite word has norm $t$.
+\end{prop}
+\begin{proof}
+The constrained minimum is attained on a compact set strictly
+inside the positive orthant, where $D$ is continuous. At
+the last cut use the single mark on the right, and minimize
+first over the left with its last coordinate fixed. By
+homogeneity \eqref{eq:cut} bounds the resulting cost between
+$L_d(s)$ and $H_d(s)$ with $X=X_u$. This proves the update.
+
+At \emph{any} cut of a minimizing vector hold the entire
+right side fixed. Given $s$, the minimum over the left lies
+between
+\[
+     D(v,y)+b(L_d(s)-1)\qquad\text{and}\qquad
+     D(v,y)+b(H_d(s)-1),
+\]
+again with exactly the earlier state $X_u$. The endpoint
+inequality in \eqref{eq:test} excludes either boundary
+regardless of the length of the right side. Hence every
+ratio is interior. It follows that
+\[
+                  D(w,x)\ge X_w x_{\rm last}
+\]
+without any constraints, even at zeros. Otherwise a small
+convex mixture at the minimizing vector, followed by common
+rescaling, contradicts local optimality. This proves the
+upper norm bound. For a minimizing vector let $m$ attain the
+prescribed infimum \cite[Lemma 2.1]{P}. Then
+\begin{equation}\label{eq:error}
+    0\le t-E(m)/M(m)=B(t)X_w p_0^{-1}
+                               m_{\rm last}/M(m).
+\end{equation}
+The fraction tends to zero under the final hypotheses.
+Exhaustion, or testing finitely supported masses and then
+taking their supremum, proves the assertion.
+\end{proof}
+
+\section{Two choices at every step}
+Use $z=z(t)$ and $A_*$ from \cite{P}. Put
+\[
+ C=0.15925162858549104014838648258,\qquad
+        c_n=\frac{A_* C z^n}{2B(t)} .
+\]
+Take $n_0$ least nonnegative with $c_{n_0}\le0.91$
+and set $q=2n_0+1$. By \cite[Corollary 1.2]{P},
+$B(t)\sim t-\sigma$. Thus $n_0\to\infty$ and we may
+assume $0.888<z<0.89$, $0.808<c_{n_0}\le0.91$.
+
+\begin{lemma}\label{lem:approx}
+For $d=2n+1$, $n_0\le n\le n_0+21$, the bounds
+\eqref{eq:cut} hold with
+\[
+                  G_d^\pm(s)=2c_n s\pm10^{-6}
+\]
+uniformly over all words on these letters with all ratios
+$s$ in $[0.7,10.1]$, for $t$ sufficiently close to $\sigma$.
+\end{lemma}
+\begin{proof}
+At equal depths $n$, \cite[Theorem 1.1]{P} estimates the quotient in \eqref{eq:cut} by
+$z^n\mathcal J_{n\bmod2}(s^2,1)/B(t)+o(1)$ uniformly.
+By \cite[Theorem 1.1]{D} and the phase shift there,
+\[
+  \left|\frac{\mathcal J_{n\bmod2}(s^2,1)}{A_* C s}-1\right|
+                                                    <10^{-18}.
+\]
+Use $2c_n s<19$ and then take $t$ close enough.
+\end{proof}
+
+Use $I_q=[0.7,1]$ for the first step and $[1.2,10.1]$
+for all others. At every step take
+$J=[0.01,0.4]$. In \eqref{eq:test} the common central
+quadratic is
+\begin{equation}\label{eq:quad}
+      1+Xs^2-2c_n s=1-c_n^2/X+X(s-c_n/X)^2.
+\end{equation}
+At the first step $X=1$, $n=n_0$, the minimum lies
+in $(0.17,0.35)$, with minimizer in $(0.808,0.91]$.
+Thus this step is valid. At every subsequent state $X\in J$
+take either of two consecutive indices $n$ satisfying
+\[
+                     0.602 X\le c_n^2\le0.988 X .
+\]
+Indeed take the first satisfying the upper bound and its
+successor, using $0.988(0.888)^4>0.602$.
+Both lie between $n_0+3$ and $n_0+21$ since
+\[
+  0.91(0.888)^3>\sqrt{0.988\cdot0.4},\qquad
+  0.91(0.89)^{22}<\sqrt{0.602\cdot0.01}.
+\]
+The minimum of \eqref{eq:quad} lies in $[0.012,0.398]$,
+and $1.226<c_n/X<9.94$. The endpoint increase exceeds
+$0.01(0.026)^2>2\cdot10^{-6}$. This verifies
+\eqref{eq:test} and gives the first equality of
+\eqref{eq:gain}. In fact at any minimizing vector for
+any later prefix the same cut comparison gives
+\begin{equation}\label{eq:margin}
+          |s-c_n/X|\le \sqrt{2\cdot10^{-6}/X}<0.015
+\end{equation}
+at each step, with $X$ the state just before it.
+
+\section{Removal of the first leaf}
+For $j\ge1$ let $X_j$ be the state at $s_j$ and $n_j$
+the chosen index for the following gap. By the update,
+\[
+       \left|1-X_{j+1}-c_{n_j}^2/X_j\right|\le10^{-6}.
+\]
+For a nonnegative unit vector $a$ on $j\ge1$ consider the
+two vectors with entries $\sqrt{X_j}a_j$ and
+$\sqrt{1-X_{j+1}}a_{j+1}$, prepending to them respectively
+zero and $\sqrt{1-X_1}a_1$. The first has norm at most
+$\sqrt{0.4}$, the second at least $\sqrt{0.6}$, with squared
+norms summing to one. Therefore
+\[
+  2\sum_{j\ge1} \sqrt{X_j(1-X_{j+1})}\,a_j a_{j+1}
+       \le 1-(\sqrt{0.6}-\sqrt{0.4})^2<0.9798 .
+\]
+Replacing the square root by $c_{n_j}$ increases the
+bound by a factor of at most $1.000002$.
+
+By the odd spacing law \cite[Theorem 1.1]{O}, including
+its shift identity, the excess of $f(S\setminus\{0\})$
+over $\sigma$, divided by $t-\sigma$, is at most
+\[
+       (1+10^{-18})\sup_a 2\sum_{j\ge1} c_{n_j}a_j a_{j+1}
+                                                        +o(1).
+\]
+Indeed take $a_j^2$ for the probability at the marks and
+apply the same uniform interaction estimate as above. Here
+$r^{n_j}/z^{n_j}=1+o(1)$ uniformly as
+$n_0=O(|\log(t-\sigma)|)$ and $z-r=O(t-\sigma)$
+by the geometric price equation \cite{G}. Also $r^{n_0}$
+is comparable to $t-\sigma$. This gives the second bound
+in \eqref{eq:gain}.
+
+\section{Attainment and uniqueness}
+Normalize minimizing coordinates on each prefix to $x_0=1$.
+By \eqref{eq:margin} they decay geometrically from $x_1$
+onwards. Take optimizing masses with these prescriptions.
+They are uniformly tight by the two-boundary estimate
+\cite[Eq.~(5)]{P} on each open gap and its free-arm
+version. In fact the bounds are exponential in spine
+distance since the gaps have a fixed upper bound for
+each $t$. Extend by zero on the missing leaves. An
+$\ell^1$ limit along a subsequence therefore gives, after
+normalization, a maximizing probability by \eqref{eq:error}.
+All mark masses remain positive and \eqref{eq:margin} gives
+\eqref{eq:fall}. For sufficiently small $t-\sigma$ all leaf
+masses on the finite lists are bounded below by a fixed
+positive multiple of their mark masses. This follows from
+the local cell convergence in \cite[Lemma 3.1]{P}, which
+applies at every mark by the proof there. All interior
+spine masses are positive as well. For instance at a zero
+spine mass one can delete that site and project, in each
+remaining component, the vector at its neighbor off that
+of another neighbor. Their inner product is at least
+$2/t-t>0$ after padding to squared length $t$ by resolving
+along the deleted vector. This saves positive cost at each
+neighbor of positive mass, contradicting equality. Propagating
+zeros is impossible.
+
+\begin{lemma}\label{lem:unique}
+For any bounded-degree tree whose adjacency is injective
+on $\ell^2$, a maximizing probability positive everywhere
+is the only maximizing probability.
+\end{lemma}
+\begin{proof}
+Average the positive maximizer with any other maximizing
+probability $x$ to obtain a positive maximizer $y$ by
+concavity. The operator $H=D_y A D_y$ is injective.
+Let $F$ be the block diagonal union of the two within-side
+Grams of a Schur factorization at the norm. Equality in
+trace gives $D_y F D_y=|H|$ and likewise for $x$,
+by domination of both signs. Hence
+$F\diag(y) A=A\diag(y) F$ entrywise. The same identity
+holds for the original positive maximizer, hence for
+$x$ by linearity. Put $R=\diag(x_v/y_v)$, bounded by two.
+Multiplication by $D_y$ on both sides gives
+\[
+                |H| R H=H R |H| .
+\]
+Cancel $|H|$ on both sides by injectivity and dense range.
+Thus $R$ commutes with $\sgn H$.
+
+On every edge $v w$ the entry $(\sgn H)_{vw}$ is strictly
+positive. In the integral for the sign with integrand
+$H(H^2+u^2)^{-1}$ and measure $2\,du/\pi$, that entry is
+$h\,a b/(1+h^2 a b)$, where $h=H_{vw}>0$ and $a,b$ are
+the endpoint diagonals of $(uI+\mathrm i H_{\rm cut})^{-1}$
+after cutting the edge. This follows by the two-site
+inverse formula, and both diagonals are real and positive
+by bipartiteness. The integral converges weakly by spectral
+calculus. Thus $R$ is constant by connectedness.
+Normalization proves uniqueness.
+\end{proof}
+
+In the present tree every kernel vector vanishes on all
+marks by the leaf equations. It vanishes on the free
+left arm by the two-step recurrence and square summability,
+and in each open gap by the two zero boundary values at
+odd distance. Thus it vanishes on the leaves as well.
+Lemma~\ref{lem:unique} finishes Theorem~\ref{th:main}.
+
+\begin{thebibliography}{T}
+\bibitem{B} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/binary-exact.pdf}{An isolated point and a closed interval for two spacings of a Schur idempotent}.
+\bibitem{C} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/comb.pdf}{The first perfect point of the Schur idempotent norm spectrum}.
+\bibitem{D} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/period.pdf}{Bounding a full period of the Schur interaction by interpolating trial masses}.
+\bibitem{G} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/geometric.pdf}{The polar factor of a geometric path and a decay equation for Schur multipliers}.
+\bibitem{O} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/odd.pdf}{A nearest-neighbor formula for Schur norms at sparse odd spacings}.
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/pins.pdf}{Prescribing every branch mass in the Schur norm problem and reading off all the prices}.
+\end{thebibliography}
+\end{document}

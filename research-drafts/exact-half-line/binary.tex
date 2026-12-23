@@ -1,0 +1,675 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\ep}{\epsilon}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\F}{\mathcal F}
+\newcommand{\V}{\mathcal V}
+\newcommand{\R}{\mathcal R}
+\title[Intervals with just two spacings]{Intervals of Schur idempotent norms\\ with just two spacings}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+Every band from one large odd periodic spacing to the next
+is filled by patterns using just two spacings. The shorter
+gap is $q$ and the longer one is $q+4$. Using $q+2$ in place
+of $q+4$ leaves a gap at the bottom, but fills the rest up to a
+relative error tending to zero. After rescaling, both binary
+spectra have limits along each parity consisting of one isolated point and an
+interval, with its lower endpoint given by
+the single-defect norm. The proof uses two scalar recursions
+on the limiting interaction. On a hypothetical failed greedy
+construction the right recursion gives strict room below
+the target. Rejected choices force expansion in the left
+recursion, contradicting that room. A local comparison transfers
+the argument to the actual Schur norms.
+\end{abstract}
+\maketitle
+
+\section{Two letters}
+Let $f(S)$ denote the Schur multiplier norm of the biadjacency
+matrix of the double ray with one leaf at each mark in
+$S\subseteq\Z$, acting on operators between complex coordinate
+Hilbert spaces. Put
+\[
+       \sigma=f(\{0\}),\qquad T_q=f(q\Z).
+\]
+A letter $j$ denotes a gap $q+2j$ between consecutive marks.
+For a two-sided word $w$ we put one mark at zero and write
+$f_q(w)$ for the corresponding norm. Use $q=2n+1$.
+
+\begin{theorem}\label{th:binary}
+For every sufficiently large odd $q$ and every
+$t\in[T_{q+2},T_q]$ there is a two-sided word over $\{0,2\}$
+with $f_q(w)=t$. Thus the gaps can all be taken in
+$\{q,q+4\}$. There are continuum many pairwise nonisomorphic
+such trees for each $t$.
+\end{theorem}
+By \cite{I} the bands cover a punctured right neighborhood
+of the first perfect point $\sigma$. In contrast, with
+gaps $q,q+2$ alone on a two-sided word there is an open
+gap immediately above $T_{q+2}$ by \cite{S}.
+
+\begin{theorem}\label{th:general}
+For $K=1,2$ put $h_K=(1+\rho^K)/2$, where
+$\rho=r^2$ and $0.88883<r<0.88884$ as in \cite{O}.
+Fix any $\beta$ with $h_K<\beta<1$. For all sufficiently
+large odd $q$, let
+\begin{equation}\label{eq:band}
+         \sigma+\beta(T_q-\sigma)\le t\le T_q .
+\end{equation}
+Any past over $\{0,K\}$ admitting a continuation over these
+letters of norm at most $t$ admits one of norm exactly $t$.
+This applies in particular to the constant past $K$.
+\end{theorem}
+
+The threshold is sharp in the limit. Let $\xi_{K,\ep}$ be
+the limiting normalized excess of the constant word $K$,
+where $\ep=n\bmod2$. Denote the norm of a single zero on
+this background by $U_{q,K}$.
+
+\begin{theorem}\label{th:limit}
+For $K=1,2$ the least two distinct norms on these two-sided
+words are $T_{q+2K},U_{q,K}$ for all sufficiently large odd
+$q$. Along either fixed parity,
+\[
+ \frac{T_{q+2K}-\sigma}{T_q-\sigma}\to \xi_{K,\ep}<h_K,
+       \qquad \frac{U_{q,K}-\sigma}{T_q-\sigma}\to h_K.
+\]
+The normalized spectra converge in Hausdorff distance to
+\[
+ \left\{\frac{f_q(w)-\sigma}{T_q-\sigma}: w\in\{0,K\}^\Z\right\}
+           \ \longrightarrow\ \{\xi_{K,\ep}\}\cup[h_K,1].
+\]
+In particular $\xi_{2,\ep}=\rho$ on both parities.
+\end{theorem}
+
+Theorems~\ref{th:general} and \ref{th:limit} leave open
+whether there can be further gaps in a region of width
+$o(T_q-\sigma)$ immediately above $U_{q,K}$.
+
+In the two interval theorems one can use the following rule.
+The default
+continuation is the constant letter $K$. At each step try $0$
+followed by the default continuation. Take $0$ if the resulting
+norm is at most $t$ and take $K$ otherwise. The latter choice
+leaves the previous feasible continuation unchanged.
+The algorithm is a mathematical characterization using
+comparisons of infinite norms.
+
+\subsection{The limiting problem}
+Pass to a fixed parity $\ep=n\bmod 2$. Use the constants
+and interactions of \cite{O} and put
+\[
+\begin{gathered}
+   0.88883<r<0.88884,\quad \rho=r^2,\quad
+   J=\JJ_\ep(1,1),\quad D=r^nJ,\\
+   F(x,y)=\JJ_\ep(x,y)/J,\quad F_j(x,y)=F(x,\rho^j y).
+\end{gathered}
+\]
+Here $J>0$ can depend on the parity. For a word $w$ let
+\begin{equation}\label{eq:var}
+   \V(w)=\sup_{\sum x_i=1,\ x_i\ge0}\ \sum_i
+                           F_{w_i}(x_i,x_{i+1}).
+\end{equation}
+Use finite support on the ordered marks. This gives the
+same supremum as all probabilities by nonnegativity,
+homogeneity and exhaustion. We shall also use the definition
+for restrictions to finite or one-sided strings. Uniformly
+in the words,
+\begin{equation}\label{eq:odd}
+             f_q(w)=\sigma+D(\V(w)+o(1)),\qquad
+             T_q=\sigma+D(1+o(1))
+\end{equation}
+by \cite[Theorem 1.1]{O}. Each $F_j$ is symmetric, concave,
+continuous, homogeneous of degree one, differentiable on the
+positive quadrant by \cite{S}, and comparable to $\sqrt{xy}$
+for the two letters in use. The identities
+\begin{equation}\label{eq:id}
+   F(\rho x,y/\rho)=F(x,y),\qquad F_2(x,y)=\rho F(x,y)
+\end{equation}
+are from \cite{O}. Write
+\[
+        a=\rho^K,\qquad \xi=F_K(1,1).
+\]
+Then $F_j(x,y)\le F_j(1,1)(x+y)/2$, with equality at $x=y$.
+In particular $\V(K^\Z)=\xi$, and
+\begin{equation}\label{eq:xi}
+   K=1:\quad \frac{2\rho}{1+\rho}\le \xi\le\frac{1+\rho}{2},
+             \qquad K=2:\quad \xi=\rho.
+\end{equation}
+The lower bound in the first case follows from the chord
+between $F(1,1)=1$ and $F(1,\rho^2)=\rho$.
+In both cases $\xi<h_K$. Indeed $F_K(x,y)=F(a x,y)$
+by \eqref{eq:id}, hence $F_K(x,y)\le(a x+y)/2$.
+Equality at $(1,1)$ is impossible since the symmetric
+function $F_K$ is differentiable there.
+
+\section{The two scalar maps}\label{sec:maps}
+For $u>0$ define
+\[
+         P_j(u)=\sup_{y\ge0}\big(F_j(1,y)-u y\big),
+                      \qquad P=P_0 .
+\]
+The supremum is attained at a positive finite $y$, by
+comparison with the square root. These functions are positive,
+convex and strictly decreasing. Moreover
+\begin{equation}\label{eq:maps}
+        P_j(P_j(u))=u,\qquad P_K(u)=a P(u),\qquad
+                     P(\rho u)=\rho^{-1}P(u).
+\end{equation}
+Indeed $v=P_j(u)$ gives a sharp bound
+$F_j(x,y)\le v x+u y$ attained with both coordinates positive.
+Interchanging the coordinates proves the first identity.
+The last follows by substituting $y/\rho^2$ in the supremum
+and using \eqref{eq:id}. The middle identity follows from
+$P_K(u)=P(u/a)$ and the last one.
+
+Let $c_j=F_j(1,1)$, so $c_0=1$, $c_K=\xi$.
+By symmetry and differentiability the derivative in $y$ at
+$(1,1)$ is $c_j/2$. Thus $P_j(c_j/2)=c_j/2$. For
+$u>c_j/2$ all maximizing $y$ are less than one, and for
+$u<c_j/2$ all are greater than one, by concavity.
+These inequalities are uniform on compact subintervals of
+the respective ranges by compactness of the sets of maximizers
+there. In particular $P_j$ has Lipschitz constant strictly
+below one on compact subintervals of $(c_j/2,\infty)$.
+On the other side, if $u$ stays in a compact subinterval
+of $(0,c_j/2)$, then for $0<v<u$
+\begin{equation}\label{eq:expand}
+                   P_j(v)-P_j(u)\ge (1+\eta)(u-v)
+\end{equation}
+with uniform $\eta>0$, by testing at a maximizer for $u$.
+
+\subsection{The default continuation}
+Let $h_K<z\le1$. We use $z$ for a limiting target
+in units of $D$. Since $z>h_K>\xi$, there is a unique
+$d>\xi/2$ with
+\[
+                z=d+aP(d),\qquad g=z-d=aP(d).
+\]
+Indeed $u+P_K(u)$ is strictly increasing above $\xi/2$
+by the contraction just proved. In particular $0<g<\xi/2$.
+The solution depends continuously on $z$. Define
+\begin{equation}\label{eq:G}
+                         G=z-a d .
+\end{equation}
+
+\begin{lemma}\label{lem:constants}
+For $h_K<z\le1$ we have
+\[
+                d>1/2,\qquad g<a d,\qquad g<G<1/2 .
+\]
+\end{lemma}
+\begin{proof}
+At $d=1/2$ the cost is $1/2+aP(1/2)=h_K$. Thus
+$d>1/2>P(d)$, which gives $g<a d$. Also $G-g=(1-a)d$.
+The function $G=(1-a)d+aP(d)$ is convex in $d$.
+At $d=1/2$ it equals $1/2$. At the endpoint $d_1$ for
+$z=1$ we have $d_1>1/(2a)$ since
+\[
+        1/(2a)+aP(1/(2a))=(a^{-1}+a^2)/2<1 .
+\]
+The last inequality is equivalent for $0<a<1$ to
+$a>(\sqrt5-1)/2$. This holds even for $K=2$, since
+$\rho^2>0.624$. Hence $G(d_1)=1-a d_1<1/2$.
+Convexity gives the strict inequality throughout the
+asserted range.
+\end{proof}
+
+\subsection{A run of default letters}\label{sec:run}
+At cost $z$ set
+\[
+                 W(x)=P_K(z-x),\qquad A(x)=P(z-x)
+                               \qquad(x<z).
+\]
+These maps are strictly increasing and convex.
+The fixed points of $W$ are exactly $g,d$. Indeed they
+are exchanged by $x\mapsto z-x$, using \eqref{eq:maps}.
+The unique solution of $u+P_K(u)=z$ above $\xi/2$
+and its image under $P_K$ exhaust the possibilities.
+For $0\le x<d$, $W^m(x)\to g$. This follows by monotone
+iteration, since $W(0)>0$ and $W(x)<x$ on $(g,d)$
+by strict contraction near $g$. The convergence is uniform
+on compact subintervals of $[0,d)$ by monotonicity.
+In particular for fixed $G<b_0<d$ there are constants
+$C<\infty$, $\theta<1$ such that
+\begin{equation}\label{eq:long}
+                \operatorname{Lip}_{[0,b_0]} W^m\le C\theta^m .
+\end{equation}
+Indeed all iterates enter a fixed contracting neighborhood
+of $g$ after bounded time, and the maps are Lipschitz on
+the preceding compact intervals.
+
+A second bound controls short runs. Whenever $y=W^m(x)$
+through a finite string of positive responses below $z$,
+\begin{equation}\label{eq:reverse}
+                          W^m(z-y)=z-x .
+\end{equation}
+This follows by reversing the string using the involution
+in \eqref{eq:maps}. The function $W^m$ is increasing and
+convex on its interval of definition. The secant between
+the two points in \eqref{eq:reverse} and the original pair
+$(x,y)$ has slope one if $x+y\ne z$. Consequently
+\begin{align}
+ x+y<z&\quad\Longrightarrow\quad
+ W^m(x+e)-W^m(x)\le e\qquad(0\le e\le z-y-x),
+                                                   \label{eq:short}\\
+ x+y>z&\quad\Longrightarrow\quad
+ W^m(x+e)-W^m(x)\ge e\qquad(e\ge0)
+                                                   \label{eq:reverse2}
+\end{align}
+where the larger input in the second line must also be
+in the domain.
+
+\subsection{Responses from the two sides}
+For a word $w$, at mark $i$ define the right response at
+cost $z$ by
+\begin{equation}\label{eq:right}
+   R_i=\sup_{x_i=1,\ x\ge0}
+     \left(\sum_{k\ge i} F_{w_k}(x_k,x_{k+1})
+                              -z\sum_{k>i}x_k\right)
+\end{equation}
+using finite support. Use $L_i$ for the analogous left
+response. The value depends only on the indicated side.
+They satisfy
+\begin{equation}\label{eq:rec}
+        R_i=P_{w_i}(z-R_{i+1}),\qquad
+        L_{i+1}=P_{w_i}(z-L_i),
+\end{equation}
+by homogeneity, with the convention of infinity for a
+nonpositive argument. The convention follows by letting the
+next mass grow, using the square root lower bound, also
+when the response being subtracted is exactly $z$.
+On a constant default half-line the response is $g$.
+Indeed iteration of $x\mapsto P_K(z-x)$ from zero increases
+to $g$, as it stays below $g$ and has no smaller fixed point
+by strict increase of $u+P_K(u)$ for $u>\xi/2$.
+
+If $\V(w)\le s<z$, both responses are finite and
+$L_i+R_i\le s$, by applying \eqref{eq:var} with unit mass
+at the common mark. For a half-line of value at most $s<z$
+the response at its endpoint is continuous in the cost near
+$z$. In fact the sum $m$ of the other masses in a nonnegative
+trial for \eqref{eq:right} at cost $z'>s$ satisfies
+$0\le s-(z'-s)m$. Thus locally only affine functions of
+bounded slopes are needed in the supremum.
+
+
+\section{An incompatibility on a two-sided word}\label{sec:incompat}
+Suppose a two-sided word $w$ has a letter $K$ in both
+directions arbitrarily far out. At each occurrence $w_i=K$,
+let $w^{[i]}$ keep the past $w_j$ for $j<i$, take $0$ at
+$i$ and use $K$ thereafter.
+
+\begin{lemma}\label{lem:strict}
+If
+\begin{equation}\label{eq:cap}
+                   R_{i+1}\le G\qquad(w_i=K),
+\end{equation}
+then $\V(w)\le z-\delta$ for some $\delta>0$ depending only
+on $z,K,F$.
+\end{lemma}
+\begin{proof}
+Since $P(z-x)\ge1-z+x\ge x$ by testing at $y=1$,
+the right responses are nonincreasing along each string
+of zeros when read from left to right. Thus $R_i\le G$
+at every site. In the direction of the right recursion
+apply $A$ on reading $0$ and $W$ on reading $K$. For a
+zero, its input $y$ satisfies
+\[
+                  z-y=P(A(y))\ge P(G)>1/2.
+\]
+Thus $A$ contracts by a common factor $\kappa<1$ on a
+fixed neighborhood of all such inputs. For a run of $W$'s
+immediately before this $A$, the initial input $x$ and
+output $y$ satisfy $x\le G$ and $y\le z-P(G)$. Hence
+$z-x-y\ge P(G)-G>0$ and \eqref{eq:short} applies with a
+uniform range of positive increments.
+
+We give the details passing to a slightly smaller cost.
+Choose a small $b>0$ so that $G+b<b_0$, $b<P(G)-G$,
+and the contraction bound for $A$ holds for input increments
+up to $b$. A composition of any $N$ steps of the right
+recursion at cost $z$, started at the actual response
+increased by at most $b$, increases its output by at most
+$b/2$ for $N$ sufficiently large, uniformly in the word.
+Indeed group each run of $W$'s with its following $A$,
+allowing empty runs. Each such group contracts the increment
+by a factor at most $\kappa$, using \eqref{eq:short}.
+Only a final run of $W$'s can be unpaired and it costs a
+factor at most $C$ by \eqref{eq:long}, increasing $C$ to
+at least one. If there are many occurrences of $A$ the
+bound follows. If their number stays bounded and $N$ grows,
+some run of $W$'s is arbitrarily long and \eqref{eq:long}
+applied to it gives the bound. Intermediates in any run
+of $W$'s remain at most $b_0$ since $W([0,b_0])\subseteq
+[0,b_0]$.
+
+Fix such an $N$. The maps for these finite strings vary
+uniformly continuously under small changes of cost on the
+inputs just used. Indeed all intermediate values are in
+$[0,b_0]$ with $b_0<z$, and there are finitely many strings.
+Choose $\delta>0$ small so that at cost $z-\delta$ their
+outputs at input $R_{i+N}+b$ are at most $R_i+b$ for all
+starting sites $i$, with $G+b<z-\delta$.
+Thus iteration in blocks of length $N$ from a terminal
+value zero yields finite responses at most $R_i+b$ at
+the block boundaries. Any finite trial to the right of
+$i$ is contained in such a string by padding with zero
+masses to a multiple of $N$. Consequently at cost
+$z-\delta$ each right response is at most $G+b<z-\delta$.
+Use the first positive mass of any finite trial in
+\eqref{eq:var} as the unit mass to obtain the assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:incompat}
+Under \eqref{eq:cap} it is impossible that
+$\V(w^{[i]})\ge z$ at every $w_i=K$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:strict} the past through mark $i$ has
+value strictly below $z$. The new right response at $i$ is
+$P(d)$, since the default starts at the next mark.
+Consequently $\V(w^{[i]})\ge z$ forces
+\begin{equation}\label{eq:force}
+                   L_i\ge z-P(d) \qquad(w_i=K).
+\end{equation}
+Indeed if the sum of the two responses were strictly below
+$z$, the same strict inequality would persist at a slightly
+smaller cost $z'$ by the continuity in Section~\ref{sec:maps}.
+The two separated parts, with the mark removed, have values
+at most $z'$ by Lemma~\ref{lem:strict} and $\xi<z$.
+For positive mass at $i$ scale it to one and use the two
+responses at $z'$ to get $\V(w^{[i]})\le z'$. Zero mass
+at $i$ uses just the separate parts.
+
+Now \eqref{eq:rec} and \eqref{eq:force} give
+$L_{i+1}\ge aP(P(d))=a d$ after any letter $K$.
+Along a zero string $L$ is nondecreasing. Thus $L_i\ge a d$
+everywhere. The sequence $B_i=z-R_i$ follows the very
+same left update as $L_i$ by \eqref{eq:maps}, with
+$B_i-L_i\ge\delta$ at every site. For a zero, $z-L_i$
+lies in $[\delta,G]$ with $G<1/2$. Thus \eqref{eq:expand}
+applied to $u=z-L_i$ and $v=z-B_i=R_i>0$ gives
+\[
+                B_{i+1}-L_{i+1}\ge(1+\eta)(B_i-L_i)
+\]
+for fixed $\eta>0$.
+
+A run of $K$'s between two zeros begins in the left
+recursion with $x=L_i\ge P(G)$, since it has just
+passed a zero. Its final value $y=W^m(x)$ satisfies
+$y\ge a d=z-G$. Therefore $x+y>z$. By \eqref{eq:reverse2}
+the difference $B-L$ cannot shrink over this whole run.
+Infinitely many zeros to the right now contradict boundedness.
+If the word instead ends in a constant half-line of $K$'s,
+there $R_i=g$ and $L_i\le d-\delta$. Iterating $W$ forces
+$L_i\to g<a d$, again impossible.
+\end{proof}
+
+\section{From a rejected gap to the right bound}\label{sec:local}
+We now connect the two scalar recursions to Schur norms.
+Consider any sequence of $q$ tending to infinity on the
+fixed parity with $t=t_q$ as in \eqref{eq:band} and
+\[
+                    (t-\sigma)/D\longrightarrow z .
+\]
+By \eqref{eq:odd} we have $h_K<\beta\le z\le1$.
+In the following test the past may vary with $q$.
+
+\begin{lemma}\label{lem:replace}
+Suppose appending $0$ and the default continuation to a
+past has norm greater than $t$. Append instead $K$ and
+a fixed finite word $v$, with default continuation.
+If the finite right response for $v$ at cost $z$, measured
+from the mark just after $K$, exceeds $G$, then the new
+norm is also greater than $t$ for all sufficiently large
+indices of the sequence, uniformly in the past.
+\end{lemma}
+\begin{proof}
+The finite response uses just the gaps of $v$ and charges
+no cost for the initial unit mass. Choose a fixed positive
+trial on these marks with response $B>G$, by continuity
+even if the supremum is infinite. We give the details of
+the comparison because the change of norm can be arbitrarily
+small for different pasts.
+
+Use finite restriction on the first pattern, truncating
+the past and default tail in marks, to retain norm $T>t$.
+Use maximizing vertex masses $u$ on this double ray with
+finitely many leaves. Write $p$ for the optimizing probability
+on the one-leaf double ray. The amplitude at a mark is its
+mass divided by $p_0$. Normalize the amplitude at the mark
+just after the trial $0$, called the anchor, to one.
+Put $\Psi_t=E-tM$ where $M$ is the total mass and $E$ is
+the trace norm of the symmetric adjacency weighted on both
+sides by the square roots of the masses. Thus $\Psi_t>0$.
+
+The argument of \cite[Lemma 3.1]{T} permits truncating the
+remaining default tail to at most $m$ marks at cost at most
+$CD/m$ in $\Psi_t$, for any fixed $m$.
+To recall the uniformity, cutting the middle edge at the
+first default gap costs $O(D)$ by the relative estimates
+of \cite{A}, since the next amplitude is bounded.
+The whole right part has norm at most $T_{q+2K}$ and
+$T-T_{q+2K}\ge cD$ by $z>\xi$. Optimality therefore bounds
+its total mass by a constant. Averaging over the first $m$
+default gaps, if present, gives a cut of cost $O(D/m)$.
+The discarded part has nonpositive $\Psi_t$.
+
+For fixed $m$ pass to a subsequence with retained length
+constant and amplitudes at these marks converging to positive
+limits by \cite{A}. Use the comparison of
+\cite[Section 2, Eq.~(4)]{T}. In units of $D$ the change in
+$\Psi_t$ is bounded below, up to arbitrarily small error,
+by the change in
+\[
+           \sum_i F_{w_i}(x_i,x_{i+1})-z\sum_i x_i
+\]
+on the string starting at the anchor, where $x$ denotes
+limiting amplitudes. The old score is at most $g-z$ by
+the default recursion. Moving the anchor $2K$ sites later
+requires new amplitude $1/a$. Indeed apply the translation
+of \cite[Lemma 2.1]{I} $K$ times to the core with its free
+right arm, multiplying its amplitude by $1/\rho$ each time.
+Each translation costs $o(D)$ in $E-\sigma M$ at fixed cut
+offset, which can be chosen greater than $2K$.
+The exterior is unchanged. This is the only modification
+of the cited local comparison for $K=2$.
+
+The new score using the chosen trial, scaled by $1/a$,
+is $(B-z)/a$. Its gain over the old upper bound is
+\[
+                    (B-z)/a-(g-z)=(B-G)/a>0.
+\]
+Choose $m$ large enough and then the comparison error small
+enough to leave strictly positive $\Psi_t$ on this restriction
+of the new pattern. Applying this argument to any sequence
+of failures proves the lemma.
+\end{proof}
+
+\section{Passage to a limiting word}\label{sec:limit}
+\begin{proof}[Proof of Theorem~\ref{th:general}]
+Start with the prescribed past. The default extension is
+feasible by monotonicity \cite[Theorem 1.2]{T}.
+For $t=T_q$ take constant $0$ to the right, by the spacing
+theorem \cite{F}. Otherwise use the rule in Section~1.
+Finite restriction gives norm at most $t$, and infinitely
+many letters $K$ must occur to the right since an eventual
+string of zeros gives norm $T_q$.
+
+Suppose the resulting norm is strictly below $t$ for
+arbitrarily large $q$. Pass to a sequence of failures with
+fixed parity and limiting $z$ as in Section~\ref{sec:local}.
+Every chosen letter $K$ follows rejection of $0$ with
+default continuation, while the actual continuation has
+norm at most $t$. By Lemma~\ref{lem:replace}, no fixed
+finite word with response above $G$ can follow such a $K$
+for sufficiently large indices. Here one may use the
+accepted trial at the end of the finite word, which has
+default continuation.
+
+In particular, there is a uniform bound on runs of zeros
+after the first chosen $K$. Indeed a sufficiently long fixed
+word of zeros has response above $G$. To see this, iterate
+$P(z-x)$ from $x=0$ as long as $x\le G$. It exceeds $x$
+strictly since $P(z-x)\ge1-z+x$, with equality at $z=1$
+impossible for $x\le G<1/2$ by differentiability at $(1,1)$.
+Compactness gives a positive minimum increment there.
+
+\subsection*{First limit, at fixed spacing}
+For each sufficiently large $q$ in the sequence, translate
+its resulting word to the left by indices tending to
+infinity and take a pointwise limit $w^{(q)}$. Every such
+limit has the uniform run bound. At each $w^{(q)}_i=K$,
+\begin{equation}\label{eq:rejected}
+                      f_q((w^{(q)})^{[i]})\ge t .
+\end{equation}
+Indeed let $s<t$ be the norm of the original completed
+word at this fixed $q$. If the norm in \eqref{eq:rejected}
+were also strictly below $t$, choose $N$ large enough that
+the maximum of these two norms times $\sec(\pi/(N+1))$
+is still below $t$. Each window of $N$ consecutive layers
+of the corresponding original rejection is then either
+in the unchanged past, in the constant default part, or
+agrees with a window of the limit trial for sufficiently
+late translations. Use the spine position as layer, with
+each leaf one layer after its mark. The constant part is
+itself a restriction of the limit trial up to translation.
+The window bound \cite[\S1]{G} contradicts rejection.
+This proves \eqref{eq:rejected} without a uniform lower
+bound on $t-s$.
+
+\subsection*{Second limit, as the spacing diverges}
+Every pointwise limit of any translates of $w^{(q)}$ as
+$q\to\infty$ satisfies \eqref{eq:cap}. Indeed a violation
+would have a finite witness by \eqref{eq:right}. That
+finite word after a $K$ is excluded uniformly by
+Lemma~\ref{lem:replace} and the first limit. The uniform
+run bound also passes to every such limit. Hence all of
+them have $\V$ at most $z-\delta$ by Lemma~\ref{lem:strict}.
+
+Take a subsequence with $w^{(q)}\to w$. We claim
+$\V(w^{[i]})\ge z$ for every $w_i=K$. By \eqref{eq:odd}
+and \eqref{eq:rejected} the corresponding trial values
+of $\V$ have limit inferior at least $z$.
+Suppose $\V(w^{[i]})<z$. Every pointwise limit of translates
+of those trials is one of the following:
+\begin{itemize}
+\item a translate of $w^{[i]}$ for bounded shifts,
+\item a limit of translates of $w^{(q)}$ when the observed
+window moves arbitrarily far to the left of $i$,
+\item the default word when it moves arbitrarily far to the right.
+\end{itemize}
+Here one passes to a further subsequence as needed.
+Thus the values on all such limits have a common bound
+$\max(\V(w^{[i]}),z-\delta,\xi)<z$.
+
+This is impossible by uniform approximation from finite
+blocks in \eqref{eq:var}. For example, deleting every $m$th
+edge of the sum for a finite trial, choosing the least
+expensive residue class, costs at most $1/m$ by the tangent
+bounds. Thus a block of at most $m$ marks recovers the value
+to within $1/m$ in the supremum. Translate to such blocks
+and extract a limit for a sufficiently large fixed $m$.
+It violates the common bound. This proves the claim.
+Lemma~\ref{lem:incompat} now gives the final contradiction.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{th:binary}]
+By \eqref{eq:xi} with $K=1$,
+\[
+       \liminf_{q\to\infty,\ q\ {\rm odd}}
+             \frac{T_{q+2}-\sigma}{T_q-\sigma}
+                       \ge\frac{2\rho}{1+\rho}>0.882.
+\]
+Since $h_2<0.813$, Theorem~\ref{th:general} with
+$K=2$ and $\beta=0.88$ covers the band.
+To obtain continuum many pasts, take any past on $\{0,2\}$
+where consecutive zeros have at least two letters $2$ between
+them. Extend it by constant $2$. We check a uniform bound
+below the bottom of the band.
+
+Write $\omega=(r+1/r)/2<1.007$ and
+$u=(1+\sqrt{1+8\rho^2})/4$. By \cite[Theorem 1.1]{O} the
+sum in \eqref{eq:var} is bounded above by
+$\omega\sum_i r^{w_i} y_i y_{i+1}$ with $y_i=\sqrt{x_i}$.
+Give a mark weight $b_i=1$ if it touches a zero letter and
+$b_i=\rho/u$ otherwise. Then
+\[
+         r^{w_{i-1}} b_{i-1}+r^{w_i}b_{i+1}\le 2u b_i .
+\]
+At a mark touching a zero the left side is
+$1+\rho^2/u=2u$ by the separation rule. At any other
+mark it is at most $2\rho$. Using
+$2y_i y_{i+1}\le(b_{i+1}/b_i)y_i^2+(b_i/b_{i+1})y_{i+1}^2$
+gives $\V\le\omega u<0.87$. By \eqref{eq:odd} these pasts
+are admissible uniformly for large $q$. They have continuum
+many choices, whereas isomorphism preserves the unique
+double ray up to translation and reversal.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:limit}]
+On a single zero surrounded by $K$'s, bound the zero term
+by $(x+y)/2$ and each outward $K$ term by $(a x+y)/2$
+for inner mass $x$ and outer mass $y$. This last bound
+uses $F_K(x,y)=F(a x,y)$. Each mass gets total coefficient
+$h_K$. Equality holds for the probability obtained by
+giving equal masses to the two central marks and then
+multiplying by $a$ at each outward step. Thus its $\V$
+is $h_K$. The constant word $K$ has value $\xi<h_K$.
+By \eqref{eq:odd} and monotonicity \cite[Theorem 1.2]{T},
+the two corresponding norms are the first two distinct
+ones, with the stated limits. Indeed any word containing
+a zero dominates the single-zero word after translation.
+All norms are at most $T_q$ by \cite{F}.
+Theorem~\ref{th:general}, applied for any fixed $\beta>h_K$
+below one, proves Hausdorff convergence. The spectra for
+fixed sufficiently large $q$ are compact by the following
+argument.
+
+Suppose $f_q(w_l)\to t$. Choose a finite block of marks
+in $w_l$ with norm at least $f_q(w_l)-1/l$. Inside it
+choose nested nonempty blocks of sizes at most
+$2^l,2^{l-1},\ldots,2,1$, each time maximizing the norm
+among such subblocks of the preceding block. By
+\cite[Theorem 5.1]{S}, at size $2^j$ the cumulative loss
+from the original finite block is at most
+$C r^n\sum_{k=j}^l4^{-k}$. Translate the final mark to
+index zero and take a subsequential limit of the words.
+Its norm is at most $t$ by finite restriction. Its block
+within $2^j$ gaps of the origin has norm at least
+$t-C' r^n4^{-j}$ by eventual agreement. Letting $j$ grow
+proves equality.
+\end{proof}
+
+\begin{cor}\label{cor:level}
+For $K,q,t$ as in Theorem~\ref{th:general}, the level
+$f_q=t$ is a dense $G_\delta$ in the compact sublevel
+$f_q\le t$ in the two-letter word space.
+\end{cor}
+\begin{proof}
+The norm is lower semicontinuous by finite restriction.
+Preserve any desired finite window as part of a translated
+past and apply Theorem~\ref{th:general}.
+\end{proof}
+
+\begin{thebibliography}{T}
+\bibitem{A} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/arms.pdf}{Relative estimates at every leaf of a sparsely marked double ray}.
+\bibitem{F} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/reflection.pdf}{A local variational formula for Schur norms on trees and a sharp spacing theorem for pendant vertices}.
+\bibitem{G} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/greedy.pdf}{A greedy criterion for Schur norm intervals on a path with leaves}.
+\bibitem{I} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/onset.pdf}{Intervals of Schur idempotent norms start at the first perfect point}.
+\bibitem{O} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/odd.pdf}{A nearest-neighbor formula for Schur norms at sparse odd spacings}.
+\bibitem{S} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/smooth.pdf}{A spectral gap for two adjacent odd spacings and regularity of the Schur interaction}.
+\bibitem{T} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/three.pdf}{Three gaps suffice for an interval of Schur idempotent norms}.
+\end{thebibliography}
+\end{document}

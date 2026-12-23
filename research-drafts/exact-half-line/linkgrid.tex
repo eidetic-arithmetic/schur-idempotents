@@ -1,0 +1,216 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\dd}{\,d\nu}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title[Price intervals and finite link calculations]{Fixed comparison leaves over a price interval\\
+and verified calculations on a single link}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+The response tests for a marked path can use fixed weights
+over an entire interval of prices. Three numbers per label
+control the leaf optimization. We specify the computations
+of these numbers and the joint first and second variations of
+the link, with sector estimates independent of the number,
+frequencies and individual masses of the attached atoms.
+\end{abstract}
+\maketitle
+
+\section{Changing the price without changing the comparison weights}
+Use the notation of \cite[Sections 1--2]{M}. At a label with
+reference inputs $A,B$ take a positive trial leaf $b$, put
+$D^*=s^2+b+A+B$ and use this $D^*$ in all weights, means
+and comparisons. The three numbers are
+\[
+   L=\int\log(D^*/s^2)\dd(s),\qquad
+   T=\int(D^*)^{-1}\dd(s),\qquad N=\int(D^*)^{-2}\dd(s),
+\]
+where $d\nu(s)=2\,ds/\pi$. At prices of interest suppose
+$|T-t|\le r$. For an input change $\mu+f$ centered as in
+\cite[Eq.~(5)]{M}, with bounds $q,e,h$ on $|\mu|$, the
+weighted norm and weighted supremum of $f$, put
+\[
+ \delta=r+\frac{e^2}{(1-h)b},\qquad v=2\delta/N,\qquad
+                 v<b-q,\qquad h+v/b\le\sqrt 2-1,\quad 0\le h<1.
+\]
+Assume nonnegative changed inputs. We can use sums of the
+respective bounds for two simultaneous changes at one mark.
+
+\begin{lemma}\label{lem:leaf}
+The maximizing leaf in the changed comparison is positive
+and belongs to $[b-\mu-v,b-\mu+v]$. The additional energy
+less the price of the leaf at this maximum lies in
+\[
+   L-tb+t\mu+
+       \int\log(1+f/D^*)\dd +[0,\delta v].
+\]
+\end{lemma}
+\begin{proof}
+At $b-\mu$ the integral of the linear term in the reciprocal
+expansion is zero. Its remainder is between zero and
+$e^2/((1-h)b)$. Hence the derivative there has modulus
+at most $\delta$. Throughout the interval the negative second
+derivative is at least $N/2$, so there is a stationary point
+and moving to it gains at most $\delta v$.
+\end{proof}
+
+\begin{theorem}\label{th:fixed}
+Apply the single-link test of \cite[Theorem 2.1 and
+Corollary 2.2]{M} with fixed comparison leaves $b_i$
+at the two ends and no optimality requirement on them.
+The solution and output bounds hold unchanged. For the
+value test take exact charges $\alpha_j=C(A_j,B_j)-t-\beta_j$
+of \cite[Section 2]{L}, with $j$ the label at the second
+end and $i$ at the first. For masses $a_1,a_2$ let
+\[
+ F=a_1(L_i-tb_i-\beta_i)+a_2(t+\beta_j)-\KK(p)
+\]
+use the unperturbed trial. Then the middle expression
+of \cite[Eq.~(3)]{L}, multiplied by $a_2$, lies between
+\begin{align*}
+       F-P-2a_2r_j^2/N_j-(1+\theta)g^2/(2\kappa),
+       \qquad
+       F+P+\sum_{m=1}^2 a_m\delta_m v_m ,
+\end{align*}
+where the subscripts $m$ now index the two ends and
+\[
+ P=E+\sum_m a_m e_m\|D_m-D_m^*\|_m/k_m .
+\]
+Use the displayed hypotheses for $\delta,v$ at both ends.
+\end{theorem}
+\begin{proof}
+All gradient, Hessian and output arguments in \cite{M}
+use the comparison leaf only through the weights and mean,
+the identity $D^*=s^2+b+A+B$, and bounds on the constants
+in the input changes. In the value calculation, use
+Lemma~\ref{lem:leaf} at each end. At the second mark we
+also subtract the unchanged $C(A_j,B_j)$ through its charge.
+Its error relative to $L_j-tb_j$ lies in $[0,2r_j^2/N_j]$
+by the lemma with zero change. The other terms are exactly
+the determinant comparison and the gain from optimizing
+the free masses in \cite[Section 4]{M}.
+\end{proof}
+
+\section{The finite calculation}
+We document \texttt{linkgrid.hpp}, which uses the enclosures
+of \cite{S}. The calculation takes the first mass one and
+the second $a\in[1/10,1]$. Each end has a leaf ratio
+$c\in[1/20,1/2]$ and a neighboring open path mass at most
+twice its mark mass. Every free mass is positive and at most
+four. The spacing $d$ is odd and at least three. At each
+label use $1/10\le b<1/2$ and a finite sum for each of $A,B$:
+\[
+     U=\sum_j w_j F_j,\qquad F_j=s^2/(s^2+\mu_j^2),\qquad
+                w_j,\mu_j>0,\quad \sum_j w_j\le2 .
+\]
+Write $Q_U=\sum_j w_j F_j^2$, $P_U=\sum_j w_j F_j^3$.
+The class \texttt{Label} computes $L,T,N$ above. Integration
+by parts replaces the logarithm in $L$ by
+$2(b+Q_A+Q_B)/D^*$. There are no boundary terms by boundedness
+of the inputs. On the sector $|\arg s|\le4/3$ we use
+$C=4.3$, $|F_j(s)|\le C F_j(|s|)$ and
+$|D^*(s)|\ge D^*(|s|)/C$ by \cite[Section 3]{S}.
+The integrands for $L,T,N$ are therefore bounded by
+$10^4,50,2000$, respectively, times $\min(1,|s|^{-2})$.
+
+The class \texttt{Trial} computes the additional energy,
+its relative free gradients and its negative Hessian,
+including one more direction that scales the second mark
+and its entire exterior, keeping the free masses fixed.
+Use the formulas of \cite[Section 4]{V}. The global frequency
+is $u$, so at either end $s=u/a_i$ with $a_i=1,a$.
+The relative mark gradient integrand can also be written
+\[
+                  \frac{c+2Q_U+V}{D},\qquad
+                  D=s^2+c+U+V ,
+\]
+with $U$ the corresponding input and $V$ the outgoing
+response. Both mark gradients enter the energy by summing
+all gradients. Only the second is needed in the Hessian.
+
+To give explicit sector bounds for these formulas let
+$H$ be the full symmetric mass-weighted adjacency matrix
+including the finite exterior trees. Write $G=(I+\mathrm
+i H/u)^{-1}$. At each free site $j$ its energy gradient
+integrand is $1-G_{jj}$. Spectral symmetry in each color
+bounds the modulus by
+\[
+        C\min(1,(H^2)_{jj}/|u|^2),\qquad (H^2)_{jj}\le48 .
+\]
+The diagonal negative Hessian integrand is its square.
+For different sites the negative Hessian entry is $G_{jl}^2$,
+by differentiating before eliminating sites as in \cite{V}.
+In the additional column sum over $l$ in the group being
+scaled. All off-diagonal integrands in a free row are thus
+bounded in modulus by
+\[
+       C^2\min(1,48/|u|^2).
+\]
+Indeed the squared row norms of $G$ and $I-G$ are bounded
+respectively by $C^2$ and $C^2(H^2)_{jj}/|u|^2$, by
+averaging the two signs of each eigenvalue as in
+\cite[Section 3]{S}. In particular we may use constants
+250 and 1200 for free gradients and Hessian rows times
+$\min(1,|u|^{-2})$.
+
+The remaining mark integrands use only $c,U,V,Q_U,P_U$
+and $D$. Both $U,V$ have spectral mass at most two,
+and $|s|\ge|u|$. Hence 500 suffices for either mark
+gradient and $2\cdot10^5$ for the remaining diagonal
+of the negative Hessian. For the latter use
+$(c+2Q_U+V)^2/D^2-(8P_U-6Q_U)/D$ and the sector bounds
+above. These are the constants used with
+\cite[Corollary 2.1]{S}.
+
+\section{Recurrences and transmission}
+The two cavity arrays are the inverse diagonals obtained by
+running from the two ends toward the interior, using
+$Z_j=1/(T_{jj}+Z_{j-1})$ from the left and the reflected
+rule from the right, initialized by zero before either end.
+Here $T$ is the tridiagonal matrix of \cite[Section 1]{M}.
+The inverse entry from $j$ to $l>j$ is the full inverse
+diagonal at $j$ times the product of the right cavity values
+at $j+1,\ldots,l$ times $(-\mathrm i)^{l-j}$. This follows
+by eliminating to the right of $j$. It gives the signed
+Hessian and also the output derivatives of \cite[Section 4]{V}
+using the path with the receiving end removed.
+Open-path output partials alternate starting positive.
+The opposite leaf partial is negative since $d$ is odd.
+The code stores the individual absolute partials, together
+with the signed derivative for the opposite group and the
+sum of absolute partials in that group.
+
+For the supremum $\tau$ of \cite{M} the product of cavity
+values in a path with one end deleted gives the reciprocal
+of its determinant. To pass from $u$ to $zu$, $1\le z\le
+2^{1/7}<1.105$, split off the contribution
+$(c+U(s))/s$ from the surviving mark diagonal in this
+minor. Taken alone this is a term in the determinant by
+the perfect matching of the remaining even path. Its ratio
+to the determinant is $\alpha\in[0,1]$. Every other term
+in the positive matching expansion grows by at least $z$
+since $U$ is increasing and any other term using that
+contribution has at least two more diagonal factors. Thus
+the minor grows by a factor at least
+\[
+       \alpha/z+(1-\alpha)z\ \ge\
+                    1+0.105\min(0,1-2\alpha).
+\]
+Taking the product for the two minors bounds the inverse
+product throughout every grid cell. For $u<2^{-72}$ the
+inverse product is at most $4000u^2$ by the two leaf terms,
+and for $u>2^{72}$ at most $(4/u)^{2d}$ by the all-diagonal
+terms. Both are below $2^{-125}$.
+
+\begin{thebibliography}{T}
+\bibitem{M} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/matched.pdf}{Certifying the response of a path to two unknown boundary functions}.
+\bibitem{L} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/links.pdf}{A local criterion for exact Schur norms using one spacing at a time}.
+\bibitem{S} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/stencil.pdf}{One frequency grid for integrals and uniform bounds}.
+\bibitem{V} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/vary.pdf}{Changing all the masses at once in a Schur response test}.
+\end{thebibliography}
+\end{document}

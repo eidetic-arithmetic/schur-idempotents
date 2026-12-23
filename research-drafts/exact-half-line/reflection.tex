@@ -1,0 +1,351 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\meas}{\,d\nu}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\one}{\mathbf1}
+\title[Schur norms on trees and sharp spacing]{A local variational formula for Schur norms on trees\\
+and a sharp spacing theorem for pendant vertices}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+For a bipartite tree we express the logarithm of its Schur multiplier
+norm as a supremum of sums of local vertex contributions. The variables
+are edge occupation probabilities indexed by a positive real parameter.
+Reflection gives a gluing bound in which arbitrary sequences of finite
+patterns are controlled by their periodic reflections. On a double
+ray with pendant vertices spaced at least $q$ edges apart, for odd
+$q$, the largest norm is attained by spacing exactly $q$. We
+characterize all maximizers. These maxima decrease strictly to the
+first point of the perfect kernel.
+\end{abstract}
+\maketitle
+
+\section{The sharp spacing problem}
+For a bipartite graph $G$ let $s(G)$ be the norm of Schur multiplication
+by its zero--one mask on operators between complex $\ell^2$ spaces.
+Let $P(S)$ be a double ray indexed by $\Z$ with one additional leaf
+attached at each vertex in $S\subseteq\Z$. We use both bipartition
+classes for attachments. Write
+\[
+ c=s(P(\varnothing))=4/\pi,\quad
+ \sigma=s(P(\{0\}))>c,\quad T_q=s(P(q\Z)).
+\]
+The inequality $\sigma>c$ is in \cite[\S8]{EG} and $\sigma$ is the
+first point of the perfect kernel by \cite{P}.
+
+\begin{theorem}\label{th:spacing}
+Let $q\ge1$ be odd. If distinct elements of $S$ are at least $q$
+apart, then
+\[
+ s(P(S))\le T_q.
+\]
+Equality holds precisely when $S$ contains arbitrarily long arithmetic
+progressions of common difference $q$. In particular
+\[
+ T_1>T_3>T_5>\cdots>\sigma,\qquad T_{2j+1}-\sigma=O(e^{-\delta j})
+\]
+for some $\delta>0$. Each $T_q$ is a limit from below of strictly
+increasing finite-tree norms.
+\end{theorem}
+
+The proof applies to arbitrary finite trees attached at spine
+vertices. We first derive a local formula converting a trace-norm
+optimization to one with a single function on each edge. The
+variational identity for matchings at each fixed parameter is the
+usual tree entropy identity. The local formula for the Schur norm
+uses a subsequent optimization over vertex weights.
+
+\section{A local test on any tree}\label{sec:local}
+Use $d\nu(t)=2\,dt/\pi$ on $(0,\infty)$. On a tree $G$ choose
+measurable functions $m_e(t)\in[0,1]$ on edges, nonzero on just
+finitely many edges and supported in a common compact subinterval
+of $(0,\infty)$. Require
+\[
+ z_v(t)=\sum_{e\ni v}m_e(t)\le1,\qquad
+ h_v=\int z_v\meas,\qquad H=\sum_v h_v>0.
+\]
+Use $0\log0=0$ and natural logarithms. For $T>0$ put
+\begin{align*}
+ B(m)&=\int\big[-m\log m+(1-m)\log(1-m)-2m\log t\big]\meas,\\
+ \cL_T(v)&=h_v\log(h_v/T)-h_v
+       -\int(1-z_v)\log(1-z_v)\meas
+       +\frac12\sum_{e\ni v}B(m_e).
+\end{align*}
+
+\begin{theorem}\label{th:local}
+For a tree with at least one edge,
+\[
+ \log s(G)=\sup_m \frac1H\sum_v\cL_1(v).
+\]
+Equivalently $s(G)\le T$ if and only if every such assignment
+satisfies $\sum_v\cL_T(v)\le0$. Moreover the probability
+$p_v=h_v/H$ satisfies
+\begin{equation}\label{eq:optimizer}
+ \big\|D_{\sqrt p} A D_{\sqrt p}\big\|_1
+ \ \ge\ \exp\left(\frac1H\sum_v\cL_1(v)\right)
+\end{equation}
+for symmetric adjacency $A$ and trace norm $\|\cdot\|_1$.
+\end{theorem}
+
+\begin{proof}
+It suffices to work on finite forests by finite restrictions, extending
+functions by zero. Write $D$ for diagonal multiplication. For arbitrary
+nonnegative vertex weights $p$ put $A_p=D_{\sqrt p}AD_{\sqrt p}$
+and $E(p)=\|A_p\|_1$. Then
+\[
+ s(G)=\sup_{\sum p_v=1} E(p).
+\]
+Indeed trace duality on the rectangular mask gives its weighted
+trace norm maximized over a probability on each side, by testing a
+masked contraction on two unit vectors and absorbing phases. Giving
+the two sides total mass $u,1-u$ in the symmetric formula multiplies
+this rectangular value by $2\sqrt{u(1-u)}$.
+
+Since the graph is a forest, a determinant expansion has only fixed
+points and transpositions. Thus
+\[
+ Z_p(t)=\det(I+iA_p/t)=
+ \sum_{\text{matchings }M}\prod_{vw\in M}\frac{p_vp_w}{t^2}.
+\]
+On the other hand eigenvalues come in opposite pairs. Integrating
+$\log(1+\lambda^2/t^2)$ in $dt$ gives $\pi|\lambda|$, hence
+$E(p)=\int\log Z_p(t)\meas$.
+
+At fixed $t$ and positive $p$, the log of the matching sum is the
+maximum over edge marginals $m_e$ with sums $z_v\le1$ of
+\begin{align}
+ &\sum_{vw\in E(G)}m_{vw}\log(p_vp_w/t^2)
+ -\sum_v(1-z_v)\log(1-z_v) \notag\\
+ &\hspace{28mm}+\sum_e[-m_e\log m_e+(1-m_e)\log(1-m_e)] .
+ \label{eq:matching}
+\end{align}
+Here are details. For a distribution on matchings, record at each
+vertex the chosen incident edge or the empty choice. The entropy
+of the joint record is at most the sum of the vertex entropies
+minus the sum of the binary edge entropies. Root the tree and use
+the chain rule, conditioning each nonroot choice only on whether
+the edge to its parent was chosen. This bound is attained for any
+specified feasible marginals by sampling from the root down with
+exactly these conditional distributions. Zero-probability cases
+can be dropped. Substitution gives the entropy terms displayed
+above. Maximizing expected log weight plus entropy gives the log
+of the sum of weights, by the nonnegativity of relative entropy.
+
+Integrate \eqref{eq:matching}. The pointwise maximizing marginals
+are measurable since they are obtained from the matching weights.
+Truncating them to compact intervals and setting them zero elsewhere
+gives the whole integral in the limit, because $\log Z_p\ge0$.
+Subtract $T\sum_v p_v$ and optimize over unrestricted positive $p$.
+For fixed $m$, the $p_v$ terms are
+\[
+ h_v\log p_v-Tp_v,
+\]
+maximized at $p_v=h_v/T$, using a limit at zero. Thus the supremum
+of $E(p)-T\sum p_v$ is the supremum of $\sum_v\cL_T(v)$, allowing
+also the all-zero assignment. Homogeneity of $E$ gives the stated
+test, and $\cL_T(v)=\cL_1(v)-h_v\log T$ gives the log formula.
+For \eqref{eq:optimizer} take $T=\exp(\sum\cL_1/H)$ and use the
+specified weights $h_v/T$ before normalizing. The same inequality
+holds at zero weights by continuity.
+\end{proof}
+
+\section{Reflection at edges}\label{sec:reflect}
+A piece consists of a finite consecutive set of spine vertices
+together with a finite rooted tree at each vertex, identifying the
+root with that vertex. Its two boundary edges to the rest of the
+spine are called ports. Write $\bar W$ for a piece $W$ in reverse
+order, and put
+\[
+ t(W)=s(\cdots W\bar W W\bar W\cdots),
+\]
+joining successive pieces by edges between their adjacent endpoints.
+In using $\cL_T$ on $W$, allow arbitrary feasible functions on both
+ports, including their contributions at the endpoints inside $W$.
+
+\begin{theorem}\label{th:reflection}
+For any assignment on a piece $W$, including its two ports,
+\begin{equation}\label{eq:tile}
+ \sum_{v\in W}\cL_T(v)\le
+       \log(t(W)/T)\sum_{v\in W}h_v.
+\end{equation}
+The coefficient is best possible. Hence any double ray decorated
+by an arbitrary concatenation of pieces $W_i$ has norm at most
+$\sup_i t(W_i)$. The same bound holds for a restriction of such
+a concatenation.
+\end{theorem}
+\begin{proof}
+It suffices to take $T=t(W)$. If the left side were positive, copy
+the assignment by reflection on successive pieces. Adjacent copies
+agree on the shared edge. Keep a long finite string of copies, with
+its two exterior port functions set to zero. The change at the two
+ends is bounded independently of the number of copies. The resulting
+positive total contradicts Theorem~\ref{th:local} on the reflected
+periodic tree. Summing over pieces proves the gluing assertion.
+A smaller coefficient would also bound the reflected periodic tree
+by summing, contradicting its defining norm.
+\end{proof}
+
+For example every bare vertex satisfies
+$\cL_T(v)\le-h_v\log(T/c)$ when $T>c$, by taking the one-vertex
+piece. More generally for any partition into pieces one can choose
+a sequence of probabilities $p$ approaching the Schur norm in
+\eqref{eq:optimizer} such that
+\[
+ \log s(G)\le\liminf\sum_i p(W_i)\log t(W_i).
+\]
+Indeed take assignments approaching the supremum in
+Theorem~\ref{th:local} and sum \eqref{eq:tile}. Thus if some pieces
+cost strictly less than a common sharp upper bound, the optimizing
+mass must avoid them in the limit.
+
+\section{The spacing theorem}\label{sec:proof}
+\begin{lemma}\label{lem:period}
+Suppose a finite decorated spine segment repeats periodically.
+Choose one period as cell, let $A(\theta)$ be its symmetric adjacency
+matrix with the edge from the last vertex to the first of the next
+cell entered with phase $e^{i\theta}$ and the reverse edge with
+phase $e^{-i\theta}$, adding entries if necessary. Then its infinite
+periodic tree has norm
+\[
+ \max_{\substack{p\ge0\\\sum p_v=1}}
+ \frac1{2\pi}\int_0^{2\pi}
+  \|D_{\sqrt p} A(\theta) D_{\sqrt p}\|_1\,d\theta .
+\]
+\end{lemma}
+\begin{proof}
+Close $N$ cells into a cycle with $N$ even and large. The energy
+$E(p)$ is concave in the vertex weights. For positive weights this
+follows from
+\[
+ E(p)=\inf_{Z>0}\tfrac12\Tr D_p(Z+AZ^{-1}A)
+\]
+by substituting $B=D_{\sqrt p}ZD_{\sqrt p}$ and minimizing
+$\Tr(B+|A_p|B^{-1}|A_p|)/2$ at $B=|A_p|$ in the limiting sense,
+or by expanding a square. Use continuity on the boundary.
+Average a maximizer over translations by a cell. The new maximizer
+has weights $p/N$ repeated in each cell for a single probability
+$p$. Fourier transformation in the cell index gives the Riemann
+sum for the displayed integral, uniformly in $p$ by joint continuity.
+Each finite restriction of the infinite graph fits into all
+sufficiently long cycles, giving one inequality. For the other,
+open the cycle by cutting the edge across one cell boundary.
+With these same weights the trace norm changes by at most $2/N$,
+and the resulting path of cells lies in the infinite graph.
+\end{proof}
+
+In particular all our combs have norm strictly below $\sqrt2$.
+For the one-site period with a leaf at each vertex, let $u$ be
+the weight at the spine vertex. The $2$ by $2$ matrix gives
+\[
+ T_1=\max_{0\le u\le1}\frac1{2\pi}\int_0^{2\pi}
+ 2\sqrt{u(1-u)+u^2\cos^2\theta}\,d\theta <\sqrt2.
+\]
+Indeed the integrand average is at most $\sqrt{2-2(1-u)^2}$
+by Jensen's inequality, and at $u=1$ the average equals $c$.
+Compactness gives the strict inequality.
+
+\begin{proof}[Proof of Theorem~\ref{th:spacing}]
+Write $q=2j+1$. Use the piece of $q$ spine vertices with the
+single attachment at its middle vertex. Its periodic reflection
+is precisely $P(q\Z)$. Put this piece around each site of $S$,
+which is possible since the pieces are disjoint. Fill any remaining
+sites by bare one-vertex pieces. Theorem~\ref{th:reflection}
+gives the upper bound. If the required progressions occur, every
+finite restriction of $P(q\Z)$ embeds in $P(S)$ after translation
+and possibly ignoring extra leaves, so equality follows.
+
+Conversely suppose that the lengths of the progressions are bounded
+by $m$. Let $B$ be the set of remaining bare pieces. Removing $B$
+leaves components of at most $m(q+1)$ vertices, each a restriction
+of $P(q\Z)$. Every such component has norm strictly below $T_q$.
+Indeed in a connected graph of positive norm below $\sqrt2$ any
+finite restriction of equal norm must dominate the graph
+\cite[Corollary 2.2]{E}, impossible here. The finitely many types give
+a common strict bound $t<T_q$. If equality held for $P(S)$, the
+probabilities of Section~\ref{sec:reflect} would have $p(B)\to0$
+because $c<T_q$. But
+\[
+ E(p)\le t+2\|A\|\sqrt{p(B)}\le t+6\sqrt{p(B)}
+\]
+by splitting off the coordinates in $B$ in both diagonal factors
+and using Hilbert--Schmidt Cauchy--Schwarz. This contradiction
+proves the characterization. Applying it to $(q+2)\Z$ gives strict
+decrease. The same finite domination argument and exhaustion
+give approximation strictly from below. In particular $T_q>\sigma$
+by the characterization with $S=\{0\}$.
+
+For the exponential estimate choose $r>1$ with
+$c'=c(r+r^{-1})/2<\sigma$ and $K>0$ with $1+K^{-2}\le c'/c$.
+For $j\ge1$ put $b=\sqrt{1+K^2 r^{2-2j}}$. We show $T_q\le b\sigma$,
+using the path overlap of \cite[Lemma 2.1]{T}.
+On each centered piece take a factorization of the mask scaled
+by $b$, with the pendant entry attenuated to one. Its cost in
+squared lengths is at most $b\sigma$. A tree allows independent
+attenuations of edges in $[-1,1]$ by averaging vertex signs,
+propagating independent edge signs of the prescribed means from
+a root. Use orthogonal spaces for different pieces.
+
+At distance $i=1,\ldots,j$ from the center multiply these vectors
+by $\cos\theta_i$, where $\tan\theta_i=K r^{i-j}$. Keep the center
+and pendant unchanged. The first spine edges are correct since
+$b\cos\theta_1=1$. On each intervening path excluding the two centers
+add vectors weighted by $\sin\theta_i$ at distance $i$ from the nearer
+center. The needed entries before weighting, within one piece, are
+\[
+ \frac{1-b\cos\theta_i\cos\theta_{i+1}}{\sin\theta_i\sin\theta_{i+1}}
+ \ \in[0,c'/c].
+\]
+This follows from $\sqrt{(1+x^2)(1+y^2)}\le1+(x^2+y^2)/2$
+for consecutive tangents $x,y=rx$, and $b\cos\theta_i\le1$.
+Across the middle edge of the intervening path we need
+$1/\sin^2\theta_j=1+K^{-2}$. This is at most $c'/c$ by the choice of $K$. All these paths have factorization cost at
+most $c'$ before weighting by sign averaging, since their unweighted
+norm is at most $c$. The orthogonal sum has every squared length
+at most $b\sigma$, as claimed.
+\end{proof}
+
+\begin{cor}\label{cor:values}
+The sharp maxima $T_{2j+1}$ are uniformly computable real numbers.
+\end{cor}
+\begin{proof}
+In Lemma~\ref{lem:period}, changing a phase by $\Delta\theta$
+changes the trace norm by at most $2|\Delta\theta|$ uniformly in
+the probabilities. Riemann sums over roots of unity therefore give
+effective errors. Each finite maximum is computable by real
+quantifier elimination, using the square roots of probabilities
+and the positive square root of the square of the Hermitian matrix.
+\end{proof}
+
+\section{Further implications}
+The two exterior profiles in \eqref{eq:tile} may differ. This is
+why one can concatenate pieces without matching their preferred
+boundary conditions. The result also gives the sharp supremum for
+any allowed list of pieces closed under reversal, by using one piece
+and its mirror periodically. For even minimum spacing a symmetric
+one-leaf piece would have its center between sites. The sharp upper
+bound in that case, and interval formation near $\sigma$ for
+nonperiodic choices of spacings, remain open here.
+
+\begin{thebibliography}{EG}
+\bibitem{EG} N. Etz and J. Gray, \emph{Row degree and the set of norms
+of idempotent Schur multipliers}, version 1.0,
+\href{https://doi.org/10.5281/zenodo.25303561}{doi:10.5281/zenodo.25303561}.
+\bibitem{E} \emph{Two more edges and the second accumulation point
+of Schur idempotent norms},
+\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/accumulation.pdf}{research note in this directory}.
+\bibitem{P} \emph{The first perfect point of the Schur idempotent norm
+spectrum},
+\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/comb.pdf}{research note in this directory}.
+\bibitem{T} \emph{The tripod threshold for Schur idempotent norms},
+\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/tripod.pdf}{research note in this directory}.
+\end{thebibliography}
+\end{document}

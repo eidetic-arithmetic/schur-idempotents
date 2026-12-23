@@ -1,0 +1,370 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.88in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\dd}{\,d\nu}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title[An effective long link]{Joining actual one-leaf optimizers\\
+with an effective error on every long link}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+We give an explicit two-sided estimate for the gain in
+joining two one-leaf optimizers, holding their outer arms
+and mark masses fixed. The length cutoff is finite and
+independent of the phase. A bound in the metric of the
+negative Hessian controls optimization of all the masses
+between the marks and at both leaves.
+\end{abstract}
+\maketitle
+
+\section{The estimate}
+Use the one-leaf profile $p$, amplitude $A$, decay $r$ and
+even indices $n_i$ of \cite[Section 1]{W}. Thus two marks
+at distance $n_1+n_2+1$ have masses
+$a_i=\lambda r^{-n_i-x_i}/A$, where $\lambda>0$ and
+$x_1=x=-x_2$, $|x|\le1$. Keep both infinite outside arms
+at masses $a_i p_j$, $j\ge1$. The trial $P$ is exactly
+\cite[Eq.~(2)]{W}, with leaf masses $a_i p_*$. In particular
+at either end it retains the one-leaf masses through
+distance $h_i=n_i-100$ into the gap. The rest is the
+$200$-site interior of \cite{M} in units of $\lambda$.
+
+Let $\Phi$ be the trace energy less $\sigma$ times total
+mass, with $\sigma$ the norm of the double ray with one
+leaf. Each separate whole one-leaf profile has $\Phi=0$.
+The free coordinates on the joined tree are the two leaves
+and all the open spine sites between the marks. On relative
+variations of these coordinates take squared norm equal
+to the negative second derivative of energy at $P$, as
+in \cite{W}. Write $\|\cdot\|_*$ for the dual norm.
+
+\begin{theorem}\label{th:link}
+For every pair of even $n_i\ge188$ and every $|x|\le1$,
+\begin{align*}
+ \left|\Phi(P)/\lambda-.15925\right|&<.0000046,\\
+ \|d\Phi(P)\|_* &<.0058\sqrt\lambda .
+\end{align*}
+Here $d\Phi(P)$ acts on the relative variations.
+The total mass of $P$ differs from that of the two
+separate optimizers by at most $1000\lambda$.
+\end{theorem}
+
+\begin{cor}\label{cor:opt}
+With the two mark masses and their outside arms fixed, the
+supremum over all nonnegative free masses satisfies
+\[
+       .159245\lambda<\sup\Phi<.159273\lambda .
+\]
+The maximum is attained at positive masses, within $4\%$
+of the trial at every free site.
+\end{cor}
+\begin{proof}
+For a variation of norm $s$ the gain over the trial
+is at most
+\[
+       .0058\sqrt\lambda\,s-\frac{s^2}{2(1+\sqrt{33/\lambda}\,s)}
+\]
+by \cite[Theorem 1.1]{P} and \cite[Corollary 1.2]{W}.
+In fact the stronger radial derivative estimate of
+\cite[Lemma 3.3]{B} is negative at $s=.0063\sqrt\lambda$,
+since with $\theta=.0063\sqrt{33}$ we have
+$.0063(1+\theta/2)/(1+\theta)^2>.0058$.
+All masses on this ball are positive. Concavity gives
+an interior global maximum, with gain at most
+$(1+\theta)(.0058)^2\lambda/2$. Apply the theorem.
+\end{proof}
+
+\section{Two exterior histories}\label{sec:history}
+Fix one of the marks and suppress its subscript. For this
+section use mark units. Compare the message $L$ towards
+the middle at the last retained site $h$ with the message
+$\widehat L$ there on the growing pure path
+$\widehat p_j=A r^j d_j$ for all integer $j$.
+Put $H=88$, $e=r^H$, $\omega=d_0$, $b=\widehat p_h$
+and write the frequency as $u=bs$. We use
+\begin{equation}\label{eq:errors}
+ \left|p_j/\widehat p_j-1\right|
+  \le10^{-35}+\begin{cases}
+          .04 r^{2j}&j\text{ odd},\\
+          .0068r^j&j\text{ even}
+                \end{cases}
+                  \qquad (j\ge1).
+\end{equation}
+These bounds follow by the same argument as
+\cite[Eq.~(1)]{W} with the sharpened reference checks
+in \texttt{wire.py}.
+
+Measure distance $k$ backwards from $h$. Put
+$y_k=b/p_{h-k}$ and $\widehat y_k=b/\widehat p_{h-k}$.
+For the odd site at $k$ let $T_k=1/(sM_{h-k})$ where
+$M$ is the message toward the middle. If $h=H$ interpret
+the value at $k=H+1$ as $b/(p_*+U(u))$, with $U$ equal
+to $u$ times the bare outside message into the mark.
+Use hats for the pure history. Then
+\[
+ T_k=y_k+\frac{T_{k+2}}{1+s^2T_{k+2}y_{k+1}},\qquad
+ L=\frac{sT_1}{1+s^2T_1y_0}.
+\]
+
+\begin{lemma}\label{lem:init}
+At $k=H+1$, $T_k/e\in[.85,8]$ and
+$\widehat T_k/e\in[.85,4.4]$. Their difference has modulus
+at most $7.2e$, or $2.1e$ for $s\le16$.
+At every positive frequency
+\[
+       |\log(L/\widehat L)|\le
+       |L-\widehat L|/\sqrt{L\widehat L}<.000018 .
+\]
+\end{lemma}
+\begin{proof}
+Use the lower bound $.12$ on the normalized odd message
+in \cite[Section 4]{W}, and $1-r^2$ for the pure history.
+Use also $0\le U\le p_1$ at the mark. This gives both
+intervals and the first difference bound.
+
+For the improvement write $j=h-H-1$. Work temporarily
+with reciprocals $1/(uM)$ at odd indices from $-1$
+through $j$. At frequency zero the pure reciprocal
+limit at odd index $\ell$ is
+$S_\ell=r^{-\ell}/(A(1-r^2))$, the sum of the inverse
+masses at odd indices through $\ell$. To bound $U$ when
+$s\le16$, take the last index with $p_i\ge u$.
+There the bare inward message and its reciprocal are at
+most two, as $u/p_i\in[.85,1]$ and the next message is
+at most one. Their maximum increases by at most $u/p_l$
+at each subsequent step to index $l<i$. Since successive
+ratios outward are below $.91$, $U\le13u$.
+Thus $|1/(p_*+U)-S_{-1}|\le1.8$.
+
+Ignoring the denominators of the two-step recursions
+would add the reciprocals of all odd masses from $1$
+to $j$. Their differences sum in absolute value to
+at most $.19+10^{-32}r^{-j}$ by \eqref{eq:errors}.
+The denominator losses, including on the pure arm
+all the way from $-\infty$, total at most
+$500u^2r^{-3j}$. Indeed a reciprocal at index $\ell$
+is at most $10r^{-\ell}$ and the mass at $\ell+1$
+is at least $.95 r^{\ell+1}$. The loss passing from
+$\ell$ to $\ell+2$ is at most $120u^2r^{-3\ell}$.
+Sum for both histories. Multiplication by
+$b/e=A\omega r^{j+1}$, using $u\le16b$, gives the
+claimed $2.1$ bound after division by $e$.
+
+In general, writing $a=T_{k+2}$, $c=\widehat T_{k+2}$
+and $v=1+s^2a y_{k+1}$, $w=1+s^2c\widehat y_{k+1}$,
+\begin{equation}\label{eq:delta}
+ |T_k-\widehat T_k|
+ \le |y_k-\widehat y_k|+
+ \frac{|a-c|+s^2ac|y_{k+1}-\widehat y_{k+1}|}{vw}.
+\end{equation}
+The multiplier $s^2ac/(vw)$ is at most
+$\sqrt{ac/(y_{k+1}\widehat y_{k+1})}/4<3$
+by the odd message bounds and the adjacent mass ratios,
+also at the initial step. For $0\le k<H$,
+$|y_k-\widehat y_k|\le .043 e r^{H-k}$ on odd $k$ and
+$.007e$ on even $k$ by \eqref{eq:errors}. At $H$ use
+$.03 e$, allowing the mark. Thus the difference at
+$k=1$ is bounded by
+\[
+           e(7.2+.043r/(1-r^2)+3(43\cdot.007+.03))<8.5 e.
+\]
+For the last step use $a=T_1,c=\widehat T_1$ and
+$v,w$ with index zero in place of $k+1$. One has
+\begin{equation}\label{eq:last}
+ \frac{|L-\widehat L|}{\sqrt{L\widehat L}}\le
+ \frac{|a-c|+s^2ac|y_0-\widehat y_0|}{\sqrt{acvw}} .
+\end{equation}
+Here $a,c\ge.85$ and $\sqrt{vw}\ge s^2\sqrt{ac y_0\widehat y_0}$.
+For $s\ge16$ this gives a bound of
+$8.5e/(.85^2\cdot .99\cdot16^2)+.007e/.99<.000018$.
+For $s\le16$ use \texttt{History::compare} in
+\texttt{tension.cpp}, with arithmetic as in Section 4.
+Start with the two intervals and difference bound of
+this lemma at $k=H+1$. Propagate them by the recursion
+for $T$ and \eqref{eq:delta}, using \eqref{eq:errors}
+with $j\ge H-k$ and also allowing the mark at $k=H$.
+Evaluate \eqref{eq:last} on $[0,2^{-12}]$ and on $64$
+equal subintervals in each octave up to $16$. The
+upper bounds are below $.0000179$. The denominator
+in \eqref{eq:last} stays positive at zero.
+\end{proof}
+
+\section{Gain and retained arms}\label{sec:gain}
+Use units $\lambda=1$ in the rest of the proof. In these
+units the last pure mass on either retained arm is
+$B=r^{-100-x_i}\omega<160000$. First change the bare tail
+beyond $h$ on the isolated one-leaf profile to the pure
+tail. This changes each of its masses by a log increment
+of modulus at most $\delta=.0069r^{89}<2\cdot10^{-7}$.
+The absolute score change is less than $10^{-7}$. Indeed
+the original maximizer has zero score, and for relative
+square roots $f$ the trace norm tested by the original
+sign gives loss at most
+\[
+        \sum_{vw}\sqrt{P_v P_w}\,(f_v-f_w)^2
+\]
+as in \cite[Lemma 1.1]{D}, using the original masses.
+Each difference is at most $1.01\delta$ and the sum
+of the edge weights involved is below $1.6\cdot10^6$
+by geometric summation.
+
+Now make the join of \cite{M} with the actual exterior
+messages. The pure deleted tails are exactly the ones
+just inserted. Use Corollary 1.2 there with log increments
+at most $.000018$ by Lemma~\ref{lem:init}. The geometric
+mean of the reciprocal mass sums in that corollary is
+at least $1/6$ by the two sites at the middle edge.
+Thus the difference of the total gain from $.15925$
+is bounded above by
+\[
+  2\cdot10^{-7}+8\cdot10^{-8}+|.159249653-.15925|
+  +.218(\exp(.000018)-1)+6(.000018)^2/(3\pi)<.0000046 .
+\]
+The total mass change is below $1000$. Indeed the two
+initial changes cost less than one unit of mass together.
+At the join there are $200$ displacements of size below
+$4.4$ and two deleted inner pure tails of mass below $11$
+each.
+
+Consider now the gradient on the retained sites, including
+the leaf. At each cut the integral of the absolute occupation
+change from the original single arm is at most
+\[
+       .109 e^{.0004}+\frac{6\cdot .0004}{3\pi}
+               +.64\cdot 160000\cdot1.01\,\delta<.130.
+\]
+Here the first two terms use the same corollary. For the
+last term, changing the deleted tail to pure changes its
+message by at most $\delta$ in log by \cite[Eq.~(4)]{T}.
+The derivative of the occupation is bounded by
+$\min(1/4,pq/u^2)$ for incident masses $p,q$, of integral
+$2\sqrt{pq}/\pi$. Each incident mass throughout the change
+is at most $1.01 B$.
+
+As the original log derivatives of the score are zero,
+the sum of absolute log derivatives on the retained sites
+of this end is at most $.130$. Indeed at each frequency
+differentiate the log ratio of the two joining factors
+and use the absolute sum one in \cite[Eq.~(4)]{T}.
+For a free relative variation $f$ let $N_i(f)$ be the
+square root of the energy on side $i$ in the lower
+bound of \cite[Theorem 1.1]{W}, using all cuts of that
+side except the central cut. Thus $N_1^2+N_2^2\le\|f\|^2$.
+Every retained free coordinate is bounded by $.0247 N_i$,
+using the outward path in \cite[Corollary 1.2]{W} and
+\[
+           10r^{101}/(1-r)<.0247^2,\qquad
+                          5/(a_i p_*)<.0247^2 .
+\]
+Hence this part of the gradient costs at most
+$.130\cdot .0247 N_i$ at each end.
+
+\section{The change of interior equations}\label{sec:inside}
+Begin with the pure histories at either end of the trial.
+The sum of the absolute log derivatives of the score on
+the $200$ sites is below $3\cdot10^{-8}$ by
+\cite[Theorem 1.1]{M}. Change one history at a time.
+At the left cut, for example, let $F$ be the facing
+message from the first interior site. Then at a frequency
+the change of internal log derivatives acts on $f$ by
+\begin{equation}\label{eq:force}
+  \left(\frac{LF}{1+LF}-\frac{\widehat L F}{1+\widehat L F}\right)
+                      d\log F(f).
+\end{equation}
+Only the internal sites vary here. We bound the first
+factor in absolute value by
+\[
+    V=\frac{|L-\widehat L|}{\sqrt{L\widehat L}}
+      \sqrt{W(LF)W(\widehat L F)},\qquad W(z)=z/(1+z)^2 .
+\]
+For the derivative, index the $100$ sites on this half
+by $j=1,\ldots,100$ from the cut toward the center. Put
+$D=100$, let $F_j$ be the message from $j$ to $j-1$,
+$F=F_1$, and $c_j=F_jF_{j+1}$. Here $F_{D+1}$ is the
+message across the middle edge from the other side.
+Use $R_j$ for the reciprocal conductance $1/(c_e w_e)$
+of \cite[Theorem 1.1]{W} on the edge just before $j$.
+Starting with $z_{D+1}=Q_{D+1}=0$, use
+\[
+         z_j=1-c_j(1+z_{j+1}),\qquad
+         Q_j=R_j z_j^2+c_j^2 Q_{j+1}.
+\]
+Then
+\begin{equation}\label{eq:dual}
+ |d\log F(f)|\le
+   \sqrt{Q_1+z_1^2\,10r^{101}/(1-r)}\,N_i(f)
+       +\sqrt{33}\prod_{j=1}^D c_j\,\|f\| .
+\end{equation}
+Indeed $z_j$ is the derivative of $\log F_j$ on
+scaling sites $j$ through $D$ only. Decompose the
+variation on this half into steps starting from the mark.
+Each step just before $j$ has coefficient $z_j$ times
+the preceding product of $-c_l$, giving $Q_1$ by
+Cauchy--Schwarz. The earlier spine steps through the
+last retained site have coefficient $z_1$ and total
+resistance at most $10r^{101}/(1-r)$. Changes beyond
+this half first alter $\log F_{D+1}$ by at most
+$\sqrt{33}\|f\|$ by the message derivative sum and the
+coordinate bound. This proves \eqref{eq:dual}.
+
+\subsection*{Finite bounds}
+The integrals of $V$ times the two coefficients in
+\eqref{eq:dual} are less than $.000851$ and
+$2\cdot10^{-7}$, respectively. To reproduce, run
+\begin{verbatim}
+python3 wire.py
+g++ -std=c++17 -O3 -ffp-contract=off -fno-fast-math \
+    tension.cpp -o tension
+./tension
+\end{verbatim}
+The code uses the headers and binary64 conventions
+of \cite{W}. It splits $[-1,1]$ into four equal parts.
+In each part take frequency $Bs$ in the current units
+and use $64$ equal subintervals in each octave of $s$
+between $2^{-34}$ and $2^{34}$. Bound $V$ on each
+subinterval by \eqref{eq:delta} and \eqref{eq:last},
+using the initial bounds in Lemma~\ref{lem:init} and
+\eqref{eq:errors}. In \texttt{History}, $k$ steps back
+from the cut correspond to distance at least $H-k$.
+For $k=H$ allow also a mass one at the mark in mark
+units. The message from the opposite retained side
+may be either actual or pure. Start it between zero
+and $1.01$ times the pure mass divided by the frequency.
+The first resistance uses the actual cut mass, enclosed
+by $B(1\pm10^{-5})$. Thus the two integral upper bounds
+on these octaves are below $.00085$ and $10^{-7}$ by
+ordinary interval summation.
+
+On the omitted ends the first coefficient is bounded
+by $9$ by the sum of resistances to the mark as in
+\cite[Corollary 1.2]{W}, since $|z_j|,c_j\le1$.
+The second is below $6$. Use
+$V\le.0004\min(1/4,2/s^2)$ by Lemma~\ref{lem:init}.
+Each omitted contribution is less than $10^{-7}$
+since $B<160000$.
+
+\begin{proof}[Conclusion of Theorem~\ref{th:link}]
+Combining with Section~\ref{sec:gain}, the dual norm is
+at most
+\[
+ \sqrt2(.130\cdot .0247+.000851)+
+           4\cdot10^{-7}+3\cdot10^{-8}\sqrt{33}<.0058 .
+\]
+Under common mass scaling the gradient on relative
+variations scales linearly and the Hessian norm scales
+as the square root. This proves the theorem.
+\end{proof}
+\begin{thebibliography}{T}
+\bibitem{B} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/matched.pdf}{Certifying the response of a path to two unknown boundary functions}.
+\bibitem{D} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/dirichlet.pdf}{A Dirichlet energy for the deficit of a Schur norm and the cost of deleting vertices}.
+\bibitem{M} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/midpoint.pdf}{A finite bridge in the Schur interaction with control of both cut errors}.
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/pencil.pdf}{The curvature of a trace norm from the nonreal eigenvalues of a signed pencil}.
+\bibitem{T} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/transmission.pdf}{How much of a trace norm passes through two cuts?}.
+\bibitem{W} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/wire.pdf}{Uniform curvature in a long gap for the Schur trace formula}.
+\end{thebibliography}
+\end{document}

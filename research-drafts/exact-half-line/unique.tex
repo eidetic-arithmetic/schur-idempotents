@@ -1,0 +1,306 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title[Unique optimizing weights on combs]{Uniqueness of the optimizing probability for\\
+the Schur norm of an arbitrary comb}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+On a double ray with single leaves at an arbitrary set of sites,
+there is at most one maximizing probability in the weighted
+trace formula for the Schur norm. More generally the trace is
+strictly concave on each chord of vertex probabilities whose
+combined support contains the entire spine. If a maximizer
+exists, every nonzero
+translation of the leaf set strictly raises the norm when
+adjoined to the original set. The proof uses a comparison on
+trees via the spectral sign of the weighted adjacency and a
+rigidity theorem for fractional powers of Jacobi matrices.
+It applies without assumptions on spacing, parity or sparsity.
+\end{abstract}
+\maketitle
+
+\section{The statement}
+Let $s$ be the norm of Schur multiplication by a bipartite mask
+between complex coordinate Hilbert spaces. On a tree with
+symmetric adjacency $A$, for a probability $p$ on its vertices
+put
+\[
+       H_p=D_{\sqrt p} A D_{\sqrt p},\qquad
+       E(p)=\Tr|H_p|,\qquad D_v=\diag(v).
+\]
+We use bounded-degree trees. The weighted adjacency is trace
+class, and trace duality gives $s=\sup_p E(p)$, as in
+\cite[Section 2]{F}. By an optimizer we mean a probability
+with $E(p)=s$. For $S\subseteq\Z$ write $P(S)$ for the
+double ray with one leaf added at each site in $S$ and
+$f(S)=s(P(S))$.
+
+\begin{theorem}\label{th:main}
+For every $S\subseteq\Z$ there is at most one optimizer on
+$P(S)$. Any optimizer is strictly positive on the entire spine.
+For finite nonempty $S$ an optimizer exists.
+
+More generally, for any two distinct vertex probabilities $p_1,p_2$
+with $p_1(i)+p_2(i)>0$ at every spine site and $0<a<1$,
+\[
+    E(a p_1+(1-a)p_2)>aE(p_1)+(1-a)E(p_2).
+\]
+\end{theorem}
+
+\begin{cor}\label{cor:union}
+If an optimizer exists and $d\in\Z\setminus\{0\}$ then
+\[
+                     f(S\cup(S+d))>f(S).
+\]
+No periodic $P(S)$ has an optimizer. Every nonempty finite
+pattern has strictly smaller norm than every periodic pattern
+containing it.
+\end{cor}
+\begin{proof}
+In the case of equality, the given probability and its translate,
+extended by zeros, would both be optimizers on the union.
+They are different since their spine weights cannot form a
+positive summable periodic sequence. This proves the first
+two assertions. For the last one use existence and take any
+nonzero period.
+\end{proof}
+
+For marks confined to one parity the translation inequality for
+finite sets was proved in \cite[Theorem 3.1]{C}. The proof here
+also permits both parities and works for infinite sets whenever
+a maximizing probability exists. Existence for finite nonempty
+sets follows from \cite[Lemma 2.1]{C}. Indeed the proof uses
+only two bare arms and a finite center of norm on the whole
+graph strictly above $4/\pi$, with the strict inequality here
+following from the one-leaf restriction. To recall the compactness
+step, a maximizing sequence has uniformly small limiting mass
+outside growing finite segments by the bare-arm factorization
+there. A pointwise subsequential limit is thus a probability,
+convergence holds in $\ell^1$ and $E$ is continuous in that norm.
+
+\section{Equality on trees}
+Use a Hilbert factorization at cost $s$, with real vectors $v_i$
+of squared norm at most $s$. On opposite colors their inner
+products are $A_{ij}$. Such vectors exist by Schur factorization
+and Gram compactness. Write $F$ for the two within-color Grams
+with zero off-blocks, so $F\pm A\ge0$ on finite sets.
+For each optimizer $p$,
+\begin{equation}\label{eq:gram}
+                    D_{\sqrt p} F D_{\sqrt p}=|H_p|.
+\end{equation}
+Indeed the left side is a positive trace class Gram dominating
+$\pm H_p$ with trace at most $\Tr|H_p|$. Testing on a complete
+eigenbasis gives equality on each diagonal entry, hence equality
+on every eigenvector by positivity of the appropriate difference.
+We also use concavity of $E$ in the masses
+\cite[Lemma 4.1, proof]{F}, extended from finite matrices by
+trace-norm convergence under truncation. Consequently every
+mixture of optimizers is an optimizer.
+
+\begin{lemma}\label{lem:support}
+For a connected tree of norm $s<\sqrt2$, the positive support
+of any optimizer is connected and every other vertex is adjacent
+to it.
+\end{lemma}
+\begin{proof}
+Each component of the support separately carries an optimizer,
+after normalization, by additivity of trace norm across
+components. Take one such probability $p$. The vectors of the
+two colors of this component have the same closed span.
+Indeed write $V$ for the operator with rows $\sqrt{p_i}v_i$
+and $J$ for the diagonal sign of the bipartition. By
+\eqref{eq:gram}, $VV^*=|H_p|+H_p$ and
+$JVV^*J=|H_p|-H_p$. Their product is zero, so
+$\|V^*JV\|_{\rm HS}^2=0$. Thus the two sums of the
+rank-one matrices $p_i v_i v_i^*$ over the two colors
+are equal, giving the span assertion.
+
+A vertex at distance two has vector orthogonal to this common
+span. Its intermediate neighbor must pair to one with that
+vector and with a vector in the component. The squared norm
+required is at least $2/s>s$. This excludes distance two,
+hence all larger distances, and excludes a second component.
+\end{proof}
+
+In particular the support on a comb contains all spine sites.
+Otherwise connectedness puts it on one side of a missing site
+or at an isolated leaf, failing the distance conclusion.
+The bound $s\le T_1<\sqrt2$ is in \cite[Section 4]{F}.
+
+\begin{lemma}\label{lem:polar}
+Suppose $H$ is a bounded weighted adjacency on a tree with
+strictly positive edge weights. Write $U=\sgn H$, with value
+zero on the kernel. Then $U_{ij}\ne0$ whenever $i,j$ have
+opposite colors. The set of vertices at which some vector in
+$\ker H$ is nonzero is independent.
+\end{lemma}
+\begin{proof}
+For $t>0$, eliminate all branches off the path joining $i$
+to $j$ in $tI+\mathrm i H$. They add nonnegative real numbers
+to the diagonal, since each attaches just once and the diagonal
+resolvent entry of the branch is real positive by bipartite
+symmetry. This works also for infinite branches by the bounded
+inverse at $t>0$. For path length $d$, the inverse entry between
+the ends is $(-\mathrm i)^d$ times a strictly positive number,
+by the cofactor formula and the positive determinant recurrence
+for the path. When $d$ is odd, the $(i,j)$ entry of
+$H(t^2 I+H^2)^{-1}$ therefore has constant strict sign.
+Integration with $2\,dt/\pi$ gives the assertion about $U$
+by spectral calculus, using bounded truncated integrals.
+
+For the second claim cut any edge $ij$ and take the projection
+$Q$ onto one of the two sides of the cut. If kernel vectors
+were nonzero at $i$ and $j$ respectively, we could keep their
+individual colors to find kernel vectors $u,v$ with $u_i v_j\ne0$
+and $u_j=v_i=0$. Then $\langle u,(QH-HQ)v\rangle$ would be
+nonzero by the unique crossing edge, a contradiction.
+\end{proof}
+
+\section{Two maximizers}
+We first give a criterion that works on other trees. Suppose
+$E$ is affine on the segment between two probabilities $p_1,p_2$
+and their combined support is connected. This applies to
+optimizers at norm below $\sqrt2$ by concavity and
+Lemma~\ref{lem:support}. Take
+\[
+       p=\tfrac12(p_1+p_2),\qquad
+       p'=\tfrac14(3p_1+p_2).
+\]
+Restrict to their common positive support, meaning the support
+of $p$ and of $p'$, which is the union of the original
+supports. Write $H=H_p$, $G=|H|$, $D=\diag(p'_i/p_i)$
+there and $Z=D^{1/2}$. All entries of $D$ on its diagonal
+are in $[1/2,3/2]$. Then
+\begin{equation}\label{eq:key}
+        H_{p'}=Z H Z,\qquad |H_{p'}|=Z G Z .
+\end{equation}
+Indeed the first identity is immediate. For any $r$ on this
+segment, $Y=\diag(\sqrt{r_i/p_i})$ is bounded and
+$Y G Y\ge\pm H_r$. Thus $E(r)\le\Tr(Y G Y)$, an affine upper
+bound exact at the midpoint. By affinity throughout the segment,
+equality holds at $p'$ and the eigenbasis argument in
+\eqref{eq:gram} proves the second identity.
+Write $I=\{i:e_i\perp\ker H\}$.
+
+\begin{prop}\label{prop:two}
+Under these assumptions suppose $I$ contains a site of each color.
+The probabilities $p_1,p_2$ then agree there up to distributing
+mass among leaves with a common neighbor in this support.
+\end{prop}
+\begin{proof}
+Write $H_+,H_-$ for the positive and negative parts of $H$,
+both positive operators. By \eqref{eq:key}, $ZH_+Z,ZH_-Z$
+are the corresponding parts for $H_{p'}$, so
+$H_+ D H_-=0$. Hence on $(\ker H)^\perp$ the compression of
+$D$ commutes with $U=\sgn H$, by taking closures of the two
+ranges. For $i,j\in I$ of opposite colors this gives
+\[
+                        (D_{ii}-D_{jj})U_{ij}=0 .
+\]
+Lemma~\ref{lem:polar} and the hypothesis on the colors imply
+$D_{ii}=c$ for every $i\in I$ for some common $c$.
+
+Put $B=D-cI$. On squaring \eqref{eq:key} and canceling $Z$
+one obtains
+\[
+                        G B G=H B H .
+\]
+The nonzero diagonal of $B$ is supported on an independent
+set by Lemma~\ref{lem:polar}. Thus
+\[
+ \|G^{1/2} B G^{1/2}\|_{\rm HS}^2
+       =\Tr(B G B G)=\Tr(B H B H)=0 .
+\]
+All traces are justified by trace class of $G$ and boundedness
+of $B$. This gives $G B G=0$, whence $H B H=0$.
+For any site of degree at least two use the entry between two
+of its neighbors. It has exactly one summand, forcing $B$
+to vanish at that site. The diagonal equations then give
+$\sum_j p_j B_{jj}=0$ over the leaves $j$ incident to each
+common neighbor. In the single-edge case both sites lie
+in $I$. Altogether normalization gives $c=1$, proving
+the proposition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Use the observations following Corollary~\ref{cor:union} and
+Lemma~\ref{lem:support} for existence and spine positivity.
+For strict concavity, suppose equality holds at an interior point.
+Concavity gives affinity on the whole segment. The combined
+support is itself a comb. If leaves are present at both
+parities, the leaf equations for a kernel vector force it to
+vanish at the sites carrying those leaves. Thus $I$ meets both
+colors. Proposition~\ref{prop:two} applies, and
+no two leaves have a common neighbor. Thus $p_1=p_2$.
+
+Otherwise take the origins of all the remaining leaves to be
+even sites, translating if necessary. This includes the case
+of no leaves. The even color in the support consists of just
+the even spine sites. On this color $H^2$ is a two-sided
+tridiagonal matrix with strictly positive nearest-neighbor
+entries. Conjugating by alternating signs gives a nonnegative
+Jacobi matrix $M$ in the convention of \cite{J}. Do the same
+for $H_{p'}^2$ to obtain $M'$. Restricting the second equality
+of \eqref{eq:key} to this color, and writing $L$ for the
+corresponding diagonal of $Z$, gives
+\[
+                          (M')^{1/2}=L M^{1/2}L .
+\]
+Theorem 1.1 of \cite{J} implies $L$ is scalar. Thus $B=D-cI$
+vanishes on all even sites for a suitable $c$. The remaining
+sites are independent, so the trace argument of
+Proposition~\ref{prop:two} again gives $p'=p$. This is
+equivalent to $p_1=p_2$. This proves strict concavity as stated,
+and it gives uniqueness since any optimizer has positive spine
+weights.
+\end{proof}
+
+\section{When maximizing sequences can escape}
+For a comb define its norm at infinity $T_\infty$ as the
+limit of the norms after deleting the vertices at spine sites
+$[-n,n]$ and their incident leaves as $n\to\infty$.
+Write $T=f(S)$.
+
+\begin{prop}\label{prop:compact}
+If $T_\infty<T$ then there is an optimizer and every maximizing
+sequence converges to it in $\ell^1$. In general every pointwise
+subsequential limit of a maximizing sequence is either zero or a
+scalar multiple of the unique optimizer. When $T_\infty=T$
+there is a maximizing sequence converging pointwise to zero.
+\end{prop}
+\begin{proof}
+Let $x_j$ be a maximizing sequence tending pointwise to $x$,
+where $|x|=\sum_i x_i\le1$. Cut the two spine edges leaving
+$[-n,n]$. The trace-norm loss is bounded by the sum of
+$2\sqrt{x_j(i)x_j(k)}$ over these edges $ik$. For fixed $n$
+pass to the limit on the central part, bounding the exterior
+by its norm times its mass. Then send $n$ to infinity.
+The edge error tends to zero by summability of $x$. This gives
+\[
+                       T\le E(x)+T_\infty(1-|x|).
+\]
+As $E(x)\le T|x|$, the assertions about the limit follow
+from Theorem~\ref{th:main}. Under the strict inequality
+every pointwise subsequential limit has full mass, giving
+$\ell^1$ convergence on that subsequence. Diagonal extraction
+on the countable vertex set gives existence and convergence
+of the full sequence. In the equality case use probabilities
+on the successive exteriors.
+\end{proof}
+
+\begin{thebibliography}{T}
+\bibitem{C} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/comb.pdf}{The first perfect point of the Schur idempotent norm spectrum}.
+\bibitem{F} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/reflection.pdf}{A local variational formula for Schur norms on trees and a sharp spacing theorem for pendant vertices}.
+\bibitem{J} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/jacobi.pdf}{Diagonal rigidity of fractional powers of two-sided Jacobi matrices}.
+\end{thebibliography}
+\end{document}

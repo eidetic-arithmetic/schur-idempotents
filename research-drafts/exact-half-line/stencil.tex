@@ -1,0 +1,218 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{cor}{Corollary}[section]
+\newcommand{\dd}{\Delta}
+\title[One grid for two tests]{One frequency grid for integrals and uniform bounds}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+We give a uniform bound from the even differences of samples
+on a geometric grid. It also works for vector-valued responses.
+Both the integral and the maximum in a local Schur norm test
+can use the same grid. The cost for the maximum is linear in
+the number of samples and the order of the stencil.
+\end{abstract}
+\maketitle
+
+\section{The interpolation bound}
+Let $F$ be analytic on a neighborhood of the strip
+$|\Im z|\le R$, bounded there in norm by $A$ and taking
+values in a complex Banach space. Write $F_j=F(jh)$, $h>0$,
+and $\dd F_j=F_{j+1}-F_j$. Take samples at all integer
+indices in $[a,b]$, with $b-a\ge 2n-1$, $n\ge1$.
+Use differences only when all their arguments are sampled.
+\begin{theorem}\label{th:main}
+For $a+n-1\le x\le b-n+1$,
+\[
+ \|F(hx)\|\le
+ \sum_{k=0}^{n-1} \frac{\binom{2k}{k}}{4^k}
+              \max_j\|4^{-k}\dd^{2k}F_j\|
+       + A\left(\frac{h}{R}\right)^{2n}
+                           \prod_{k=0}^{n-1}(k+1/2)^2 .
+\]
+\end{theorem}
+
+\begin{proof}
+Translate the indices so $0\le x\le1$ and use the nested
+interpolation polynomials $p_k$ at $1-k,\ldots,k$,
+$1\le k\le n$. The first has norm at most the maximum
+of its two data there. Put $w_k(x)=\prod_{j=1-k}^k(x-j)$.
+Then
+\[
+  p_{k+1}(x)-p_k(x)=
+  \frac{w_k(x)}{(2k)!}
+    \left(\frac{k+1-x}{2k+1}\dd^{2k}F_{-k}
+               +\frac{x+k}{2k+1}\dd^{2k}F_{1-k}\right).
+\]
+The difference vanishes at the old nodes. At the two new
+ones the formula follows by taking the order $2k$ difference
+which annihilates $p_k$. In the displayed expression the two
+coefficients in parentheses are nonnegative and sum to one.
+Pairing the factors around the midpoint gives
+\[
+      |w_k(x)|\le \prod_{i=0}^{k-1}(i+1/2)^2
+                        =(2k)!\binom{2k}{k}/16^k .
+\]
+Sum the bounds and use the interpolation error
+$|w_n(x)|h^{2n}\sup\|F^{(2n)}\|/(2n)!$ on the real segment.
+For the latter bound apply the scalar real error formula
+to a norming real functional. Cauchy's inequality on circles
+of radius $R$ gives the remainder in the theorem.
+\end{proof}
+The recurrence uses division by four after each second
+difference. Consequently independent error radii at the
+samples stay bounded by their original maximum at every
+order, before accounting for arithmetic roundoff.
+
+\section{Constants for a joint test}
+Use $h=(\log 2)/7$, $R=4/3$, $u_j=c\,2^{j/7}$,
+$1/16\le c\le 16$. Let $f$ be analytic on a neighborhood
+of the punctured sector $|\arg u|\le R$.
+\begin{cor}\label{cor:both}
+If $\|f(u)\|\le A$ there, the last term in
+Theorem~\ref{th:main} for $F(z)=f(c e^z)$ and $n=12$
+is at most $5\cdot 10^{-12}A$. If in addition
+$\|f(u)\|\le B\min(1,|u|^{-2})$ there, then
+\[
+  \left\|\frac{2}{\pi}\int_0^\infty f(u)\,du
+   -\frac{2h}{\pi}\sum_{j=-504}^{504}u_j f(u_j)\right\|
+                                                   <2^{-66}B
+\]
+for $B>0$.
+\end{cor}
+\begin{proof}
+Use $h<0.09903$ in the product. For the infinite trapezoidal
+rule on $G(z)=c e^z f(c e^z)$ shift the two Fourier tails
+to the opposite edges of the strip. Explicitly, periodize
+$G$ with period $h$. The Fourier integrals at frequencies
+$2\pi k/h$ have norms at most $2B\exp(-2\pi |k|R/h)$ by
+contour shift and integration of the bound
+$B\min(c e^x,c^{-1}e^{-x})$. The periodization converges
+uniformly on the period, and the Fourier series is absolutely
+convergent, giving the error at zero by summation over
+$k\ne0$. The two missing tails cost at most
+$B(c+1/c)2^{-72}h/(e^h-1)$ before multiplication by $2/\pi$.
+Use $e^{2\pi R/h}>10^{36}$.
+\end{proof}
+
+\section{Resolvent inputs}
+Here are useful sector majorants. Let
+\[
+    U(u)=\sum_m w_m \frac{u^2}{u^2+\mu_m^2},
+ \qquad D(u)=u^2+b+\sum_i U_i(u), \qquad w_m,\mu_m,b\ge0
+\]
+with finite sums and each $U_i$ of this form. Put $t=|u|$,
+$C=\sec(4/3)<4.3$. Then
+\[
+                 |U(u)|\le C U(t),\qquad
+                 |D(u)|\ge D(t)/C .
+\]
+For the first bound use $|u^2+\mu^2|\ge (t^2+\mu^2)/C$.
+For the second, the real parts of $u$, $b/u$ and every
+summand of $U_i(u)/u$ are at least $1/C$ times their
+respective values at $t$. For example
+\[
+    \Re\frac{u}{u^2+\mu^2}
+       =\frac{(\Re u)(t^2+\mu^2)}{|u^2+\mu^2|^2}.
+\]
+For a response $V$ of \cite[Theorem 1.1]{V}, let $R_j(u)$
+be the relative mass partials. Then
+\[
+                    \sum_j|R_j(u)|\le C^2 V(t).
+\]
+In fact these partials are squares of entries of
+$b^\top(I+\mathrm i H/u)^{-1}$ in the notation of that theorem.
+For every eigenvalue $\lambda$,
+$|u+\mathrm i\lambda|\ge (t^2+\lambda^2)^{1/2}
+\sqrt{1-|\sin(\arg u)|}$. A sharper bound for the squared
+row norm comes by averaging the two signs. The vector is
+supported in one color, so the spectral measure is symmetric,
+and the average of $|u\pm\mathrm i\lambda|^{-2}$ is at most
+$C^2/(t^2+\lambda^2)$. The spectral theorem gives the result.
+
+\section{Implementation}
+The accompanying \texttt{stencil.hpp} supplies signed
+interval operations, the grid and both bounds. Use IEEE
+binary64, round to nearest, no reassociation or contraction
+and a correctly rounded square root. The expansion of each
+rounded result $x$ by $2^{-51}|x|+2^{-990}$ in each direction
+covers the operation and the rounding of the expansion,
+including subnormal results. The functions \texttt{times},
+\texttt{plus}, \texttt{ratio} and \texttt{reciprocal} are
+for nonnegative quantities. Call \texttt{begin\_check}
+and \texttt{end\_check} around a calculation to reject
+arithmetic exceptions other than inexactness and underflow.
+
+The seven mantissas for the grid may be checked by raising
+their expanded endpoints to the seventh power and comparing
+to $2^j$. For the constant $2h/\pi$ use
+$\log 2=2\operatorname{arctanh}(1/3)$ and
+$\pi=16\arctan(1/5)-4\arctan(1/239)$, for example with
+24 terms of each power series and the geometric remainder.
+The function \texttt{integral} adds the quadrature error
+to a sum already including the factor $2h/\pi$. The
+function \texttt{supremum} covers only the indicated inner
+intervals. A full sup test must also bound both tails.
+
+\section{A longer stencil on the same mesh}
+\label{sec:wide}
+The Cauchy derivative bound in Theorem~\ref{th:main}
+deteriorates at high order. A direct contour calculation
+allows a longer stencil with the same difference coefficients.
+
+\begin{cor}\label{cor:long}
+With $h=(\log 2)/7$ and $R=4/3$, use $n=96$ in
+Theorem~\ref{th:main}. The remainder term there can be
+replaced by $2\cdot10^{-17}A$. Also, extending the sum in
+Corollary~\ref{cor:both} to $-672\le j\le672$ gives integral
+error below $2^{-90}B$.
+\end{cor}
+\begin{proof}
+Use the same interpolation polynomials and normalize the
+mesh to one. For $0<x<1$ integrate the interpolation
+remainder kernel
+\[
+      \frac{w_n(x)F(hz)}{(z-x)w_n(z)}
+\]
+around the rectangle $-n\le\Re z\le n+1$,
+$|\Im z|\le c=13.46<R/h$. Dividing the contour integral
+by $2\pi\mathrm i$ gives $F(hx)-p_n(x)$ by residues.
+On either vertical side $|w_n(z)|\ge(2n)!$ and hence
+$|w_n(x)/w_n(z)|\le 4^{-n}$ by the midpoint product.
+The vertical contribution is at most $4^{-n}A$.
+
+On the horizontal sides the smallest denominator $|w_n(z)|$
+occurs for $0\le\Re z\le1$, since
+$|w_n(z+1)/w_n(z)|=|(z+n)/(z-n)|$.
+As a function of real part, $\log|w_n|$ has zero derivative
+at $1/2$ and second derivative bounded in modulus by $2n/c^2$.
+Thus the ratio on those sides is bounded by
+\[
+          e^{n/(4c^2)}
+          \prod_{j=0}^{n-1}
+             \frac{(j+1/2)^2}{c^2+(j+1/2)^2}
+                     <1.15\cdot 5.7\cdot10^{-18}
+\]
+by rational multiplication and $n/(4c^2)<0.133$.
+The integral of $1/|z-x|$ along either side is at most
+$2\operatorname{arsinh}((n+1)/c)<6$.
+Combining these bounds proves the stated remainder.
+For the integral, use the proof of Corollary~\ref{cor:both}
+with $2^{-96}$ in place of $2^{-72}$ in the two omitted
+tails.
+\end{proof}
+
+Define \texttt{SCHUR\_WIDE} at compilation to use these
+parameters in \texttt{stencil.hpp}. The supremum estimate
+then uses 95 neighboring samples on each side of its
+covered range. The global mesh still contains every
+original node, so estimates for frequencies outside
+the original range remain valid outside the larger one.
+
+\begin{thebibliography}{T}
+\bibitem{V} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/vary.pdf}{Changing all the masses at once in a Schur response test}.
+\end{thebibliography}
+\end{document}

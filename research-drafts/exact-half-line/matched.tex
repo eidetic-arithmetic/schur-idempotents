@@ -1,0 +1,506 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=.94in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\meas}{\,d\nu}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\KK}{\mathcal K}
+\title[Uniform response of a single path]{Certifying the response of a path\\
+to two unknown boundary functions}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+One trial on a finite path with a leaf at each end can certify
+the existence, value and two outputs of an optimized path for
+entire sets of incident trees. We give a quantitative test using
+a Hessian and functions of one real variable at the trial alone.
+A constant part of each perturbation is absorbed by its leaf.
+The two errors interact through a single determinant ratio.
+The test allows more general inputs than those produced by
+finite trees.
+\end{abstract}
+\maketitle
+
+\section{The link and its value}
+We use the local criterion of \cite{L} for Schur multiplier
+norms of zero--one masks. This note reduces its functional
+tests to estimates on one trial. No smallness of a derivative
+of an unknown input is required.
+
+Use an odd spacing $d\ge3$, with mark masses $a_1,a_2>0$
+at the endpoints. The free sites are the open path and a
+leaf at each mark. Write $p>0$ for a trial on those sites.
+At end $i$ the frequency variable is $s=u/a_i$ and the leaf
+mass is $a_i c_i$. Integrals use $d\nu(s)=2\,ds/\pi$, or
+the same convention at $u$. Each endpoint receives a
+nonnegative bounded function $U_i$ from beyond the path.
+We take inputs of the form
+\begin{equation}\label{eq:inputs}
+        U(s)=\int_{[0,\infty]}\frac{s^2}{s^2+\lambda^2}
+                                             \,d\mu(\lambda)
+\end{equation}
+for finite positive measures, with the integrand zero at
+infinity. Physical inputs of \cite{L} are of this form by
+the diagonal resolvent of the incident tree. Conversely a
+finite atomic measure is realized by independent paths with
+one or two vertices, using a single vertex for each zero
+frequency atom. A positive atom of weight $w$ at $\lambda>0$
+uses masses $w,\lambda^2/w$ with an edge between them, in
+units of the incident mark. At fixed common mass bound the
+set of functions \eqref{eq:inputs} is compact and convex for
+local uniform convergence by weak compactness.
+
+Form a tridiagonal matrix $T$ on the $d+1$ spine sites with
+off-diagonals $\mathrm i=\sqrt{-1}$, with entries $u/p_j$
+on the open path and $s+(c_i+U_i(s))/s$ at end $i$.
+Write $m_k$ for the mass at spine site $k$. At price $t>0$
+the link objective is
+\begin{equation}\label{eq:obj}
+ \KK(p)=\int\log\left(\det T\prod_{k=0}^d(m_k/u)\right)
+                                       \meas(u)-t\sum_j p_j .
+\end{equation}
+This is $K_d$ of \cite{L} after eliminating the leaves.
+At end $i$ the outgoing function $V_i$ is $s$ times the
+neighbor diagonal of the inverse of $T$ with that end removed.
+The full diagonal of $T^{-1}$ at $i$ is $s/D_i$ with
+\[
+                  D_i=s^2+c_i+U_i+V_i .
+\]
+Each of these objects is evaluated at the trial.
+For each end fix a further comparison input $B_i$.
+Suppose
+\[
+ C(U_i,B_i)=\max_{b\ge0}
+       \left\{\int\log(1+(U_i+B_i+b)/s^2)\meas(s)-tb\right\}
+\]
+has positive maximizing leaf $b_i$. Use
+\[
+   D_i^*=s^2+b_i+U_i+B_i,\quad
+   \|F\|_i=\|F/D_i^*\|_{L^2(\nu)},\quad
+   [F]_i=\|F/D_i^*\|_\infty,\quad N_i=\|1\|_i^2 .
+\]
+Denote the mean for $(D_i^*)^{-2}d\nu$ by a bar and
+subtraction of this mean by $\Pi_i$.
+Our value test concerns
+\begin{equation}\label{eq:cost}
+                J=\sum_i a_i C(U_i,B_i)-\KK(p).
+\end{equation}
+The linear charges of \cite[Eq.~(3)]{L} can then be subtracted.
+At the second end $B_i$ here stands for the comparison on
+the \emph{left} of the second mark in that test.
+
+\section{Bounds computed at the trial}
+Use relative coordinates $p_j(1+r_j)$ for variations.
+Fix any Euclidean norm $|r|$ on this space, and use
+orthonormal coordinates for its derivatives and matrices.
+Let $m'_j$ denote the norm of the functional $r\mapsto r_j$.
+For the unperturbed objective at zero suppose
+\begin{equation}\label{eq:trial}
+        |\nabla\KK|\le g_0,\qquad
+          \|\nabla^2\KK+I\|\le\eta_0 .
+\end{equation}
+In particular the norm can be supplied by the negative
+Hessian whenever positive definite. Use $R_i(s)$ for the
+row $\nabla V_i(s)$, $L_i(s)=\nabla D_i(s)$ and
+\[
+    W_i(s)=\sum_j\left|\frac{\partial V_i(s)}{\partial r_j}
+                             \right|(m'_j)^2 .
+\]
+In this last sum take the usual individual relative coordinates.
+Write
+\begin{align*}
+ P_i&=|R_i|,& S_i&=\|P_i\|_i,&
+ T_i&=\|W_i\|_i,& Z_i&=\|\,|L_i|\,\|_i,\\
+ \Lambda_i&=\int R_i^\top R_i\,(D_i^*)^{-2}\meas(s),&
+ \chi&=\sqrt{\Tr(\Lambda_1\Lambda_2)},&
+ C_i'&=\sqrt{N_i}\,c_i m'_{\ell_i},
+\end{align*}
+where $\ell_i$ indexes the leaf.
+Use also
+\[
+      \tau=\sup_{u>0}\frac{1}{\det T_{\widehat1}\det T_{\widehat2}}
+\]
+with the indicated endpoint removed in each minor.
+
+The new inputs are $U_i+\mu_i+f_i$ of form \eqref{eq:inputs},
+with $\mu_i$ real constants and
+\begin{equation}\label{eq:box}
+          |\mu_i|\le q_i<\min(b_i,c_i),\qquad \bar f_i=0,
+            \qquad\|f_i\|_i\le e_i,\qquad [f_i]_i\le h_i.
+\end{equation}
+Set
+\begin{align*}
+ \zeta_i&=[D_i-D_i^*]_i,\quad k_i=1-\zeta_i-h_i>0,\qquad
+      b_i'=\frac{1}{(1-\zeta_i) k_i},\quad w_i=a_i e_i b_i',\\
+ M&=\max\left\{\max_j m'_j,\ \max_i m'_{\ell_i}
+                                       \frac{c_i}{c_i-q_i}\right\},\\
+ Y&=\frac{\tau h_1 h_2}{k_1 k_2}<1,\qquad
+       E=\frac{\tau\sqrt{a_1a_2}\,e_1 e_2}{k_1 k_2(1-Y)},\qquad
+       m_1^*=2(d+1)M,\quad m_2^*=6(d+1)M^2 .
+\end{align*}
+Strict inequalities displayed in the definitions are hypotheses.
+Use the following bounds:
+\begin{align}
+ g_*&=g_0+\sum_i a_i e_i(b_i'-1)C_i'+E m_1^*,\nonumber\\
+ g&=g_*+\sqrt{w_1^2S_1^2+w_2^2S_2^2+2w_1w_2\chi},
+ \label{eq:g}\\
+ \eta&=\eta_0+\sum_i a_i
+       \left(2b_i'e_i T_i+\frac{2h_i Z_i^2}{k_i^3}\right)
+          +E\left(\frac{(m_1^*)^2}{1-Y}+m_2^*\right),\qquad
+            \kappa=1-\eta>0 .\label{eq:eta}
+\end{align}
+Choose $R>0$ with $\theta=MR<1$ and put
+$\gamma=(1+\theta/2)/(1+\theta)^2$. Require
+\begin{equation}\label{eq:test}
+       g<\kappa\gamma R,\qquad
+   (1+\eta)\big[(1-\theta)^{-3}-1\big]<\kappa .
+\end{equation}
+
+\begin{theorem}\label{th:cert}
+Under these assumptions, every pair of new inputs has a
+positive solution, continuous in the inputs, maximizing
+the link objective. In the free coordinates it has the form
+\begin{equation}\label{eq:sol}
+             p_j(1+r_j)-\sum_{i:\ell_i=j}a_i\mu_i,\qquad |r|<R .
+\end{equation}
+For the value test assume also
+\[
+  \delta_i=\frac{e_i^2}{(1-h_i)b_i},\qquad
+      v_i=2\delta_i/N_i,\qquad h_i+v_i/b_i\le\sqrt2-1 .
+\]
+With $J$ as in \eqref{eq:cost} and $\widetilde J$ the value
+using the new inputs and solution,
+\begin{align}
+ -A-\frac{(1+\theta)g^2}{2\kappa}\le\widetilde J-J&\le A,\qquad
+ A=E+\sum_i a_i\left[\frac{e_i\|D_i-D_i^*\|_i}{k_i}
+                                      +\delta_i v_i\right].
+                                               \label{eq:value}
+\end{align}
+\end{theorem}
+Here continuity uses local uniform convergence on inputs
+with a common bound, as needed in \cite{L}.
+
+\subsection{Output bounds}
+For $j\ne i$ now denoting the other end, put
+\begin{align*}
+   t_1&=\tau\left(\frac{1+\theta}{1-\theta}\right)^2,\qquad
+   Q_i=\frac{(1+\zeta_i)t_1}{(1-\theta)
+              [(1-\theta)(1-\zeta_j)-(1+t_1) h_j]},\\
+   H_i&=Q_i\sqrt{a_j/a_i}\,e_j,\qquad
+   F_i=\min\left\{S_i R,\,
+       \frac{S_i(g+g_*)+w_i S_i^2+w_j\chi}{2\kappa\gamma}\right\}.
+\end{align*}
+Require positive denominators in $Q_i$.
+\begin{cor}\label{cor:out}
+Let $\widetilde V_i$ be the output at the new solution.
+Then
+\begin{align}
+ \|\Pi_i(\widetilde V_i-B_i)\|_i
+ &\le\|\Pi_i(V_i-B_i)\|_i+ F_i+\frac{T_i R^2}{1-\theta}
+                                                   +H_i,\label{eq:L2}\\
+ [\Pi_i(\widetilde V_i-B_i)]_i
+ &\le[\Pi_i(V_i-B_i)]_i
+     +R[P_i+\bar P_i]_i+\frac{R^2[W_i+\bar W_i]_i}{1-\theta}
+      +Q_i h_j+\frac{H_i}{b_i\sqrt{N_i}} .\label{eq:inf}
+\end{align}
+If $B_i(0+)=U_i(0+)=0$, the mean of $\widetilde V_i-B_i$
+is bounded in modulus by $b_i$ times the right side of
+\eqref{eq:inf}. The new output is of form \eqref{eq:inputs}.
+\end{cor}
+The squared integral and the sup norm play different roles.
+In particular $\chi$ allows the two directions of forcing
+to be nearly orthogonal. The factor $F_i$ exploits this
+a second time when measuring the response at a single end.
+
+\section{Three elementary estimates}
+\begin{lemma}\label{lem:output}
+For $|r|\le R$ let $V_i(r)$ denote the trial output with
+masses $p(1+r)$ and original inputs. For each frequency,
+\begin{align}
+ (1-\theta)V_i\le V_i(r)&\le V_i/(1-\theta),\nonumber\\
+  |V_i(r)-V_i-R_i r|&\le W_i |r|^2/(1-\theta).
+                                                   \label{eq:V}
+\end{align}
+In particular the second derivative at zero in a unit
+direction has modulus at most $2W_i$.
+\end{lemma}
+\begin{proof}
+Include the opposite leaf as a vertex, retaining the other
+exterior as an addition to the fixed mark diagonal.
+After removal of the receiving mark split the remaining
+tree by colors with the first neighbor in the first class.
+The diagonal of the inverse needed in $V_i$ has the form
+\[
+         e^\top (P^{-1}+A Q A^\top)^{-1}e
+\]
+where $P,Q$ are positive diagonal, and each entry is fixed
+or proportional to one free mass. This follows by a Schur
+complement, with $A$ the cross block before multiplication
+by $\mathrm i$. The first bounds follow by matrix order.
+The same scalar equals both
+\begin{align*}
+ &\max_x\{2e^\top x-x^\top P^{-1}x-x^\top A Q A^\top x\},\\
+ &\min_y\{(e-Ay)^\top P(e-Ay)+y^\top Q^{-1}y\}.
+\end{align*}
+Keep the two old optimizing vectors to bound the new
+quantity from both sides. The linear terms agree by
+tangency. For each inverse entry the remainder comes
+from $1/(1+r_j)=1-r_j+r_j^2/(1+r_j)$, and the coefficient
+is the absolute corresponding partial derivative in relative
+coordinates. Multiply by the frequency factor and sum.
+\end{proof}
+
+\begin{lemma}\label{lem:tau}
+At fixed relative coordinates $r$ as in Lemma~\ref{lem:output},
+let $\tau(u,r)$ be the inverse product of minors used in
+$\tau$ at the new masses and \emph{original} inputs.
+Then $\tau(u,r)\le t_1$. At $r=0$ the logarithm of the
+determinant ratio on adding both $f_i/s$ to the endpoint
+diagonals is
+\begin{equation}\label{eq:det}
+  \sum_i\log(1+f_i/D_i)+\log(1+Y_0),\qquad
+       Y_0=\tau(u,0)\prod_i\frac{f_i}{D_i+f_i},
+\end{equation}
+where functions at end $i$ use $s=u/a_i$.
+This identity holds at nearby $r$ using the corresponding
+$D_i(r)$ and $\tau(u,r)$. The last term integrated at zero
+has modulus at most $E$, gradient at most $E m_1^*$ and
+Hessian norm at most $E((m_1^*)^2/(1-Y)+m_2^*)$.
+\end{lemma}
+\begin{proof}
+Compare the tridiagonal matrices at $(u,r)$ and
+$(u/(1+\theta),0)$. On the open path each diagonal
+is at least the comparison diagonal. At each end it
+is at least $(1-\theta)/(1+\theta)$ times that diagonal
+by monotonicity of $U_i$. Each minor has a positive matching
+expansion with just one endpoint, proving the first bound.
+
+The corner entry of $T^{-1}$ is $(-\mathrm i)^d/\det T$.
+Its square is negative and the product of the endpoint
+diagonals of $T^{-1}$ is
+$\det T_{\widehat1}\det T_{\widehat2}/(\det T)^2$.
+The two-entry determinant expansion gives \eqref{eq:det}.
+In particular $|Y_0|\le Y$ and
+$\int |Y_0|\meas(u)\le(1-Y)E$ by Cauchy--Schwarz and
+the two changes of variable. Equivalently, with $T_i^+$
+the matrix changing only end $i$,
+\[
+             Y_0=\frac{f_1 f_2}
+                 {(u/a_1)(u/a_2)\det T_1^+\det T_2^+}.
+\]
+The new diagonals here are positive. In fact the new
+input is nonnegative and the shifted leaf is positive.
+
+For either determinant write its matrix as $P+\mathrm i A$
+with positive diagonal $P$ and real symmetric $A$.
+Each first or second directional derivative in $P$ at zero
+is bounded entrywise by $MP$ or $2M^2P$ for unit directions,
+including on the shifted leaf terms. The inverse of
+$I+\mathrm i P^{-1/2}A P^{-1/2}$ has norm at most one.
+Differentiating the log determinant once and twice therefore
+gives bounds $(d+1)M$ and $3(d+1)M^2$. Hence where
+$Y_0\ne0$, the log of its absolute value has derivatives
+bounded by $m_1^*,m_2^*$. At its zeros the numerator
+vanishes identically in $r$. Differentiating $\log(1+Y_0)$
+and integrating gives the stated bounds. Differentiation
+is valid by the same estimates locally with slightly
+enlarged constants and an integrable majorant using the
+two fixed functions $|f_i|/D_i^*$.
+\end{proof}
+
+\begin{lemma}\label{lem:radial}
+For the objective with the new inputs in coordinates
+\eqref{eq:sol}, call the loss below its tangent at $r=0$
+$L(r)$. Suppose $\nabla^2 L(0)=K$, $\|K-I\|\le\eta<1$.
+For $|r|\le R$,
+\begin{align}
+ L(r)&\ge\frac{\kappa |r|^2}{2(1+\theta)},&
+ \langle\nabla L(r),r\rangle&\ge\kappa\gamma |r|^2,
+                                                        \label{eq:rad}\\
+ \|\nabla^2L(r)-K\|&\le(1+\eta)((1-\theta)^{-3}-1).
+                                                        \label{eq:hess}
+\end{align}
+\end{lemma}
+\begin{proof}
+First let the new inputs be physical. The change is then an
+affine mass change on a finite tree, relative to the shifted
+trial. For the line $z r$, all relative slopes have modulus
+at most $M|r|$. The signed pencil identity
+\cite[Theorem 1.1]{P} represents the loss as
+\[
+        L(zr)=z^2\int\frac{d\lambda(v)}{1+zv},\qquad
+   \lambda\ge0,\quad \lambda(\R)=r^\top K r/2,\quad
+                          |v|\le M |r|.
+\]
+This still holds for arbitrary inputs \eqref{eq:inputs}.
+Approximate by atomic measures and take a weak limit on
+the fixed support interval. The objective and derivatives
+through second order at the trial converge by the matching
+sum. Indeed relative derivatives of the log are bounded
+near zero and $O(u^{-2})$ at infinity for fixed free masses,
+and the logs themselves are bounded near zero by
+$O(1+|\log u|)$ uniformly at bounded input mass.
+For these assertions one can eliminate the exterior first.
+In the resulting matching sum each relative derivative of a
+free mass uses only terms containing the corresponding site
+in a matching edge.
+The two scalar inequalities follow at $z=1$ and by
+differentiation there.
+
+The degree $m\ge2$ Taylor term has modulus at most
+$(1+\eta) M^{m-2}|r|^m/2$. It is a homogeneous polynomial,
+by differentiating the finite matching sum to that order,
+with the same domination argument. Its symmetric multilinear
+form has the same norm on unit vectors as on repeated unit
+vectors. To recall the real Hilbert space proof, take an
+absolute maximizing tuple maximizing also the length of
+its sum. Two opposite vectors are impossible by sign
+changes. For two distinct entries $x,y$ freeze the rest.
+The symmetric bilinear form so obtained sends $x$ to
+$\lambda y$ and $y$ to $\lambda x$ in operator notation,
+where $\lambda$ is its value on the pair. Thus replacing
+both by the unit vector along $x+y$ keeps the maximum
+and increases the length of the sum, since $x+y$ has
+nonnegative inner product with the remaining sum by
+simultaneous sign change. This proves the assertion.
+Consequently the Hessian tail is bounded by
+$(1+\eta)\sum_{m\ge3}\binom m2\theta^{m-2}$, giving
+\eqref{eq:hess}. The series represents $L$ throughout
+this ball by the scalar integral.
+\end{proof}
+
+\section{Proof of the certificate}
+Use the shifted coordinates \eqref{eq:sol}. In each
+diagonal of $T$ the two changes involving $\mu_i$
+cancel, so at any $r$ the determinant perturbations are
+exactly $f_i/s$. In the price the shift contributes only
+the constant $\sum a_i t\mu_i$.
+
+For the single-end term in \eqref{eq:det} its gradient at
+zero, after integration, is
+\[
+     -a_i\int\frac{f_i}{D_i^*}\frac{L_i}{D_i^*}
+                \frac{(D_i^*)^2}{D_i(D_i+f_i)}\meas(s).
+\]
+The last factor is bounded by $b_i'$ and differs from
+one by at most $b_i'-1$. In the part using $L_i-R_i$,
+which is a constant row, the factor one gives zero by
+centering. The remaining part from this row has norm
+at most $a_i e_i(b_i'-1) C_i'$. Write
+$\TT_i v=R_i v$ as a map into the weighted space
+of norm $\|\cdot\|_i$. The part using $R_i$ is of the
+form $\TT_i^* z_i$ with $\|z_i\|_i\le w_i$.
+We have $\|\TT_i\|\le S_i$ and
+$\|\TT_1\TT_2^*\|\le\chi$ by its Hilbert--Schmidt norm.
+Thus if $G$ is the new gradient at zero, including
+Lemma~\ref{lem:tau} gives
+\begin{equation}\label{eq:G}
+ G=\TT_1^*z_1+\TT_2^*z_2+G_*,\qquad
+                    |G_*|\le g_*,\qquad |G|\le g .
+\end{equation}
+All rows and functionals are identified with vectors by
+the chosen metric.
+
+In the second derivative of the same log, the term involving
+the second derivative of $D_i$ has integral bounded by
+$2a_i b_i'e_i T_i$ by Lemma~\ref{lem:output}. The other
+term uses the difference between $1/D_i^2$ and
+$1/(D_i+f_i)^2$, bounded by $2h_i/[k_i^3(D_i^*)^2]$.
+This costs at most $2a_i h_i Z_i^2/k_i^3$.
+Together with Lemma~\ref{lem:tau} these are precisely
+the estimates in \eqref{eq:eta}.
+
+Lemma~\ref{lem:radial} and \eqref{eq:test} give strict
+concavity in the closed ball and a strictly negative
+outward radial derivative on its boundary. The unique
+maximizer there is interior, varies continuously by
+compactness, and has positive masses. Local uniform
+convergence of the inputs with a common bound gives
+convergence of the means and of the objectives uniformly
+on the ball by dominated convergence. The objective is
+globally concave in the free masses by finite approximation
+as in the proof of Lemma~\ref{lem:radial}. Thus this
+stationary solution is globally maximizing. By \eqref{eq:rad}
+the improvement over the shifted trial is at most
+$(1+\theta)g^2/(2\kappa)$.
+
+It remains to compare the values at that shifted trial.
+For $C$ at end $i$ use leaf $b_i-\mu_i$. Its derivative
+at this leaf is between zero and $\delta_i$ since
+$\int f_i/(D_i^*)^2\meas=0$ and the remainder in the
+reciprocal is nonnegative. Up to $v_i$ farther, the
+negative second derivative is at least $N_i/2$.
+So optimizing costs at most $\delta_i v_i$ in the
+comparison. The terms $t\mu_i$ cancel, and the difference
+between
+\[
+      \log(1+f_i/D_i^*)\qquad\text{and}\qquad
+      \log(1+f_i/D_i)
+\]
+integrates in modulus to at most
+$e_i\|D_i-D_i^*\|_i/k_i$ by the mean value inequality
+and Cauchy--Schwarz. Adding the last term from
+Lemma~\ref{lem:tau} proves \eqref{eq:value} and
+Theorem~\ref{th:cert}.
+
+\section{Proof of Corollary~\ref{cor:out}}
+At the solution $G=\nabla L(r)$, hence
+$\langle G,r\rangle\ge\kappa\gamma |r|^2$.
+Equivalently $r$ lies in the ball of diameter from zero to
+$G/(\kappa\gamma)$. By \eqref{eq:G},
+\[
+      \|\TT_i G\|_i\le S_i g_*+S_i^2 w_i+\chi w_j .
+\]
+The diameter bound and the original radius bound now give
+$\|\TT_i r\|_i\le F_i$.
+For $V_i(r)-V_i$ apply Lemma~\ref{lem:output}. Centering
+is contractive in $\|\cdot\|_i$. In the sup bound include
+the absolute mean as well. This gives all mass variation
+terms in \eqref{eq:L2} and \eqref{eq:inf}.
+
+For the remaining change use the other input perturbation
+$f_j$. The local input and leaf are excluded when computing
+the outgoing function. At relative coordinates $r$,
+the rank-one inverse formula at the opposite end gives
+\[
+ \widetilde V_i-V_i(r)=
+ -D_i(r)\frac{\tau(u,r) f_j}{D_j(r)+(1+\tau(u,r))f_j}.
+\]
+Here $D_i(r)$ uses the original inputs and $p(1+r)$.
+Indeed the corresponding inverse diagonal at $i$ is
+multiplied by $1+\tau(u,r) f_j/(D_j(r)+f_j)$, by the
+corner entry calculation in Lemma~\ref{lem:tau}.
+By Lemma~\ref{lem:output},
+$(1-\theta)D_i\le D_i(r)\le D_i/(1-\theta)$,
+and likewise at $j$. Thus the absolute change divided
+by $D_i^*$ is at most $Q_i|f_j|/D_j^*$ at the respective
+frequencies. This gives $H_i$ after changing variables,
+and the last two terms of \eqref{eq:inf} after allowing
+for the mean.
+
+Finally $\widetilde V_i(0+)=0$. At the other mark the
+outgoing unnormalized message is $O(u)$ because its leaf
+is positive. Passing through the even number of interior
+sites preserves this bound by pairs. If $B_i(0+)=0$,
+the sup bound at zero controls the mean with the factor
+$D_i^*(0+)$. In particular this factor is $b_i$ when
+$U_i(0+)=0$ as well. The new output is physical for
+physical inputs and is of form \eqref{eq:inputs} in
+general by compactness and approximation, since the first
+neighbor mass divided by $a_i$ bounds its total spectral
+mass.
+
+\begin{thebibliography}{T}
+\bibitem{L} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/links.pdf}{A local criterion for exact Schur norms using one spacing at a time}.
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/pencil.pdf}{The curvature of a trace norm from the nonreal eigenvalues of a signed pencil}.
+\end{thebibliography}
+\end{document}

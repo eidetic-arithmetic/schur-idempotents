@@ -1,0 +1,162 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\title[The spacing-nine interval]{A Schur norm interval for leaves at spacing at least nine}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+Every value between two explicit periodic Schur norms near
+$1.2815$ occurs on a double ray with leaves. This moves the
+upper bound on the onset of intervals down to $1.28138813$.
+We use the same greedy construction as for spacing seven, with
+new certificates for comparison in every prefix.
+\end{abstract}
+\maketitle
+
+\section{The interval}
+For $S\subseteq\Z$, use $P(S)$ for the double ray with a single
+leaf attached at each site of $S$. Write $s$ for the norm
+of the Schur multiplier of the biadjacency matrix on operators
+between complex coordinate Hilbert spaces. Put
+\[
+ T=s(P(9\Z)),\qquad
+ R=s\big(P(\{0,9,18,27,36,45,54\}+65\Z)\big).
+\]
+Thus $R$ lengthens every seventh gap from nine to eleven.
+
+\begin{theorem}\label{th:main}
+Every $t\in[R,T]$ is $s(P(S))$ for some $S$ of minimum zero
+with successive gaps odd and at least nine. In particular the
+result holds on the explicit interval
+\[
+                    [1.28138813,1.28161125].
+\]
+\end{theorem}
+
+The first perfect point $\sigma$ is the norm of $P(\{0\})$.
+Every interval of the spectrum lies in its perfect kernel.
+Thus the infimum $a_*$ of left endpoints of nondegenerate
+intervals now satisfies
+\[
+           1.27470512367<\sigma\le a_*\le R<1.28138813
+\]
+by \cite{C,N}. This theorem does not address the gap between
+$T$ and the spacing-seven interval of \cite{E}.
+
+\subsection{Comparison}
+Take rooted paths with even spine sites on the row side. In
+each case the root is zero, and edges have entry one except
+as specified.
+\begin{itemize}
+\item $A$ has spine $0,\ldots,67$ and one leaf at site $3$.
+Give $(j,j+1)$ entry $1.000030$ for $3\le j<67$.
+\item $B$ has spine $0,\ldots,72$ and eight leaves at
+$5+9j$, $0\le j<8$.
+\end{itemize}
+Let $E+M$ join an arbitrary finite real matrix $E$ to $M$ by
+one entry one from a specified column of $E$ to the root of $M$.
+
+\begin{lemma}\label{lem:comparison}
+For $1.2775\le t\le 1.28161130$,
+\[
+                  s(E+B)\le t\ \Longrightarrow\ s(E+A)\le t .
+\]
+\end{lemma}
+
+The exact checks proving this lemma are in Section~\ref{sec:proof}.
+We explain the passage to an interval. With the notation
+of \cite{G,E} the numerical checks below give
+\begin{align*}
+ 1.28138797 &< R_{9,7}=R<1.28138813,
+ &1.28161125 &<T_9=T<1.28161126,\\
+ R_{9,\le 6}&<1.281346,
+ & D_{9,8,10}&<1.281285.
+\end{align*}
+Here $R_{9,k}$ lengthens every $k$th gap to eleven,
+$R_{9,\le6}$ takes the maximum over $1\le k\le6$, and $D_{9,8,10}$
+alternates a run of eight marks with its reflection, using
+gaps $11$ and $21$ between runs.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Take $R<t\le T$. In \cite[Theorem 1.2]{G} use $q=9$, $m=8$
+and the improved interruption criterion of \cite[Lemma 3.1]{E}.
+It suffices by the preceding bounds to justify replacement.
+In a trial with marks at $2+9j$ for $0\le j<8$ and all earlier
+marks at or before $-9$, take the root at $-3$. Restrict to
+the tail $B$ there with an arbitrary finite left truncation
+of the prefix. Lemma~\ref{lem:comparison} gives the same
+bound with a single new mark at zero and a weighted terminal
+path of 64 edges. By \cite[Lemma 2.2]{E} the latter can be
+replaced by an infinite bare arm since, with $\cosh v=1.0063$,
+\[
+        (4/\pi)\cosh v<1.28138797,\qquad
+        2(0.000030)\sinh^2(64v)>1.
+\]
+Pass to the limit by finite restriction. Thus one can take the
+greedy rule choosing the least allowed odd gap preserving the
+norm bound, stopping on equality. At $R$ simply use the defining
+periodic pattern restricted to nonnegative sites. Its norm is
+unchanged since every finite window recurs there.
+\end{proof}
+
+\section{Certificates}\label{sec:proof}
+\begin{proof}[Proof of Lemma~\ref{lem:comparison}]
+Use the test of \cite[Theorem 3.2]{P} with the same two double
+poles and the integer conventions of \cite[\S2]{I}. Set
+\[
+                u=1.2775,\quad l=1.281421,\quad h=1.28161130.
+\]
+At $h$ we have $s(B)\le T<h$. The two certificates use
+the same upper entries and the same cones. The numbers checked are
+\[
+ \begin{array}{lr}
+ \text{upper entries before interchanges} &1596\\
+ \text{five-generator cones}&72795\\
+ \text{lower Grams at }l &1559\\
+ \text{lower forms at }l\text{ including interchanges} &6320\\
+ \text{lower Grams at }u &31\\
+ \text{lower forms at }u\text{ including interchanges}&876
+ \end{array}
+\]
+The first file \texttt{interval9.json.xz} has the three lists
+of \cite{I}. Its upper bounds $b_i$ hold at $h$. On each cone
+a mixture of the lower forms at $l$ dominates $b_i$ at each
+generator $i$. The Gram test for $A$ now uses 34 diagonal
+pairs after reduction. The second file \texttt{extension9.json.xz}
+gives lower Grams and forms at $u$, and mixtures in the same
+cone order as in the first file. At generator $i$ each such
+mixture dominates $b_i-(l-u)m_i$, with $m_i$ the sum of the two
+diagonal multipliers for that upper entry. This is checked
+with the latter target rounded upward as in \cite[\S4]{E}.
+The comparison follows by \cite[Lemma 2.1]{E}, interpolating
+the two certificates.
+\end{proof}
+
+Run \texttt{python3 interval9.py} with NumPy and python-flint.
+The program reuses the arithmetic in \texttt{interval7.py},
+\texttt{extension7.py} and \texttt{greedy.py}.
+For $T$ use one mark at site zero in a period of nine. For
+$R_{9,k}$ use marks $5+9j$, $0\le j<k$, in a period of $9k+2$.
+The input vectors in \texttt{interval9.json} are in this order
+with $k=1,\dots,7$. The reflected test takes a period of 158,
+with sites $5+9j$, $0\le j<8$, and their reflections about
+$157/2$, using \texttt{extension9.json}. Apply the convolution
+checks of \cite[\S3]{G}, with bandwidths $18$ for $T$,
+$\max(3,\lfloor18/k\rfloor)$ for $R_{9,k}$, and $3$ for the
+reflected test. The overlap uses the rational recurrence
+of \cite[\S4]{E}. Only the integer inequalities on the resulting
+trials enter the proof.
+
+\begin{thebibliography}{N}
+\bibitem{C} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/comb.pdf}{The first perfect point of the Schur idempotent norm spectrum}.
+\bibitem{E} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/extension7.pdf}{A connected Schur norm interval between two periodic patterns}.
+\bibitem{G} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/greedy.pdf}{A greedy criterion for Schur norm intervals on a path with leaves}.
+\bibitem{I} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/interval7.pdf}{An interval of Schur idempotent norms below the infinite tripod}.
+\bibitem{N} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/rays.pdf}{The ray spectrum and estimates of the one-leaf norm}.
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/ports.pdf}{Rooted comparison for Schur multipliers by a finite convex containment test}.
+\end{thebibliography}
+\end{document}

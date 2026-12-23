@@ -1,0 +1,289 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title[Certified intervals of localized Schur norms]{Certified intervals of Schur idempotent norms\\
+with unique localized maximizers}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+We extend the certified half-line below the norm of a leaf
+every thirteen sites. The new part has realizations by
+reflection-symmetric double rays with single leaves, using
+only odd spacings. Each has a unique maximizing probability
+and this probability decays exponentially away from the
+center. We give finite data and an interval verifier. The
+construction checks individual gaps and never enumerates
+strings of gaps.
+\end{abstract}
+\maketitle
+
+\section{Result}
+Write $\NN$ for the finite Schur multiplier norms of
+zero--one masks on complex coordinate Hilbert spaces.
+For a graph with symmetric adjacency $A$, a maximizing
+probability means a nonnegative vector $p$ of total mass
+one giving the norm in the trace formula
+$\Tr|DAD|$, $D=\operatorname{diag}(\sqrt p)$.
+Here and below $\Tr$ denotes the trace.
+\begin{theorem}\label{th:main}
+We have $[1.274925581,\,\infty)\subseteq\NN$. For every
+\[
+                  1.274925581\le t\le1.2790084
+\]
+there is a double ray with single leaves of norm $t$,
+with the following properties.
+\begin{enumerate}
+\item It is symmetric about the middle of a gap of odd length
+between $9$ and $57$. All gaps are odd and between $9$ and $71$.
+\item It has a unique maximizing probability, positive
+at every vertex. From either central mark outwards, each
+successive mark has between $0.132$ and $0.972$ times
+the preceding mark's mass. The decay is exponential in
+graph distance.
+\end{enumerate}
+\end{theorem}
+By \cite[Theorem 1.1]{B} the half-line from the norm
+$T_{13}$ of the double ray with a leaf every thirteen sites
+is already known, and $T_{13}<1.2790084$. Thus it suffices
+to prove the assertion on the displayed closed interval.
+This includes the entire band $[T_{61},T_{13}]$, since
+$1.274925581<T_{61}<1.274926$ by the finite convolution
+test \cite[Section 3]{C} with width 22, using the weights in
+\texttt{paving\_prices.py}. Run it with Python and NumPy.
+
+\section{From finite tests to a tree}
+We use \cite[Theorem 3.1]{L}. We recall the precise choices
+used here. Each label $i$ has nominal input functions $A_i,B_i$,
+a trial comparison leaf $b_i$ and a charge $\beta_i$.
+Use the other charge $\alpha_i=C(A_i,B_i)-t-\beta_i$
+with the exact comparison value of \cite[Eq.~(1)]{L}.
+The input sets are of the form
+\[
+       A_i+\mu+f,\qquad
+       |\mu|\le q,\quad \bar f=0,\quad
+       \|f\|\le e,\quad [f]\le h
+\]
+and likewise for $B_i$, using the two sets of radii
+specified in the data and the common fixed weight
+$(s^2+b_i+A_i+B_i)^{-2}$ as in \cite{R}. Take the
+intersection with the positive Stieltjes functions
+of \cite[Eq.~(1)]{M} of sufficiently large common
+spectral mass bound. This is compact and convex in
+the local uniform topology by the bounded mass and
+dominated convergence for the means. Each nominal
+function is a finite sum of positive atoms at strictly
+positive frequencies, hence is a physical cap and
+vanishes at zero.
+
+Each ordinary link $i\to j$ uses the first input set
+at $i$ and the second at $j$, and must return the second
+at $i$ and the first at $j$. At the central link use
+two second inputs and require two first outputs.
+The tests of \cite{R} give continuous positive solutions
+and the required output inclusions. In particular
+\cite[Corollary 2.2]{M} bounds the absolute output means
+relative to their nominal functions by $h b_i$ at each
+label with the corresponding output radius $h$.
+Use this product rounded up for $q$. The common spectral
+mass bound may be taken to exceed both the nominal
+masses and all the first-neighbor to mark mass ratios
+from the finite list of bounded solution boxes.
+The combined input test for each label in
+\cite[Lemma 1.1]{G} gives positive comparison leaves.
+
+For clarity we give the scalar covering argument in
+Section~\ref{sec:cover}. The two conditions there imply
+the hypotheses of the construction of \cite{L}, which
+then produces the asserted infinite tree. The argument
+allows piecewise value bounds with multiple enclosures
+at shared endpoints. Indeed in the cut estimate of
+\cite[Lemma 3.3]{L} we only use a lower bound valid at
+every ratio, an upper bound at any chosen witness, and
+strict comparison of the two endpoints with such witnesses.
+Equivalently one may use as continuous lower and upper
+functions the minimum and maximum of the exact value over
+the two compact input sets. Joint continuity follows locally
+from the strictly interior ball test and uniqueness of
+the maximizing free masses. The latter follows since
+strict concavity near one maximum of a concave function
+precludes any other maximum.
+
+\begin{lemma}\label{lem:attain}
+For any finite list passing these tests with the outward
+mass ratios bounded strictly below one, the resulting tree
+has a unique positive maximizing probability with exponential
+decay.
+\end{lemma}
+\begin{proof}
+In the symmetric minimizing prefixes used in \cite[Section 4]{L},
+normalize the two central mark masses to one. Every prescribed
+ratio of the outer to the inner mark lies in a compact
+subinterval of $(0,1)$. At the solutions the free masses
+are bounded above and below by fixed positive multiples of
+their incident inner mark mass. Indeed the list is finite,
+the affine trials stay positive, and the strict ball bound
+in \cite[Theorem 2.1]{M} uses the coordinate norms including
+the possible leaf shift. Thus the real masses satisfy a common
+exponential bound in distance since the spacings are bounded.
+The terminal masses tend to zero. Hence both the bounded
+terminal charges times those masses and the change in energy
+from removing the terminal caps tend to zero. For the latter
+use the trace norm triangle inequality on the weighted edges
+in the caps and their links. The half cost is a bounded state
+times the terminal mass. Consequently a subsequential
+$\ell^1$ limit of the real masses on the infinite tree
+is positive everywhere and attains the norm after
+normalization. The trace formula is continuous here by
+Hilbert--Schmidt convergence of the square-root diagonals
+and boundedness of the adjacency.
+
+Every adjacency kernel vector vanishes on the marks by
+the leaf equations. It vanishes on the open gaps by the
+two-step recurrence since the marks at their ends are an
+odd distance apart. Thus it vanishes on the leaves as well.
+Apply \cite[Lemma 5.1]{U} for uniqueness.
+\end{proof}
+
+\section{Scalar tests}\label{sec:cover}
+At the central link the mark masses are one. With nominal
+caps let $K$ be the link objective at the trial.
+The initial state belongs to
+\[
+           t+\beta_i-\tfrac12(K+[0,g_{\rm c}])
+\]
+by the central gain bound $g_{\rm c}$ of \cite[Section 4]{R}.
+We require inclusion in the initial state interval $J_i$.
+
+At an ordinary link use mark masses $1,b$, so the ratio
+of \cite{L} is $1/b$. Use
+$A=L_i-tb_i-\beta_i$ and $B=t+\beta_j$ in the notation
+of \cite{G}. For incoming state $X$ the value to be minimized
+lies between
+\begin{equation}\label{eq:move}
+ \frac{X+A-K(b)-p_-(b)}{b}+B,\qquad
+ \frac{X+A-K(b)+p_+(b)}{b}+B ,
+\end{equation}
+by \cite[Theorem 1.2]{G}, with lower and upper penalties
+from \cite[Section 4]{R}. In a cell $b=c(1+\lambda)$,
+$|\lambda|\le l$, the trial objective $K$ is enclosed by
+\[
+             K_0+\lambda K_1-\lambda^2 H'/2
+\]
+as in \cite[Section 2]{R}. The penalties are constant
+over the cell. Write $J_j=[u,v]$.
+
+For the lower bound to be at least $u$ throughout, require
+in each cell
+\[
+ X\ge K_0+p_- -c(B-u)-A+
+   \max_{|\lambda|\le l}\left\{\lambda(K_1-c(B-u))
+                      -\lambda^2\inf H'/2\right\}.
+\]
+For the upper bound to be at most $v$ somewhere use
+any cell center $c$, requiring
+$X\le K_0-p_+-c(B-v)-A$. Finally compare each endpoint
+$b_e$ of the whole arrow with any center $c$ for which
+\[
+    (c-b_e)(X+A)>
+                c(K(b_e)+p_-(b_e))-b_e(K_0-p_+(c)).
+\]
+The witnesses may differ for the three upper tests. Each
+comparison for fixed masses is affine in the price since
+the penalties and curvature bounds hold on a whole price
+interval. Thus on any price subinterval use both endpoints
+with the same witness. Taking the best of those witnesses
+for each test gives a closed inner interval of states,
+rounding strictly inwards in the endpoint comparisons.
+These conditions imply \cite[Eqs.~(5)--(6)]{L} at every
+state in this interval. Sorting the intervals for the
+arrows out of $i$ and checking their union contains
+$J_i$ completes the scalar tests.
+
+\section{Certificate}
+The accompanying data files are \texttt{paving.dat.xz} in the
+first row and \texttt{paving-}$q$\texttt{.dat.xz} in each
+later row. Run with the headers \texttt{stencil.hpp},
+\texttt{linkgrid.hpp}, \texttt{response.hpp} and the C++
+standard library under the assumptions of \cite[Section 4]{S}.
+\begin{verbatim}
+g++ -std=c++17 -O3 -ffp-contract=off -fno-fast-math paving.cpp -o paving
+xz -dc paving.dat.xz paving-{15..59..2}.dat.xz | ./paving
+\end{verbatim}
+Use Bash for the brace expansion. The numbers read as binary64
+are the defining parameters. The verified interval starts
+below $1.274925581$ and ends above $1.2790084$.
+The table gives the lower endpoint of each batch rounded
+to eight decimals, counts of price ranges, retained arrows
+and retained cells, and bounds on the central and ordinary
+spacings. Consecutive ranges share endpoints, with $64$
+price subintervals per range. In total there are
+$213$ ranges and $304825$ retained cells. All outward ratios
+lie between $0.132$ and $0.972$. This proves Theorem~\ref{th:main}.
+\[
+\begin{array}{rrrrrrr}
+ q&\text{lower}&\text{ranges}&\text{arrows}&\text{cells}&
+       \text{center}&\text{outward}\\\hline
+ 13&1.27824610&20&3857&53451&9\text{--}11&11\text{--}21\\
+ 15&1.27767312&15&2672&31714&9\text{--}15&13\text{--}23\\
+ 17&1.27722750&14&2196&25199&11\text{--}15&15\text{--}25\\
+ 19&1.27687240&12&1671&18098&15\text{--}17&17\text{--}27\\
+ 21&1.27658368&11&1371&14486&15\text{--}21&19\text{--}29\\
+ 23&1.27634502&10&1127&11454&17\text{--}21&21\text{--}31\\
+ 25&1.27614502&9&1063&10538&19\text{--}23&23\text{--}33\\
+ 27&1.27597547&9&1070&9923&21\text{--}25&25\text{--}35\\
+ 29&1.27583034&8&995&8526&23\text{--}27&27\text{--}39\\
+ 31&1.27570506&7&932&7647&25\text{--}29&29\text{--}41\\
+ 33&1.27559616&7&956&7664&27\text{--}31&31\text{--}43\\
+ 35&1.27550090&7&960&7611&29\text{--}33&33\text{--}45\\
+ 37&1.27541715&7&957&7522&31\text{--}35&35\text{--}47\\
+ 39&1.27534318&7&980&7521&33\text{--}37&37\text{--}49\\
+ 41&1.27527759&7&991&7491&33\text{--}39&39\text{--}51\\
+ 43&1.27521923&7&1006&7461&37\text{--}41&41\text{--}53\\
+ 45&1.27516717&7&1014&7396&39\text{--}43&43\text{--}55\\
+ 47&1.27512061&7&1018&7315&39\text{--}45&45\text{--}57\\
+ 49&1.27507889&7&1031&7364&41\text{--}45&47\text{--}59\\
+ 51&1.27504143&7&1040&7313&43\text{--}47&49\text{--}61\\
+ 53&1.27500776&7&1055&9930&47\text{--}51&51\text{--}63\\
+ 55&1.27497747&7&1069&9843&49\text{--}53&53\text{--}65\\
+ 57&1.27495018&7&1086&9729&49\text{--}55&55\text{--}69\\
+ 59&1.27492558&7&1102&9629&51\text{--}57&57\text{--}71\\
+\end{array}
+\]
+
+Each file is a sequence of records. Each starts with
+the price endpoints, a scale for diagnostics, a decay
+parameter for trial selection, the number of price pieces,
+and the two pairs of radii $e,h$. Next come the numbers
+of labels, central choices and arrows. At each label take
+the state endpoints, charge $\beta$, trial comparison leaf
+and atom counts for $A,B$, followed by the pairs
+$(\mu^2,w)$ specifying the summands $ws^2/(s^2+\mu^2)$.
+A central choice gives a zero-based label and a spacing.
+An arrow gives its two labels, spacing, interval endpoints
+for $b$ and signed cell count. Its absolute value gives the number
+of cells. Positive uses linear subdivision and negative uses
+geometric subdivision. The code uses identical shared
+cell endpoints, certifies at the center over a radius
+enclosing the cell and takes the longest consecutive run
+passing all response bounds. Only retained cells are used
+in \eqref{eq:move}. The function \texttt{guess} supplies
+trial masses by a numerical iteration. The proof uses
+only the enclosures at these trials.
+
+\begin{thebibliography}{T}
+\bibitem{B} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/bands.pdf}{Joining periodic bands of Schur idempotent norms}.
+\bibitem{L} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/links.pdf}{A local criterion for exact Schur norms using one spacing at a time}.
+\bibitem{R} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/response.pdf}{Centered response bounds for a box of link parameters}.
+\bibitem{M} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/matched.pdf}{Certifying the response of a path to two unknown boundary functions}.
+\bibitem{G} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/linkgrid.pdf}{Fixed comparison leaves over a price interval and verified calculations on a single link}.
+\bibitem{S} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/stencil.pdf}{One frequency grid for integrals and uniform bounds}.
+\bibitem{U} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/localized.pdf}{A whole interval of Schur norms with unique exponentially localized maximizers}.
+\bibitem{C} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/greedy.pdf}{A greedy criterion for Schur norm intervals on a path with leaves}.
+\end{thebibliography}
+\end{document}

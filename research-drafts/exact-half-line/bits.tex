@@ -1,0 +1,207 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\diam}{\operatorname{diam}}
+\title[Reading bits from Schur optimizers]{A Schur norm interval with prescribed gap residues\\
+and the dimension of its maximizing probabilities}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+One fixed set of nine permitted outward spacings suffices
+to realize every value in an explicit Schur norm interval
+while prescribing every outward spacing modulo four. Use
+the square roots of the unique maximizing probabilities as
+points of a common Hilbert space. They include a compact
+set of Hausdorff dimension at least $2+2\log_{10}2$ on
+which the Schur norm varies by at most a constant times
+squared distance. Every level in the interval has dimension
+at least $2\log_{10}2$. We give two sets of parameters.
+\end{abstract}
+\maketitle
+
+\section{A product of prescribed data}
+Take a double ray with at most one leaf at each site and
+call the sites with leaves marks. Use the Schur multiplier
+norm of the zero--one biadjacency matrix on operators between
+complex coordinate Hilbert spaces. The weighted energy
+of a probability $p$ is $\Tr|DAD|$, where $A$ is symmetric
+adjacency and $D=\operatorname{diag}(\sqrt p)$.
+Write $I_q$ for the following intervals.
+\[
+\begin{array}{c|c|c|c}
+ q&I_q&\text{central gap}&\text{outward gaps (odd)}\\\hline
+ 131&[1.2747094626,\,1.2747094973]&123&127\text{--}143\\
+ 171&[1.2747055346,\,1.2747055378]&163&167\text{--}183
+\end{array}
+\]
+\begin{theorem}\label{th:bits}
+For either row, every $t\in I_q$ and every sequence
+$(b_j)_{j\ge1}$ of zeros and ones occur together.
+There is a marked double ray of Schur norm $t$, symmetric
+about the middle of its central gap, with spacings as in the
+table and outward spacing number $j$ on both sides satisfying
+\[
+                       d_j\equiv1+2b_j\pmod4 .
+\]
+There is a unique maximizing probability, positive at every
+vertex. The mass of the next outward mark divided by the
+current mark mass lies in $[0.1,0.992]$. All these maximizers
+satisfy uniform quadratic Hellinger stability.
+\end{theorem}
+The central gap is the unique shortest gap, so the sequence
+is intrinsic to the unlabelled tree. In particular different
+sequences at one price give nonisomorphic trees.
+
+\begin{proof}
+Use the tests of \cite[Sections 2--4]{P} with a single label,
+one central choice and identical nominal cap functions at
+both ends. Require the state interval to be covered twice,
+once by the arrows of each residue class. By
+\cite[Theorem 3.1]{L} the next arrow may be any passing arrow
+at the current state, which only uses the preceding choices.
+So the residue class can be prescribed at every step.
+
+Here are the two checks with the same interval arithmetic
+assumptions as in \cite[Section 4]{P}.
+\begin{verbatim}
+g++ -std=c++17 -O3 -ffp-contract=off -fno-fast-math paving.cpp -o paving
+./paving --bits < bits-131.dat
+./paving --bits < bits-171.dat
+\end{verbatim}
+The option tests coverage separately for each value of
+$\lfloor d/2\rfloor\bmod2$. For the first row it verifies
+$207$ cells, for the second $198$, in both cases over
+$64$ price subdivisions, with all nine arrows retained.
+The input intervals with binary64 endpoints contain the
+displayed intervals. The lower mass endpoint rounds upward
+and the upper rounds downward. Use \cite[Lemma 2.1]{P} for
+attainment and uniqueness and \cite[Corollary 4.1]{D} for
+stability.
+\end{proof}
+
+\section{Comparing the probabilities in one space}
+Embed all the trees in the double ray with a possible leaf
+at every integer, putting the left central mark at zero.
+Extend $p$ by zero on missing leaves and set $z=\sqrt p$.
+Use ordinary $\ell^2$ distance. We give the geometry also for
+other finite alphabets of odd spacings.
+
+\begin{theorem}\label{th:tree}
+Take a family of symmetric trees with the same central gap,
+bounded odd spacings, positive maximizing probabilities $p$,
+uniformly bounded adjacent mass ratios in both directions,
+and outward mark ratios in $[l,h]\subset(0,1)$.
+Write $t(z)$ for the norm and $m_n(z)$ for the mass at
+mark $n$ on the right, with $n=0$ at the right central mark.
+If $z,w$ agree in the first $n$ outward spacings and differ
+in the next, then uniformly
+\begin{align}
+ \|z-w\|^2 &\asymp m_n(z)\asymp m_n(w),\label{eq:dist}\\
+ |t(z)-t(w)|&\le C\|z-w\|^2 .\label{eq:norm}
+\end{align}
+The family may be closed up in the space of spacing sequences,
+with the same conclusions. The map to $z$ is bi-Lipschitz for
+an ultrametric on this closed family.
+\end{theorem}
+\begin{proof}
+The central masses are comparable to one by symmetry,
+bounded adjacent ratios and a geometric sum. Exponential
+decay gives uniform tightness. Under convergence of spacing
+sequences take a subsequential $\ell^1$ limit of the probabilities.
+It satisfies the same mass bounds and has limiting energy by
+trace norm continuity, using the common ambient adjacency.
+All finite induced tests on the limiting tree eventually occur,
+so the limiting energy is its norm. The maximizer is unique
+and there is uniform Hellinger stability by
+\cite[Corollary 4.1]{D} and its proof. Thus the limit is
+independent of the subsequence. Here the common central gap
+is assumed odd, as are the outward gaps.
+
+For the common prefix truncate at the two marks of depth $n$,
+including their leaves. The discarded mass is at most
+$C m_n(z)$ for the first tree. Hence the norm lost is at most
+$C' m_n(z)$ by \cite[Section 3]{D}. For a maximizing probability
+on this common finite fragment its square root is within
+$C''\sqrt{m_n(z)}$ of $z$ by stability, and likewise for $w$.
+This bounds both the squared distance and the norm difference
+by a constant times $M=\max(m_n(z),m_n(w))$.
+
+The smaller mark mass is comparable to $M$. To see this take
+$z$ to give the larger and write $\|z-w\|\le B\sqrt M$.
+Fix $k$ with $h^{-k/2}>2B$. When $n\ge k$ the coordinate
+of $z$ at mark $n-k$ is at least $h^{-k/2}\sqrt M$.
+The corresponding coordinate of $w$ is at least half as
+large, so $m_n(w)\ge (l/h)^k M/4$. For $n<k$ use the
+central mass bounds. The earlier of the two next marks
+has a leaf absent from the other tree and of mass comparable
+to $M$. This proves \eqref{eq:dist} and \eqref{eq:norm}.
+
+Assign a prefix of length $n$ radius $\sup_z\sqrt{m_n(z)}$
+over its extensions in the family. These radii decrease by
+at least a factor $\sqrt h$ in the sense that each child
+radius is at most $\sqrt h$ times its parent's. The radius
+of the longest common prefix of distinct words is therefore
+an ultrametric distance. For any extension $w$ of a prefix
+at a branching vertex, compare with an extension in another
+branch. Applying the mass comparison twice bounds all
+masses at that depth by a constant times $m_n(w)$.
+This proves the bi-Lipschitz assertion.
+\end{proof}
+
+\section{Dimension}
+\begin{cor}\label{cor:dim}
+In the closed family of Theorem~\ref{th:tree} suppose a symbol
+from an alphabet of size $b\ge2$ can be read from each
+outward spacing, and that every pair in a nondegenerate
+interval times the full one-sided symbol space occurs
+as the norm and symbol sequence. Put
+\[
+                  \alpha=\frac{2\log b}{\log(1/l)} .
+\]
+The set of square roots of the maximizing probabilities
+has positive $(2+\alpha)$-dimensional Hausdorff measure.
+Each norm fiber over that interval has positive
+$\alpha$-dimensional Hausdorff measure.
+At depth $n$ there are at least $c(b/h)^n$ distinct
+prefixes, for a constant $c>0$.
+\end{cor}
+\begin{proof}
+If some set of diameter $r$ meets the family, all its points
+in the family have norms in an interval of length at most
+$C r^2$ by \eqref{eq:norm}. Their sequences belong to a common
+symbol cylinder of uniform product probability at most
+$C' r^\alpha$, since a first difference after $n$ common
+spacings requires squared distance at least $c l^n$ by
+\eqref{eq:dist}. The same assertion holds if all words agree,
+using a singleton of probability zero. Thus any countable
+cover projects into rectangles covering the required product.
+Sum their measures using Lebesgue measure on the interval
+and uniform product probability on the sequence space.
+For a single fiber use only the cylinders. Finally a given
+prefix of length $n$ has norm range at most $C h^n$ by the
+truncation bound, and its symbol cylinder has probability
+$b^{-n}$. This gives the prefix count.
+\end{proof}
+
+For either row of Theorem~\ref{th:bits} take the closure of
+the realizations. Adjacent ratios are uniformly bounded by
+the finite solution boxes in \cite[Lemma 2.1]{P}. Thus
+Corollary~\ref{cor:dim} applies with $b=2$ and $l=1/10$.
+The dimension bounds are $2.60205\ldots$ for the whole
+set and $0.60205\ldots$ in each fiber. The readout map
+onto the product is continuous. Its price coordinate is
+quadratic in the precise sense of \eqref{eq:norm}.
+\begin{thebibliography}{T}
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/paving.pdf}{Certified intervals of Schur idempotent norms with unique localized maximizers}.
+\bibitem{L} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/links.pdf}{A local criterion for exact Schur norms using one spacing at a time}.
+\bibitem{D} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/dirichlet.pdf}{A Dirichlet energy for the deficit of a Schur norm and the cost of deleting vertices}.
+\end{thebibliography}
+\end{document}

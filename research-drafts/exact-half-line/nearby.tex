@@ -1,0 +1,431 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.95in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\dd}{\,d\nu}
+\title[Three consecutive odd gaps]{An effective interval at the first perfect Schur norm\\
+using three consecutive odd gaps}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+Every price strictly above the first perfect Schur norm
+$\sigma$ and within $10^{-12}$ of it is the exact norm of
+a double ray with leaves. At each price three consecutive
+odd spacings suffice, including at the center. The tree
+can be symmetric about a single mark. Its optimizing
+probability is unique, strictly positive and exponentially
+localized. We give the spacing rule and uniform bounds
+on successive mass ratios. No asymptotic cutoff remains
+in this interval.
+\end{abstract}
+\maketitle
+
+\section{The interval}
+Use the norm of the zero--one biadjacency mask as a Schur
+multiplier. On a double ray call a site with an extra leaf
+a mark. The one-mark norm is
+$\sigma=1.274705123672569848\ldots$ \cite{P}. This is the
+first perfect point of the full spectrum \cite{K}.
+Take the one-mark optimizing probability with mass rescaled
+to one at the mark. Use the constants of \cite[\S1]{W},
+\[
+ c=p_*,\qquad P=\sum_{j\ge1}p_j,\qquad
+ M=1+c+2P=16.77907999331\ldots,
+\]\[
+ r=.888831531331\ldots,\quad A=.973944768624\ldots .
+\]
+Here $c$ is the leaf mass, $P$ the mass of one bare arm.
+For a target $t>\sigma$ put
+\[
+   w=t-\sigma,\quad v=Mw,\qquad
+   C_n=\frac{.15925\,A r^n}{2v}.
+\]
+
+\begin{theorem}\label{th:main}
+For every $0<w\le10^{-12}$ there is a double ray with
+leaves of norm exactly $t$, invariant by reflection in a
+single mark, with infinitely many marks in both directions.
+All gaps belong to
+\begin{equation}\label{eq:menu}
+ \{2n+1:\ .314\cdot.538\le C_n^2\le .5\cdot.682,\quad
+                                         n\in\mathbb N\}.
+\end{equation}
+This set consists of at most three consecutive odd integers.
+There is a unique optimizing probability for the trace
+energy. It is positive at every vertex. Moving outwards
+from the center, the ratio of successive mark masses lies
+in $[.35,1.071]$ on the first step and $[.35,.993]$
+on every subsequent step.
+\end{theorem}
+
+In particular the norm is attained with exponential
+localization. At $w=0$ take the one-mark tree. The menu
+bound is the inequality
+\[
+              \frac{.5\cdot.682}{.314\cdot.538}<r^{-6}.
+\]
+The proof uses a single comparison function. An initial
+state near $1/2$ is available because the reflection fixes
+a mark. The center needs no exceptional spacing.
+
+\section{A comparison at every gap}
+We use the cost construction of \cite[\S\S1--4]{L}.
+Write $E$ for the trace norm of symmetric adjacency
+weighted on both sides by the square roots of the masses,
+and $E_o$ for the energy of one bare arm alone. Let $U$
+be its input in mark units. Thus $U(s)/s$ is the
+continued fraction message from the first site of this
+arm. Use $U$ as both nominal caps, with
+\[
+ D^*=s^2+c+2U,\quad
+ L=\int\log(D^*/s^2)\dd,\quad d\nu=2\,ds/\pi,\quad
+ \beta=\sigma P-E_o,\quad \alpha=C_t(U,U)-t-\beta .
+\]
+Here $C_t$ is the optimized single-mark value less the
+price of the leaf in \cite[Eq.~(1)]{L}. By the optimal
+value and the positive leaf equation on the one-mark tree,
+\begin{equation}\label{eq:bare}
+     L=\sigma(1+c)+2\beta,\qquad
+                       \int (D^*)^{-1}\dd=\sigma.
+\end{equation}
+
+Use an identical set of allowed inputs on the two sides,
+\begin{equation}\label{eq:set}
+ U+\mu+f,\qquad |\mu|\le q=ch,\quad
+ \bar f=0,\qquad
+ \|f\|\le e=.022\sqrt v,\qquad [f]\le h=.0003 .
+\end{equation}
+Here $\|f\|=\|f/D^*\|_{L^2(\nu)}$, $[f]=\sup |f|/D^*$,
+and bars denote averages with weight $(D^*)^{-2}d\nu$.
+Intersect with the nonnegative integral representations
+of \cite[Eq.~(1)]{B}, using a common sufficiently large
+spectral mass bound. As in \cite[\S2]{F}, this set is
+compact convex for local uniform convergence. It contains
+$U$ by the diagonal resolvent formula. The common bound
+may be taken to be $10$. In fact at the solutions below
+the first open mass in end units is less than two and bounds
+the outgoing spectral mass by the same formula.
+By \cite[Lemma 1.1]{G}, the leaf is positive for any two
+allowed inputs. Indeed even using $2q,2e,2h$ and residual
+$w$ in that lemma gives
+$\delta=w+4e^2/((1-2h)c)<.09v$, $2\delta/N<.1v$
+with $N=\|1\|^2>1.85$ by \cite{C}.
+
+Take a gap of length $d=2n+1$ with mark masses $1,b=y^2$.
+Use the solution value $K$ of \cite[\S2]{L}, namely
+the additional energy of this link over the exteriors,
+less $t$ times the total mass of the leaves and open
+spine sites. For actual inputs $U_1,U_2$ put
+\[
+         F=C_t(U_1,U)-\beta+b(C_t(U,U_2)-\alpha)-K .
+\]
+This is the ordinary cutting cost in units of the first
+mark. For the scale $\lambda=A r^n y$ we use the range
+\begin{equation}\label{eq:range}
+ .35\le b\le1.071,\qquad
+               3\le\lambda/(a_i v)\le10\quad(a_1=1,\ a_2=b).
+\end{equation}
+
+\begin{lemma}\label{lem:cost}
+For every link in \eqref{eq:range} and every two allowed
+inputs there is a positive maximizing solution, continuous
+in the inputs, returning two allowed outputs. Its cost obeys
+\begin{equation}\label{eq:cost}
+   F=w[P+b(1+c+P)]-.15925\lambda
+                        +[-.00022,.00011]\lambda ,
+\end{equation}
+where an interval on the right denotes enclosure.
+\end{lemma}
+
+\begin{proof}
+Choose $k\equiv n\bmod2$ nearest to $\log_r y$, and
+$x=\log_r y-k$. The even lengths $n_1=n+k,n_2=n-k$
+give $z_i=\lambda/a_i=A r^{n_i+x_i}$, $x_1=x=-x_2$
+with $|x|\le1$. Since $z_i\le10v<2\cdot10^{-10}<Ar^{189}$,
+both lengths are at least $190$. Use the joined trial
+of \cite[\S1]{W}, with these marks, their original leaves
+and both outside arms. The larger end can be called the
+first in \cite{C} by reflection.
+
+\subsection*{Trial}
+Write $K_0$ for the trial value with original inputs.
+By \cite[Theorem 1.1]{T} the trace energy less $\sigma$
+times the total mass is $(.15925\pm.00009)\lambda$.
+The free mass differs from $(1+b)(c+P)$ by at most
+$1000\lambda$. Removing the outside energies, using
+\eqref{eq:bare} and changing the price on free sites only,
+\[
+ K_0=(1+b)(\sigma+\beta-w(c+P))
+                      +(.15925\pm.000091)\lambda .
+\]
+Thus $L-tc-\beta+b(t+\beta)-K_0$ satisfies \eqref{eq:cost}
+with errors at most $.000091\lambda$ on both sides.
+We verify the response tests of \cite[Theorem 2.1 and
+Corollary 2.2]{B}, with the centered rows of
+\cite[Theorem 1.1]{R} and fixed comparison leaf of
+\cite[Theorem 1.2]{G}.
+
+Use the exact negative Hessian of energy as metric on
+relative variations of the free masses. It is positive
+definite by \cite{W}, so $\eta_0=0$. The trial gradient
+norm satisfies
+\[
+ g_0\le.0058\sqrt\lambda+800w<.00592\sqrt\lambda .
+\]
+Indeed the first term is \cite[Theorem 1.1]{T}.
+For a free mass $p$ the evaluation norm is at most
+$\sqrt{330/p}$ by \cite[\S2]{C}, also valid for a leaf.
+On each half the open masses at distance $j$ from the
+mark are at most $a_i r^j$ plus $4.5\lambda$ on just the
+last $100$ sites. Hence the sum of square roots over
+all free masses is at most
+$2\sqrt{1.071}(1+1/(1-\sqrt r))+200\sqrt{4.5\lambda}$
+and the price change costs less than $800w$.
+
+\subsection*{The ball test}
+For clarity we give the substitutions, with notation
+as in \cite[\S2]{B}, except that its maximum coordinate
+norm including the leaf correction is denoted by $m$.
+By \cite[Theorem 1.1]{C} and \cite[Corollary 1.2]{W},
+\begin{align*}
+ m&\le\sqrt{33/\lambda},\qquad
+ \zeta_i\le25z_i/c<4\cdot10^{-8},\quad
+ k_i>.99969,\quad b_i'<1.00031,\\
+ \|D_i-D^*\|&\le35z_i,\quad
+ T_i\le8600/a_i,\quad Z_i^2\le1.74/a_i,\quad C_i'\le Z_i,\\
+ \tau&\le340z_1z_2,\qquad Y<10^{-22},\qquad E_{\rm mix}\le2\lambda^2 v .
+\end{align*}
+Here $C_i'$ is the centered convention
+$\sqrt N\,|\overline L_i|$, and $E_{\rm mix}$ is the
+quantity called $E$ in that test. Its contributions to
+$g/\sqrt\lambda$, $g/\sqrt{a_i v}$ and $\eta$ are each
+below $10^{-8}$. Indeed $d+1\le20|\log\lambda|$ from
+$\lambda=A r^n y$, so one may use
+$m_1^*\le40m|\log\lambda|$ and
+$m_2^*\le120m^2|\log\lambda|$, then
+$\lambda|\log\lambda|^2<1.1\cdot10^{-7}$.
+
+Apply the joint bound \cite[Eq.~(1)]{C} to the sum of
+the two forcing terms of \cite[\S4]{B} with
+$w_i=a_i e b_i'$. Thus we can take
+\[
+  g=g_0+E_{\rm mix} m_1^*
+         +e\left(.0005\sum_i\sqrt{a_i}
+                       +.4102\sqrt{a_1+a_2}\right).
+\]
+Here $.00031\sqrt{1.74}<.0005$ and
+$.410\cdot1.00031<.4102$. In particular
+\begin{align*}
+ g/\sqrt\lambda
+ &<.00592+10^{-8}+.022(.001/\sqrt3+.4102\sqrt{2/3})<.014,\\
+ g/\sqrt{a_i v}
+ &<.00592\sqrt{10}+10^{-8}
+   +.022\left(.0005(1+1/\sqrt{.32})
+                   +.4102\sqrt{1+1/.32}\right)<.039 .
+\end{align*}
+The Hessian tolerance is bounded by
+\[
+ \eta\le 10^{-8}
+       +2(2\cdot1.00031\,e\cdot8600+2h\cdot1.74/.99969^3)
+       <.0053 .
+\]
+Taking $R=1.18g$ gives $\theta=mR<.095$.
+In particular for $\kappa=1-\eta$,
+$\gamma=(1+\theta/2)/(1+\theta)^2$ we have
+$1.18\kappa\gamma>1.02$ and
+$(1+\eta)((1-\theta)^{-3}-1)<.36<\kappa$.
+This proves the solution test.
+
+\subsection*{Returning to the same set}
+For the output test of \cite[Corollary 2.2]{B},
+$Q_i<10^{-15}$ by the above estimates, and
+$H_i<10^{-15}\sqrt v$. Use $F_i=S_iR$ in that test.
+Write $u_0=.04603$, so that $R/\sqrt{a_i v}<u_0$.
+The centered weighted output error divided by $\sqrt v$
+is bounded by
+\[
+       350\sqrt v+.410 u_0+
+                8600 u_0^2\sqrt v/.905+10^{-15}<.021 .
+\]
+For the centered weighted supremum the bound is
+\[
+       50 z_i/c+900 u_0\sqrt v+
+                      76000 u_0^2 v/.905+10^{-14}<.00018 .
+\]
+Here we used $\sqrt v<4.1\cdot10^{-6}$ and the centered
+uniform bound of \cite{C}. The mean is bounded by $ch$
+by the same output test since $U(0+)=0$. These estimates
+give the two required inclusions.
+
+\subsection*{Change of cost}
+Apply \cite[Theorem 1.2]{G} with residual $w$ at both ends.
+The absolute error common to the two inequalities is at most
+\[
+ E_{\rm mix}+\sum_i a_i e\,35z_i/.99969 < .000007\lambda .
+\]
+The additional comparison leaf errors
+$\sum a_i\delta_i(2\delta_i/N)$ and $2b w^2/N$ are each
+below $10^{-10}\lambda$ by the earlier $\delta_i\le.09v$
+bound. The optimization gain used only on the lower side
+is bounded by
+\[
+         \frac{(1+\theta)g^2}{2\kappa}<.000109\lambda .
+\]
+Together with the trial errors this proves \eqref{eq:cost}.
+\end{proof}
+
+\section{From one mark to the entire tree}
+Use symmetric chains centered at one mark. At both ends
+attach the bare arm with charge $\beta$ times the terminal
+mass. For prescribed mark masses define the cost $D$ by
+\cite[Eq.~(7)]{L}, namely $t$ times real mass less the
+whole energy, adding back the two separate arm energies
+and charges, and minimizing over free real masses.
+A single detached portion on one side has charges
+$\alpha,\beta$ in outward order. A lone mark with
+those charges has zero cost.
+
+We spell out three conventions for using \cite{L}.
+First, infinite arms here have finite total mass and
+bounded adjacency. Truncation gives the energy identities
+by trace norm convergence, since the square-root mass
+diagonals converge in Hilbert--Schmidt norm. At any
+positive frequency the resolvents converge by the
+resolvent identity. In the additional energy formulas
+one can also pass directly to the limit by domination
+by a constant times $\log(1+B/s^2)$ for a fixed finite
+chain and bounded prescribed data, by the matching
+expansion. The cost is finite convex homogeneous on
+nonnegative mark masses by the same argument as in
+\cite[\S3]{L}. At zero terminal mass its arm vanishes.
+Second, the central mark uses an ordinary leaf. The two
+neighboring links agree on that leaf at a fixed point
+by uniqueness for $C_t$. Thus \cite[Lemmas 3.2--3.3]{L}
+apply unchanged. The product of input sets has a fixed
+point, all free derivatives vanish there, and cutting
+one link between marks of masses $a,ab$ has cost increment
+bounded by $a$ times \eqref{eq:cost}. The lower bound
+uses the joined minimizer and the upper the detached ones.
+For a chain consisting of the central mark only use
+$C_t$ directly.
+Third, the first ratio of outer to inner mass is allowed
+slightly above one. For a finite chain the constraints
+are still linear with positive compact ratio intervals.
+In the limiting argument the strict upper bound below
+one from the second step on suffices.
+
+\subsection{Normalization}
+For a chosen finite sequence of spacings and ratio
+intervals on both sides, minimize $D/2$ on symmetric
+permitted mark masses with terminal mass one. Write
+$X_{\rm raw}$ for this minimum and use the state
+\[
+                      X=X_{\rm raw}/v+P/M .
+\]
+The initial half cost is $(t+2\beta-C_t(U,U))/2$.
+By \eqref{eq:bare} and \cite[Lemma 1.1]{G},
+\[
+           C_t(U,U)=L-tc+[0,2w^2/N],\quad
+                       .499<X\le .5 .
+\]
+On adding an identical spacing at both ends with outer
+to inner mass ratio $b=y^2$, before minimizing in $y$
+the new raw value is bounded by $(X_{\rm raw}+F)/b$
+using the two sides of \eqref{eq:cost}. Indeed cut
+one side and then the other, detaching two single marks
+of zero cost. Earlier mass prescriptions can be minimized
+at fixed ratio. After normalization the bounds are
+\begin{equation}\label{eq:map}
+     1+\frac{X-2C_n y}{y^2}
+           +[-.00022,.00011]\frac{\lambda}{b v}.
+\end{equation}
+
+\subsection{Choosing one of three gaps}
+Use $J=[.314,.464]$ after the first step. For each
+$X\in J$ and also at the initial state, choose $n$ with
+\[
+    .538\le G=C_n^2/X\le .682 .
+\]
+This is possible since $.538/.682<r^2$ and $C_0>1$.
+It gives \eqref{eq:menu}. Take the full interval of ratios
+given by
+\[
+                  y=s X/C_n,\qquad .88\le s\le1.073 .
+\]
+Then
+\[
+ b=s^2X/G,\qquad \lambda/v=2sX/.15925,\qquad
+                 \lambda/(bv)=2G/(.15925s).
+\]
+These satisfy \eqref{eq:range}. For $X\in J$ in fact
+$b\le1.073^2\cdot.464/.538<.993$. The main term of
+\eqref{eq:map} becomes
+\[
+                         1-G+G(1-1/s)^2 .
+\]
+The minimum of the lower bound is greater than $.314$
+since $1-.682-.00022\cdot10>.314$. The upper bound
+at $s=1$ is less than $.464$ since
+$1-.538+.00011\cdot10<.464$. At both endpoints the lower
+bound is strictly larger than the upper bound at $s=1$:
+\[
+       (1-1/s)^2>\frac{2}{.15925}(.00022/s+.00011)
+                            \qquad(s=.88,\ 1.073).
+\]
+Thus each new minimized state lies in $J$.
+
+\subsection{No earlier constraint binds}
+At any later minimizer, freeze the prescriptions from the
+outer mark of an earlier step onwards, with mass $B$ there.
+Cut that step on the two sides. The same bounds apply to
+the minimized inner part with a factor $B$ and an additive
+constant, the cost of one detached outer part. The state
+used for this comparison is exactly the state when that
+step was chosen. The strict endpoint test therefore makes
+every ratio interior even at this later minimizer.
+This is the key use of the two-sided cost bound.
+
+By convexity the finite cost is now at least
+$X_{\rm raw}(a+b')$ for \emph{all} mark prescriptions,
+with terminal masses $a,b'$. Indeed average with the
+reflection. A violation can be mixed a small amount into
+the symmetric minimizer while keeping all ratios admissible.
+Rescaling to terminal mass one contradicts minimality.
+Any finitely supported trial on the resulting infinite
+tree fits on a sufficiently long prefix with zero terminal
+masses. The trace formula therefore gives norm at most $t$.
+
+Conversely normalize each finite minimizer to central mass
+one. The free masses on each link are uniformly between
+positive multiples of the inner mark mass for this fixed
+$t$. This follows directly from the ball bound, the strict
+leaf shift bound and the finitely many trial lengths with
+compact phases. Thus all masses have a common summable
+exponential majorant on the infinite tree, extending real
+masses by zero beyond the prefix. Terminal masses tend to
+zero, so the half cost does too and removal of the caps
+costs $o(1)$ in energy. A subsequential limit is positive
+everywhere and attains $t$ after normalization.
+The unweighted adjacency has trivial kernel on $\ell^2$.
+The leaf equations force zero at all marks, odd gaps
+propagate zero to the entire spine, then the mark equations
+force zero at every leaf. Apply \cite[Lemma 5.1]{U} for
+uniqueness. This proves Theorem~\ref{th:main}.
+\begin{thebibliography}{T}
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/precision.pdf}{High precision enclosures of the first perfect Schur norm and its geometric decay parameter}.
+\bibitem{K} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/kernel.pdf}{The second derivative of the Schur idempotent norm spectrum is perfect}.
+\bibitem{W} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/wire.pdf}{Uniform curvature in a long gap for the Schur trace formula}.
+\bibitem{L} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/links.pdf}{A local criterion for exact Schur norms using one spacing at a time}.
+\bibitem{B} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/matched.pdf}{Certifying the response of a path to two unknown boundary functions}.
+\bibitem{F} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/paving.pdf}{Certified intervals of Schur idempotent norms with unique localized maximizers}.
+\bibitem{G} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/linkgrid.pdf}{Fixed comparison leaves over a price interval and verified calculations on a single link}.
+\bibitem{C} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/collar.pdf}{The response at both ends of arbitrarily long Schur links}.
+\bibitem{T} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/tension.pdf}{Joining actual one-leaf optimizers with an effective error on every long link}.
+\bibitem{R} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/response.pdf}{Centered response bounds for a box of link parameters}.
+\bibitem{U} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/localized.pdf}{A whole interval of Schur norms with unique exponentially localized maximizers}.
+\end{thebibliography}
+\end{document}

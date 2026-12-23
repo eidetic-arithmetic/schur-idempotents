@@ -1,0 +1,328 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\eps}{\varepsilon}
+\title{Rigidity inside a tripod and bounded distance spheres\\
+at the Schur branching threshold}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+At the Schur norm of three infinite arms, every long induced
+tripod in a reduced bipartite graph has a bare interior up to a
+constant distance from the shortest tip. In particular distance
+spheres have uniformly bounded size, and the only connected
+reduced example with at least three ends is the infinite tripod.
+We prove a version with exponential slack. The proof tests a
+possible extra neighbor against alternating sums that have
+arbitrarily small Gram norm even when their prescribed values
+extend far along the arms.
+\end{abstract}
+\maketitle
+\section{The interior of a tripod}
+Let $s(G)$ be the norm of Schur multiplication by the biadjacency
+matrix of a bipartite graph on operators between complex $\ell^2$
+spaces. Reduced means the absence of isolated vertices and of
+distinct vertices with identical neighborhoods. Let $Y$ be three
+infinite rays with a common endpoint $o$, and let $T_m$ be its
+ball of radius $m$ about $o$. Write
+\[
+ \tau=s(Y)=1.29024274856\ldots,\qquad
+ r\approx0.66887356094
+\]
+for the norm and mass decay parameter of \cite[Theorem 1.1]{S},
+where the displays indicate numerical approximations.
+\begin{theorem}\label{th:rigid}
+There is an absolute integer $K$ with the following property.
+Suppose $G$ is reduced, $s(G)\le\tau+r^m$ and $T_m$ occurs as
+an induced subgraph of $G$. Every neighbor of every site at
+depth at most $m-K$ in this tripod belongs to the tripod.
+Thus through radius $m-K$ the ball in $G$ agrees with the
+tripod, with all degrees fixed even on the boundary.
+\end{theorem}
+Only the norm of the tripod together with an extra vertex and,
+if needed, one vertex distinguishing two neighborhoods will
+be used. The same statement thus holds with a bound only on
+restrictions to at most $3m+3$ vertices.
+\begin{theorem}\label{th:spheres}
+There is an absolute $C$ such that for every reduced $G$ with
+$s(G)\le\tau$, every vertex $v$ and every integer $L\ge0$,
+\[
+                   |\{u:\dist(v,u)=L\}|\le C .
+\]
+In particular the pathwidth is uniformly bounded. Among
+connected reduced graphs in this class with at least three
+ends, $Y$ is the unique example.
+\end{theorem}
+This strengthens the linear ball estimate in \cite{L} and
+includes equality in the sphere bound of \cite{T}.
+
+\section{The Gram at the threshold}\label{sec:gram}
+Use real Hilbert factor vectors with squared lengths at most the
+norm of the mask. Vectors on opposite sides pair to the prescribed
+entries. Within each side denote the Gram by $G_0$, setting
+entries across sides to zero. For $Y$ take the maximizing
+probability $p$ of \cite{S}, writing $p_i$ for the mass per
+vertex at depth $i$. Put $D=\diag(\sqrt p)$, $A$ for symmetric
+adjacency, $H=DAD$ and $U=\operatorname{sgn}H$. As in
+\cite[\S2]{R},
+\[
+ D G_0 D=|H|,\qquad (G_0)_{vv}=\tau,\qquad
+ G_0\diag(p)G_0=A\diag(p)A .
+\]
+The last identity is obtained by squaring. The matrices here
+are used entrywise when unweighted.
+
+\begin{lemma}\label{lem:small}
+For same-side vertices $u,v$ of $Y$ at distance at least four,
+\[
+                        |(G_0)_{uv}|<0.24.
+\]
+\end{lemma}
+\begin{proof}
+Write $b_i=p_{i+1}/p_i$ and $a_i=(G_0)_{i,i+2}$ on one arm.
+The recurrence in the proof of \cite[Theorem 1.1]{S} is
+\[
+          a_i=\tau b_i(1-b_{i+1})+b_i b_{i+1} b_{i+2} a_{i+1}.
+\]
+Here are bounds $l_i\le b_i\le h_i$ and $c_i\le a_i$.
+\[
+\begin{array}{c|rrrrrr}
+ i&0&1&2&3&\text{even }\ge4&\text{odd }\ge5\\ \hline
+ l_i&.609&.706&.639&.692&.647&.686\\
+ h_i&.610&.707&.641&.694&.652&.690\\
+ c_i&.350&.440&.370&.420&.379&.420
+\end{array}
+\]
+The first two lines follow from the log ratio box of
+\cite[\S3]{S}, or by taking the entries of \texttt{star.json}
+divided by $10^{13}$ and the two terminal ratios at the nominal
+root, all with relative error $2\cdot10^{-6}$. For the third,
+substitution gives
+$c_i\le1.29l_i(1-h_{i+1})+l_i l_{i+1} l_{i+2} c_{i+1}$ in
+each column. Iterate using boundedness and uniform contraction.
+
+Take $v$ at the greater depth $j$, allowing ties. We must have
+$j\ge2$. In the diagonal square identity at $v$, after division by
+$p_j$ and removal of $v$ and the two vertices at $j-2,j+2$
+on its arm, the remaining sum of weighted squares is at most
+\[
+ \frac1{l_{j-1}}+h_j-1.29^2-
+ \frac{c_{j-2}^2}{h_{j-2} h_{j-1}}-c_j^2 l_j l_{j+1}<0.11 .
+\]
+The six cases $j=2,\ldots,7$ give upper bounds
+$.049,.089,.062,.104,.063,.102$, with the last two repeating.
+If $u$ is on the same arm, counting the root as on that arm,
+$p_u/p_j\ge0.72^{-4}$. Otherwise its weight ratio is at least
+one and there are two identical terms by arm permutation.
+In both cases the required square is below $0.24^2$.
+\end{proof}
+
+\subsection{Alternating tests}
+Call a bounded real function $\phi$ harmonic here if $A\phi=0$.
+We use the following functions, with unspecified values zero.
+\begin{itemize}
+\item On the even depths $2k$ take the value $(-1)^k$,
+including at $o$.
+\item On the odd depths $2k+1$ of arm $a$ take
+$(-1)^k t_a$ where $(t_1,t_2,t_3)$ is a permutation of $(1,-1,0)$.
+\end{itemize}
+For either type write $\phi_N$ for its truncation to depths
+at most $N$.
+\begin{lemma}\label{lem:alt}
+For all $N\le M$,
+\[
+          |\phi_N^\top G_0\phi_M|\le C r^{(M-N)/2}.
+\]
+Consequently the average of $b$ consecutive truncations has
+squared $G_0$-norm at most $C/b$, uniformly in the first cutoff.
+\end{lemma}
+\begin{proof}
+By the square identity,
+\[
+ |\phi_N^\top G_0\phi_M|
+ \le \|D^{-1}\phi_N\|_2\|D G_0\phi_M\|_2
+ =\|D^{-1}\phi_N\|_2\|D A\phi_M\|_2 .
+\]
+The first factor is $O(r^{-N/2})$ since $p_i\asymp r^i$.
+In the second, only depths $M,M+1$ can contribute and the entries
+before weighting are bounded by three. Sum the geometric estimate
+in both indices to get the second assertion.
+\end{proof}
+
+
+\section{Excluding every extra neighbor}\label{sec:proof}
+\begin{proof}[Proof of Theorem~\ref{th:rigid}]
+Set $t=\tau+r^m$. Use a real factorization of cost $t$ and
+write $F$ for its two within-side Grams on the tripod. Form
+families $X,Z$ on $Y$ supported on $T_m$ by placing the
+factor vectors of the two sides in orthogonal copies for $X$
+and reversing the copies for $Z$. Thus $XZ^*$ is the restricted
+adjacency extended by zeros. Then
+\begin{equation}\label{eq:resid}
+                     \|D X-U D Z\|_{\rm HS}\le C r^{m/2}.
+\end{equation}
+Indeed on expanding the square we have two positive terms of
+sum at most $2t$. The trace pairing of $U$ with the weighted
+restriction differs from $\Tr|H|=\tau$ by at most $C r^m$,
+by summing the absolute values of all omitted entries.
+
+Taking row $u$ at depth $i$ against the copy of the vector at
+$v$ gives, for all $v\in T_m$,
+\[
+                     |F_{uv}-(G_0)_{uv}|\le C r^{(m-i)/2}.
+\]
+Here is the detail at the tips. In the corresponding row of
+$U D A$ the omitted terms for neighbors of $v$ outside $T_m$
+are $O(r^{m/2})$, and $U D A=D G_0$.
+We can use the smaller depth by symmetry. Thus for any $f$
+bounded by one and supported through depth $M\le m$,
+\begin{equation}\label{eq:test}
+           |f^\top(F-G_0)f|\le C r^{(m-M)/2},
+\end{equation}
+since there are $O(1+M-j)$ ordered pairs of minimum depth
+$j$ in this range and $\sum_{k\ge0}(1+k)r^{k/2}<\infty$.
+
+Suppose a vertex $z$ outside the tripod touches a vertex $u$
+at depth $i\le m-K$. Any two of its neighbors have inner
+product at least $2/t-t$ by resolving their two prescribed
+unit pairings along the vector at $z$. Since $2/\tau-\tau>0.25$,
+Lemma~\ref{lem:small} and the row estimate show that every
+other neighbor on the tripod is at distance two from $u$,
+for all sufficiently large $K$. The same argument now applies
+to every pair in this set, since their depths are at most $i+2$.
+Hence the nonempty set $S$ of tripod neighbors of $z$ is
+contained in the neighbors of one vertex $w$ of depth at most
+$i+1$. This uses the tree property and is immediate also for
+a singleton.
+
+We claim that $\sum_{v\in S}\phi(v)=0$ for every alternating
+test above. Take $f$ the average of $b$ truncations at depths
+$i+2,\ldots,i+1+b$. Then
+\[
+ \left|\sum_{v\in S}\phi(v)\right|^2
+ \le t f^\top F f \le C\big(1/b+r^{(K-1-b)/2}\big)
+\]
+by Cauchy--Schwarz, Lemma~\ref{lem:alt} and \eqref{eq:test}.
+First fix $b$ large and then $K$ large, so this is less than
+one. The sum is integral, proving the claim. A singleton is
+therefore impossible. For the three neighbors of $o$ the odd
+tests require either none or all three. At every other $w$ the
+full set has just two elements. Thus $S$ is exactly the full
+neighborhood of $w$ in $Y$.
+
+Take row $w$ in \eqref{eq:resid} against the copy of the vector
+at $z$. The pairings with $Z$ are precisely column $w$ of $A$,
+including the zeros off $T_m$. The inner product of the factors
+at $z,w$ thus differs from $\tau$ by $O(r^{(K-1)/2})$.
+The two vectors are at squared distance at most
+$2r^m+C r^{(K-1)/2}<1/t$ for large fixed $K$. No opposite
+vertex of squared length at most $t$ can have different binary
+pairings with them. Reducedness gives a contradiction. If only
+local norm bounds are given, once $w$ is identified repeat the
+factorization on $T_m,z$ and any distinguishing vertex, with
+the same estimates.
+\end{proof}
+
+\section{Spheres and ends}\label{sec:spheres}
+\begin{proof}[Proof of Theorem~\ref{th:spheres}]
+The degrees are bounded by an absolute $D$ by
+\cite[Appendix A]{E}, since $\tau<1.30<\sqrt2$. In the
+infinite case one can retain any fixed number of neighbors
+and a distinguishing site for every pair before reduction.
+Fix a root $v$ and measure height by its distance. All edges
+change height by one. Fix $H>K+10$. Choose a geodesic from
+$v$ to each vertex at height $L$, for $L>2H$, and group by
+the vertex at height $H$. There are at most $D^H$ groups.
+We give the details of a binary decomposition, also useful with
+small slack in the norm bound.
+
+In any one group take a representative path
+$P=(x_0,\ldots,x_L)$. For another path $Q=(q_0,\ldots,q_L)$
+let $j$ be the last height at which $q_j$ is on $P$ or adjacent
+to $P$. If $j\ge L-H$, its endpoint is in a fixed-radius ball
+about $x_L$. Otherwise $j\ge H+1$ and $q_j$ is off $P$.
+Its neighbors on $P$ are a nonempty subset of
+$\{x_{j-1},x_{j+1}\}$. Construct an induced tripod as in
+\cite[\S3]{L}, using the suffix of $Q$ after this last contact.
+If both neighbors occur replace $x_j$ by $q_j$ and start the
+extra arm at $q_j$. Otherwise start the extra arm at the
+unique neighbor and pass through $q_j$. In each case the
+shortest arm has length at least $\min(j,L-j)-1$ and the
+modified spine is geodesic by height.
+
+The two-neighbor case contradicts Theorem~\ref{th:rigid}
+at $x_{j-1}$ because $x_j$ lies outside this tripod. In the
+single-neighbor case with neighbor $x_{j+1}$, the predecessor
+$q_{j-1}$ is outside the tripod and adjacent to $q_j$, again
+impossible. Consequently we have a split at $x_i$, $i=j-1$.
+Its two forward choices are $x_{i+1}$ and $q_{i+1}$. They are
+the only ones since $x_i$ has degree three. Reroute $Q$ to
+use $P$ through $x_i$ and group together the suffixes for this
+$i$. Each rerouted path is geodesic and together with $P$
+gives an induced tripod, with shortest arm $\min(i,L-i)$.
+
+This procedure can be iterated within the groups of suffixes,
+taking a representative from each. Equivalently it is a binary
+tree of decisions. Along $P$ take the recorded splits in
+increasing order, continuing along $P$ or entering the
+corresponding group. Only the latter choice requires a new
+representative. Split heights increase strictly since paths
+in that group already agree through the child of the preceding
+split. Terminal groups, including the representative and paths
+with last contact at least $L-H$, have boundedly many endpoints.
+
+For any two \emph{consecutive} decisions along a branch at
+heights $i<j$, there is a single geodesic bearing the two
+splits. At each, the geodesic together with an extra ascending
+arm to height $L$ is an induced tripod. Indeed if the first
+choice continues on the representative, use that very path.
+If it enters a group, use the new representative, whose
+suffix after height $i+1$ has no edges to the old spine.
+The old forward spine serves as the extra arm at $i$.
+This argument makes no assumption about edges between the
+two extra arms.
+
+The second split cannot be within the bare part of the first
+tripod or conversely, since the other split gives degree three
+at an internal spine vertex. Hence
+\[
+ j-i>\min(i,L-i)-K,\qquad j-i>\min(j,L-j)-K .
+\]
+If $j\le L/2$ this contradicts $i\ge H$, and if $i\ge L/2$
+it contradicts $L-j\ge H$. So there are at most two decisions
+on any branch. This proves the uniform sphere bound. Two
+consecutive spheres as bags give bounded pathwidth, component
+by component.
+
+Finally suppose some finite vertex set separates three infinite
+components of a connected graph in the class. Join vertices
+tending to infinity in two of these components by shortest paths.
+They must pass through the finite set. Local finiteness and a
+subsequence give a geodesic double ray $P$ with tails in those
+two components, since visits to the finite set are confined to
+a bounded length along any geodesic. Similarly a geodesic ray
+from $P$ can be taken with tail in the third component.
+It has a last contact with the closed one-neighborhood of $P$.
+As before, one neighbor gives a third arm at that neighbor,
+and with two neighbors one replaces the intervening vertex
+of $P$. These are all possibilities since $P$ is geodesic
+and the graph bipartite. We have an induced $Y$. Applying
+Theorem~\ref{th:rigid} for arbitrarily large $m$ forbids any
+additional neighbor of $Y$, proving the result.
+\end{proof}
+
+\begin{thebibliography}{T}
+\bibitem{E} Etz--Gray, \href{https://github.com/Jason1649/Math/blob/main/staging/idempotent-norms/papers/row-degree/Row-Degree-and-Schur-Idempotent-Norms.tex}{Row degree and the set of norms of idempotent Schur multipliers}.
+\bibitem{S} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/star.pdf}{The Schur norm and mass profile of the infinite tripod}.
+\bibitem{R} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/rates.pdf}{Sharp rates of accumulation on both sides of the first perfect Schur norm}.
+\bibitem{L} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/linear.pdf}{Linear growth and sharp local recovery at the tripod threshold for Schur idempotents}.
+\bibitem{T} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/tripod.pdf}{The tripod threshold for Schur idempotent norms}.
+\end{thebibliography}
+\end{document}

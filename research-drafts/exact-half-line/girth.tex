@@ -1,0 +1,189 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Z}{\mathbb Z}
+\title[Girth and the first two thresholds]{How much of the Schur spectrum is lost\\
+by forbidding short cycles?}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+Below the first perfect norm imposing any finite girth
+condition removes only finitely many Schur norms. In the
+limit toward forests the Hausdorff error is eventually
+exactly the excess of one bare cycle above $4/\pi$,
+asymptotic to $2\pi/(3g^2)$ at girth $g$.
+This is independent of both degree bounds as long as
+they are at least two. With row bound two and column
+bound at least three, each new forbidden circumference
+of sufficiently large even length removes exactly one
+more norm.
+\end{abstract}
+\maketitle
+
+\section{Girth and distance}
+Let $\N$ be the set of finite norms of Schur multiplication
+by zero--one matrices on operators between complex Hilbert
+spaces. Use the bipartite graph of a mask and permit infinite
+matrices. Write
+\[
+ c=4/\pi,\qquad
+ \sigma=1.274705123672569848\ldots
+\]
+for the norms of the double ray and the double ray with
+one extra leaf, the first accumulation point and the first
+perfect point respectively \cite{E,P}. Take any row and
+column degree bounds $a,b\ge2$, each possibly infinite.
+Let $X_g$ be the set of norms at most $\sigma$ with these
+bounds and girth at least $g$. Thus $X_\infty$ uses forests.
+Write $b_m$ for the norm of a bare cycle on $2m$ sites,
+and $s_m$ for its norm with one extra leaf.
+
+\begin{theorem}\label{th:main}
+For each finite $g$, $X_1\setminus X_g$ is a finite set
+of isolated points. For every sufficiently large integer
+$g$, uniformly in $a,b$, put
+$m(g)=\min\{m\text{ odd}:2m\ge g\}$. Then
+\[
+ d_{\rm H}(X_g,X_\infty)=
+              b_{m(g)}-c
+           =\frac{2}{m(g)}\csc\frac{\pi}{2m(g)}
+                       -\frac4\pi
+           \sim\frac{2\pi}{3g^2}.
+\]
+The farthest point is unique.
+\end{theorem}
+
+\begin{theorem}\label{th:loss}
+For all sufficiently large $m$,
+\[
+ X_{2m}\setminus X_{2m+1}=
+ \begin{cases}
+     \{b_m\} &m\text{ odd},\\
+     \varnothing&m\text{ even},\ a=b=2,\\
+     \{s_m\}&m\text{ even},\ \min(a,b)=2<\max(a,b).
+ \end{cases}
+\]
+For even $m$ and both bounds at least three this difference
+is contained in $\{s_m\}$. In particular for
+$2=a<b$ the number lost through girth $g$ is
+$\lfloor(g-1)/2\rfloor+C_{a,b}$ eventually. For $a=b=2$
+it is $g/4+O(1)$. With both bounds at least three the
+number lies between $g/4-O(1)$ and $g/2+O(1)$.
+\end{theorem}
+
+\section{Where cycles are forced}
+Repeated rows or columns can always be removed by taking
+one representative, without changing the norm by Schur
+factorization. This operation and deletion of isolated
+vertices preserve the degree and girth conditions.
+
+\begin{lemma}\label{lem:c}
+In some open interval $(c,c+\epsilon)$ the entire spectrum
+consists of the norms $b_m$ with odd $m$ lying in the interval.
+Their only connected reduced realizations, up to exchanging
+sides, are the corresponding cycles.
+\end{lemma}
+\begin{proof}
+There is no accumulation point in a sufficiently short such
+interval by \cite[Theorem D]{E}. Every norm there therefore
+has a finite connected reduced realization, by approximation
+from finite restrictions and taking the largest component.
+An infinite connected reduced realization is impossible
+by \cite[Theorem 1.1]{A} and the degree bound
+\cite[Theorem B]{E}.
+
+If noncycles occurred arbitrarily close, take a sequence of
+finite connected reduced ones with norms decreasing to $c$.
+Their orders tend to infinity. By \cite[\S8.5]{E}, along a
+subsequence they consist of two fixed ends connected by a
+path of length tending to infinity. Their limit norm is
+the maximum of the norms of those ends with a bare ray
+continued from each. Each such infinite graph is reduced,
+as can also be seen by taking the local limit at the end.
+By \cite[Corollary 1.2]{F} both ends are among the fifteen
+end patterns there. But every pair, once joined by a
+sufficiently long path, gives norm strictly \emph{below}
+$c$ by \cite[Theorem 1.1]{F}. This contradiction leaves
+only cycles. The formula \cite[\S8.1]{E}
+\[
+ b_m=\frac{2}{m}
+ \begin{cases}
+ \cot(\pi/(2m))&m\text{ even},\\
+ \csc(\pi/(2m))&m\text{ odd}
+ \end{cases}
+\]
+gives the assertion, including strict decrease through
+odd indices.
+\end{proof}
+
+\section{Proof of the theorems}
+There are only finitely many connected reduced masks up
+to isomorphism of norm at most $\sigma$ containing a cycle
+of length less than a fixed $g$. Otherwise, root at such a
+cycle and take a local subsequential limit, using degree
+at most four by \cite[Theorem B]{E}. The limit is infinite
+and connected, is reduced since twins can be detected in
+a ball of bounded radius about either twin, and still
+contains a cycle. Its norm is at most $\sigma$ by finite
+restriction, contrary to \cite[Theorem 2.1]{O}.
+
+If a value is lost, it has to be one of these finitely many
+norms, by connected realization \cite[Theorem 1.2]{A}.
+Alternatively take finite connected reduced witnesses
+converging to the value. The sets $X_g$ including the
+forest case are closed by restriction and disjoint sums.
+A sequence converging to a lost value must therefore
+eventually have girth below $g$. The same argument, or
+finite loss and closedness, gives isolation in $X_1$.
+
+For $g\ge54$ every connected reduced realization of norm at
+most $\sigma$ and girth at least $g$ containing a cycle is a
+bare cycle or a cycle with a leaf and circumference divisible
+by four \cite[Corollary 1.2]{B}. The bare even-indexed
+values already occur on paths of $2(m-1)$ vertices by
+Levene's path formula \cite[\S8.1]{E}. The odd-indexed
+values for large $m$ require their cycles by
+Lemma~\ref{lem:c}. Their nearest forest value is $c$,
+since $c$ occurs on a path with infinite length and eventually
+the excess is less than $\epsilon/2$. The remaining
+$s_m$ occur only if at least one degree bound is at least
+three. In that case $\sigma\in X_\infty$, and by
+\cite[Theorem 1.1]{R} for even $m$ we have
+\[
+           0<\sigma-s_m=O(\rho^m),\qquad
+               \rho=0.790\ldots<1 .
+\]
+This contribution is uniformly smaller than the largest
+odd-indexed excess for $2m\ge g$ large. Expansion of the
+cosecant proves Theorem~\ref{th:main}. In this argument
+one may always work with finite connected witnesses and
+then take limits. In particular every value outside
+$X_\infty$ at large girth must equal a single listed cycle
+value since the only limits of the relevant lists, $c$ and
+possibly $\sigma$, belong to $X_\infty$.
+
+For a single change of girth only cycles of the newly
+forbidden circumference can give a lost norm. If the smaller
+degree bound is two and the other is at least three, for even
+$m$ sufficiently large no other connected reduced realization
+of $s_m$ is available by \cite[Theorem 1.2]{T}. The value
+is isolated in the row-two spectrum there, so no disjoint
+sum avoiding that circumference works either. Summing the
+successive losses proves Theorem~\ref{th:loss}.
+
+\begin{thebibliography}{T}
+\bibitem{A} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/realization.pdf}{Connected realization of the entire Schur idempotent spectrum and its accumulation points}.
+\bibitem{B} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/bracelet.pdf}{The last cycles admitting two or more leaves below the first perfect Schur norm}.
+\bibitem{E} Etz--Gray, \href{https://github.com/Jason1649/Math/blob/main/staging/idempotent-norms/papers/row-degree/Row-Degree-and-Schur-Idempotent-Norms.tex}{Row degree and the set of norms of idempotent Schur multipliers}.
+\bibitem{F} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/ends.pdf}{The fifteen ends at the first accumulation point of Schur idempotent norms}.
+\bibitem{O} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/one-end.pdf}{An accumulation point requiring two ends in the Schur idempotent norm spectrum}.
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/precision.pdf}{High precision enclosures of the first perfect Schur norm and its geometric decay parameter}.
+\bibitem{R} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/ring.pdf}{Ordering the Schur norms of cycles with and without a leaf}.
+\bibitem{T} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/two-scales.pdf}{Two limits for the full row-two Schur spectrum at the first perfect point}.
+\end{thebibliography}
+\end{document}

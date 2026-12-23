@@ -13,3 +13,7 @@
 The [factorization appendix](accumulation.pdf) proves the real Gram completion and compactness facts used throughout. Related PDFs include [Comb](comb.pdf), [Connected interpolation](connected.pdf), [Ports](ports.pdf), [Rays](rays.pdf), [Spacing](spacing.pdf), and [Tripod](tripod.pdf).
 
 Cited companion notes are included as draft LaTeX sources, along with the [incidence interval guide](incidence-intervals.md). Some citations refer to earlier work outside this collection. Paper I’s citable version remains unchanged. To rebuild a selected PDF, run `latexmk -pdf -halt-on-error NAME.tex` in this directory. The Bridge checker uses Python 3 and NumPy.
+
+## The exact half-line (new research draft)
+
+[The exact half-line and the order of the Schur idempotent norm spectrum](exact-half-line/) joins the first interval to the entire half-line at the attained endpoint approximately 1.27470512367257, including the fixed-girth perfect-kernel result. Includes the original paper and a separate certificate and dependency package; see its own verification limits. This does not replace the published Paper I or any older draft.

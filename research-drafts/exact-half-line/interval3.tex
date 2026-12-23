@@ -1,0 +1,377 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\lo}{\ell}
+\newcommand{\hi}{h}
+\title[A Schur norm interval through the tripod]{A Schur idempotent norm interval through the tripod}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+The Schur idempotent norm spectrum contains the entire half-line
+starting at the norm of the alternating spacings three and seven,
+less than $1.289166$. Its initial segment passes through the
+infinite tripod norm on connected trees of pathwidth one.
+The key step is a greedy construction with three forbidden
+continuations. These force a short gap to be followed soon
+by a gap of at least seven. Reflection controls the resulting
+words with an arbitrary number of intervening fives.
+The inequalities for the finite list of comparisons and
+periodic patterns have integer certificates.
+\end{abstract}
+\maketitle
+
+\section{The interval}
+Write $s$ for the norm of Schur multiplication on operators
+between complex coordinate Hilbert spaces and $\NN$ for its
+finite values on zero--one masks. Identify masks with their
+bipartite graphs. Let $P(S)$ be a double ray with a leaf at
+each site in $S\subseteq\Z$, and write $f(S)=s(P(S))$,
+$T_j=f(j\Z)$. Put
+\[
+        R=f(\{0,3\}+10\Z),\qquad
+        \lo=1.2891658,\qquad \hi=1.290464 .
+\]
+The periodic pattern for $R$ has gaps $3,7$ alternately.
+Write $\tau$ for the norm of three infinite rays with their
+initial vertices identified.
+
+\begin{theorem}\label{th:main}
+We have
+\[
+       \lo<R<1.289166<\tau<1.290243<\hi .
+\]
+Every $t\in[R,\hi]$ is $f(S)$ with $\min S=0$ and successive
+gaps odd and at least three. In particular, $\tau$ lies in the
+interior of an interval realized by connected trees of maximum
+degree three and pathwidth one.
+\end{theorem}
+
+\begin{cor}\label{cor:half}
+$[R,\infty)\subseteq\NN$. For every $x$ in this half-line
+there is a connected, locally finite one-ended realization
+with girth as large as prescribed. Both degrees can be bounded
+by three up to $1.303639$.
+\end{cor}
+\begin{proof}
+Use Theorem~\ref{th:main} and \cite[Theorem 6.1]{D}.
+For the one-ended assertion in the new range use
+Lemma~\ref{lem:one} below. At $R$ take a one-sided periodic
+pattern, which contains all finite windows up to translations.
+\end{proof}
+
+A comparison moving one mark to the right and adding one more
+was sufficient at large minimum spacing \cite{O}. Here we use
+several continuations, allowing a chain of fives before the
+next long gap. All comparisons involve the same first move.
+We give the combinatorial proof independently of the numerical
+certificate generation.
+
+\section{The two finite tests}
+A word of gaps is read from left to right. Write $5^i$ for $i$
+successive copies of the gap five, including the empty word
+when $i=0$. A word $w$ gives marks at zero and all its successive
+partial sums. Denote this set by $S(w)$.
+
+\begin{lemma}[Comparison]\label{lem:comp}
+Let $W$ be any finite set of earlier marks contained in
+$(-\infty,-3]$. For $\lo\le t\le \hi$ and
+\[
+          w\in\{(3,3),\ (3,5,3),\ (3,5,5)\}
+\]
+we have
+\[
+    f(W\cup(2+S(w)))\le t
+             \quad\Longrightarrow\quad f(W\cup\{0\})\le t .
+\]
+\end{lemma}
+
+For a gap word $w$ and nonnegative integers $a,b$, take
+the spine piece with these successive gaps and $a$ extra bare
+sites at the left and $b$ at the right. Write $U(a,w,b)$ for
+the norm obtained by repeating this piece and its reverse
+periodically on a double ray. Thus the two joining gaps
+are $2a+1,2b+1$.
+
+\begin{lemma}[Reflections]\label{lem:ref}
+We have $T_5<\lo<R<1.289166$ and $T_3>\hi$. In the list
+\[
+ U(2+\mathbf1_{i<11},\,5^i\,3\,5^j,\,3)
+            \qquad (0\le i\le11,\quad 0\le j\le1),
+\]
+the entry $i=j=0$ equals $R$ and all the others are below
+$\lo$. The following four terminal bounds are also below $\lo$:
+\[
+ U(2,3,22),\quad U(2,3\,5,22),\quad
+ U(3,3\,5\,5,22),\quad U(2,5\,3\,5\,5,22).
+\]
+Here the single $3$ in the middle argument stands for the
+one-letter word.
+\end{lemma}
+
+The proofs by exact certificates are in Section~\ref{sec:cert}.
+The value of $\tau$ used in Theorem~\ref{th:main} is from
+\cite[Theorem 1.1]{S}.
+
+\section{Forcing a long gap}\label{sec:force}
+Call a finite or infinite sequence of marks admissible here
+if its gaps are odd and at least three and its gap word avoids
+all three words of Lemma~\ref{lem:comp}. A block between gaps
+at least seven has only threes and fives. If it contains a
+three, its word has the form
+\begin{equation}\label{eq:word}
+                           5^i\,3\,5^j,\qquad j=0,1.
+\end{equation}
+Indeed any three must be followed by a gap of at least seven
+either immediately or after one five, unless the sequence ends.
+
+\begin{lemma}\label{lem:tile}
+An admissible pattern has norm at most $R$.
+\end{lemma}
+\begin{proof}
+It suffices by finite restriction to treat finite patterns.
+We use the reflection bound \cite[Theorem 3.1]{F}, which bounds
+the norm of any tiling of the line by the supremum of the norms
+of the individual pieces repeated with their reflections.
+A block of all fives can be covered by separate single marks
+with two bare sites on each side. These cost $T_5$.
+On a block \eqref{eq:word} keep the last $\min(i,11)$ initial
+fives in the piece containing the three. If $i<11$, use
+three extra bare sites on the left, and if $i\ge11$, use two.
+Any preceding marks in the block get the single-mark pieces.
+Use three bare sites at the right of the piece containing the
+three. Two consecutive pieces fit because each gap of five
+used between pieces allows two sites on each side, and each
+gap of at least seven allows three. Fill leftover sites by
+bare singletons of cost $4/\pi$. Lemma~\ref{lem:ref} applies
+to all the pieces.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+For $R$ take the periodic example restricted to its marks at
+nonnegative sites. Suppose $R<t\le\hi$. Start with the mark
+at zero. Choose the smallest odd gap of at least three that
+keeps the current finite set of marks on the double ray at
+norm at most $t$. Stop on equality. A single mark has norm
+at most $T_5<t$ and each strict stage permits a further
+choice. Indeed as an added mark recedes, the norm converges
+to the old norm by the window bound of \cite[Section 1]{G}.
+We recall that if all windows of $n$ consecutive layers
+have norm at most $c$, the full norm is at most
+$c\sec(\pi/(n+1))$ when edges join consecutive layers.
+Give each spine site its own index and each leaf the next
+index. In the limit of a receding mark a fixed window
+sees at most one of the two parts.
+
+Suppose the process continues indefinitely. Its limit $S$
+has $f(S)\le t$ by finite restriction and has infinitely
+many enlarged gaps, meaning gaps greater than three, since
+$T_3>t$. At the end of any enlarged gap the site two places
+earlier was rejected. Thus the gaps starting at this endpoint
+cannot begin with a word in Lemma~\ref{lem:comp}, by
+translating the rejected site to zero and restricting the
+accepted pattern. It follows that the tail starting at the
+first enlarged endpoint is admissible. In fact if a forbidden
+word begins after an intervening gap of three, the run
+containing this gap has at least two threes, and at its start
+one already has the forbidden word $(3,3)$.
+
+Suppose $f(S)<t$. We will find arbitrarily late rejected
+trials whose part beyond some fixed initial segment has norm
+at most $R$. There are two cases.
+\begin{itemize}
+\item If threes eventually disappear, a late rejected trial
+after shortening an enlarged gap by two has only gaps at
+least five in this part, except possibly a final three.
+Use the single-mark pieces and, in that exception, the
+terminal piece for $U(2,3,22)$.
+\item Otherwise take arbitrarily late threes. Each is followed
+by $j$ fives, $j=0,1$, and then a gap $g\ge7$. Use the
+rejected trial shortening this $g$ to $g-2$, with no later
+marks. If $g\ge9$, the resulting late part remains admissible.
+For $g=7$, the terminal word is $3\,5^{j+1}$. For $j=0$ use
+$U(2,3\,5,22)$. For $j=1$ use $U(3,3\,5\,5,22)$ if the
+gap preceding the three is at least seven. If that gap is
+five, include the preceding mark as well and use
+$U(2,5\,3\,5\,5,22)$. The gap before the included five
+is at least five since $3\,5\,3$ is forbidden.
+\end{itemize}
+These terminal pieces have unlimited room on the right.
+On the left all earlier blocks separated by a gap at least
+seven are covered as in Lemma~\ref{lem:tile}. Within the
+last block any remaining earlier marks are single-mark pieces
+with two bare sites at each end, since the block before the
+last three had only fives. Thus the stated bound follows
+from Lemma~\ref{lem:ref}.
+
+Choose $n$ with
+$\max(f(S),R)\sec(\pi/(n+1))<t$. For one of these trials
+sufficiently far out, each window of $n$ layers either
+misses its new leaf, hence is bounded by $f(S)$, or lies far
+enough to the right to use the late bound $R$. The window
+estimate contradicts rejection. This proves $f(S)=t$.
+The tree is a double ray with single leaves, of pathwidth
+one by inserting a bag for each leaf and its parent between
+the consecutive spine bags meeting there.
+\end{proof}
+
+
+\section{One-ended realizations}\label{sec:one}
+\begin{lemma}\label{lem:one}
+Suppose $x$ is approached from below by norms of double rays
+with single leaves and odd gaps at least $q$, for some odd
+$q\ge1$. Then $x$ is attained by continuum many pairwise
+nonisomorphic one-ended rays with single leaves and these
+gap bounds. Every cofinite restriction has norm $x$ and every
+finite restriction has strictly smaller norm.
+\end{lemma}
+\begin{proof}
+By finite restriction choose finite nonempty mark sets $S_i$
+with $f(S_i)<x$ and $f(S_i)\to x$. They can be taken nonempty
+since the bare double ray has minimal norm in this family.
+Starting sufficiently far along a ray, place these sets
+successively, with each new gap odd and at least $q$.
+At every finite stage the norm for the marks so far on
+the full double ray can be kept strictly below $x$, with
+arbitrarily large choices for the next gap. Indeed when
+two finite sets separate, every fixed window eventually
+meets at most one set and the window bound gives convergence
+to the larger norm. Require also that the copy of $S_i$ be
+far enough from the initial vertex to include a finite
+restriction witnessing $f(S_i)-1/i$ or more, with the leftmost
+site of this restriction tending to infinity.
+Restriction now gives both norm claims and the value $x$.
+Leave at least three bare sites at the beginning. The ray
+from the unique degree-one vertex whose neighbor has degree
+two is then intrinsic, so two choices at every step give
+continuum many isomorphism types.
+\end{proof}
+
+\section{Certificate proofs}\label{sec:cert}
+Run \texttt{python3 interval3.py} with NumPy and python-flint,
+using the two files \texttt{interval3.json},
+\texttt{interval3.json.xz} in the same directory. All
+acceptance inequalities use integers or fractions. We give
+the specifications so the proof does not depend on how the
+test points or factorizations were found.
+
+\subsection{Reflections}
+For Lemma~\ref{lem:ref} use the convolution tests of
+\cite[Section 3]{G} implemented in \texttt{greedy.py}.
+For clarity these tests take real matrix Laurent polynomials
+$X,Y$ as trial factors of the periodic symbol $A$. The sum
+of squares along any row of all coefficients of $X$ or $Y$
+is the squared length of a corresponding factor vector.
+Correct $A-XY^*$ entry by entry in orthogonal coordinates,
+charging the absolute row or column sum of all residual
+coefficients to that vector. The largest corrected squared
+length is an upper bound. For a lower bound, test a trial
+Laurent polynomial $U$ against the weighted symbol using the
+constant Fourier coefficient of the trace pairing. Divide
+by an upper bound for $\|U\|$ obtained from absolute sums
+for $UU^*$ and by the sum of squared trial weights. This
+bounds the periodic norm from below by trace duality and
+the periodic formula \cite[Lemma 4.1]{F}.
+
+The uncompressed file contains the integer trial weights.
+The periods $5,3$ with one mark at zero use bandwidths $22,19$.
+For a piece with pads $a,b$ and word $w$ take
+$2(a+b+1+\sum w)$ sites, with tail marks at the reflections
+of the first half in reverse order. The ordinary pieces
+of Lemma~\ref{lem:ref} are in increasing order of $i$, then
+$j$. Use bandwidth $\max(3,\lfloor16/k\rfloor)$ for $k$
+marks in a full period, increased to seven for $i=j=0$,
+where we use both lower and upper bounds. For the four
+terminal tests use bandwidth four. This proves
+Lemma~\ref{lem:ref}.
+
+\subsection{Continuations}
+Use rooted matrices with row sites at even positions, root
+at site zero. The following finite test implies
+Lemma~\ref{lem:comp}.
+\begin{itemize}
+\item $A$ has spine $0,\ldots,43$ with one mark at site one.
+The 42 spine edges after that site have entry $1.000006$.
+\item $B_w$ has marks at $3+S(w)$ and spine from zero to
+16 sites beyond its last mark. All its edges have entry one.
+\end{itemize}
+All other edges of $A$ have entry one as well. For a real
+matrix $E$ with a designated column let $E+M$ join that
+column to the root row of $M$ by one edge of entry one.
+We check simultaneously
+\begin{equation}\label{eq:comp}
+ s(E+B_w)\le t\quad\Longrightarrow\quad s(E+A)\le t
+                 \qquad(\lo\le t\le\hi).
+\end{equation}
+Indeed to apply this, take the root at site $-1$ in the
+notation of Lemma~\ref{lem:comp}, with the prefix through
+site $-2$. Use finite left truncations. The premise of the
+lemma implies the premise of \eqref{eq:comp} by restriction.
+After the substitution extend the boosted bare portion to
+an infinite unit ray by \cite[Lemma 2.2]{E}. With
+$\cosh v=1.0125$ the inequalities
+\[
+  1.27324\cosh v<\lo,\qquad 2(0.000006)\sinh^2(42v)>1
+\]
+are checked using the rational recurrence for
+$\sinh(nv)/\sinh v$ and $4/\pi<1.27324$.
+This gives the conclusion on every finite restriction.
+
+Here are the checks of \eqref{eq:comp}. Use the rational space
+and five nonnegative coordinates of \cite[Section 2]{I},
+with the two functions $45y/(100+45y)$ and $y/(100+y)$.
+The file contains 382 upper test points, followed by
+their respective upper data for the three words in the order
+$(3,5,5),(3,3),(3,5,3)$, all in the integer scales of
+\cite{I}. For each word the positive matrix tests of
+\cite[Lemma 3.1]{P} give at each such point an upper bound
+on its optimized response at price $t$ of the form
+\[
+                      b-(\hi-t)m
+\]
+with $b$ the certified upper bound at $\hi$ and $m$ the sum
+of the two lists of diagonal multipliers. These inequalities
+are needed only where the corresponding Gram set is nonempty.
+For each endpoint separately the program rounds upward and
+takes the largest bound among the three words. Expand by
+interchanging the two variable atoms and including all
+coordinate rays as in \cite{I}.
+
+The file next lists 14308 cones generated by these rays,
+and for each of the two prices $\hi,\lo$ gives a list of
+lower Grams and rational forms for $A$ and one mixture per
+cone. At $\hi$ there are 361 Grams and at $\lo$ there are 71.
+Use the polynomial and positive matrix checks
+\texttt{lower}, \texttt{upper} of \texttt{interval7.py}.
+The routine \texttt{cover} checks the mixtures on the
+generators against the respective upper bounds, as well as
+independence and the parity criterion for covering the
+orthant \cite[Section 4]{P}.
+
+For an intermediate price take the same affine interpolation
+of the lower certificates on each cone as of the two endpoint
+prices. Each pair of lower Grams gives a feasible interpolated
+Gram by convexity, whose response dominates the interpolated
+minorant by concavity. For mixtures take product weights.
+This proves domination of each word's affine upper tests
+throughout, as in \cite[Lemma 2.1]{E}. The finite test
+\cite[Theorem 3.2]{P} gives \eqref{eq:comp} for all real
+prefixes, finishing the proof.
+
+\begin{thebibliography}{T}
+\bibitem{D} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/decorated.pdf}{A Schur norm half-line from decorated paths in high-girth graphs}.
+\bibitem{E} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/extension7.pdf}{A connected Schur norm interval between two periodic patterns}.
+\bibitem{F} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/reflection.pdf}{A local variational formula for Schur norms on trees and a sharp spacing theorem for pendant vertices}.
+\bibitem{G} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/greedy.pdf}{A greedy criterion for Schur norm intervals on a path with leaves}.
+\bibitem{I} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/interval7.pdf}{An interval of Schur idempotent norms below the infinite tripod}.
+\bibitem{O} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/onset.pdf}{Intervals of Schur idempotent norms start at the first perfect point}.
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/ports.pdf}{Rooted comparison for Schur multipliers by a finite convex containment test}.
+\bibitem{S} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/star.pdf}{The Schur norm and mass profile of the infinite tripod}.
+\end{thebibliography}
+\end{document}

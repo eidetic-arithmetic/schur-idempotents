@@ -1,0 +1,263 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\N}{\mathbb N}
+\title[Dirichlet energy and Schur norms]{A Dirichlet energy for the deficit of a Schur norm\\
+and the cost of deleting vertices}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+At a positive maximizing probability on a bipartite graph,
+a local inverse bound and a lower bound on entries of the
+polar factor turn the trace norm deficit into a Dirichlet
+energy up to constants. This works for every competing
+probability, including probabilities with zeros. A gap
+between the norm and the norm at infinity is then equivalent
+to a global quadratic stability estimate. In that case the
+norm lost on deleting any set of vertices is comparable
+to the maximizing mass of the set. We apply this to double
+rays with leaves realizing an interval of Schur norms.
+\end{abstract}
+\maketitle
+
+\section{An operator estimate}
+
+Let $H$ be an injective self-adjoint trace class operator on a
+coordinate Hilbert space with a finite or countable index set.
+Write
+\[
+ T=|H|^{1/2},\qquad J=\sgn H,\qquad
+ k_i=\|T^{-1}e_i\|^2
+\]
+with $k_i=\infty$ off the domain of the inverse.
+For $D=\diag(f_i)$, $f_i\ge0$, put
+\[
+ L(f)=\sum_i f_i^2|H|_{ii}-\|DHD\|_1.
+\]
+Here $\|\cdot\|_1$ is trace norm. We require only finiteness
+of the sum and use $DHD=(TD)^*J(TD)$ with $TD$ defined
+by its Hilbert--Schmidt columns.
+
+\begin{lemma}\label{lem:op}
+For any simple graph of maximum degree at most $\Delta\ge1$
+on the coordinates with edge set $P$,
+\begin{equation}\label{eq:op}
+ \frac{1}{2\Delta}\sum_{\{i,j\}\in P}
+ \frac{|J_{ij}|^2(f_i^2-f_j^2)^2}{f_i^2 k_j+f_j^2 k_i}
+ \ \le\ L(f)\
+ \le\ \sum_{i<j}\Re(H_{ij}J_{ji})(f_i-f_j)^2 .
+\end{equation}
+Omit terms on the left with either inverse norm infinite or
+both entries zero. The upper bound holds when
+$\sum_{i,j}|H_{ij}J_{ji}| f_i^2<\infty$.
+\end{lemma}
+\begin{proof}
+Test the trace norm by $J$ and use $HJ=|H|$ for the upper bound.
+For the lower bound let $F=TD$, $G=JF$, and extend
+$\sgn(F^*G)$ by the identity on the kernel to obtain
+a self-adjoint unitary $U$. For $Z=G-FU$ we have
+\[
+       \|Z\|_{\rm HS}^2=2L(f),\qquad
+       FG^*-GF^*=FZ^*-ZF^* .
+\]
+First take $f$ finitely supported. The left side of the second
+identity is $T[D^2,J]T$. Test between $z_i=T^{-1}e_i$ and
+$z_j=T^{-1}e_j$ and use $F^*z_i=f_i e_i$. This gives
+\[
+ |(f_i^2-f_j^2)J_{ij}|
+ \le f_i\sqrt{k_j}\,\|Ze_i\|+f_j\sqrt{k_i}\,\|Ze_j\|.
+\]
+By Cauchy--Schwarz each quotient in \eqref{eq:op} is at most
+$\|Ze_i\|^2+\|Ze_j\|^2$. Sum and then pass to general $f$ by
+truncation, Hilbert--Schmidt convergence and Fatou's lemma.
+\end{proof}
+
+\section{The graph of a mask}
+
+Use the symmetric adjacency $A$ of a connected, bounded-degree
+bipartite graph on $V$ with at least one edge. Write $t$ for
+the Schur norm of its biadjacency mask on operators between
+complex coordinate Hilbert spaces. For any probability $x$ put
+\[
+       D_x=\diag(\sqrt x),\qquad E(x)=\|D_x A D_x\|_1.
+\]
+Thus $t=\sup_x E(x)$ by the trace formula. Assume $E(p)=t$
+with $p_i>0$ at every vertex. Use $H=D_p A D_p$ in Section 1.
+We will impose the following conditions for some $R,K<\infty$
+and $\eta>0$.
+\begin{enumerate}
+\item On every edge $i\sim j$ we have $p_i/p_j\le R$ in either
+direction.
+\item $H$ is injective and $k_i p_i\le K$ on $V$.
+\item $|J_{ij}|\ge\eta$ on every edge.
+\end{enumerate}
+For the Dirichlet energy take conductances $q_{ij}=\min(p_i,p_j)$,
+\[
+ \EE(f)=\sum_{\{i,j\}\in P} q_{ij}|f_i-f_j|^2
+ \qquad(P\text{ the graph's edges}).
+\]
+
+\begin{theorem}\label{th:gap}
+Under these conditions, for every probability $x$,
+\begin{equation}\label{eq:gap}
+ \frac{\eta^2}{2\Delta K}\EE(\sqrt{x/p})
+ \ \le\ t-E(x)\ \le\ \sqrt R\,\EE(\sqrt{x/p}).
+\end{equation}
+Here $\Delta$ bounds the vertex degrees. For every $F\subsetneq V$,
+the same two constants compare $t-s(G\setminus F)$ with
+\[
+ \lambda_F=\inf\{\EE(f): f|_F=0,\ \|f\|_{\ell^2(p)}=1\},
+\]
+where $s$ denotes Schur norm and deletion means induced restriction.
+\end{theorem}
+\begin{proof}
+The diagonal identity $|H|_{ii}=t p_i$ follows as in
+\cite[Lemma 5.1]{L}. Indeed take the block diagonal matrix of
+within-side Grams in a Schur factorization at $t$. Conjugating
+it by $D_p$ gives a positive trace class operator dominating both
+$\pm H$ with trace at most $t=\Tr|H|$. Equality on the two
+spectral subspaces forces this operator to equal $|H|$.
+For $f=\sqrt{x/p}$ this gives $L(f)=t-E(x)$. The absolute
+summability for the upper bound in Lemma~\ref{lem:op} follows
+from $|H_{ij}|\le\sqrt R\,q_{ij}$ on edges.
+On the left use
+\[
+ f_i^2k_j+f_j^2k_i\le K(f_i^2+f_j^2)/q_{ij},\qquad
+ (f_i+f_j)^2\ge f_i^2+f_j^2 .
+\]
+For the last assertion take the infimum, using
+$\EE(|f|)\le\EE(f)$ and the trace formula on the remaining graph.
+\end{proof}
+
+\begin{lemma}\label{lem:auto}
+Condition 2 holds with $K=tB^2$ if for each $i$ the equation
+$Ay=e_i$ has a finitely supported solution of $\ell^1$ norm
+at most $B$. For trees, condition 1 implies the edge bound of
+condition 3 with $\eta=1/(2\sqrt{1+2(\Delta-1)R^2})$ when
+$H$ is injective.
+\end{lemma}
+\begin{proof}
+Given a solution, $z=D_p^{-1}y/\sqrt{p_i}$ satisfies $Hz=e_i$.
+This implies dense range and hence injectivity. Moreover
+$k_i=\langle |H|z,z\rangle\le t\|y\|_1^2/p_i$ by the diagonal
+identity and positivity.
+
+For a tree, cut $i\sim j$ and let $a,b$ denote the two endpoint
+diagonals of $(uI+\mathrm i H_{\rm cut})^{-1}$ at $u>0$.
+With $h=H_{ij}$ we have \cite[Lemma 5.1]{L}
+\[
+ J_{ij}=\frac{2}{\pi}\int_0^\infty\frac{hab}{1+h^2ab}\,du.
+\]
+If $l,m$ are the squared row norms at the ends after cutting,
+then $a\ge u/(u^2+l)$ and $b\ge u/(u^2+m)$ by bipartiteness and
+the spectral theorem. Thus the integrand is at least
+$hu^2/(u^2+l+m+h^2)^2$. Integration gives
+$h/(2\sqrt{l+m+h^2})$. Each other incident edge has weight
+at most $Rh$, proving the claim.
+\end{proof}
+
+\section{Gap at infinity}
+Set $t_\infty=\inf_{F\ {\rm finite}}s(G\setminus F)$, with
+the empty graph of norm zero. For a probability $x$ write
+\[
+          d(x)=1-\langle\sqrt p,\sqrt x\rangle^2 .
+\]
+This lies between one half and one times
+$\|\sqrt p-\sqrt x\|_2^2$. We always have $t-E(x)\le 2t d(x)$
+and $t-s(G\setminus F)\le2t p(F)$. Indeed, as in
+\cite[Section 1]{H}, $B=A\circ J$ has operator norm at most
+$t$ by the Schur bound, and
+$E(x)\ge\langle B\sqrt x,\sqrt x\rangle$ with equality at $p$.
+Thus $(tI-B)\sqrt p=0$ and we can discard the component of
+$\sqrt x$ along $\sqrt p$. Take $x$ proportional to the
+restriction of $p$ off $F$ for the second claim, treating
+$F=V$ separately.
+
+\begin{theorem}\label{th:equiv}
+Under the conditions of Theorem~\ref{th:gap}, the following
+are equivalent, with positive constants independent of the
+test arguments.
+\begin{enumerate}
+\item $\EE(f)\ge c\,{\rm Var}_p f$ for all $f\in\ell^2(p)$.
+\item $t-E(x)\ge c' d(x)$ for every probability $x$.
+\item $t-s(G\setminus F)\ge c''p(F)$ for every $F\subseteq V$.
+\item $t_\infty<t$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The first implication follows by Theorem~\ref{th:gap}.
+The second follows since $d(x)\ge p(F)$ for $x$ supported
+off $F$. For the third, delete one vertex.
+If the first assertion fails, take mean-zero unit vectors
+$f_n$ with $\EE(f_n)\to0$. A weak subsequential limit is
+constant by coordinate convergence and connectedness,
+hence zero. On that subsequence, for each fixed finite $F$,
+replace $f_n$ by $f_n\mathbf1_{V\setminus F}$. The change tends
+to zero in norm and in energy since
+$\EE(g)\le 2\Delta\|g\|_{\ell^2(p)}^2$. Thus $\lambda_F=0$ for
+every finite $F$, so Theorem~\ref{th:gap} gives $t_\infty=t$.
+\end{proof}
+
+\section{Trees realizing intervals}
+
+Take a double ray with a single leaf at each of a sequence
+of marks indexed in both directions by $\mathbb Z$. Suppose
+the spacings are odd and bounded. Assume $p$ maximizes, is
+everywhere positive, and satisfies condition 1.
+\begin{cor}\label{cor:rays}
+The four assertions of Theorem~\ref{th:equiv} hold if and
+only if on each side of a fixed central mark the total
+mass from any mark outward, including its leaf, is at most
+a fixed multiple of that mark's mass. In particular the
+assertions hold uniformly for the trees produced by any one
+finite list as in \cite[Lemma 2.1]{P}.
+\end{cor}
+\begin{proof}
+The leaf equations in $Ay=e_i$ prescribe all mark entries.
+Every open gap is an even path, so its equations with these
+boundary data are solved uniquely by alternating substitution
+starting at the ends. The mark equations then prescribe
+the leaves. The solution is supported in a bounded neighborhood
+of $i$ and has bounded $\ell^1$ norm, uniformly by the bound on
+the spacings. Apply Lemma~\ref{lem:auto}.
+
+Test the first assertion of Theorem~\ref{th:equiv} on an outward
+tail indicator for necessity, since the complementary mass is
+bounded below by the central mass. For sufficiency root at
+the central mark $o$. At every edge the mass on the far side
+is at most $D q_{ij}$ for some uniform $D$, by bounded spacings
+and adjacent ratios. With $g=f-f_o$, telescope $|g|^2$ along
+the rooted paths, take absolute values and sum to get
+\[
+ \sum_i p_i|g_i|^2
+ \le D\sum_{\{i,j\}\in P}q_{ij}\big||g_i|^2-|g_j|^2\big|
+ \le D\sqrt{2\Delta\,\EE(f)\sum_i p_i|g_i|^2}.
+\]
+This proves the first assertion. In \cite[Lemma 2.1]{P} the
+strict solution boxes give uniform adjacent ratios and the
+outward mark ratios are bounded above by a constant below
+one from either end of the central gap. The tail condition
+follows by geometric summation, uniformly also across that
+gap by symmetry.
+\end{proof}
+
+Thus for the whole closed interval in \cite[Theorem 1.1]{P}
+one can choose trees with a common positive gap at infinity.
+For instance, cutting just beyond two opposite marks gives a
+finite induced tree whose norm deficit from the full tree is
+comparable to the sum of those mark masses. Both estimates
+are uniform in the price and the two truncation depths.
+\begin{thebibliography}{T}
+\bibitem{L} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/localized.pdf}{A whole interval of Schur norms with unique exponentially localized maximizers}.
+\bibitem{H} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/hellinger.pdf}{Hellinger stability at the first perfect Schur norm and an energy bound for arbitrary spacings}.
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/paving.pdf}{Certified intervals of Schur idempotent norms with unique localized maximizers}.
+\end{thebibliography}
+\end{document}

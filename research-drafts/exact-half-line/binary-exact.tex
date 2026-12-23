@@ -1,0 +1,301 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\eps}{\varepsilon}
+\title[The exact binary spectrum]{An isolated point and a closed interval\\
+for two spacings of a Schur idempotent}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+On the double ray place leaves with every spacing equal
+to $q$ or $q+2K$, for $K=1,2$ and $q$ sufficiently large
+and odd. The spectrum of Schur norms consists of the
+long-spacing periodic value and the closed interval from
+a single short gap to the short-spacing periodic value.
+Every feasible past extends to every prescribed price in
+the interval for which it is feasible. We use a choice of
+distances between short gaps that forces decay of optimizing
+mass even at prices arbitrarily close to the bottom of the
+interval. We also describe the isolated words, the mixing
+part of the sublevel set and the multiplicity of the levels.
+\end{abstract}
+\maketitle
+
+\section{The spectrum}
+Take a two-sided word $w\in\{0,K\}^\Z$. Starting with a
+mark at zero, use successive gaps $q+2w_i$ in both directions
+on the double ray and put one leaf at each mark.
+Write $f_q(w)$ for the Schur multiplier norm of the
+biadjacency mask on operators between complex coordinate
+Hilbert spaces. Use
+\[
+       T_d=\text{constant spacing $d$ norm},\qquad
+       U=U_{q,K}=f_q(\ldots KKK0KKK\ldots).
+\]
+Call a zero a defect, and $K$ the default. Fix $K=1$ or $2$.
+
+\begin{theorem}\label{th:exact}
+For every sufficiently large odd $q$,
+\[
+         \{ f_q(w): w\in\{0,K\}^\Z\}
+                   =\{T_{q+2K}\}\ \cup\ [U,T_q],
+                     \qquad T_{q+2K}<U<T_q .
+\]
+Only the constant default word gives the isolated point.
+Exactly the single-defect words give $U$. For each
+$U<t\le T_q$ there are continuum many pairwise nonisomorphic
+recurrent realizations with full norm on both tails.
+Periodic values approximate each such $t$ strictly from below.
+\end{theorem}
+
+\begin{theorem}\label{th:past}
+For the same $q,K$ and every $U\le t\le T_q$, any prescribed
+left-infinite past admitting an extension of norm at most
+$t$ admits one of norm exactly $t$.
+\end{theorem}
+
+The first jump, the upper interval and the limiting
+description are given in \cite{B}. The issue here is to
+exclude further gaps even on scales arbitrarily small
+compared to $U-\sigma$, with $\sigma$ the one-mark norm.
+Our construction uses the local saving and mass formulas
+of \cite{D}. We use neither an explicit onset threshold
+in $q$ nor a numerical approximation of a Schur norm.
+
+\section{Filling all the way down to one defect}
+Uniformly for fixed $K$ put
+\[
+ q=2n+1,\quad \eta=n\bmod2,\quad
+ D=r^n\JJ_\eta(1,1)\sim T_q-\sigma,\quad
+ a=r^{2K},\quad h=(1+a)/2,\quad \lambda=(1-a)/2
+\]
+with $0.88883<r<0.88884$ as in \cite{O}.
+By \cite[Theorems 1.2--1.3]{B} we have
+$U=\sigma+(h+o(1))D$, and every fixed upper fraction
+$[\sigma+\beta(T_q-\sigma),T_q]$ with $h<\beta<1$
+is filled for large $q$. Thus to prove the set equality
+it suffices to handle arbitrary sequences with
+\[
+              q\to\infty,\qquad 0<t-U=o(D).
+\]
+Indeed any sequence of missing values must have this
+property. We may take $\eta$ fixed.
+
+Let $G,Q$ be the interaction and its dual of
+\cite[Lemma 2.1]{D}, so $G(x,y)=\inf_{s>0}(s x+Q(s)y)$.
+We need
+\[
+    Q(as)=Q(s)/a,\qquad 0<a\le-s Q'(s)/Q(s)\le1/a .
+\]
+The fixed point of $Q$ is $g=G(1,1)/2>0$ by strict
+convexity and symmetry. Let $\alpha_0$ be the exact tail
+ratio at the one-defect value. Since $\alpha_0\to a$,
+one can choose an integer $N\to\infty$ so that
+\begin{equation}\label{eq:z}
+        t=U+\lambda D\alpha_0^N z,\qquad
+                    ag/4\le z\le g/2 .
+\end{equation}
+Take the largest integer with $z\le g/2$.
+
+\subsection{The rule}
+Each finite list of defects is understood with default padding
+forever in both directions. Call it feasible when its norm
+is at most $t$. At the right mark of the last defect take
+the largest bonus $b$ preserving feasibility. A bonus adds
+$b$ times the mass at that mark to the trace energy before
+maximizing over probabilities. The resulting value is $t$
+and is attained by \cite[Lemma 3.1]{D}. Use the state
+\[
+       x=\frac{b}{z e_N},\qquad e_N=D\alpha_0^N/p_0 ,
+\]
+where $p_0$ is the marked mass of the one-leaf probability.
+Thus $x\le1+o(1)$ and the one-defect state is $1+o(1)$.
+
+Take $\theta=1/500$. Start with one defect. After each
+defect choose the least integer $j\ge0$ such that appending
+a new defect after $2N+j$ default gaps is feasible with
+state $y\ge\theta$. All limits below are uniform in the
+prefix and any subsequent feasible continuation. In fact
+the following hold for all sufficiently large indices of
+any sequence under consideration.
+\begin{enumerate}
+\item The rule is always possible and $1\le j\le J$ for a
+fixed $J$.
+\item On every step the new state satisfies
+\begin{equation}\label{eq:out}
+                 y\le 1-a(1-\theta)+o(1).
+\end{equation}
+\item From the second step on, in every optimizing
+probability on a later feasible finite list with the largest
+bonus at its last right mark, the ratio of the right marked
+mass at the earlier defect of the step to that at the later
+defect exceeds $1.01$.
+\end{enumerate}
+
+\begin{proof}
+By \cite[Lemma 5.1]{D}, if a bounded $j$ is feasible
+then
+\begin{equation}\label{eq:map}
+                  y=1-a^j Q(zx)/z+o(1).
+\end{equation}
+For $j=0$ the right side is negative uniformly since
+$zx<g$ and $z\le g/2$. Conversely, given any uniform
+positive margin in
+\[
+                   \theta+a^j Q(zx)/z<1 ,
+\]
+that lemma guarantees feasibility with state at least
+$\theta$. Here $x\ge\theta$ and $z$ is in the compact
+range \eqref{eq:z}. This applies to a sufficiently large
+fixed $J$. Failure at the preceding choice $j-1$ implies
+\[
+                 a^{j-1}Q(zx)/z\ge1-\theta-o(1).
+\]
+This proves \eqref{eq:out}. Uniformity follows also by
+taking subsequences on which the finitely many choices
+and the limiting states are fixed.
+
+By \cite[Lemma 5.1 and Corollary 5.2]{D} the mass ratio
+in part three is
+\[
+         -a^j Q'(zx)+o(1)\ \ge\
+              \frac{a(1-y)}{x}+o(1)
+       \ \ge\ \frac{a^2(1-\theta)}{1-a(1-\theta)}+o(1)
+\]
+since the input after the first step also satisfies
+\eqref{eq:out}. The last fraction is increasing in $a$,
+and at $a=0.624$ exceeds $1.02$. We have $a>0.624$
+for both choices of $K$.
+\end{proof}
+
+For any fixed sufficiently large index in the sequence,
+run the rule indefinitely. The infinite word with the
+default past has norm at most $t$ by finite restriction.
+On a prefix with $m$ defects use its optimizing probability
+with the full terminal bonus. The terminal marked mass is
+at most $1.01^{-(m-2)}$ for $m\ge2$ by multiplying the
+ratios. The unpriced prefix therefore has norm at least
+$t-b\,1.01^{-(m-2)}$. These bonuses are bounded, and the
+infinite word has norm at least each prefix value by
+monotonicity \cite[Theorem 1.2]{T}. This proves equality
+and hence the spectral assertion of Theorem~\ref{th:exact}.
+The assertion on the two least values follows by the same
+monotonicity and strictness upon introducing any second
+defect on the default background \cite[Lemma 3.1]{D}.
+
+\section{The words at a price}
+We describe the level sets more precisely. This also proves
+the remaining assertions. Use the product topology and
+shift of the words. For $U<t\le T_q$ set
+\[
+         X_t=\{w:f_q(w)\le t\},\qquad
+         Y_t=\overline{\{w:f_q(w)<t\}}.
+\]
+Call a finite block good when its extension by defaults
+on both sides has value strictly below $t$.
+
+\begin{theorem}\label{th:words}
+The isolated points of $X_t$ are exactly its words of
+value $t$ with finitely many defects. The rest of $X_t$
+equals $Y_t$, a topologically mixing subshift of positive
+entropy. On a dense $G_\delta$ in $Y_t$ the norm is $t$,
+every good block occurs arbitrarily far on both sides and
+the trace supremum is unattained by a probability.
+\end{theorem}
+
+\begin{proof}
+The norm is the supremum over finite restrictions and
+is lower semicontinuous. A block occurs in $Y_t$ exactly
+when good, by monotonicity and the definition of closure.
+If some block of $w\in X_t$ fails this test, its padded
+norm is $t$. There can be no further defect outside the
+block, by strict increase on finite lists and monotonicity
+on infinite ones. Thus the block determines $w$ and the
+word is isolated. Conversely a word of value $t$ with
+finitely many defects contains such a block.
+
+Any two good blocks separated by sufficiently many defaults
+form another good block, for every sufficiently large
+separation. Indeed if their larger padded value is $b<t$,
+choose $l$ with $b/\cos(\pi/(l+1))<t$. With at least $l$
+intervening defaults, every window of $l$ spine sites comes
+from one of the two padded patterns. The window estimate
+of \cite[Section 1]{W} gives the claim. This proves mixing.
+The same reasoning for a single defect shows that every
+subset of a sufficiently sparse fixed arithmetic progression
+of gap indices can be used as defect set with norm strictly
+below $t$. This gives positive entropy. Also $Y_t$ has
+no isolated points, since every good block can acquire
+a distant new defect.
+
+Requiring any given good block to occur beyond any given
+distance on either side is open and dense in $Y_t$, by
+the same concatenation argument. Intersect these countably
+many conditions. There are good blocks whose finite
+restrictions have norm arbitrarily close to $t$, since
+the spectrum contains values approaching $t$ from below.
+Indeed take a finite restriction of a realizing word and
+then a block containing its marks. Its padding stays
+strictly below $t$ by monotonicity. Thus the words in this
+intersection have norm $t$, even on either tail alone.
+
+To see the last assertion, at any fixed vertex in the
+marking coordinates and any integer $m\ge1$ consider the
+set of words in $Y_t$ having a probability of energy $t$
+with mass at least $1/m$ there. One can index spine sites
+by their integer coordinates from the chosen mark and
+include a potential leaf at every site, giving absent
+leaves zero mass. This set is closed. Indeed along converging
+words pass to a pointwise limit of the probabilities,
+a nonzero measure of mass at most one. Its deficit at
+$t$ is zero. To verify this, cut at two fixed distant
+spine edges. In the original words the middle deficit is
+nonnegative and at most the two cut costs, bounded by twice
+the sum of the geometric means of endpoint masses since
+the two exterior deficits are nonnegative. Pass to the
+limit in the finite middle, then send the cuts to infinity.
+Use continuity of trace energy in summable masses
+\cite[Section 2]{O}. Normalizing gives the required
+probability. Each of these closed sets has empty interior
+by density of words of norm strictly less than $t$.
+Removing their countable union proves the claim by the
+Baire theorem.
+\end{proof}
+
+The dense countable intersection has continuum cardinality
+since $Y_t$ is a nonempty perfect compact metric space.
+All its words are recurrent. An isomorphism preserves the
+unique double ray, hence accounts for only countably many
+words by translations and reversal. Repeating each of the
+approximating good blocks periodically with sufficiently
+many intervening defaults gives values strictly below $t$
+by the window estimate, and as close as desired by the
+finite restrictions. This completes Theorem~\ref{th:exact}.
+
+\begin{proof}[Proof of Theorem~\ref{th:past}]
+Complete the prescribed past by defaults. This is feasible
+by monotonicity. If equality holds we are done. For $t=U$
+a strict inequality requires the constant default past,
+and one new defect suffices. For $t>U$, take good blocks
+with finite restrictions approaching $t$ as above. Append
+each in turn, with sufficiently many intervening defaults
+to keep the default completion strictly below $t$. The
+same window argument applies to the entire current past.
+In the limit all finite restrictions have norm at most $t$
+and the chosen ones approach $t$.
+\end{proof}
+\begin{thebibliography}{T}
+\bibitem{B} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/binary.pdf}{Intervals of Schur idempotent norms with just two spacings}.
+\bibitem{D} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/defects.pdf}{A second interaction law for Schur norms when short gaps become rare}.
+\bibitem{O} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/odd.pdf}{A nearest-neighbor formula for Schur norms at sparse odd spacings}.
+\bibitem{T} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/three.pdf}{Three gaps suffice for an interval of Schur idempotent norms}.
+\bibitem{W} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/obstruction.pdf}{Periodic obstructions to Schur norm interpolation and the two ends of every gap}.
+\end{thebibliography}
+\end{document}

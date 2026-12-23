@@ -1,0 +1,352 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.95in]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\title[The exact Schur half-line]{The exact half-line and the order of the\\
+Schur idempotent norm spectrum}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+The Schur multiplier norms of zero--one matrices contain
+every real number from the norm of the double ray with one
+leaf onwards. This is the first possible interval and the
+entire second derived set. It gives the Schur norm analogue
+of Shearer's theorem asked for by Etz and Gray. We prove the
+conclusion by joining a two-spacing construction arbitrarily
+close to the endpoint to finite interval certificates and
+then to periodic bands. We determine the order of the entire
+spectrum, also with any finite lower bound on the girth.
+Among accumulation points exactly the beginning of the
+half-line requires more than one end.
+\end{abstract}
+\maketitle
+
+\section{The answer}
+For a zero--one matrix $M$ with arbitrary index sets take the
+operator norm of
+\[
+           T\longmapsto M\circ T
+\]
+on operators between the column and row Hilbert spaces, where
+$\circ$ denotes entrywise multiplication. Write $\N$ for the
+set of finite values, including zero. Identify a matrix with
+its bipartite graph, write $s(G)$ for the norm, and put
+\[
+  c=\frac4\pi,\qquad
+  Y=\text{a double ray with one extra leaf},\qquad
+  \sigma=s(Y)=1.274705123672569848\ldots .
+\]
+Let $\N_g$ impose girth at least $g$, for a positive integer
+$g$, with $\N_1=\N$. Use primes for derived sets, and
+$\operatorname{Perf}$ for the largest perfect subset.
+
+\begin{theorem}\label{th:main}
+For every finite $g$ we have
+\[
+ \boxed{\quad [\sigma,\infty)\subseteq\N_g,\qquad
+       \N_g''=\operatorname{Perf}(\N_g)=[\sigma,\infty).\quad}
+\]
+The least starting point of a half-line and the infimum of
+left endpoints of nondegenerate intervals satisfy
+\[
+                        t_*=a_*=\sigma .
+\]
+The infimum is attained. In fact $\N\setminus\N_g$ is finite
+and consists only of isolated points.
+\end{theorem}
+
+This answers Question 1 of \cite[\S9]{E}. The lower bound on
+$a_*$ is Theorem D of that paper. The issue in the other
+direction is to cover every intervening price between the
+local interval starting at $\sigma$ and a known half-line.
+
+\begin{theorem}\label{th:order}
+For every finite $g$ the accumulation points are
+\[
+       \N_g'=\N'=\{x_0,x_1,\ldots\}\ \cup\ [\sigma,\infty),
+       \qquad c=x_0<x_1<\cdots\uparrow\sigma.
+\]
+Below $x_0$ the norms form one strictly increasing sequence
+tending to $x_0$. In every $(x_j,x_{j+1})$ they form a
+strictly increasing sequence indexed by $\Z$ tending to the
+two endpoints. Every accumulation point is approached strictly
+from both sides by norms of finite masks of girth at least $g$.
+In particular every bounded complementary interval has two
+isolated endpoints.
+\end{theorem}
+
+Thus the whole order type is
+$\omega+\sum_{j<\omega}(1+\Z)+[\sigma,\infty)$.
+The values $x_j$ are the distinct norms below $\sigma$ on
+the explicit list in \cite[Theorem 2.1]{O}. The order
+description does not tabulate every isolated norm.
+
+\begin{theorem}\label{th:forms}
+Every accumulation point except $\sigma$ occurs on a
+connected reduced locally finite one-ended mask of girth at
+least $g$. The only infinite connected reduced graph of norm
+$\sigma$ is $Y$, up to exchanging sides. Moreover
+\begin{enumerate}
+\item For $t\in(\sigma,1.290464]$ there are continuum many
+pairwise nonisomorphic one-ended trees and continuum many
+two-ended trees of norm $t$ with single leaves on a path.
+Every infinite component after any finite deletion has
+norm $t$.
+\item For $t\in[\sigma,1.2790084]$ there is a symmetric
+double ray with single leaves, of norm $t$, with a unique
+everywhere positive exponentially localized maximizing
+probability in the trace formula. Every maximizing sequence
+converges to that probability in $\ell^1$.
+\item For $t>\tau$, the norm of the infinite tripod,
+there are realizations of girth at least $g$ with any
+prescribed nonempty compact metrizable zero-dimensional
+space of ends, and every infinite component after a finite
+deletion still has norm $t$.
+\end{enumerate}
+\end{theorem}
+Reduced means that there are no isolated vertices and no
+duplicate rows or columns. The assertion in part 3 has a sharp
+threshold for allowing all such spaces, since
+$\tau=1.29024274856\ldots$ and at most three ends are
+possible at or below it \cite{R}. Parts 1 and 2 give very
+different realizations of the same norm.
+
+\section{Joining the intervals}\label{sec:join}
+Write $P(S)$ for the double ray with one extra leaf at each
+site in $S\subseteq\Z$, $T_q=s(P(q\Z))$. We give the joins
+in detail. Each decimal endpoint in the following table is
+an exact rational number. The cited statements cover their
+whole indicated intervals.
+\[
+\begin{array}{lll}
+\toprule
+\text{from}&\text{through}&\text{construction}\\
+\midrule
+\sigma&\sigma+10^{-12}&Y\text{ and two odd spacings \cite{D}}\\
+1.274705123673335&1.274937642416162&
+             \text{one boundary function \cite{F,S}}\\
+1.274925581&1.2790084&
+             \text{finite sets of boundary functions \cite{P}}\\
+T_{13}&1.290464&\text{periodic bands and runs \cite{B}}\\
+1.290464&\infty&\text{large girth interpolation \cite{H}}\\
+\bottomrule
+\end{array}
+\]
+The four joins follow from the lower bound for $\sigma$ in
+\cite[Theorem 1.1]{Q}, strict overlap of the middle pair,
+$1.2790083<T_{13}<1.2790084$ by \cite[Theorem 1.1]{B},
+and inclusion of the final common endpoint. All realizations
+in the first four rows are trees. The last row allows arbitrary
+finite girth by \cite[Theorem 6.1]{H}. This gives the half-line.
+
+Here is how the middle rows overcome the need for a cutoff
+in an asymptotic statement. The trace formula is
+\[
+ s(G)=\sup_p \operatorname{Tr}|D_p A D_p|,\qquad
+          D_p=\operatorname{diag}(\sqrt{p_v})
+\]
+with $A$ symmetric adjacency and $p$ a vertex probability.
+Subtract the target $t$ times total mass and normalize the
+mass of a mark to one. An exterior sends a function of
+frequency toward that mark. At the $i$-th label one retains
+a compact convex set of possible functions on either side,
+near finite sums of $ws^2/(s^2+\lambda)$ with $w,\lambda>0$.
+In addition retain an interval of real numbers recording
+the normalized cost of the completed prefix.
+
+A transition fixes one spacing and permits a closed interval
+of ratios of successive mark masses. For all allowed input
+functions the optimized link has output functions in the
+required sets. The scalar inequalities require an interior
+choice of ratio for each entering cost that returns the new
+cost to the designated interval. The intervals certified by
+the different transitions cover the entire entering interval.
+These are tests against every allowed exterior. They permit
+simultaneously removing the ratio constraints on the earlier
+links, by the cut argument of \cite[\S3]{L}. The finite
+prefix construction followed by passage to a limit gives
+exact equality in the trace formula \cite[\S4]{L}.
+The outward mass bounds keep probability at finite distance.
+The smallest scales use the same tests with a uniform
+asymptotic estimate and blocks of up to $45$ transitions,
+allowing the gaps to grow without bound as $t$ decreases
+to $\sigma$ \cite{D}.
+
+
+\subsection{Checking the joins}
+The files in this directory use the binary64 numbers read by
+the checker as defining parameters. The two finite middle rows
+use respectively $45$ ranges of $512$ closed price pieces and
+$213$ ranges of $64$ pieces. Thus $36672$ pieces are checked.
+Run \texttt{python3 spectrum.py} for the endpoints alone.
+It reads the $258$ range records independently, verifies
+identical internal endpoints in each batch as exact rationals,
+and checks strict overlaps greater than $2\cdot10^{-13}$,
+$1.2\cdot10^{-5}$ and $9\cdot10^{-8}$ at the first three
+joins using the cited endpoint bounds. The record parameters
+are printed with fewer places in some of the diagnostic output.
+
+For the interval checks use \texttt{bash spectrum.sh}. This
+runs the two-spacing integer recursion and the middle rows,
+including the higher precision grid check, with the rounding
+assumptions in \cite[\S\S4--5]{V} and \cite{F}. The individual
+commands and proof of what is checked are in \cite{D,F,S,P}.
+The executable checks the new connection between the two
+previously known regions. The endpoint estimates, analytic
+estimates for large spacings and the remaining bands have
+their own proofs and certificates in the papers cited in the
+table. In particular, the argument uses enclosures of
+inequalities on intervals, never a density inference from a
+finite sample of norms.
+
+\section{Order and girth}\label{sec:order}
+By \cite[Theorem D]{E}, $\N'$ is finite below every
+$t<\sigma$. Thus $\N_g''$ has no member below $\sigma$.
+Every perfect subset lies in the second derived set and
+the half-line just proved is itself perfect. This proves
+both equalities in Theorem~\ref{th:main}, as well as the
+endpoint statements. By \cite[Theorem 1.1]{G} prescribing
+a finite lower bound on girth loses only finitely many
+isolated values through $\sigma$. Above that point it
+loses none. This proves the last assertion and gives
+$\N_g'=\N'$.
+
+By \cite[Theorem C]{E} the part strictly below $c$ has
+order type $\omega$ with limit $c$. There are infinitely
+many distinct accumulation points below $\sigma$ tending
+to $\sigma$ by \cite[Theorem 1.1]{M}. Finite loss does
+not affect these two assertions. Every accumulation point
+in $(c,\sigma)$ is approached on both sides by finite
+trees by \cite[Theorem 1.2]{A}. For $c$ itself use paths
+from below and bare cycles of length $4n+2$ from above.
+For $\sigma$ from below use the preceding accumulation
+points and finite restrictions approximating them. For
+each approach within the half-line, take successive open
+intervals contained in it approaching the given point,
+and approximate their interior values by finite restrictions
+preserving girth.
+
+The only remaining issue is the order between two successive
+accumulation points $x_j,x_{j+1}$. Every compact subinterval
+of the open interval has finite intersection with the spectrum.
+There are points approaching both ends from inside. This gives
+exactly the order of $\Z$ and proves Theorem~\ref{th:order}.
+For instance every point of the scattered part outside the
+list $x_j$ is the norm of a finite mask. This follows by
+approximation and isolation.
+
+\begin{cor}\label{cor:degrees}
+For any finite lower bound on girth and row and column bounds
+at least three, the first derived set through $1.303639$ is
+the same as for $\N$, and the second derived set there is
+$[\sigma,1.303639]$. The same statements hold for forests
+through $1.290464$.
+\end{cor}
+\begin{proof}
+Through $\sigma$ the accumulation points already occur as
+limits of finite trees with row bound two and column bound
+three by \cite[Theorem 2.1]{O}. Use the first four rows of
+the table and, for finite girth, the degree-three part of
+\cite[Theorem 6.1]{H}. Inclusion in $\N$ gives the other
+direction. The statements at the upper endpoints follow
+by approach from below.
+\end{proof}
+
+\section{Ends and attainment}\label{sec:ends}
+A one-ended graph is an infinite connected graph for which
+every finite deletion leaves exactly one infinite component.
+For points below $\sigma$ the one-ended assertion, and at
+$\sigma$ the uniqueness assertion, are
+\cite[Theorem 1.1]{O}. Their realizations are trees.
+
+For each $\sigma<t\le1.290464$ choose $t_i<t$ tending
+to $t$ in the same interval. Use the first four rows of
+the table to realize $t_i$ on a double ray with single
+leaves. Keep a finite interval with its leaves of norm
+at least $t_i-1/i$, including a mark and at least three
+bare spine sites at both ends, deleting any unwanted
+leaves on the extra sites. The finite piece with both
+ends continued by arbitrary bare paths still costs at most
+$t_i$. Join these pieces successively along a ray, or in
+both directions along a double ray using two copies of the
+sequence. By the path construction of \cite[Eq.~(1)]{I},
+for each join one can choose any sufficiently large
+length $d$ so that
+\[
+    2(1-\cos(\pi/(2d)))<t-\max(t_i,t_j).
+\]
+The individual squared lengths are then strictly below
+$t$ in a common factorization. Each infinite component
+after finite deletion contains witnesses tending to $t$.
+This proves equality, and it also excludes any maximizing
+probability by the trace versus factor lengths estimate
+in \cite[Corollary 1.2]{I}. Two choices at every step
+give continuum many different rooted marked paths, as
+the first mark of the next piece distinguishes the choices.
+Forgetting the root and direction identifies at most
+countably many. The spine of the double ray is intrinsic,
+and on the ray one can identify its endpoint by the initial
+bare segment. This proves part 1 of Theorem~\ref{th:forms}.
+
+For part 2 use \cite{Y,U} at $\sigma$ and the first three
+rows of the table above it. At $\sigma$ both ends have
+norm $c<\sigma$ in the limit. For the two-spacing construction
+a strict gap after finite deletion is part of
+\cite[Theorem 1.1]{D}. For the finite ranges it follows
+from \cite[Corollary 4.1]{J} applied at the given price.
+The mark ratios are bounded strictly below one outwards,
+and the finite solution boxes bound all intermediate masses
+above and below by positive multiples of their incident
+inner mark masses \cite[Lemma 2.1]{P}. Thus in all cases
+\cite[Corollary 1.2]{W} gives relative compactness and
+uniqueness gives the asserted convergence.
+
+For part 3 take a rooted tree with the required end space.
+For example choose refining finite clopen partitions with
+mesh tending to zero, starting with the one-set partition.
+Join the sets at the next level to the sets containing them,
+keeping a vertex at every level even on singleton branches.
+Nested choices specify exactly the points. Apply
+\cite[Theorem 1.1]{I} with constant end function $t$.
+Each remaining infinite component contains an end by local
+finiteness, hence has norm $t$. A single end gives all
+remaining one-ended realizations since $\tau<1.290464$.
+This proves Theorem~\ref{th:forms}.
+
+The unrestricted order therefore leaves a separate degree
+problem. In particular the row-two spectrum misses intervals
+of length comparable to the distance from $\sigma$ at every
+sufficiently small scale to the right \cite[Corollary 1.3]{T}.
+Full coverage at the first perfect point needs the freedom
+to put branches on both sides.
+
+\begin{thebibliography}{T}
+\bibitem{A} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/rays.pdf}{The first twenty-four accumulation points of the Schur idempotent norm spectrum}.
+\bibitem{B} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/bands.pdf}{Joining periodic bands of Schur idempotent norms}.
+\bibitem{D} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/doublet.pdf}{Two spacings, a fixed Schur norm, and a choice within every forty-five outward gaps}.
+\bibitem{E} Etz--Gray, \href{https://github.com/Jason1649/Math/blob/main/staging/idempotent-norms/papers/row-degree/Row-Degree-and-Schur-Idempotent-Norms.tex}{Row degree and the set of norms of idempotent Schur multipliers}.
+\bibitem{F} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/fine.pdf}{From the first perfect Schur norm to $1.274937642416162$}.
+\bibitem{G} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/girth.pdf}{How much of the Schur spectrum is lost by forbidding short cycles?}.
+\bibitem{H} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/decorated.pdf}{A Schur norm half-line from decorated paths in high-girth graphs}.
+\bibitem{I} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/infinity.pdf}{Prescribing the Schur norm at infinity with an arbitrary graph as a minor}.
+\bibitem{J} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/dirichlet.pdf}{A Dirichlet energy for the deficit of a Schur norm and the cost of deleting vertices}.
+\bibitem{L} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/links.pdf}{A local criterion for exact Schur norms using one spacing at a time}.
+\bibitem{M} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/fifteen.pdf}{Fifteen sequences give all accumulation points just below the first Schur interval}.
+\bibitem{O} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/one-end.pdf}{An accumulation point requiring two ends in the Schur idempotent norm spectrum}.
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/paving.pdf}{Certified intervals of Schur idempotent norms with unique localized maximizers}.
+\bibitem{Q} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/precision.pdf}{High precision enclosures of the first perfect Schur norm and its geometric decay parameter}.
+\bibitem{R} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/rigid.pdf}{Rigidity inside a tripod and bounded distance spheres at the Schur branching threshold}.
+\bibitem{S} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/scales.pdf}{Intervals of Schur norms from a single boundary function}.
+\bibitem{T} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/two-scales.pdf}{Two limits for the full row-two Schur spectrum at the first perfect point}.
+\bibitem{U} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/unique.pdf}{Uniqueness of the optimizing probability for the Schur norm of an arbitrary comb}.
+\bibitem{V} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/stencil.pdf}{One frequency grid for integrals and uniform bounds}.
+\bibitem{W} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/escape.pdf}{Escape to the ends in the variational formula for the Schur multiplier norm}.
+\bibitem{Y} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/ratios.pdf}{An exact decay equation for the optimizing weights at the first perfect Schur norm}.
+\end{thebibliography}
+\end{document}
