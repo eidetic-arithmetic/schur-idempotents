@@ -1,0 +1,331 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.95in]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\dd}{\,d\nu}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\title[Uniform curvature in a long gap]{Uniform curvature in a long gap\\
+for the Schur trace formula}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+We assemble one-leaf profiles and a $200$-site join.
+At these masses the negative Hessian of trace energy
+dominates an explicit weighted sum of squared first differences,
+uniformly for every sufficiently long gap with an explicit
+cutoff and every phase. The test has three finite types of
+windows. The bound gives control of single coordinates and
+of the softer modes close to the middle.
+\end{abstract}
+\maketitle
+
+\section{Profiles and result}
+Use symmetric adjacency $A_{\rm tree}$ and energy
+$E(p)=\Tr|D A_{\rm tree}D|$ for $D=\diag(\sqrt p)$.
+Write $Y$ for the double ray with one leaf. Use its
+optimizing probability scaled to mass one at the mark.
+Let $p_*$ be the leaf mass, $p_j$ the spine mass at
+distance $j\ge0$, $r=0.8888315313311286\ldots$ its decay,
+$d_{2i}= (r+r^{-1})/2$ and $d_{2i+1}=1$.
+
+We use a fixed amplitude $A$. Specifically, let $p^0_j$
+be the reference mass at distance $j$ in \cite[Section 2]{I}
+and put $A=p^0_{1499}/r^{1499}$. We use
+\begin{align}
+ |p_j/(A r^j d_j)-1|&\le .0091r^j+10^{-35}\qquad (j\ge1),
+                                                   \label{eq:arm}\\
+ |A-.9739447686243935|&<10^{-14},\qquad
+    |p_*-.16395069406|<10^{-12},\nonumber\\
+ M=1+p_*+2\sum_{j\ge1}p_j&=16.7790799933114673\ \pm 10^{-15}.
+                                                        \nonumber
+\end{align}
+Indeed \texttt{wire.py} checks the reference through $1499$
+using \texttt{precision.json} of \cite{P}; thereafter the
+reference has pure ratios. The sum of all log ratio errors
+in \cite[Lemma 2.1]{I} is less than $10^{-37}$, giving
+these estimates and the first-site bounds in \texttt{wire.hpp}.
+
+Fix $\lambda>0$, $-1\le x\le1$ and two even integers
+$n_1,n_2\ge180$. Take $x_1=x$, $x_2=-x$ and mark masses
+\[
+                  a_i=\lambda r^{-n_i-x_i}/A.
+\]
+Each mark keeps its leaf and one infinite bare arm of $Y$,
+scaled by $a_i$. The distance between marks is $n_1+n_2+1$.
+Moving from mark $i$ into the gap keep the masses $a_i p_j$
+through distance $h_i=n_i-100$. Join through \emph{exactly}
+the trial of \cite{M}, scaled by $\lambda$. In detail, count
+spine sites from the joining edge outwards on each side,
+with depth $m=0$ next to that edge. At depth $m$ the mass
+on side $i$ is
+\begin{equation}\label{eq:mass}
+  P_{i,m}=\begin{cases}
+     \lambda(r^{-m-x_i}d_m+u_{m+1}(x_i)),&0\le m<100,\\
+     a_i p_{n_i-m},&100\le m\le n_i ,
+  \end{cases}
+\end{equation}
+using the polynomials in \cite{M}. Call the central edge
+cut zero, the edge from depth $k-1$ to $k$ on either
+side a cut of depth $k$, and each mark-to-leaf cut of
+depth $n_i+1$. For a spine cut $e$ take $w_e$ to be the
+geometric mean of its two masses. For a leaf cut take
+$w_e$ to be the leaf mass.
+
+\begin{theorem}\label{th:curv}
+Let $f$ be a real relative variation, constant on each mark
+together with its infinite arm. For the masses $P$ above,
+\[
+    -\left.\frac{d^2}{ds^2} E(P(1+sf))\right|_{s=0}
+       \ \ge\ \sum_{e=vw} c_e w_e(f_v-f_w)^2 .
+\]
+Use $c_e=.20$ at a leaf, $.14$ at the first $66$ spine
+cuts from a mark. At all other cuts use
+\[
+ c_e=\begin{cases}
+ .058& 0\le k<15,\\
+ .100&15\le k<35,\\
+ .125& k\ge35 .
+ \end{cases}
+\]
+\end{theorem}
+
+\begin{cor}\label{cor:coordinate}
+For variations zero on the marks, take the left side of
+the theorem as squared norm. The squared dual norm $m_v^2$
+of evaluation at any free site is at most $33/\lambda$.
+At a spine site of depth $j\ge34$ it is at most
+$10r^{j+1}/((1-r)\lambda)$, and at a leaf it is at
+most $5/(a_i p_*)$.
+\end{cor}
+\begin{proof}
+The bounds in \eqref{eq:arm} and the coefficients in
+\cite{M} give on the spine $w_e/\lambda\ge .8r^{-k}$,
+with $3$ added on the right for $k<35$. In fact
+$P_{i,m}/\lambda\ge .85 r^{-m}$ and the first $35$
+polynomials are at least $3$ on the real interval,
+also checked by \texttt{wire.py}. Use Cauchy--Schwarz
+along a path to a mark with resistances $1/(c_e w_e)$.
+This gives the last two estimates. Use both paths from
+a spine site, with resistances in parallel, for the first.
+The result is at most one quarter the total resistance
+between the marks. In units $1/\lambda$ an upper bound
+on this quarter is
+\[
+ \frac14\left(B_0+2\sum_{k=1}^{34}B_k+
+                             \frac{20r^{35}}{1-r}\right)<33,
+ \qquad B_k=\frac1{c_e(.8r^{-k}+3)} .
+\]
+\end{proof}
+
+\section{The cut matrix}
+Order the two leaves and the intervening spine from left
+to right, grouping each mark with its infinite exterior.
+Use the same indices for sites and the cuts just after
+them. Denote by $K_{ij}$ the mixed second derivative of
+energy under scalings of the sites through $i$ and those
+strictly after $j$, for $i\le j$. Reflect for $i>j$.
+The negative Hessian on relative changes has quadratic
+form $K$ in the successive differences. Indeed a
+right step is the complement of a left step, the
+constant vector is in the Hessian kernel by homogeneity,
+and the disjoint scalings have zero mixed derivative in
+the mass coordinates themselves.
+
+At real frequency $u>0$, write $L_i,R_i$ for the messages
+outwards to right and left from site $i$, respectively,
+and $v_i,z_i$ for their negative log derivatives in $u$.
+With $d\nu=2\,du/\pi$ and $W(t)=t/(1+t)^2$,
+\begin{align}
+ K_{ij}&=(-1)^{j-i}\int W(L_iR_{i+1})v_i z_{j+1}
+                         \prod_{s=i+1}^j R_sR_{s+1}\dd .
+                                                    \label{eq:cut}
+\end{align}
+This is \cite[Lemma 2.1]{R}, changing the starting
+index if necessary. An additional arm at a mark contributes
+its message in the denominator there. A whole component
+scaling at a cut still differentiates the message by its
+negative log frequency derivative. At a single step with
+mass $p$ and incoming $M$, the new message is
+$U=(u/p+M)^{-1}$ and the new derivative is
+$1-UM(1+v_M)$. At a mark add the third message in the
+denominator and subtract its term as well. All slopes are
+in $[-1,1]$. These formulas follow on finite trees by the
+matching sum and extend by truncation, using \cite{T}
+or the integrable majorants below.
+
+It suffices to verify
+\begin{equation}\label{eq:row}
+      K_{ii}/w_i-\sum_{j\ne i}|K_{ij}|/\sqrt{w_iw_j}\ge c_i.
+\end{equation}
+Indeed apply $2|ab|\le a^2+b^2$ in the normalized coordinates.
+
+\section{Tails and quadrature}\label{sec:tail}
+For two cuts at separation $s\ge48$, put
+$\ell_e=2.8$ at leaf cuts and $1$ otherwise. We claim
+\begin{equation}\label{eq:bound}
+ \frac{|K_{ij}|}{\sqrt{w_iw_j}}\le
+               C\ell_i\ell_j r^{s/2}.
+\end{equation}
+Use $C=.101$, improved to $.089$ for $s\ge84$, or
+$.037$ on the same arm with both cut depths at least
+$40$. Indeed at depth $k$,
+\[
+ w_e\ge .8\lambda r^{-k}/\ell_e^2,\qquad
+             P_{i,k}\le\lambda(1.17r^{-k}+4.4)
+\]
+where the second inequality is for spine sites and
+includes the marks. These follow from \eqref{eq:mass}.
+By \cite[Theorem 1.1]{T} the absolute entry before
+normalization is at most $1/(3\pi H)$ with $H$ the
+geometric mean of the reciprocal mass sums on alternate
+sites \emph{between} the cuts.
+
+For $L$ consecutive sites starting at depth $b$ outwards,
+the corresponding $H$ is at least $r^b G(b,L)/\lambda$
+with
+\[
+ G(b,L)=\sqrt{\Big(\sum_{j<L,\ j\ {\rm even}} t_j\Big)
+                  \Big(\sum_{j<L,\ j\ {\rm odd}} t_j\Big)},
+ \qquad t_j=\frac{r^j}{1.17+4.4r^{b+j}}\quad(j\ge0).
+\]
+On the same arm take $b$ the lesser depth, $L=s$.
+For opposite arms take $b=0$ and $L$ the greater depth,
+at least $s/2$. Since $G$ is increasing in both arguments,
+\eqref{eq:bound} follows by bounding $1/(3\pi\cdot .8G)$
+at $(0,24),(0,42),(40,48)$ respectively. For a one-sided
+omission beginning at separation $s$, sum the bound geometrically,
+adding $1.8$ times the first term for the possible single
+omitted leaf, i.e. use
+$C\ell_i r^{s/2}((1-\sqrt r)^{-1}+1.8)$.
+
+For the remaining entries the grid is
+$u=2^{j/7}$, $j=-560,-558,\ldots,560$, with weights
+$2u h/\pi$, $h=2\log(2)/7$. We allow $10^{-10}$ error
+per normalized entry. Here are details justifying this
+for every window. Throughout $|\arg u|\le4/3$ the
+messages have argument of absolute value at most
+$4/3$ by recursion. Put $B=\sec(4/3)$. A log derivative
+of a message with respect to scaling \emph{any subset}
+of the masses on its side has modulus at most $B$.
+In fact for the matrix $T=\diag(u/p)+\mathrm i A$
+on that side and $G=T^{-1}$, the message is $G_{aa}$
+at the exposed site $a$. Its derivative is the sum of
+$(u/p_j)G_{aj}^2$ over that subset. The sum of absolute
+values over all sites is $\Re G_{aa}/\cos(\arg u)$
+by $G(\Re T)G^*=\Re G$ and symmetry.
+
+Cut at $i$ to express the mixed integrand as $W(L_iR_{i+1})$
+times two such derivatives. For $z=L_iR_{i+1}$,
+$|1+z|\ge B^{-1}(1+|z|)$ and
+$|z|\le B^2 P_i P_{i+1}/|u|^2$ by recursion.
+The same applies cutting at $j$. Thus in the sector
+the integrand is bounded by
+\[
+            B^6\min(1,b_i b_j/|u|^2),
+ \qquad b_e=\sqrt{P_e P_{e+1}}
+\]
+by using the smaller of the two bounds. This also gives
+analytic convergence of the cut integrals under truncation,
+using the resolvent on compact subsets of the right half-plane.
+The grid estimate of \cite[Section 2]{S}, or its contour
+proof with these parameters, gives infinite trapezoid error
+at most
+\[
+        \frac{8 B^6\sqrt{b_i b_j}}{\pi(\exp(8\pi/(3h))-1)}.
+\]
+For example the two horizontal integrals after logarithmic
+substitution are each at most $4B^6\sqrt{b_i b_j}/\pi$.
+On the real axis use $B=1$ for truncating the two
+geometric tails, with error below $2^{-80}(1+b_i b_j)$.
+In all windows the code checks $10^{-10}\le w_e\le10^{10}$
+and $b_e\le3w_e$ in local units. These bounds imply the
+claimed error after normalization.
+
+\section{The three windows}\label{sec:windows}
+The certificate uses the conventions and interval operations
+in \cite[Section 4]{S}. Run
+\begin{verbatim}
+python3 wire.py
+g++ -std=c++17 -O3 -ffp-contract=off -fno-fast-math wire.cpp -o wire
+./wire
+\end{verbatim}
+For \eqref{eq:row} include all available columns through
+separation $96$, summing \eqref{eq:cut} before taking
+absolute values. In either direction bound any remaining
+columns by \eqref{eq:bound}. At a window end a message
+from a site of mass $p$ beyond the window is in $[0,p/u]$
+with slope in $[-1,1]$. When this site is at odd distance
+on the retained part of an arm sending towards the middle,
+the message is at least $.12p/u$. Indeed at the first
+odd site the leaf gives $uL/p\ge 1/(1+p_1/p_*)>.12$.
+At odd sites two steps apart with mass ratio $\rho$,
+the normalized message $v=uL/p$ updates by
+$(X+v/\rho)/(1+X+v/\rho)$ with $X\ge0$.
+Since $\rho<.84$ by \eqref{eq:arm}, the claim follows.
+These conventions permit direct interval recursion.
+
+\emph{End.} Use mark units. Include sites from its leaf
+through distance $154$ into the gap, and $134$ sites
+of the infinite other arm. Check the leaf cut and cuts
+after distances $0$ through $65$. Through distance
+$80$ use the one-leaf masses. Further in, use
+\eqref{eq:arm} with an optional additive displacement from
+zero through $5r^{180}$, valid because $\lambda/a_i\le
+Ar^{180}/r$ and the displacement in units of $\lambda$
+is below $4.4$. This includes the additional site needed
+for the boundary.
+
+\emph{Intermediate.} Use a cut after distance $i\ge66$
+from the mark and at depth $m=n_i-i\ge106$. Scale masses
+by dividing by $a_i A r^i$. For parity $\eta=i\bmod2$
+the offsets of sites run from $-64+\eta$ through $97$.
+At offset $j$ use
+\[
+ r^j d_{j+\eta}\big(1\pm(.0091r^{66+j}+10^{-35})\big),
+\]
+adding a possible displacement in $[0,5r^{106}]$ when
+$106-j<100$. This also works one site past each end.
+The preceding site is at odd distance from the mark.
+Toward that mark the omitted cuts have depth at least
+$40$ on the same arm.
+
+\emph{Middle.} In units of $\lambda$ include both sides
+through depth $170$, checking depths $0$ to $105$.
+For $m<100$ use \eqref{eq:mass} directly. From $100$
+through $171$ use
+\[
+  r^{-m-x_i}d_m\big(1\pm(.0091r^{180-m}+10^{-35})\big).
+\]
+The two boundary sites of depth $171$ are at odd distance
+from the respective marks. Split $[0,1]$ into $32$
+phase intervals, using reflection for negative phases.
+Outward from depth at least $40$ on an arm use the
+improved same-arm tail.
+
+The checks give \eqref{eq:row} with the following strict
+lower bounds. All include the tails and quadrature errors.
+\[
+\begin{array}{lrr}
+ \text{region}&\text{restriction}&\text{lower bound}\\\hline
+ \text{end}&\text{leaf}&.208\\
+ \text{end}&\text{spine}&.145\\
+ \text{intermediate}&\text{both parities}&.132\\
+ \text{middle}&k\ge35&.130\\
+ \text{middle}&k\ge15&.105\\
+ \text{middle}&\text{all}&.059
+\end{array}
+\]
+This proves Theorem~\ref{th:curv}.
+\begin{thebibliography}{T}
+\bibitem{I} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/interaction.pdf}{Computing the even interaction constant for Schur idempotents}.
+\bibitem{M} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/midpoint.pdf}{A finite bridge in the Schur interaction with control of both cut errors}.
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/precision.pdf}{High precision enclosures of the first perfect Schur norm and its geometric decay parameter}.
+\bibitem{R} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/ratios.pdf}{An exact decay equation for the optimizing weights at the first perfect Schur norm}.
+\bibitem{S} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/stencil.pdf}{One frequency grid for integrals and uniform bounds}.
+\bibitem{T} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/transmission.pdf}{How much of a trace norm passes through two cuts?}.
+\end{thebibliography}
+\end{document}

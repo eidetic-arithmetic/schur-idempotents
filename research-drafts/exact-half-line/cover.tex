@@ -1,0 +1,666 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\El}{\mathcal E_n}
+\newcommand{\La}{\Lambda}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\inter}{\Lambda^\circ}
+\title[Covering the row-two spectrum]{A local covering theorem for all row-two Schur norms\\
+at the first perfect point}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+Near the first perfect point $\sigma$ we cover the entire
+row-two Schur idempotent norm spectrum, including its isolated
+points, with a number of intervals polynomial in $\log(1/h)$.
+On a scale $h$ the intervals have length $h^{1+\epsilon}$
+for some $\epsilon>0$. In particular the largest gap in every
+dyadic annulus above $\sigma$ has length $h^{1+o(1)}$.
+We give a quantitative two-end formula for a long marked
+path and an estimate on marked cycles by summing a Gram
+matrix around the cycle.
+\end{abstract}
+\maketitle
+
+\section{Including the isolated points}
+Let $\N_2$ be the set of Schur multiplier norms of zero--one
+matrices with at most two ones per row. We allow all sizes,
+including infinite matrices, and take the norm on operators
+between complex coordinate Hilbert spaces. Let $\sigma$ be
+the norm of a double ray with one extra leaf. It is the
+first perfect point of $\N_2$ and of the unrestricted
+spectrum \cite{C}.
+
+\begin{theorem}\label{th:cover}
+There are absolute $a,C,\epsilon>0$ such that for every
+sufficiently small $h>0$ the set
+\[
+                  \N_2\cap[\sigma+h/2,\sigma+h]
+\]
+is covered by at most $C\log^a(1/h)$ intervals of length
+$h^{1+\epsilon}$. Its complement in that annulus contains
+an open interval of length at least $C^{-1}h/\log^a(1/h)$.
+\end{theorem}
+
+The covering assertion for accumulation points alone, with
+$a=3$, is \cite[Theorem 1.1]{Q}. That result gives the
+measure bound, but a countable set of isolated points can
+divide the complementary intervals. Theorem~\ref{th:cover}
+controls these points too. The whole annulus is in the
+unrestricted spectrum for small $h$, with at most three ones
+per row and per column \cite{O}. Hence the interval in
+the second conclusion consists entirely of norms with
+minimum row bound three.
+
+A mark is an extra leaf on a path or cycle. The marks
+are at columns, indexed so spine rows have the form
+$h_i=e_i+e_{i+1}$. Thus distance in column indices
+is half the distance along the spine. We use
+\[
+ \delta=\rho^n,\quad \rho=r^2,\quad
+   0.8888315309<r<0.8888315316,\qquad
+ \eta=0.86,\quad \chi=1.049^{-4}.
+\]
+Here $r$ is the one-leaf ratio parameter of \cite{L}.
+The symbol $\El$ denotes any error bounded by $Ce^{-c n}$
+with $C,c>0$ uniform in the graphs under consideration,
+allowed to change between occurrences. We keep the notation
+of \cite{E,Q,R,T} for the one-leaf double ray $Y$,
+its maximizing probability $p$, the optimal column Gram $X$,
+its Laurent limit $B$, the interaction constant $\cA>0$,
+and their translates $Y^k,p^k,X_k$ at a marked column $k$.
+We use the symmetric trace energy $E(x)=\Tr|D_x A D_x|$
+on vertex probabilities, with $D_x=\diag(\sqrt x)$ and $A$
+symmetric adjacency. Its supremum equals the Schur norm.
+The mass at the central column of $Y$ is $p_0$. A subscript
+$2k$ on a mass means the spine site of column $k$.
+
+\section{Joining two matrix estimates}\label{sec:join}
+A family of matrices on intervals of $\Z$ has uniform
+exponential decay if $|V_{ij}|\le C e^{-c|i-j|}$ for
+fixed positive constants. If these matrices are positive
+with a uniform strictly positive lower bound, their inverses
+have uniform exponential decay as well. Indeed conjugate
+by the bounded weights $\exp(\theta\min(|i-j|,l))$ for
+fixed $j$. The change in norm tends uniformly to zero
+as $\theta\downarrow0$, by the absolute row and column
+sums using the decay. Thus the inverses after conjugation
+have bounded norm. Apply them to $e_j$ and let $l\to\infty$.
+
+\begin{lemma}\label{lem:join}
+Let $V_L,V_R$ be uniformly positive invertible matrices
+with uniform exponential decay, on $[0,\infty)$ and
+$(-\infty,P]$ in integer coordinates, respectively.
+Write $I=[0,P]\cap\Z$. Let $V$ be symmetric on $I$ with
+the same decay. Suppose the columns of
+$V-(V_L)_I$ have norm at most $C e^{-c(P-i)}$ at $i$,
+and those of $V-(V_R)_I$ have norm at most $Ce^{-ci}$.
+For large $P$, $V$ is uniformly positive invertible. For
+$i\le2P/3$,
+\[
+             \|(V^{-1}-(V_L^{-1})_I)e_i\|
+                                      \le C' e^{-c'P}.
+\]
+The corresponding estimate holds from the right for
+$i\ge P/3$.
+\end{lemma}
+\begin{proof}
+Take a pair of scalar weights $(l_i,r_i)$ equal to
+$(1,0)$ through $P/3$, $(0,1)$ from $2P/3$ onward, with
+a linear angle on the unit circle between. Regard the two
+weights as diagonal matrices. The matrix
+$l(V_L)_I l+r(V_R)_I r$ has a uniform positive lower bound.
+Replacing both compressions by $V$ costs $O(Pe^{-cP/3})$
+by hypothesis. The resulting matrix differs from $V$ by
+$O(P^{-2})$ in norm using the entrywise factor
+$1-l_i l_j-r_i r_j=O(|i-j|^2/P^2)$ and summability.
+This proves positivity. For $i\le2P/3$ apply $V$ to the
+restriction of $V_L^{-1} e_i$. The residual from the missing
+tail is exponentially small by inverse decay. The residual
+from the change in columns is also exponentially small on
+splitting the sum at $5P/6$. Multiply by the bounded inverse
+of $V$. Reflection proves the other estimate.
+\end{proof}
+
+\section{The finite path formula}\label{sec:formula}
+Use distinguished marked columns $0,P$ on a finite path.
+The portion from the left end through zero is as in
+\cite[\S2]{Q}. Namely the path starts at $-d_L$, with
+$n\le d_L\le B_0 n$ for fixed $B_0>1$. Arbitrary marks
+are allowed on $[-d_L,-n]$ and an optional fork at the
+start consists of two additional two-edge arms instead
+of a mark there. Use the reflected rule at $P$ with
+$n\le d_R\le B_0 n$. Let $\La$ consist of $0,P$ and
+all marks strictly between, with minimum gap at least $n$.
+Write $\inter=\La\setminus\{0,P\}$,
+\[
+ L_k=\sum_{i\in\La,\ i\ne k}\rho^{|i-k|},\qquad
+ v_L=\cA\rho^{l_L}/p_0,\quad v_R=\cA\rho^{l_R}/p_0 ,
+\]
+where $l_L,l_R$ are the distances from $0,P$ to the
+nearest mark in $\inter$, taken as infinity when absent.
+On the left portion ending at zero followed by an infinite
+bare arm toward the right, put
+\[
+               t_L(v)=\sup_{x}\big(E(x)+v x_0\big)
+\]
+over probabilities. Use the reflected definition at $P$.
+
+\begin{theorem}\label{th:path}
+For fixed $B_0,C_0$ there is a constant $B_2$ such that
+if $P\ge B_2 n$ and the norm $T$ of the finite path with
+all these decorations satisfies $\sigma\le T\le
+\sigma+C_0\delta$, then
+\begin{equation}\label{eq:main}
+ T=\max\Big\{t_L(v_L),\ t_R(v_R),\
+         \sigma+\cA\max_{k\in\inter}L_k\Big\}+\delta\El ,
+\end{equation}
+with the empty inner maximum taken to be zero.
+\end{theorem}
+All constants are uniform in the number of interior marks
+and in $P$ above the stated lower bound.
+
+\subsection{Lower estimates}
+The lower bound for each $k\in\inter$ is the window argument
+of \cite[\S4]{Q} with both exterior tails missing. The
+truncated one-leaf test has squared residual at most
+\[
+                T-\sigma+O(\rho^{d_L+k}+\rho^{d_R+P-k})
+                        = T-\sigma+O(\delta^2)
+\]
+in its rectangular version. As in \cite[(6)]{R} omit the
+two outermost columns from the tests, where the missing rows
+enter. The windows of radius $\lfloor n/20\rfloor$ at
+neighbors in $\La$ avoid these columns, and the local
+one-leaf estimate \cite[(3)]{Q} holds at each mark of
+$\La$ with the extra missing tail of cost at most
+$O(\delta)$ on either side. The finite window estimates
+therefore give $T\ge\sigma+\cA L_k-\delta\El$.
+
+For the left end we first have $t_L(0)\le T+\delta\El$.
+Indeed truncate the bare arm at $P$ in a maximizing probability
+for this one-sided graph. The cut cost is exponentially
+small in $P$ by \cite[(6)]{T} and the removed part has norm
+at most $4/\pi$. Truncating $p$ already gives
+$t_L(0)\ge\sigma-O(\delta)$, so attenuation holds uniformly
+for large $n$ by its strict numerical margin. Take $B_2$
+large enough throughout to absorb such errors in $\delta\El$.
+
+It suffices to consider $s=t_L(v_L)>\max(T,t_L(0))$.
+Then $s\le\sigma+O(\delta)$, and the optimizer normalized
+to $y_0=p_0$ has the estimates of \cite[Lemma 3.1]{Q}.
+If $l_L>2n$ the bonus is $O(\delta^2)$ and there is nothing
+to show. Otherwise truncate the residual test of
+\cite[\S4]{Q} at $P$, pairing with columns in the window
+at $l_L$. In the bound for the squared residual this
+costs only $O(\rho^P)$ by the uniform estimates
+$y_{2i},y_{2i+1}=O(\rho^i)$ on the bare arm in the chosen
+normalization. The omitted incident row affects only
+column $P$, outside the tests. Consequently
+\[
+       (T-s)M(y)+v_Lp_0+O(\rho^P)
+                      \ge \cA\rho^{l_L}-\delta\El ,
+                      \qquad M(y)=\sum_i y_i .
+\]
+Since $M(y)\ge p_0$ this proves the lower bound for the
+left term. The right term follows by reflection.
+
+
+\subsection{The matrix in the middle}
+Suppose $T$ exceeds the maximum in \eqref{eq:main} and
+let $s$ be their midpoint. Choose $b_L\ge v_L$, $b_R\ge v_R$
+with $t_L(b_L)=t_R(b_R)=s$, using continuity and growth
+in the bonus. They are $O(\delta)$ by truncation of $p$.
+Let $H_L$ be the effective right column Gram of the left
+problem from \cite[Lemma 3.1]{Q}, and $H_R$ the reflected
+matrix of the other problem. They act on $[0,\infty)$ and
+$(-\infty,P]$, respectively. Thus $H_L^{-1}$ is the Gram
+of the minimal singleton representatives on its free arm.
+For the optimizing column vectors of this problem write
+$v_i^L$ for the projections of the free columns onto the
+span of the exterior columns with indices strictly left of
+zero, including any extra tips. Then
+\begin{equation}\label{eq:diag}
+   (H_L)_{ii}=s-b_L\mathbf1_{\{i=0\}}-\|v_i^L\|^2 .
+\end{equation}
+Indeed $H_L$ is the Gram of the perpendicular remainders
+by \cite[\S5]{T}. Use $v_i^R$ and the reflected identity
+for the right end.
+
+Let $B_s$ be the common limiting Laurent Gram on the two
+free arms. It is reflection invariant with diagonal $s$.
+For $H_L$,
+\begin{equation}\label{eq:bulk}
+     \|(H_L-(B_s)_{[0,\infty)})e_i\|\lesssim\eta^i .
+\end{equation}
+Multiply the difference by $H_L^{-1}$ and use its
+column estimate relative to $B_s^{-1}$ in
+\cite[Lemma 3.1]{Q}. The missing negative tail of $B_s e_i$
+is $O(\rho^{2i})$ and convolution with the decay of $B_s$
+preserves the bound $O(\eta^i)$. The uniform inverse bound
+proves \eqref{eq:bulk}. The reflected estimate holds for
+$H_R$. The use of the same $s$ at both ends is important
+for this estimate.
+
+On the full line take the localized Gram perturbation
+$D_0=Z-B$ from \cite[\S6]{R} for just the interior marks
+$\inter$, with $m=\lfloor n/2\rfloor$. If none are present
+take $D_0=0$. This construction commutes with reflection
+of the column axis. Indeed the correction on adjacent
+entries is obtained by the reflection invariant convolution
+inverse on the spine rows of \cite[\S3]{E}, with the
+indices of the rows reflected about the corresponding
+half-integer. Define
+\[
+ \begin{split}
+   V_L&=H_L+(D_0)_{[0,\infty)},\qquad
+   V_R=H_R+(D_0)_{(-\infty,P]},\\
+   V&=(H_L)_I+(H_R)_I-(B_s)_I+(D_0)_I,\qquad I=[0,P]\cap\Z .
+ \end{split}
+\]
+Both one-sided matrices are uniformly positive invertible
+by \cite[\S5]{Q}. This bound uses the lower spacing and
+the one-sided pricing estimates, independent of the norm of
+the one-sided graph after adding the interior marks. All
+matrices have uniform exponential decay. Indeed it holds for
+the inverses of $H_L,H_R$ by \cite[Lemma 3.1]{Q} and hence
+for $H_L,H_R$ by Section~\ref{sec:join}. For $D_0$ use
+the bound on $K=X-B$ in \cite[Theorem 1.1]{L}. The retained
+squares are disjoint and the other corrections are on
+adjacent entries. Thus \eqref{eq:bulk} and Lemma~\ref{lem:join}
+apply. Choose $B_2$ so large that all errors exponentially
+small in $P$ below are $\delta\El$. The exponential constants
+come from the uniform one-sided estimates and do not require
+an upper bound on $P/n$.
+
+\subsection{Restoring the exterior columns}
+Work in an orthogonal sum of the two exterior column spans
+and a central space with a family of Gram $V$. Retain both
+sets of exterior column vectors in their respective spaces.
+For $i\in I$ use the column
+\[
+                         (v_i^L,v_i^R,z_i),
+           \qquad (\langle z_i,z_j\rangle)_{i,j\in I}=V .
+\]
+Since $D_0$ has zero diagonal, \eqref{eq:diag} gives squared
+lengths $s$ on $I$ except for the prescribed deficits $b_L$
+at zero and $b_R$ at $P$. The exterior column prices are
+at most $s$. Rows $h$ supported on $I$ can be represented
+entirely in the central space at cost $\langle h,V^{-1}h\rangle$.
+For rows through $2P/3$ this is the cost in the left
+perturbation \cite[\S6]{R} with error $\delta\El$, by
+Lemma~\ref{lem:join}. There is the analogous comparison
+from $P/3$ onward.
+
+For a row $h$ involving an exterior column on the left,
+including the crossing row $h_{-1}$, let $w$ be its original
+vector on that side and $w_L$ its projection to the exterior
+column span. Define on the free indices
+\[
+                 g_i=h(i)-\langle w_L,v_i^L\rangle .
+\]
+If $U e_i=u_i$ are the minimal singleton representatives of
+\cite{T}, then $g=H_L U^* w$. In fact the perpendicular
+remainders of the free column vectors have pairings
+$\delta_{ij}$ with $u_j$ and span the same subspace, with
+Gram $H_L$. Therefore $g_i$ decays exponentially in $i$
+uniformly in the row, by \cite[Lemma 3.1]{Q} and the
+decay of $H_L$.
+
+Use $w_L$ on the left, zero on the right, and a representative
+of $g|_I$ in the central space. The squared length is
+\[
+ \|w_L\|^2+\langle g|_I,V^{-1}g|_I\rangle
+             =\|w_L\|^2+\langle g,V_L^{-1}g\rangle+\delta\El .
+\]
+The equality follows by Lemma~\ref{lem:join} and the
+exponential tail. The right side without its error is at
+most the squared length after the left one-sided perturbation.
+Indeed that perturbation fixes the exterior vectors, keeps
+the exterior projections of the free columns and gives
+Gram $V_L$ to the perpendicular remainders. The term
+displayed is the cost after projection onto their span
+and the exterior span. Apply the reflected construction to
+every remaining exterior row.
+
+\subsection{Averaging the costs}
+For completeness we specify how the one-sided estimates
+are used at the moving division between the ends. Use a
+maximizing probability $x$ of the finite graph. All the
+nonterminal spine sites are positive by the deletion
+argument of \cite[\S2]{T}. Put $\lambda_k=x_{2k}/p_0$.
+On the $n$ spine sites on each side of an interior mark,
+and at its singleton, the error in replacing $x$ by
+$\lambda_k p^k$ is $O(\mu_k\chi^m)$ pointwise, where
+$\mu_k$ sums the masses of that column and the adjacent
+marked columns in $\La$. This is \cite[Lemma 5.1]{R}
+using the two-sided truncated pinning estimate above.
+Only the bare intervals through the next marks are used,
+and $\sum\mu_k\le3$. At the two distinguished marks the
+same estimate with $1$ instead of $\mu_k$ holds, by
+\cite[\S5]{Q}, since their outer bare buffers are at
+least $n$ columns long. Between these neighborhoods the
+total central mass is $O(\chi^m)$ by bare attenuation.
+As in \cite{R}, assigning a spine row to its left column
+moves a boundary by at most one site.
+
+For $k\in\inter$ with $k\le P/2$, the row costs within
+$m$ columns agree to $\delta\El$ with those for $V_L$.
+Here $B_2$ can be taken greater than twelve. Use
+\cite[\S5]{Q} with the list $\{0\}\cup\inter$. The
+individual changes over $s$ are $O((1+n)\eta^{2m})$.
+Averaged against $p^k$ on the right rows of $Y^k$, they
+give $\cA L_k-(s-\sigma)+\delta\El$, since the missing
+mark at $P$ contributes at most $O(\rho^{P/2})$.
+For $k>P/2$ use the right comparison. The mass replacement
+and extension to the one-leaf sums together cost
+$O((1+n)^2\chi^m\eta^{2m})+\delta\El=\delta\El$ in total.
+Between the neighborhoods use the closer end and the same
+pointwise estimate. The errors in the comparison of the
+inverses are averaged against a probability.
+
+At zero, including the whole exterior on the left, the
+one-sided calculation in \cite[\S5]{Q} bounds the contribution
+from the row changes by $\lambda_0\cA\rho^{l_L}+\delta\El$.
+It uses the local mass estimate and attenuation just stated
+and the uniform bounds on more distant exterior changes,
+so does not require optimality of $x$ on the one-sided graph.
+At $P$ the bound is $\lambda_P\cA\rho^{l_R}+\delta\El$.
+If there are no interior marks the changes are zero up to
+the gluing errors. Testing on $x$ now gives
+\[
+ \begin{split}
+ T-s\le{}&(v_L-b_L)x_0+(v_R-b_R)x_{2P}\\
+          &+\sum_{k\in\inter}\lambda_k
+                       \big(\cA L_k-(s-\sigma)\big)+\delta\El
+            \le\delta\El .
+ \end{split}
+\]
+This proves Theorem~\ref{th:path}. \hfill$\square$
+
+
+\section{Closing a cycle}\label{sec:cycle}
+For a cycle with $M$ columns use indices modulo $M$.
+Lift its marks to a periodic set $\La\subset\Z$, and put
+$L_k=\sum_{i\in\La,\ i\ne k}\rho^{|i-k|}$ in the lift.
+
+\begin{prop}\label{prop:cycle}
+For sufficiently large fixed $B_3$, let $M\ge B_3 n$.
+If the lifted marks are nonempty with gaps at least $n$
+and the cycle with these marks has norm
+$\sigma\le T\le\sigma+C_0\delta$, then
+\[
+                       T=\sigma+\cA\max_k L_k+\delta\El .
+\]
+An unmarked cycle of this length has norm below $\sigma$
+for large $n$.
+\end{prop}
+\begin{proof}
+An unmarked cycle tends to the bare path norm $4/\pi$ by
+cutting at a low-mass edge neighborhood, or by the cycle
+formulas in \cite{B}. For the lower bound at a mark take a
+one-leaf test on the unwrapped segment within $\lfloor M/3\rfloor$
+columns of it, ignoring the other singletons. The residual
+test used in Section~\ref{sec:formula} gives the same leading
+contributions for all neighbors at distance at most $2n$,
+with tail error $O(\rho^{\lfloor M/3\rfloor})$ and all
+windows inside the segment. More distant contributions
+cost $O(\delta^2)$. Local pinning at each mark also holds
+in the same form.
+
+For the upper bound take the trial $Z$ of \cite[\S4]{E} on
+the whole line for the lifted marks. It exists by taking
+increasing finite subsets. The entries on each fixed column
+converge in norm by the exponential bounds on the corrections
+and the disjoint retained squares. This preserves the uniform
+positive lower bound and the estimates there. The resulting
+matrix is periodic under simultaneous shift by $M$.
+Both $Z$ and $Z^{-1}$ have uniform exponential decay by
+Section~\ref{sec:join}. For such a periodic matrix define
+\[
+                      [Z]_{ij}=\sum_{l\in\Z} Z_{i,j+lM}
+                              \qquad (i,j\bmod M).
+\]
+The operation preserves products by absolute summation.
+It also preserves the lower bound on symmetric matrices,
+by repeating a test vector on many periods, dividing the
+quadratic form by the number of repetitions and passing
+to the limit. Thus $[Z]$ is an admissible column Gram with
+inverse $[Z^{-1}]$. Its diagonal differs from $\sigma$ by
+$O(e^{-cM})$, and the costs of all rows using the inverse
+differ from the corresponding lifted costs by the same order,
+choosing adjacent representatives for each two-entry row.
+
+On the lift write $d(h)=\langle h,Z^{-1}h\rangle-\sigma$.
+We have
+\[
+        |d(h)|\lesssim\eta^{2m},\qquad
+        \sum_{h\text{ in }Y^k}p^k(h)d(h)=\cA L_k+\delta\El .
+\]
+The first bound is \cite[Proposition 4.2]{E}. For the
+second use the column square identity and the window estimates
+in \cite[\S5.1]{Q}. In detail, the columns of $Z-X_k$
+satisfy \cite[(7)]{R} at every mark, giving the bound
+$O(\rho^m\eta^{2m}+\rho^{3m})$ for the weighted squares
+up to distance $m$, and the relative majorant
+$O(\rho^{j-n}\eta^{2(n-j)_+})$ at larger distances $j$.
+On the windows of radius $2\lfloor n/20\rfloor$ at the
+neighboring marks the column deviations from their own
+one-leaf Grams satisfy the same bounds as in \cite[\S5.1]{Q},
+now directly for $Z$. The inverse comparison and summation
+there prove the formula.
+
+Let $x$ be an optimizing probability on the cycle. We need
+the commutation equation even if some sites have zero mass.
+For a cost-$T$ factorization with column and row families
+$V,W$ write $\widehat V,\widehat W$ for the families multiplied
+by the square roots of their masses. If $U$ is the polar
+factor of $\widehat V\widehat W^*$ then equality in the
+trace test gives
+\[
+   \widehat V=U\widehat W,\qquad
+   \|U\widehat W\|_{\mathrm{HS}}=\|\widehat W\|_{\mathrm{HS}},\qquad
+   \widehat V^*\widehat V=\widehat W^*\widehat W .
+\]
+Indeed twice the trace pairing is the sum of the two
+squared Hilbert--Schmidt norms, which gives the first two
+by expanding the square, and then the third by contraction.
+Pair the last identity with any original column and row
+vectors. For the block diagonal union $F$ of their Grams it
+gives
+\[
+               F\diag(x)A=A\diag(x)F
+\]
+on every opposite-side pair, without dividing by a mass.
+
+On every bare open arc between marks the attenuation estimate
+\cite[(6)]{T} applies, with the same exterior mass at both
+ends if there is a single mark. Its proof uses the contraction
+on the open arc, which is a path. Thus the wedge estimate
+\cite[Lemma 5.1]{R} applies on the lifted $n$ spine sites
+to either side of every mark and at its singleton. The
+error from $\lambda_k p^k$, $\lambda_k=x_{2k}/p_0$, is
+$O(\mu_k\chi^m)$ with the neighboring masses as in
+Section~\ref{sec:formula}. Local pinning controls all coefficients
+in the recurrence including diagonals. Summing over one period,
+$\sum\mu_k\le3$ and the mass outside the half gaps is
+$O(\chi^m)$. As before, replacing the weights and extending
+the one-leaf sums costs $O((n+1)\chi^m\eta^{2m})$ in the
+averaged row changes. The unweighted replacement also shows
+$\sum_k\lambda_k=1+O((n+1)\chi^m)$ over a period.
+Taking $B_3$ large enough that the errors $O(e^{-cM})$
+are $\delta\El$ gives the upper bound
+\[
+               T\le\sigma+\cA\sum_{k\bmod M}\lambda_k L_k
+                                      +\delta\El .
+\]
+This finishes the proof.
+\end{proof}
+
+\section{Spacing with two exterior boundaries}\label{sec:spacing}
+We consider norms in $[\sigma+\rho^N,\sigma+3\rho^N]$
+for $N$ large. Each finite connected reduced graph under
+consideration with large diameter is a path with optional
+forks at either end and marks, or a cycle with marks.
+Indeed the shape argument of \cite[\S\S2--3]{M} requires
+only the four strict finite exclusions there, all of norm
+greater than $1.275$. These shapes apply to all the finite
+connected reduced graphs in the indicated annuli eventually,
+since degrees are bounded by \cite[Appendix A]{B}, and
+bounded diameters give finitely many norms. All three-valent
+vertices are on the column side. Use column coordinates
+$0,\dots,M$ for a path, representing a terminal row by
+a singleton at the first or last column. At a fork start or
+end the indexing at the fork center and include both short
+arms in the fork.
+
+\begin{lemma}\label{lem:spacing}
+There are fixed positive integers $D,J$ with the following
+properties. On a path let $d_i=\min(i,M-i)$. For two
+distinct marks $i,j$ with $d_i,d_j\ge D$,
+\[
+           |i-j|\ge\min(N,d_i)-J,\qquad
+           |i-j|\ge\min(N,d_j)-J .
+\]
+On a cycle of $M$ columns any two distinct marks have
+shorter distance at least $\min(N,M/2)-J$.
+\end{lemma}
+\begin{proof}
+Put $l=|i-j|$ on the path. At the nine spine sites about $j$
+the optimal factorization of the graph agrees with the
+one-leaf Grams there up to
+$O((\rho^N+\rho^{d_j})^{1/2})$ entrywise.
+Against the one-leaf Gram centered at $i$ the error on the
+same sites is at most
+\[
+                  C\big((\rho^N+\rho^{d_i})/\rho^l\big)^{1/2}.
+\]
+These are the symmetric residual estimates of \cite[(4)]{R}
+with both tails missing. Indeed at the left and right
+boundaries the lost costs are $O(\rho^i)$ and
+$O(\rho^{M-i})$ for the test at $i$, with the square root
+loss in a missing-neighbor pairing. The masses on the nine
+sites are bounded below by a constant times $\rho^l$.
+The two target Grams differ there in at least one entry
+by more than $10^{-4}$ by \cite[Lemma 3.1]{S}. Choose $D$
+large and then the second error cannot tend below a fixed
+positive constant. This gives the first inequality. Reverse
+the marks for the other.
+
+For cycles the claim is automatic with $J\ge10$ when
+$l\ge M/2-10$. Otherwise one can take the two tests on
+spine intervals extending $\lfloor M/2\rfloor-2$ columns
+in each direction from their respective centers. They both
+contain the nine sites in question, in the common orientation
+along the shorter arc, with both missing-tail costs
+$O(\rho^{M/2})$. Apply the same argument, allowing a fixed
+increase of $J$ for bounded $M$.
+\end{proof}
+
+Increase $D$ so that $D>J$. Call a path mark remote if
+$d_i\ge D$, and put $n=N-J$. On one half of the path
+all remote marks have gaps at least $n$. Indeed if
+$D\le i<j\le M/2$ with $j<N$, the second inequality
+would give $i\le J$. Otherwise it gives the spacing $n$.
+Reflect for the other half. If $M\ge4N$ this spacing holds
+across the midpoint as well, since an offending pair would
+be within $N$ of the midpoint and thus at least $N$ from
+both ends. In particular when $M\le B_4 n$ for any fixed
+$B_4$, there are only boundedly many marks on paths.
+The same holds on cycles by the lemma.
+
+
+\section{Counting and proof of Theorem~\ref{th:cover}}
+It suffices to cover the accumulation points and the norms
+of finite connected reduced masks in these annuli. In fact
+every norm is a limit of finite restriction norms, and a
+finite norm is attained on a connected component followed
+by deletion of twins and zeros when the graph is finite.
+For the accumulation points we already have the cover of
+\cite[Theorem 1.1]{Q}, using finitely many comparable
+dyadic annuli, also for any fixed enlargement away from zero
+of the range of rescaled excesses.
+
+Fix a large integer $B_1$ such that a bare gap of $B_1 n$
+columns can be split with error $\delta\El$ as in
+\cite[\S6]{Q}. This applies also to a finite path.
+Cut at the middle and continue the two pieces with infinite
+bare arms in the direction of the cut. For the finite graph
+use attenuation at the cut in a maximizing probability to
+bound its norm above by the maximum of the continued norms
+plus the error. If this maximum exceeds the finite norm,
+use attenuation in the corresponding continued graph in the
+reverse direction. Both cut costs are exponentially small
+in $B_1 n$, so the required accuracy follows on choosing
+$B_1$ large enough. This argument applies to a segment
+starting or ending at the boundary as well. The larger
+continued norm lies in $\N_2'$, since the graph realizing it
+is infinite and locally finite, and a finite restriction
+cannot attain its norm below $\sqrt2$ by \cite[Corollary 2.2]{A}.
+Thus the preceding cover with the error added handles these
+paths.
+
+Take $B_0=2B_1+D+2$ and use Theorem~\ref{th:path} with
+this constant and $C_0=4$. Choose a fixed $B_4$ larger
+than $2B_0+B_2+10$, $B_3+10$ and $10$. For paths and
+cycles with $M\le B_4 n$ the last section shows that
+the number of shapes is $O(n^{a_0})$ for some absolute
+$a_0$. Indeed choose the length, a bounded number of
+positions and the fork flags. We can cover these individual
+norms directly.
+
+For longer paths without a splittable bare segment the second
+remote mark from each end exists and has distance between
+$n$ and $B_0 n$ from its end. This follows by applying the
+gap bound from above first from offset $D$ and then from
+the first remote mark, and the spacing bound from below
+between remote marks. Use these two second marks as the
+distinguished columns. They are separated by at least
+$B_2n$, and Theorem~\ref{th:path} applies. For each end
+there are $O(n^2)$ possible prefixes, since only the first
+two remote marks and the bounded decoration before offset
+$D$ need be specified. For each prefix there are $O(n)$
+bonus choices up to an error $O(\delta^2)$, keeping only
+distances $n$ through $2n$. The one-ended norms are
+$1$-Lipschitz in these bonuses by definition.
+There are $O(n^2)$ possibilities for the remaining term
+up to $O(\delta^2)$, shared across all prefixes, by keeping
+just the first neighbor in each direction through distance
+$2n$. The maximum chooses one of these values. For longer
+cycles, Proposition~\ref{prop:cycle} uses just the same
+two-neighbor list by Lemma~\ref{lem:spacing}. Therefore
+all additional norms are covered by $O(n^3)$ intervals of
+radius $\delta\El$.
+
+Finally take $N$ with $\rho^N\le h/2<\rho^{N-1}$. Then
+$h<3\rho^N$, and $n=\log(1/h)/|\log\rho|+O(1)$.
+All the covers have the required lengths for a sufficiently
+small common $\epsilon>0$. They leave total length at least
+$h/3$ uncovered for small $h$, divided among at most
+$1+C\log^a(1/h)$ components. This proves both conclusions
+after enlarging the constant. \hfill$\square$
+
+\begin{thebibliography}{T}
+\bibitem{A} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/accumulation.pdf}{Two more edges and the second accumulation point of Schur idempotent norms}.
+\bibitem{B} Etz--Gray, \href{https://github.com/Jason1649/Math/blob/main/staging/idempotent-norms/papers/row-degree/Row-Degree-and-Schur-Idempotent-Norms.tex}{Row degree and the set of norms of idempotent Schur multipliers}.
+\bibitem{C} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/comb.pdf}{The first perfect point of the Schur idempotent norm spectrum}.
+\bibitem{E} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/even.pdf}{The leading interaction of sparse leaves at the first perfect Schur norm}.
+\bibitem{L} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/localization.pdf}{Localization of an optimal Gram at the first perfect Schur norm}.
+\bibitem{M} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/growth.pdf}{Counting reduced Schur idempotents by diameter at the first perfect point}.
+\bibitem{O} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/onset.pdf}{Intervals of Schur idempotent norms start at the first perfect point}.
+\bibitem{Q} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/thin.pdf}{A power saving for the row-two Schur spectrum at the first perfect point}.
+\bibitem{R} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/rowgap.pdf}{Three ones per row are necessary at the first interval of Schur idempotent norms}.
+\bibitem{S} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/spacing.pdf}{Logarithmic accumulation at the first perfect point of the Schur idempotent norm spectrum}.
+\bibitem{T} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/tail.pdf}{Optimal factorizations on a ray with one distinguished column}.
+\end{thebibliography}
+\end{document}

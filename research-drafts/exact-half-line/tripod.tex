@@ -1,0 +1,717 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\B}{\mathcal B}
+\newcommand{\eps}{\varepsilon}
+\title{The tripod threshold for Schur idempotent norms}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+Let $\tau$ be the Schur norm of three infinite rays with a common origin.
+We prove that $\tau$ is the threshold for a fixed positive loss in estimating
+the norm from bounded restrictions. Below it the worst additive error is
+of order $m^{-2}$ once the norm bound reaches $4/\pi$. Arbitrarily close
+above it there are intervals of norms with at most two ones per row and
+three per column. The proof uses the incidence matrix of a subdivided
+cubic tree. A signed square root and a count of descendant pairs give
+strict separation even in the presence of a kernel. We obtain
+$1.2902427<\tau<1.2902429$ by rational certificates and an exponential
+truncation estimate.
+\end{abstract}
+\maketitle
+
+\section{The threshold}\label{sec:main}
+Write $s(A)$ for the norm of entrywise multiplication by a zero--one
+matrix on operators between the corresponding complex $\ell^2$ spaces.
+Identify the mask with its bipartite graph. Write $\N$ for the set
+of finite norms and $\N_{a,b}$ for the subset with row and column
+bounds $a,b$. A restriction keeps subsets of the rows and columns.
+We use the finite restriction formula, the maximum rule for disjoint
+unions, invariance under removing repeated or zero rows and columns
+(reduction), and the Hilbert space factorization bound from \cite[\S3]{EG}.
+For a finite mask the least common bound on the squared lengths of
+vectors factoring its entries by inner products equals $s(A)$
+\cite[\S2]{G}. The infinite version follows by compactness of bounded
+Gram entries and positivity on finite sets.
+
+Let $T_n$ have three arms of $n$ edges from one center, $T_0$ a single
+vertex, $t_n=s(T_n)$, and $\tau=s(T_\infty)=\sup_n t_n$.
+Write $L_m(A)$ for the largest norm on at most $m$ rows and $m$ columns.
+For a class $\mathcal C$ of finite masks put
+\[
+ F_{\mathcal C}(t)=\lim_{m\to\infty}
+ \sup\{s(A):A\in\mathcal C,\ L_m(A)\le t\},\qquad t\ge0.
+\]
+The limit exists by monotonicity, possibly with value infinity.
+
+\begin{theorem}\label{th:main}
+For all finite masks, and also for the class with degrees bounded by
+$(2,3)$, one has
+\[
+ \inf\{t\ge0:F_{\mathcal C}(t)>t\}=\tau.
+\]
+At the threshold $F_{\mathcal C}(\tau)=\tau$, and
+$s(A)-L_m(A)\to0$ uniformly over $L_m(A)\le\tau$. For fixed $0\le t<\tau$ and large enough $m$, $L_m(A)\le t$ implies
+$s(A)\le (1+O_t(m^{-2}))L_m(A)$. For $4/\pi\le t<\tau$ the worst
+additive error has order $m^{-2}$ even with both degrees at most two.
+For every $\eps>0$, $(\tau,\tau+\eps)$ contains a nondegenerate closed
+interval in $\N_{2,3}$. In particular the infimum $a_*$ of interval
+starts in $\N$ satisfies
+\[
+ \sigma\le a_*\le\tau,\qquad 1.2902427<\tau<1.2902429,
+\]
+where $\sigma$ is the norm of a two-sided path with one pendant
+vertex as in \cite[Theorem D]{EG}.
+\end{theorem}
+
+The realization of an entire interval allows countable disjoint unions.
+Every row bound of two permits a decomposition into two disjoint masks
+each consisting of column stars, by assigning the two entries different
+colors. The joint degree bounds here are minimal for intervals. A row
+or column bound of one gives only zero or one. With both bounds two,
+components are paths and cycles, whose finite norms have only $4/\pi$
+as a possible limit along growing lengths \cite[\S8]{EG}.
+
+Our starting points are the high-girth interpolation method of \cite{EG}
+and the polar criterion in \cite{G}. We replace the regular incidence
+graph by arbitrarily long subdivisions. The main problem is strictness
+when the polar operator has a kernel. Section~\ref{sec:strict} proves it
+using entries of a Gram difference far from the diagonal.
+Section~\ref{sec:endpoint} treats the endpoint by rigidity and a
+growth argument. Whether $a_*<\tau$ remains open.
+
+\section{Joining paths and stars}\label{sec:glue}
+A path has norm at most $c=4/\pi$ \cite[\S8]{EG}. On a path we can
+replace each edge entry by an arbitrary real number in $[-1,1]$ at
+no extra cost. On a finite path take independent edge signs with the
+specified means. Each sign assignment is a product of vertex signs, so
+row and column sign changes and averaging suffice. Pass to finite
+restrictions for infinite paths.
+
+\begin{lemma}\label{lem:glue}
+Suppose $n\ge1$ and $t_n\ge(85/84)c$. Put
+\[
+ C_n=t_n\sqrt{1+64(6/7)^{2n-2}}.
+\]
+Then $\tau\le C_n$. Every bipartite subdivision of a simple graph
+of maximum degree three with all edge lengths at least $2n+2$ also
+has norm at most $C_n$.
+\end{lemma}
+\begin{proof}
+Use one star of radius $n$ at each original vertex. For the infinite
+tripod use just its central star. These stars are disjoint. Each
+remaining system of links is handled by one path per original edge
+(or per ray), using all its internal vertices, including those in the
+stars. Use independent orthogonal spaces for the pieces.
+
+Assign angle $\theta_0=0$ to each center. At distance $1\le j\le n$
+in a star take $\tan\theta_j=8(6/7)^{n-j}$. Outside the stars use
+$\theta=\pi/2$. At a vertex of angle $\theta$ multiply its star vector
+by $\cos\theta$ and its path vector by $\sin\theta$. The star factors
+represent the mask scaled by $C_n/t_n$, with squared lengths at most
+$C_n$. This gives exactly one on every first edge.
+On each remaining edge of angles $\theta,\phi$, ask the path factor
+to represent
+\[
+ h=\frac{1-(C_n/t_n)\cos\theta\cos\phi}
+         {\sin\theta\sin\phi}.
+\]
+Here the cosine product vanishes if there is no common star.
+For a common star the numerator is nonnegative since
+$(C_n/t_n)\cos\theta_1=1$. Setting $s=\tan\theta$, $z=\tan\phi$
+gives
+\[
+ h\le\frac{\sqrt{(1+s^2)(1+z^2)}-1}{sz}
+ \le\frac{s^2+z^2}{2sz}=\frac{85}{84}.
+\]
+For a tip next to an outside vertex the bound is $\sqrt{65}/8$,
+and between outside vertices it is one.
+Then the path factors have squared lengths at most $C_n$.
+The sum of the weighted squared lengths is at most $C_n$ and all
+entries are correct.
+\end{proof}
+
+\subsection{Numerical enclosure}
+The accompanying \texttt{tripod.py} tests $T_{100}$ with center and
+even levels on the row side. Let $M$ be this $151$ by $150$ matrix.
+For integer trial matrices $X,Y$ with common denominator $d=10^{13}$,
+put $R=d^2M-XY^{\mathsf T}$. Append a fresh coordinate for each pair
+$(i,j)$, putting $\sqrt{|R_{ij}|}/d$ on row $i$ and the same value
+times $\sgn R_{ij}$ on column $j$. Thus
+\[
+ t_{100}\le U=d^{-2}\max\left\{
+ \max_i\left(\|X_i\|^2+\sum_j|R_{ij}|\right),
+ \max_j\left(\|Y_j\|^2+\sum_i|R_{ij}|\right)\right\}.
+\]
+For an integer matrix $W$ and vector $q$ use
+\[
+ t_{100}^2\ge V=\frac{\|(M\circ W)q\|^2}
+ {\|q\|^2\max_i\sum_j|(W^{\mathsf T}W)_{ij}|}
+\]
+by the absolute row sum bound. The script generates candidates by
+splitting the arm space into constants and its orthogonal complement,
+iterating weighted singular value decompositions, and rounding.
+Only the integer checks matter. They give
+\[
+ V>1.2902427^2,\qquad U^2(1+64(6/7)^{198})<1.2902429^2 .
+\]
+Since $1.2902427>(85/84)c$ using $\pi>3.1415$, Lemma~\ref{lem:glue}
+proves the claimed enclosure. In particular
+$0\le\tau-t_n=O((6/7)^{2n})$ for $n\ge100$.
+
+\section{Bounded observation and graph width}\label{sec:local}
+\begin{lemma}
+If a bipartite graph of maximum degree $D$ omits $T_k$ as an induced
+subgraph, $k\ge2$, all distance spheres have size bounded in terms
+of $D,k$ alone.
+\end{lemma}
+\begin{proof}
+Fix a root $o$, choose a geodesic to each vertex at distance $R$, and
+group them by the vertex at step $h=3k+3$. For $R<h$ the degree bound
+suffices. In one group let $P$ end at $x$ and $Q$ at $y$. If $y$ is
+within $k$ of $P$, then $d(x,y)\le2k$. Otherwise after step $h$ take
+the first vertex $z$ of $Q$ at distance $k+1$ from $P$. Let a shortest
+connector end at $P_i$, and let $v$ be its last vertex before $P$.
+Then $i\ge h-(k+1)$.
+
+If $i\le R-k-1$, we get an induced $T_k$. Indeed $v$ has either one
+neighbor on $P$, or two at distance two, by bipartiteness and geodesicity.
+In the first case use the two directions of $P$ and the connector.
+In the second replace the vertex between those neighbors by $v$ and
+use the remaining connector as the third arm, as in \cite[Prop.~4]{G}.
+The new center has at least $k$ steps in both directions. Earlier
+connector vertices have distance at least two from $P$ and the connector
+is chordless. Thus $i\ge R-k$, whence $d(z,x)\le2k+1$ and
+$d(z,y)=R-d(o,z)\le2k+1$. Each group lies in a ball of radius $4k+2$
+and the number of groups is bounded by the size of a ball of radius $h$.
+\end{proof}
+
+Fix $0\le t<\tau$ and choose $k$ with $t_k>t$. For large enough $m$,
+$L_m(A)\le t$ rules out $T_k$. It also bounds reduced degrees by
+\cite[Appendix A]{EG}, since $t<\sqrt2$. Indeed if $D$ distinct columns
+meet a row, retain that row and at most $\binom D2$ rows distinguishing
+the columns. This contradicts that appendix for its choice of $D$
+as soon as $m\ge D+\binom D2$. Transpose for the other side. Reducing
+a finite mask uses only restrictions and preserves the norm.
+The lemma now gives a uniform layer bound $W(t)$ for each reduced
+component.
+
+\begin{prop}\label{prop:windows}
+If all edges join consecutive integer layers and every window of $n\ge2$
+layers has norm at most $M$, then $s(A)\le M\sec(\pi/(n+1))$.
+\end{prop}
+\begin{proof}
+Use all translates of the unit vector
+$w_j=\sqrt{2/(n+1)}\sin(\pi j/(n+1))$ for $1\le j\le n$, zero
+elsewhere. In the orthogonal sum of window factorizations, weight
+each vector by the window coordinate of its layer. Squared lengths
+are at most $M$ since $\sum w_j^2=1$. Every edge is multiplied by
+$\sum_j w_jw_{j+1}=\cos(\pi/(n+1))$ by the sine addition formula.
+\end{proof}
+
+Apply this to distance layers with $n=\lfloor m/W(t)\rfloor$.
+This proves the local upper estimate of Theorem~\ref{th:main}.
+For sharpness use arbitrarily long finite paths. Their norms tend to
+$4/\pi$ and each restriction on at most $m$ rows and columns is a union
+of paths of at most $2m$ vertices. The norm of the $2m$-vertex path is
+$\frac{2}{m+1}\cot\frac{\pi}{2(m+1)}$ by Levene, as recorded in
+\cite[\S8]{EG}. Its deficit from $4/\pi$ is asymptotic to
+$\pi/(3(m+1)^2)$.
+
+\begin{cor}
+The infimum of norm bounds allowing unbounded pathwidth of finite
+reduced masks is $\tau$. The same holds for treewidth, even under
+degree bounds $(2,3)$.
+\end{cor}
+\begin{proof}
+Below $\tau$ use bags of two consecutive layers, concatenating
+decompositions over components. Above $\tau$ use a fixed sufficiently
+long even subdivision of any finite simple subcubic graph without
+isolated vertices. Lemma~\ref{lem:glue} applies. Put original vertices
+on the column side. For lengths at least four there are no twins,
+since there are no four-cycles and no two leaves have a common neighbor.
+Every finite simple graph is a minor of such a subdivision. For instance
+replace each vertex by a path with one port per incident edge, join
+the ports, and use a separate edge for an isolated vertex. Contract
+the subdivided edges and paths. Complete graph minors give unbounded
+treewidth.
+\end{proof}
+
+\section{Optimal weights and the finite stars}\label{sec:weights}
+From now on $A$ denotes the symmetric adjacency of a bipartite graph.
+Its Schur norm equals that of the rectangular mask, by taking the two
+off-diagonal blocks separately. Write $D_f$ for diagonal multiplication
+and $\|\cdot\|_1$ for trace norm. For finitely supported probabilities
+$p$ on the vertices put
+\[
+ E_A(p)=\|D_{\sqrt p}AD_{\sqrt p}\|_1,\qquad s(A)=\sup_p E_A(p).
+\]
+Indeed for a rectangular mask $M$ test $M\circ T$ on two unit vectors,
+absorbing phases into the contraction $T$. Trace duality gives the
+supremum of $\|D_{\sqrt q}M D_{\sqrt r}\|_1$ over probabilities on
+the two classes. In the symmetric formula splitting mass as $\lambda$
+and $1-\lambda$ multiplies this by $2\sqrt{\lambda(1-\lambda)}$.
+
+On a finite graph $E_A$ is concave. For positive $p$,
+\[
+ E_A(p)=\inf_{Z>0}\tfrac12\Tr D_p(Z+AZ^{-1}A).
+\]
+For $H=D_{\sqrt p}AD_{\sqrt p}$ substitute
+$B=D_{\sqrt p}ZD_{\sqrt p}$. This gives
+$\tfrac12\Tr(B+|H|B^{-1}|H|)$, at least $\Tr|H|$ by expanding
+a square, with equality in the limit $B=|H|+\eps I$. Use continuity
+at the boundary.
+
+\begin{lemma}\label{lem:trip}
+$t_{j+1}>t_j$ for every $j\ge0$. Each $T_j$ has an optimal probability
+constant on levels and positive everywhere. At every tip $v$ its
+weighted adjacency $H$ satisfies $P_{\ker H}e_v\ne0$.
+\end{lemma}
+\begin{proof}
+For $j=0$ use the single vertex. For $j\ge1$ suppose $t_j>t_{j-1}$.
+Average an optimizer over arm permutations. A missing level leaves a
+shorter tripod and paths on at most $j$ vertices, all contained in
+$T_{j-1}$. The value on disjoint components is the sum of their
+mass times their normalized values, which rules this out.
+For even $j$, use a zero mode of unweighted adjacency equal to one
+at the center, alternating signs on even levels and zero on odd ones.
+For odd $j$ use opposite alternating values on odd levels of two
+arms including the specified tip, zero elsewhere. Divide by the
+positive square roots of the vertex masses to get weighted zero modes.
+
+Attach a leaf at $v$ with mass $\eps$, scaling old masses by $1-\eps$.
+Pinch the new weighted adjacency onto the old kernel plus the leaf
+and the orthogonal complement. Such a block deletion contracts trace
+norm by averaging sign conjugations. The pinched norm is
+\[
+ (1-\eps)t_j+2\sqrt{\eps(1-\eps)p_v}\,\|P_{\ker H}e_v\|>t_j
+\]
+for small positive $\eps$. This graph embeds in $T_{j+1}$, completing
+the induction.
+\end{proof}
+
+\section{Limits on long subdivisions}\label{sec:bulk}
+Fix $k\ge1$. Replace each edge of the infinite cubic tree by $2k$
+edges, obtaining $X$. Let $u=s(X)$. Write $G_i$ for any sequence of
+finite simple cubic graphs of girth tending to infinity, available by
+\cite[\S5]{EG}, and $X_i$ for their $2k$-edge subdivisions.
+Vertices have types $0,\ldots,k$ by distance to the nearest original
+vertex (a \emph{center}). Per center the counts are $1$, then $3$
+at each intermediate type, then $3/2$ at type $k$. Normalize these
+to proportions $\pi_j$.
+
+For nonnegative type weights with $\sum_j\pi_j w_j=1$ set
+\[
+ H=D_{\sqrt w} A_X D_{\sqrt w},\quad
+ \tr B=\sum_j\pi_j B_{v_jv_j},\quad b=\max_w \tr |H|,
+\]
+where $v_j$ is any representative of type $j$ and $B$ is invariant
+under lifted automorphisms of the cubic tree. The trace is tracial.
+Indeed $X$ is the universal cover of the same subdivision of $K_4$,
+and the average over a deck group fundamental domain gives this formula.
+For two invariant bounded operators expand the diagonal of their
+product, summing over one representative and all translates of a second.
+Moving the translate to the first index by its inverse gives cyclicity,
+with absolute convergence by Cauchy--Schwarz. Positivity and normalization
+are immediate. Continuity by polynomial approximation gives a maximizer.
+For fixed $w$ the corresponding $H_i$ on $X_i$ satisfy
+\begin{equation}\label{eq:limit}
+ (|H_i|)_{vv}=(|H|)_{v_jv_j}+o(1)\quad\text{uniformly for type }j.
+\end{equation}
+For a polynomial this is eventually exact by the girth condition,
+and all spectra lie in a common compact interval. Using probabilities
+$w_v/|X_i|$ gives $\liminf_i s(X_i)\ge b$.
+
+\begin{lemma}\label{lem:inside}
+$b>t_{k-1}$ and all maximizing weights are strictly positive.
+\end{lemma}
+\begin{proof}
+A zero type in $X_i$ leaves a union of stars of radius at most $k-1$
+and paths with at most $2k-1$ vertices. Each embeds in $T_{k-1}$,
+so \eqref{eq:limit} bounds a boundary value by $t_{k-1}$.
+
+Deleting all midpoints leaves copies of $T_{k-1}$. Give each copy
+the probability of Lemma~\ref{lem:trip}, scaled by $1-\eps$, and
+give each midpoint mass $2\eps/3$. These masses total one per
+center on average, so multiplying by $|X_i|/|G_i|$ gives a single
+admissible type weight, where bars count vertices.
+Before that multiplication, pinch into blocks each containing one
+star and one adjacent midpoint for a positive fraction of the stars,
+keeping all remaining stars as individual blocks. For example take a
+maximal matching of $G_i$ and assign each matched midpoint to one
+of its endpoints. There are at least $|G_i|/6$ matched edges since
+their endpoints dominate the graph and each pair covers at most six
+vertices. Keep unused midpoints as singletons.
+The kernel calculation of Lemma~\ref{lem:trip} adds at least
+$C_k\sqrt{\eps(1-\eps)}$ per selected star for a constant $C_k>0$.
+Thus the trace norm per center before rescaling is at least
+$(1-\eps)t_{k-1}+(C_k/6)\sqrt{\eps(1-\eps)}$. This exceeds
+$t_{k-1}$ for small fixed $\eps$. Pass to the limit.
+\end{proof}
+
+\begin{prop}\label{prop:diag}
+At a maximizing weight,
+\[
+ |H|_{vv}=bw_v,\qquad u\le b,\qquad \lim_i s(X_i)=b.
+\]
+\end{prop}
+\begin{proof}
+Let $S=\sgn H$ with value zero on the kernel. For a real type
+function $f$ with $\sum\pi_jw_j f_j=0$ vary the weight by
+$w(1+sf)$ for small real $s$ of either sign. The trace of $S$
+times the varied operator is at most its absolute trace
+$\tr|H_{w(1+sf)}|\le b$, by $-I\le S\le I$ and splitting into
+positive and negative parts. Equality holds at zero. Differentiating
+this fixed linear test gives $\tr(D_f|H|)=0$ by cyclicity.
+This gives the diagonal formula by normalization, without differentiating
+an absolute value at a kernel.
+
+With $D=|H|^{1/2}$ the vectors $De_v/\sqrt{w_v}$ and
+$DSe_v/\sqrt{w_v}$ factor $A_X$ and have squared norms $b$.
+The same construction on $X_i$ has costs at most $b+o(1)$ by
+\eqref{eq:limit} and strict positivity. This proves all assertions.
+\end{proof}
+
+\section{Strict separation with a kernel}\label{sec:strict}
+\begin{theorem}\label{th:strict}
+For every $k\ge1$ the $2k$-edge subdivision satisfies $u<b$.
+\end{theorem}
+\begin{proof}
+Suppose $u=b$. Keep an optimal positive $w$ fixed and take finitely
+supported probabilities $p$ with $E_{A_X}(p)\to b$.
+Write $R=D_{p/w}$, and $r_v=p_v/w_v$. We first claim
+\begin{equation}\label{eq:gram}
+ \big\||H|R|H|-HRH\big\|_1\longrightarrow0.
+\end{equation}
+This is a version of the Gram argument in \cite{G}. With $D,S$ as
+above put $U=R^{1/2}D$, $V=R^{1/2}SD$. Both squared Hilbert--Schmidt
+norms equal $b$ by Proposition~\ref{prop:diag}, and
+$\|UV^*\|_1=E_{A_X}(p)$. Choose a unitary $Q$ with
+$\|U-QV\|_2^2=2(b-\|UV^*\|_1)$ by finite-rank polar decomposition.
+Then
+\[
+ \|U^*U-V^*V\|_1\le2\sqrt b\,\|U-QV\|_2\to0.
+\]
+Multiplying on both sides by $D$ proves \eqref{eq:gram}.
+In particular we have no need to cancel $D$.
+
+The center mass cannot tend to zero even on a subsequence.
+Indeed deleting all centers leaves paths of $2k-1$ vertices.
+Deleting center mass $\delta$ changes the weighted trace
+norm by at most $2\|A_X\|_{\rm op}\sqrt\delta$ by expanding the
+difference and using Hilbert--Schmidt Cauchy--Schwarz. The remainder
+has value at most $t_{k-1}<b$. Thus
+\begin{equation}\label{eq:mass}
+ \liminf\sum_{z\text{ center}}r_z>0 .
+\end{equation}
+
+Now regard $X$ as the incidence graph of the $k$-edge subdivision
+$Y$ of the cubic tree. Its vertex side contains all centers.
+On this side $H^2$ has positive off-diagonal entries precisely at
+edges of $Y$. Conjugate by the diagonal sign $J$ of a bipartite
+coloring of $Y$. The resulting operator $B=J(H^2)_{YY}J$ is positive
+semidefinite with negative off-diagonal entries along edges.
+Consequently
+\[
+ K=B^{1/2}=J(|H|)_{YY}J
+ \quad\text{has }K_{xy}<0\quad(x\ne y).
+\]
+Indeed for $M>\|B\|$ the matrix $I-B/M$ is entrywise nonnegative
+with norm at most one. In $\sqrt{1-z}=1-\sum_{j\ge1}c_jz^j$ all
+$c_j>0$ and their sum is one. Apply the norm-convergent series
+and use the path from $x$ to $y$. In particular for centers at
+distance $n$ in the original cubic tree let $a_n=-K_{xy}>0$ and
+let $d=K_{xx}$. These depend only on the indicated distance by
+symmetry. They are bounded by $\|K\|$ and $d>0$.
+
+Orient the original cubic tree toward an end. Each center $z$ has
+two forward subtrees away from the end. Choose all ordered pairs
+$(x,y)$ at depth $n\ge1$ below $z$, with $x$ in the first subtree
+and $y$ in the second, labeling the two children arbitrarily.
+Then $x,y$ have distance $2kn\ge2$ in $Y$, so $(HRH)_{xy}=0$.
+For $E=J(|H|R|H|-HRH)_{YY}J$ the sign calculation gives
+\begin{equation}\label{eq:pair}
+ E_{xy}=(K R_{YY} K)_{xy}
+ \ge a_n^2 r_z-d a_{2n}(r_x+r_y).
+\end{equation}
+All summands except those at the two endpoints are nonnegative.
+There are $4^{n-1}$ pairs per center. Each center occurs as an
+endpoint in exactly $2^{n-1}$ pairs, since it has a unique ancestor
+$n$ steps up. The zero--one matrix selecting these pairs has row
+and column sums at most $2^{n-1}$ and hence operator norm at most
+$2^{n-1}$. Trace duality therefore gives $|\sum_{(x,y)} E_{xy}|\le 2^{n-1}\|E\|_1$.
+One can first use finite sets of ancestors and then exhaust the
+tree. Summing \eqref{eq:pair} and using \eqref{eq:gram}--\eqref{eq:mass}
+for fixed $n$ gives
+\[
+ 4^{n-1}a_n^2\le 2^{n-1}d a_{2n}.
+\]
+This is impossible. For $h_n=a_n/d$ one has
+$h_{2n}\ge2^{n-1}h_n^2$, so
+\[
+ \frac{\log h_{2^j}}{2^j}
+ \ge \log h_1+(\log 2)\sum_{\ell=0}^{j-1}
+ \frac{2^\ell-1}{2^{\ell+1}}\longrightarrow+\infty ,
+\]
+contrary to boundedness. This proves strictness.
+\end{proof}
+
+\section{Intervals and effective endpoints}\label{sec:end}
+Write $u_k,b_k$ for $u,b$ at length $2k$. The infinite tree contains
+an induced infinite tripod by following three rays from one center.
+By Lemma~\ref{lem:glue} applied also to finite subdivisions, for $k\ge101$
+\[
+ \tau\le u_k<b_k\le C_{k-1}
+ \le\tau\sqrt{1+64(6/7)^{2k-4}} .
+\]
+For each $k$, every restriction of $X_i$ to a fixed bounded number
+of vertices is eventually a forest, and each component lifts to the
+universal cover $X$ as an induced subtree. Indeed a connected subtree
+lifts injectively, and an extra edge would make a cycle in the cover.
+Its norm is at most $u_k$. Thus $F_{\mathcal C}(u_k)\ge b_k$ in both
+classes of Theorem~\ref{th:main}, with rows on the edge side of $Y$.
+Together with Section~\ref{sec:local} this proves the threshold claim.
+
+More precisely $[u_k,b_k]\subseteq\N_{2,3}$. If $u_k<x<b_k$ were
+missing, closedness for this stable class \cite[\S4]{EG} gives a gap
+$(s,t)$ containing $x$ with $u_k<s<t<b_k$. Each sufficiently large
+$X_i$ has norm at least $t$, hence a restriction of norm at least $t$
+with at most $t^2/(t^2-s^2)$ rows and as many columns by the finite
+witness proposition of \cite[\S4]{EG}. This contradicts the forest
+bound. Closedness adds both endpoints. Taking smaller closed intervals
+inside proves Theorem~\ref{th:main} even if $u_k=\tau$ for some $k$.
+In particular $\tau$ belongs to the perfect kernel of $\N_{2,3}$,
+since the closure of the union of these intervals has no isolated points.
+
+\begin{cor}
+Uniformly in $k$, both endpoints $u_k,b_k$ are computable reals.
+In particular one can find rational subintervals of positive length
+inside $(\tau,\tau+\eps)$ for any positive rational $\eps$.
+\end{cor}
+\begin{proof}
+Root $X$ at a center. Each $n$-layer window is a forest of rooted
+trees of depth at most $n-1$. Beyond the root the forward degrees
+only depend on depth modulo $2k$, so windows starting at depths
+$0,\ldots,2k$ suffice. Their maximum norm and its multiple by
+$\sec(\pi/(n+1))$ bracket $u_k$ by Proposition~\ref{prop:windows}.
+Finite norms can be enclosed by real quantifier elimination using
+the finite Gram description. For $b_k$, approximate absolute value
+uniformly by rational polynomials on a common rational spectral
+bound, for example $[-3/\min_j\pi_j,3/\min_j\pi_j]$ by Bernstein
+approximation with its Lipschitz error bound. Each resulting diagonal
+uses only finite walks. Maximize its type average by real quantifier
+elimination in the square roots of the weights. The approximation
+error bounds the error of the maximum. Now choose $k$ with the displayed
+exponential upper bound on $b_k-\tau$ smaller than $\eps$, using
+$\tau<1.291$, and refine the endpoint enclosures until separated.
+\end{proof}
+
+\section{Rigidity at the endpoint}\label{sec:endpoint}
+We prove that the threshold itself still admits uniform recovery.
+The rate in this section is qualitative.
+
+\begin{lemma}\label{lem:mass}
+The infinite tripod has an optimal probability $p$ constant on levels,
+positive everywhere, with
+$\sum_{d(v,o)>n}p_v=O((6/7)^{2n})$ about its center $o$.
+\end{lemma}
+\begin{proof}
+Use the optimal probabilities of Lemma~\ref{lem:trip}, extended by zero.
+In Lemma~\ref{lem:glue} on $T_\infty$, the vector costs beyond level $n$
+are at most $c'=85c/84<\tau$, since only the path factors occur there.
+For any finite probability $q$, trace duality bounds $E_A(q)$ by the
+$q$-average of the squared lengths in this factorization. Indeed represent
+the symmetric adjacency by the two vector families in opposite orders
+on the two sides, in orthogonal copies, so both families have the
+same lengths at each vertex. Use the product of the two weighted
+Hilbert--Schmidt norms. Thus for $n\ge100$
+\[
+ E_A(q)\le C_n-(C_n-c')\sum_{d(v,o)>n}q_v.
+\]
+Along our sequence the left side tends to $\tau$. A pointwise
+subsequential limit therefore has the stated tail bound and mass one.
+Convergence holds in $\ell^1$, hence the square roots converge in
+$\ell^2$ and the weighted adjacencies in trace norm. A missing level
+would leave a finite shorter star and paths, giving a value strictly
+below $\tau$ by Lemma~\ref{lem:trip} and $c<\tau$.
+\end{proof}
+
+\begin{prop}\label{prop:two}
+A bipartite graph of norm at most $\tau$ cannot contain a common
+induced double ray $P$ and two induced infinite tripods each consisting
+of $P$ and one further ray, with distinct centers of the same parity
+on $P$. No condition on edges between the two extra rays is needed.
+\end{prop}
+\begin{proof}
+Choose a factorization of cost at most $\tau$. Let $G$ be the block
+diagonal matrix of the two within-side Gram matrices. Then
+$G\pm A\ge0$ on finite sets. On each tripod restrict these matrices
+and use the probability of Lemma~\ref{lem:mass}. With $P_p=D_{\sqrt p}$
+and $H=P_p A P_p$ one has
+\[
+ P_p G P_p=|H|.
+\]
+Indeed the left side is positive trace class of trace at most $\tau$,
+dominates $\pm H$, and $\Tr|H|=\tau$. In an eigenbasis of the compact
+self-adjoint $H$ every diagonal inequality must be equality.
+Positivity of the corresponding difference forces it to kill that
+basis vector. This proves the identity including the kernel.
+In particular on each tripod $G$ has diagonal $\tau$, and, by
+positivity of $p$ and radial symmetry, is invariant under permutations
+of the three arms.
+
+Index $P$ by $\Z$ with centers $0$ and $l>0$, $l$ even. On $P$ the
+two reflections about these centers preserve $G$, hence so does
+translation by $2l$. On the first tripod take the vertices at even
+distances from $0$. Suppressing odd vertices produces a tree on this
+side. As in Section~\ref{sec:strict}, color that tree by alternating
+signs and conjugate the even block of $G$ by this sign to get $K$.
+Every off-diagonal entry is strictly negative. Indeed the signed
+even block of $H^2$ has negative entries on the edges of the suppressed
+tree and zero elsewhere off the diagonal. Apply the same square root
+series and undo the positive diagonal weights.
+On this side the Gram identity gives, entrywise,
+\[
+ G D_p G=A D_p A
+\]
+by squaring and canceling the positive endpoint factors.
+For $n$ a positive multiple of $2l$ set $a_n=|G_{0,n}|>0$.
+Apply the signed identity at $-n,n$ for $n\ge2$. The right side
+vanishes. The summand at $0$ is $p_0 a_n^2$ by reflection, all
+other nonendpoint summands are nonnegative, and the two negative
+terms total $-\tau(p_{-n}+p_n)a_{2n}$ by translation. Hence
+\[
+ a_{2n}\ge C(7/6)^{2n} a_n^2
+\]
+for some $C>0$. Iterating along doublings forces $(\log a_n)/n$
+to grow without bound, impossible since $a_n\le\tau$.
+\end{proof}
+
+\begin{lemma}\label{lem:growth}
+For every $\eta>0$ there are $B,m_0$ such that all finite reduced
+masks with $L_{m_0}(A)\le\tau$ satisfy
+$|S_R(o)|\le B e^{\eta R}$ for every sphere about every vertex.
+\end{lemma}
+\begin{proof}
+Suppose otherwise. By the local degree argument of
+Section~\ref{sec:local} at $t=\tau<\sqrt2$ there is a common degree
+bound $D\ge3$ once the observation budget is large.
+We can take graphs with budgets tending to infinity and spheres
+of radii $R\to\infty$ with at least $e^{\eta R}$ vertices.
+Choose a breadth-first tree from $o$ and keep the ancestors of this
+sphere. For a vertex $v$ at depth $j$ let $N(v)$ count its sphere
+descendants, including itself if $j=R$.
+Set $h=\lfloor\eta R/(4\log D)\rfloor$ and $a=\eta/4$.
+Among depths $j\ge h$ choose $v$ maximizing $N(v)e^{aj}$.
+At depth $h$ some vertex has at least $e^{3\eta R/4}$ descendants,
+so $N(v)\ge e^{\eta R/2}$. Thus both $j$ and $R-j$ tend to infinity.
+For every descendant $w$ at distance $s$ below $v$ we have
+\[
+ N(w)/N(v)\le e^{-as}.
+\]
+
+Recenter the full graphs at $v$. Mark the ancestor path back to $o$,
+the forward descendant tree, the height $d(o,\cdot)-j$, and the
+ratios $N(w)/N(v)$ on that tree. By diagonal extraction on finite
+balls obtain a locally finite limit. Indeed there are finitely many
+ball types with the discrete marks at each radius, and the ratios
+lie in $[0,1]$. Every finite restriction of the limit has norm at
+most $\tau$, since it occurs inside a fixed ball and the budgets
+diverge. The ratios define a probability on forward rays by cylinder
+masses, as the mass of each vertex is the sum at its children.
+Every cylinder at depth $s$ has mass at most $e^{-as}$.
+
+Take a forward ray all of whose prefixes have positive mass and
+extend it by the marked past to a double ray $P$. It is geodesic
+since height is 1-Lipschitz and increases by one along $P$.
+A random forward ray is eventually farther than two from $P$ almost
+surely. At height $s$ only a bounded number of vertices are within
+two of $P$, by the degree bound and the five possible heights on $P$,
+and the resulting probabilities are summable.
+Thus for arbitrarily long prescribed prefixes of $P$ one can choose
+a forward ray following the prefix and then eventually avoiding that
+two-neighborhood.
+
+On each such ray let $v'$ be the last vertex adjacent to $P$.
+It is off $P$, since after a last visit the next vertex is adjacent.
+Its height tends to infinity with the prescribed prefix length.
+If it has one neighbor on $P$, attach the ray starting at $v'$ there.
+If it has two, they are two steps apart and we replace the middle
+vertex of $P$ by $v'$, using the rest of the ray as the extra arm.
+Each resulting tripod is induced by the last-contact choice and
+geodesicity. Choose two such contacts with centers of the same parity,
+the second so late that the first extra arm is already farther than
+two from the original $P$ at all heights within three of the second
+contact. This is possible by passing to an infinite parity class.
+Make both required replacements on $P$. The new line remains geodesic
+by height. The second replacement cannot create an edge to the first
+extra arm by the distance condition. The first cannot touch the
+second arm by height separation. This contradicts
+Proposition~\ref{prop:two}.
+\end{proof}
+
+\begin{theorem}\label{th:endpoint}
+For both classes of Theorem~\ref{th:main}, $F_{\mathcal C}(\tau)=\tau$.
+Moreover every $u_k$ is strictly greater than $\tau$.
+\end{theorem}
+\begin{proof}
+Choose a small $s>0$ and use Lemma~\ref{lem:growth} with $\eta=s$.
+On each component assign to $x$ the unit vector proportional to
+$(e^{-s d(x,z)})_z$. Adjacent unit vectors differ in norm by at most
+$e^{2s}-1$ by coordinatewise comparison including the normalizers.
+Truncate to radius $r$ and renormalize. The discarded squared mass
+is at most $B\sum_{j>r}e^{-sj}$, uniformly. Thus for any $\delta>0$
+we can choose $s$ small then $r$ large so adjacent truncated unit
+vectors $f_x,f_y$ satisfy $1-\langle f_x,f_y\rangle\le\delta$.
+
+Take $m$ at least the required budget and the common size bound for
+radius-$r$ balls. If $L_m(A)\le\tau$, reduce $A$ and factor each
+such ball at cost $L_m(A)$. Take the orthogonal sum of these
+factorizations, weighting the vector at $x$ in the ball about $z$
+by $f_x(z)$. The result has cost at most $L_m(A)$ and edge entries
+$\langle f_x,f_y\rangle$. The error has at most $D$ entries per row
+of modulus at most $\delta$, hence Schur norm at most $\sqrt D\delta$
+by factoring the rows against coordinate vectors. Here $D$ depends
+only on $\tau$. This gives $s(A)-L_m(A)\le\sqrt D\delta$ uniformly, proving the upper bound.
+The $T_n$, oriented
+with the center on the column side, give the reverse inequality.
+Finally $F_{\mathcal C}(u_k)>u_k$ by Section~\ref{sec:end}, so
+$u_k\ne\tau$.
+\end{proof}
+
+\begin{cor}
+Among connected locally finite reduced masks of exponential ball
+growth the infimum norm is $\tau$ and is unattained, even with
+row and column bounds two and three.
+\end{cor}
+\begin{proof}
+Apply Lemma~\ref{lem:growth} to finite balls of a graph of norm at
+most $\tau$. To preserve reduction, for each pair of ball vertices
+in the same class add a distinguishing neighbor if needed, and add
+neighbors of isolated vertices. Reduce this finite restriction,
+retaining the original ball vertices as representatives. Their
+distances from the root are unchanged. This gives subexponential
+growth. Conversely $X$ has exponential growth at each fixed
+subdivision length and $u_k\to\tau$.
+\end{proof}
+
+\begin{thebibliography}{EG}
+\bibitem{EG} N. Etz and J. Gray, \emph{Row degree and the set of norms
+of idempotent Schur multipliers}, version 1.0,
+\href{https://doi.org/10.5281/zenodo.25303561}{doi:10.5281/zenodo.25303561}.
+\bibitem{G} J. Gray, \emph{Strict separation of idempotent multiplier norms},
+\href{https://github.com/Jason1649/Math/tree/main/papers/07-Fourier-Norm-Spectra/Separation-of-Idempotent-Norms}{Fourier norm spectra manuscripts}.
+\end{thebibliography}
+\end{document}

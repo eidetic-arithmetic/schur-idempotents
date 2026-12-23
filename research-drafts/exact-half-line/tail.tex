@@ -1,0 +1,689 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\meas}{\,d\nu}
+\newcommand{\oo}{0^*}
+\newcommand{\ds}{\displaystyle}
+\title[The bare arm of a priced ray]{Optimal factorizations on a ray\\
+with one distinguished column}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+We allow a finite decoration at one end of a ray and put
+one additional leaf far along the ray. We prescribe a
+deficit in the permitted squared vector length at the new
+attachment. At the optimal common bound on the other lengths,
+the entire remaining bare arm has a uniform geometric asymptotic.
+The Gram of the vectors dual to its columns converges to a
+half of the inverse one-leaf Gram. We bound the squared projection
+of a column onto the space on the other side of the attachment.
+This last estimate permits a second perturbation at distances
+much greater than the distance to the finite end.
+\end{abstract}
+\maketitle
+
+\section{A distinguished column}
+We use the bipartite graph of a zero--one mask, with Schur
+multiplier norm on operators between complex coordinate Hilbert
+spaces. For symmetric adjacency $A$ write
+\[
+ D_y=\diag(\sqrt{y}),\qquad E(y)=\Tr |D_y A D_y|,\qquad
+ M(y)=\sum y_v
+\]
+on nonnegative summable vertex masses. The supremum of $E$
+on probabilities is the Schur norm \cite{C}. For a particular
+column called zero and a bonus $b\ge0$, define
+\[
+                   s=\sup_{M(y)=1}\big(E(y)+b y_0\big).
+\]
+Equivalently the price (allowed squared length) of column zero
+in a Hilbert factorization is $s-b$, while all other prices are $s$.
+Indeed for $s>b$ divide the mask at the distinguished column by
+$\sqrt{s-b}$ and elsewhere on the column side by $\sqrt{s}$,
+and divide every row by $\sqrt{s}$. The inequality on all masses
+is exactly that the scaled norm is at most one, by changing the
+weights in the trace test. Apply Schur factorization and undo
+the scalings. We use this equivalence only with $s>b$.
+
+Let $Y$ be the double ray marked at zero, where a mark adds
+one leaf. Its norm $\sigma$ is the first perfect point \cite{C}.
+Use the unique maximizing probability $p$ there, with $p_0$
+the mass at the marked site, and the leaf denoted by $\oo$.
+Write $X$ for its optimal column Gram. Spine sites have integer
+indices and the even sites $2i$ are columns, with column
+index $i$. Put
+\[
+ \gamma=37/40,\qquad \eta=0.86,\qquad
+ P_i=p_{2i}\sim a\rho^{|i|},\qquad \rho=r^2,\qquad
+ 0.8888315309<r<0.8888315316 .
+\]
+Here $a>0$. We use the mass, uniqueness and Gram results of
+\cite{P,E,L}. Write $B$ for the limiting Laurent Gram of
+\cite[Theorem 1.1]{L}, and $\Pi$ for compression to nonnegative
+column indices, also denoting the corresponding projection.
+
+Fix a ray, with the following choice of a finite end.
+Use column indices $-d,-d+1,\ldots$ and spine rows
+$h_i=e_i+e_{i+1}$, $i\ge-d$. Attach a fixed finite set
+of singleton rows at fixed column offsets from $-d$, possibly
+including zero offset. Optionally put two additional
+two-edge arms at $-d$, in which case use no singleton there.
+This end and the bare continuation have norm at most $\sigma$.
+Add a singleton row at column zero. Denote this graph by $G_d$.
+The number $d$ tends to infinity.
+
+\begin{theorem}\label{th:tail}
+Suppose $s\ge\sigma$, $s\to\sigma$, $b\to0$ for the
+priced problem on $G_d$. Suppose it has a maximizing
+measure $y$, normalized to $y_0=p_0$, with $M(y)$ bounded.
+In any optimal factorization take column vectors $v_i$
+and row vectors $w_h$. Put
+\[
+        u_0=w_{e_0},\qquad u_{i+1}=w_{h_i}-u_i
+                \quad(i\ge0),\qquad C_{ij}=\langle u_i,u_j\rangle.
+\]
+Thus $u_i$ represents the singleton at $i$ against all columns.
+Then for all large $d$ the following hold.
+\begin{enumerate}
+\item All spine masses from zero to the right and the new leaf
+mass are positive. The right spine masses converge locally to
+$p$. For $z=z(s)\le r$, $r-z=O(s-\sigma)$, we have
+\begin{equation}\label{eq:ratio}
+  \frac{y_{j+1}}{y_j}=
+   \begin{cases}
+        2z^2/(1+z^2)+O(\gamma^j)&j\ \text{even},\\
+        (1+z^2)/2+O(\gamma^j)&j\ \text{odd}
+   \end{cases}\qquad (j\ge0).
+\end{equation}
+In particular $y_{2i}=a_d z^{2i}(1+O(\eta^i))$ with $a_d\to a$.
+\item The operators $C$ converge in norm to $\Pi X^{-1}\Pi$
+on the right half-line and are uniformly bounded and bounded below
+by a positive constant. For $B_s$ given by the formula for $B$
+with $r$ replaced by $z$,
+\begin{equation}\label{eq:dual}
+ |C_{ij}-(B_s^{-1})_{ij}|\le C_1\eta^{\min(i,j)}\rho^{|i-j|}.
+\end{equation}
+The primal Grams satisfy
+$\langle v_i,v_{i+l}\rangle\to B_l$ when $i,d\to\infty$
+for fixed $l$.
+\item With $H=C^{-1}$ and $I$ the identity, write
+\begin{equation}\label{eq:diag}
+    H_{ii}=s-b\,\mathbf1_{\{i=0\}}-S_i,\qquad
+    0\le S_i\le C_1(1+i)^4\rho^{2i}.
+\end{equation}
+For any original row $h$ strictly to the left (including $h_{-1}$)
+one has
+\begin{equation}\label{eq:left}
+             |\langle u_i,w_h\rangle|\le C_1 \rho^i .
+\end{equation}
+For fixed $i$ these inner products tend to zero as the distance
+of $h$ from zero tends to infinity.
+\end{enumerate}
+Constants are uniform along any sequence satisfying the hypotheses.
+\end{theorem}
+
+The diagonal error in \eqref{eq:diag} is summable even with
+the growing weight $\rho^{-i}$. A norm bound on $C$ and
+an estimate of its distance from the limiting operator alone
+would lose this property.
+
+\section{Local limits and the left arm}
+We use real vectors throughout. At the stated maximum,
+with $F$ the block diagonal union of the two within-side Grams,
+\begin{equation}\label{eq:comm}
+ D_y F D_y=|D_y A D_y|,\qquad F\diag(y)A=A\diag(y)F
+               \quad\text{on positive pairs}.
+\end{equation}
+Indeed the first operator dominates both signs of $D_y A D_y$
+and equality holds in trace against the absolute value,
+forcing equality on every eigenvector. All positive masses
+use their full prices. The second identity follows by commutation.
+Also the positive-mass row and column vectors have equal closed
+spans. For example projection of the positive rows onto the
+positive column span preserves their pairings and cannot reduce
+any squared length by equality in the weighted test. Use the
+reverse projection too.
+
+The Grams converge on fixed neighborhoods of zero to those on
+$Y$. To see this take a pointwise limit and use positivity of $p$
+on every vertex \cite{P} and \eqref{eq:comm} for the limiting
+factorization. Moreover a fixed vector has inner products tending
+to zero against same-side vectors receding to infinity. Indeed
+in a joint Gram limit each such additional vector is orthogonal
+to every opposite-side vector of $Y$, whose closed span contains
+the fixed vector. Here the assertion about spans uses the original
+rectangular families.
+
+We recall the local estimates for the masses.
+For a vertex $v$ of degree at least two set $m=\sum_{w\sim v}y_w$.
+On deleting $v$ each neighbor's vector can be projected off
+the vector of another neighbor within its own separate component
+test. The inner product has lower bound $2/s-s>0$ by resolving
+along the common neighbor. The projection saves at least a
+fixed positive amount in squared length. The cost of restoring
+the deleted edges in $E$ is at most $2\sqrt{y_v m}$.
+Thus $c_1m\le 2\sqrt{y_vm}$ with $c_1>0$, as in
+\cite[Lemma 2.1]{A}, also with the bonus by using the
+prescribed prices. This propagates positivity from zero
+to every nonterminal spine vertex and every two-entry row,
+and proves comparability on adjacent nonterminal sites.
+A terminal mass has at least the corresponding upper bound
+by its neighbor. The leaf mass at zero is bounded below.
+Otherwise a local limit in \eqref{eq:comm} at the interior
+seven of the nine sites about zero would be a nonzero
+nonnegative solution for the unmarked line with the one-leaf
+Gram. This is excluded in \cite[Lemma 3.1]{S}, exactly as in
+\cite[Lemma 2.1]{A}.
+
+On a bare open spine interval $(l,j)$ avoiding zero, we have
+\begin{equation}\label{eq:atten}
+ \sum_{l<i<j}\alpha^{2\min(i-l,j-i)}y_i\le C_2(y_l+y_j),
+                        \qquad \alpha=1.049 .
+\end{equation}
+Indeed $V=A\circ\operatorname{sgn}(D_y A D_y)$ satisfies
+$(V+b e_0e_0^\top)\sqrt y=s\sqrt y$ by the trace test.
+The compression to the open interval has norm at most $4/\pi$.
+Conjugate by the weights $\alpha^{\min(i-l,j-i)}$.
+The symmetric part has norm at most
+$(4/\pi)(\alpha+\alpha^{-1})/2<\sigma$, by removal of signs
+on a path. The right side of the restricted equation now
+costs at most $\alpha(\sqrt{y_l}+\sqrt{y_j})$ in Euclidean
+norm, giving \eqref{eq:atten}. On the right infinite arm
+let $j$ tend to infinity.
+
+In a local limit the masses on the right are summable, and
+satisfy the same recurrence as $p$ by \eqref{eq:comm}. Namely,
+with $a_i$ the one-leaf Gram entry at spine sites $i,i+2$,
+\begin{equation}\label{eq:rec}
+       a_{i-1}y_{i-1}-\sigma y_i+\sigma y_{i+1}-a_i y_{i+2}=0
+                              \qquad(i\ge1)
+\end{equation}
+for the limiting masses. The second exterior powers of the
+backward transfers over $j$ sites are bounded by $C_2 r^{-j}$
+by \cite[Lemma 6.1]{E}. The wedge of triples of $p$ and the
+limit at site $j$ is $o(r^j)$, hence vanishes at every site.
+The common value at zero proves the claimed local convergence.
+
+
+\subsection{Mass at a terminal column}
+Use messages on the tree at frequency $t>0$. The message
+from $i$ toward $j$ is
+\[
+             m_{i\to j}=(t/y_i+\sum_{l\sim i,\ l\ne j}
+                                       m_{l\to i})^{-1}
+\]
+and is zero at zero mass. With $Z_i$ the sum of all incoming
+messages and $d\nu=2\,dt/\pi$, the price at a positive mass is
+\begin{equation}\label{eq:price}
+       \frac{|D_y A D_y|_{ii}}{y_i}
+              =\int_0^\infty\frac{Z_i}{t/y_i+Z_i}\frac{\meas}{y_i}.
+\end{equation}
+These identities follow by elimination in the resolvent, first
+on finite trees, then by truncation as in \cite[\S2]{P}.
+
+\begin{lemma}\label{lem:terminal}
+Every column is positive and its mass is comparable to that
+of each incident two-entry row. If the fixed end has no
+singletons, the masses near it at any fixed offset are
+exponentially small in $d$.
+\end{lemma}
+\begin{proof}
+Only the terminal columns need consideration. One cannot have
+mass zero there. The adjacent row, all the intervening rows
+toward zero and the singleton at zero are positive. Their
+alternating sum represents the terminal singleton. If the
+terminal mass vanished this combination of their vectors
+would be orthogonal to all positive columns and hence zero
+by the equality of spans. But it pairs to one with the
+terminal column.
+
+For quantitative control let $h$ be the row at a terminal
+column $v$. Write $m=y_h$. At any fixed distance from the
+finite end all nonterminal masses are comparable to $m$.
+Choose a fixed point in the bare segment beyond that end,
+and consider the path from there to zero. If a mass on this
+path is smaller than $\epsilon m$, cut there toward zero.
+We take $\epsilon>0$ sufficiently small. The cut costs at most
+$C_2\epsilon m$ by neighbor comparability. On the separated
+finite piece of mass $M_1\ge m$ the energy is at least
+$sM_1-C_2\epsilon m$, by optimality and the weighted bound
+on the complement. Without the singleton rows its norm is
+bounded by the larger of $4/\pi$ and the norm of the ray
+with two additional two-edge arms at its start. This larger
+bound is strictly below $\sigma$ by \cite[Theorem 1.1]{D}.
+Deleting singletons of total mass $m'$ costs at most
+$2\|A\|\sqrt{m'M_1}$ by trace Cauchy--Schwarz, with $\|A\|$
+uniformly bounded. Thus some fixed-end singleton has mass
+at least $c_2 m$ for $c_2>0$ uniform. It lies a bounded
+distance from $v$.
+
+If there is no such small mass, follow the path to the new
+singleton at zero. The sum of the reciprocal row masses along
+it, including this singleton, is at most $C_2/m$. Indeed
+on the long bare segment the number of sites with mass at
+most $2^l\epsilon m$ is $O(l+1)$ for $l\ge0$. Apply
+\eqref{eq:atten} between the first and last of them, using
+the minimum $\epsilon m$ at a middle site. Sum by dyadic
+levels and include the bounded end segment. In the previous
+case the same reciprocal bound holds on the bounded path to
+the fixed-end singleton.
+
+Propagating from the selected singleton gives
+$m_{h\to v}^{-1}\le C_2 t/m$, since at each intervening
+column the outgoing message is at most the reciprocal of the
+preceding incoming message. Formula \eqref{eq:price} at $v$
+now gives $s\ge\sqrt{m/(C_2 y_v)}$. This proves comparability.
+For an end with no singletons the small-mass case is excluded,
+so \eqref{eq:atten} at the midpoint gives exponential decay
+of $m$. This includes the bare ray and the two-arm end.
+\end{proof}
+
+\section{Uniform ratios on the free arm}\label{sec:ratios}
+Define $z=z(s)$ by
+\[
+ s=\frac{\sqrt{2(1+z^2)}}{(1-z^2)\sqrt{\mathcal P(z)}},
+ \qquad
+ \mathcal P(z)=\sum_{i\ge0}
+               \frac{z^{2i}(1+z^{4i+2})}{(1-z^{4i+2})^2}.
+\]
+The function on the right takes the value $\sigma$ at $r$
+and has strictly negative derivative there by \cite[\S3]{G}.
+Take the local inverse. This gives $z\le r$ and $r-z=O(s-\sigma)$.
+The alternating ratios in \eqref{eq:ratio} with no errors have
+constant limiting price $s$ by \cite[Theorem 1.1]{G},
+using odd spine sites for its $C$ sites and even sites for
+its $R$ sites.
+
+We give the details that make the estimates at infinity
+uniform in the end. The cut matrix calculation of
+\cite[\S2]{P} works on the right bare path with any fixed
+left history. At a site on this path write
+\[
+ x_i=t/y_i,\quad L_i=m_{i\to i+1},\quad R_i=m_{i\to i-1},
+ \quad \kappa_i=1-x_iL_i,\quad \kappa'_i=1-x_i R_i .
+\]
+Write $v'_i,w'_i$ for the negative derivatives of
+$\log L_i,\log R_i$ in $\log t$, respectively, of modulus
+at most one by recursion. For $j\le k$ the mixed derivative
+$K_{jk}$ of the energy in the log scalings on the left
+through $j$ and on the right after $k$ is
+\[
+ (-1)^{k-j}\int_0^\infty
+       \frac{L_kR_{k+1}}{(1+L_kR_{k+1})^2}
+                  v'_j w'_{k+1}\prod_{i=j+1}^k\kappa_i\meas .
+\]
+One can instead use the weight $L_jR_{j+1}/(1+L_jR_{j+1})^2$
+and the product of $\kappa'_i$ for $j+1\le i\le k$.
+These formulas differentiate the logarithm of the matching
+sum split at the respective cut. The left history scales in
+the same way as a path since scaling all its masses simply
+changes the frequency. Set $K_{kj}=K_{jk}$.
+
+Freeze the left part through a large odd index $J$. Use
+variables $\xi_j=\log(y_{j+1}/y_j)$ for $j\ge J$, with
+reference values $\xi_j^0$ the log ratios given by $z$
+above. For $g_i$ the expression in \eqref{eq:price} at
+the current masses, put
+\[
+ f_j=y_{j+1}^{-1}\sum_{i>j}y_i(g_i-s).
+\]
+Along a line segment with bounded velocity $\lambda$ in a
+small box about the reference we have
+\begin{equation}\label{eq:df}
+ y_{j+1}\dot f_j
+     =-\sum_{k\ge J}K_{jk}\lambda_k+
+                         \sum_{k>j}y_{k+1}f_k\lambda_k .
+\end{equation}
+Indeed homogeneity converts the Hessian on nested right
+intervals to the negative mixed derivative across the two
+cuts, and the mass prefactors yield the second sum. The
+passage from finite variations follows as in
+\cite[Lemma 2.2]{P} since the varying ratios are at most $0.91$.
+
+\begin{lemma}\label{lem:box}
+For every sufficiently small fixed $\varepsilon>0$ one
+can choose $J$ independent of $d$ so that for large $d$,
+on the box $|\xi_j-\xi_j^0|\le\varepsilon$ for $j\ge J$,
+\begin{equation}\label{eq:margin}
+ K_{jj}-\sum_{k\ge J,\ k\ne j}
+               \gamma^{-\max(j-k,0)} |K_{jk}|>0.025 y_j .
+\end{equation}
+The reference can be made to satisfy
+\[
+            |f_j(\xi^0)|<10^{-3}\varepsilon\gamma^{j-J}
+                                      \qquad(j\ge J).
+\]
+\end{lemma}
+\begin{proof}
+Here are the inputs to the single-path form of the estimate
+in \cite[Lemma 2.1]{L}. On every odd site sufficiently
+far out we may use $\kappa_i\le0.8$, including throughout the
+box. In fact the new singleton mass is bounded below, so
+$L_0\le C_2 t$ and $(x_1 L_1)^{-1}$ is bounded.
+At successive odd sites
+\[
+       (x_i L_i)^{-1}\le
+         1+(y_i/y_{i-2})(x_{i-2}L_{i-2})^{-1}.
+\]
+Up to any fixed large $J$ the ratios approach those of $p$.
+Choose the start of the accurate two-step ratios first and
+then take $J$ as far beyond it as necessary. On the rest of
+the arm, including variations in the box, $y_i/y_{i-2}$ is
+as close to $\rho<0.8$ as needed. Thus the reciprocals are
+eventually at most five. For the weighted left sums of
+derivatives $U_i=|v'_i|+\gamma^{-1}\kappa_i U_{i-1}$
+one may use $U_i\le48$ after sufficiently many such pairs,
+since $(1+1/\gamma)/(1-0.8/\gamma^2)<48$. We need only
+the sum starting at $J$, so earlier terms may be set to zero.
+
+For clarity the finite integral test in \cite[\S2]{L},
+\texttt{localization.py}, uses two copies with identical
+bounds. On a single path its lower integral bound is therefore
+$0.04$ in units of $y_j$, and the omitted low end costs less
+than $0.01$ even using the two-path bound. The high end
+is nonnegative. Each block of $330$ masses used there, with
+the cut at offset $158$ or $159$ and starting at an odd
+spine site here, is within its ratio enclosures. This follows
+by the same order of choices, taking $\varepsilon$ sufficiently
+small and the last $160$ ratios before $J$ sufficiently
+accurate. The initial conditions $x_i L_i\ge 2/25$,
+$|v'_i|\le1$, $U_i\le48$ hold at the start, and the
+right ratios are bounded by $0.91$ as required. This proves
+\eqref{eq:margin}.
+
+At the reference the message $L_J$ can be made arbitrarily
+close in log ratio, uniformly for $t>0$, to that from an
+arbitrarily long geometric left extension with the same
+$y_J$ and ratios given by $z$. Indeed a fixed large number
+of pairs earlier the log error is bounded, since $x_i L_i$
+is between $1/5$ and one on odd sites, and the relative mass
+errors on this fixed final block can be made arbitrarily small.
+Each pair contracts the initial log error by $0.8$, by
+interpolation in the initial log message and log masses
+and the preceding reciprocal estimate. These bounds continue
+after $J$, where the masses agree exactly. The right messages
+are identical. Thus the price integrals in \eqref{eq:price}
+differ by a multiplicative factor with log bounded by
+$c_3(\sqrt{0.8})^{i-J}$ at $i>J$, with $c_3$ arbitrarily
+small. Let the geometric history tend to infinity and
+use its limiting price $s$. Geometric summation and
+$\sqrt{0.8}<\gamma$ prove the reference bound.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{th:tail}(1)]
+On the indicated box the absolute row sums of $K$ are at
+most $2K_{jj}\le C_4 y_j$ by \eqref{eq:margin} and integration
+of $\min(1,y_j y_{j+1}/t^2)$. The $f_j$ are uniformly bounded
+by the price formula, the neighboring ratio bounds and a
+geometric sum. Thus \eqref{eq:df} along segments from the
+reference gives $\sup |f_j|\le C_5\varepsilon$ throughout
+the box, with constants independent of sufficiently small
+$\varepsilon$. Shrink to the box of radii
+$\varepsilon\gamma^{j-J}$. Along a segment to the positive
+face in coordinate $j$, the first term on the right of
+\eqref{eq:df} is at most
+$-0.025 y_j\varepsilon\gamma^{j-J}$ by \eqref{eq:margin}.
+The second costs at most $C_6 y_j\varepsilon^2\gamma^{j-J}$.
+Hence the endpoint $f_j$ is negative, and it is positive
+on the opposite face. Add the $f_j$ to the coordinates
+and clip to their intervals, freezing all but finitely many
+initial coordinates. A fixed point solves the equations
+in the varying coordinates. Let their number tend to infinity.
+Coordinatewise compactness and continuity give a zero on the
+whole arm. Continuity follows by the message recursions at
+fixed frequency, the integrable bounds of \eqref{eq:price},
+and uniform geometric mass tails.
+
+This solution has all prices $g_i=s$ beyond $J$, by differencing
+the sums. Thus it maximizes $E-sM$ with the frozen part fixed.
+Indeed use concavity for variations at finitely many sites,
+then continuity for summable masses. Consequently the new
+weights give equality against the same optimal factorization
+as the original ones. On this arm both sets of masses satisfy
+the same recurrence from \eqref{eq:comm}, with diagonal $s$.
+The new ratios converge exponentially to the two geometric
+ratios. As in \cite[Lemmas 2.1--2.2]{R}, the Gram entries
+at separation two converge exponentially to a two-periodic
+limit. In detail, solving the recurrence for $a_{i-1}$ gives
+a multiplier $y_{i+2}/y_{i-1}<0.91^3$ on $a_i$ for the new
+masses, with all coefficients tending exponentially to their
+periodic limits. The limiting two-step transfers have distinct
+eigenvalues $z^2,1,z^{-2}$ by the geometric solution, its
+reflection and the determinant. Thus backward products on
+second exterior powers over $l$ steps are $O(z^{-l})$ by
+summable perturbation, while the wedge of triples at the
+distant end is $o(z^l)$ by summability of the original
+masses. The two solutions agree since they agree at $J$.
+This proves \eqref{eq:ratio}. Summing log ratio errors gives
+the assertion about $a_d$ since $\gamma^2<\eta$, and local
+convergence identifies its limit.
+\end{proof}
+
+\section{The two Grams on the free arm}
+Use spine-site indices in resolvents. Let
+\[
+    W=D_y(t+\mathrm i D_y A D_y)^{-1}D_y .
+\]
+Its diagonal is $(t/y_j+Z_j)^{-1}$ at a positive site.
+For $i<j$ on the right arm the column entries satisfy
+\begin{equation}\label{eq:path}
+ W_{2i,2j}=(-1)^{j-i} W_{2j,2j}
+                           \prod_{l=i}^{j-1} L_{2l}L_{2l+1}.
+\end{equation}
+This follows by eliminating one site at a time, and each
+pair multiplier is $\kappa_{2l+1}$. Along a general path
+one uses the messages from preceding sites toward the target
+and a factor $-\mathrm i$ per edge. A product of two successive
+messages is at most one.
+
+The following integral formulas hold on the column block.
+For distinct columns $i,j$ (allowing the left end) denote
+the corresponding spine sites by $I,J'$, also using these
+letters for the extra tip vertices if present. Then
+\begin{align}
+ \langle v_i,v_j\rangle
+       &=-\int_0^\infty\frac{t W_{I,J'}}{y_I y_{J'}}\meas ,
+                                                 \label{eq:v}\\
+ \langle u_i,u_j\rangle
+       &=\int_0^\infty W_{I,J'}\,\frac{\meas}{t} .
+                                                 \label{eq:u}
+\end{align}
+In \eqref{eq:u} one may also take $i=j$, and on the left
+we use the least-length representative of the singleton.
+For proof, \eqref{eq:v} integrates the off-diagonal part
+of $(D_y A D_y)^2/(t^2+(D_y A D_y)^2)$ using \eqref{eq:comm}.
+For the second formula write $V$ for the family of column
+vectors as rows and $D$ for the root mass diagonal on columns
+(entries $\sqrt{y_I}$). Then $(DV)(DV)^*=L^{1/2}$ where
+$L$ is the column block of $(D_y A D_y)^2$. Every column
+is positive and every singleton is represented by a finite
+alternating row combination. Thus $(DV)^*$ has trivial
+kernel. The minimum-norm solutions of $DV u_i=\sqrt{y_I}e_i$
+in column index notation have Gram given by the quadratic
+form $D L^{-1/2}D$ on the coordinate vectors, by polar
+decomposition. This is \eqref{eq:u}. On the right the
+representatives in the statement are minimal since their
+defining rows are positive and hence lie in the column span.
+Every original row $w_h$ has the same projection onto this
+span as the sum of minimal representatives over its support.
+
+We compare with a geometric path of ratio parameter $z$ extended
+arbitrarily far to the left starting at an odd site. Use superscript
+$0$ for the model, with the scale chosen from $a_d$ so that
+log mass errors at sites $2i$ and $2i+1$ are $O(\eta^i)$.
+Uniformly for $t>0$,
+\[
+ \left|\log(L_j/L_j^0)\right|+
+ \left|\log(R_j/R_j^0)\right|\le C_7\eta^{\lfloor j/2\rfloor}
+                                      \qquad(j\ge1).
+\]
+For the right messages sum the absolute log mass errors.
+For left messages at site one use $L_0\le C_2 t$ from the new
+leaf. This gives bounded initial log error. The derivatives
+in a log mass are bounded by one and the derivatives in the
+preceding log message by $\kappa_j$, at most $0.8$ on
+sufficiently late odd sites, also during log interpolation.
+Use the same reciprocal recursion as in Lemma~\ref{lem:box}.
+Summation gives the displayed bound since $0.8<\eta$.
+Consequently the log error in the absolute product formula
+\eqref{eq:path}, including the last diagonal, is $O(\eta^i)$
+for $1\le i\le j$, also for a diagonal alone.
+
+For the sizes of the integrals we record
+\begin{align}
+ \prod_{l=i}^{j-1}\kappa_{2l+1}&\le C_8 z^{2(j-i)},\label{eq:prod}\\
+ W_{2j,2j}&\le C_8\min(y_{2j}/t,t/y_{2j}).\label{eq:W}
+\end{align}
+Indeed the reciprocal recursion sharpens to
+$(x_{2l+1}L_{2l+1})^{-1}\le (1-z^2)^{-1}+O(\eta^l)$
+by \eqref{eq:ratio} and $z^2<\eta$. Thus each factor is
+at most $z^2+O(\eta^l)$. The incoming message from the
+preceding odd site is at least $c_4 y_{2j}/t$, using the
+new singleton at $j=0$. The same estimates hold in the
+geometric model. For \eqref{eq:v} one may bound the last
+factor in \eqref{eq:prod} by
+$C_8\min(1,y_{2j}^2/t^2)$, so that the integral costs at
+most $C_9 z^{4(j-i)}$ on the right. Formula \eqref{eq:u}
+costs at most $C_9 z^{2(j-i)}$ by \eqref{eq:W}.
+
+The limiting geometric primal Gram is $B_s$ by
+\cite[Lemma 3.1]{L}, whose geometric calculation works
+throughout the bracket for $z$. We justify explicitly that
+the geometric limit of \eqref{eq:u} is $B_s^{-1}$.
+On a model cut to the left at an odd site, number columns
+starting with the next site. The initial row is a singleton.
+All columns are represented as before. The two Grams have
+uniform exponential bounds just proved, also down to this
+first column by the initial message from the singleton.
+For the primal Gram use the canonical weighted absolute
+value factorization, with bounded diagonal from
+\eqref{eq:price}. For this factorization the column span
+equals the closed span of the rows, and the minimal singleton
+vectors span it since the rows are their sums. Hence the
+two bounded Gram operators are inverse to one another.
+Indeed the synthesis operators for the two families have
+mixed product the identity after taking one adjoint and
+both have dense range. Their product in the opposite spaces
+is then the identity there as well. Translation away from the
+cut preserves this inverse identity in the limit by the
+uniform bounds. One can first take any entrywise convergent
+subsequence for the dual Gram. This proves the identification.
+
+It follows that \eqref{eq:dual} holds, including $i=0$ or
+$j=0$ by the size estimate. The log comparison in \eqref{eq:v}
+also gives the asserted primal limit, since $B_s\to B$.
+For each fixed pair on the right, $C_{ij}$ converges to
+$(X^{-1})_{ij}$ by the finite alternating combinations and
+local Gram convergence. The bound \eqref{eq:dual} has
+absolutely summable right side on the quadrant. Also
+\begin{equation}\label{eq:param}
+ |(B_s^{-1}-B^{-1})_{ij}|
+       \le C_{10}(s-\sigma)(1+|i-j|)\rho^{|i-j|}
+\end{equation}
+by alternating summation of the explicit inverse applied to
+an edge in \cite[Theorem 1.2]{L}, differentiating the series
+on the bracket between $z$ and $r$. This proves norm convergence
+of $C$ and its uniform bounds since $X$ is bounded positive
+invertible. For a column $j$ strictly on the left,
+$|W_{0,J'}/W_{00}|\le1$ by the successive pairs of messages
+on the path from $J'$ to zero. By separation at zero,
+\[
+         W_{2i,J'}=W_{2i,0} W_{0,J'}/W_{00}.
+\]
+Thus \eqref{eq:u} gives a bound $C_9\rho^i$ on the corresponding
+dual entry. This proves \eqref{eq:left} by summing over a row.
+The final local vanishing assertion follows from the Gram
+limit in Section~2.
+
+
+\section{The squared projection}\label{sec:projection}
+Number the left columns by their graph distance from zero
+when needed, counting each pair of edges as one step.
+For $i\ge0$ and $j$ strictly on the left we have
+\begin{equation}\label{eq:off}
+ |\langle v_i,v_j\rangle|\le
+ C_{11}\rho^i\min\left(\frac{y_{2i}}{y_{J'}},
+                       \frac{y_{J'}}{y_{2i}}\right).
+\end{equation}
+In fact the first pair in the product starting at $J'$
+gives $|W_{0,J'}/W_{00}|\le
+C_{11}\min(1,y_{J'}^2/t^2)$ by Lemma~\ref{lem:terminal}.
+Use separation at zero and \eqref{eq:prod}--\eqref{eq:W}
+in \eqref{eq:v}. After division by $C_{11}\rho^i$
+we need only bound a constant times
+\[
+ \int_0^\infty
+       \min(1,t^2/y_{2i}^2)\min(1,y_{J'}^2/t^2)\,\frac{dt}{y_{J'}} .
+\]
+This gives a bound by $\min(1,y_{J'}/y_{2i})$ up to constants.
+For the other bound when $i>0$ use also the last pair at
+$2i$, contributing $\min(1,y_{2i}^2/t^2)$ up to constants
+as before. At $i=0$ use the uniform upper bound on $M(y)$
+and $y_0=p_0$.
+
+For each left column $j$ write $l_j$ for its distance in pairs
+of edges to the nearest column with a singleton row, counting
+also the new mark at zero. The minimal representative of
+its singleton has norm at most $C_{12}(1+l_j)$ by alternating
+summation. Moreover for some fixed $c_5>0$,
+\[
+              y_{J'}\le C_{12}\exp(-c_5 l_j).
+\]
+This follows from \eqref{eq:atten} between the fixed end and
+zero when there is a fixed-end singleton. If there is none,
+use the exponential estimate at the end in
+Lemma~\ref{lem:terminal}. Specifically, on the half of the
+long bare segment nearer the end, apply \eqref{eq:atten}
+between zero and the end of that segment for sites at least
+a small fixed fraction of $d$ from the end. On the shorter
+initial piece propagate the exponential end estimate by the
+uniform neighbor bound, taking the fraction sufficiently small.
+
+The orthogonal complement in the column span of the closed
+span of the $u_i$, $i\ge0$, is exactly the span of the finitely
+many left columns. To see this, subtract from any vector in
+that complement the linear combination of left columns with
+coefficients given by pairing it with their minimal singleton
+representatives. The result is orthogonal to all singleton
+representatives, hence to the positive rows which span the
+column space. Here and below the column space means the
+closed linear span. The squared norm of the projection of
+$v_i$ onto the span of the right representatives is $H_{ii}$,
+since $C$ is invertible and the vector of pairings is $e_i$.
+To bound the remaining projection, test against a unit vector
+in the left span. Its coefficients on the left columns have
+absolute values at most $C_{12}(1+l_j)$ by duality. Thus
+\eqref{eq:off} bounds the projection norm by
+\[
+ C_{13}\rho^i\sum_{j\ \mathrm{left}}(1+l_j)
+                       \min(1,C_{12}e^{-c_5 l_j}/y_{2i})
+           \le C_{14}(1+i)^2\rho^i .
+\]
+There are boundedly many columns at each distance and
+$y_{2i}\ge c_6 z^{2i}$ with $z$ bounded away from zero.
+Split the sum at a sufficiently large multiple of $1+i$.
+Squaring proves \eqref{eq:diag} and completes the proof of
+Theorem~\ref{th:tail}. \hfill$\square$
+
+\begin{thebibliography}{S}
+\bibitem{A} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/arms.pdf}{Relative estimates at every leaf of a sparsely marked double ray}.
+\bibitem{C} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/comb.pdf}{The first perfect point of the Schur idempotent norm spectrum}.
+\bibitem{D} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/rays.pdf}{The first twenty-four accumulation points of the Schur idempotent norm spectrum}.
+\bibitem{E} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/even.pdf}{The leading interaction of sparse leaves at the first perfect Schur norm}.
+\bibitem{G} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/geometric.pdf}{The polar factor of a geometric path and a decay equation for Schur multipliers}.
+\bibitem{L} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/localization.pdf}{Localization of an optimal Gram at the first perfect Schur norm}.
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/ratios.pdf}{An exact decay equation for the optimizing weights at the first perfect Schur norm}.
+\bibitem{R} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/rates.pdf}{Sharp rates of accumulation on both sides of the first perfect Schur norm}.
+\bibitem{S} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/spacing.pdf}{Logarithmic accumulation at the first perfect point of the Schur idempotent norm spectrum}.
+\end{thebibliography}
+\end{document}

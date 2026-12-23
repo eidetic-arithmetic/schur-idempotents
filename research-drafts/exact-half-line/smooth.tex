@@ -1,0 +1,333 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\ep}{\epsilon}
+\title[The jump for two adjacent odd spacings]{A spectral gap for two adjacent odd spacings\\
+and regularity of the Schur interaction}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+Two adjacent sufficiently large odd spacings miss a fixed
+fraction of the band between their periodic Schur norms.
+The next norm above the bottom endpoint is the cost of
+a single short spacing. Its leading coefficient is exactly
+$(1+r^2)/2$ in units of the upper periodic excess. The strict
+jump follows from differentiability of the limiting
+interaction. We prove local Lipschitz continuity of its
+gradient by folding the two halves of a near optimizer
+onto one leaf, then rescaling them separately.
+\end{abstract}
+\maketitle
+
+\section{What two gaps miss}
+Let $P(S)$ be the double ray with a leaf at each site in
+$S\subseteq\Z$. Write $f(S)$ for the Schur multiplier norm
+of its biadjacency matrix on operators between complex
+coordinate Hilbert spaces. Set $\sigma=f(\{0\})$ and
+$T_q=f(q\Z)$. We call the attachment sites marks.
+Use a two-sided word of letters $j$ for successive gaps
+$q+2j$ between the marks. Write $f_q$ for the norm in this
+notation. For $q=2n+1$ put
+\[
+  U_q=f_q(\ldots1110111\ldots),\qquad
+  h=\frac{1+\rho}{2},\qquad \rho=r^2,\qquad
+  0.88883<r<0.88884,
+\]
+where $r$ is the constant of \cite{O}. Thus $U_q$ uses just
+one gap $q$ and all other gaps $q+2$.
+
+\begin{theorem}\label{th:jump}
+For all sufficiently large odd $q$ the least two norms of
+two-sided words over $\{0,1\}$ are $T_{q+2}$ and $U_q$, in
+strictly increasing order. Moreover
+\[
+ \limsup_{\substack{q\to\infty\\q\ {\rm odd}}}
+       \frac{T_{q+2}-\sigma}{T_q-\sigma}
+      <h=\lim_{\substack{q\to\infty\\q\ {\rm odd}}}
+       \frac{U_q-\sigma}{T_q-\sigma}.
+\]
+In particular the missed open interval $(T_{q+2},U_q)$ has
+length comparable to $T_q-\sigma$.
+\end{theorem}
+
+By \cite[Theorem 1.1]{T}, the three consecutive odd gaps
+$q,q+2,q+4$ realize every norm in $[T_{q+2},T_q]$ on two-sided
+words. Thus three is sharp for consecutive odd gaps starting
+at $q$. The conclusion does not address a pair with a larger
+separation.
+
+\subsection{The interaction}
+Let $\ep=n\bmod2$ and $J_\ep=\JJ_\ep(1,1)>0$. Recall from
+\cite[Theorem 1.1]{O} the uniform formula
+\begin{equation}\label{eq:odd}
+ \frac{f_q(w)-\sigma}{r^n}=
+        \sup_x\sum_i\JJ_\ep(x_i,\rho^{w_i}x_{i+1})+o(1)
+\end{equation}
+for nonnegative letters, with the supremum over probabilities
+on the marks. It also holds on finite strings. The functions
+are continuous, symmetric, concave and homogeneous of degree
+one. Their basic relations are
+\begin{equation}\label{eq:id}
+ \JJ_\ep(a,b)=\JJ_\ep(\rho a,b/\rho),\qquad
+ \JJ_\ep(a,\rho b)=r\JJ_{1-\ep}(a,b).
+\end{equation}
+In particular $T_q-\sigma=r^n(J_\ep+o(1))$.
+The following theorem gives the extra regularity we need.
+
+\begin{theorem}\label{th:reg}
+Both $\JJ_\ep$ have locally Lipschitz continuous gradient
+on the positive quadrant. There is $C<\infty$ such that
+for $a,b\ge0$
+\begin{equation}\label{eq:dir}
+  0\le (a+b)J_\ep/2-\JJ_\ep(a,b)
+                   \le C(\sqrt a-\sqrt b)^2.
+\end{equation}
+\end{theorem}
+
+\section{Folding at the middle edge}\label{sec:fold}
+Use $A$ for symmetric adjacency and put
+\[
+ H_u=D_{\sqrt u} A D_{\sqrt u},\quad E(u)=\Tr|H_u|,
+       \quad M(u)=\sum_v u_v,\quad \Phi(u)=E(u)-\sigma M(u).
+\]
+The norm is the supremum of $E$ on vertex probabilities.
+The trace functional is concave and homogeneous of degree
+one in the masses \cite{F}.
+
+\begin{lemma}\label{lem:middle}
+On $P(\{0,2n+1\})$ let $u$ be any probability with
+$E(u)\ge\sigma-C_0 r^n$ for fixed $C_0$. Then
+\[
+                         u_n+u_{n+1}\le C r^n .
+\]
+The constant is independent of $u,n$.
+\end{lemma}
+\begin{proof}
+Write $q=2n+1$, $T=f(\{0,q\})=\sigma+O(r^n)$, and
+$V=A\circ\operatorname{sgn}(H_u)$, with zero on the kernel.
+The real symmetric operator $V$ has norm at most $T$ and
+$\langle\sqrt u,V\sqrt u\rangle=E(u)$. Therefore
+\[
+            \|(T-V)\sqrt u\|_2^2\le2T(T-E(u))=O(r^n).
+\]
+The entries of $V$ are bounded by one. For $1\le k<n$ set
+$i=n-k$ and $I=(i,q-i)$ in spine coordinates. The
+compression $V_I$ has norm at most $c=4/\pi$ by the
+bare-path bound on the Schur norm.
+
+Take $\alpha=1.049$ and put
+$D_{jj}=\alpha^{\min(j-i,q-i-j)}$ on $I$. The symmetric
+part of $D V_I D^{-1}$ has norm at most
+$c(\alpha+\alpha^{-1})/2<\sigma$, as in \cite[\S4]{R}.
+Indeed consecutive entries are multiplied in the symmetric
+part by one or by $(\alpha+\alpha^{-1})/2$ and signs can be
+removed on a path. Applying the weighted estimate to
+$(T-V)\sqrt u$ on $I$ gives
+\[
+       \|D(\sqrt u)_I\|_2\le C(\sqrt{u_i}+\sqrt{u_{q-i}}
+                                   +\alpha^k r^{n/2}).
+\]
+Here $\|D\|=\alpha^k$ and only the two boundary terms come
+from outside. Consequently $a=u_n+u_{n+1}$ satisfies
+\begin{equation}\label{eq:bare}
+             a\le C\alpha^{-2k}(u_i+u_{q-i})+C r^n .
+\end{equation}
+
+Cut the middle edge and reflect the right half about its
+midpoint onto the left half. Add the two measures, including
+the two leaf masses, obtaining a probability $x$ on the
+one-leaf graph $Y=P(\{0\})$ supported through site $n$.
+Then $x_n=a$ and $x_i=u_i+u_{q-i}$ for $i\le n$.
+The cut costs at most $2\sqrt{u_nu_{n+1}}\le a$ in $E$.
+By superadditivity after folding,
+\[
+                      0\le\sigma-E(x)\le C_0 r^n+a .
+\]
+If $a$ exceeds twice the last error in \eqref{eq:bare} and
+is at least $r^n$, then
+\[
+        \sigma-E(x)\le C'a,\qquad
+        a\le C''(\alpha^{-2})^k x_{n-k}\quad(0\le k<n).
+\]
+Since $\alpha^{-2}<\sqrt r$, the transfer estimate
+\cite[Lemma 2.2]{R} gives $a\le C'''r^n$. The remaining
+case already gives the desired bound.
+\end{proof}
+
+\section{Rescaling the halves}\label{sec:scale}
+\begin{proof}[Proof of Theorem~\ref{th:reg}]
+Fix positive $a,b$ in a compact rectangle in the positive
+quadrant. We recall the defining construction
+\cite[\S4]{O}. Start with two one-leaf double rays with
+masses $a p,b p$, where $p$ is the maximizing probability
+on $Y$. On the facing arms keep the sites through distances
+$n-R,n-S$, for fixed nonnegative integers $R,S$. Insert
+$R+S$ sites with prescribed masses $r^n z_j$, $z_j\ge0$,
+to form the gap $q$. For any such join the limit of
+$\Phi/r^n$ at fixed parity exists, and $\JJ_\ep(a,b)$ is
+the supremum of these limits.
+
+Take joins approaching this supremum, with accuracy $1/l$
+for the $l$th choice. For each choice take $n=n_l$ large
+enough with the chosen parity and $n_l\to\infty$, and
+write $u$ for the resulting masses. We may ensure
+$M(u)\to a+b$ and $\Phi(u)/r^n\to\JJ_\ep(a,b)$.
+For $s,t>0$ let $u^{s,t}$ multiply the two halves,
+cut at the middle edge, by $s$ on the left and $t$ on
+the right. This is again a join for amplitudes $sa,tb$,
+multiplying the two parts of the inserted string by
+the corresponding factors. For each fixed choice of join
+the convergence to its limiting functional is uniform
+on $[1/2,2]^2$ in these factors by
+\cite[Lemma 4.1]{O}, which allows convergent parameters.
+We can therefore ensure, simultaneously,
+\begin{equation}\label{eq:upper}
+       \Phi(u^{s,t})/r^n\le\JJ_\ep(sa,tb)+1/l
+                        \qquad(1/2\le s,t\le2).
+\end{equation}
+
+Test $E(u^{s,t})$ on the original contraction
+$U=\operatorname{sgn}(H_u)$. Every edge term in this trace
+pairing is linear in $s$ or $t$, except the middle one
+which contributes $2Q\sqrt{st}$ with
+$Q=U_{n,n+1}\sqrt{u_nu_{n+1}}$. Thus for some $d,e$
+depending on $u$ we have
+\begin{equation}\label{eq:lower}
+   \Phi(u^{s,t})/r^n\ge s d+t e-\frac{Q}{r^n}(\sqrt s-\sqrt t)^2,
+          \qquad d+e=\Phi(u)/r^n.
+\end{equation}
+By Lemma~\ref{lem:middle} after normalization,
+$|Q|\le C r^n$, with $C$ uniform for the chosen rectangle
+since $\Phi(u)\ge-r^n$ eventually. The choices
+$(s,t)=(2,1),(1,2)$ in \eqref{eq:upper} and \eqref{eq:lower}
+show that $d,e$ are bounded. Pass to limits $d_*,e_*$ along
+a subsequence. Then
+\[
+    \JJ_\ep(sa,tb)\ge s d_*+t e_*-C(\sqrt s-\sqrt t)^2,
+        \qquad d_*+e_*=\JJ_\ep(a,b).
+\]
+
+In particular the concave function $g(x)=\JJ_\ep(1,x)$ at
+each $x>0$ has a linear lower support up to a quadratic
+error, locally uniform in $x$. The right derivative is at
+least the slope and the left derivative at most that slope.
+They agree by concavity. Applying the lower estimates at
+two nearby points $x<y$ and adding gives
+$0\le g'(x)-g'(y)\le 2C'(y-x)$ locally. Homogeneity gives
+the claimed regularity in both variables.
+At equal arguments the gradient is $(J_\ep/2,J_\ep/2)$
+by symmetry. This proves \eqref{eq:dir} near $(1,1)$.
+Elsewhere normalize by $a+b=2$ and use compactness and the
+concavity bound $\JJ_\ep(a,b)\le (a+b)J_\ep/2$.
+\end{proof}
+
+
+\section{One short gap}
+\begin{proof}[Proof of Theorem~\ref{th:jump}]
+For each parity
+\begin{equation}\label{eq:strict}
+            rJ_{1-\ep}=\JJ_\ep(1,\rho)<hJ_\ep.
+\end{equation}
+Indeed the tangent bound
+$\JJ_\ep(a,\rho b)\le J_\ep(a+\rho b)/2$
+would otherwise be attained at $(a,b)=(1,1)$. By
+\eqref{eq:id} the function on the left is symmetric in
+$a,b$ and by Theorem~\ref{th:reg} it is differentiable.
+Its gradient there cannot have unequal components.
+This proves \eqref{eq:strict}, with strictness uniform
+over the two parities.
+
+For the unique short gap put mass $1$ at each of its
+two endpoints and then masses $\rho,\rho^2,\ldots$
+outward on either side, normalizing at the end. In
+\eqref{eq:odd} the short gap contributes at most
+$J_\ep(a+b)/2$ for its two masses $a,b$. Each ordinary
+gap, with inner mass $a$ and outer mass $b$, contributes
+at most
+\[
+          \JJ_\ep(a,\rho b)=\JJ_\ep(\rho a,b)
+                         \le J_\ep(\rho a+b)/2.
+\]
+Adding gives at most $hJ_\ep$ per unit mass. All inequalities
+are equalities for the displayed geometric probability.
+Thus $U_q-\sigma=r^n(hJ_\ep+o(1))$. The periodic formulas
+and \eqref{eq:strict} prove the asserted limits.
+By \cite[Theorem 1.2]{T} any word with a short gap has norm
+at least $U_q$, by lengthening every other short gap.
+The remaining constant word has norm $T_{q+2}$.
+\end{proof}
+
+\begin{cor}\label{cor:alternating}
+The periodic alternation of the two gaps $q,q+4$ has norm
+$U_q+o(r^n)$. It lies strictly between $T_{q+2}$ and $T_q$
+for all sufficiently large odd $q$.
+\end{cor}
+\begin{proof}
+The alternating interactions in \eqref{eq:odd} are
+$\JJ_\ep(a,b)$ and $\JJ_\ep(a,\rho^2 b)=\rho\JJ_\ep(a,b)$.
+The tangent bound gives $hJ_\ep$ per unit mass,
+approached by equal masses on long strings.
+\end{proof}
+
+\section{Locality on the scale of the excess}\label{sec:local}
+The same operation of scaling pieces before testing with
+the old polar factor gives a quantitative estimate for
+all odd-gap strings, including those with unbounded gaps.
+
+\begin{theorem}\label{th:windows}
+For any nonempty $S$ with odd gaps at least $q=2n+1$
+and $q$ sufficiently large, and every $m\ge1$,
+\begin{equation}\label{eq:loc}
+     0\le f(S)-\sup_I f(I)\le C\,\frac{r^n}{(m+1)^2},
+\end{equation}
+where $I$ ranges over consecutive blocks of at most $m$
+marks. The constant is absolute.
+\end{theorem}
+\begin{proof}
+First take $S$ finite. For a maximizing probability $u$ cut
+each gap at its middle edge, forming cells indexed by the
+ordered marks, with the infinite end arms included. The
+sum over all cut edges $v w$ of $\sqrt{u_vu_w}$ is at most
+$C r^n$ by \cite[Eq.~(13)]{O}. Indeed the endpoint masses
+are bounded by $C r^n$ times the sum of the amplitudes
+at the bounding marks, and these amplitudes sum to at most
+$1/p_0$.
+
+Use $d_j=\sqrt{2/(m+1)}\sin(\pi j/(m+1))$ on $1\le j\le m$,
+zero elsewhere. For each translate $k$ multiply the masses
+in cell $i$ by $d_{i-k}^2$, forming $u^{(k)}$. Their total
+mass summed over $k$ is one. Each $E(u^{(k)})$ is at most
+$M(u^{(k)})\sup_I f(I)$. On the other hand testing all
+of them with $\operatorname{sgn}(H_u)$ gives the original
+trace pairing on each uncut edge after summation.
+The cut edge terms are multiplied by
+$\sum_j d_jd_{j+1}=\cos(\pi/(m+1))$.
+Hence the loss is at most
+\[
+         2(1-\cos(\pi/(m+1)))\sum_{vw\ {\rm cut}}\sqrt{u_vu_w}.
+\]
+This proves \eqref{eq:loc}. Exhaust an arbitrary $S$ by
+finite consecutive blocks for the general case.
+\end{proof}
+
+For example, $m$ consecutive marks of spacing $q$ recover
+$T_q-\sigma$ to relative error $O(m^{-2})$, uniformly in
+large odd $q$. Dividing \eqref{eq:loc} by $r^n$ and letting
+$n$ tend to infinity on either parity gives the same
+absolute $O(m^{-2})$ approximation for the variational
+supremum in \eqref{eq:odd}.
+
+\begin{thebibliography}{T}
+\bibitem{F} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/reflection.pdf}{A local variational formula for Schur norms on trees and a sharp spacing theorem for pendant vertices}.
+\bibitem{O} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/odd.pdf}{A nearest-neighbor formula for Schur norms at sparse odd spacings}.
+\bibitem{R} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/rates.pdf}{Sharp rates of accumulation on both sides of the first perfect Schur norm}.
+\bibitem{T} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/three.pdf}{Three gaps suffice for an interval of Schur idempotent norms}.
+\end{thebibliography}
+\end{document}

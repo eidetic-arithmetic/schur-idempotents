@@ -1,0 +1,436 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=0.94in]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\meas}{\,d\nu}
+\title[Computing Schur end coefficients]{Computing the end coefficients for Schur idempotents\\
+by a finite system and an alternating sum}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+We bound the error of an arbitrary trial for the Schur end
+coefficient on a geometric half-line, allowing several pendant
+vertices and hence a kernel in the weighted adjacency. An
+inequality for each pair of columns detects changes in masses.
+A finite left inverse controls the initial segment. Beyond
+it an alternating sum telescopes, leaving one boundary term
+that can be absorbed by summing geometric weights. We compute
+fifteen coefficients and bound the costs of additional leaves.
+\end{abstract}
+\maketitle
+
+\section{A finite test for relative masses}
+For a finite real bipartite mask use symmetric adjacency $A$,
+positive vertex masses $P$ and
+\[
+ H=D_{\sqrt P} A D_{\sqrt P},\quad B=|H|,\quad J=\sgn H .
+\]
+Here $D$ denotes diagonal multiplication and the sign is zero
+on the kernel. For a competitor with masses $w_i P_i$, $w_i\ge0$,
+put
+\[
+ M=\max_i w_i,\qquad
+ \Delta=\Tr(D_w B)-\Tr|D_{\sqrt w} H D_{\sqrt w}|,\qquad
+ S=\sqrt{M\Delta}.
+\]
+The tangent loss $\Delta$ is nonnegative by trace duality.
+For a column site $i$ write $m\sim i$ for its neighboring rows.
+
+\begin{prop}\label{prop:column}
+For column sites $i,j$ with $e_j\perp\ker H$,
+\begin{align}
+ \left|\sum_m A_{im}\sqrt{P_m}\,J_{mj}(w_m-w_j)\right|
+ \le 2 S\left(\frac{B_{ii}}{P_i}+
+              (B^\dagger)_{jj}\sum_m A_{im}^2 P_m\right)^{1/2}.
+ \label{eq:column}
+\end{align}
+Here $\dagger$ denotes the Moore--Penrose inverse.
+\end{prop}
+\begin{proof}
+Use $V=D_{\sqrt w}B^{1/2}$ and $Z=D_{\sqrt w}J B^{1/2}$.
+Since $V Z^\top=D_{\sqrt w} H D_{\sqrt w}$, there is an
+orthogonal $Q$ with $\|V-QZ\|_{\rm HS}^2=2\Delta$, by the
+singular value decomposition. In the difference
+$V^\top V-Z^\top Z$ test on
+$f=B^{1/2}e_i/\sqrt{P_i}$ and $g=(B^\dagger)^{1/2} e_j$.
+Up to sign this gives the expression on the left since
+$HJ=B$ and $B^{1/2}g=e_j$. Its magnitude is at most
+\[
+ \sqrt{2\Delta}(\|V f\|\,\|g\|+\|f\|\,\|Zg\|).
+\]
+Use $\|V f\|^2\le M\|H e_i\|^2/P_i$ and $\|Zg\|^2\le M$.
+\end{proof}
+
+\section{An increasing half-line}
+Use the first perfect Schur norm $\sigma$ and parameter
+$r=0.88883153133\ldots$ of \cite{P}. We compute the coefficient
+$G_0$ of \cite[Theorem 1.1]{E}. The graph is a ray $0,1,\ldots$
+with an extra leaf at each site of
+$W\subseteq\{16,18,20,22,24\}$. Write $G(W)$ for this
+coefficient. It describes an additional leaf at large even $k$.
+Set
+\[
+ q_j=r^{-j}\begin{cases}1&j\text{ even},\\2r/(1+r^2)&j\text{ odd}.
+             \end{cases}
+\]
+A trial $P$ is positive and equals $q_j$ at all sites past
+$D=1100$. Its gain $G(P)$ is the change in
+$\Phi(x)=\Tr|D_{\sqrt x} A D_{\sqrt x}|-\sigma\sum x_i$
+from replacing the decreasing end $j\le D$ of the pure
+doubly infinite path by the marked segment with masses $P$.
+Truncate on the increasing side at odd $N$ and take
+$N\to\infty$. The gain has a limit by \cite[\S1]{E} and
+$G(W)$ is the supremum of such gains allowing any replacement
+length. We require the following trial bounds for the estimates.
+\begin{align}
+ 0.03\le P_j r^j\le6,\qquad & |P_j-q_j|\le100\quad (j\ge0),
+                       \qquad P_{25}\le100, \nonumber\\
+ 0.9\le P_j r^j\le1.1\quad &(j\ge126),\qquad
+                    0<P_{a^*}r^a\le 6\quad(a\in W).
+ \label{eq:size}
+\end{align}
+Here $a^*$ denotes the leaf at $a$. Even spine sites are
+columns, all others rows. Let $H,B,J$ first be taken on
+the finite truncation, including all leaves.
+
+\subsection{The initial segment}
+Use the linear map $\mathcal A$ with components
+\begin{equation}\label{eq:head}
+       \sum_{m\sim i}\sqrt{P_m/P_i}\,J_{mj}(w_m-w_j)
+       \qquad(0\le i,j\le160\text{ even},\ |i-j|\le4)
+\end{equation}
+on the differences $w_s-w_0$ for $1\le s\le161$ and the
+leaves. We assume that on the limiting entries of $J$
+this map has a left inverse of maximum absolute row sum
+strictly below $10^4$. Section~\ref{sec:verification} proves
+convergence and checks the hypothesis. By continuity the
+bound holds for all sufficiently large odd $N$.
+
+\begin{lemma}\label{lem:control}
+Suppose \eqref{eq:size} and the left inverse bound hold, and
+$w_N=1$. Then for all sufficiently large odd $N$
+\[
+ |w_s-1|\le L_s S,\qquad
+ L_s=\begin{cases}
+   10^8&s\le161\text{ or a leaf},\\
+   (1.2\cdot10^{11}+10^5(s+18))r^{(s-1)/2}&s>161.
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+Every column basis vector $e_j$ is in the range of $H$.
+Use as preimage the alternating rows on the odd spine sites
+$s=j+1,j+3,\ldots,N$ with coefficients
+$(-1)^{(s-j-1)/2}/\sqrt{P_s P_j}$. Thus
+\[
+ (B^\dagger)_{jj}\le\|H^\dagger e_j\|
+ \le \left(\sum_{s>j\text{ odd}}\frac1{P_s P_j}\right)^{1/2}
+ <32/P_j
+\]
+by \eqref{eq:size}. Also $\sum_{m\sim i} P_m\le30r^{-i}$ and
+$B_{ii}/P_i\le(\sum_{m\sim i} P_m/P_i)^{1/2}$.
+Consequently for every $j\ge i-4$ the right side of
+\eqref{eq:column} is at most $500 S$. For \eqref{eq:head} divide this bound
+by $\sqrt{P_i}$, obtaining at most $3000 S$. The oscillation
+$\max w-\min w$ on the initial segment with leaves is at
+most $6\cdot10^7 S$ by applying the left inverse.
+
+Let $V$ denote the oscillation on the whole graph.
+For an odd $l\ge161$ and adjacent column $j=l\pm1$
+in the graph, add the expressions in \eqref{eq:column}
+with alternating signs for
+$i=26,28,\ldots,l-1$. Every intermediate row cancels, giving
+\[
+ \sqrt{P_l}|J_{lj}(w_l-w_j)|
+ \le 500 l S+\sqrt{P_{25}}\,|J_{25,j}|V.
+\]
+Here $J_{lj}\ge1/6$. This is the ordinary-edge estimate
+of \cite[Lemma 3.2]{R}. Indeed, if the two masses are $u,v$
+and the next masses on either side are $u',v'$ (zero if
+absent), the two incoming messages on the edge are at least
+$ut/(t^2+uu')$ and $vt/(t^2+vv')$. Its occupation is thus
+at least $uvt^2/(t^2+uu'+vv'+uv)^2$. The integral of occupation
+is $\sqrt{uv}\,J_{lj}$ by varying the edge weight. Integrate
+and use adjacent ratios between $1/2$ and $2$ from
+\eqref{eq:size}. We obtain
+\begin{equation}\label{eq:tail}
+ |w_l-w_j|\le (4000 l S+70 V)\,r^{l/2}.
+\end{equation}
+Sum this over the two possible neighbors at each odd
+$l\ge161$. The coefficient of $V$ is at most
+$140r^{161/2}/(1-r)<0.1$ and that of $S$ is below $1000$.
+Adding the initial bound yields $V<7\cdot10^7 S$ for $S>0$,
+and $V=0$ for $S=0$. To bound $|w_s-1|$ use $w_N=1$.
+For $s>161$ sum \eqref{eq:tail} from the first odd index
+$\ge s-1$ towards $N$. The sum of $l r^{l/2}$ over those
+indices is at most $(s+18)r^{(s-1)/2}/(1-r)$.
+This proves the claim.
+\end{proof}
+
+\section{Testing a trial}
+Use the messages and matching probabilities of \cite[\S2]{R}.
+For each site $s$ put
+\[
+ \eps_s=\int_0^\infty h_s(t)\meas-\sigma P_s,\qquad
+ h_s=\frac{Z_s}{t/P_s+Z_s},\qquad d\nu=2\,dt/\pi ,
+\]
+where $Z_s$ is the sum of incoming messages. Thus $h_s$ is
+the probability of coverage and $\eps_s$ is the log mass
+derivative of $\Phi$, in the limit from odd $N$. Let $I$
+be the sites through $D$ including the leaves.
+Let $U$ be the incoming message from $D+1$ towards $D$,
+$v=-tU'(t)/U(t)$ and $\pi,\pi_0$ the occupations of this
+edge after and before replacement. In either case occupation
+is $U V/(1+U V)$ with $V$ the message facing $U$.
+
+\begin{lemma}\label{lem:flux}
+We have
+\[
+ G(P)=\sum_{s\in I}\eps_s+\int v(\pi-\pi_0)\meas,\qquad
+                \sum_{s>D}|\eps_s|\le10^7 ,
+\]
+where the second sum uses only spine sites.
+\end{lemma}
+\begin{proof}
+This is the one-cut version of \cite[Lemma 2.1]{R}.
+For the identity, $\Phi$ is the sum of the log mass
+derivatives by homogeneity. On the pure path every limiting
+derivative vanishes by \cite[Theorem 1.1]{G}, with odd sites
+at the increasing truncation. The deleted half is summable,
+so its contribution vanishes in the limit by the bound
+$\min(1,P_i\sum_{m\sim i}P_m/t^2)$ for coverage with the
+appropriate masses. On the retained part the change of the
+sum of derivatives is the derivative in a common log scaling
+of that part. After cancellation only $U$ varies in
+$\log((1+UV)/(1+UV_0))$, giving the integral. As in
+\cite[\S3]{A} the message and its log derivative converge
+by the two-step recursion. Use $|v|\le1$ and the sum of the
+two cut occupations for domination.
+
+Conditioning on use of the cut edge gives the same two laws on
+the retained path in either model. As in \cite[\S2]{R}, a change
+$w$ in the incoming occupation gives change $(1-z)w$ in coverage
+and $-zw$ in the next occupation, for $z$ the conditional
+probability of the next edge given absence of the incoming edge.
+Hence the total absolute coverage change there is bounded by
+$|\pi-\pi_0|$ at each frequency.
+
+To bound its integral first cut off $j<0$ in the original
+model, then vary the spine masses through $D$, then adjoin
+the marked leaves. The initial cut and each leaf cost at most
+the integral of the occupation of the changed edge, at most
+the geometric mean of its endpoint masses. Together these
+cost less than $1000$ by \eqref{eq:size}. For a mass change
+the derivative of occupation in the log mass is the covariance
+with coverage at that site, bounded by its coverage. On linear
+interpolation the integrated coverage divided by mass is
+bounded by $\sqrt{30/0.03}<32$ by Cauchy--Schwarz, as in
+Section~2. Thus all mass changes cost at most $32(D+1)100$.
+These bounds hold on finite truncations and pass to the limit,
+proving the second assertion.
+\end{proof}
+
+\begin{theorem}\label{th:test}
+Under \eqref{eq:size} and the left inverse bound, suppose
+$|\eps_s|\le10^{-21}$ throughout $I$. Then
+\[
+                      0\le G(W)-G(P)<10^{-18}.
+\]
+\end{theorem}
+\begin{proof}
+Any positive competitor with arbitrary finite replacement
+agrees with $P$ outside a finite set. On a large finite
+truncation put $w$ equal to the ratios to $P$, and write
+$\eps_s^{(N)}=B_{ss}-\sigma P_s$. Exactly
+\[
+ \Phi(wP)-\Phi(P)=\sum_s(w_s-1)\eps_s^{(N)}-\Delta.
+\]
+For any fixed set of changed sites the sum of
+$L_s|\eps_s^{(N)}|$ over that set tends to at most
+\[
+ 1106\cdot10^8\cdot10^{-21}+10^7 L_{D+1}< 4\cdot10^{-10},
+\]
+since $L_s$ is nonincreasing. For sufficiently large $N$
+use Lemma~\ref{lem:control} and $M\le1+10^8 S$ to bound
+the displayed difference of scores by
+\[
+             10^{-9} S-\frac{S^2}{1+10^8 S}\le 5\cdot10^{-19}.
+\]
+For $S\ge10^{-8}$ it is nonpositive, and otherwise bound
+the denominator by two. Take the limit, subtracting the same
+reference score from both sides, and take the supremum.
+Zero masses are allowed by approximation.
+\end{proof}
+
+\section{Fifteen evaluations}\label{sec:verification}
+For even $i$ put
+\[
+ C_i(P)=\lim_{N\to\infty,\ N\ {\rm odd}} P_i (B^\dagger)_{ii}.
+\]
+This tests a singleton row at column $i$. Define $\mathcal W$
+by Table~\ref{tab:values}, with indices starting at zero.
+
+\begin{table}[t]
+\centering
+\caption{Deficit coefficients. The last column is the integer
+$N_W$ with $|10^{17}(-G(W))-N_W|<1$.}\label{tab:values}
+\begin{tabular}{rrr@{\qquad}rrr}
+\toprule
+index & $W$ & $N_W$ & index & $W$ & $N_W$\\
+\midrule
+0 & $\varnothing$ & 3723368232275725 & 8 & $18,24$ & 1187099391525011\\
+1 & $24$ & 1405277483882308 & 9 & $18,22$ & 2575216401478510\\
+2 & $22$ & 2652959729953077 & 10 & $18,22,24$ & 90248506668627\\
+3 & $22,24$ & 389232092006487 & 11 & $18,20$ & 3339890117087260\\
+4 & $20$ & 3350568504016092 & 12 & $18,20,24$ & 492447959114061\\
+5 & $20,24$ & 588549862556145 & 13 & $18,20,22$ & 2399061713747049\\
+6 & $20,22$ & 2427382404010839 & 14 & $16,22,24$ & 388193633650672\\
+7 & $18$ & 3664567171971621\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}\label{th:values}
+For each $W\in\mathcal W$ the bounds of Table~\ref{tab:values}
+hold. The fractional parts of $\log(-G(W))/(2\log r)$ are
+in the increasing order of indices
+\begin{equation}\label{eq:order}
+                7,1,2,4,11,9,3,12,14,10,6,5,8,13,0
+\end{equation}
+with consecutive gaps, including across the join, above $0.002$.
+These fifteen gaps differ pairwise by more than $0.0002$.
+For every row of the table there is a trial $P$ satisfying
+\eqref{eq:size}, $0\le G(W)-G(P)<10^{-18}$ and
+\[
+ C_i(P)<\sigma-10^{-4}\quad(i=0,2,\ldots,h_W),
+ \qquad h_W=
+ \begin{cases}14&W=\{22,24\}\text{ or }\{16,22,24\},\\
+               16&\text{otherwise}.\end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+Run \texttt{python3 scattering.py} with python-flint.
+The data in \texttt{scattering.json.xz} give the trials of
+the fifteen rows in index order, each as integers scaled by
+$10^{40}$ for spine sites $0$ through $D$, then the leaves
+in increasing order of their sites. Use \cite[Theorem 1.1]{P}
+for $\sigma,r$. The program checks \eqref{eq:size}, the
+left inverse, the costs $C_i$, all the residuals of
+Theorem~\ref{th:test} and
+$|10^{17}G(P)+N_W|<0.8$. The theorem and a final check on
+the logarithms with unit errors on the integers give the
+claims. We detail the numerical bounds below. The trials
+were found by Newton iteration on the integrated coverages
+with the masses past $D$ fixed. The testing requires no
+bounds on that iteration.
+
+\subsection{The initial matrix and singleton costs}
+Let $R(t)=D_{\sqrt P}(t+\mathrm i H)^{-1}D_{\sqrt P}$.
+At a spine site $a$,
+\[
+ R_{aa}=\left(t/P_a+Z_a\right)^{-1},
+\]
+and $R_{aj}$ is $R_{aa}$ times the messages from $j$ moving
+towards $a$, one for each traversed edge, times
+$(-\mathrm i)^{|a-j|}$. This follows by elimination.
+For a leaf $m=a^*$ the entry $R_{mj}$ is
+$-\mathrm i(P_m/t)R_{aj}$.
+Integrate $-\operatorname{Im}R_{mj}/\sqrt{P_mP_j}$
+against $d\nu$ to give $J_{mj}$ and $R_{jj}/t$ to give
+$P_j(B^\dagger)_{jj}$ for even $j$, by the spectral theorem.
+The signs of these integrands are fixed. All needed entries
+converge as $N\to\infty$. For detail, the inverse on the
+support has norm at most $400$. Indeed the preimages used
+in Lemma~\ref{lem:control} give a right inverse onto the
+columns with Hilbert--Schmidt norm at most
+$\sum_{j\ge0}1/P_j\le1/(0.03(1-r))<400$. Every nonzero
+singular value of the incidence block is thus at least
+$1/400$. At low frequencies the sign integrands are bounded
+by $400$ and the singleton integrands by $400^2 P_j$.
+At high frequencies use $\|H e_j\|/t^2$ and $P_j/t^2$
+respectively. Pointwise convergence of messages follows
+as in \cite[\S1]{E}, since the profile is eventually pure.
+
+Use the grid $t=(6/5)^k$, $-280\le k\le450$, with weight
+$(2/\pi)t\log(6/5)$. The infinite grid has relative error
+at most $4/(\exp(\pi^2/\log(6/5))-1)$ per nonzero spectral
+value as in \cite[\S2]{P}, since both kernels become multiples
+of translates of $1/(2\cosh x)$ on log frequency including
+the Jacobian. Summing errors for the sign costs at most this
+factor by Cauchy--Schwarz, and for the singleton tests multiply
+by at most $400P_j$ with $P_j<100$ checked for $j\le16$.
+The grid tails by the preceding bounds cost less than $10^{-13}$
+for each entry. Here $\|H e_j\|<10^{11}$ for $j\le160$.
+Stop the messages at the odd site $801$. The check gives
+$P_j/P_{j+2}<0.8$ for $j\ge160$ using \eqref{eq:size}
+and the data, with the pure formula past $D$. Thus on odd
+sites from $801$ down to $161$ the message $U_j$ from the
+right satisfies $tU_j/P_j\ge0.2$ for both truncations
+by two steps of the recursion. Starting with log error at
+most $\log 5$ at $801$, contraction gives log error at most
+$2(0.8)^{319}$ at $163$ and all earlier sites. The product formulas involve at
+most seven such errors, each propagated with Lipschitz
+factor at most one. Fixed signs and the integral bounds
+therefore justify the enlargement by $10^{-12}$ in
+\texttt{head\_integrals}, beyond all ball arithmetic errors.
+
+With $\mathcal A$ from \eqref{eq:head} form a numerical
+left inverse $L$ from the midpoints by normal equations.
+The two checks are
+\[
+             \|L\|_\infty<9000,\qquad
+                   \|L\mathcal A-I\|_\infty<0.05,
+\]
+in maximum absolute row sum. Thus $(L\mathcal A)^{-1}L$
+has norm below $10^4$ as required.
+
+\subsection{The score and residuals}
+Use $b=22/21$, $t=b^k$ for $-1350\le k\le7100$, with
+weight $(2/\pi)t\log b$. With $K=8r^{-D}$ each integral of
+coverage or of $v(\pi-\pi_0)$ costs in absolute error at most
+\[
+          2b^{-1350}+6K^2 b^{-7100}
+               +10^6 K/(\exp(3\pi/\log b)-1)<10^{-24}.
+\]
+This is the sampling estimate of \cite[Lemma 2.1]{A}.
+For the marked path, coverage can have three incident
+occupations. The proof there still applies since the sector
+bound $2C^3\min(1,C^2 K^2/|t|^2)$ for $C=\sec(3/2)$
+covers three terms bounded individually with prefactor $C$,
+and the real high-frequency bound $3K^2/t^2$ for coverage
+fits the stated tail. All masses incident to the tested
+sites or the cut are at most $K$.
+
+At the cut use the two-step iteration of \cite[\S3]{A} from
+odd site $D+1+2m$, $m=1100$, down to $D+1$. Starting with
+$y=1$, $w=0$ for the normalized incoming message $tU_j/q_j$
+and its log frequency derivative $t y'(t)$, update by
+\[
+ X=t^2/(q_jq_{j+1}),\quad f=1/(1+X+y/r^2),\qquad
+                (y,w)\leftarrow (1-f,(2X+w/r^2)f^2).
+\]
+Enlarge both by $10^{-104}$, greater than
+$(2+12m)r^{2m-2}$, before using $U=y q_{D+1}/t$ and
+$v=1-w/y$. For the deleted pure path use $[0,2]$ for the
+message from $-901$ since $q_{-901}<b^{-1350}$, and continue
+through $D$. For the marked segment use the usual message
+recursion in both directions, each leaf adding $P_{a^*}/t$
+at its parent. These give exactly the quantities of
+Lemma~\ref{lem:flux}. All tests use Arb at $448$ bits.
+\end{proof}
+\begin{thebibliography}{T}
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/precision.pdf}{High precision enclosures of the first perfect Schur norm and its geometric decay parameter}.
+\bibitem{E} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/end-law.pdf}{The leading effect of a fixed end on the norm of a Schur idempotent}.
+\bibitem{A} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/oscillation.pdf}{An oscillation of order $10^{-35}$ in the approach to the first perfect Schur norm}.
+\bibitem{R} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/residual.pdf}{A quadratic error bound for the Schur interaction across a long odd gap}.
+\bibitem{G} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/geometric.pdf}{The polar factor of a geometric path and a decay equation for Schur multipliers}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,758 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\e}{\varepsilon}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\Jx}{\mathcal J}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Ha}{\mathsf H}
+\newcommand{\Ba}{\mathsf B}
+\newcommand{\Ja}{\mathsf J}
+\newcommand{\Ka}{\mathsf K}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\dd}{\,d}
+\newcommand{\skw}{\operatorname{skew}}
+\title[Two limits at a periodic Schur norm]{The curvature of the interaction of two leaves\\
+and a joint limit for Schur idempotent norms}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+We identify the coefficient of the inverse-square loss at
+large odd periodic spacings with the curvature of the limiting
+interaction of two leaves at equal masses. Both limits may
+be taken simultaneously, at arbitrary relative speeds. The
+loss depends to leading order only on the length of the longest
+uninterrupted run. The proof rescales the inverse weighted
+adjacency. In the limit it splits at the marks, leaving one
+compact operator at the middle of each gap. Finite tests in a
+primal and a dual variational formula give matching bounds
+without a rate of convergence in the sparse interaction law.
+\end{abstract}
+\maketitle
+
+\section{The two limits}
+On a double ray with an extra leaf at each site of
+$S\subseteq\Z$ let $f(S)$ be the norm of Schur multiplication
+by the biadjacency matrix on operators between complex coordinate
+Hilbert spaces. Write
+\[
+ \sigma=f(\{0\}),\quad T_q=f(q\Z),\quad q=2n+1,\quad
+          \eta=n\bmod2,\quad \e=r^n
+\]
+with the decay parameter $0.8888315309\le r\le0.8888315316$
+of \cite{A,O}. Use the symmetric homogeneous concave interactions
+$\Jx_\eta$ of \cite[Theorem 1.1]{O} and put
+$J_\eta=\Jx_\eta(1,1)>0$. Thus
+$T_q-\sigma=\e(J_\eta+o(1))$. For fixed $m$ marks at
+spacing $q$ the excess above $\sigma$, divided by $\e$, is
+\[
+  \max_{\substack{a_i\ge0\\\sum a_i=1}}
+     \sum_{i=1}^{m-1}\Jx_\eta(a_i,a_{i+1})+o(1).
+\]
+The error in this formula is uniform in $m$, but the loss
+from the periodic maximum goes to zero with $m$.
+
+For fixed odd $q$ and any nonempty $S$ of minimum spacing
+at least $q$, let $m$ be the maximum number of terms in an
+arithmetic progression of step $q$ in $S$. By
+\cite[Theorem 1.1]{P}, for $m$ finite and growing,
+$T_q-f(S)\sim\pi^2D_q/m^2$ with $D_q>0$. The uniform
+bounds in \cite{U} show $T_q-f(S)\asymp\e/m^2$ even
+when both lengths vary. We determine the exact coefficient.
+
+\begin{theorem}\label{th:joint}
+For $\eta=0,1$ there is a number $d_\eta>0$ such that
+\begin{equation}\label{eq:curv}
+          \Jx_\eta(1+t,1-t)=J_\eta-d_\eta t^2+O(|t|^3)
+                                     \qquad(t\to0).
+\end{equation}
+Uniformly for nonempty $S$ with successive gaps at least
+$q$ and $m<\infty$ as above,
+\begin{equation}\label{eq:ans}
+        \frac{m^2(T_q-f(S))}{r^n}=\pi^2d_\eta+o(1)
+                         \qquad(\min(m,n)\to\infty).
+\end{equation}
+In particular $D_q/r^n=d_\eta+o(1)$. No parity condition
+is imposed on the interruptions.
+\end{theorem}
+By concavity, \eqref{eq:curv} also gives the ordinary second
+derivative $-2d_\eta$ on this line at zero. Indeed bound first
+derivatives by secants of step $|t|^{3/2}$ there, using
+differentiability from \cite[Theorem 1.2]{S}.
+The two curvatures are left as variational constants.
+If the normalized interaction were the geometric mean, one
+would have $d_\eta=J_\eta/2$.
+
+\subsection{Inputs and notation}
+We recall the estimates from \cite{U}. In the comb of spacing
+$q$, $p$ denotes the optimal probability in a single cell of
+$q$ spine sites centered at a mark and its leaf. Repeat $p$
+periodically. Write $D_v=\diag(v)$ and set
+\[
+   H=D_{\sqrt p} A D_{\sqrt p},\qquad B=|H|,\qquad
+   J=\sgn H,\qquad K=\e H^{-1},
+\]
+where $A$ is symmetric adjacency. Distinguish $J$ from
+the scalar $J_\eta$. With $p^\circ$ the single-mark
+optimizing probability and $\mu=p_0/p^\circ_0$, subscripts
+relative to a mark in a cell give
+\begin{equation}\label{eq:p}
+     p_i\asymp r^{|i|},\quad p_*\asymp1,\quad
+     \sum_{i\ {\rm in\ cell}}
+       \frac{(p_i-\mu p^\circ_i)^2}{p^\circ_i}\le C\e,\quad
+                         \mu=1+O(\sqrt\e)
+\end{equation}
+by \cite[Lemma 3.1]{U}, with $*$ the leaf.
+For $l$-periodic data use the unnormalized trace $\tr_l$
+over $l$ cells. Write
+\[
+ \E_l(u,V)=\tfrac12\tr_l B (V D_u-D_u J)^*(V D_u-D_u J),\quad
+ \Lx_l(u^2)=T_q\sum_a^{(l)} p_a u_a^2-\tr_l|D_u H D_u|
+                         =\min_V\E_l(u,V)
+\]
+for nonnegative $u$, with $V$ real symmetric orthogonal
+of period $l$. We use the quadratic form
+\[
+ \Q_l(v)=\min_{Y=Y^*}
+   \tfrac12\tr_l B\,(Y+[J,D_v])^*(Y+[J,D_v])
+             \asymp\sum_{a\sim b}^{(l)}\sqrt{p_a p_b}(v_a-v_b)^2 .
+\]
+Here $Y$ is real and $l$-periodic, and edges are counted
+once per period. The constants are independent of $l,q$.
+For $0<\alpha\le w\le\beta$ we have
+\begin{equation}\label{eq:quad}
+        \frac{\Q_l(w)}{4\beta}\le\Lx_l(w)
+                                    \le\frac{\Q_l(w)}{4\alpha},
+\end{equation}
+and the lower bound holds if $\alpha=0<\beta$
+\cite[Theorem 1.2]{U}. Also, writing $a_j$ for the
+center of cell $j$,
+\begin{align}
+   \sum_j^{(l)}\sum_{b\ {\rm in\ cell}\ j}
+                  p_b(v_b-v_{a_j})^2&\le C\Q_l(v),
+                                              \label{eq:var}\\
+   \sum_{a\sim b}^{(l)}\sqrt{p_a\e}(u_a-u_b)^2
+                               &\le C\E_l(u,V).\label{eq:coarse}
+\end{align}
+These are \cite[Lemma 4.1 and Eq.~(6)]{U}. The reciprocal
+weights in \eqref{eq:coarse} sum to $O(1/\e)$ on a cell.
+
+\section{An operator at the middle of a gap}\label{sec:mid}
+Group the sites instead by gaps. In gap $j$, between the
+marks $jq$ and $(j+1)q$, index the $2n$ interior sites by
+$s=1-n,\ldots,n$, the positions being $jq+n+s$.
+Write $P_s^{(n)}=p_{jq+n+s}/\e$ and let
+$b(s)=\operatorname{dist}(s,\{0,1\})$. By \eqref{eq:p},
+\[
+                     P_s^{(n)}\asymp r^{-b(s)}.
+\]
+Take any sequence $n\to\infty$ of fixed parity $\eta$ and
+pass to a subsequence on which $P_s^{(n)}\to P_s$ for
+each fixed $s$. Until Section~\ref{sec:identify} we work
+on this subsequence. None of the arguments require the
+profile $P$ to be independent of the extraction.
+
+Define a real symmetric compact operator $\Ka$ on
+$\ell^2(\Z)$ with diagonal zero, and entries for $s<t$
+given by
+\begin{equation}\label{eq:inverse}
+ \Ka_{st}=
+ \begin{cases}
+  (-1)^{(t-s-1)/2}/\sqrt{P_sP_t},
+                         & \eta+s\ {\rm odd},\quad\eta+t\ {\rm even},\\
+  0,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+It is Hilbert--Schmidt. Multiplication by the formal path
+with entries $\sqrt{P_sP_{s+1}}$ on consecutive pairs
+gives the identity on the left by direct cancellation.
+Thus $\Ka$ is injective. Write
+\[
+           \Ha=\Ka^{-1},\quad \Ba=|\Ha|,\quad
+           \Ja=\sgn\Ka=\sgn\Ha .
+\]
+Here $\Ha$ is self-adjoint on $\operatorname{ran}\Ka$.
+It acts by the stated path formula, and each coordinate
+vector belongs to its domain, by transposing the identity.
+
+\begin{lemma}\label{lem:converge}
+At fixed sites in a given gap, the entries of $K,|K|,J$
+converge respectively to those of $\Ka,|\Ka|,\Ja$.
+Between fixed sites of distinct gaps the corresponding
+limits are zero.
+\end{lemma}
+\begin{proof}
+Use a common Hilbert space, a copy of $\ell^2(\Z)$ for
+each gap and two auxiliary coordinates for its left center
+and leaf. Pad with zeros. The compression of $K$ to the
+interior sites consists exactly of independent blocks
+\eqref{eq:inverse} with $P^{(n)}$ and the finite ranges
+of $s$, by the inverse formula \cite[Lemma 3.2]{U}.
+These converge in Hilbert--Schmidt norm per block by the
+geometric bounds. The rows and columns involving a center
+or leaf tend to zero in norm per block, since the entries
+of $A^{-1}$ are bounded, its block range is bounded,
+and $\sum_{\rm cell}1/p_i=O(1/\e)$. Thus $K$ converges
+in operator norm to the repeated $\Ka$ with zero auxiliary
+part. Continuous functional calculus gives the claim for
+$|K|$. For the sign use continuous approximations off an
+arbitrarily small interval at zero. The limiting spectral
+measure at a gap coordinate has no atom there by injectivity.
+This gives convergence on those coordinates as well.
+\end{proof}
+
+
+\section{Two tests for the same quadratic form}\label{sec:tests}
+For a bounded real sequence $v$ on the middle sites let
+$C=[\Ja,D_v]$ and set
+\begin{equation}\label{eq:qd}
+ Q(v)=\sup_{F^*=-F}
+       \left\{\Tr(F^* C)-\tfrac12\Tr(|\Ka| F^* F)\right\},
+\end{equation}
+where $F$ is real and supported on a finite square of sites.
+We allow $+\infty$. The two ends of a test profile will
+be prescribed. Put
+\[
+ d(P)=\inf\{Q(v): v_s=0\ \text{for all sufficiently negative }s,\
+                    v_s=1\ \text{for all sufficiently positive }s\}.
+\]
+
+\begin{lemma}\label{lem:dual}
+If $v$ is constant at each end, possibly with different
+constants, then
+\begin{align}
+ Q(v)&=\inf_{L^*=-L}
+     \tfrac12\|(C+[L,\Ja])\Ba^{1/2}\|_{\HS}^2 ,
+                                                    \label{eq:primal}\\
+ \tfrac12\|C\Ba^{1/2}\|_{\HS}^2
+       &=\sum_s \Ha_{s,s+1}\Ja_{s,s+1}(v_{s+1}-v_s)^2 .
+                                                    \label{eq:naive}
+\end{align}
+Here $L$ is real with finite coordinate support.
+More generally, if
+\begin{equation}\label{eq:class}
+    \sum_{s\le0}P_s(v_s-a)^2+
+              \sum_{s\ge1}P_s(v_s-b)^2<\infty ,
+\end{equation}
+then $Q(v)\ge d(P)(b-a)^2$.
+\end{lemma}
+
+\begin{proof}
+First take constant ends. The matrix $N$ with entries
+$\Ha_{st}(v_t-v_s)$ has finite coordinate support. We have
+\begin{equation}\label{eq:comm}
+                    [\Ka,D_v]=-\Ka N\Ka .
+\end{equation}
+For example, use the finite even paths in
+Lemma~\ref{lem:converge} with entries $\sqrt{P_sP_{s+1}}$
+and both ends taken beyond the changes of $v$. Their inverses
+are the finite compressions of $\Ka$ by \eqref{eq:inverse}.
+The inverse commutator identity there passes to the limit.
+Thus $D_v$ preserves the domain of $\Ha$ and
+$[\Ha,D_v]=N$ on that domain.
+
+Use a real orthonormal eigenbasis of $\Ka$. Write the
+eigenvalues of $\Ha$ as $\sigma_i b_i$ where
+$\sigma_i=\pm1$ and $b_i\ge\|\Ka\|^{-1}$. In this basis
+\[
+        C_{ij}=(\sigma_i-\sigma_j)(D_v)_{ij},\qquad
+        N_{ij}=(\sigma_i b_i-\sigma_j b_j)(D_v)_{ij}.
+\]
+Consequently $C\Ba^{1/2}$ is Hilbert--Schmidt, since for
+opposite signs $C_{ij}=2N_{ij}/(b_i+b_j)$. Also
+\[
+       \|C\Ba^{1/2}\|_{\HS}^2=-\Tr(CN)=\Tr(\Ja[N,D_v]).
+\]
+For the first equality pair $ij,ji$ in the eigenbasis.
+The second uses finite rank of $N$. In the coordinate basis
+the last trace gives \eqref{eq:naive}.
+
+In \eqref{eq:qd} one can use arbitrary finite corners in
+the eigenbasis: approximation in Hilbert--Schmidt norm
+works since $\Ka$ is bounded and $C$ Hilbert--Schmidt.
+Completing squares in the skew entries gives
+\begin{equation}\label{eq:spectral}
+                    Q(v)=\sum_{i,j}
+                \frac{b_i b_j}{b_i+b_j}|C_{ij}|^2.
+\end{equation}
+Equivalently minimize $\|(Y+C)\Ba^{1/2}\|_{\HS}^2/2$
+over symmetric entries. The minimizer has entries
+$(b_i-b_j)C_{ij}/(b_i+b_j)$, so it anticommutes with
+$\Ja$. Its finite corners in the eigenbasis have the
+form $[L,\Ja]$ with $L=Y\Ja/2$ for the truncated $Y$,
+and converge in the required weighted norm.
+
+We justify the restriction to finite \emph{coordinate}
+support for $L$. Finite sequences are dense in the form
+domain of $\Ba$ for the norm $\|\Ba^{1/2}z\|$.
+It suffices to approximate $z=\Ka y$ since the eigenvectors
+span a form core. By \eqref{eq:inverse},
+$|z_s|\le C_y/\sqrt{P_s}$. For $z^{(k)}$ its tail on
+$|s|>k$,
+\[
+     \|z^{(k)}\|\le C_y r^{k/2},\qquad
+     \|\Ba z^{(k)}\|=\|\Ha z^{(k)}\|\le C_y r^{-k/2}.
+\]
+The second estimate follows by cutting $\Ha z=y$ with just
+two boundary edges. Hence
+$|\langle z^{(j)},\Ba z^{(k)}\rangle|\le C_y^2 r^{|j-k|/2}$
+using symmetry. The mean of the first $M$ tails tends to
+zero in form norm since its squared norm is $O_y(1/M)$.
+Subtract this mean from $z$. This proves density. Approximate
+each skew pair of rank-one operators in the truncated $L$
+by these finitely supported vectors. The weighted commutators
+converge because $\Ja$ preserves form norm, proving
+\eqref{eq:primal}.
+
+Finally, the square root of \eqref{eq:qd} is a seminorm
+with possible infinite values, by first optimizing over
+scalar multiples of each $F$. It is lower semicontinuous
+under uniformly bounded pointwise convergence by the
+finite test definition. If $v$ satisfies \eqref{eq:class},
+truncate it to its prescribed constants outside $[-M,M]$.
+The difference of two such truncations has $Q$ bounded
+by a constant times the corresponding tail of
+\eqref{eq:class}, by \eqref{eq:naive}, \eqref{eq:primal}
+and adjacent comparability of $P_s$. Lower semicontinuity
+gives the same estimate for the difference from $v$.
+Thus $Q$ converges under the truncation, giving the
+last assertion by homogeneity and invariance under adding
+constants.
+\end{proof}
+
+\subsection{A finite rotation at one gap}
+For a profile $v$ with ends zero and one, and $L$ as in
+\eqref{eq:primal}, we give a local interpretation of that
+formula. Suppose the amplitudes at the centers on the two
+sides of a gap are $a,a+z$. Use
+\[
+                 u_{j,s}=a+z v_s
+\]
+on its interior and the center amplitudes at their respective
+leaves. Assume $a>0$, $|z/a|$ sufficiently small.
+Replace $J$ as trial sign by conjugation with
+$\exp((z/a)L)$ at this gap. One may do this on multiple
+gaps at once, repeating periodically, using the direct sum
+of the rotations. For large $n$ the finite supports and
+their immediate neighborhoods are disjoint.
+
+\begin{lemma}\label{lem:rotation}
+The contribution of this gap to $\E_l(u,V)/\e$, with
+$V$ the rotated sign, is
+\begin{equation}\label{eq:cost}
+       z^2\bigg(\tfrac12\|(C+[L,\Ja])\Ba^{1/2}\|_{\HS}^2
+                             +o_n(1)+O(|z/a|)\bigg).
+\end{equation}
+The errors are uniform in the number of gaps, for fixed
+$v,L$. With no rotation the formula uses $L=0$ and has
+no $O(|z/a|)$ term, allowing also $a=0$.
+\end{lemma}
+\begin{proof}
+Before rotating, the loss is the sum over edges of
+$H_{ij}J_{ij}(u_i-u_j)^2$ by \cite[Section 4]{U}. The
+scaled coefficient on this gap tends to \eqref{eq:naive}
+by Lemma~\ref{lem:converge}. The correction is
+$-\tr_l((V-J)D_u H D_u)/\e$. Since $H$ uses only edges,
+each changed entry in the pairing sees at most one rotation.
+With $t=z/a$ expand the conjugation as
+\[
+            J+t[L,J]+\tfrac12 t^2[L,[L,J]]+O(t^3)
+\]
+at the affected entries. The term of first order in $t$
+vanishes by $JH=HJ$ and cyclicity with the finite rank $L$.
+The remainder after scaling is $O(a^2|t|^3)$, since the
+finitely many entries of $H/\e$ there stay bounded.
+Writing $Y=[L,\Ja]$, the coefficient of $a^2t^2$ in the
+correction tends to
+\[
+     -\Tr\big(Y(D_v\Ha+\Ha D_v)\big)
+                           -\tfrac12\Tr([L,Y]\Ha).
+\]
+Here the traces can be read on the finite edge neighborhood
+of the rotation. The first term equals the real inner product
+of $C\Ba^{1/2}$ and $Y\Ba^{1/2}$ by $Y\Ja=-\Ja Y$.
+The second equals $\|Y\Ba^{1/2}\|_{\HS}^2/2$ by taking
+the second derivative of
+$(e^{tL}\Ja e^{-tL})^2=I$. These manipulations are valid
+on the domain of $\Ha$: the ranges involved in the
+finite rank commutators lie there, and $D_v$ preserves it
+by \eqref{eq:comm}. This proves \eqref{eq:cost}.
+\end{proof}
+
+
+\section{Identifying the coefficient by two cells}\label{sec:identify}
+Fix the two center values of a real two-periodic field $v$
+at zero and one. Write $b_q$ for the minimum of $\Q_2(v)$
+subject to these conditions. Here and below two-periodic
+means period two in the cell index.
+
+\begin{lemma}\label{lem:slope}
+On the extracted subsequence,
+\[
+                     b_q/\e\ \longrightarrow\ 2d(P),\qquad
+                         0<d(P)<\infty .
+\]
+\end{lemma}
+\begin{proof}
+The difference estimate for $\Q_2$ gives $b_q\asymp\e$.
+For the upper bound use a step at each midpoint, and for the
+lower bound use Cauchy--Schwarz along the gap with
+$\sum 1/\sqrt{p_a p_b}\le C/\e$. A minimum exists by the
+same difference estimate and the center constraints.
+
+For a minimizing field, \eqref{eq:var} yields, after a
+further extraction, limiting profiles on the two gaps
+satisfying \eqref{eq:class} with ends zero and one or
+one and zero. Indeed the sums there with $P^{(n)}$ are
+uniformly bounded, and pointwise limits satisfy the bound
+by finite restriction. Use the dual formula
+\cite[Eq.~(5)]{U} in the scaling
+\begin{equation}\label{eq:dualq}
+     \Q_l(v)/\e=\sup_{F^*=-F}
+       \big\{\tr_l(F^*[J,D_v])-\tfrac12\tr_l(|K| F^*F)\big\}.
+\end{equation}
+Take $F$ independently on a fixed finite square of middle
+sites at each gap, zero elsewhere and repeated periodically.
+Only the two compressions enter these traces. By
+Lemma~\ref{lem:converge} the lower limit is at least the
+sum of the two values in \eqref{eq:qd}, hence at least
+$2d(P)$. This argument can start on a subsequence attaining
+the lower limit.
+
+Conversely use a fixed profile $v$ with constant ends zero
+and one on the first gap and $1-v$ on the second. Denote
+the resulting periodic field with the prescribed center
+values, also used at the leaves, by $\tilde v$.
+Take $u=1+t\tilde v$ for small $t$. At fixed $q$,
+\eqref{eq:quad} gives
+\[
+             \lim_{t\to0}\Lx_2(u^2)/t^2=\Q_2(\tilde v)
+\]
+since $u^2=1+2t\tilde v+t^2\tilde v^2$.
+Apply Lemma~\ref{lem:rotation} with the same $v,L$ at
+both gaps, the respective $(a,z)$ being $(1,t)$ and
+$(1+t,-t)$. Send $t$ to zero first, and then $n$ to
+infinity. The upper limit of $b_q/\e$ is at most twice
+the trial cost in \eqref{eq:primal}. Taking infima proves
+the lemma.
+\end{proof}
+
+We next prescribe \emph{mass ratios} at the centers. Put
+\begin{equation}\label{eq:min}
+    M_q(t)=\min\{\Lx_2(w): w\ge0,\ w_{a_0}=1+t,\
+                                             w_{a_1}=1-t\}.
+\end{equation}
+
+\begin{lemma}\label{lem:expand}
+There is an absolute $t_0>0$ such that for $|t|\le t_0$,
+\[
+                     M_q(t)=t^2 b_q+O(\e |t|^3).
+\]
+Minimizing $w$ satisfy $\|w-1\|_\infty\le C|t|$ and
+\[
+   \sum_{j=0,1}\sum_{i\ {\rm in\ cell}\ j}
+                    p_i(w_i-w_{a_j})^2\le C\e t^2.
+\]
+\end{lemma}
+\begin{proof}
+By homogeneity of the quadratic form and its invariance
+under adding constants, its minimum for these center values
+is $4t^2 b_q$. Its minimizer is within $C|t|$ of one
+uniformly by the difference estimate and the reciprocal
+weight sum. Thus \eqref{eq:quad} gives the upper bound
+on $M_q(t)$. For any competing field doing as well,
+\[
+       \Q_2(w)\le C\e t^2\|w\|_\infty,\qquad
+       \|w-1\|_\infty\le |t|+C|t|\sqrt{\|w\|_\infty}
+\]
+by the lower estimate of \eqref{eq:quad} and the same
+path bound. This gives compactness, existence and the
+claimed uniform estimate, taking $t_0$ sufficiently
+small that $w\ge1/2$. Now \eqref{eq:quad} supplies the
+matching lower bound and \eqref{eq:var} the variance bound.
+\end{proof}
+
+\begin{lemma}\label{lem:interaction}
+For fixed $|t|\le t_0$ on the extracted subsequence,
+\[
+          M_q(t)/\e\to 2\big(J_\eta-\Jx_\eta(1+t,1-t)\big).
+\]
+\end{lemma}
+\begin{proof}
+We give the link to the fixed-amplitude argument in
+\cite[Sections 3--5]{O}, since the norm formula by itself
+does not prescribe the center masses. Write $a=1+t,b=1-t$
+and $\Phi=E-\sigma\,\mathrm{mass}$, where $E$ is the
+weighted trace norm of symmetric adjacency, or its trace
+per period. For minimizing $w$ the vertex masses are $p_iw_i$.
+By Lemma~\ref{lem:expand} the total per two cells tends to
+$a+b=2$, and by \eqref{eq:p} they differ in each cell
+from the single-mark profile times $\mu a$ or $\mu b$
+by $O(\sqrt\e)$ in the norm with squared weights
+$1/p^\circ_i$ on the differences. All individual masses are
+comparable to the single-mark profile. These are precisely
+the relative and pointwise hypotheses of the core replacement
+in \cite[Lemma 3.1]{O} at the internal marks.
+
+For clarity take $2N$ successive whole cells, zeroing
+everything outside. Its $\Phi$ differs from $N$ times
+the per-period $\Phi$ by $O(\e)$ independently of $N$.
+Indeed use the period formula at period $2N$ for these
+repeated masses. Changing the closure with phase to an
+open boundary deletes one weighted edge with trace cost
+$O(\e)$ by the midpoint bounds. The trace per $2N$ cells
+of the repeated operator is $N$ times that per two cells.
+
+Within this finite string replace the cores by exact copies
+of the respective single-mark profiles, using the cuts of
+\cite[Lemma 3.1]{O} on the facing sides. At the two outside
+ends extend the truncated bare arm by zeros, and cut only
+on the side facing another mark. The missing tail contributes
+$O(\e)$ to the squared weighted error by the geometric bound,
+so the same hypotheses hold. With cuts at distances between
+$n-2L$ and $n-L$ the loss in $\Phi$ is at most
+$2N(C/\sqrt L+o_L(1))\e$. For fixed $N,L$, the intervening
+strings have bounded lengths and bounded rescaled masses.
+Extract limits and apply the join calculation
+\cite[Section 4]{O} at each of the $2N-1$ gaps as in
+\cite[Section 5]{O}. Each scaled gain is at most
+$\Jx_\eta(a,b)$ in the limit, since $\mu\to1$.
+The initial independent copies have zero $\Phi$. Sending
+$L$ and then $N$ to infinity gives a scaled upper bound
+$2\Jx_\eta(a,b)$ per two cells. Equivalently
+$\liminf M_q(t)/\e\ge 2J_\eta-2\Jx_\eta(a,b)$.
+
+Conversely use independent copies with amplitudes
+$\mu a,\mu b$ alternately and the same fixed near-optimal
+finite join from the definition of $\Jx_\eta(a,b)$,
+reversed on alternate gaps. The common factor $\mu$ scales
+the entire trial. These prescriptions define a two-periodic
+field with the required center masses and total mass tending
+to two. On $2N$ cells the joining construction of
+\cite[Section 5]{O} has $2N-1$ scaled gains each arbitrarily
+close in the limit to $\Jx_\eta(a,b)$. Its two exterior
+arms can be cut at distance $n$ for a loss $O(\e)$ by
+the geometric tail and edge bounds. When one reads it
+as a restriction of the two-periodic trial, the two exterior
+half-gaps may differ at the fixed number of sites used in
+the join. Replacing those sites and closing the period
+also costs $O(\e)$ in mass and trace, with constant depending
+on the fixed join but independent of $N$. Indeed all changed
+sites and their immediate neighbors have masses $O(\e)$.
+Let $N$ tend to infinity after the spacing, then take the
+supremum over joins. This gives the reverse bound.
+\end{proof}
+
+Combining the three lemmas gives
+\[
+      J_\eta-\Jx_\eta(1+t,1-t)=d(P)t^2+O(|t|^3).
+\]
+In particular every extracted profile at this parity gives
+the same strictly positive $d(P)=d_\eta$. This proves
+\eqref{eq:curv}.
+
+
+\section{Letting the period and spacing grow together}\label{sec:both}
+For $0\le\lambda<1$ fixed let $W_m(\lambda)$ denote
+the norm of the periodic comb with the middle edge between
+cells $j$ and $j+1$ attenuated to $\lambda$ whenever
+$j+1$ is a multiple of $m$. We will prove
+\begin{equation}\label{eq:weak}
+          \frac{m^2}{\e}\big(T_q-W_m(\lambda)\big)
+                              \longrightarrow \pi^2d_\eta
+\end{equation}
+along the extracted sequence with $m\to\infty$ arbitrary.
+Write $w=(1+\lambda)/2$ and let $Z$ be diagonal with signs
+alternating on successive blocks of $m$ cells. With
+$\sum^{(m)} p_a u_a^2=m$, the periodic square identity
+\cite[Lemma 3.1]{P} gives
+\begin{equation}\label{eq:weakcost}
+   m(T_q-W_m(\lambda))
+          =\min_{u,V}\{w\E_m(u,V)+(1-w)\E_m(u,ZVZ)\}.
+\end{equation}
+
+\subsection{Upper estimate on the loss}
+Use a fixed profile $v$ with constant ends zero and one
+and a fixed finite rotation generator $L$ from
+Lemma~\ref{lem:rotation}. Take center amplitudes
+\[
+                  a_j^*=\sqrt2\sin(\pi j/m),
+                    \qquad j=0,\ldots,m-1,
+\]
+extended periodically, and use these also at the leaves.
+Let $z_j=a_{j+1}^*-a_j^*$. On gaps with
+$\delta m\le j\le (1-\delta)m$, $0<\delta<1/2$ fixed,
+use the interpolation $a_j^*+z_j v_s$ and the rotation
+of Lemma~\ref{lem:rotation}. On the remaining gaps take
+the simple step at the middle and no rotation. All
+amplitudes are nonnegative for large $m$ since
+$z_j=O(1/m)$ and $a_j^*$ stays away from zero on the
+interpolated range. Their total weighted mass per period
+is $m(1+o(1))$ by the same difference bound.
+The weakened edge has a zero endpoint, so the loss
+for this trial is independent of $\lambda$.
+
+The scaled contribution to $m\E_m/\e$ from the step
+gaps is $O(\delta+1/m)$ since each costs at most
+$C m z_j^2$ in these units. On the other gaps apply
+\eqref{eq:cost}. Since $m\sum_j z_j^2\to\pi^2$,
+normalizing, then letting $\delta$ go to zero and taking
+the infimum in \eqref{eq:primal} gives
+\[
+            \limsup \frac{m^2}{\e}(T_q-W_m(\lambda))
+                                  \le\pi^2 d_\eta.
+\]
+
+\subsection{Compactness for the lower estimate}
+Take minimizers in \eqref{eq:weakcost} along a subsequence
+realizing the lower limit. Write $a_j^*=u_{a_j}$ for the
+actual center amplitudes. We have
+\[
+       \E_m(u,V)+\E_m(u,ZVZ)\le C_\lambda\e/m .
+\]
+By \eqref{eq:coarse} and Cauchy--Schwarz on each gap,
+\begin{equation}\label{eq:sup}
+  \sum_j^{(m)}
+     \left(|a_{j+1}^*-a_j^*|^2+
+                    \max_{i\ {\rm in\ cell}\ j}|u_i-a_j^*|^2\right)
+                                              \le C_\lambda/m .
+\end{equation}
+Indeed the sum of the reciprocal edge weights across a
+gap is $O(1/\e)$. At a weakened edge $ab$, the ordered
+entries in the two residuals have opposite coefficients
+of $V_{ab}$. Using
+$\langle e_b,B^{-1}e_b\rangle\le C/\e$ and
+$J_{ab}\ge c_1>0$ from \cite[Lemma 3.2]{U} bounds $u_a^2$
+and $u_b^2$ by $C_\lambda/m$, as in \cite[Section 5]{U}.
+Thus $a_0^*\to0$. The linear interpolations of $a_j^*$
+at $j/m$ on the circle are bounded in $H^1$ by
+\eqref{eq:sup}. They converge after extraction uniformly
+and weakly in $H^1$ to some $a\ge0$ with $a(0)=0$,
+$\int_\TT a^2=1$, by normalization. In particular all
+amplitudes are uniformly bounded.
+
+For $x\in[j/m,(j+1)/m)$ let
+\[
+ h_m(x)=m\big((a_{j+1}^*)^2-(a_j^*)^2\big)/2,\qquad
+ v_m(x,s)=m\big(u_{j,s}^2-(a_j^*)^2\big)/2
+\]
+where $u_{j,s}$ uses the gap coordinates.
+Then $h_m\rightharpoonup a a'$ in $L^2(\TT)$ by taking
+derivatives of the linear interpolations of $(a_j^*)^2/2$.
+Also, \eqref{eq:quad} and boundedness give
+$\Q_m(u^2)\le C_\lambda\e/m$. Thus \eqref{eq:var} yields
+\begin{equation}\label{eq:tail}
+ \int_\TT\left(\sum_{s\le0}P_s^{(n)}v_m(x,s)^2+
+        \sum_{s\ge1}P_s^{(n)}(v_m(x,s)-h_m(x))^2\right)\dd x
+                                  \le C_\lambda ,
+\end{equation}
+using only the available middle sites. After further extraction
+each $v_m(\cdot,s)$ converges weakly in $L^2$ to $v(\cdot,s)$.
+By lower semicontinuity on finite sums and then monotone
+convergence, almost every $v(x,\cdot)$ satisfies
+\eqref{eq:class} with ends zero and $a(x)a'(x)$.
+
+\subsection{A local dual bound}
+Set $W=wV+(1-w)ZVZ$, $U=D_u$ and $R=WU-UJ$.
+Convexity of the square in \eqref{eq:weakcost} bounds the
+scaled loss from below by
+\[
+       \frac m{2\e}\tr_m B R^*R
+                     =\frac m2\tr_m |K|^{-1} R^*R .
+\]
+Since $W$ is symmetric,
+\[
+                       \skw(UR)=[J,U^2/2],
+           \qquad \skw(X)=(X-X^*)/2 .
+\]
+For any real skew $m$-periodic $F$, completing the square
+against $U F$ gives
+\begin{equation}\label{eq:lower}
+ \frac{m^2}{\e}(T_q-W_m(\lambda))
+       \ge \tr_m(F^*[J,U^2/2])
+                       -\frac1{2m}\tr_m(|K| F^*U^2 F).
+\end{equation}
+Take a bounded measurable skew field $F(x)$ supported
+on a common finite square of middle sites. For the periodic
+test use its average over $[j/m,(j+1)/m)$ on that square
+of gap $j$, with zeros elsewhere. For large $n$ the blocks
+are disjoint. The two traces in \eqref{eq:lower} use only
+the corresponding principal squares of $J$ and $|K|$.
+On each square the commutator may subtract the constant
+$(a_j^*)^2/2$, leaving $v_m/m$ as its diagonal input.
+The step averages converge strongly in $L^2$ to the test
+field, and $u_{j,s}$ tends uniformly there to $a(x)$
+by \eqref{eq:sup}. Lemma~\ref{lem:converge} and weak
+convergence therefore give the following lower bound on
+the lower limit:
+\[
+     \int_\TT\left\{\Tr\big(F(x)^*[\Ja,D_{v(x,\cdot)}]\big)
+        -\frac{a(x)^2}2\Tr\big(|\Ka| F(x)^* F(x)\big)\right\}\dd x .
+\]
+
+One may take the pointwise supremum on $\{a>0\}$, using
+zero elsewhere. Indeed enumerate the finitely supported
+skew rational matrices starting with zero, choose a maximizing
+index among the first $k$ by a measurable rule, and use
+monotone convergence. Thus the lower limit is at least
+\[
+    \int_{\{a>0\}}\frac{Q(v(x,\cdot))}{a(x)^2}\dd x
+       \ \ge\ d_\eta\int_\TT |a'|^2\dd x
+       \ \ge\ \pi^2 d_\eta .
+\]
+The first inequality uses Lemma~\ref{lem:dual},
+\eqref{eq:tail} and $a'=0$ almost everywhere on $\{a=0\}$.
+The last is the Dirichlet inequality on $[0,1]$.
+This proves \eqref{eq:weak}. Because $d_\eta$ was
+identified independently of the extraction, the result
+holds on every sequence with this parity. The center profiles
+also converge uniformly to $\sqrt2\sin(\pi x)$ on $[0,1]$
+by equality in the Dirichlet inequality.
+
+\begin{proof}[Completion of Theorem~\ref{th:joint}]
+Take $t_0$ strictly between $4/\pi$ and $\sigma$, and
+$\lambda=(4/\pi)/t_0$. By \cite[Lemma 6.1]{P},
+\[
+       W_m(0)\le f(S)\le
+                  \max\big\{t_0,\max_{1\le l\le m} W_l(\lambda)\big\}.
+\]
+The first bound and \eqref{eq:weak} give the upper
+estimate on the loss. For the lower estimate the maximizing
+$l$ on the right must tend to infinity. Indeed for bounded
+$l$ the loss divided by $\e$ stays bounded away from zero
+by \cite[Section 5, Eq.~(13)]{U}, while choosing $l=m$
+gives scaled loss tending to zero. The constant $t_0$ is
+also excluded. Apply \eqref{eq:weak} with $l\le m$.
+This proves \eqref{eq:ans} by the sequence criterion.
+
+Finally for each $q$ choose a run of length $m$ as large
+as needed in the fixed-$q$ theorem \cite{P} to give
+\[
+                \big|m^2(T_q-f(S))-\pi^2D_q\big|\le \e/q,
+                                 \qquad m\ge q .
+\]
+Use \eqref{eq:ans} on this sequence to obtain the stated
+asymptotic for $D_q$.
+\end{proof}
+
+\begin{thebibliography}{T}
+\bibitem{A} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/arms.pdf}{Relative estimates at every leaf of a sparsely marked double ray}.
+\bibitem{O} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/odd.pdf}{A nearest-neighbor formula for Schur norms at sparse odd spacings}.
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/periodic-loss.pdf}{The sharp loss at a periodic Schur norm and the longest run of equally spaced leaves}.
+\bibitem{S} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/smooth.pdf}{A spectral gap for two adjacent odd spacings and regularity of the Schur interaction}.
+\bibitem{U} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/uniform-loss.pdf}{Uniform bounds on the loss from a periodic Schur norm as both the run and the spacing grow}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,411 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=.99in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\meas}{\,d\nu}
+\title[Masses near the antipode]{Masses near the antipode and an effective winding bound\\
+for Schur idempotents}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+On a cycle with a single extra leaf, the maximizing masses
+are uniformly close, in relative error, to the periodization
+of the optimizer on the double ray. We give bounds from 1152
+columns onwards for both parities. They give the strict sign
+and monotonicity of the two sequences of Schur norms and the
+asymptotic shape of the optimizer with exponentially small
+relative error. We use an averaged trace loss on the periodic
+cover to estimate individual sites of a maximizing probability
+on the cycle.
+\end{abstract}
+\maketitle
+
+\section{Effective estimates}
+Write $s_m$ for the norm of Schur multiplication by the
+biadjacency mask of a cycle of length $2m$ with a single leaf.
+The first perfect Schur norm is $\sigma=s(Y)$ for a double
+ray with a single leaf. Use the notation of \cite{C}, in
+particular the maximizing masses $p$ on $Y$ normalized to
+branch mass one, with leaf mass $p_*$ and total $m_*$.
+Put $r=0.8888315313311286\ldots$, $\rho=r^2$,
+$\delta=r^m$ and $g=.856$. Call the branch site zero,
+labeling the spine by residues modulo $2m$. Write
+\[
+       q^\circ_j=\sum_{k\in\Z}p_{|j+2mk|},\qquad
+       q^\circ_*=p_*
+\]
+for the periodized masses.
+
+\begin{theorem}\label{th:main}
+For all $m\ge1152$ we have
+\[
+ \begin{array}{ll}
+       .017<(\sigma-s_m)/\rho^m<.026 & (m\ \text{even}),\\
+       .023<(s_m-\sigma)/\rho^m<.036 & (m\ \text{odd}).
+ \end{array}
+\]
+Both sequences are strictly monotone as $m$ increases by two,
+since $.026\rho^2<.017$ and $.036\rho^2<.023$.
+If $q$ is any maximizing mass vector normalized to total
+$m_*$, then
+\begin{equation}\label{eq:uniform}
+           \max_j |q_j/q^\circ_j-1|<.001,\qquad
+           \max_j |q_j/q^\circ_j-1|=O(e^{-c m})
+\end{equation}
+for some absolute $c>0$, including the leaf.
+\end{theorem}
+
+Use $E_0$ for the energy on the cycle (the trace norm of
+weighted symmetric adjacency) and $\bar E$ for its average
+with phase on one edge, equal to the energy per period on
+the double ray with a leaf every $m$ columns. The notation
+$E_0$ here always includes the pendant. We write
+\[
+                   W(q)=|E_0(q)-\bar E(q)|.
+\]
+
+\section{The size of the winding contribution}
+For positive masses and frequency $t>0$ let $\mathcal Z(t)$
+be the sum of weights of tilings of the cycle, using dimers
+of weight one and monomers of weight $t/q_j$, with $y/t$
+added to the monomer weight at zero for $y=q_*$. Set $d\nu=2\,dt/\pi$.
+For $z=2/\mathcal Z(t)$, $e=(-1)^{m+1}$ the determinant
+formula in \cite[\S3]{W} gives
+\begin{equation}\label{eq:wind}
+    E_0-\bar E=\int_0^\infty
+       \left(\log(1+e z)-\int_0^{2\pi}\log(1+e z\cos\theta)
+                   \,\frac{d\theta}{2\pi}\right)\meas=e W .
+\end{equation}
+The sign follows by monotonicity. When $\mathcal Z\ge4$,
+the integrand in parentheses has absolute value at most
+$2z$, and differs from $e z$ by at most $2z^2$, by the
+log series. A zero on the cycle gives $W=0$.
+
+If three consecutive sites about the antipode, in the order
+row, column, row, have masses at most $b$, use the mark
+monomer with $y/t$ and either the first row or all three
+sites as monomers. The rest can be tiled. Thus
+$\mathcal Z\ge(y/b)(1+t^2/b^2)$, giving
+\begin{equation}\label{eq:rough}
+              W(q)\le 4 b^2/y\qquad(y\ge 4 b>0).
+\end{equation}
+
+\begin{lemma}\label{lem:sharp}
+Suppose $.1639<y<.164$, $q_0\ge .99$ and
+\begin{equation}\label{eq:profile}
+  .97\,d_j(r^j+r^{2m-j}) \le q_j\le .99\,d_j(r^j+r^{2m-j})
+             \qquad(0<j<2m)
+\end{equation}
+with $d_{2i}=1$, $d_{2i+1}=2r/(1+\rho)$. Then
+\[
+                     .400\delta^2<W(q)<.423\delta^2 .
+\]
+\end{lemma}
+\begin{proof}
+Use $L$ of \cite[Theorem 2.1]{M} with phase $-m$ and
+$d=2r/(1+\rho)$, and $L_f$ for its truncation to offsets
+$-m<j<m$. The monomers start and end on rows and alternate
+in parity. Their factors at offset $j$ for argument $u$
+are $u/z_j$ with $z_j=d_{m+j}(r^j+r^{-j})$. The same
+integral calculation as \cite[Theorem 1.1]{M} gives
+\begin{equation}\label{eq:int}
+ \frac4\pi\int_0^\infty\frac{u}{L(u)}\,du
+                     =4\sigma\left(\frac{1-\rho}{1+\rho}\right)^2 .
+\end{equation}
+
+At $t=.97\delta u$ the part using $y/t$ is at most
+$(y/t)L(u)$ and the rest at most $2\exp(18u)$ by
+$\sum_j 1/z_j<18$. The origin satisfies the same lower
+mass bound since $.97(1+\delta^2)<.99$.
+At $t=.99\delta u$ the part using $y/t$ is at least
+$(y/t)L_f(u)$. We have
+\[
+ L_f(u)\ge .4u,\qquad
+         0\le L(u)-L_f(u)\le20\delta u\exp(18u)
+\]
+by taking one central row and by summing the excluded
+factors in the product majorant, respectively. Since
+$\delta<1.2\cdot10^{-59}$, on $0<u\le5$ these upper and
+lower estimates for $\mathcal Z$ may use $(y/t)L(u)$
+with relative allowance $10^{-12}$ in the respective
+directions. Also $z<10^{-50}$ everywhere by the lower bound.
+
+For the tail use $L_f(u)\ge .37 u^7$. For even $m$, among the $19$
+sites in $|j|\le9$ there are
+$\binom{13}{7}$ ways to choose seven alternating monomers
+starting on a row. Numbering from zero, write their positions
+as $i+2l_i$ for $0\le i\le6$ and
+$0\le l_0\le\cdots\le l_6\le6$. Each factor is at least
+$.3u$. For odd $m$ use all $21$ sites with $|j|\le10$,
+giving $\binom{14}{7}$ ways with each factor at least $.28u$.
+Both give the asserted coefficient. Thus the integral beyond five of $u/L_f(u)$, or
+of $u/L(u)$, is at most $1/(.37\cdot5^6)$. In
+\eqref{eq:wind} substitute $t=.97\delta u$ for the lower
+bound on $W$ and $t=.99\delta u$ for the upper. By the
+series estimate we can use $2/\mathcal Z$ with relative
+allowance $10^{-40}$. The bounds from \eqref{eq:int}
+for $W/\delta^2$ are therefore
+\[
+ \frac{4\sigma(.97)^2}{.164}\left(\frac{1-\rho}{1+\rho}\right)^2
+         -.0014
+ \quad\text{and}\quad
+ \frac{4\sigma(.99)^2}{.1639}\left(\frac{1-\rho}{1+\rho}\right)^2
+         +.0014 ,
+\]
+which suffice.
+\end{proof}
+
+\section{A first bound on the optimizer}
+The periodized trial $q^\circ$ satisfies Lemma~\ref{lem:sharp}
+by \cite[(5)]{C}, summing the geometric tails with factor
+$1/(1-\rho^m)$. Also
+\begin{equation}\label{eq:lower}
+    \bar E(q^\circ)\ge \sigma m_*,
+ \quad
+ (s_m-\sigma)m_*\ge
+ \begin{cases}
+    -.423\delta^2&m\text{ even},\\
+     .400\delta^2&m\text{ odd}.
+ \end{cases}
+\end{equation}
+For the first inequality give the periodic cover the masses
+of $Y$ with zero mass on all other leaves. At angle $\theta$
+map a basis vector of each cycle site $v$ isometrically onto
+its copies $(v,k)$ with coefficients
+$e^{\mathrm i k\theta}\sqrt{p(v,k)/q^\circ_v}$, where $p(v,k)$
+are these masses. Embedding the phased weighted adjacency
+by this isometry and integrating recovers the weighted
+adjacency of the lift, orienting the crossing phase consistently.
+Apply the trace triangle inequality as in \cite[\S4]{D}.
+Now test the same periodized masses on the cycle.
+
+Let $q$ be any cycle optimizer of total $m_*$, $y=q_*$,
+$\beta=y/p_*$ and $v=q-\beta q^\circ$. In signed incidence
+coordinates on the infinite cover use the Gram $Z$ of
+\cite[(6)]{C}, summing over $m\Z$. The sign change in the
+cover preserves the average over phases even for $m$ odd,
+when it translates the phase by $\pi$. Use the loss
+$L=N(q)-\bar E(q)$ from \cite{C}, summed per period, and put
+\[
+                        U=\sqrt L+\delta .
+\]
+Here $U$ is a loss parameter local to this proof.
+From \cite[Lemmas 2.2, 3.1 and 3.2]{C} we have
+\begin{align}
+ \|v\|_1&\le3\cdot10^8 U,\qquad \|T(v)\|_\Sigma\le10^5 U,\label{eq:tv}\\
+ \bar E(q)-\sigma m_*&\le .09\beta\delta^2
+                   -L+1.5\cdot10^{12}m g^m U\nonumber\\
+               &\le (.09\beta+.00001)\delta^2-.99 L .\label{eq:cost}
+\end{align}
+In fact the deviation of the linear price contribution of
+$q$ from that of $\beta q^\circ$ is at most
+$5000m g^m\|v\|_1$. For the last step use
+$1.5\cdot10^{12}m(g/r)^m<.0003$ and complete the square.
+The notation $T(q)=Z D_x Z-R(q)$ uses the column masses $x$
+and the row covariance $R(q)$ of \cite[\S1]{S}.
+
+\begin{lemma}\label{lem:first}
+For $H=(1152/m)^2$ we have
+\[
+ U\le 2\cdot 10^{-32}H^2,\qquad |\beta-1|<10^{-20}.
+\]
+\end{lemma}
+\begin{proof}
+By \eqref{eq:lower} we have $s_m>1.274704$.
+Deleting the leaf gives $2\sqrt{y q_0}\ge (s_m-4/\pi)m_*$
+by the bare cycle bound for even $m$, and for odd $m$ we
+use the bare cycle norm $2/(m\sin(\pi/(2m)))<1.273241$
+instead of $4/\pi$. These bare norms follow by averaging
+the masses over rotations and using the eigenvalues of
+the cycle. Indeed the rotation average is optimal by concavity,
+and one sums $2|\cos(\pi k/m)|/m$ over a period. In either case $y>5\cdot10^{-6}$.
+
+We give the constants in the open arc estimate of
+\cite[Lemma 2.1]{W}. Let $A$ be symmetric adjacency and
+$V=A\circ\operatorname{sgn}(D_{\sqrt q} A D_{\sqrt q})$.
+Then $V\sqrt q=s_m\sqrt q$ by equality in the trace bound,
+since $\|V\|\le s_m$. On sites $1,\ldots,2m-1$ its compression
+has norm at most $4/\pi$. On conjugating that compression
+by the weights $\alpha^j$, $\alpha=1.047$, the symmetric part
+has norm at most
+$(4/\pi)(\alpha+\alpha^{-1})/2<s_m-10^{-4}$.
+Thus the inverse of $s_m I$ minus the conjugated compression
+has norm at most $10^4$. Split the two sources from site zero,
+using these weights from the left and their reflection from
+the right. This gives
+\[
+        \sqrt{q_j}\le 10^4\sqrt{q_0}
+               \left(\alpha^{1-j}+\alpha^{1+j-2m}\right).
+\]
+Use $b=10^{10}\alpha^{-2m}$ for the triple in
+\eqref{eq:rough} within two sites of $m$. Then
+$W\le 8\cdot10^{25}\alpha^{-4m}$.
+By \eqref{eq:cost} and \eqref{eq:lower}, using $\beta\le110$,
+we get $U\le 10^{14}\alpha^{-2m}$.
+This gives the stated bound at $1152$ and decreases faster
+than $H^2$ thereafter. Finally $m_*|1-\beta|\le\|v\|_1$.
+\end{proof}
+
+\section{Control of the least masses}
+Column $i$ has site $2i$ and its outgoing edge row has site
+$2i+1$. Work in the lift on integer columns, with
+$D_i=\operatorname{dist}(i,m\Z)$.
+The total error in \eqref{eq:tv} alone would allow
+all the mass at the antipode to disappear.
+
+\begin{lemma}\label{lem:local}
+If $\eps$ satisfies
+\[
+   \sqrt{3\cdot10^8 U}\le 2.5\eps,\qquad
+   10^{-16}(.98)^{m-1152}\le\eps\le10^{-12}H,
+\]
+then at either site $s=2i,2i+1$,
+\begin{equation}\label{eq:local}
+  |v_s|\le U\left(4\cdot10^6 m\,(.938)^{D_i}
+              +3\cdot10^5m\eps+2\cdot10^{15}(.905)^{D_i}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $D=D_i$. We first bound $t_i=(T(v)\one)_i$.
+By Lemma~\ref{lem:first}, \eqref{eq:tv}, \cite[(5)]{C}
+and summing the geometric translates,
+\[
+       R(q)_{jj}\le10\rho^{D_j}+3\cdot10^8 U.
+\]
+Indeed each edge mass of $q^\circ$ at $2j+1$ is at most
+$3\rho^{D_j}$ and the preceding edge uses $D_j-1$ as a
+lower bound for its column distance. For
+$|j-i|\le6m$ and $D_j\ge .55D$, use
+\cite[Lemma 2.1 and Corollary 3.1]{S} with $d_i\le\sqrt{3L}$
+for its individual row errors. Then
+\[
+      |T(q)_{ij}|\le 16U\left((.938)^D+\eps\right)
+\]
+since $r^{.55}<.938$. There are at most $13m$ such terms.
+For the subtracted reference the sum of absolute values
+in this row is at most $110g^m$ by \cite[Lemma 3.1]{C}
+and reindexing the translates.
+
+For $|j-i|>6m$ only the part $Z D_{v_{\rm col}} Z$
+contributes to $T(v)$, where $v_{\rm col}$ is the column
+part of $v$. One of the two factors runs farther than $3m$.
+The absolute row tail of $Z$ there is at most $g^m$ using
+\[
+ |Z_{ij}|\le1.3(.65)^{|i-j|}
+                  +.1(|i-j|+15)g^{|i-j|/2}
+\]
+from \cite[proof of Lemma 3.1]{C}. Thus the contribution
+is at most $6\|v\|_1g^m<g^m$.
+
+It remains to sum over $D_j<.55D$. For the Laurent part $B$
+use $\sum_j|B_{ij}|(.8)^{-|i-j|}<13$. In $B D_{v_{\rm col}} B$
+the sum over these pairs costs at most
+$169(.8)^{.45D}\|v\|_1$ since $|i-j|>.45D$.
+For the remaining products with $Z-B$ on the left or right
+use $u_i(Z-B)\le.3g^D$ and
+$\sum_j |B_{ij}|g^{D_j}\le13g^D$. They cost at most
+$5g^D\|v\|_1$. The part $R(v)$ contributes only for
+$D\le2$, at most $4\|v\|_1$ there. Thus this last group
+costs at most $180(.905)^D\|v\|_1$ since $.8^{.45}<.905$.
+Altogether, using $g^m/U\le(g/r)^m<2\cdot10^{-19}(.98)^{m-1152}$,
+\begin{equation}\label{eq:t}
+  |t_i|\le U\left(220m((.938)^D+\eps)+6\cdot10^{10}(.905)^D\right).
+\end{equation}
+
+The singleton parts of $v$ vanish. Therefore by the row sum
+identity of \cite{S}
+\[
+           v_{2i}=(Q t)_i/(Z\one)_i,\qquad Q=Z^{-1}.
+\]
+Use $Z\one\ge.07\one$ and write $Q=C_0+(Q-C_0)$, where
+$C_0=B^{-1}$ and
+\[
+    u_i(Q-C_0)\le300g^D+2000m g^m,\qquad
+       |(C_0)_{ij}|\le 1.4\rho^{|i-j|}
+\]
+by \cite[Lemmas 2.1 and 2.2]{C}. Apply the first estimate
+to $\|t\|_\infty\le10^5 U$ from \eqref{eq:tv}.
+The row sum of $C_0$ in absolute values is below seven
+by diagonal dominance of $B$, and even with weight
+$(.905)^{-|i-j|}$ it is below $25$. Inserting \eqref{eq:t}
+gives
+\[
+  |v_{2i}|\le U\left(8\cdot10^4m(.938)^D
+                     +3\cdot10^4m\eps+3\cdot10^{13}(.905)^D\right).
+\]
+Finally
+\[
+   |v_{2i+1}|\le |T(v)_{i,i+1}|+
+                   \sum_j |Z_{ij}Z_{j,i+1}|\,|v_{2j}|.
+\]
+The first term is at most $30U((.938)^D+\eps)+110g^m$
+by the same entry estimate since $D_{i+1}\ge D-1$.
+Use $|Z_{j,i+1}|\le3$. For the first factor use $B$ with
+weighted row sum below $13$ and unweighted sum below three.
+Use $Z-B$ against $|v_{2j}|\le3\cdot10^8 U$.
+This proves \eqref{eq:local}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Apply Lemma~\ref{lem:local} first with $\eps=10^{-12}H$ by
+Lemma~\ref{lem:first}. After multiplication by
+$\rho^{m/2-D_i}$ the largest right side in \eqref{eq:local}
+occurs at $D_i=m/2$, allowing real $D_i$. There
+\[
+ 4\cdot10^6 m(.938)^{m/2}<4.5\cdot10^{-7},\quad
+ 2\cdot10^{15}(.905)^{m/2}<3\cdot10^{-10},\quad
+ 3\cdot10^5m\eps<.00035 .
+\]
+Check at $1152$ and use monotonicity. Hence
+$|v_s|\le.0005 U\rho^{D_i-m/2}$. Within two sites of the
+antipode, $D_i\ge m/2-1.5$ and $\beta q^\circ_s<4\delta$.
+We can now use \eqref{eq:rough} with
+$b=4\delta+.001 U$ and $y>.16$. Together with
+\eqref{eq:lower} and \eqref{eq:cost} this gives
+\[
+        .99 L\le .52\delta^2+25(4\delta+.001 U)^2 ,
+                   \qquad U<30\delta .
+\]
+This is the improvement needed for odd $m$, when winding
+increases the energy.
+
+Apply Lemma~\ref{lem:local} again with
+$\eps=10^{-16}(.98)^{m-1152}$, using
+$\sqrt{3\cdot10^8 U}\le\sqrt{9\cdot10^9 r^m}$.
+The last of the three displayed terms is now below
+$3.5\cdot10^{-8}$. We get $|v_s|<10^{-6}U\rho^{D_i-m/2}
+\le3\cdot10^{-5}\rho^{D_i}$. Since
+$q^\circ_s\ge.8\rho^{D_i}$, this and the bound on $\beta$
+give \eqref{eq:uniform}. The exponential version follows
+from the three terms themselves and
+$|\beta-1|\le3\cdot10^8 U/m_*$.
+
+By \cite[(5)]{C} the profile of $q^\circ$ at nonzero spine
+sites lies between $.973$ and $.986/(1-\delta^2)$ times
+$d_j(r^j+r^{2m-j})$. Thus $q$ satisfies
+\eqref{eq:profile}. The bound $|\beta-1|<10^{-20}$ and
+$p_*=.16395069\ldots$ from the mass test in \cite{C}
+give the leaf bounds of Lemma~\ref{lem:sharp}. The origin
+has mass greater than $.99$. Hence
+\[
+      .400\delta^2<W(q)<.423\delta^2,\qquad
+            \bar E(q)-\sigma m_*< .091\delta^2 .
+\]
+Combine the sign in \eqref{eq:wind} and the lower bounds in
+\eqref{eq:lower}, using $16.77<m_*<16.79$.
+\end{proof}
+\begin{thebibliography}{T}
+\bibitem{C} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/copies.pdf}{Summing single-leaf Grams in the Schur norm of a sparsely marked line}.
+\bibitem{S} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/source.pdf}{Recovering near-optimal masses from singleton rows in a signed incidence matrix}.
+\bibitem{W} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/winding.pdf}{Winding around a cycle with sparse leaves in the Schur multiplier norm}.
+\bibitem{M} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/monomer.pdf}{Alternating monomers, a moment problem, and the exact winding correction for Schur idempotents}.
+\bibitem{D} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/cycles.pdf}{Two leaves on a long cycle force a Schur norm above the first perfect point}.
+\end{thebibliography}
+\end{document}

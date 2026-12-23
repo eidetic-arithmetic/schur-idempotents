@@ -1,0 +1,315 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\meas}{\,d\nu}
+\title[Testing two rows]{Testing two rows at once in the variational problem\\
+for Schur end coefficients}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+On a bare path leaving an arbitrary finite tree, a two-row
+test of the polar factor controls changes of mass far from the
+tree. The loss in the estimate grows as the square root of
+the distance. The bound uses no conditioning constant for the
+tree and allows the adjacency to be singular. This gives a
+certificate for the gain on an increasing geometric path
+by making all initial prices slightly negative. One price
+pays for the remaining boundary term. A single certificate
+also works with any number of extra pendant rows passing
+a scalar test.
+\end{abstract}
+\maketitle
+
+\section{The two-row inequality}
+Let $A$ be symmetric adjacency on a finite tree and $P$ a
+strictly positive vector of masses. Write $D$ for diagonal
+multiplication. Form
+\[
+ H=D_{\sqrt P} A D_{\sqrt P},\quad B=|H|,\quad J=\sgn H,\quad
+ \Delta=\Tr(D_w B)-\Tr|D_{\sqrt w} H D_{\sqrt w}|
+\]
+for nonnegative $w$, the ratios of competitor masses to $P$.
+Use sign zero on the kernel and $\dagger$ for the Moore--Penrose
+inverse. Suppose the tree ends with a bare path
+$b,b+1,\ldots,N$, attached to the rest only at $b$, with $b,N$
+odd. Call odd sites rows, even sites columns.
+
+\begin{theorem}\label{th:pair}
+For $b<j\le N$ odd and $i=j\pm1$ on this path put
+\[
+ h=\sum_{u=b+1,b+3,\ldots,j-1}(-1)^{(j-1-u)/2}e_u/\sqrt{P_u},
+ \qquad \xi=(-1)^{(j-b)/2-1}.
+\]
+Then
+\begin{align*}
+ &|\sqrt{P_j}J_{ji}(w_j-w_i)+\xi\sqrt{P_b}J_{bi}(w_b-w_i)|\\
+ &\hspace{12mm}\le\sqrt{2\Delta}\left(
+ \sqrt{(P_jw_j+P_bw_b)(B^\dagger)_{ii}}+
+                         \sqrt{w_i h^\top B h}\right),\\
+ &(B^\dagger)_{ii}\le
+       \left(\sum_{\substack{u>i\\u\ {\rm odd}}}1/(P_i P_u)\right)^{1/2},
+ \qquad
+ h^\top B h\le \sum_{u\in\operatorname{supp} h}
+                   \sqrt{(P_{u-1}+P_{u+1})/P_u}.
+\end{align*}
+In particular $h^\top B h\le j-b$ for adjacent ratios in $[1/2,2]$.
+\end{theorem}
+\begin{proof}
+Use $V=D_{\sqrt w}B^{1/2}$, $Z=D_{\sqrt w}J B^{1/2}$. By the
+singular value decomposition applied to $VZ^\top$, there is an
+orthogonal $Q$ with $\|V-QZ\|_{\rm HS}^2=2\Delta$. As in
+\cite[Proposition 1.1]{S}, for any $f,g$,
+\[
+ |f^\top(V^\top V-Z^\top Z)g|\le
+ \sqrt{2\Delta}\left(\|Vf\|\,\|g\|+\|f\|\,\|Zg\|\right).
+\]
+The alternating preimage on rows $u=i+1,i+3,\ldots,N$ with
+entries $(-1)^{(u-i-1)/2}/\sqrt{P_iP_u}$ shows $e_i$ is in the
+range of $H$ and bounds $(B^\dagger)_{ii}\le\|H^\dagger e_i\|$
+as claimed. A row basis vector can fail the range condition.
+Instead use
+\[
+ z=Hh=\sqrt{P_j}e_j+\xi\sqrt{P_b}e_b,\qquad
+ f=(B^\dagger)^{1/2}z,\qquad g=(B^\dagger)^{1/2}Je_i.
+\]
+Then $Vf=D_{\sqrt w}z$, $Zg=D_{\sqrt w} e_i$,
+$Zf=D_{\sqrt w}Jz$ and $Vg=D_{\sqrt w}Je_i$. This gives the
+first bound since $\|f\|^2=h^\top B h$.
+
+For distinct sites at distance $2l$, $B_{uv}$ has sign
+$(-1)^{l+1}$. Indeed for $t>0$, elimination on a tree gives
+$(t+\mathrm i H)^{-1}_{uv}$ equal to $(-\mathrm i)^{2l}$ times
+a positive number, as in \cite[Lemma 2.1]{C}. Integrate
+$I-t\operatorname{Re}(t+\mathrm i H)^{-1}$ against
+$d\nu=2\,dt/\pi$ to obtain $B$. Thus every off-diagonal term
+of $h^\top B h$ is nonpositive. Bound $B_{uu}$ by $\|He_u\|$.
+\end{proof}
+
+\begin{lemma}\label{lem:edge}
+When $i,j$ and their immediate neighbors lie on the bare
+path beyond $b$ with adjacent ratios in $[1/2,2]$ there,
+\[
+          J_{ji}\ge 1/6,\qquad
+              |J_{bi}|\le (4/\pi)\sqrt{P_{b+1}/P_i}.
+\]
+The first bound also holds at the terminal edge.
+\end{lemma}
+\begin{proof}
+For the first bound \cite[Lemma 2.1]{S}, with endpoint masses
+$u,v$ and next masses $u',v'$ (zero beyond the terminal site),
+integrates the lower bound $uvt^2/(t^2+uu'+vv'+uv)^2$ for
+occupation of this edge against $d\nu$. The integral divided by
+$\sqrt{uv}$ is at least $1/6$. For the other bound use
+$D_{\sqrt P}(t+\mathrm i H)^{-1}D_{\sqrt P}$. Along the path
+from $i$ to $b$ the absolute entry is a product of positive
+factors, any consecutive pair of product at most one and each
+factor bounded by its site's mass divided by $t$, by
+\cite[Lemma 2.1]{C}. Pair all, or leave the last two free.
+Integrating $\min(1,P_bP_{b+1}/t^2)$ and dividing by
+$\sqrt{P_bP_i}$ suffices by the integral for $J$.
+\end{proof}
+
+\section{Explicit control from a single initial price}
+Use $r=0.88883153133\ldots$ from \cite{P}. Fix even $k\ge0$,
+$b=k+99$, $N>k+430$ odd. Put $Q_s=r^{k-s}$ and assume
+\begin{equation}\label{eq:assume}
+ P_b<2\cdot10^5,\quad
+ 1/2\le P_{s+1}/P_s\le2\quad(b\le s<N),\quad
+ 0.99<P_s/Q_s<1.01\quad(k+165\le s\le N).
+\end{equation}
+Only the bare path beyond $b$ and these bounds are needed.
+
+\begin{lemma}\label{lem:estimate}
+Suppose $w_N=1$. For $k+177\le s\le N$, set $z_s=8+\sqrt{s-b}$,
+$D_s=\max_{s\le t\le N}|w_t-1|$. Then
+\begin{equation}\label{eq:control}
+ D_s\le 600z_s\sqrt{\Delta/Q_s}
+       +2\cdot10^5z_s^2\Delta/Q_s+1000(P_b/Q_s)(1+w_b).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each edge with both endpoints $j,i\ge s$, $j$ odd, use
+$(B^\dagger)_{ii}\le4/P_i$ by the geometric sum in
+Theorem~\ref{th:pair}. With Lemma~\ref{lem:edge} this gives
+\begin{align*}
+ |w_j-w_i|
+ &\le9\sqrt{\Delta/P_j}
+     \left((3+\sqrt{j-b})\sqrt{1+D_s}+3\sqrt{P_b/P_j}\sqrt{w_b}\right)\\
+ &\quad +20(P_b/P_j)(1+D_s+w_b).
+\end{align*}
+Sum towards $N$, counting at most two edges per odd $j$. For
+odd $j\ge s$ we have
+\[
+ \sum_j 1/P_j\le 6/Q_s,\qquad
+ \sum_j(3+\sqrt{j-b})/\sqrt{P_j}\le 11 z_s/\sqrt{Q_s}.
+\]
+For the second bound use $j\le s+1+2l$ on the $l$th term
+starting at zero, and the geometric average of $\sqrt{1+2l}$
+with weights $(1-r)r^l$, bounded by $\sqrt{1+2r/(1-r)}<5$.
+Splitting $324\sqrt{\Delta P_b w_b}\le162(\Delta+P_b w_b)$ yields
+\[
+ D_s\le 300z_s\sqrt{\Delta/Q_s}\sqrt{1+D_s}
+         +200\Delta/Q_s+500(P_b/Q_s)(1+D_s+w_b).
+\]
+Here $500P_b/Q_s<0.1$. Use $\sqrt{1+D_s}\le1+\sqrt{D_s}$
+and absorb another $D_s/4$ by the arithmetic-geometric mean.
+This gives \eqref{eq:control}.
+\end{proof}
+
+\section{Bounding the end coefficient}
+Continue an arbitrary finite tree with the bare path from $b$
+to infinity. Use the functional of \cite[\S1]{E} with parity
+zero and the normalization
+\[
+ q_s=Q_s\begin{cases}
+     1&s\text{ even},\\
+      2r/(1+r^2)&s\text{ odd}.
+     \end{cases}
+\]
+Replace the decreasing end of the pure doubly infinite path
+through $D=k+430$ by this tree through $D$ with trial masses
+$P$. Require \eqref{eq:assume} on the ray, $|P_s-q_s|<2$ for
+$k+181\le s\le D$, and $P_s=q_s$ past $D$.
+Let $G(P)$ be the change of
+$\Phi(P)=\Tr|H|-\sigma\sum P_u$ in the limit of truncations
+at odd $N\to\infty$, where $\sigma$ is the Schur norm of the
+double ray with one extra leaf. Write $\Gamma$ for the supremum
+over masses and arbitrary finite replacement lengths. Thus
+$\Gamma=r^kG_0$ in the notation of \cite{E}. The estimates
+below do not require a prior bound on $\Gamma$.
+
+At frequency $t>0$ use the recursion of \cite[\S3]{S}. Each
+site sends $(t/P_u+Z)^{-1}$ with $Z$ the sum of incoming
+messages excluding the recipient. Use $Z_u$ for the sum
+of all incoming messages and set
+\[
+ \eps_u=\int\frac{Z_u}{t/P_u+Z_u}\meas-\sigma P_u
+             =\lim_{N\to\infty}(B_{uu}-\sigma P_u).
+\]
+The fraction is the probability of coverage in the weighted
+matching law with edge activities $P_uP_v/t^2$. The limiting
+incoming messages from the growing side are always taken
+from odd truncations.
+
+\begin{lemma}\label{lem:flux}
+Write $I$ for the entire replacement through $D$. At the edge
+$(D,D+1)$ write $\pi,\pi_0$ for the occupation probabilities
+after and before, and $U$ for the common message from $D+1$.
+Then
+\[
+ G(P)=\sum_{u\in I}\eps_u+\int \frac{-t U'(t)}{U(t)}
+                (\pi-\pi_0)\meas,\qquad
+                 \sum_{s>D}|\eps_s|\le50 .
+\]
+\end{lemma}
+\begin{proof}
+The flux identity and $\sum_{s>D}|\eps_s|\le\int|\pi-\pi_0|\meas$
+follow as in \cite[Lemma 3.1]{S}. Indeed, summing logarithmic
+mass derivatives gives $\Phi$ on finite paths with attachments.
+The pure limits of the derivatives vanish, and on the common
+side only $U$ in the joining term varies in a common scaling.
+Conditional on the cut edge, the common side has the same law
+for both choices. An incoming occupation difference $d$ at site
+$s$ gives coverage difference $(1-z_s)d$ and outgoing occupation
+difference $-z_sd$ where here $z_s$ is the probability of the
+outgoing edge conditional on absence of the incoming one.
+This gives the absolute sum bound by telescoping.
+
+On a common pure continuation, $z_s\le0.81$ for odd $s$.
+In fact for messages $R_u$ from the right we have
+$tR_{s+2}/q_{s+2}\ge1-r^2>0.19$ by the two-step recursion.
+Hence $R_{s+1}\le t/(0.19q_{s+2})$ and
+$z_s=q_s R_{s+1}/(t+q_sR_{s+1})\le0.81$. For other sites
+use one. First replace through $i=k+180$ leaving all later
+masses pure. The integral of the absolute occupation change
+at $(i,i+1)$ is at most $3Q_i$, bounding each occupation
+integral by the geometric mean of endpoint masses. Propagating
+to the cut costs a factor at most $0.81^{125}$. Next change
+one mass at a time at $i=k+181,\ldots,D$ in that order.
+The derivative of the occupation at $(i,i+1)$ in log mass
+is its covariance with coverage at $i$, bounded by coverage.
+The integrated coverage divided by mass is at most two along
+the change by the adjacent ratios and $B_{ii}\le\|He_i\|$.
+Each such change therefore costs at most
+$4(0.81)^{\lfloor(D-i)/2\rfloor}$ at the cut. In all the
+cost is bounded by $3r^{-180}(0.81)^{125}+8/0.19<50$.
+\end{proof}
+
+Use the head $I_0$ through $k+176$, including the whole finite
+tree. For $k+177\le s\le D$ take $\alpha_s\ge|\eps_s|$ and
+put $\alpha_{D+1}=50$. Form the three sums on this range
+including $D+1$, with $z_s=8+\sqrt{s-b}$,
+\[
+ A_0=\sum_s1000P_b\alpha_s/Q_s,\quad
+ A_1=\sum_s600z_s\alpha_s/\sqrt{Q_s},\quad
+ A_2=\sum_s 2\cdot10^5 z_s^2\alpha_s/Q_s .
+\]
+
+\begin{theorem}\label{th:gain}
+Assume $\eps_u<0$ throughout $I_0$, $A_0<-\eps_b$ and $A_2<1$.
+Then
+\begin{equation}\label{eq:gain}
+       0\le \Gamma-G(P)\le
+       -\sum_{u\in I_0}\eps_u+A_0+\frac{A_1^2}{4(1-A_2)} .
+\end{equation}
+The same bounds from this trial hold if we enlarge the tree
+by adding pendant rows at any collection of columns $i$ in
+the finite part before $b$ for which
+\begin{equation}\label{eq:optional}
+                  \int\frac{1}{t(t/P_i+Z_i)}\meas<\sigma .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Fix a competitor, possibly vanishing at some vertices, equal
+to $P$ past some finite index. Write its ratios as $w$. On a
+sufficiently long truncation we have exactly
+\[
+ \Phi(wP)-\Phi(P)=\sum_u(w_u-1)(B_{uu}-\sigma P_u)-\Delta .
+\]
+Only a fixed finite set occurs in the sum, so we can replace
+the prices by their limits with error $o(1)$ as $N\to\infty$.
+The head contributes at most $-\sum_{I_0}\eps_u+\eps_b w_b$.
+Apply Lemma~\ref{lem:estimate} to the remaining terms, using
+$D_{D+1}$ for the entire exterior by Lemma~\ref{lem:flux}.
+The excess over $-\sum_{I_0}\eps_u$ is at most
+\[
+ A_0+(\eps_b+A_0)w_b+A_1\sqrt{\Delta}-(1-A_2)\Delta+o(1).
+\]
+Maximizing and taking the limit proves \eqref{eq:gain}.
+
+For the extension give all additional rows mass $\eta>0$.
+Their logarithmic prices divided by $\eta$ tend to the
+left side of \eqref{eq:optional} minus $\sigma$, since the
+new denominator at the attachment column acquires the term
+$\eta/t$, as well as changes from the other added rows.
+For domination, the diagonal inverse at a column can only
+decrease when rows are added. Indeed on columns
+$D_{\sqrt P}(t+\mathrm iH)^{-1}D_{\sqrt P}$ uses the compression
+$t(t^2+H^2)^{-1}$ between the diagonal factors, and $H^2$
+there increases by positive semidefinite summands. Pass from
+finite truncations to the limiting messages pointwise.
+Thus \eqref{eq:optional} gives integrable domination even
+with all additions at once. All original prices on fixed
+sites and the trial gain converge to the old values by the
+message formulas, with coverage dominated by one and by
+$P_u\sum_{v\sim u}P_v/t^2$, and the cut terms dominated as
+in \cite[Lemma 3.1]{S}. Apply the first assertion with
+$\alpha_s$ increased by the absolute changes on the tested
+sites. Strict inequalities persist. Let $\eta\downarrow0$,
+giving the same bound for the enlarged supremum. The original
+trial with zero masses on the additions gives the lower bound.
+\end{proof}
+\begin{thebibliography}{T}
+\bibitem{S} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/scattering.pdf}{Computing the end coefficients for Schur idempotents by a finite system and an alternating sum}.
+\bibitem{C} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/cycles.pdf}{Two leaves on a long cycle force a Schur norm above the first perfect point}.
+\bibitem{E} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/end-law.pdf}{The leading effect of a fixed end on the norm of a Schur idempotent}.
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/precision.pdf}{High precision enclosures of the first perfect Schur norm and its geometric decay parameter}.
+\end{thebibliography}
+\end{document}

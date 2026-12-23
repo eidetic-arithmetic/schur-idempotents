@@ -1,0 +1,335 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diag}{\operatorname{diag}}
+\title[Prescribing all branch masses]{Prescribing every branch mass in the Schur norm problem\\
+and reading off all the prices}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+On a double ray with pendant vertices, prescribe the masses of
+all the branch points. Optimize everywhere else at a common
+price approaching the first perfect Schur norm from either side.
+We compute the change of value on joining two such problems,
+uniformly in their sizes, even with ratios between consecutive
+prescriptions growing exponentially in the spacing.
+For bounded ratios we also recover every supporting price from
+the two incident intervals, with error small on the scale of those
+intervals alone. There is no hypothesis that the norm on either
+side be below the price.
+\end{abstract}
+\maketitle
+
+\section{The value with fixed masses}
+For a finite nonempty ordered list of marks on the double ray
+attach a leaf at each mark. Use a word $w$ of positive integer
+spacings to denote this tree, including both infinite bare arms.
+The empty word gives the one-mark tree $Y$. Its Schur norm
+is $\sigma=1.27470512367\ldots$, and its maximizing probability
+is $p$ with mass $p_0$ at the mark \cite{P}. Write
+\[
+ M(y)=\sum y_v,\qquad E(y)=\Tr|D_y A D_y|,\qquad
+ D_y=\diag(\sqrt y)
+\]
+for nonnegative summable masses on the tree with symmetric
+adjacency $A$. The Schur multiplier norm of the biadjacency
+mask is the supremum of $E$ on probabilities. The energy
+is concave and homogeneous \cite[Section 2]{O}.
+
+At a price $t>4/\pi$ prescribe $p_0 x_i$ at each successive
+mark $i$ and put
+\[
+ P_t(w,x)=\inf\{tM(y)-E(y):y_i=p_0x_i\text{ at the marks}\},
+ \qquad B(t)=P_t(\varnothing,1).
+\]
+Here and below mark indices count marks, independently of
+spine distances. Take positive prescriptions unless otherwise
+indicated. Use $z=z(t)$ from \cite[Section 1]{J}, so
+$z(\sigma)=r=0.88883153133\ldots$, and use the interaction
+$\JJ_\eta$ of \cite[Section 4]{O}, in probability normalization.
+
+\begin{theorem}\label{th:join}
+Let $t\to\sigma$, with the minimum spacing tending to infinity.
+Fix $1<\alpha<1.049$. On each of two separate words $(u,x),(v,y)$
+assume
+\begin{equation}\label{eq:allow}
+      \alpha^{-2d_i}\le x_{i+1}/x_i\le\alpha^{2d_i}
+\end{equation}
+across each spacing $d_i$, and likewise for $y$.
+Join the last mark of $u$ to the first of $v$ at distance
+$d=k+l+1$, with $k,l\to\infty$. For their respective
+prescriptions $a,b$ put $A_1=z^k a$, $A_2=z^l b$. Then
+\begin{align}
+ P_t(u,x)+P_t(v,y)-P_t(udv,(x,y))
+   &=
+ \begin{cases}
+     \JJ_{k\bmod 2}(A_1,A_2)&d\text{ odd},\\
+     0&d\text{ even}
+ \end{cases}
+       +o(A_1+A_2). \label{eq:join}
+\end{align}
+The error is uniform, with no ratio condition across the join.
+\end{theorem}
+
+In particular one may choose the split separately at each cut
+of a long word. When both $A_i$ can be made comparable this
+estimates the change on the scale $z^{(d-1)/2}\sqrt{ab}$.
+The prices on the remaining marks do not have to be kept
+fixed during the change.
+
+\begin{cor}\label{cor:gradient}
+Suppose adjacent ratios are bounded above and away from zero
+by fixed constants. Put
+\[
+ C_d(x,y)=
+ \begin{cases}
+ z^n\JJ_{n\bmod2}(x,y)&d=2n+1,\\
+ 0&d\text{ even}.
+ \end{cases}
+\]
+Uniformly over the words and over \emph{all} subgradients $h$
+of $P_t(w,\cdot)$ at $x$, one has
+\begin{equation}\label{eq:gradient}
+ h_i=B(t)-\sum_{j\sim i}\partial_1 C_{d_{ij}}(x_i,x_j)
+           +o\Big(\sum_{j\sim i} z^{(d_{ij}-1)/2}\Big).
+\end{equation}
+Here $j\sim i$ denotes the immediately neighboring marks.
+The squared length bound at mark $i$ in an optimal factorization
+with these prices is $t-h_i/p_0$. Also $B(\sigma)=0$ and
+$B'(\sigma)=1$.
+\end{cor}
+
+\section{Supporting prices}
+\begin{lemma}\label{lem:price}
+The infimum defining $P_t$ is finite and attained, including
+for nonnegative prescriptions. The value is convex and
+homogeneous. At positive prescriptions let $h$ be any
+subgradient. Use prices $\lambda_i=t-h_i/p_0$ at the marks
+and $t$ elsewhere. Then for all summable $u\ge0$,
+\begin{equation}\label{eq:dual}
+ E(u)\le\sum_v\lambda_v u_v,
+\end{equation}
+with equality for each optimizer. Under \eqref{eq:allow},
+$\lambda_i=\sigma+o(1)$ uniformly as the spacings grow
+and $t\to\sigma$.
+\end{lemma}
+\begin{proof}
+Delete the marks. All remaining components are bare paths or
+singletons and have norm at most $4/\pi$. The trace cost of
+the deleted edges is bounded by a constant depending on the
+prescriptions times $\sqrt{M(u)}$. Thus trials of bounded
+cost have bounded mass. On each infinite arm cut at an edge
+between distances $N$ and $2N$ with endpoint mass sum $O(1/N)$.
+Removing its tail decreases the cost by at least
+$(t-4/\pi)$ times the removed mass minus $O(1/N)$.
+Minimizing sequences are tight. Continuity of $E$ in $\ell^1$
+by Hilbert--Schmidt Cauchy--Schwarz gives attainment and,
+with the same argument, continuity of $B$ at $\sigma$.
+There the unique optimizer on $Y$ is $p$. All optimizers for
+$B(t)$ converge in $\ell^1$ to $p$ as $t\to\sigma$ by the
+same tightness. Testing in both directions gives $B'(\sigma)=1$.
+
+Partial minimization of a convex homogeneous function gives
+convexity and homogeneity. A supporting plane at an interior
+point passes through zero, whence \eqref{eq:dual} with equality
+as claimed. Testing on a truncation of $p$ about one mark
+gives $\lambda_i\ge\sigma-o(1)$ uniformly.
+
+For the reverse bound take an optimizer $m$, put $f=\sqrt m$,
+and $V=A\circ\operatorname{sgn}(D_m A D_m)$, using zero on
+the kernel. On nonmarks $Vf=tf$. Indeed at a positive
+coordinate differentiate $f^\top V f\le E(m)$ with equality
+at this $m$, varying the amplitude in the priced optimization.
+At a zero coordinate the row of the sign vanishes.
+On a gap of length $d$ with endpoint amplitudes $F,G$,
+\begin{equation}\label{eq:bare}
+       f_j\le C(F\beta^{-j}+G\beta^{-(d-j)}),\qquad
+                         \beta=1.049
+\end{equation}
+at distance $j$ from the left. On a bare outer arm drop
+the second term. In fact the compression $V_I$ to the open gap
+has norm at most $4/\pi$ by the path bound. Solve on $I$
+with the two boundary terms separately. For the left term
+conjugate by $\diag(\beta^{\min(j,N)})$. After removal of
+edge signs, the symmetric part is bounded above by
+$(4/\pi)(\beta+\beta^{-1})/2<\sigma$, so the weighted solution
+is bounded in $\ell^2$ by $CF$. Let $N\to\infty$ and reflect
+for the right term. The leaf amplitude is at most $F/t$ at
+a mark of amplitude $F$ by the same equation.
+
+Normalize at an arbitrary mark to $F=1$. On each incident
+interval cut at distance $\lfloor\theta d\rfloor$ for
+$0<\theta<1-\log\alpha/\log\beta$, or at a diverging
+distance on a free arm. Equations \eqref{eq:allow} and
+\eqref{eq:bare} give bounded mass on the retained cell and
+$o(1)$ trace cost for the cuts. The price sum on the
+cell is at most its own energy plus $o(1)$ by equality
+in \eqref{eq:dual} and the upper bound there on the
+discarded portion. Its energy is at most $\sigma$ times its
+mass, proving $\lambda_i\le\sigma+o(1)$.
+\end{proof}
+
+\section{Joining the constrained problems}
+\begin{lemma}\label{lem:stable}
+On either separate word under \eqref{eq:allow}, normalize the
+optimizer $m$ by the mass $p_0$ at the exposed mark.
+On the free arm with that mark at index zero,
+\begin{gather}
+ m_j\asymp z^j,\qquad m_j/z^j=A_* d_j+o(1)
+               \quad(j\to\infty,\ t\to\sigma,\ \min d_i\to\infty),
+       \label{eq:tail}\\
+ \sum_{j\ge0}\left(\sqrt{u_j}-\sqrt{u_0m_j/p_0}\right)^2
+     \le C\left(\sum_v \lambda_v u_v-E(u)\right) .\label{eq:stable}
+\end{gather}
+Here $p_j\sim A_* r^j d_j$ on the spine of $Y$, with $d_j=1$
+for odd $j$ and $d_j=(r+r^{-1})/2$ for even $j$ in this
+profile notation. The mass of the exposed leaf is bounded
+below by a positive constant.
+\end{lemma}
+\begin{proof}
+We give the details concerning changed hypotheses in
+\cite[Lemmas 2.1 and 2.2]{J}. The positive prices of
+Lemma~\ref{lem:price} supply a factorization with these
+squared length bounds by dividing the mask entries by
+$\sqrt{\lambda_v\lambda_w}$ and applying trace duality and
+Schur factorization. Equality in \eqref{eq:dual} yields the
+absolute value Gram identity and commutation on positive
+pairs as there. All prices tend uniformly to $\sigma$.
+In particular the neighbor projection estimate there works
+with any fixed common upper bound $T\in(\sigma,\sqrt2)$ on
+the prices. This gives positivity on the spine.
+On the cell in the last paragraph of Lemma~\ref{lem:price}
+the mass is tight at the mark by \eqref{eq:bare}. Its cost
+at $\sigma$ tends to zero. Thus the optimizer converges
+locally to $p$ after the stated normalization, giving also
+the leaf bound.
+
+The ratio estimate of \cite[Lemma 2.1]{J} now applies
+verbatim from the paragraph beginning with the local
+convergence requirement. The history is held fixed and
+all sites being solved for have price $t$. The history
+message has logarithmic derivative of modulus at most one
+and is $O(u)$ at frequency $u$ by the leaf bound.
+The comparison solution produced there still gives equality
+in \eqref{eq:dual}, since only the free arm was changed.
+Consequently the same wedge uniqueness argument identifies
+the arm, and the alternating ratios have errors $O((37/40)^j)$.
+Summing the log errors after any large fixed site and using
+local convergence through that site gives \eqref{eq:tail}.
+For \eqref{eq:stable}, the commutation residual proof in
+\cite[Lemma 2.2]{J} uses just the price sum in the
+factorization error. The two rows in its recurrence have
+indices $j+1,j+2$ with $j\ge0$, both priced $t$.
+When cutting an arm edge, all exceptional prices remain
+on the side containing zero, where \eqref{eq:dual} holds.
+This gives \eqref{eq:stable} with the stated right hand side.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:join}]
+Normalize by homogeneity to $A_1+A_2=1$.
+Use the two price lists from Lemma~\ref{lem:price}
+on the joined tree, retaining price $t$ throughout the
+open joining interval. On the prescribed masses the
+difference of the three values in \eqref{eq:join} is
+exactly the supremum of
+\[
+                       E(u)-\sum_v\lambda_v u_v .
+\]
+Indeed each separate value is the sum of its supporting
+prices $h_i x_i$ in mark coordinates. On that piece the
+displayed functional before joining is at most zero,
+with equality at its scaled optimizer.
+
+Here are the details of applying the moving cuts of
+\cite[Sections 3--5]{L}. That proof needs the full separate
+inequalities even for masses violating prescriptions. They
+are \eqref{eq:dual}, with the arm estimates of
+Lemma~\ref{lem:stable}. Truncating both optimizers at the
+splitting edge gives bounded loss and respects all the
+prescriptions. On a cut minimizing the geometric mean
+of consecutive masses in the joining interval, the joined
+score is bounded by twice this geometric mean less the
+two separate deficits in \eqref{eq:dual}. Averaging the
+edge bounds over a fixed sufficiently wide window about
+the splitting edge absorbs half the sum of deficits by
+\eqref{eq:stable}, as in \cite[Lemma 3.1]{L}. Thus trials
+of bounded loss have bounded masses in each fixed window
+and bounded deficits on cutting at the splitting edge.
+
+For $A_1,A_2$ bounded away from zero, first mix with
+a small fixed proportion of the two truncations to
+ensure the exposed leaf lower bounds. The replacement in
+\cite[Lemma 4.1]{L} substitutes the scaled separate optimizer
+through a cut $R$ sites before the splitting edge, where
+$K\le R\le 2K$ for a large fixed $K$. This preserves
+\emph{every} prescribed mass. In the comparison with the
+original arm continuation the new score is zero on that
+piece and hence maximal by \eqref{eq:dual}. The change of
+continuation uses only the joining integral, unchanged
+by any prices on the retained part. Thus the same loss
+bound $C/\sqrt K+o_K(1)$ holds on each side. What remains
+is an arbitrary bounded string between the two cuts.
+Its gain, including deletion of both old tails, has exactly
+the limit in \cite[Section 5]{L} by \eqref{eq:tail} and
+the same contraction of the outgoing messages on the free
+arms. Conversely every such fixed insertion is allowed.
+Letting $K$ grow and then removing the mixing gives the
+universal supremum there, $\JJ_{k\bmod 2}$ for equal
+parities of $k,l$ and zero otherwise.
+
+If $A_2\to0$, shifting the splitting edge a fixed $K$
+sites toward the second mark gives a trial of loss at most
+$C(z^K+A_2z^{-K})$. For the upper bound mix in the bounded
+trial at $(1/2,1/2)$, scaling \emph{each entire list} in
+proportion to the change of its endpoint. All ratios on
+each side are preserved and the separate price lists are
+unchanged by homogeneity. Concavity and the interior result
+give the upper bound zero in the limit of vanishing mixing,
+since $\JJ$ is continuous and zero on the axes. Reflection
+handles the other axis.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:gradient}]
+Vary $x_i$ by a factor between $1/2$ and $2$.
+Separate the word just to either side of this one mark,
+omitting missing sides. Use \eqref{eq:join} at both cuts,
+with the two depths differing by at most one. Uniformly in
+the variation the value is a constant plus
+\[
+           B(t)x_i-\sum_{j\sim i} C_{d_{ij}}(x_i,x_j)
+                +o\Big(x_i\sum_{j\sim i}z^{(d_{ij}-1)/2}\Big).
+\]
+Use symmetry and homogeneity of $\JJ$ and its continuous
+differentiability at positive ratios \cite[Section 1]{A}.
+Bound the subgradient between the two secants at relative
+distance $\delta$ and then let $\delta\downarrow0$.
+Lemma~\ref{lem:price} gives the remaining assertions.
+\end{proof}
+
+\begin{cor}\label{cor:sum}
+Under the same bounded ratios, for any number of marks
+\[
+ P_t(w,x)=B(t)\sum_i x_i-\sum_i C_{d_i}(x_i,x_{i+1})
+           +o\Big(\sum_i z^{(d_i-1)/2}\sqrt{x_i x_{i+1}}\Big).
+\]
+\end{cor}
+\begin{proof}
+Sum the individual joining estimates along the word.
+Uniformity makes the relative error independent of length.
+\end{proof}
+\begin{thebibliography}{T}
+\bibitem{A} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/analytic.pdf}{Analyticity and strict curvature of the Schur interaction at all positive mass ratios}.
+\bibitem{J} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/joining.pdf}{A product test for joining two trees at a given Schur norm}.
+\bibitem{L} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/price-law.pdf}{Joining two trees at prescribed branch masses at a given Schur norm}.
+\bibitem{O} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/odd.pdf}{A nearest-neighbor formula for Schur norms at sparse odd spacings}.
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/ratios.pdf}{An exact decay equation for the optimizing weights at the first perfect Schur norm}.
+\end{thebibliography}
+\end{document}

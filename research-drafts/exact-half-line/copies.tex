@@ -1,0 +1,387 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\La}{\Lambda}
+\newcommand{\eps}{\varepsilon}
+\title[Summing single-leaf Grams]{Summing single-leaf Grams in the Schur norm\\
+of a sparsely marked line}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+We obtain a uniform exponential remainder for the Schur norm
+interaction of leaves on one side of a double ray. A sum of
+uncut translates of the change in the column Gram gives the
+upper bound. The sum of the single-center inverse corrections on each edge
+vanishes. The singleton masses control the
+remaining error for every trial, including periodic trials.
+We give numerical constants for application to the sign of
+the single-leaf cycle correction.
+\end{abstract}
+\maketitle
+
+\section{A uniform remainder}
+Write $P(2\La)$ for a double ray with leaves attached at sites
+$2k$, $k\in\La\subseteq\Z$. Use the sites $2i$ as columns
+indexed by $i$. The intervening rows can be signed as
+$h_i=e_i-e_{i+1}$ by alternating column signs and changing row
+signs, preserving Schur norm and weighted trace norm.
+Each leaf gives a singleton row. Use the notation of
+\cite[\S1]{S} for the energy $E(q)$, twice the trace norm of
+the mask weighted on both sides by square roots of vertex
+masses. Write $M(q)$ for total mass. The Schur multiplier norm
+$s$ on operators is the supremum of $E$ on probabilities.
+
+Let $Y=P(\{0\})$, $\sigma=s(Y)$, and normalize the optimizer
+$p$ on $Y$ to have branch mass one. Write $p_s$ for the mass
+at site distance $s$ on either arm, $p_*$ for the leaf mass,
+and
+\[
+  P_i=p_{2|i|},\quad m_*=M(p),\quad
+  r=0.8888315313311286\ldots,\quad \rho=r^2,\quad
+  A=\lim_{i\to\infty}P_i/\rho^i,\quad a=A/m_* .
+\]
+For probability masses the amplitude is $a$. Write
+$\A=\lim_{n\to\infty}(s(P(\{0,2n\}))-\sigma)/\rho^n$ and
+$U=\A/a\approx0.020225$ as in \cite{E,I}.
+Use $n$ for the minimum gap in $\La$, assuming at least two
+marks, and set
+\[
+            l_k=\sum_{\ell\in\La\setminus\{k\}}
+                              \rho^{|\ell-k|},\qquad g=0.856 .
+\]
+
+\begin{theorem}\label{th:result}
+Uniformly in the number and positions of the marks as
+$n\to\infty$,
+\begin{equation}\label{eq:norm}
+ \sigma+\A\sup_{k\in\La} l_k-O(0.765^n)
+     \le s(P(2\La))\le
+ \sigma+\A\sup_{k\in\La} l_k+O(n^2 g^{2n}).
+\end{equation}
+The sums may be restricted to the two nearest neighbors,
+one on each side where present. For every probability $q$
+put $\lambda_k=q_{k^*}/p_*$, using the mass of the leaf at
+$k$. Write $p^k$ for $p$ centered at $k$, extended by zero
+at other leaves. Then
+\begin{equation}\label{eq:loss}
+ E(q)\le \sigma+ A U\sum_k\lambda_k l_k
+    -c\left\|q-\sum_k\lambda_k p^k\right\|_1^2+O(n^2 g^{2n})
+\end{equation}
+for an absolute $c>0$. The same bound holds per period for
+periodic data, with energy averaged over the Fourier circle.
+\end{theorem}
+
+The first-order formula is \cite[Theorem 1.1]{E}. The new
+construction treats arbitrary probabilities by measuring
+their distance from a sum of translates determined by the
+leaves alone. In particular a maximizing probability has
+this distance $O(0.875^n)$, since
+$|1-m_*\sum_k\lambda_k|$ is at most the distance,
+$0.875^2>0.765$, and $l_k=O(\rho^n)$.
+
+\section{The input Gram and the sum}
+Use the signed version of the optimal column Gram $X$ of
+$Y$, its limiting Laurent matrix $B$, and
+\[
+ K=X-B,\qquad C_0=B^{-1},\qquad C=X^{-1},\qquad F=C-C_0 .
+\]
+To avoid confusion, for translates of $C$ we use $C^{(k)}$.
+For an operator $D$ put $u_i(D)=\sum_j |D_{ij}|$ and
+$\|D\|_\infty=\sup_i u_i(D)$. The formulas of \cite{L,E} give
+\begin{align}
+ &X_{ii}=B_{ii}=\sigma,\quad h_i^* C h_i=h_i^* C_0 h_i=\sigma,
+    \quad C_{00}=\sigma,\quad X D_P X=R(p),\label{eq:row}\\
+ &U=\sum_i \rho^i \langle K e_i,C K e_i\rangle .
+ \label{eq:U}
+\end{align}
+Here $R(q)=\sum_i q(h_i)h_i h_i^*+\sum_k q_{k^*}e_k e_k^*$
+is the row covariance in the original coordinates. For mass
+data we will use
+\begin{align}
+ &P_i\le \rho^{|i|},\quad P_i=A\rho^{|i|}(1+O(g^{|i|})),\quad
+     16.77<m_*<16.79,\quad .1639<p_*<.164,\nonumber\\
+ &.973<p_s/(r^s d_s)<.986\quad(s\ge1),\qquad
+ d_{2i}=1,\quad d_{2i+1}=\frac{2r}{1+\rho} .
+ \label{eq:mass}
+\end{align}
+
+\begin{lemma}\label{lem:input}
+We have \eqref{eq:mass} and
+\[
+ \|K\|_\infty<.07,\quad u_i(K)\le.1g^{|i|},\qquad
+ u_i(F)\le 100 g^{|i|}.
+\]
+Also $B\one=\sigma(1-\rho)/(1+\rho)\,\one$,
+$\|B\|_\infty<2.41$, $|B_{ij}|\le1.3(.65)^{|i-j|}$,
+and $|(C_0)_{ij}|\le1.4\rho^{|i-j|}$.
+\end{lemma}
+\begin{proof}
+Use \cite[Lemma 2.1]{I} with its reference through index
+1500 followed by the pure ratios. The log error on each
+mass is below $10^{-37}$, and its deviation in logarithm
+from the asymptotic formula at distance $s$ is $O(.925^s)$.
+For the finite comparisons in \eqref{eq:mass} use
+\texttt{sumgram.py}, adding the geometric series beyond
+the reference.
+
+For $K$ apply \cite[Lemma 3.1 and \S4]{I}. Use both
+reflection blocks through index $N=350$ with the absolute
+entry errors $10^{-30}$ there. For $i,j>0$, unfold the
+entries by taking their half sum and half difference.
+For $0=i<j$ divide the symmetric entry by $\sqrt2$ and
+use both signs of $j$. Signing does not affect the absolute
+sums. For $0\le i\le N$ add the tail
+\[
+  6 b_i(.65)^{N+1-i},\qquad
+  b_j=(10^5+100j)(.8)^j+10^{-4}(.925)^{2j}
+\]
+by the cited bound in the two blocks. These are the remaining
+checks in \texttt{sumgram.py}. For $i>N$ the sum in the
+unfolded row is bounded by $20 b_i$ since
+$b_{i-l}\le (.8)^{-l} b_i$ and the factors for index
+distance $l$ are $.65^l$. This gives both estimates by
+geometric decay from $N$ onwards.
+
+The displayed bounds on $B$ follow from the Laurent formula
+of \cite[Theorem 1.1]{L}, telescoping the coefficients for
+the row sum. The off-diagonal entries are negative.
+The inverse bound follows by summing the differences
+$(C_0)_{0j}-(C_0)_{0,j+1}$ for $j\ge0$ in
+\cite[Theorem 1.2]{L}. Their positive formula is a constant
+times $\rho^j/(1-\rho^{2j+1})$, so it suffices to bound the
+diagonal sum by $1.4$. Sum through $j=20$ and bound the rest
+by a geometric series with the denominator frozen there.
+By strict diagonal dominance $\|C\|_\infty\le 15$ since
+$\sigma(1-\rho)/(1+\rho)>.149$ and $\|K\|_\infty<.07$.
+Use $F=-C_0 K C$ and
+$\sum_j1.4(\rho/g)^{|j|}<40$ to finish.
+\end{proof}
+
+For $n\ge1152$ put
+\begin{equation}\label{eq:sum}
+ Z=B+\sum_{k\in\La}K_k,\qquad
+ Q=Z^{-1},\qquad Q_a=C_0+\sum_{k\in\La} F_k ,
+\end{equation}
+where the subscript $k$ denotes translation. Each sum
+converges absolutely on each row. This construction keeps
+the \emph{full} matrix of every translate.
+
+\begin{lemma}\label{lem:sum}
+With $d(i)=\operatorname{dist}(i,\La)$, these matrices satisfy
+\begin{align*}
+ &Z\ge .07 I,\quad Z_{ii}=\sigma,\quad Z\one\ge .07\one,
+          \qquad \|Z\|_\infty\le3,\quad \|Q\|_\infty\le15,\\
+ &u_i(Z-B)\le .3g^{d(i)},\qquad u_i(Q_a-C_0)\le300g^{d(i)},\\
+ &\|Q-Q_a\|_\infty\le 2000n g^n,\qquad X_k\le 2 Z\quad(k\in\La).
+\end{align*}
+Every row $h$ of the mask, including the singleton rows, has
+\begin{equation}\label{eq:price}
+          |d_Z(h)|=|\langle h,Qh\rangle-\sigma|
+                                \le 5000n g^n.
+\end{equation}
+\end{lemma}
+\begin{proof}
+On each side of $i$ the successive bounds are geometric
+with ratio at most $g^n$. Keeping a nearest center separately
+shows $\|\sum K_k\|_\infty<.071$ since all other centers are
+at least $n/2$ away. The estimate holds for any subfamily.
+Diagonal dominance with margin $>.078$ gives the first line
+and $\|Z-X_k\|_\infty<.071$ gives the order comparison.
+The second line follows from Lemma~\ref{lem:input}.
+
+In $ZQ_a-I$ only products $K_k F_\ell$ with $k\ne\ell$
+remain. Each has row sum bounded by
+\[
+   10\sum_j g^{|j-k|+|j-\ell|}
+            \le 10(D+7)g^D,\qquad D=|k-\ell|.
+\]
+Summing in $\ell$ costs at most $25n g^n$ by the spacing.
+For row $i$, use this for the at most three $k$ within
+distance $n$. For the remaining $k$, sum the $K_k$ row
+bounds at $i$ to get at most $.3g^n$ and use the uniform
+bound $300$ on the sum of the absolute $F_\ell$ row sums.
+Thus $\|ZQ_a-I\|_\infty\le 100n g^n$. Multiply by $Q$.
+For spine rows the $Q_a$ price is exactly $\sigma$ by
+\eqref{eq:row}. At a singleton the other centers alter it
+by at most $300g^n$. This proves \eqref{eq:price}.
+\end{proof}
+
+\section{The cost of a probability}
+For a nonnegative trial $q$ use the loss $L=N(q)-E(q)$
+and covariance error $T(q)$ of \cite{S} with this $Z$.
+The following statements apply both to summable trials and
+per period, using the sums of \cite[Corollary 3.1]{S}.
+Let $q_0=\sum_k\lambda_k p^k$, so $q_0$ has the prescribed
+singleton masses. In the periodic case the translates in
+$q_0$ run over the full lift. Sums of $\lambda_k$ alone
+are per period.
+
+\begin{lemma}\label{lem:control}
+For $M(q)\le18$,
+\begin{align}
+ \|T(q)-T(q_0)\|_\Sigma&\le 10^5(\sqrt L+g^n),\nonumber\\
+ \|q-q_0\|_1&\le3\cdot10^8(\sqrt L+g^n).
+ \label{eq:TV}
+\end{align}
+Also $\|T(p^k)\|_\Sigma\le100g^n$ on the whole lift.
+\end{lemma}
+\begin{proof}
+Subtract $X_k D_{P^k} X_k$ from $Z D_{P^k}Z$ using
+\eqref{eq:row}. The entrywise sum of the difference is at most
+\[
+ 6\sum_i P_{i-k} u_i(Z-X_k)
+ \le .6\sum_{\ell\ne k}g^{|\ell-k|}
+                        \sum_j(\rho/g)^{|j|}\le 100g^n .
+\]
+Thus $\|T(q_0)\|_\Sigma\le 100g^n\sum_k\lambda_k\le 11000g^n$,
+also per period by summing translates.
+
+Use \cite[Theorem 1.1]{S} with $b=3$, $c=15$, $\gamma=.07$,
+$l=300$ and $V=1201$. To check the row tail, by symmetry
+\[
+ |(K_k)_{ij}|\le .1g^{\max(|i-k|,|j-k|)},\qquad
+ \sum_k |(K_k)_{ij}|\le .1(|i-j|+15)g^{|i-j|/2}
+\]
+by summing even over all integer centers. With the bound for
+$B$ this gives absolute row tails beyond $300$ less than
+$10^{-6}$. In detail, at distance $s$ the geometric sum is
+bounded by $(s+1+2g/(1-g))g^{s/2}$. We have $N(q)\le36$
+by \eqref{eq:price}. Substitution gives \eqref{eq:TV}.
+\end{proof}
+
+\begin{lemma}\label{lem:D}
+Write $D_k=\sum_h p^k(h)d_Z(h)$ on the full lift. Then
+\begin{equation}\label{eq:D}
+   0\le D_k\le .09 \rho^n,\qquad
+                  D_k=A U l_k+O(n g^{2n}) .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take $k=0$. The square identity of \cite[Lemma 2.2]{E},
+obtained by expanding and using \eqref{eq:row}, is
+\[
+           D_0=\sum_i P_i\left\|\sum_{\ell\ne0}
+                                 Q^{1/2} K_\ell e_i\right\|^2 .
+\]
+For a single $\ell>0$, $Q\le2 C^{(\ell)}$,
+$P_i\le \rho^i$ and \eqref{eq:U} bound the squared norm
+summed with weights $P_i$ by $2U\rho^\ell$. Similarly on the
+left. Thus all centers beyond the first on each side cost
+at most $2\sqrt{2U}\,\rho^n/(1-r^n)$ in the weighted norm
+before squaring. For the first pair on opposite sides, the
+cross term including the factor two is bounded by
+\[
+      2\|Q\|_\infty\sum_i P_i(.1)^2 g^{2n}<6g^{2n}
+\]
+since the distances add to at least $2n$. This proves
+$D_0\le .09\rho^n$ using $U<.020226$.
+All omitted terms including their cross terms are
+$O(g^{2n})$ since $\rho^{3/2}<g^2$.
+
+For the sharp estimate take the first $\ell>0$. In its
+quadratic form replace $Q$ by $C^{(\ell)}$. We have
+\[
+ \|(Q-C^{(\ell)})K_\ell\|_\infty=O(n g^n)
+\]
+by Lemma~\ref{lem:sum} and the same two-center product
+estimate there, summing $F_j K_\ell$ for $j\ne\ell$.
+Thus the cost of the change is
+$O(n g^n\sum_i P_i g^{|i-\ell|})=O(n g^{2n})$.
+Replacing $P_i$ by $A\rho^i$ now gives exactly $A U\rho^\ell$.
+The error is bounded by a constant times
+\[
+ \sum_{i<0}\rho^i g^{2|i-\ell|}
+        +\sum_{i\ge0} (\rho g)^i g^{2|i-\ell|}
+                                      = O(g^{2\ell})
+\]
+since $g^2<\rho<g$. Reflect for the other side and put back
+the farther terms of $l_0$, of order $O(\rho^{2n})$.
+\end{proof}
+
+\begin{proof}[Proof of the upper bounds in Theorem~\ref{th:result}]
+For $M(q)=1$ we have
+\[
+ E(q)=\sigma+\sum_k\lambda_k D_k-L
+                           +\sum_h(q-q_0)(h)d_Z(h).
+\]
+In the periodic case use the sum on the lift in each $D_k$
+by reindexing. The last term is bounded above by
+$O(n g^n)(\sqrt L+g^n)$ by \eqref{eq:price} and \eqref{eq:TV}.
+Absorb half the loss by completing the square. Keeping the
+other half for \eqref{eq:TV} and applying \eqref{eq:D}
+gives \eqref{eq:loss}. Now
+$m_*\sum_k\lambda_k\le1+\|q-q_0\|_1$.
+Use the negative quadratic to absorb the resulting
+$O(\rho^n)\|q-q_0\|_1$ term up to $O(\rho^{2n})$.
+\end{proof}
+
+\section{A growing window for the lower bound}
+\begin{proof}[Proof of the lower bound in Theorem~\ref{th:result}]
+Write $s$ for the norm and $V$ for any optimal column Gram.
+At every mark $\ell$ we have
+\[
+ |V_{ij}-(X_\ell)_{ij}|\le C_1 r^{n-|i-\ell|},
+\]
+by the upper bound and \cite[Lemma 2.1]{E}. The same lemma,
+with our normalization, gives at a mark taken to be zero
+\begin{equation}\label{eq:lower}
+ m_*(s-\sigma)\ge\sum_i P_i
+         \left(2\langle b_i,(V-X)e_i\rangle-\langle b_i,V b_i\rangle\right)
+\end{equation}
+for any finite collection of real $\ell^1$ tests $b_i$.
+Indeed finite truncations suffice since all entries are
+bounded. These tests can be chosen independently.
+
+For each first neighbor $\ell$ to the left or right use the
+window $i=\ell+j$, $|j|\le .43 n$. The windows are disjoint.
+There take
+$b_i=C^{(\ell)}K_\ell e_i$. Then
+$\|b_i\|_1=O(g^{|j|})$. Also
+$|b_i(\ell+t)|=O(g^{|t|})$ since $C K=-F B$.
+Consequently
+\[
+             \sum_t r^{-|t|}|b_i(\ell+t)|
+                     =O((g/r)^{|j|})
+\]
+by splitting at $|t|=|j|$. Replacing $V$ by $X_\ell$ and $X$
+by $B$ in the parentheses of \eqref{eq:lower} therefore
+costs at most
+\[
+            O\left(r^{n-|j|} g^{|j|}+g^{n-|j|}g^{|j|}\right).
+\]
+For the linear term use the entry bound with index $i$,
+and for the quadratic term use it with index $\ell+t$ and
+the weighted sum. The new parentheses equal
+$\langle K e_j,C K e_j\rangle$.
+
+Since $P_i\le\rho^{n-|j|}$, summing these errors costs
+$O(0.765^n)$. For the first summand the largest base is
+$r^{3(1-.43)}g^{.43}<.7647$ and for the second it is
+$\rho^{1-.43}g<.75$. Extending the main sum in $j$ to
+the entire line costs
+\[
+ O\left(\rho^n(g^2/\rho)^{.43n}\right)=O(.765^n),
+ \qquad \rho(g^2/\rho)^{.43}<.7649 .
+\]
+Here use $P_{\ell+j}\le\rho^{|\ell|-|j|}$ and the squared
+column bound on $K$. As in Lemma~\ref{lem:D}, the resulting
+sum is $A U\rho^{|\ell|}+O(g^{2n})$. This proves the lower
+bound at each mark. Take the supremum and use
+$A U=m_*\A$. The sum of the contributions beyond the nearest
+on each side is $O(\rho^{2n})$ throughout.
+\end{proof}
+\begin{thebibliography}{T}
+\bibitem{S} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/source.pdf}{Recovering near-optimal masses from singleton rows in a signed incidence matrix}.
+\bibitem{I} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/interaction.pdf}{Computing the even interaction constant for Schur idempotents}.
+\bibitem{E} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/even.pdf}{The leading interaction of sparse leaves at the first perfect Schur norm}.
+\bibitem{L} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/localization.pdf}{Localization of an optimal Gram at the first perfect Schur norm}.
+\end{thebibliography}
+\end{document}

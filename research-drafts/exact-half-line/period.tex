@@ -1,0 +1,354 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\meas}{\,d\nu}
+\title[Bounding a full period]{Bounding a full period of the Schur interaction\\
+by interpolating trial masses}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+For the interaction across an odd gap we bound the
+departure from a constant multiple of the geometric mean
+at every mass ratio. We interpolate additive displacements
+from two geometric profiles. For the trial gain and each
+log mass residual this permits analytic continuation to
+a disk much larger than a real period. Explicit bounds
+grow at most linearly with the number of sites, while the
+masses themselves grow exponentially. The method requires
+no analytic continuation of the optimizer.
+\end{abstract}
+\maketitle
+
+\section{The bound}
+Let $\JJ_\eta$ be the interaction of two sparse leaves at
+gap $2n+1$ and parity $\eta=n\bmod2$ in \cite{O}. Use
+the one-leaf mass decay $r=0.88883153133\ldots$ and amplitude
+$A_*$ there. Put
+\[
+    g(x)=\JJ_0(r^{-x},r^x)/A_*,\qquad
+        c=0.15925162858549104014838648258 .
+\]
+This real function is even of period two. Translation
+by one gives the corresponding function for parity one.
+The two values at zero and one differ by about
+$3\cdot10^{-36}$ by \cite{H}.
+
+\begin{theorem}\label{th:main}
+For all real $x$, $|g(x)-c|<4\cdot10^{-20}$.
+In particular, for $F=\JJ_\eta/\JJ_\eta(1,1)$ on either
+parity and $P(s)=\max_{v\ge0}(F(v,1)-sv)$, one has
+\[
+    \left|\frac{F(u,v)}{\sqrt{uv}}-1\right|<10^{-18},
+                 \qquad |4sP(s)-1|<3\cdot10^{-18}
+                         \qquad (s,u,v>0).
+\]
+\end{theorem}
+The consequences follow by homogeneity and maximizing
+the two geometric mean bounds. We give the interpolation
+estimates also for longer trials to allow finer tests.
+
+\section{A family of paths}
+Use the variational formula and conventions of
+\cite[Section 1]{R}. Work in units of $A_*$. Allow the
+decay parameter $b$ to be either $r$ or its $124$-place
+decimal center $\bar r$ of \cite[Theorem 1.1]{P}.
+The price to subtract per unit mass is
+\[
+       T(b)=\frac{\sqrt{2(1+b^2)}}{1-b^2}
+          \left(\sum_{k\ge0}
+               \frac{b^{2k}(1+b^{4k+2})}{(1-b^{4k+2})^2}\right)^{-1/2}.
+\]
+In particular $T(r)=\sigma$. The pure geometric path is
+stationary at this price for either parameter
+\cite[Theorem 1.1]{G}.
+
+Index both halves outwards with $j=1$ beside the joining
+edge. On the left let the pure mass be
+\[
+        p_j=b^{1-j-x}d_{1-j},\qquad
+                 d_{2l}=(b+1/b)/2,\quad d_{2l+1}=1,
+\]
+and use $-x$ on the right. These masses are defined
+also on $j\le0$ for the two separate paths. Truncate at
+a common even outer index and pass to infinity. On the
+joined path replace $p_j$ by $p_j+u_j(x)$ through
+$1\le j\le D$ on the left, using $u_j(-x)$ on the right.
+Here $D=720$ or $1600$, and the polynomials $u_j(x)=\sum_k
+c_{jk} x^k$ have real coefficients satisfying
+\begin{equation}\label{eq:coeff}
+      3.1\le c_{j0}\le4.2,\qquad
+      \sum_{k\ge1}|c_{jk}|\le0.2,\qquad
+      \sum_{k\ge1}7^k|c_{jk}|\le2 .
+\end{equation}
+Thus for real $|x|\le1$ each trial satisfies all the
+mass conditions of \cite[Theorem 1.1]{R}. Indeed the
+amplitudes are in $[0.88,1.14]$, displacements are
+between $2.9$ and $4.4$, and consecutive masses have
+ratio between $1/2$ and $2$. This follows separately
+for the pure masses and the displacements except at
+the cuts after $D$, where the pure masses exceed $10^{30}$.
+
+Write $V_b(x)$ for the gain, the joined value of trace
+energy minus price times mass, less the sum for the two
+separate pure paths. Use $\eps_{b,s}(x)$ for the derivative
+in the log mass of an internal site $s$ on the joined
+path, of depth $m(s)=j-1<D$. By \cite{R}, with
+$L_i(b)=120\sqrt{256+6i}\,b^{i/2}$ and
+\[
+   I_b=\sum_{m(s)<D}L_{m(s)}(b)|\eps_{b,s}|,\qquad
+                    B=I_r+(24D+20)L_D(r),
+\]
+we have
+\begin{equation}\label{eq:res}
+                 V_r\le g\le V_r+2B^2\qquad(B\le1/16000).
+\end{equation}
+
+\subsection{Analytic bounds for unoptimized trials}
+At frequency $t>0$ the message sent from a site of mass
+$p$ is $M=(t/p+M')^{-1}$ where $M'$ comes from the
+opposite neighbor, zero at a free endpoint. For the incoming
+sum $Z$ at a site, its coverage is $H_s=Z/(t/p+Z)$.
+Use $d\nu=2\,dt/\pi$. The residual is
+$\int H_s\meas-T(b)p$, with $p$ the actual mass.
+The energy change when joining two parts with messages
+$M,N$ is $\int\log(1+MN)\meas$ \cite[Section 2]{O}.
+
+\begin{lemma}\label{lem:complex}
+The functions $V_b(x)$ and $\eps_{b,s}(x)$ are holomorphic
+on $|x|\le7$, with modulus below $10^{12}$.
+\end{lemma}
+\begin{proof}
+Work first on finite paths. For $|x|\le7$ each pure mass
+with $w_j=b^{1-j}$ has modulus between $0.4w_j$ and
+$3w_j$, and argument of modulus below $0.83$. Add the
+corrections one site at a time by line segments.
+The corrections have real part at least $1.1$ and modulus
+at most $6.2$ before multiplication by the interpolation
+fraction. Even if a single mass is then multiplied by
+$1+z$, $|z|\le1/50$, every resulting mass satisfies
+\[
+        \Re p\ge |p|/8,\qquad
+               0.2 w_j\le |p|\le10 w_j .
+\]
+Indeed before the last multiplication all summands have
+real part at least $0.17$ times their modulus, and the
+pure summand itself has real part above $0.25w_j$.
+The corrections occur only for $j\ge1$.
+
+Messages remain in the same sector and have modulus at
+most $8|p|/t$ by recursion. Thus
+\[
+ |H_s|\le8\min(1,2000 w_j^2/t^2),\qquad
+                    \int |H_s|\meas\le 10^3 w_j .
+\]
+For a join at the central edge or either deleted edge
+between $j=0$ and $j=1$, integration of $(1+vMN)^{-1}MN$
+for $0\le v\le1$ gives
+\[
+       |\log(1+MN)|\le8\log(1+6400/t^2),\qquad
+       \int |\log(1+MN)|\meas\le 2000 .
+\]
+Here $|1+vMN|\ge(1+v|MN|)/8$ by the sector bounds.
+These are analytic continuations of the real energy
+and derivative formulas, by finite matching determinants
+or the recursion with continuation from real masses.
+In particular a log mass derivative at any one site
+costs at most a factor $50$ in these integrated bounds
+by Cauchy's estimate.
+
+Start with the two pure paths and remove the two inner
+tails $j\le0$. Each tail has $\sum w_j<10$, so the
+change in the score other than at the cut is bounded
+by $2\cdot10^4$ per tail, using the sum of coverages for
+the energy. Next join at the central edge. Each of the
+three edge operations changes an internal log mass derivative
+by at most $10^5$. In making one additive correction at
+site $i$ the energy derivative with respect to its mass
+is bounded by $10^3 w_{j(i)}/|p_i|\le5000$.
+The change per unit of this correction in any integrated
+coverage is bounded by $250000$. Indeed use symmetry of
+second log derivatives,
+\[
+       \partial_{p_i} H_s
+            =p_i^{-1}\partial_{\log p_s} H_i ,
+\]
+then the one-site Cauchy estimate. The linear price term
+is smaller, with $T(b)<2$. There are at most $3200$
+corrections of size at most $6.2$. This proves the stated
+bounds for the gain and the change of any residual from
+its pure value.
+
+Pass to the limit of the truncations by normal families.
+For real $x$ the pure residuals tend to zero by \cite{G},
+and convergence of the gains and residuals is the
+matching formula of \cite[Section 2]{R}, with the same
+proof for $b=\bar r$ at price $T(\bar r)$. Thus the bounds
+pass to the indicated functions. The sector estimates have
+strict room on the compact disk, so one can use a slightly
+larger disk for the continuation argument.
+\end{proof}
+
+\subsection{Changing the decay parameter}
+\begin{lemma}\label{lem:parameter}
+On the real interval $|x|\le1$,
+\[
+   |V_r-V_{\bar r}|<10^{-95},\qquad
+          I_r\le (1+10^{-110}) I_{\bar r}+10^{-55}.
+\]
+The same relative factor suffices to bound $L_D(r)$
+by $L_D(\bar r)$ times that factor.
+\end{lemma}
+\begin{proof}
+By \cite{P}, $|r-\bar r|<10^{-121}$. Vary $b$ between
+these endpoints. Use primes for derivatives in $\log b$.
+One has $T(b)<2$ and $|T'(b)|<10^5$ by the formula above
+and geometric summation. For example the logarithmic
+derivative of each positive summand has modulus at most
+$100(k+1)$, and the sum of $(k+1)$ times the summands is
+less than $2/(1-b^2)^4$.
+
+For a pure incoming message on the growing end, at an
+even index $j$ set $Y_j=tM_j/p_j$. By \cite[Section 2]{R},
+\[
+  Y_j=1-\frac1{1+X_j+Y_{j+2}/b^2},
+                    \qquad X_j=\frac{t^2}{p_jp_{j+1}} .
+\]
+Start with one on an even truncation. Then $1-b^2\le
+Y_j\le1$, and by $|X_j'|\le(2j+6)X_j$,
+\[
+              |Y_j'|\le2j+10+0.8|Y_{j+2}'|
+                         \le10j+100
+\]
+where the last bound follows by iteration. Thus at
+$j=D+2$ the log message is $10^6$-Lipschitz in $\log b$,
+uniformly in frequency. Each subsequent ordinary recursion
+preserves this bound because the log derivative is a
+signed convex combination of the input log derivatives.
+All masses in the internal path, even with the corrections
+partially applied, have log derivatives bounded by
+$D+3$. The bounds survive the limit at the growing end.
+Every internal $H_s$ thus has log change at most
+$2\cdot10^6|\log(r/\bar r)|$. Its integral is at most
+twice the mass by the adjacent ratio bounds and
+Cauchy--Schwarz for the diagonal of the absolute value.
+It follows that at depth $m$ the change of residual is at
+most $10^{-107}\bar r^{-m}$. Since
+$\bar r^{-800}<10^{42}$ and $L_m(b)\le12000 b^{m/2}$
+through $1600$, summation gives the assertion on $I$,
+including the immediate comparison of the weights.
+
+For the gain, first consider the pure halves joined without
+corrections. In computing this gain truncate the two deleted
+tails to their first $4000$ sites at total error below
+$10^{-190}$ by geometric decay and the cost of a cut.
+The log derivatives of masses there are below $4010$.
+Their two energies are stable to $10^{-110}$ by summing
+coverages, as above. The three joining integrals change
+by less than $10^{-110}$ each, since both input log
+messages have the Lipschitz bound just proved and the
+derivative in either log message is the edge occupation,
+whose integral is bounded by the geometric mean of its
+endpoint masses. The price term on these tails satisfies
+the same estimate. Finally integrate along the additive
+corrections, unchanged as functions of $b$. At each site
+the marginal price $(\int H_s\meas)/p_s$ changes by less
+than $10^{-110}$ uniformly throughout this interpolation,
+again by the log bounds. This proves the assertion without
+multiplying the parameter uncertainty by the largest mass.
+\end{proof}
+
+\section{Interpolation on a large disk}
+Take even $N$ and $x_k=\cos((2k+1)\pi/(2N))$ for
+$0\le k<N$. We use a comparison $p(x)$ even and analytic
+of modulus at most $10^{12}$ on $|x|\le7$. Suppose at
+$0\le k<N/2$ we have verified
+\[
+         |V_{\bar r}(x_k)-p(x_k)|\le v,\qquad
+                          I_{\bar r}(x_k)\le w.
+\]
+The remaining nodes follow by reflection, interchanging
+the two halves. Put $e_N=4\cdot10^{13}/13^N$. Then
+uniformly on $[-1,1]$,
+\begin{equation}\label{eq:interp}
+ \begin{aligned}
+   |V_{\bar r}-p|&\le\sqrt{2N}\,v+e_N,\\
+         I_{\bar r}&\le\sqrt{2N}\,w+80000 e_N .
+ \end{aligned}
+\end{equation}
+Indeed the node polynomial up to scaling is the Chebyshev
+polynomial $T_N$. It has modulus at most one on the
+interval and at least $13^N/3$ on the circle $|z|=7$.
+Use $2T_N(z)=u^N+u^{-N}$, $u+1/u=2z$ with
+$|u|\ge7+\sqrt{48}$. The contour interpolation error,
+integrating $T_N(x)/(T_N(z)(z-x))$ times the function
+against $dz/(2\pi\mathrm i)$, is thus at most $e_N$ by
+Lemma~\ref{lem:complex} for each residual or for $V_{\bar r}-p$.
+The sum of the absolute interpolation weights at any real
+point is bounded by $\sqrt{2N}$. Indeed
+\[
+      \ell_k(x)=\frac1N\left(1+2\sum_{j=1}^{N-1}
+                            T_j(x) T_j(x_k)\right)
+\]
+have sum of squares at most two by discrete cosine
+orthogonality. Sum the individual residual estimates with
+their weights, whose sum is below $80000$ by direct
+summation. This proves \eqref{eq:interp}.
+
+\section{Finite certificate}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Use $D=720$, $N=32$, $p=c$, $v=10^{-22}$ and $w=10^{-12}$.
+Run \texttt{python3 period.py} with python-flint. It reads
+\texttt{precision.json} and uses the same integration code
+as \texttt{oscillation.py}. In \texttt{period.json.xz}
+the $720$ rows of $17$ integers give coefficients in
+increasing degree after division by $10^{34}$. Their only
+required properties are \eqref{eq:coeff} and the displayed
+node tests. In computing $T(\bar r)$ sum $1888$ terms and
+bound the tail by the first omitted term divided by
+$1-\bar r^2$, checked below $10^{-186}$.
+
+For clarity, at each node the value test uses
+\cite[Lemma 2.1]{R}, with $b=\bar r$ and price $T(\bar r)$.
+It sums the internal residuals and two boundary integrals,
+each the change of occupation at the cut multiplied inside
+the integral by the negative log frequency derivative of the
+exterior log message. The stationary geometric price is
+the only assumption on the pure profiles in this identity.
+Use the quadrature bound of \cite[Lemma 2.1]{H} and the
+message enclosures of its Section 3. Here are all parameters
+in its notation, with the error columns giving the added
+radii per message coordinate at $J=D+2$ and per integral.
+\[
+\begin{array}{rrrrrrrrr}
+ \toprule
+ D&\beta&k_-&k_+&m&l&\text{bits}&\text{message}&\text{integral}\\
+ \midrule
+ 720&20/19&-1260&4680&880&650&384&10^{-83}&10^{-27}\\
+ \bottomrule
+\end{array}
+\]
+The script tests the error inequalities in ball arithmetic
+as well as $v,w$ at the nodes.
+
+In \eqref{eq:interp} use $e_N<10^{-22}$. With
+Lemma~\ref{lem:parameter} this gives
+$|V_r-c|<10^{-21}$ and $B<7\cdot10^{-11}$ throughout
+$[-1,1]$. Apply \eqref{eq:res} and periodicity.
+\end{proof}
+\begin{thebibliography}{T}
+\bibitem{O} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/odd.pdf}{A nearest-neighbor formula for Schur norms at sparse odd spacings}.
+\bibitem{H} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/oscillation.pdf}{An oscillation of order $10^{-35}$ in the approach to the first perfect Schur norm}.
+\bibitem{R} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/residual.pdf}{A quadratic error bound for the Schur interaction across a long odd gap}.
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/precision.pdf}{High precision enclosures of the first perfect Schur norm and its geometric decay parameter}.
+\bibitem{G} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/geometric.pdf}{The polar factor of a geometric path and a decay equation for Schur multipliers}.
+\end{thebibliography}
+\end{document}

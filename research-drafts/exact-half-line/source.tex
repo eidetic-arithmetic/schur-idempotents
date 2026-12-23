@@ -1,0 +1,219 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\title[Recovering masses from singleton rows]{Recovering near-optimal masses from singleton rows\\
+in a signed incidence matrix}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+For a Schur factorization on a graph, give each edge a
+difference row and allow singleton rows. At equality in the
+trace bound, summing the covariance equations eliminates every
+edge. Under an invertibility and row sum condition the singleton
+masses then determine all the other masses. For a localized
+column Gram we prove a quantitative statement with constants
+independent of the size of the graph. The estimate holds on
+an infinite periodic cover with the loss averaged over the
+Fourier parameter.
+\end{abstract}
+\maketitle
+
+\section{The recovery theorem}
+On a simple graph of bounded degree take the vertices as
+columns and the edges as rows $h_e=e_i-e_j$ with either
+orientation. Allow a row $h_i=e_i$ at each vertex of a subset.
+On a bipartite underlying graph this is the ordinary zero--one
+incidence mask with singletons, after signing rows and columns.
+Write $H$ for the matrix with the $h$ as its \emph{columns},
+so $H$ is the transpose of the mask. Use masses $q=(x,y,z)$
+at vertices, edges and singletons respectively, extending $z$
+by zero. Define
+\[
+ R(q)=H D_{(y,z)} H^*=\sum_e y_e h_e h_e^*+D_z,\qquad
+ E(q)=2\|D_{\sqrt x} H D_{\sqrt{(y,z)}}\|_1,
+\]
+where $D$ is diagonal multiplication and the norm here is
+trace norm. We assume the masses nonnegative and summable.
+Section~\ref{sec:period} gives a per-period version.
+
+Take a bounded positive invertible column Gram $Z$, real and
+symmetric, and write $C=Z^{-1}$. The Schur factorization
+using $Z^{1/2}e_i$ and $Z^{-1/2}h$ gives the bound
+\[
+ E(q)\le N(q)=\Tr Z D_x+\Tr C R(q).
+\]
+Use the loss and covariance error
+\[
+ L=N(q)-E(q),\qquad T(q)=Z D_x Z-R(q).
+\]
+Assume the uniform bounds
+\begin{equation}\label{eq:constants}
+ \|Z\|_\infty\le b,\quad \|C\|_\infty\le c,\quad
+                       \inf_i |(Z\one)_i|\ge\gamma>0 ,
+\end{equation}
+in maximum absolute row sum, or supremum on an infinite
+graph. Use $\|T\|_\Sigma=\sum_{ij}|T_{ij}|$ for the entrywise
+sum, and $a=c/\gamma$.
+
+\begin{theorem}\label{th:main}
+If $L=0$, then $T(q)=0$ and
+\begin{equation}\label{eq:inv}
+ x_i=\frac{(Cz)_i}{(Z\one)_i},\qquad
+                 y_{\{i,j\}}=-(Z D_x Z)_{ij}.
+\end{equation}
+More generally, choose $l\ge1$ such that
+\[
+       \sup_i\sum_{\operatorname{dist}(i,j)>l}|Z_{ij}|
+                           \le\frac1{4ab}.
+\]
+For $V$ an upper bound on sizes of balls of radius $2l$,
+and any summable reference $q_0=(x^0,y^0,z)$ with the
+\emph{same} singleton masses, put
+\[
+             D_0=V b\sqrt{2N(q)L}+\|T(q_0)\|_\Sigma .
+\]
+Then
+\begin{align*}
+ \|T(q)-T(q_0)\|_\Sigma&\le2D_0,\\
+ \|x-x^0\|_1&\le2a D_0,\qquad
+                 \|y-y^0\|_1\le2(1+b^2a)D_0 .
+\end{align*}
+The reference may be signed.
+\end{theorem}
+
+For example, if there is just one singleton, $Z$ gives an
+optimal factorization of cost $s$ (all squared lengths at
+most $s$), and a maximizing probability $p$ exists, we have
+$p_*>0$ at the singleton by \eqref{eq:inv}. For any probability
+$q$ take $q_0=(z_*/p_*)p$. The theorem gives
+\[
+           \|q-p\|_1\le4(1+(1+b^2)a)V b\sqrt{2s(s-E(q))}
+\]
+since $|1-z_*/p_*|\le\|q-q_0\|_1$. This applies on families
+with a uniform choice of the constants and radius. It gives
+uniqueness without a lower bound on the singleton mass.
+
+\section{Proof}
+\begin{lemma}\label{lem:cov}
+There are numbers $d_i\ge0$ with $\sum_i d_i^2\le bL$ such that
+\begin{equation}\label{eq:point}
+ |T(q)_{ij}|\le d_i\sqrt{R(q)_{jj}}+d_j\sqrt{R(q)_{ii}}+d_id_j .
+\end{equation}
+On any set of ordered pairs containing at most $V$ entries
+in each row and column, the sum of these absolute entries
+of $T(q)$ is at most $V b\sqrt{2N(q)L}$.
+\end{lemma}
+\begin{proof}
+Let $P=Z^{1/2}D_{\sqrt x}$ and $Q=Z^{-1/2} H D_{\sqrt{(y,z)}}$.
+By the polar decomposition of $P^*Q$, after adjoining zero
+columns and separately rotating the two column families on
+the right, $\|P-Q\|_{\rm HS}^2=L$. In detail, keep $P$ in
+the first summand and choose the coisometry for $Q$ with
+first block the adjoint of the polar partial isometry, filling
+the complementary projection in a second block. This realizes
+$\operatorname{Re}\Tr P^*Q=E(q)/2$ after the change, preserving
+both products with their own adjoints.
+
+Put $A=Z^{1/2}P$, $B=Z^{1/2}Q$ after this operation.
+Then $AA^*=Z D_x Z$, $BB^*=R(q)$ and
+$\|A-B\|_{\rm HS}^2\le bL$. Take $d_i$ equal to the norm
+of row $i$ of $A-B$. Expansion gives \eqref{eq:point}.
+For the second assertion use
+$T(q)=(A-B)A^*+B(A-B)^*$. Cauchy--Schwarz over the pairs
+gives at most
+\[
+ V\sqrt{bL}\left(\|A\|_{\rm HS}+\|B\|_{\rm HS}\right)
+                \le V b\sqrt{2N(q)L}.
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+The edge rows vanish on $\one$. Thus
+\[
+                C T(q)\one=D_x Z\one-Cz .
+\]
+All row products converge absolutely by the row sum bounds.
+At zero loss Lemma~\ref{lem:cov} gives $T(q)=0$, yielding
+\eqref{eq:inv} by this identity and the off-diagonal entries.
+For $v=q-q_0$ put $F=\|T(v)\|_\Sigma$. The same identity
+gives $\|x-x^0\|_1\le a F$ by symmetry of $C$. Reading the
+edge entries gives $\|y-y^0\|_1\le F+b^2\|x-x^0\|_1$.
+
+The sum defining $F$ on distances at most $2l$ is bounded by
+$D_0$ by Lemma~\ref{lem:cov}. For larger distances only
+$Z D_{x-x^0}Z$ contributes. In each term one of the two
+factors of $Z$ runs farther than $l$. Thus these terms have
+absolute sum at most
+\[
+     2b\,(4ab)^{-1}\|x-x^0\|_1\le F/2.
+\]
+This proves the theorem. Subtracting the reference before
+estimating the distant pairs is what permits a fixed radius
+even for arbitrarily small loss.
+\end{proof}
+
+\section{Energy per period}\label{sec:period}
+Suppose a free shift by $\Z$ preserves the graph, edge
+orientations and singleton sites, with finitely many orbits of
+vertices and edges. Take $Z,q,q_0$ invariant under this shift.
+Use the trace per period $\tau$ (the sum of diagonal entries
+at one representative of each orbit) in $N$ and put
+\[
+ E(q)=2\tau\!\left(\big|D_{\sqrt x}H D_{\sqrt{(y,z)}}\big|\right).
+\]
+Use sums of absolute values per period for vectors. In
+$\|T\|_\Sigma$ take the first index in a period and the second
+over the whole graph.
+
+\begin{cor}\label{cor:period}
+Theorem~\ref{th:main} and Lemma~\ref{lem:cov} hold with these
+conventions. The numbers $d_i$ can be taken periodic. In
+the last assertion of the lemma take an invariant set of
+pairs and sum per period.
+\end{cor}
+\begin{proof}
+Use the same polar decomposition and padding. Every operator
+commutes with shifts between its index spaces by uniqueness
+of the polar partial isometry zero on the kernel. The trace
+identities hold per period, since $\tau(A^*A)=\tau(AA^*)$
+by reindexing the sum of squared entries. Equivalently the
+Fourier transform in the shift index gives finite matrices
+on the circle, and $\tau$ integrates their traces against
+normalized angle. Thus the sum of squared row errors per
+period is at most $bL$, with actual row norms on the entire
+cover. In the pairwise Cauchy--Schwarz estimate the count of
+appearances as second index after translation into one period
+is also at most $V$. The same reindexing applies to the
+absolute sums in the inversion and distant-pair estimates.
+\end{proof}
+
+For example take the double ray with one singleton every $m$
+columns. Then the energy per period is the angular average of
+the trace on the cycle with a phase at one crossing, as in
+\cite[\S2]{W} for $m$ even. The row sums in
+\eqref{eq:inv} are taken without a phase. The corollary
+uses the loss averaged over the whole circle to control these
+sums, including when one Fourier matrix has a kernel.
+\medskip
+
+The covariance identity at exact equality for a general
+factorization appears in \cite[\S4]{C}. A complementary
+estimate on the double ray with a leaf \cite{H} controls
+the squared distance of square roots by the energy deficit.
+Here the recovery mechanism is inversion against the constant
+vector and applies also to graphs with several singleton sites.
+\begin{thebibliography}{T}
+\bibitem{W} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/winding.pdf}{Winding around a cycle with sparse leaves in the Schur multiplier norm}.
+\bibitem{C} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/cover.pdf}{A local covering theorem for all row-two Schur norms at the first perfect point}.
+\bibitem{H} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/hellinger.pdf}{Hellinger stability at the first perfect Schur norm and an energy bound for arbitrary spacings}.
+\end{thebibliography}
+\end{document}

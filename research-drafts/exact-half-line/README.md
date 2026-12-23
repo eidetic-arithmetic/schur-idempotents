@@ -2,7 +2,7 @@
 
 **Research draft — not a new version of Paper I.** The manuscript and its companion files are taken byte-for-byte from the Math research program's source snapshot `875255dc2e08c39fcf55c6a598bc08be4efe71f1`. This is a written proof with computational interval certificates, not an independently refereed paper or a full Lean formalization. It preserves the original research note and its wording.
 
-[Main paper (PDF)](spectrum.pdf) · [LaTeX source](spectrum.tex) · [Source-object manifest](SOURCE-BLOBS.tsv) · [Join checker](spectrum.py) · [Interval replay](spectrum.sh)
+[Main paper (PDF)](spectrum.pdf) · [LaTeX source](spectrum.tex) · [Source-object manifest](SOURCE-BLOBS.tsv) · [Local citation crosswalk](CITATIONS.md) · [Verification record](VERIFICATION.md) · [Join checker](spectrum.py) · [Interval replay](spectrum.sh)
 
 For the set $\mathcal N_g$ of finite norms of zero–one Schur multipliers, allowing infinite masks whose incidence graph has girth at least a fixed positive integer $g$, the draft proves that
 ``
@@ -13,7 +13,7 @@ Here sigma is the norm of the double ray with one extra leaf. The exact first po
 
 ## Reading the proof
 
-The local version of each directly cited written companion is included here, so older private hyperlinks in the archived PDF and source can be resolved by matching the filename to the local companion. Paper I remains [available in its own release](../../papers/row-degree/Row-Degree-and-Schur-Idempotent-Norms.pdf).
+The local version of each directly cited written companion is included here, together with the recursively cited local source files (104 TeX notes in the citation crosswalk), so older private hyperlinks in the archived PDF and source can be resolved by matching the filename to the local companion. Paper I remains [available in its own release](../../papers/row-degree/Row-Degree-and-Schur-Idempotent-Norms.pdf).
 
 | Interval | Principal proof(s) |
 |---|---|

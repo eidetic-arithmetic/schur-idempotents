@@ -1,0 +1,324 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=0.99in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\N}{\mathcal N}
+
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title[The row-two tangent set]{The tangent set of row-two Schur accumulation points\\
+at the first perfect point}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+Rescale the derived set of row-two Schur idempotent norms at
+the first perfect point by successive powers of the two-step
+decay ratio. The limit exists on the entire sequence of scales
+and is countable. On the positive side it is an arithmetic sum
+of two closed sets, one given by end coefficients, the other
+by a geometric progression and zero. Its third derived set
+is exactly the origin. In particular gaps in the derived set
+occupy a fixed fraction of every sufficiently small dyadic
+annulus.
+\end{abstract}
+\maketitle
+
+\section{The rescaled limit}
+Write $\N_2$ for the set of norms of Schur multiplication by
+zero--one matrices with at most two ones per row on operators
+between complex coordinate Hilbert spaces. Allow infinite matrices
+and no column bound. Write $\N_2'$ for its derived set and
+$\sigma$ for the norm of the double ray $Y$ with one additional
+leaf, the first perfect point \cite{C}.
+
+Use column indexing, so column $j$ on a path or cycle has
+spine site $2j$, the intervening rows being the edges on
+the column path. A mark at a column means one additional
+leaf there. Use the parameters from \cite[\S1]{E},
+\[
+  0.8888315309<r<0.8888315316,\qquad
+  \rho=r^2,\qquad a=\lim_{d\to\infty}p_{2d}/\rho^d>0,
+\]
+where $p$ is the maximizing probability of $Y$, its mark at
+column zero. With $s$ denoting Schur norm, let $\A>0$ be
+the constant such that the double ray with marks at columns
+$0,n$ has norm $\sigma+\A\rho^n+o(\rho^n)$.
+
+Let $\mathcal B$ consist of rays starting at column zero with
+finitely many marked columns and norm strictly below $\sigma$,
+and the ray with a fork at zero (two additional arms of length
+two) and no marks. A mark at zero simply extends the path by
+one edge. These graphs are listed explicitly in \cite{U}.
+For $B\in\mathcal B$ write $B_d$ for the same graph with one
+further mark at column $d$ beyond the fixed portion. Define
+\begin{equation}\label{eq:coef}
+      c_B=\lim_{d\to\infty}(s(B_d)-\sigma)/\rho^d=aG_0(B).
+\end{equation}
+The end law \cite[Theorem 1.1]{L} gives existence and
+$c_B\ne0$, with $G_0$ in \emph{site} indexing.
+
+Set
+\[
+ \begin{split}
+ Z&=\{0\}\cup\{\A\rho^j:j\in\Z\},\\
+ D&=Z\cup\{c_B\rho^j:B\in\mathcal B,\ c_B>0,\ j\in\Z\},\\
+ F&=\{0\}\cup\{aG(W)\rho^j:W\in\mathcal W,\ j\in\Z\}.
+ \end{split}
+\]
+Here $\mathcal W$ and the fifteen negative $G(W)$ are
+from \cite[Table 1]{T}. Thus $F$ is on the nonpositive side.
+Sums of sets below are ordinary arithmetic sums.
+
+\begin{theorem}\label{th:limit}
+The sets $(\N_2'-\sigma)/\rho^N$ converge locally as integers
+$N\to\infty$ to the closed countable set
+\[
+                             K=F\cup(D+Z).
+\]
+Every finite subsequential limit belongs to $K$ and every
+member of $K$ is approached along the full sequence. Moreover
+\[
+ D'=Z,\qquad K'=D\cup(Z+Z),\qquad K''=Z,\qquad
+               K'''=\{0\},\qquad K^{(4)}=\varnothing .
+\]
+\end{theorem}
+
+\begin{cor}\label{cor:gaps}
+There is $\epsilon>0$ such that for every sufficiently small
+$h>0$ each of the intervals $[\sigma+h/2,\sigma+h]$ and
+$[\sigma-h,\sigma-h/2]$ contains an interval of length
+$\epsilon h$ disjoint from $\N_2'$.
+\end{cor}
+\begin{proof}
+Otherwise select a sequence on one side where the largest
+relative gap tends to zero. Choose $N$ with
+$\rho\le h/\rho^N\le1$ and take a subsequential limit of
+this ratio. Every point in the interior of the limiting
+rescaled interval then belongs to $K$, contradicting
+countability.
+\end{proof}
+
+There are no exceptional scales in this result. The scale
+selection theorem in \cite{R} gave countability after choosing
+a subsequence from any positive density set of scales.
+The corollary concerns accumulation points. For the full
+spectrum including isolated points \cite{Q} gives gaps with
+a logarithmic loss on the positive side.
+
+\section{All possible limits}
+Use $E(x)=\Tr|D_{\sqrt x} A D_{\sqrt x}|$ with symmetric
+adjacency $A$. Its supremum on vertex probabilities equals
+$s$. The one-column price on $B_d$ is
+\[
+ t_d(v)=\sup_x\big(E(x)+v x_{2d}\big),\qquad v\ge0,
+\]
+using probabilities and the site index $2d$.
+
+\begin{lemma}\label{lem:price}
+For fixed $B$ and $d\to\infty$, $v\to0$,
+\[
+                      t_d(v)=s(B_d)+(p_0+o(1))v.
+\]
+\end{lemma}
+\begin{proof}
+Any probabilities approaching the unpriced norm up to $o(1)$
+give mass $p_0+o(1)$ to the new mark's column. Indeed in
+\cite[Lemma 2.1]{L} the cut estimate with
+$\Phi\ge-\epsilon$ gives squared distance of square roots
+from $p$ of order $O(\rho^d+\epsilon)$ on the common part,
+by exactly the same averaging over a fixed number of cuts.
+Here $\Phi=E-\sigma$ on probabilities. This applies to
+near maximizers at either price since the bonus tends to zero.
+Use them as tests at the other price with precision $o(v)$
+for $v>0$.
+\end{proof}
+
+Suppose $T>\sigma$ in $\N_2'$ with
+$T-\sigma\asymp\rho^N$ along a sequence with $N\to\infty$.
+By \cite[Lemma 8.1]{R}, $T$ is realized by a marked double
+ray or a marked ray with optional fork, with all branch
+sites on the column side. In the double-ray case the
+nearest-neighbor theorem \cite[Theorem 1.1]{E} places the
+normalized limits in $Z+Z$. Indeed the minimum gap tends
+to infinity by strict increase above $\sigma$ for any pair
+at bounded separation, and is then $N+O(1)$ by that theorem.
+The two incident contributions at a maximizing or nearly
+maximizing site have limits in $Z$ after scaling.
+
+For rays, pass to a subsequence with the initial configuration
+converging on each bounded window. The limit has norm
+$\le\sigma$ by restriction. In column indexing this gives
+a fixed member $B$ of $\mathcal B$ by \cite[Theorem 2.1]{U}.
+In particular the limit has strictly smaller norm and only
+a finite decoration. Thus the ray has these fixed data and
+then additional marks starting at column $d\to\infty$.
+Denote the gaps between additional marks by $l_1,l_2,\ldots$,
+using $\infty$ for absent gaps and $\rho^\infty=0$.
+
+By \cite[Theorem 2.1]{R} all these gaps are $\ge N-O(1)$ and
+\begin{equation}\label{eq:max}
+ T=\max\left\{
+ t_d(\A\rho^{l_1}/p_0),\
+ \sigma+\A\sup_{j\ge1}(\rho^{l_j}+\rho^{l_{j+1}})
+ \right\}+o(\rho^N).
+\end{equation}
+Here we dropped all contributions past the two nearest
+neighbors, of order $O(\rho^{2N})$. The second expression
+gives limits in $Z+Z$ after centering and rescaling.
+By Lemma~\ref{lem:price} the first has excess
+\[
+               s(B_d)-\sigma+\A\rho^{l_1}+o(\rho^N).
+\]
+If $c_B<0$ the second entry dominates it up to $o(\rho^N)$.
+If $c_B>0$, $s(B_d)\le T$ forces $d\ge N-O(1)$ and
+\eqref{eq:coef} gives limits in $D+Z$.
+The negative limits are exactly the nonzero part of $F$
+by \cite{F}, which also gives realization along all scales.
+Zero uses $Y$ itself.
+
+
+\section{Realization at every scale}
+Every element of $Z+Z$ is obtained by a double ray with at
+most three marks. Use gaps $N+i,N+j$ for the two nonzero
+terms, omitting a gap for a zero term. The middle site
+maximizes the two-term sum. Apply \cite[Theorem 1.1]{E}.
+All infinite reduced trees used here are in the derived set
+by \cite[Theorem 1.2]{V}.
+
+For $c_B>0$ use $B_d$ with $d=N+i$ to get $c_B\rho^i$.
+To add $\A\rho^j$, put a further mark at gap $l=N+j$.
+The resulting norm $T$ satisfies $T-\sigma\gtrsim\rho^N$
+by restriction, and tends to $\sigma$. Indeed one may
+separate $B$ and the two marks by a cut in each growing gap
+of cost tending to zero. In any weighted test choose a cut
+with sum of endpoint masses $O(1/\text{gap})$ there and
+use the trace triangle inequality. Each separated piece has
+norm at most $\sigma$.
+If $(T-\sigma)/\rho^N$ were unbounded, pass to a subsequence
+and choose a new scale $M\to\infty$ with
+$T-\sigma\asymp\rho^M$ and $N-M\to\infty$. Now
+\eqref{eq:max} at $M$ contradicts $t_d(0)-\sigma=O(\rho^N)$
+and the $1$-Lipschitz bound for $t_d$. Thus \eqref{eq:max}
+applies at $N$, and Lemma~\ref{lem:price} gives the claimed
+sum as normalized limit.
+
+\section{The extra layer of accumulation}
+Here we prove that the set of end coefficients has precisely
+one nonzero orbit of limit points under multiplication by
+$\rho$.
+
+\begin{lemma}\label{lem:large}
+Suppose $B^{(m)}\in\mathcal B$ has last marked column
+$m\to\infty$. Then
+\[
+                         \rho^m c_{B^{(m)}}\to\A .
+\]
+\end{lemma}
+\begin{proof}
+By \cite{U} the marks before $m$ are in a fixed finite
+set. On a subsequence they form a fixed end $B$,
+and $B^{(m)}=B_m$. For large $m$ the coefficient
+$c_{B^{(m)}}$ is positive by the forbidden site $2m\ge26$
+and \cite[\S3]{L}. Choose $l=l(m)\to\infty$ large enough
+that the norm $T$ after adding a mark at $m+l$ satisfies
+\[
+     T-\sigma=(1+o(1))c_{B^{(m)}}\rho^{m+l}>0,\qquad
+     T-\sigma<1/m,\qquad
+     \A\rho^l/p_0<\sigma-s(B_m).
+\]
+The three choices are possible by \eqref{eq:coef} for
+each fixed $m$. Use the ray formula with fixed end $B$,
+first additional mark at $m$, and scale $N$ chosen by
+$T-\sigma\asymp\rho^N$. The first entry in \eqref{eq:max}
+is below $\sigma$ by the last inequality and the Lipschitz
+bound. Thus $T-\sigma=\A\rho^l+o(T-\sigma)$, as required.
+\end{proof}
+
+\begin{lemma}\label{lem:strict}
+When $B$ is the bare ray the positive numbers
+$\rho^m c_{B_m}$ are strictly increasing for $m\ge13$.
+\end{lemma}
+\begin{proof}
+The sign again follows from \cite[\S3]{L}.
+Put two marks at columns $m,d$ on the bare ray with
+$d\to\infty$ and $m$ fixed. Extend the ray two spine sites
+to the left. This gives the analogous graph for $m+1,d+1$,
+so the sequence is nondecreasing by restriction and
+\eqref{eq:coef}. Suppose equality of the two consecutive
+coefficients after rescaling. Then the two norms $T_1,T_2$
+differ by $o(\rho^d)$.
+
+Take vertex probabilities $x$ on the shorter graph with
+$E(x)\ge T_1-o(\rho^d)$ and extend them by zero.
+At every fixed site of the initial segment and its leaf the
+mass is $O(\rho^d)$ by \cite[Lemma 2.1]{L}. At the marked
+column $m$ it is also $\gtrsim\rho^d$. Indeed deleting its
+leaf leaves a restriction of $Y$, so the excess
+$\gtrsim\rho^d$ is bounded by twice the geometric mean of
+these two masses. After passing to a subsequence take the
+least spine site $i$ with strictly positive limiting mass in
+units of $\rho^d$, among sites $0,\ldots,2m$. Put $j=i-2$
+in site indices on the extended ray. Every neighbor of $j$
+has mass $o(\rho^d)$, including any new vertex of zero mass.
+
+Use real factor vectors of cost $T_2$ on the larger graph.
+In the symmetric formulation with two orthogonal copies
+let $V,W$ denote the vector families with $VW^\top=A$,
+$VV^\top=WW^\top$ equal to the within-side Grams. With
+$P=D_{\sqrt x}$ and $U=\sgn(PAP)$,
+\[
+             \|PV-UPW\|_{\rm HS}^2\le2(T_2-E(x))=o(\rho^d)
+\]
+by expansion. Pair row $i$ with $V_j$. The second term
+has magnitude at most $(\sum_{h\sim j}x_h)^{1/2}$ by the
+cross identities. Consequently
+$\langle V_i,V_j\rangle=o(1)$. But $i,j$ have a common
+neighbor, whose vector on the other side pairs to two with
+$V_i+V_j$. Thus $\langle V_i,V_j\rangle\ge2/T_2-T_2$,
+bounded away from zero since $T_2\to\sigma<\sqrt2$.
+This contradiction proves strictness.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{th:limit}]
+Any positive limit of distinct members of $D$ must come
+from ends with unbounded last mark, since only finitely
+many other ends are available at bounded length and each
+geometric orbit is locally finite away from zero.
+Lemma~\ref{lem:large} puts this limit in $Z$ by passing
+to fixed integer offsets from $m$. Conversely, the last
+two lemmas give distinct coefficients tending to $\A$
+after rescaling. Multiplication by $\rho^j$ gives every
+positive member of $Z$ as a limit. Thus $D'=Z$, including
+zero, and $D$ is closed.
+
+Both summands of $D+Z$ are closed and nonnegative, so a
+convergent sum permits convergent subsequences in both
+summands. This proves closedness and
+$(D+Z)'=(D'+Z)\cup(D+Z')$ since at least one of two
+summands must vary through infinitely many values for
+distinct sums. The reverse inclusion uses a fixed summand.
+Use $Z'=F'=\{0\}$ and repeat. This gives the displayed
+derived sets. The upper limit and full-sequence realization
+established above give local convergence, equivalently
+uniform convergence of the distance functions on compact
+sets, by subsequences and the common point zero.
+\end{proof}
+
+\begin{thebibliography}{T}
+\bibitem{C} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/comb.pdf}{The first perfect point of the Schur idempotent norm spectrum}.
+\bibitem{E} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/even.pdf}{The leading interaction of sparse leaves at the first perfect Schur norm}.
+\bibitem{U} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/one-end.pdf}{An accumulation point requiring two ends in the Schur idempotent norm spectrum}.
+\bibitem{L} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/end-law.pdf}{The leading effect of a fixed end on the norm of a Schur idempotent}.
+\bibitem{T} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/scattering.pdf}{Computing the end coefficients for Schur idempotents by a finite system and an alternating sum}.
+\bibitem{R} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/rowgap.pdf}{Three ones per row are necessary at the first interval of Schur idempotent norms}.
+\bibitem{Q} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/cover.pdf}{A local covering theorem for all row-two Schur norms at the first perfect point}.
+\bibitem{F} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/fifteen.pdf}{Fifteen sequences give all accumulation points just below the first Schur interval}.
+\bibitem{V} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/realization.pdf}{Connected realization of the entire Schur idempotent spectrum and its accumulation points}.
+\end{thebibliography}
+\end{document}

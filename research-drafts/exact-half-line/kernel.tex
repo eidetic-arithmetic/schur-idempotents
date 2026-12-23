@@ -1,0 +1,310 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\K}{\mathcal K}
+\newcommand{\eps}{\varepsilon}
+\title[The second derivative is perfect]{The second derivative of the Schur idempotent\\
+norm spectrum is perfect}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+Two derivatives suffice to reach the perfect kernel of
+the set of Schur idempotent norms. The kernel consists of
+all accumulation points at least as large as the norm of
+the double ray with one leaf. We prove the same local statement
+below the square root of two with any two degree bounds at
+least three and any girth condition. The main observation
+concerns a finite graph continued by a bare ray. On at least
+one color every sufficiently distant single leaf increases
+the norm strictly. Otherwise the two families of dual vectors
+would be weakly null but have incompatible inner products.
+\end{abstract}
+\maketitle
+
+\section{Two derivatives}
+Let $\N$ be the set of finite Schur multiplier norms of
+zero--one matrices on operators between complex coordinate
+Hilbert spaces, allowing infinite matrices. Write $\N'$ for
+its derived set and $\K(\N)$ for its perfect kernel, the
+largest closed subset without isolated points. The spectrum
+is closed \cite{E}. Use the bipartite graph of a matrix,
+and $s(G)$ for its norm. Put
+\[
+       c=4/\pi,\qquad
+       \sigma=s(\text{double ray with one leaf})
+                         =1.27470512367\ldots .
+\]
+
+\begin{theorem}\label{th:kernel}
+For every ordinal $\alpha\ge2$,
+\[
+ \boxed{\displaystyle
+      \N^{(\alpha)}=\N''=\K(\N)=\N'\cap[\sigma,\infty).}
+\]
+Thus every accumulation point at or above $\sigma$ has
+continuum many norms in every neighborhood. The isolated
+points of $\N'$ are exactly its points below $\sigma$.
+\end{theorem}
+
+In particular the Cantor--Bendixson rank, defined as the
+first index of stabilization, is exactly two. Indeed $c$
+is isolated in $\N'$ by \cite{E}. The minimum of each of
+the sets in the box was determined in \cite{C}. Theorem
+\ref{th:kernel} identifies the entire sets. By \cite{R}
+the perfect kernel also has a graph description. It consists
+of the finite norms at least $\sigma$ of connected infinite
+locally finite reduced masks. Reduced means no isolated
+vertices or repeated rows or columns.
+
+Write $\N(a,b;g)$ for norms subject to row bound $a$,
+column bound $b$ and girth at least $g$. Degree bounds may
+be infinite. Allow $g=\infty$ for forests. Write
+$T_2$ for the norm of a double ray with one leaf at every
+second site and $\lambda$ for the norm of a double ray with
+a single additional arm of length two. Both can be realized
+with degree bounds $(2,3)$. In particular $T_2>\sigma$ by
+\cite[Theorem 3.2]{C} applied to two singleton rows,
+and $\lambda>\sigma$ by restriction and the classification in \cite{U}.
+
+\begin{theorem}\label{th:degree}
+For $D=\N(a,b;g)$, $a,b\ge3$,
+\[
+  D''\cap[0,\sqrt2)=\K(D)\cap[0,\sqrt2)=D'\cap[\sigma,\sqrt2).
+\]
+If $a=2$, $b\ge3$, the same equality holds after deleting
+the open interval $(T_2,\lambda)$ from all three sets.
+The latter statement holds also with the sides exchanged.
+\end{theorem}
+
+The proof produces Cantor sets by placing decorations
+arbitrarily far apart on a ray of a graph with a finite core. We give the construction in
+Section~\ref{sec:cantor}.
+
+\section{A ray on an arbitrary finite graph}
+Let $G$ be a finite connected bipartite graph continued by
+one or more bare rays, finitely many in all. Distinguish
+one of these rays. Write $t=s(G)$ and assume
+\begin{equation}\label{eq:range}
+                           c<t<\sqrt2 .
+\end{equation}
+The finite part can contain cycles. A tail means the entire
+ray past a sufficiently large index.
+
+\begin{lemma}\label{lem:support}
+There is a probability $p$ on the vertices attaining the
+trace formula for $t$. Its support is connected, contains
+a tail of every ray, and is at distance at most one from every vertex.
+On this support the row and column families in any optimal
+factorization have the same closed span and their full
+Gram matrix is independent of the factorization.
+\end{lemma}
+\begin{proof}
+Use symmetric adjacency $A$ and write
+$D_p=\operatorname{diag}(\sqrt{p_i})$. By \cite[\S2]{C},
+\[
+              t=\sup_{p}\Tr|D_p A D_p|
+\]
+over probabilities, and this trace norm is continuous in
+$\ell^1$ on probabilities. On each of the $m$ rays cut an edge between distances
+$n$ and $2n$ from the finite part with sum of endpoint
+masses at most $2/n$. The cost in trace norm is at most
+twice the geometric mean, hence at most $2/n$. Each detached
+ray has norm $c$. With $u$ the total mass past $2n$ on the rays, the trace
+norm is at most $t-(t-c)u+2m/n$. This proves tightness of
+maximizing sequences and hence attainment.
+
+We recall why the proof of \cite[Lemma 2.1]{V} works with
+cycles. In a Hilbert factorization of cost $t$, vectors
+$v_i$ have squared norms at most $t$ and opposite-color
+inner products $A_{ij}$. Use realification throughout.
+Write $F$ for the two within-color Grams with zeros between
+the colors. Then $F\pm A\ge0$ on finite sets. For a
+maximizing probability, $D_p F D_p$ dominates both signs
+of $H=D_p A D_p$, with trace at most $t=\Tr|H|$.
+Testing on an eigenbasis gives equality in each diagonal
+bound, so positivity gives
+\[
+                         D_p F D_p=|H| .
+\]
+This fixes the Gram on the support. Projecting either family
+of active vectors onto the closed span of the other preserves
+all active cross entries. No active squared length can drop
+since the weighted sum already equals the trace bound.
+Thus the two closed spans agree.
+
+Each positive component separately attains the norm after
+normalization by additivity of trace norm. For any such
+component a vertex at distance two is orthogonal to the
+opposite active family in the component, hence to its common
+span. The intermediate vertex pairs to one with two orthogonal
+vectors of squared norms at most $t$. This requires squared
+length at least $2/t>t$. So there is no vertex at distance
+two, hence none farther and no second positive component.
+The entire support is connected and reaches arbitrarily
+far out each ray, hence contains a tail of each.
+\end{proof}
+
+\section{The two colors cannot both admit leaves}
+Number a tail of columns $v_i$ and rows $w_i$ so that
+$w_i$ joins $v_i$ to $v_{i+1}$. Use the same symbols for
+the vertices and their vectors. An addition is called free
+if it preserves $t$.
+
+\begin{theorem}\label{th:color}
+On at least one color, adding a leaf at any sufficiently
+distant site strictly increases $s(G)$. An additional
+arm of length two increases the norm at every active site.
+\end{theorem}
+\begin{proof}
+Fix the common Hilbert space of the two active families of
+Lemma~\ref{lem:support}. A free leaf at $v_i$ gives a vector
+$u_i$ of squared length at most $t$ dual to $v_i$ against
+all active columns. Indeed take a factorization of the larger
+mask, project onto the active space and identify this space
+by the unique active Gram. Work far enough along the tail
+that both neighbors are active. From a single $u_i$ obtain
+dual vectors for all later active tail columns by
+\[
+                         u_{k+1}=w_k-u_k,\qquad k\ge i .
+\]
+These vectors are unique within the common space. Assume
+there are arbitrarily large free indices $i$ on the column
+side and $j$ on the row side. Fix one such $i$. Then
+$u_k$ along the later free column indices is bounded and
+weakly null, since its pairings against all active columns
+eventually vanish. The corresponding dual vectors $z_j$
+for the free row indices are likewise bounded and weakly
+null using the active rows.
+
+For fixed free $j>i$, write $a_k=\langle u_k,z_j\rangle$.
+Then
+\[
+                   a_k+a_{k+1}=\mathbf1_{\{k=j\}}
+                           \quad(k\ge i).
+\]
+Hence $|a_k|$ is constant for $k>j$ and must be zero there,
+using the arbitrarily late free column indices. It follows
+that $|\langle u_i,z_j\rangle|=1$. This contradicts
+weak convergence of $z_j$ to zero along the free row indices.
+
+For the two-edge arm, its tip is orthogonal to the original
+active family of the opposite color, hence to the common
+span. The new middle vertex cannot pair to one with this
+tip and an active site at cost $t<\sqrt2$.
+\end{proof}
+
+\begin{lemma}\label{lem:onecolor}
+If $t<T_2$, there are arbitrarily remote sites of each
+color where adding a single leaf strictly raises the norm.
+\end{lemma}
+\begin{proof}
+If an entire color on a tail admitted leaves for free,
+represent all of them at once against just that tail in
+the common space. Their mutual inner products are not
+prescribed since they have the same color. This would
+factor the ray with leaves at alternate sites at cost $t$.
+Its norm is $T_2$ since all finite windows of the corresponding
+double ray occur.
+\end{proof}
+
+\section{Cantor sets with a prescribed finite part}\label{sec:cantor}
+If an arm of fixed length $q=1,2$ is added at a point
+escaping along the ray, then
+\[
+ s(G\text{ with this arm})\ \longrightarrow\
+                  \max(t,s(Y_q)),\qquad
+ Y_q=\text{double ray with one extra arm of length }q .
+\]
+The lower bound follows from restriction to $G$ and to
+arbitrarily long truncations of $Y_q$. For the upper bound
+in any trace test cut an edge of small endpoint mass sum in
+the middle third of the intervening segment. This costs
+$O(1/\text{distance})$ and the pieces are restrictions of
+$G,Y_q$.
+
+Suppose first $a,b\ge3$ and $\sigma\le t<\sqrt2$.
+By Theorem~\ref{th:color} we may raise $t$ strictly and
+arbitrarily little by a single leaf on the bare ray. This
+preserves the degree bounds and girth condition of $G$.
+The same conclusion holds for $a=2,b\ge3$ with
+$\sigma\le t<T_2$ by Lemma~\ref{lem:onecolor}, using only
+leaves at columns. If $\lambda\le t<\sqrt2$ we can instead
+raise it strictly and arbitrarily little by an arm of
+length two at a column, still with $a=2,b\ge3$.
+
+In each case the starting norm belongs to a Cantor set
+of norms obtained by adding arms successively on this ray.
+Indeed use the nested interval construction of \cite[\S4]{C}.
+Begin with a short closed interval starting at the given
+norm and inside the respective range. At a node with norm
+$u$ and interval length $d$, choose an allowed addition
+with new norm $u+e$ where $0<e<d/2$. Use the old and new
+graphs as children, with closed intervals of length $e/2$
+starting at their respective norms. The additions can always
+move farther out, with arbitrary prescribed lower bounds on
+successive spacings. Along any binary sequence the graph
+union has the limiting norm by finite restriction. The
+intervals shrink uniformly and siblings are disjoint, so
+the map to norms is a continuous injection of Cantor space.
+In particular the construction works at $\sigma$ and
+$\lambda$ on the respective double rays. Here
+$\lambda\le s(\text{infinite tripod})<\sqrt2$ by \cite{B}.
+
+\section{Passing to general accumulation points}
+\begin{proof}[Proof of Theorem~\ref{th:degree}]
+Take any $t\in D'$ in the indicated half-open range with
+$t>\sigma$. By \cite[Theorem 1.2]{R} it is attained by an
+infinite connected reduced locally finite graph $X$ in the
+class. For infinite girth and unbounded degree parameters
+one can first impose finite degree bounds along a sequence
+of approximating finite connected reduced masks, by the
+uniform reduced degree bound below $\sqrt2$ of
+\cite[Appendix A]{E}. Indeed use finite restriction and
+pass to a component of maximum norm before reducing.
+
+Keep a geodesic ray in $X$ and all vertices within distance
+$n$ of its origin. The induced graph is a finite connected
+part continued by a bare ray, since an edge to the ball can
+reach at most distance $n+1$. Its norm increases weakly to
+$t$ by exhaustion. Thus in each open range treated in
+Section~\ref{sec:cantor}, $t$ belongs to the closed perfect
+kernel. The endpoints $\sigma,\lambda$ are covered directly
+there when needed. For $T_2$ use \cite[\S4]{C}. All norms
+of nonempty finite sets of leaves at even sites on the
+double ray lie in Cantor sets in the class by the same
+argument there, and they approach $T_2$ by exhaustion.
+In fact $T_2<\sqrt2$ by \cite[\S2]{C}.
+
+This proves the inclusion in the kernel. Conversely every
+perfect set survives two derivatives. The second derivative
+is contained in the first, since derived sets are closed,
+and has no point below $\sigma$ by \cite{C}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:kernel}]
+Apply Theorem~\ref{th:degree} without degree bounds or
+girth restriction. All points at least $\sqrt2$ already
+belong to a perfect interval by \cite[Corollary 1.2]{I}.
+Thus $\N''=\K(\N)$ with the stated description. This
+set is its own derivative and is contained in both previous
+sets, so the equality persists through successor and limit
+ordinals. A nonempty relatively open subset of a perfect
+subset of the line contains a Cantor set by nested disjoint
+closed intervals, proving the cardinality assertion.
+\end{proof}
+\begin{thebibliography}{T}
+\bibitem{E} Etz--Gray, \href{https://github.com/Jason1649/Math/blob/main/staging/idempotent-norms/papers/row-degree/Row-Degree-and-Schur-Idempotent-Norms.tex}{Row degree and the set of norms of idempotent Schur multipliers}.
+\bibitem{C} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/comb.pdf}{The first perfect point of the Schur idempotent norm spectrum}.
+\bibitem{R} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/realization.pdf}{Connected realization of the entire Schur idempotent spectrum and its accumulation points}.
+\bibitem{U} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/one-end.pdf}{An accumulation point requiring two ends in the Schur idempotent norm spectrum}.
+\bibitem{V} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/unique.pdf}{Uniqueness of the optimizing probability for the Schur norm of an arbitrary comb}.
+\bibitem{B} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/tripod.pdf}{The tripod threshold for Schur idempotent norms}.
+\bibitem{I} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/bridge.pdf}{A Schur norm interval across the square root of two and one-sided accumulation}.
+\end{thebibliography}
+\end{document}

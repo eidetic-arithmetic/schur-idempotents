@@ -1,0 +1,502 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\ep}{\epsilon}
+\newcommand{\A}{\mathcal A}
+\newcommand{\BS}{\{0,1,2\}}
+\title[Three gaps suffice]{Three gaps suffice for an interval\\ of Schur idempotent norms}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+In the interval theorem at the first perfect Schur norm, the
+leaves may be required to occur in both directions with every
+gap belonging to a list of three consecutive odd integers.
+One may prescribe the entire past using the two longer gaps.
+We prove a comparison for replacing an infinite continuation,
+relative to the mass of its first mark. The proof reduces to
+six short lists of forbidden words and rational inequalities.
+We also prove monotonicity in individual gaps on any fixed
+finite alphabet of sufficiently large odd spacings.
+\end{abstract}
+\maketitle
+
+\section{The result}
+For $S\subseteq\Z$ write $P(S)$ for the double ray with one
+leaf at each site in $S$, called a mark. Let $f(S)$ be the
+Schur multiplier norm of the biadjacency matrix on operators
+between complex coordinate Hilbert spaces. Put
+\[
+     Y=P(\{0\}),\qquad \sigma=f(\{0\}),\qquad T_q=f(q\Z).
+\]
+By \cite{I} the intervals $[T_{q+2},T_q]$ for all sufficiently
+large odd $q$ together with $\sigma$ give a nondegenerate
+interval starting at the first perfect point of the spectrum.
+The construction there allows arbitrarily large gaps and a
+bare half-line. We impose a uniform bound in both directions.
+
+Use a letter $j$ for a gap $q+2j$. For a two-sided word
+$w\in\BS^\Z$ take $s_0=0$ and $s_{i+1}-s_i=q+2w_i$,
+and write $f_q(w)=f(\{s_i:i\in\Z\})$.
+
+\begin{theorem}\label{th:three}
+For every sufficiently large odd $q$ and every
+$t\in[T_{q+2},T_q]$, any prescribed past $(w_i)_{i<0}$
+over $\{1,2\}$ extends to a word over $\BS$ with $f_q(w)=t$.
+More generally this holds for any past over $\BS$ admitting
+an extension of norm at most $t$.
+\end{theorem}
+In particular each such $t$ is realized by continuum many
+pairwise nonisomorphic connected trees. Indeed an isomorphism
+preserves the unique double ray, allowing only countably many
+translations and reversals. Consequently every point strictly
+above $\sigma$ in a whole right neighborhood has this property.
+
+\begin{theorem}\label{th:mon}
+Fix an integer $K\ge1$. For all sufficiently large odd $q$,
+lengthening any gaps of a marked double ray with letters in
+$\{0,\ldots,K\}$, keeping them in this alphabet, cannot
+increase the norm. For finitely many marks the inequality
+is strict if at least one gap changes.
+\end{theorem}
+
+\begin{cor}\label{cor:resid}
+For $q,t$ as in Theorem~\ref{th:three} the level set $f_q=t$
+is a dense $G_\delta$ in the compact space $X_t=\{f_q\le t\}$.
+\end{cor}
+\begin{proof}
+The norm is the supremum of the norms on finite consecutive
+blocks of marks, by finite restriction, so it is lower
+semicontinuous. Any finite window in a member of $X_t$ is
+part of a translated admissible past. Apply Theorem~\ref{th:three}.
+\end{proof}
+
+\subsection{Inputs}
+Write $q=2n+1$, $\ep=n\bmod2$, and take
+\[
+  0.88883<r<0.88884,\qquad \rho=r^2,\qquad
+           \omega=(r+1/r)/2<1.007
+\]
+from \cite{O}. With $J=\JJ_\ep(1,1)>0$, set $D=r^nJ$,
+$H_j(a,b)=\JJ_\ep(a,\rho^j b)/J$. Thus $\rho>0.79$.
+We use
+\begin{equation}\label{eq:interaction}
+ \omega^{-1}r^j\sqrt{ab}\le H_j(a,b)
+             \le \omega r^j\sqrt{ab},\qquad
+ \frac{f(S)-\sigma}{D}
+       =\sup_x\sum_i H_{w_i}(x_i,x_{i+1})+o(1)
+\end{equation}
+uniformly on finite and infinite strings of nonnegative
+letters, by \cite[Theorem 1.1]{O}. Here $x$ is a probability
+on the marks in order and $w_i$ encodes the gap after mark $i$.
+For the constant letter $j$ the supremum equals $H_j(1,1)$,
+by symmetry, concavity and homogeneity. In particular
+\begin{equation}\label{eq:ratios}
+ \frac{T_q-\sigma}D\to1,\qquad
+ \liminf\frac{T_{q+2}-\sigma}D\ge r/\omega>0.8825,\qquad
+ \limsup\frac{T_{q+4}-\sigma}D\le\omega r^2<0.80.
+\end{equation}
+All limits are over odd $q$.
+
+\section{Comparing continuations at a single mark}\label{sec:local}
+For summable nonnegative vertex masses $u$ and symmetric
+adjacency $A$ write
+\[
+   M(u)=\sum_v u_v,\quad E(u)=\Tr|D_{\sqrt u}AD_{\sqrt u}|,
+    \quad\Phi(u)=E(u)-\sigma M(u),\quad
+             \Psi_t(u)=E(u)-tM(u).
+\]
+The norm is the supremum of $E/M$ over nonzero such masses.
+Let $p$ be the maximizing probability on $Y$.
+On any finite string of marks with letters in a fixed
+$\{0,\ldots,K\}$ take maximizing masses, normalizing the mass
+at one chosen mark to $p_0$. They exist by \cite{A}. At a
+mark $i$ call $a_i=u_{s_i}/p_0$ its amplitude.
+The two amplitudes at a gap are comparable by \cite[Theorem
+1.1]{A}. Thus on any fixed number of neighboring marks about
+the chosen one the amplitudes are bounded above and bounded
+away from zero. The bounds may depend on this number and $K$.
+
+We describe precisely the local use of the estimates from
+\cite{O,I}. For a fixed finite string of consecutive centers,
+cut the two exterior arms at distances $n-R$, $L\le R\le2L$
+from the outside centers, keeping the two exterior parts.
+An outside arm with no further mark can instead be retained
+in full. One may also stop at the middle edge of the next
+gap on the right, delete everything after that edge and
+use zero masses on the remaining infinite bare arm.
+The chosen centers include the mark used for normalization.
+Pass to a subsequence of fixed parity and fixed letters
+in this string on which its amplitudes converge to $a_i>0$.
+In the next estimates amplitudes denote these limits.
+Take $t=\sigma+zD$ with $z$ bounded and converging to $z_0$.
+
+The following rules compare the original string to one with
+the same exterior but with new internal gaps and amplitudes.
+In the application with two exterior parts, translate the
+right exterior by the change in the length of the string.
+For each unchanged exterior the adjacent end center keeps
+its amplitude. With just a left exterior we may move the
+first center two sites farther from it, multiplying its
+amplitude by $1/\rho$. The new string can have any fixed
+finite length with fixed letters and positive amplitudes.
+For a string define its score
+\begin{equation}\label{eq:score}
+         \sum_i H_{w_i}(a_i,a_{i+1})-z_0\sum_i a_i ,
+\end{equation}
+where the first sum uses just the internal gaps.
+For every $\delta>0$, for all sufficiently large indices
+of the subsequence, one can obtain a change in $\Psi_t$
+of at least
+\begin{equation}\label{eq:switch}
+    D\big(\text{new score}-\text{old score}-\delta\big).
+\end{equation}
+In the case of deletion the comparison starts after deleting
+the right exterior. The cut on the left is unchanged in
+position even if the first center moves.
+
+\begin{proof}[Justification of \eqref{eq:switch}]
+Use \cite[Lemma 3.1]{O} at each chosen center with reference
+its current amplitude times $p$. The hypotheses follow from
+\cite[Theorem 1.1 and Lemma 2.1]{A}, also on the last arm
+truncated at a middle edge since the first $n$ sites are
+retained. The nonfacing sides of the new exterior cuts are
+unchanged. As in \cite[\S5]{O}, all the central portions
+can thus be replaced by profile cores at cost at most
+$(C/\sqrt L+o_L(1))D$ in $\Phi$. Here $C$ can depend on the
+fixed number of marks and the bounds for the amplitudes.
+The total mass of the replaced parts before and after the
+change is $\sum a_i+o_L(1)$. This follows by Cauchy--Schwarz
+in the squared error bound of \cite{A}, including the
+bare-tail estimate. The bounded number of sites between
+cores for fixed $L$ have masses $O_L(r^n)$ by the adjacent
+mass bounds.
+
+Undo the internal joins, extending each facing arm by its
+full bare profile. Each internal join had contributed at most
+$D(H_{w_i}(a_i,a_{i+1})+o_L(1))$ to $\Phi$, by
+\cite[Lemmas 4.1--4.3]{O}. Indeed one can take subsequences
+with the cut offsets fixed and with the bounded intervening
+masses in units of $r^n$ convergent. The limit is bounded by
+the defining supremum of the interaction. This estimate is
+uniform in the continuation across the other side of a center.
+Conversely joins between new copies can realize the new
+terms to any fixed accuracy by the same lemmas. Each unjoined
+full profile contributes zero to $\Phi$.
+
+For an unchanged end keep its actual current amplitude
+converging to the stated limit. For a moved first center
+apply \cite[Lemma 2.1]{I} after undoing the joins, so the
+right arm is now bare. This costs $o_L(D)$ in $\Phi$ since
+the first exterior mass is $O_L(r^n)$. If there is no left
+exterior simply use a full scaled copy. Thus the exterior
+terms cancel to the required accuracy. Its mass being
+unchanged, the term $-(t-\sigma)M$ contributes exactly
+the change in the second part of \eqref{eq:score} in units
+of $D$, up to $o_L(1)$. Choose $L$ large and the new joins
+sufficiently accurate, then take the subsequence index large.
+This proves \eqref{eq:switch}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:mon}]
+Shorten a single gap by two on a finite pattern, normalizing
+at its left endpoint and using $t$ equal to the old norm.
+If strict increase fails for arbitrarily large $q$, pass
+to the subsequence of the comparison above on the two end
+marks. The original letter $j$ is positive. Keep the amplitudes
+$1,b$ and shorten the gap to $j-1$. By \eqref{eq:interaction}
+the increase in score is at least
+\[
+               r^{j-1}\sqrt b\,(\omega^{-1}-\omega r)>0.
+\]
+Equation~\eqref{eq:switch} gives strictly positive $\Psi_t$
+on the new pattern, a contradiction. Iterate and exhaust
+arbitrary strings by finite consecutive blocks.
+\end{proof}
+
+
+\section{When a longer gap rules out a word}\label{sec:words}
+In the rest of the proof the alphabet is $\BS$, and a default
+continuation consists of $2$ repeated forever. Write
+$z=(t-\sigma)/D$. Table~\ref{tab:words} covers the range
+needed by \eqref{eq:ratios}. At a common boundary either
+row can be used. Strings of digits are words in gap letters.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}cllc@{}}
+\toprule
+$1000z$ & forbidden & allowed blocks & $1000b$\\
+\midrule
+$[882,902]$ & $00,01,020,021$ & $1,2,022$ & ---\\
+$[902,925]$ & $00,01$ & $1,2,02$ & 800\\
+$[925,938]$ & $00,010,011$ & $1,2,02,012$ & 800\\
+$[938,955]$ & $00,010$ & $1,2,02,011,012$ & 834\\
+$[955,980]$ & $00$ & $1,2,01,02$ & 871\\
+$[980,1001]$ & $000$ & $1,2,01,02,001,002$ & 864\\
+\bottomrule
+\end{tabular}
+\caption{Tests immediately following a positive letter.}
+\label{tab:words}
+\end{table}
+
+\begin{lemma}\label{lem:words}
+For all sufficiently large odd $q$ suppose a past ends
+at a mark, and appending a letter $j-1$ with default
+continuation gives norm greater than $t$, where $j=1$ or $2$.
+Then appending $j$, any forbidden word of the corresponding
+row, and the default continuation also gives norm greater
+than $t$. The past can be finite or infinite.
+\end{lemma}
+\begin{proof}
+By restriction we can take a finite past and truncate the first
+default continuation at some finite number of letters $2$,
+keeping its norm $T>t$. Call the mark just after $j-1$
+the anchor. Take maximizing masses for $T$ with amplitude
+one there.
+
+We first justify using only a bounded number of letters
+after the anchor, to any specified accuracy in units of $D$.
+If the truncated default part is nonempty, separate it at
+the middle edge of its first gap. The first mark after the
+anchor has bounded amplitude. By \cite{A} the endpoint
+masses at the cut are $O(r^n)$, so the cut costs at most
+$C D$ in $E$ by the bound twice the geometric mean.
+The left part has norm at most $T$ and the right part at
+most $T_{q+4}$. Since $E=TM$ before the cut,
+\[
+         (T-T_{q+4})M_{\rm right}\le C D.
+\]
+By \eqref{eq:ratios} the total mass to the right of this
+cut is bounded. In particular the sum of the amplitudes
+after the anchor is bounded.
+
+For a large fixed integer $m$, if at least $m$ default
+letters are present, choose one of the first $m$ gaps
+whose two amplitudes sum to $O(1/m)$, by averaging. Cut at
+its middle edge and discard the right side. The loss in
+$\Psi_t$ is at most $CD/m$ since the discarded side has
+norm below $t$ and the cut costs at most $CD/m$ by \cite{A}.
+If fewer letters are present, keep all of them. In either
+case the retained functional is at least $-CD/m$ since the
+original was positive.
+
+We use \eqref{eq:switch} on the string from the anchor
+through the retained default letters, moving the anchor
+two sites to the right. For a contradiction suppose there
+are failures for arbitrarily large $q$. After choosing $m$,
+pass to a subsequence as in Section~\ref{sec:local} with
+the row, forbidden word $v$ and retained length fixed.
+Use $z$ below for the limiting scaled target.
+
+For a fixed amplitude one at the anchor, the contribution
+of any finite old suffix to the score, excluding the term
+$-z$ at the anchor, is at most
+\[
+       U(z)=\frac{z-\sqrt{z^2-\omega^2 r^4}}2 .
+\]
+Indeed $z>\omega r^2$, and if the further suffix contributes
+at most $U(z)a$ at amplitude $a$, the preceding step gives
+at most
+\[
+       \sup_{a\ge0}\{\omega r^2\sqrt a-(z-U(z))a\}=U(z).
+\]
+Use homogeneity to start at any amplitude and induct from
+the empty suffix.
+
+For the new suffix take $v$ followed by twelve letters $2$.
+Use the lower bound of \eqref{eq:interaction}. Start at
+$B=0$ and read this finite word from right to left, replacing
+\begin{equation}\label{eq:B}
+            B\longleftarrow \frac{r^{2i}}{4\omega^2(z-B)}
+                   \quad\text{on reading }i.
+\end{equation}
+This is the attainable bound from maximizing
+$r^i\sqrt a/\omega-(z-B)a$ in $a$. We may use any smaller
+positive coefficient in the numerator or any larger cost
+$z$ throughout the recursion. In the estimates below use
+$r_-=0.88883$ and $\omega_+=1.007$ in place of $r,\omega$,
+and round down at each step. Denote this lower bound by
+$B_v$. All amplitudes used in these trials are strictly
+positive. The new anchor amplitude is $1/\rho$.
+
+The strict numerical bound used here is
+\begin{equation}\label{eq:margin}
+      B_v-(1-\rho)z-\rho U(z)>1/2000.
+\end{equation}
+For reproducibility the following rational procedure in
+\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/three.py}{\texttt{three.py}}
+checks all rows. Divide each interval for $z$ into intervals
+$[x,y]$ of length $1/4000$. Use $y$ for the cost in
+\eqref{eq:B}, with downward rounding to multiples of
+$10^{-12}$. All denominators are positive. Bound $U(z)$
+from above by $U_+$ using $x$, $\omega_+$, $r_+=0.88884$
+and rounding the square root down to a multiple of $10^{-10}$.
+The function $U$ decreases in its argument. Check
+$U_+<y$ and
+$B_v-0.21y-0.79U_+>1/2000$ in every case. This implies
+\eqref{eq:margin} since $\rho>0.79$.
+
+The change in score is at least the left side of
+\eqref{eq:margin} divided by $\rho$. Choose $m$ large
+enough that the discarded cost in units of $D$ is less than
+$1/6000$, and take $\delta=1/6000$ in \eqref{eq:switch}.
+We obtain positive $\Psi_t$ on a restriction of the asserted
+new pattern. This contradicts the assumed failure.
+\end{proof}
+
+\section{Bounding the final rejected continuation}\label{sec:window}
+After a positive letter, if all the forbidden words of its
+row are excluded, the continuation must start with one
+of the allowed blocks. This follows by inspection of the
+table. Each allowed block ends in a positive letter, so
+the rule iterates.
+
+Consider any string of whole allowed blocks, followed by
+one allowed block stopped at a positive letter, with that
+last letter decreased by one and the default continuation
+appended. We call this a trial. Unlike the word test, this
+construction has no arbitrary past. We take a bare left
+arm before the first mark. In the first row we use only
+trials stopped at the end of a block.
+
+\begin{lemma}\label{lem:trial}
+In each of the last five rows with lower endpoint $z_-$
+for $z$, the norms of all trials are bounded above by
+$\sigma+(z_--1/20000)D$ for all sufficiently large odd $q$.
+In the first row they are bounded by $T_{q+2}$.
+\end{lemma}
+\begin{proof}
+In \eqref{eq:interaction} put $y_i=\sqrt{x_i}$. For the
+last five rows take $\lambda=2(z_--1/10000)/\omega_+$.
+To bound $2\sum r^{w_i}y_i y_{i+1}$ by
+$\lambda\sum y_i^2$, process the letters from left to
+right. Given a bound $\theta<\lambda$ for the coefficient
+already charged at a site, on reading $j$ use
+\[
+   2r^j y_i y_{i+1}\le (\lambda-\theta)y_i^2+
+                   \frac{r_+^{2j}}{\lambda-\theta} y_{i+1}^2,
+       \qquad \theta\longleftarrow
+                   \frac{r_+^{2j}}{\lambda-\theta}.
+\]
+The following are finite rational inequalities, also
+checked by \texttt{three.py}. Starting at the $b$ in the
+table, each whole block returns a value at most $b$.
+Each allowed block stopped and decreased as above returns
+at most $1.3$. Starting at $1.3$, a letter $2$ returns a
+value at most $1.3$. All intervening values are below
+$\lambda$. Since the update is increasing, the bound follows
+first for finite strings and then for all summable masses.
+This proves the last five rows by \eqref{eq:interaction}
+with its uniform error.
+
+For the first row, a complete $022$ uses an internal string
+$02$ followed by its separating gap $2$. A last $1$ changed
+to $0$ can use the same block by taking the next two
+default letters. A last $2$ changed to $1$ as a singleton
+needs no special treatment. A last $022$ changed to $021$
+can use the internal string $0212$ followed by a separating
+gap $2$, again using two default letters.
+
+Partition the spine accordingly. A singleton mark has
+$(q+1)/2$ bare sites on either side. A piece with internal
+letters $02$ or $0212$ has $(q+1)/2$ bare sites before its
+first mark and $(q+5)/2$ after its last. This is possible
+since the gap after such a piece is $q+4$, and all other
+separating gaps are at least $q+2$. Use bare vertices to
+fill any remaining space. Reflection of a singleton gives
+spacing $q+2$. The other two pieces reflect to periodic
+patterns with exterior gaps $q+2,q+6$ on their left and
+right respectively.
+
+For either of these pieces take
+$\lambda=2(0.8825)/\omega_+$. Split the contribution of
+each exterior edge of letter $j$ to the quadratic bound
+using $2r^j uv\le r_+^j(u^2+v^2)$. Starting at $\theta=r_+$
+and processing the internal word by the same update gives
+$\theta+r_+^3<\lambda$ for both words. Hence both periodic
+reflections have norm at most $\sigma+(0.8825+o(1))D$,
+strictly below $T_{q+2}$ by \eqref{eq:ratios}. The reflection
+theorem \cite[Theorem 3.1]{F} bounds any concatenation of
+the pieces by $T_{q+2}$.
+\end{proof}
+
+
+\section{Completing a past}
+\begin{proof}[Proof of Theorem~\ref{th:three}]
+Take $q$ large enough that all preceding results hold,
+including Theorem~\ref{th:mon} for $K=2$. A past over
+$\{1,2\}$ admits a continuation of norm at most $T_{q+2}$
+by the spacing theorem \cite[Theorem 1.1]{F}. For arbitrary
+admissible pasts, Theorem~\ref{th:mon} gives a feasible
+default continuation. The top endpoint $T_q$ can be obtained
+by continuing with $0$ forever, by the same spacing theorem
+and finite restriction.
+
+First let $T_{q+2}<t<T_q$. From the current past choose the
+smallest letter that keeps the norm at most $t$ when followed
+by the default continuation. A choice always exists since
+the letter $2$ reproduces the previous feasible continuation.
+For the resulting infinite word $w$, finite restriction
+gives $f_q(w)\le t$. Positive letters must occur infinitely
+often, since an eventual string of zeros forces norm $T_q$.
+
+Every positive letter $j$ follows rejection of $j-1$.
+Lemma~\ref{lem:words} shows that the next letters cannot form
+a forbidden word. Indeed at the end of that word the default
+continuation would have been infeasible. Thus after the
+first positive letter the word decomposes into successive
+allowed blocks. There are infinitely many rejections at
+ends of these blocks.
+
+If $f_q(w)<t$, the maximum of $f_q(w)$ and the trial bound
+from Lemma~\ref{lem:trial} is some $s<t$. Choose $N$
+so large that $s\sec(\pi/(N+1))<t$. Consider the rejected
+continuation at a sufficiently late block end. Every window
+of $N$ consecutive layers, placing a leaf one layer after
+its attachment site, either sees only the unchanged pattern
+or lies entirely in the late part starting just after the
+first positive letter. The latter windows are restrictions
+of the trials in Lemma~\ref{lem:trial}. Thus all windows have
+norm at most $s$, and the window estimate \cite[\S1]{G}
+contradicts rejection. This proves $f_q(w)=t$.
+
+Finally suppose $t=T_{q+2}$. If the default continuation
+gives equality we are done.
+Otherwise its norm is $s<T_{q+2}$. Choose $N$ with
+$s\sec(\pi/(N+1))<T_{q+2}$. Replace the past before
+an arbitrary finite suffix by constant $2$. The norm with
+default future is still at most $s$ by Theorem~\ref{th:mon}.
+Take a piece containing that suffix and $N$ extra gaps $2$
+at each end, with $(q+3)/2$ bare vertices beyond the
+outermost marks on both sides. Every $N$-layer window in
+the infinite periodic reflection of this piece is a
+restriction of the pattern just bounded or its reversal,
+since the reflected boundary gaps are $q+4$. Its reflected
+norm is therefore below $T_{q+2}$.
+
+Use this piece followed on the right by singleton marks at
+spacing $q+2$, with the first separating gap $q+4$. This
+can be done by the partition of Lemma~\ref{lem:trial},
+filling extra sites with bare vertices. On the left retain
+spacing $q+4$ by singleton pieces. The reflection bound
+gives norm at most $T_{q+2}$. The future is independent
+of the finite suffix, so by finite restriction the same
+bound holds for the original infinite past. The constant
+right tail gives the reverse inequality.
+\end{proof}
+
+\begin{thebibliography}{O}
+\bibitem{A} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/arms.pdf}{Relative estimates at every leaf of a sparsely marked double ray}.
+\bibitem{F} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/reflection.pdf}{A local variational formula for Schur norms on trees and a sharp spacing theorem for pendant vertices}.
+\bibitem{G} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/greedy.pdf}{A greedy criterion for Schur norm intervals on a path with leaves}.
+\bibitem{I} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/onset.pdf}{Intervals of Schur idempotent norms start at the first perfect point}.
+\bibitem{O} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/odd.pdf}{A nearest-neighbor formula for Schur norms at sparse odd spacings}.
+\end{thebibliography}
+\end{document}

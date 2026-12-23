@@ -1,0 +1,287 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\dd}{\,d\nu}
+\newcommand{\TT}{\mathcal T}
+\title[Uniform end response]{The response at both ends of arbitrarily long Schur links}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+A centered output derivative is small in the metric of
+the negative energy Hessian. We prove this simultaneously
+at both ends of a joined one-leaf profile. A telescoping
+estimate for a continued fraction also bounds the absolute
+error of each trial output by a constant times the mass
+scale at the join. All bounds are uniform in the phase.
+\end{abstract}
+\maketitle
+
+\section{The bounds}
+Take the trial of \cite[Section 1]{W}, with even half
+lengths $n_i\ge188$, $|x| \le1$, central scale $\lambda$,
+end masses $a_i$ and $z_i=\lambda/a_i$. Thus
+$z_i=A r^{n_i+x_i}$ for $x_1=x=-x_2$. Assume
+\[
+          .15\le a_2/a_1\le 1,\qquad z_i\le 2\cdot10^{-10}.
+\]
+Keep the infinite outside arms. Their common input function
+in end units is $U$, the message of a bare arm of the
+one-leaf optimizer, multiplied by the local frequency $s$.
+Use the common leaf ratio $c=p_*=.16395069\ldots$ and
+\[
+ D^*=s^2+c+2U,\qquad
+ \|F\|^2=\int |F|^2(D^*)^{-2}\dd,\quad
+ [F]=\sup |F|/D^*,\quad d\nu=2\,ds/\pi .
+\]
+Use $N=\|1\|^2$ and write $\Pi$ for subtraction of the
+weighted mean. For relative variations $f$ of both leaves
+and all open path masses, the squared norm $|f|^2$ is the
+negative second variation of trace energy. Use the dual
+norm on rows. As in \cite[\S2]{M}, write $V_i$ for an
+outgoing function at the trial, $R_i=dV_i$, $L_i$ for
+the derivative of $V_i$ plus the local leaf ratio,
+and $W_i=\sum_j|\partial_{f_j}V_i|m_j^2$ with $m_j$ the
+norm of evaluation at $j$. Set $\TT_i f=(\Pi R_i)f$.
+
+\begin{theorem}\label{th:bounds}
+At either end
+\begin{align*}
+ |V_i(s)-U(s)|&\le25 z_i,\qquad 1.85<N<1.88,\\
+ a_i\|L_i\|^2&<1.74,\qquad a_i\|W_i\|<8600,\\
+ \sqrt{a_i}\,[\Pi R_i]&<900,\qquad
+       a_i[W_i+\overline W_i]<76000.
+\end{align*}
+For the centered operators, using the weighted adjoints,
+\begin{align}
+ \sqrt{a_i}\,\|\Pi R_i\|&<.410,\nonumber\\
+ |\TT_1^* h_1+\TT_2^* h_2|&\le .410
+             \sqrt{\|h_1\|^2/a_1+\|h_2\|^2/a_2} .\label{eq:both}
+\end{align}
+In addition, the two-minor parameter of \cite[\S2]{M} satisfies
+$\tau\le340 z_1 z_2$.
+\end{theorem}
+
+The bound \eqref{eq:both} is for the sum of the forcing
+terms in the proof of \cite[Theorem 2.1]{M} with the
+centering of \cite[Theorem 1.1]{R}. It can be used directly
+there with $\|h_i\|\le w_i$, taking $F_i=S_i R$ for the
+output bound. No assertion on the product of the two
+operators in the exact Hessian metric is needed.
+
+\section{The pointwise bounds}
+Work in units of the receiving mark, hence $a_i=1$ and
+$z=z_i$. The other mark has mass $b\in[.15,1/.15]$.
+Write $P_j$ for normalized spine masses from the receiving
+mark $j=0$ to the opposite mark $j=d=n_1+n_2+1$.
+Let $M_j$ be the message from site $j$ towards the receiver,
+so $V=sM_1$. Put
+\[
+    x_j=s/P_j,\quad M_j=(x_j+M_{j+1})^{-1},\quad
+    \kappa_j=M_j M_{j+1}\qquad(1\le j<d).
+\]
+At the far mark include both its leaf and its outside arm.
+
+\begin{lemma}\label{lem:pi}
+For a prefix with consecutive ratios $P_{j-1}/P_j\le C$
+between its sites, put
+$\pi_j=(1-\kappa_j)\prod_{l<j}\kappa_l$.
+Then
+\[
+ |\partial_{f_j}V|=V\pi_j,\qquad
+ \sum_{j=1}^{J}\frac{|\partial_{f_j}V|}{P_j}
+                                      \le 1+\sqrt C\,M_1 .
+\]
+\end{lemma}
+\begin{proof}
+Differentiate the recursion. Since $V\le P_1$, the first
+term is at most one. For $2\le j\le J$,
+\[
+ \frac{\pi_j}{\pi_{j-1}}
+    =(1-\kappa_j)M_j/x_{j-1}\le C/x_j^2.
+\]
+Use $\sum\pi_j\le1$ and sum
+$x_j\pi_j\le\sqrt{C\pi_{j-1}\pi_j}$.
+\end{proof}
+
+\subsection{Changing the bare arm}
+The bounds \cite[Eqs.~(1)--(2)]{W} give, at depth $m$
+from the middle on either half, mass between
+$.85 z r^{-m}$ and $z(1.17r^{-m}+4.4)$.
+For $m<35$ add $3z$ to the lower bound. Consequently all
+adjacent spine ratios in either direction are below two,
+using the smaller lower bound without the addition when
+one depth is at least $35$. In the first half the mass
+differs from the corresponding bare value by at most
+$4.5z$. Indeed at $m<100$ the relative bare correction
+costs at most
+$1.15r^{-99}(.0091r^{89}+10^{-35})z<.04z$, and only
+these sites change.
+
+Start with the bare arm and replace its prefix through
+depth $12$ by the trial, moving all changed masses
+linearly. Along the interpolation the successive ratios
+$P_j/P_{j+1}$ are at most three. Within the prefix use
+the preceding estimates. At its last edge the next site
+is still bare of mass at least $.85zr^{-11}$ and the
+previous site has gained at most $4.5z$ over its bare
+mass (bare successive ratios are at most $1.2$).
+Then $M_1\le\sqrt3$ throughout. Indeed
+\[
+ M_j\le\big(x_j+1/(3x_j+\sqrt3)\big)^{-1}\le\sqrt3
+\]
+if $M_{j+2}\le\sqrt3$, and far out $P_j/s\to0$.
+Lemma~\ref{lem:pi} with $C=2$ inside the prefix bounds
+the change in $V$ by $4.5(1+\sqrt6)z$.
+
+The retained prefix has even length $n_i-12$.
+Two successive message steps are nonexpansive in the
+incoming message since the product of their two squared
+messages is at most one. At the next site the incoming
+messages before and after attaching the rest of the link
+are between zero and $9z/s$ by the bound for depth $11$.
+Thus $|V-U|\le25z$ and $M_1\le\sqrt3+9z/s$.
+On the other hand, using $M_j\le x_{j+1}+M_{j+2}$ gives
+\[
+ M_1\le s\left(\frac{2}{.85z(1-r^2)}+\frac1{bc}\right)
+         \le12s/z.
+\]
+Here the open path has even length and the far leaf
+gives $M_d\le s/(bc)$. Combining the bounds gives
+$M_1\le12$ for every $s$. Both $U,V$ tend to zero at zero.
+
+\subsection{Evaluation costs}
+For any open spine site one has $m_j^2P_j\le330$.
+At depth $m\le13$ use $m_j^2\le33/z$ from
+\cite[Corollary 1.2]{W}. At $m\ge14$ sum the
+resistances towards its own mark as in that proof,
+using coefficient at least $.1$, to get
+$m_j^2\le12.5r^{m+1}/((1-r)z)$. For the opposite leaf
+the squared norm is at most $5/(bc)$. Its absolute
+derivative is at most $V$, and the sum of all absolute
+individual derivatives is also at most $V$ by the
+message recursion. As $V\le P_1<.86$ we obtain
+\[
+ W\le330(1+12\sqrt2)+.86\cdot5/(.15c)<6150,
+ \qquad |R|\le\sqrt{V W}.
+\]
+The bounds for $W$ and $[\Pi R]$ follow with the estimate
+for $N$ proved below, using $D^*\ge c$ and the same
+absolute bounds for means. Restoring mark units multiplies
+squared dual norms by $1/a_i$.
+
+For $\tau$ return to global units. In each minor use
+the surviving endpoint diagonal at least $a_i c/u$.
+The remaining even open path can be paired consecutively.
+For one of the pairs of depths $1,0$ next to the center
+allow also the two singleton terms. This multiplies
+the lower bound by $1+u^2/(36\lambda^2)$. Thus the
+reciprocal product is at most
+$9\lambda^2/(a_1a_2c^2)<340 z_1 z_2$.
+
+\section{Step derivatives}
+Continue with $a_i=1$. In the ordered open path, write
+$\Delta_j f=f_j-f_{j-1}$, fixing both marks at zero and
+extending the order through the far leaf. Set $v_j$ equal
+to the negative log frequency derivative of the message
+$M_j$, taken on its entire component. A step increasing
+all relative coordinates from $j$ onwards, including the
+far mark and arm when necessary, has output derivative
+\[
+ F_j=(-1)^{j-1}V\,v_j\prod_{l<j}\kappa_l
+                  \qquad (1\le j\le d).
+\]
+Indeed scaling a component divides its frequency by the
+scale. At open sites
+$v_j=1-\kappa_j(1+v_{j+1})$ and $|v_j|\le1$ by
+\cite[Section 2]{W}. For the final step on the far leaf
+only, multiply $V\prod_{l<d}\kappa_l$ by a factor of
+modulus at most one, by the message recursion at the mark.
+All these formulas use the original unperturbed exterior.
+The actual variations have zero total step at the far mark,
+so $R f=\sum F_j\Delta_j f$ with its arm fixed.
+For $L$ also include the near leaf with coefficient $c$.
+
+Write $C_j$ for $c_e w_e$ of \cite[Theorem 1.1]{W}
+at the corresponding cut in these units. That theorem
+bounds the squared norm of any row represented by such
+coefficients by the sum of their squares divided by $C_j$.
+The bound applies pointwise and after centering the
+coefficients. We now estimate both sums after integration.
+
+\subsection{The first 102 cuts}
+With $E_j=\|F_j\|^2$, $H_j=\int F_j (D^*)^{-2}\dd$, the
+finite bounds are
+\begin{align}
+ 1.85<N<1.88,\quad
+ \sum_{j=1}^{102}\frac{E_j-H_j^2/N}{C_j}&<.1671,\nonumber\\
+ 5cN+\sum_{j=1}^{102}\frac{E_j}{C_j}&<1.730 .\label{eq:finite}
+\end{align}
+The term $5cN$ is the near leaf. Run
+\begin{verbatim}
+g++ -std=c++17 -O3 -ffp-contract=off -fno-fast-math collar.cpp -o collar
+./collar
+\end{verbatim}
+Use \texttt{wire.hpp} with the binary arithmetic assumptions
+of \cite[\S4]{S}. Here are all details of the enclosure.
+Use the bare mass intervals \texttt{Y} through $149$.
+In the open path enlarge each beyond site $88$ by
+$9.1\cdot10^{-10}$ on both sides by Section 2.
+At site $149$ use the interval from zero to mass divided
+by $s$ for each message and $[-1,1]$ for the slope.
+Run the recursions down to $1$ on each of $256$ equal
+bins in each octave from $2^{-30}$ to $2^{30}$.
+Use $\kappa_j=M_{j+1}/(x_j+M_{j+1})$. Multiply interval
+values by bin length and $2/\pi$ and sum, omitting the
+fixed sign of $F_j$ in the first moments. The cut factors
+use $.14$ through $66$ and $.125$ thereafter.
+The two omitted frequency tails together cost less than
+$4\cdot10^{-8}$ for $N$, $10^{-15}$ for $H_j$ and
+$10^{-21}$ for $E_j$, by $|F_j|\le\min(12s,1)$,
+$D^*\ge s^2+c$.
+
+\subsection{All later cuts}
+On the receiving half let $w_j=\sqrt{P_{j-1}P_j}$.
+For $103\le j\le n_i$ use
+$\kappa_{j-1}\le(1+s^2/w_j^2)^{-1}$ and $V\le12s$.
+Thus $E_j\le144w_j^3/(2c^2)$ by direct integration.
+Here $P_j\le6r^j$ by the profile formulas, so
+\[
+ \sum_{j=103}^{n_i} E_j/C_j
+ \le\frac{144}{2c^2\cdot.058}
+                \frac{36r^{205}}{1-r^2}<.00026.
+\]
+On the center cut and beyond, use the common factor
+$\kappa_{n_i}$ with geometric mean at most $6z$.
+The sum of the inverse $C_j$ there, including the far
+leaf, is at most $140/z$ by the total resistance estimate
+in \cite[Corollary 1.2]{W}. Thus the contribution is at most
+\[
+             \frac{144(6z)^3}{2c^2}\frac{140}{z}<4\cdot10^{-12}.
+\]
+Centering can only decrease each contribution.
+
+\subsection{Both rows}
+These bounds prove the separate estimates. For the joint
+one, represent each adjoint applied to $h_i$ by the
+integrated coefficients against $h_i$, with the same cuts
+for both ends, reversing signs as necessary. By
+Cauchy--Schwarz, in the Euclidean norm with weights
+$1/C_j$ in global units, the part up to and excluding
+the central cut has norm at most
+$\sqrt{.16736}\|h_i\|/\sqrt{a_i}$. The remaining part
+has norm at most $2\cdot10^{-6}\|h_i\|/\sqrt{a_i}$.
+The two first parts have disjoint supports. Add these
+in squares and use the triangle inequality for the
+remainders. Since
+$\sqrt{.16736}+2\sqrt2\cdot10^{-6}<.410$,
+the cut bound gives \eqref{eq:both}, completing the proof.
+\begin{thebibliography}{T}
+\bibitem{W} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/wire.pdf}{Uniform curvature in a long gap for the Schur trace formula}.
+\bibitem{M} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/matched.pdf}{Certifying the response of a path to two unknown boundary functions}.
+\bibitem{R} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/response.pdf}{Centered response bounds for a box of link parameters}.
+\bibitem{S} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/stencil.pdf}{One frequency grid for integrals and uniform bounds}.
+\end{thebibliography}
+\end{document}

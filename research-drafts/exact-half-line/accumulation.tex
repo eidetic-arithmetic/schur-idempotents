@@ -1,0 +1,288 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Sch}{s}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title{Two more edges and the second accumulation point\\of Schur idempotent norms}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+Let $\sigma$ be the Schur multiplier norm of the two-sided infinite
+path with one pendant vertex. We prove $\min\N''=\sigma$, where $\N$
+is the set of norms of idempotent Schur multipliers. In fact the
+witnesses need only two ones per row and three per column. We also
+prove that every accumulation point at most $\sqrt2$ is approached
+from below. The argument uses a quantitative form of the following
+observation. In a connected finite mask of positive norm less than $\sqrt2$,
+every restriction of equal norm is a dominating set.
+\end{abstract}
+\maketitle
+
+\section{Results}
+A mask $A$ is a zero--one matrix viewed as a bipartite graph on
+its rows and columns. Its norm $s(A)$ is the operator norm of
+$T\mapsto A\circ T$ on operators between the corresponding complex
+$\ell^2$ spaces. We write $\N$ for the spectrum of finite such
+norms and $\N_{a,b}$ for the subset with at most $a$ ones in each
+row and $b$ in each column. A restriction is an induced subgraph.
+Write $S'$ for the set of accumulation points of $S$ and $S''=(S')'$.
+Let $Y_{i,j}$ consist of three paths of lengths $i,j,1$ edges
+meeting only at one endpoint, allowing zero and infinite lengths.
+Put
+\[
+ c=4/\pi,\qquad
+ \lambda_i=s(Y_{i,\infty}),\qquad \sigma=s(Y_{\infty,\infty}).
+\]
+Place the center on the column side.
+
+\begin{theorem}\label{th:main}
+The following statements hold.
+\begin{enumerate}
+\item $\min\N''=\min(\N_{2,3})''=\sigma$.
+\item Every $x\in\N'$ with $x\le\sqrt2$ is a limit of a strictly
+increasing sequence of finite mask norms.
+\item If a connected mask has positive norm below $\sqrt2$ and a finite
+restriction of equal norm, every vertex is in or adjacent to that
+restriction. In particular a connected infinite locally finite mask
+of positive norm below $\sqrt2$ always has its norm approached strictly
+from below.
+\end{enumerate}
+\end{theorem}
+
+Part (1) answers the fourth question of \cite[\S9]{EG}.
+Part (2) restricts the possibilities in Levene's question about
+accumulation only from above \cite[Question 4.9]{L}.
+In view of \cite[Theorem A]{EG}, a point approached only from above can only lie in $(\sqrt2,1.4645]$.
+The key to (1) is to compare every second arm length. We need
+no strictness for a one-edge extension.
+
+We use the following facts. Norms increase weakly under restriction
+enlargement, equal the supremum over finite restrictions, and take
+the maximum over finitely many disjoint components. Repeated or zero
+rows and columns may be deleted without changing the norm. See
+\cite[\S3]{EG}. For finite masks the norm is the least common bound
+on the squared vector lengths in an inner product factorization
+$A_{ij}=\ip{u_i}{v_j}$, by the Schur factorization theorem
+(see \cite[\S2]{G} for a short proof). All uses of factorization
+below can be made on finite sets.
+
+\section{A quantitative projection estimate}\label{sec:projection}
+Take $1\le t<\sqrt2$ and put
+\[
+ \rho=\rho(t)=2/t^2-1>0,\qquad Q=Q(t)=1+\rho^{-2}.
+\]
+Suppose $s(A)\le t$. In a finite restriction choose factor vectors
+of length $\sqrt t$, padding with private orthogonal coordinates.
+For two vertices $u,w$ sharing a neighbor $z$, write $f_u,f_w,f_z$
+for the corresponding vectors. Resolving along $f_z$ gives
+\begin{equation}\label{eq:angle}
+ \operatorname{Re}\ip{f_u}{f_w}\ge 1/t-(t-1/t)=t\rho.
+\end{equation}
+Indeed both components along the unit direction are $1/\sqrt t$
+and both orthogonal remainders have squared length $t-1/t$.
+This is the only step requiring $t<\sqrt2$.
+
+\begin{lemma}\label{lem:remove}
+Let $B$ be a restriction of $A$ and $X$ a set of vertices on one
+side of $B$. For each $u\in X$ suppose there is a two-edge walk
+$u,z,w$ in $A$ for which $w$ has no neighbor in $B$.
+Then
+\[
+ t^2-s(B\setminus X)^2\le Q(t)\big(t^2-s(B)^2\big).
+\]
+\end{lemma}
+\begin{proof}
+First let $B$ be finite and include the finitely many required
+walks in a finite restriction of $A$ to choose the vectors.
+Transpose to put $X$ on the row side. Let $P$ project onto the span
+of the column vectors of $B$. Since $P f_w=0$, \eqref{eq:angle}
+gives $\|(1-P)f_u\|\ge\sqrt t\,\rho$ for each $u\in X$.
+Projecting the rows thus gives a factorization of $B$ with squared
+lengths at most $t(1-\rho^2)$ on $X$ and at most $t$ elsewhere.
+
+Write $b=s(B)$. The case $b=0$ is immediate. Take a contraction $T$
+and a unit vector $\xi$ with $\|(B\circ T)\xi\|=b$, and let
+$\eta=(B\circ T)\xi/b$, $m=\sum_{u\in X}|\eta_u|^2$.
+The projected factorization gives
+\[
+ b=|\ip{(B\circ T)\xi}{\eta}|\le t\sqrt{1-\rho^2 m}.
+\]
+Indeed lift the input to the column vectors weighted by the coordinates
+of $\xi$, and the output test to the projected row vectors weighted
+by those of $\eta$. Their norms are at most $\sqrt t$ and
+$\sqrt{t(1-\rho^2m)}$, respectively, and the intervening operator
+is the contraction $T\otimes I$. Deleting $X$ from this test gives
+$s(B\setminus X)^2\ge b^2(1-m)$. Hence
+\[
+ t^2-s(B\setminus X)^2
+ \le t^2-b^2+b^2m
+ \le (1+\rho^{-2})(t^2-b^2).
+\]
+For infinite $B$, use finite restrictions with norms approaching
+$s(B)$ and the corresponding intersections with $X$. The witnesses
+still have no neighbor in the smaller restriction.
+\end{proof}
+
+\begin{cor}\label{cor:peel}
+If $w$ has distance at least two from $B$ in $A$, then for $r\ge2$,
+writing $B_{>r}$ for the vertices of $B$ at distance greater than $r$
+from $w$ in $A$,
+\[
+ t^2-s(B_{>r})^2\le Q(t)^{r-1}(t^2-s(B)^2).
+\]
+In particular if $s(A)=s(B)=t$, deleting any finite set from $B$
+in the component of $w$ leaves its norm unchanged.
+\end{cor}
+\begin{proof}
+For $j=2,\ldots,r$, remove the vertices of $B$ at distance $j$.
+They lie on one side by bipartiteness. On a shortest path back
+toward $w$ the vertex two steps back has no neighbor remaining, as
+all its neighbors have distance at most $j-1$. Apply
+Lemma~\ref{lem:remove} at each step. Every finite set in the indicated
+component lies in some ball about $w$.
+\end{proof}
+
+Taking $B$ finite in this corollary proves Theorem~\ref{th:main}(3).
+Indeed if $s(A)>0$ a finite $B$ of equal norm cannot be deleted
+completely. In an infinite locally finite connected graph a finite dominating
+set is impossible. Finite restrictions then approach the norm
+strictly from below.
+
+\section{The first point of the second derived set}\label{sec:second}
+We have $c<\sigma$ by \cite[Theorem D]{EG} and its finite pendant
+certificate. Here is an elementary upper bound $\sigma<\sqrt2$.
+For a finite restriction of $Y_{\infty,\infty}$ let $B$ be adjacency
+on the columns, joining two when they share a row. Its maximum degree
+is at most three. Use column vectors of Gram matrix $G=I+B/24$.
+For a row $a$ use its linear combination of the column vectors with
+coefficients $G^{-1}a^{\mathsf T}$, of squared length $aG^{-1}a^{\mathsf T}$.
+The remainder after $I-B/24$ in the inverse has operator norm at most
+$(1/8)^2/(1-1/8)=1/56$. A row with two entries therefore costs at most
+$2-2/24+2/56=41/21$ in squared length, and a singleton costs at most
+$1+1/56$. Rescaling the two families inversely gives
+$\sigma\le\sqrt{41/21}$.
+
+The ordinary two-sided path has norm $c$, as does a ray by finite
+restriction \cite[\S8]{EG}. Thus $c\le\lambda_i\uparrow\sigma$
+by exhaustion. For every fixed $i$, the norms $s(Y_{i,j})$ converge
+to $\lambda_i$ strictly from below by Theorem~\ref{th:main}(3).
+In fact increasing $j$ by two strictly increases the finite norm,
+since the new endpoint is at distance two from the old graph.
+
+\begin{prop}\label{prop:growth}
+For every $i\ge0$,
+\[
+ \lambda_{i+2}^2-\lambda_i^2
+ \ \ge\ \frac{\lambda_{i+2}^2-c^2}{Q(\lambda_{i+2})^{i+1}}.
+\]
+In particular once $\lambda_{i+2}>c$ the increase is strict.
+\end{prop}
+\begin{proof}
+Apply Corollary~\ref{cor:peel} with $A=Y_{i+2,\infty}$,
+$B=Y_{i,\infty}$, $t=\lambda_{i+2}$ and $w$ the new endpoint.
+The ball of radius $i+2$ reaches the center. What remains is a ray
+and a singleton, of norm $c$.
+\end{proof}
+
+Since $\sigma>c$, each parity subsequence is eventually strictly
+increasing. Thus $\sigma$ is a limit from below of distinct points
+of $(\N_{2,3})'$. On the other hand \cite[Theorem D]{EG} gives
+finiteness of $\N'$ below each $t<\sigma$. This proves
+Theorem~\ref{th:main}(1). In particular $\N'\cap[0,\sigma)$
+has order type $\omega$, starting at $c$ by \cite[Theorem C]{EG}.
+The same holds in the degree class since it already contains the paths.
+
+\subsection{Rate of approach}
+The preceding proof also gives two exponential bounds. For $i$ large,
+$\sigma^2-\lambda_i^2\ge (\sigma^2-c^2)Q(\sigma)^{-i-1}$
+by using $Y_{\infty,\infty}$ as the ambient graph and the point two
+steps past the finite endpoint as $w$. For this application all
+additional vertices of the ambient graph are outside $B$.
+For the other bound fix $r>1$ sufficiently close to one that
+$(r+r^{-1})c/2<\sigma$. Put $m_i=s(Y_{i,i})$ and choose a fixed
+$K>0$ with $\sqrt{1+K^{-2}}\le(r+r^{-1})/2$. Then for large $i$,
+\[
+ \sigma\le m_i\sqrt{1+K^2 r^{2-2i}} .
+\]
+For clarity, use the path interpolation of \cite[Lemma 2.1]{T}.
+Scale the central $Y_{i,i}$ mask by $b=\sqrt{1+K^2 r^{2-2i}}$,
+with vector costs at most $bm_i$. Multiply vectors at distance $j$
+along each long arm by $\cos\theta_j$, where $\theta_0=0$,
+$\tan\theta_j=Kr^{j-i}$ for $1\le j\le i$ and $\theta_j=\pi/2$
+farther out. Use $\theta_1$ at the pendant vertex. All edges at
+the center now have value one. On each ray beyond the center add
+an orthogonal path factor weighted by $\sin\theta_j$. The required
+edge entries before this weighting are
+\[
+ \frac{1-b\cos\theta_j\cos\theta_{j+1}}
+      {\sin\theta_j\sin\theta_{j+1}},\qquad j\ge1.
+\]
+They are nonnegative and at most $(r+r^{-1})/2$, by
+$\sqrt{(1+x^2)(1+y^2)}\le 1+(x^2+y^2)/2$ at two finite tangents
+and by the choice of $K$ at the transition. Arbitrary edge weights
+of modulus at most one on a path cost at most $c$ by averaging
+vertex signs. Thus the extra path factors have cost at most
+$(r+r^{-1})c/2<m_i$ for large $i$. Squared lengths of the sums
+are bounded by $bm_i$. Since $m_i\le\lambda_i$, this gives the upper
+bound $\sigma^2-\lambda_i^2=O(r^{-2i})$.
+
+\section{A left gap forces a right gap below the square root of two}
+\label{sec:gap}
+Suppose $0\le y<x<T<\sqrt2$, $x\in\N$, and $(y,x)\cap\N$ is empty.
+Put $h=\lfloor x^2/(x^2-y^2)\rfloor$. We have $x\ge1$.
+Any finite mask of norm at least $x$ contains a connected restriction
+$B$ of norm at least $x$ with at most $h$ vertices on each side,
+by the finite witness theorem \cite[\S4]{EG} followed by taking a
+component. This is also the left-gap criterion of \cite{F}.
+
+Consider a connected reduced finite mask $A$ of norm $t$ with
+$x<t\le T$, and choose such a $B$. If $B$ fails to dominate,
+choose a vertex $w$ at distance exactly two from $B$ by connectedness.
+Since $B$ is connected, all its vertices are within $2h+1$ of $w$.
+Corollary~\ref{cor:peel} gives
+\[
+ t^2\le Q(T)^{2h}(t^2-s(B)^2)
+ \le Q(T)^{2h}(t^2-x^2).
+\]
+It follows that
+\[
+ t\ge x\big(1-Q(T)^{-2h}\big)^{-1/2}>x .
+\]
+In the other case $B$ dominates. Reduced degrees at norm at most
+$T$ have a common bound $D(T)$ by \cite[Appendix A]{EG}. Thus $A$
+has at most $2h(1+D(T))$ vertices. This leaves only finitely many
+norms, again bounded away from $x$ on the right.
+
+If any mask has norm slightly above $x$, a finite restriction still
+has norm above $x$ and at most the original value. Reduce and take
+a largest-norm component. The previous paragraph therefore proves
+a right gap in $\N$. By closedness, each accumulation point lies
+in $\N$. Consequently every accumulation point below $\sqrt2$
+must be approached from below, and the approaching masks may be
+chosen finite by the restriction formula. At $\sqrt2$ the same
+conclusion follows from \cite[Theorem A]{EG}, or from the all-ones
+row above the identity matrices, whose norms
+$\sqrt{2j/(j+1)}$ increase to $\sqrt2$.
+This proves Theorem~\ref{th:main}(2).
+
+\begin{thebibliography}{EG}
+\bibitem{EG} N. Etz and J. Gray, \emph{Row degree and the set of norms
+of idempotent Schur multipliers}, version 1.0,
+\href{https://doi.org/10.5281/zenodo.25303561}{doi:10.5281/zenodo.25303561}.
+\bibitem{F} J. Gray, \emph{Finite obstructions and one-sided Schur norm limits},
+\href{https://github.com/Jason1649/Math/tree/main/papers/07-Fourier-Norm-Spectra/Amenability-and-Schur-Obstructions}{Fourier norm spectra manuscripts}.
+\bibitem{G} J. Gray, \emph{Strict separation of idempotent multiplier norms},
+\href{https://github.com/Jason1649/Math/tree/main/papers/07-Fourier-Norm-Spectra/Separation-of-Idempotent-Norms}{Fourier norm spectra manuscripts}.
+\bibitem{L} R. H. Levene, \emph{Norms of idempotent Schur multipliers},
+New York J. Math. 20 (2014), 325--352.
+\bibitem{T} \emph{The tripod threshold for Schur idempotent norms},
+\href{https://github.com/Jason1649/Math/tree/main/research/schur-idempotent-norms}{research note in this directory}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,338 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=.96in]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\meas}{\,d\nu}
+\title[Opposite signs at the two ends]{Opposite signs at the two ends of a path\\
+in the row-two Schur spectrum}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+The leading effects of a positive and a negative end cannot
+cancel in the row-two problem, at any integer offset. We prove
+a uniform separation after normalizing at the last marked column
+of the positive end. We also separate both corrections
+for one leaf on a cycle from every sum of two end corrections.
+An interpolation in the optimal Gram with two distant leaves
+controls the infinite tail of the list of ends. The remaining
+937985 cases are covered by 1946 trials.
+\end{abstract}
+\maketitle
+
+\section{Separation}
+Write $s$ for Schur multiplier norm on operators. Let $Y$
+be the double ray with a single extra leaf, $\sigma=s(Y)$ and
+$p$ its maximizing probability in the trace formula. Use the
+notation of \cite[\S1]{T}. Sites on the spine are numbered by
+integers, even sites $2i$ being columns $i$. A mark is an extra
+leaf. Write
+\[
+ r=0.88883153133\ldots,\quad \rho=r^2,\quad
+ a=\lim_{i\to\infty}p_{2i}/\rho^i,\quad U=\A/a,
+ \qquad H=\mathcal W/a-2U,\quad J=\mathcal W/a+2U .
+\]
+Here $p_{2i}$ is at distance $2i$ from the branch. Two marks
+on a double ray at column distance $d$ give excess over
+$\sigma$ asymptotic to $\A\rho^d$ by \cite{V}. A cycle on
+$2d$ vertices with one mark has deficit asymptotic to
+$aH\rho^d$ for even $d$ and excess asymptotic to $aJ\rho^d$ for odd $d$ by \cite{M}.
+
+Take all ends $B\in\B$ of \cite{T}. These are rays starting at
+column zero with finitely many marks on columns and $s(B)<\sigma$,
+and the bare fork (two extra arms of length two at zero).
+A mark at zero extends the ray. Define
+\[
+ G_B=G_0(B)=\lim_{d\to\infty}
+              \frac{s(B_d)-\sigma}{a\rho^d},
+\]
+where $B_d$ has one more mark at column $d$. All are nonzero
+by \cite[Theorem 1.1]{L}. The negative values are precisely
+the fifteen $G(W)$ of \cite[Table 1]{S} by \cite{F,L}.
+Put
+\[
+ \mathcal P=\{U\}\cup
+ \{\rho^{m(B)}G_B:G_B>0\},\qquad
+ \mathcal D=\{-G(W): W\text{ in the table}\}.
+\]
+Use the last marked column $m(B)$ of $B$, or zero for the fork.
+Set
+\[
+ E=\{0\}\cup
+   \{a\rho^j v:j\in\Z,\ v\in\mathcal P\cup(-\mathcal D)\}.
+\]
+Thus $E=D\cup F$ in the notation of \cite{T}.
+
+\begin{theorem}\label{th:sep}
+For $p'\in\mathcal P$, $u\in\mathcal D$ and $j\in\Z$,
+\[
+ 10^{-5}<p'<0.2,\qquad |p'-u\rho^j|>10^{-10}.
+\]
+Moreover
+\[
+                   \operatorname{dist}(-aH,E+E)>10^{-9}a,\qquad \operatorname{dist}(aJ,E+E)>10^{-10}a .
+\]
+\end{theorem}
+
+\begin{cor}\label{cor:closed}
+There is a constant $c>0$ such that
+$|x+y|\ge c(|x|+|y|)$ for all $x,y\in E$. In particular
+$E+E$ is closed and countable.
+\end{cor}
+\begin{proof}
+For opposite signs divide by the factor $a\rho^i$ of the
+positive term, leaving $p'$ and $-u\rho^j$. If $u\rho^j>1$
+the ratio is above $1/2$. Otherwise use Theorem~\ref{th:sep},
+which gives $c=10^{-11}$. The set $E$ is closed by
+\cite[Theorem 1.1]{T}, and any bounded sequence of sums
+has bounded summands.
+\end{proof}
+
+\section{One interpolation controls all long ends}
+Write $B^0_m$ for a ray with a single mark at column $m$.
+
+\begin{lemma}\label{lem:long}
+For every positive end with $m=m(B)\ge145$,
+\[
+             \rho^{145}G_{B^0_{145}}\le \rho^m G_B\le U .
+\]
+\end{lemma}
+\begin{proof}
+For the first bound, mark column $m+l$ as well. Delete the
+marks before $m$ and begin the ray at $m-145$. Apply
+restriction monotonicity, subtract $\sigma$, divide by
+$a\rho^l$ and let $l$ tend to infinity.
+
+For the other bound start with the full double ray with
+marks at $m,m+l$ and take a Hilbert factorization of optimal
+cost $s_l$. We show for fixed $m$ and all sufficiently large
+$l$ that we can replace the left end to obtain $B_{m+l}$ at
+cost at most $s_l$. Here and below costs are squared lengths.
+The earlier marks of $B$ lie at sites in $\{0,2,\ldots,24\}$
+and omit at least one of $20,22,24$ by \cite[Table 1]{C}.
+
+Consider the thirty columns at sites $32,30,\ldots,-26$.
+Both their Gram and a dual Gram converge as $l\to\infty$
+to the two blocks of \cite[Theorem 2.1]{A} at index $m-16$.
+Indeed take any subsequential limit on finite sets, retaining
+all vectors except the escaping leaf. This is an optimal
+factorization on $Y$ centered at $m$, since $s_l\to\sigma$.
+The column Gram there is unique by \cite[Theorem 1.1]{X}.
+Dual vectors for each of the thirty columns are obtained
+recursively from the singleton row at $m$ by subtracting
+the previous dual from the next spine row towards the left.
+These are dual against the entire column family for each $l$.
+In the limit the singleton and all these rows must lie in the
+closed span of the columns. In fact their projections already
+cost $\sigma$ by the inverse identities in that same theorem.
+Thus the limiting dual Gram is the corresponding block of the
+inverse of the full column Gram.
+
+Retain all sites starting at $33$ and the two marks. Apply
+\cite[Proposition 2.1 and \S2]{G} with the above pair of
+Grams. Its three replacements for the three omitted-site
+choices all apply at $m-16\ge47$. They have strict slack
+$10^{-7}$ below $\sigma$ on every replaced vector at the
+limiting pair. The same matrices therefore work at cost
+$\sigma$ on these vectors for all sufficiently large $l$.
+Delete any unwanted additional leaves. Since $s_l\ge\sigma$,
+this gives $s(B_{m+l})\le s_l$. Divide the excesses by
+$a\rho^l$ and take the limit.
+\end{proof}
+
+\section{Trials on a growing path}\label{sec:tests}
+Run \texttt{python3 opposite.py} with python-flint. Integer
+arguments can select a sublist of last marked columns. We detail
+the verification, which uses Arb at $264$ bits and the enclosures
+for $\sigma,r$ in \cite{P}.
+
+\subsection{Covering the list}
+Use $m=0$ for the fork. For $m=12$ require both earlier marks
+$10,11$ in column indexing. For $13\le m\le145$ forbid the
+sets of \cite[Table 1]{C}, divided by two. This gives all
+positive ends through $145$ by \cite[\S3]{L}. Each integer
+code $z$ uses bit $i$ for a mark at earlier column $i$.
+The data in \texttt{opposite.json.xz} give pairs consisting
+of a code and a vector of positive integers. The coverage
+counts, including the single fork trial, are
+\[
+\begin{array}{r|rr}
+ m &\text{ends}&\text{trials}\\\hline
+ 0,\ 12&1025&4\\
+ 13,14&7680&26\\
+ 15\text{--}26&35840&91\\
+ 27\text{--}40&83456&181\\
+ 41\text{--}114&530432&1110\\
+ 115\text{--}145&222208&465
+\end{array}
+\]
+Through $145$ every allowed code contains some trial code with all its
+additional marks passing the optional row test below.
+
+\subsection{Checking a trial}
+Use the notation and the bound of \cite[Theorem 3.2]{R}.
+Set
+\[
+ l=\begin{cases}0&m\le114,\\20&m>114,\end{cases}
+ \quad k=2m+l,\quad b=k+99,\quad D=k+430,\quad Q_s=r^{k-s}.
+\]
+The reference masses $q_s$ are $Q_s$ on even sites and
+$2rQ_s/(1+\rho)$ on odd sites. Read the integers divided by
+$10^{29}$ as masses $P$ on sites $0,\ldots,D$, then the leaves
+in order (including the mark at $m$). For the fork use the
+spine then the two extra arms from the center out, checking
+the arms agree. Continue with $q$ beyond $D$. The supremum
+for this reference is $r^k G_B$. The program checks the
+envelopes, ratios and displacement conditions in \cite[\S\S2--3]{R}.
+For the fork only, allow displacement eight in place of two
+from $k+181$ through $D$, and use $200$ in place of $50$ for
+the exterior error. Indeed the corresponding sum in
+\cite[Lemma 3.1]{R} is at most
+$3r^{-180}(0.81)^{125}+32/0.19<200$.
+
+Compute the log mass residuals $\eps_s$ (integrated coverage
+less $\sigma P_s$) and the cut flux of that lemma. Their sum
+is the trial gain. Check every residual through $k+176$,
+including the attachments, is strictly negative, with total
+loss below $2\cdot10^{-11}$ and residual at $b$ below
+$-8\cdot10^{-12}$. Using the three sums of \cite[\S3]{R}
+the remaining tests are
+\[
+ A_0<8\cdot10^{-12},\quad A_2<0.01,\qquad
+ -\sum_{\rm head}\eps_s+A_0+\frac{A_1^2}{4(1-A_2)}<10^{-9}.
+\]
+Add the last expression to the trial gain for the upper
+bound. Multiply both endpoints by $r^{-l}$ to enclose
+$\rho^m G_B$. For a missing earlier mark at site $i$ with
+sum $Z_i$ of incoming messages, allow it optionally if
+\[
+               \int_0^\infty\frac{1}{t(t/P_i+Z_i)}\meas<\sigma,
+                       \qquad d\nu=2\,dt/\pi .
+\]
+The extension in \cite[Theorem 3.2]{R} gives the same
+enclosure for every subset of the optional marks.
+
+\subsection{Integral errors}
+Use $t=\beta^j$, $\beta=14/13$, $-930\le j\le2350$,
+with weights $2t\log(\beta)/\pi$. Compute messages in both
+directions by elimination with leaf contribution $P_{i^*}/t$
+at site $i$. In the fork each extra arm with masses $u,v$
+contributes $(t/u+v/t)^{-1}$ at zero. At the right cut
+use exactly the two-step recursion of \cite[\S4]{S} for
+the pure growing side and its log derivative. Take $700$
+steps with error enlargement $10^{-65}$ above
+$(2+12\cdot700)\rho^{699}$. For the deleted decreasing
+half of the reference, start the incoming message at
+$k-901$ in $[0,2]$ since $q_{k-901}<\beta^{-930}$.
+
+All incident masses on the tested sites and the cut are
+below $K=4r^{-430}$. Thus the error for each integrated
+coverage and for the flux is at most
+\[
+ 2\beta^{-930}+6K^2\beta^{-2350}
+       +\frac{10^6K}{\exp(3\pi/\log\beta)-1}<10^{-25}
+\]
+by the same sampling estimate as \cite[\S4]{S}. It uses only
+degree at most three and the incident bound. For the optional
+row test take odd truncations on the right. The integrand is
+a positive spectral sum of $(t^2+\lambda^2)^{-1}$ for
+weighted adjacency, with weights totaling $P_i$. Its value
+at zero is at most $\sum_{u>i}1/P_u$ along the spine, by
+the alternating preimage on the rows to the right, as in
+\cite[Theorem 1.1]{R}. This is below $2\cdot10^{12}$ by the
+check through $D$ and the pure tail. Thus the integral is
+bounded by $\sqrt{2\cdot10^{12}K}$ by Cauchy--Schwarz. Use
+the relative error for positive spectral sums of
+\cite[\S2]{P}, with these low and high frequency bounds.
+An absolute allowance is
+\[
+ 10^{14}\beta^{-930}+4K\beta^{-2350}
+       +\frac{4\cdot10^{14}K}{\exp(\pi^2/\log\beta)-1}<10^{-12}.
+\]
+All bounds are uniform in the truncation. The real frequency
+bounds give domination for passage to the limit.
+
+\section{Two arithmetic tests}
+\begin{proof}[Proof of Theorem~\ref{th:sep}]
+Use the intervals of Section~\ref{sec:tests}. For $m=145$
+the trial with no earlier marks gives
+$\rho^{145} G_{B^0_{145}}>0.0202243$. Therefore also use the
+single interval $[0.0202243,0.0202254]$ for $U$ and all
+$m\ge145$, by Lemma~\ref{lem:long} and \cite[Theorem 1.1]{I}.
+For each interval check the bounds on $p'$ and separation
+from $u\rho^j$, $-60\le j\le60$, with $u$ from \cite[Table 1]{S}
+including the unit error on its integer. Outside the tested range
+the terms are below $10^{-6}$ or above $1000$ by the endpoint
+checks. This proves the first assertion.
+
+For the winding comparisons use \texttt{separation.py},
+called by the same program. The enclosures through $145$
+are also saved in \texttt{end\_bounds.json}, with rows
+$(m,z,f,l,u)$ giving the optional marks as a bit mask $f$
+and lower and upper endpoints in units of $10^{-16}$. These are checked against the computed intervals.
+
+One refinement matters. Put
+\[
+             x_0=0.0202248753551196,\qquad e=10^{-12}.
+\]
+For $m=146,\ldots,153$ run the same trials. When the lower
+bound exceeds $x_0+e$, every superset of its marks also
+passes that lower test by restriction. Otherwise require
+the upper bound to lie below $x_0-e$, allowing additional
+marks by the optional test alone. These $69$ trials cover
+all $8\cdot7168$ cases. At $153$ the lower test holds for
+the bare end, so the deletion argument in Lemma~\ref{lem:long}
+gives it for every $m\ge153$. Thus for all $m>145$ and for
+$U$ the intervals
+\[
+       [0.0202243,x_0-e],\qquad
+                [x_0+e,0.02022537887755]
+\]
+suffice by that lemma and \cite{I}. This excision handles
+a near coincidence in the positive winding test.
+
+It remains to test sums in units of $a$ against
+$2U-\mathcal W/a$ and $2U+\mathcal W/a$ with closed error
+intervals of radii $10^{-9}$ and $10^{-10}$ respectively,
+using \cite{M,I}. For sums of magnitude at most one the positive
+terms have exponent at least $-110$. Indeed a positive term
+$p'\rho^i$ with $i<-110$ alone exceeds one, and even with
+a negative term the absolute sum is at least
+$10^{-10}\rho^i>1$ by the first assertion. The negative
+terms have exponent at least $-200$ since
+$10^{-5}\rho^{-200}>1+0.2\rho^{-110}$. Terms of exponent
+above $180$ are included in $[-10^{-18},10^{-18}]$
+together with zero.
+
+Form all the indicated single-term intervals, rounding
+outwards in units of $10^{-18}$. Merge overlaps and sort.
+For each interval $[a_i,b_i]$ in increasing order and target
+$[L,R]$, take the greatest $j$ with $a_i+a_j\le R$.
+Check $b_i+b_j<L$ whenever such $j$ exists. This suffices
+since the upper endpoints also increase, and $j$ can only
+decrease. Both tests give disjointness. Closedness by
+Corollary~\ref{cor:closed}, using only the first assertion,
+gives the strict distance bounds.
+\end{proof}
+\begin{thebibliography}{T}
+\bibitem{T} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/tangent.pdf}{The tangent set of row-two Schur accumulation points at the first perfect point}.
+\bibitem{V} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/even.pdf}{The leading interaction of sparse leaves at the first perfect Schur norm}.
+\bibitem{M} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/monomer.pdf}{Alternating monomers, a moment problem, and the exact winding correction for Schur idempotents}.
+\bibitem{L} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/end-law.pdf}{The leading effect of a fixed end on the norm of a Schur idempotent}.
+\bibitem{S} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/scattering.pdf}{Computing the end coefficients for Schur idempotents by a finite system and an alternating sum}.
+\bibitem{F} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/fifteen.pdf}{Fifteen sequences give all accumulation points just below the first Schur interval}.
+\bibitem{G} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/graft.pdf}{Replacing the end of an infinite ray at the first perfect Schur norm}.
+\bibitem{C} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/one-end.pdf}{An accumulation point requiring two ends in the Schur idempotent norm spectrum}.
+\bibitem{A} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/arm-table.pdf}{Computing both Grams on an infinite ray at the first perfect Schur norm}.
+\bibitem{X} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/localization.pdf}{Localization of an optimal Gram at the first perfect Schur norm}.
+\bibitem{R} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/anchor.pdf}{Testing two rows at once in the variational problem for Schur end coefficients}.
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/precision.pdf}{High precision enclosures of the first perfect Schur norm and its geometric decay parameter}.
+\bibitem{I} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/interaction.pdf}{Computing the even interaction constant for Schur idempotents}.
+\end{thebibliography}
+\end{document}

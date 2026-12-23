@@ -1,0 +1,607 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\dd}{\,d}
+\newcommand{\HS}{\mathrm{HS}}
+\title[Sharp loss at a periodic Schur norm]{The sharp loss at a periodic Schur norm\\
+and the longest run of equally spaced leaves}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+At odd minimum spacing $q$ the Schur norm of a path with
+leaves is maximal at the full periodic pattern. If the longest
+run at spacing $q$ contains $m$ marks, the loss from this
+maximum is asymptotic to $D_q\pi^2/m^2$, uniformly in all
+other gaps. We give a cell formula for $D_q>0$ and the sharp
+constant for recovery by finite submatrices. For a general
+periodic matrix with a positive stationary probability and
+invertible weighted adjacency we prove a limit theorem under
+a connectivity condition on its spectral sign. Weakening every
+$m$th join gives a transition from a constant mass profile to
+a sine-squared profile. The proof uses a squared distance
+identity for the polar factor. No smooth dependence of the
+optimizing probabilities on the matrix is required.
+\end{abstract}
+\maketitle
+
+\section{The longest run}
+Write $s$ for the Schur multiplier norm on operators between
+complex coordinate Hilbert spaces. We identify a bipartite
+graph with its biadjacency matrix and allow real edge weights.
+Let $P(S)$ be the double ray with an extra leaf at each site
+of $S\subseteq\Z$, and put
+\[
+             f(S)=s(P(S)),\quad T_q=f(q\Z),\quad c=4/\pi.
+\]
+Fix a positive odd integer $q$. Suppose $S$ is nonempty and
+successive marks in $S$ are at least $q$ apart. Let $m=m(S)$
+be the largest number of terms in an arithmetic progression
+in $S$ with difference $q$, allowing infinity. By
+\cite[Theorem 1.1]{F}, $f(S)\le T_q$ with equality exactly
+when $m=\infty$.
+
+\begin{theorem}\label{th:run}
+There is a constant $D_q>0$ such that uniformly over all
+such $S$ with $m<\infty$,
+\[
+                 T_q-f(S)=\frac{\pi^2 D_q+o(1)}{m^2}
+                          \qquad(m\to\infty).
+\]
+There is no parity restriction on the larger gaps.
+\end{theorem}
+
+For example, the finite pattern $\{0,q,\ldots,(m-1)q\}$,
+its periodic repetition with a joining gap $q+1$ or $q+2$,
+and the finite path of $mq$ sites with these marks centered
+in their respective $q$-site cells all have the same leading
+loss. This gives the sharp rate for the interruption costs
+of \cite{G}.
+
+\begin{cor}\label{cor:finite}
+Let $L_k$ be the supremum of the norms of submatrices of
+$P(q\Z)$ on at most $k$ rows and $k$ columns. Then
+\[
+                \lim_{k\to\infty} k^2(T_q-L_k)
+                        =\frac{(q+1)^2}{4}\pi^2 D_q.
+\]
+\end{cor}
+
+The constant will be given by a quadratic minimization on a
+single cell. Our proof splits into a periodic theorem and a
+comparison by reflection. The periodic theorem also computes
+the effect of a defect whose strength tends to zero.
+
+\section{A periodic theorem}\label{sec:period}
+Use cells indexed by $i\in\Z$, each with sites $a=1,\ldots,d$.
+For a translation invariant operator $M$ write
+$M_{ia,jb}=M_{ab}(j-i)$, or $M(l)$ for its $d$ by $d$ block
+at displacement $l$. Let $A$ be a bounded real symmetric
+bipartite adjacency, translation invariant, with $A(l)=0$
+for $|l|>1$. Translation may interchange the colors.
+Assume that for some positive probability $p=(p_a)$,
+extended periodically, the following hold:
+\begin{enumerate}
+\item $H=\diag(\sqrt p) A\diag(\sqrt p)$ is invertible, and
+$B=|H|$ has diagonal $B_{ia,ia}=T p_a$ for a constant $T$.
+\item With $J=\sgn H$, the graph on all sites having edges
+where $J_{ia,jb}\ne0$ is connected.
+\end{enumerate}
+The hypotheses imply $T=s(A)$, as shown below.
+For $m\ge1$, $0\le\lambda\le1$, multiply by $\lambda$
+all entries across the joins between $im-1$ and $im$ for
+$i\in\Z$, in both directions. Denote the resulting Schur norm
+by $T_m(\lambda)$. In particular $T_m(0)$ is the norm of
+the restriction to $m$ consecutive cells.
+
+Write $\tr_m$ for the sum of diagonal entries over cells
+$0,\ldots,m-1$ on $m$-periodic operators, and
+$\|M\|_m^2=\tr_m(M^*M)$.
+This is an unnormalized squared Hilbert--Schmidt norm per
+period. Products of bounded periodic operators obey trace
+cyclicity, for example by the Fourier representation on a
+cell of length $m$.
+
+\subsection{Two constants}
+For $\chi\in\R^d$ define the skew-symmetric matrix
+\[
+           C_{\chi,ab}(l)=(l+\chi_b-\chi_a)J_{ab}(l).
+\]
+It is bounded since $J$ has exponential decay. Indeed $J,B$
+and $B^{1/2}$ are analytic functions of $H$ near its compact
+spectrum separated from zero, with the positive and negative
+parts treated separately. Their matrix symbols in the Fourier
+variable extend holomorphically to a strip, by the contour
+formula and compactness of the real circle. Put
+\begin{equation}\label{eq:cell}
+ D=\min_{\chi,Y}\ \tfrac12\|(Y+C_\chi)B^{1/2}\|_1^2,
+ \qquad \gamma=2\sum_{a,b} H_{ab}(1)J_{ab}(1).
+\end{equation}
+The subscript $1$ on the norm here means one cell.
+Take $Y$ real, symmetric, invariant under translation by
+one cell, with square summable block coefficients. Multiplication
+on the right by $B^{1/2}$ makes sense in this Hilbert space.
+A minimizing $Y$ is bounded. Both constants are positive.
+
+\begin{theorem}\label{th:period}
+If $m(1-\lambda_m)\to h\in[0,\infty]$, then
+\begin{equation}\label{eq:main}
+      \lim_{m\to\infty}m^2\big(T-T_m(\lambda_m)\big)
+                        =D\,\theta_h^2 ,
+\end{equation}
+where $\theta_\infty=\pi$ and for finite $h$ the unique
+$\theta_h\in[0,\pi)$ solves
+\[
+                  2D\theta_h\tan(\theta_h/2)=h\gamma .
+\]
+For any maximizing probability $x^{(m)}$ in the period
+formula, the functions obtained by linearly interpolating
+$\sqrt{m x^{(m)}_{ia}/p_a}$ at positions $i/m$ on
+$\TT=\R/\Z$ converge uniformly for each $a$ to
+\[
+     u_h(x)=c_h\cos\big(\theta_h(x-1/2)\big),\qquad 0\le x\le1,
+\]
+with $c_h>0$ chosen for unit $L^2$ norm.
+\end{theorem}
+
+In particular every fixed attenuation $\lambda<1$ gives the
+same leading constant $\pi^2D$ as deleting all those joins.
+For the comb in Theorem~\ref{th:run} we take
+$D_q=D$ with $d=q+1$.
+
+
+\section{A squared distance and its infinitesimal version}
+For $m$-periodic real numbers $u_{ia}\ge0$ let $U=\diag(u)$
+and normalize by
+\[
+                         \sum_{i=0}^{m-1}\sum_a p_a u_{ia}^2=m .
+\]
+In subscripts such as $u_i$ we also use $i$ to denote a whole
+site, when no cell coordinate is needed. Let $V$ range over real
+symmetric $m$-periodic orthogonal operators. Put
+\[
+ Z_{ia,ia}=(-1)^{\lfloor i/m\rfloor},\quad Z\text{ diagonal},
+ \qquad V'=ZVZ,\qquad w=(1+\lambda)/2 .
+\]
+Although $Z$ changes sign under translation by $m$, $V'$
+is $m$-periodic. The weighted adjacency after weakening the
+joins is $wH+(1-w)ZHZ$, denoted by $H_\lambda$.
+
+\begin{lemma}\label{lem:cost}
+With
+\[
+ \mathcal E_m(u,V)=\tfrac12\|(V U-UJ)B^{1/2}\|_m^2 ,
+\]
+we have
+\begin{align}
+ \mathcal E_m(u,V)&=mT-\tr_m(V U H U),\label{eq:polar}\\
+ m(T-T_m(\lambda))&=
+   \min_{u,V}\big\{w\mathcal E_m(u,V)+(1-w)\mathcal E_m(u,V')\big\}.
+                                                    \label{eq:cost}
+\end{align}
+In particular $s(A)=T$.
+\end{lemma}
+\begin{proof}
+Expand the square, using $V^2=J^2=I$, $JB=BJ=H$ and
+$\tr_m(U^2 B)=mT$. This gives \eqref{eq:polar}.
+Use the period formula \cite[Lemma 4.1]{F} for the
+weighted graph:
+\[
+                  m T_m(\lambda)=\max_u \tr_m|U H_\lambda U|.
+\]
+Indeed its probabilities are $p_a u_{ia}^2/m$. The formula
+applies unchanged to real weights. For completeness, close
+an even number of periods into a cycle, average the vertex
+probabilities under period translations by concavity of the
+weighted trace norm in the probabilities, and take the Fourier
+sum over cell phases. After normalization it converges uniformly
+on the probability simplex to the integral giving $\tr_m$.
+Every finite restriction fits into sufficiently long cycles.
+Conversely opening one join with these repeated probabilities
+has trace cost tending to zero, since there are a fixed
+number of edges across that join. Trace duality on the
+bipartite graph therefore gives the formula as in \cite{F}.
+
+For fixed $u$ the maximizing $V$ in the trace pairing with
+$U H_\lambda U$ can be taken to be its sign, with value one
+on the kernel. The operator is real, symmetric and periodic.
+Now use \eqref{eq:polar} twice, noting that the diagonal
+trace is unchanged by conjugation by $Z$. For $\lambda=1$
+the minimum vanishes at $U=I,V=J$.
+\end{proof}
+
+Taking $U=I,V=J$ also gives
+\[
+        2\gamma=\mathcal E_m(\boldsymbol 1,ZJZ)>0 .
+\]
+Indeed each orientation of the changed join contributes once
+to the trace per period, with the entry changing sign. The
+strict inequality follows from invertibility of $B$ and the
+existence of a nonzero entry of $J$ across the partition
+by the two values of $Z$, by connectivity.
+
+\begin{lemma}\label{lem:cell}
+The minimum in \eqref{eq:cell} exists and $D>0$.
+For each $\chi$ the minimizing $Y$ is bounded, satisfies
+$YJ+JY=0$, and is given by
+\begin{equation}\label{eq:syl}
+                BY+YB=BC_\chi-C_\chi B .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $C=C_\chi$ and let $\delta I\le B$ with $\delta>0$.
+Orthogonal variation against all symmetric matrices in
+the translation invariant Hilbert space gives
+\eqref{eq:syl}. The unique solution is
+\[
+                  \int_0^\infty e^{-tB}(BC-CB)e^{-tB}\dd t ,
+\]
+converging in operator norm and in the one-cell norm.
+This gives the minimizer by strict convexity. The
+displacement and site differences defining $C$ implement
+a commutator of $J$ with the diagonal $i+\chi_a$. Thus
+$CJ+JC=0$ by $J^2=I$, justified entrywise by exponential
+decay. The integral gives $YJ+JY=0$ as well.
+
+The objective is bounded below by
+$\delta(\|Y\|_1^2+\|C\|_1^2)/2$ by symmetry and skew
+symmetry. Fix $\chi_1=0$. A bound on $\|C\|_1$ then bounds
+all $\chi_a$ by following fixed finite paths of nonzero
+entries of $J$ from $(0,1)$ to $(0,a)$. A path from $(0,1)$
+to $(1,1)$ makes $\|C\|_1$ bounded away from zero, since
+the differences sum to one. Compactness in the finitely
+many remaining coordinates proves the assertions.
+\end{proof}
+
+In particular the cell formula uses only finite matrices
+at each Fourier angle. In a basis diagonalizing the symbol
+of $B$ with eigenvalues $b_i>0$, take the symbol of $C$
+in that basis. Equation \eqref{eq:syl} multiplies its
+$ij$ entry by $(b_i-b_j)/(b_i+b_j)$ to obtain the symbol
+of $Y$. The minimized integrand in \eqref{eq:cell} becomes
+\[
+                    \sum_{i,j}\frac{b_i b_j}{b_i+b_j}|C_{ij}|^2
+\]
+after pairing $ij,ji$. Average over the circle, then minimize
+over $\chi$.
+
+\section{The lower bound on the loss}\label{sec:liminf}
+Take a sequence of normalized $u,V$ on which
+\begin{equation}\label{eq:bounded}
+               m\big(w\mathcal E_m(u,V)
+                    +(1-w)\mathcal E_m(u,V')\big)=O(1).
+\end{equation}
+Here and below $w=(1+\lambda_m)/2$. This is the scale
+of \eqref{eq:main}, and trials with this bound are constructed
+in the next section. We will extract an $H^1$ function
+$u_*$ on the circle.
+
+\subsection{Compactness and the value at the join}
+For any pair of distinct sites $i,j$, symmetry gives
+\begin{align*}
+ |V_{ij}u_j-u_i J_{ij}|^2+|V_{ji}u_i-u_j J_{ji}|^2
+ &\ge |J_{ij}|^2\frac{(u_i^2-u_j^2)^2}{u_i^2+u_j^2}\\
+ &\ge |J_{ij}|^2(u_i-u_j)^2 ,
+\end{align*}
+with zero understood if both vanish. This follows by
+minimizing in the common matrix entry. Since $w\ge1/2$
+and $B\ge\delta I$, \eqref{eq:bounded} controls the sum of
+these differences over any fixed edge orbit of $J$ in one
+period by $O(1/m)$. Following the finite paths used in
+Lemma~\ref{lem:cell} and summing all translates yields
+\begin{equation}\label{eq:h1}
+         \sum_{i=0}^{m-1}\Big(
+           |u_{i+1,1}-u_{i1}|^2+\sum_a |u_{ia}-u_{i1}|^2
+                                      \Big)=O(1/m).
+\end{equation}
+All linear interpolations are bounded in $H^1(\TT)$, and
+after extraction converge uniformly to the same nonnegative
+$u_*$, with $\int_\TT u_*^2=1$.
+
+If $h=\infty$, choose one nonzero entry of $J$ joining
+cells on opposite sides of the boundary at zero. For large
+$m$ its two sites $i,j$ have opposite signs in $Z$. In
+\eqref{eq:bounded} both $V_{ij}$ and $-V_{ij}$ occur with
+coefficients at least $1-w$. Adding the corresponding
+squares gives $m(1-w)u_i^2|J_{ij}|^2=O(1)$. Hence
+$u_*(0)=0$.
+
+If $h<\infty$, use the exact expression for the left side
+of \eqref{eq:bounded} from \eqref{eq:polar},
+\begin{equation}\label{eq:boundary}
+ m\mathcal E_m(u,V)
+ +2m(1-\lambda_m)\sum_{a,b} H_{ab}(1)
+                    V_{-1\,a,0\,b}u_{-1,a}u_{0b}.
+\end{equation}
+The second term tends to $h\gamma u_*(0)^2$.
+Indeed $\|VU-UJ\|_m^2=O(1/m)$ bounds the error in each of
+these finitely many entries, also when $u_*(0)=0$.
+
+
+\subsection{The part detected by skew symmetry}
+For finite $h$ put $W=V$. For infinite $h$ use
+$W=wV+(1-w)V'$. In either case $W$ is symmetric.
+For infinite $h$ use convexity of the squared norm to bound
+the left side of \eqref{eq:bounded} from below by
+$\tfrac m2\|(WU-UJ)B^{1/2}\|_m^2$. The same expression
+is the first term of \eqref{eq:boundary} for finite $h$.
+We show
+\begin{equation}\label{eq:liminf}
+    \liminf \tfrac m2\|(WU-UJ)B^{1/2}\|_m^2
+                             \ge D\int_\TT |u_*'|^2 .
+\end{equation}
+
+For an $m$-periodic matrix $R$ use the array of step functions
+\[
+  [R]_m(x)_{ab}(l)=R_{ia,(i+l)b},\qquad i=\lfloor mx\rfloor .
+\]
+It has squared norm $\|R\|_m^2/m$ in the space
+$L^2(\TT;\ell^2(\Z;\R^{d\times d}))$ with the ordinary
+sum of squared matrix entries. Right multiplication by an
+operator invariant under translation by one cell acts by
+the same block convolution for every $x$. Extract a subsequence
+attaining the liminf and such that
+\[
+            m[WU-UJ]_m\rightharpoonup R_*(x)
+\]
+weakly in this space, using the bound on the squared norm.
+We also take weak $L^2$ limits $\zeta_a(x)$ of the step
+functions $m(u_{ia}-u_{i1})$ by \eqref{eq:h1}. Then
+\begin{equation}\label{eq:delta}
+ m(u_{i+l,b}-u_{ia})\ \rightharpoonup\
+              l u_*'(x)+\zeta_b(x)-\zeta_a(x)
+\end{equation}
+for each fixed $l$. This follows by summing translates of
+the derivatives of the linear interpolation for site one.
+A shift of a bounded weakly convergent sequence by $l/m$
+preserves its weak limit, by translating the test function.
+
+For almost every $x$ where $u_*(x)>0$, the skew part of the
+limit, defined by exchanging $a,b$ and replacing $l$ by $-l$
+in the transpose, satisfies
+\begin{equation}\label{eq:skew}
+ \frac{R_{*,ab}(l)-R_{*,ba}(-l)}2
+            = J_{ab}(l)\big(lu_*'+\zeta_b-\zeta_a\big).
+\end{equation}
+To see this, write
+\[
+                  WU-UJ=(W-J)U+[J,U] .
+\]
+The second term has exactly the limit on the right by
+\eqref{eq:delta}. For the first term, on compact intervals
+of positivity the entry $(W-J)_{ia,(i+l)b}$ tends to zero
+in $L^2$. Indeed, after multiplication by $u_{i+l,b}$ its
+$L^2$ norm is $O(1/m)$ by the preceding bounds, and the
+multiplier stays away from zero. By symmetry the skew
+difference of the first term, multiplied by $m$, is this
+entry times $m(u_{i+l,b}-u_{ia})$. It tends to zero in
+$L^1$ on those intervals. Transposition includes the harmless
+shift by $l/m$ in the weak limit. This proves \eqref{eq:skew}
+for all the countably many coordinates simultaneously.
+
+By weak lower semicontinuity the left side of
+\eqref{eq:liminf} is at least
+$\frac12\int_\TT\|R_*(x)B^{1/2}\|_1^2\dd x$.
+At each point of \eqref{eq:skew} with $u_*'\ne0$, divide
+by $u_*'$ and apply \eqref{eq:cell} with
+$\chi_a=\zeta_a/u_*'$ and the symmetric part as the free
+matrix. On $\{u_*=0\}$ the derivative vanishes almost
+everywhere. This proves \eqref{eq:liminf}. In particular
+no restriction on the symmetric part of the limit was
+needed for the lower bound.
+
+\section{Trials realizing the cell minimum}\label{sec:trial}
+Take minimizing $\chi,Y$ from Lemma~\ref{lem:cell}. Write
+\[
+                        K=\tfrac12 YJ .
+\]
+This is a bounded skew-symmetric convolution operator with
+$[K,J]=Y$. Let $u$ be a nonnegative Lipschitz function on
+the circle with $\int u^2=1$, smooth off zero. For now
+let $g$ be any smooth real periodic function. Use
+\[
+ u^{(m)}_{ia}=u(i/m)\big(1+m^{-1}\chi_a g(i/m)\big),\quad
+ G_{ia,ia}=g(i/m),\quad G\text{ diagonal},
+\]
+\[
+            K_m=(G K+K G)/(2m),\qquad
+            V_m=e^{K_m}J e^{-K_m}.
+\]
+The trial amplitudes are nonnegative for large $m$. Multiply
+them by a scalar tending to one to meet the normalization.
+The operators $V_m$ are real symmetric orthogonal and
+$m$-periodic.
+
+With $U_m$ the resulting diagonal and the step function
+notation from Section~\ref{sec:liminf}, we claim strong
+$L^2$ convergence
+\begin{align}
+ m[V_m U_m-U_m J]_m(x)_{ab}(l)\ \longrightarrow\
+    &\ J_{ab}(l)\big(l u'(x)+(\chi_b-\chi_a)u(x)g(x)\big)
+          \notag\\
+    &\ {}+Y_{ab}(l)u(x)g(x).                       \label{eq:strong}
+\end{align}
+For $[J,U_m]$ take ordinary difference quotients. The
+entries are dominated after multiplication by $m$ by
+$C(1+|l|)|J_{ab}(l)|$, a square summable bound. For
+$(V_m-J)U_m$, expand
+\[
+                       V_m-J=[K_m,J]+O(m^{-2})
+\]
+in operator norm. This remainder after scaling has vanishing
+step function norm, since each row has $\ell^2$ norm bounded
+by the operator norm. In the step functions $m K_m$ tends
+strongly to $g(x)K$, by dominated convergence on the block
+coefficients. Right multiplication by $J$ is fixed block
+convolution. Left multiplication by $J$ involves in addition
+translations of $x$ by fixed multiples of $1/m$ for each
+block. These preserve strong convergence, with the tails
+controlled by absolute summability of the blocks of $J$.
+Thus the commutator tends to $g(x)Y$. Multiplication on
+the right by $U_m$ gives the factor $u(x)$ by uniform
+boundedness and pointwise convergence for each displacement.
+This proves \eqref{eq:strong}.
+
+For finite $h$ use any smooth strictly positive normalized
+$u$ and set $g=u'/u$. The limit in \eqref{eq:strong} is
+$u'(x)(C_\chi+Y)$. The boundary term of \eqref{eq:boundary}
+has limit $h\gamma u(0)^2$ since $V_m\to J$ in operator norm.
+Hence the limiting scaled trial loss is
+\begin{equation}\label{eq:cont}
+                  D\int_\TT |u'|^2+h\gamma u(0)^2 .
+\end{equation}
+For infinite $h$ take $u(x)=\sqrt2\sin(\pi x)$ on $[0,1]$
+and use a smooth cutoff of $u'/u$ away from zero on
+the circle. Cell zero has zero mass, so the boundary term
+vanishes exactly at every $m$. Letting the cutoff tend
+to one away from zero gives $ug\to u'$ in $L^2$, and
+\eqref{eq:strong} gives limiting upper bound $D\pi^2$.
+
+\begin{proof}[Proof of Theorem~\ref{th:period}]
+The trials prove boundedness at scale \eqref{eq:bounded}
+for the optimizers. The lower bound is the minimum of
+\eqref{eq:cont} over nonnegative unit $L^2$ functions in
+$H^1(\TT)$, imposing $u(0)=0$ and omitting the boundary term
+for infinite $h$. The upper bound for finite $h$ uses the
+same infimum, by smooth approximation and adding a small
+positive constant before normalization.
+
+For finite $h$ the positive function $u_h$ in the statement
+satisfies $-u_h''=\theta_h^2 u_h$ in $(0,1)$ and
+$D(u_h'(0)-u_h'(1))=h\gamma u_h(0)$. Integration by parts
+shows that the difference of the functional and
+$D\theta_h^2\int u^2$ is
+$D\int u_h^2|(u/u_h)'|^2$. For infinite $h$ the usual
+Dirichlet inequality on $[0,1]$ gives the minimum and the
+unique nonnegative normalized sine. The minimizer is
+therefore unique in all cases. Compactness gives convergence
+of all the interpolations, proving both assertions.
+\end{proof}
+
+
+\section{Returning to arbitrary interruptions}\label{sec:comb}
+For the comb $P(q\Z)$ take a cell consisting of $q$ consecutive
+spine sites with a single leaf at the middle site. The periodic
+formula \cite[Lemma 4.1]{F} has a maximizing probability $p$.
+It is positive on the leaf, since otherwise the value is at
+most $c<T_q$. Every spine site is positive as well. In fact a
+zero repeated in each cell splits the support into uniformly
+bounded finite components. Each has norm strictly below $T_q$:
+extend the finitely many marks to a double ray and use
+\cite[Theorem 1.1]{F}. There are only finitely many types,
+so the same strict bound holds on their union.
+
+To see invertibility of $H$, in its Fourier matrix use the
+leaf row to set the central coordinate of a kernel vector to
+zero. Between two consecutive centers the $q-1$ remaining
+sites form an invertible weighted path, since its order is
+even and the off-diagonal entries on its edges do not vanish.
+This argument on a cell with phase boundary conditions leaves
+only the leaf coordinate, also zero by the central row.
+Compactness gives invertibility on the whole line. The same
+argument covers $q=1$ with an empty path. Differentiating the
+periodic trace at $p$ now gives $B_{ia,ia}/p_a$ as the
+derivative in the $a$th mass, by the sign formula and trace
+cyclicity. These derivatives are equal, hence equal to $T_q$
+by homogeneity. Finally $J$ has nonzero entries on every edge
+by \cite[Lemma 2.2]{U}. The hypotheses of Theorem~\ref{th:period}
+hold. The one-cell optimizer is unique as well, by
+\eqref{eq:polar} and the pair inequality preceding
+\eqref{eq:h1}, which force zero differences along the connected
+graph of $J$ for another maximizing probability.
+
+It remains to compare an arbitrary $S$ with periodic weak
+joins. We use $T_i(\lambda)$ in the sense of Section~\ref{sec:period}
+for the fixed $q$-site cell with its leaf, so $T_i(1)=T_q$
+for every $i$.
+
+\begin{lemma}\label{lem:joins}
+Take $c<t_0<T_q$, $\lambda=c/t_0$. If $m=m(S)<\infty$, then
+\begin{equation}\label{eq:bracket}
+       T_m(0)\ \le\ f(S)\
+            \le \max\big\{t_0,\max_{1\le i\le m}T_i(\lambda)\big\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The lower bound is restriction to a longest run, including
+the $(q-1)/2$ extra bare sites on each side. For the upper
+bound take $t$ equal to the right side. Partition into the
+consecutive cells about each run and the remaining bare
+sites. Distinct runs have at least one such bare site between
+them, even at gap $q+1$.
+
+We recall the local test \cite[Theorem 2.1]{F}. Assign edge
+marginals $m_e(y)\ge0$, of finite edge support and compact
+frequency support in $(0,\infty)$, with
+$z_v=\sum_{e\ni v}m_e\le1$. Put $\dd\nu=2\dd y/\pi$,
+$h_v=\int z_v\dd\nu$ and let $\mathcal L_t(v)$ be the local
+functional in that test. The norm is at most $t$ exactly
+when the sum of these functionals is nonpositive for all
+assignments. An edge of positive weight $a$ adds
+$\log(a)\int m_e\dd\nu$ at each of its endpoints. Indeed
+the matching activity is multiplied by $a^2$, giving twice
+this term before splitting it equally. Reflection
+\cite[Theorem 3.1]{F} applies also with these weights,
+by copying the assignments and the weights together.
+
+A remaining bare site satisfies
+\[
+        \mathcal L_t(v)\le h_v\log(c/t)\le h_v\log\lambda
+\]
+by reflection of that site. For each edge $e$ from such a
+site to a run allocate $\log(\lambda)\int m_e\dd\nu$ to the
+run, dropping any remaining nonpositive contribution. The
+sum on a run of $i$ cells, with the two allocated boundary
+terms, is precisely its local sum with both boundary edges
+of weight $\lambda$. Reflecting it periodically gives the
+comb of norm $T_i(\lambda)$, since the run is symmetric under
+reversal. Thus the sum is nonpositive. Adding the bounds
+proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:run}]
+For each fixed $i$, $T_i(\lambda)<T_q$ when $\lambda<1$.
+Otherwise at a minimum in \eqref{eq:cost} both terms would
+vanish. The pair inequality forces constant amplitudes, hence
+$V=J=ZJZ$, impossible by connectivity. Theorem~\ref{th:period}
+gives
+\[
+               T_q-T_i(\lambda)\sim \pi^2D_q/i^2
+\]
+for fixed $\lambda<1$, including zero. Therefore the smallest
+loss for $1\le i\le m$ has asymptotic $\pi^2D_q/m^2$ as
+well. Indeed bounded indices stay strictly below $T_q$ and
+every sufficiently large $i\le m$ gives loss at least
+$(\pi^2D_q-\epsilon)/m^2$. Apply Lemma~\ref{lem:joins}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:finite}]
+A cell has $(q+1)/2$ sites on each side. Thus
+$L_k\ge T_{\lfloor 2k/(q+1)\rfloor}(0)$ for large $k$.
+For the upper bound take a connected component of a restriction,
+using that disjoint sums have norm the supremum of component
+norms. A component containing no attached edge has norm at
+most $c$. Otherwise extend its spine to a double ray with
+exactly its retained leaves. If there are $m$ marks in a
+longest run, the component already has at least
+$(m-1)q+1+m$ vertices. Thus $m\le (2k+q-1)/(q+1)$.
+Apply \eqref{eq:bracket} and the same minimum loss estimate.
+\end{proof}
+
+\begin{thebibliography}{T}
+\bibitem{F} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/reflection.pdf}{A local variational formula for Schur norms on trees and a sharp spacing theorem for pendant vertices}.
+\bibitem{G} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/greedy.pdf}{A greedy criterion for Schur norm intervals on a path with leaves}.
+\bibitem{U} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/unique.pdf}{Uniqueness of the optimizing probability for the Schur norm of an arbitrary comb}.
+\end{thebibliography}
+\end{document}

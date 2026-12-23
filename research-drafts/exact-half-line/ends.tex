@@ -1,0 +1,393 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\N}{\mathcal N}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title[The fifteen ends at the first accumulation point]{The fifteen ends at the first accumulation point\\
+of Schur idempotent norms}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+We classify all reduced connected masks of diameter at least $365$
+and Schur norm at most $4/\pi$. Apart from cycles of length divisible
+by four, each is a path with one of fifteen explicit patterns at each
+end, and every combination occurs. The norm deficit is asymptotic to
+$4\pi/(3L^2)$ for all these decorated paths of diameter $L$.
+This gives an asymptotic count of graph types. The proof uses six
+finite forbidden subgraphs, one finite upper certificate and a local
+variational formula for trees.
+\end{abstract}
+\maketitle
+
+\section{The list}
+Write $s(G)$ for the Schur multiplier norm of the zero--one mask
+of a bipartite graph $G$ on operators between complex $\ell^2$ spaces.
+Put $c=4/\pi$. A graph is reduced if no two vertices on the same side
+have the same neighbors. For a set of sites on a path, a mark means
+a single extra leaf at the specified site.
+
+\begin{theorem}\label{th:list}
+Let $G$ be a finite reduced connected bipartite graph with diameter
+$L\ge365$. Then $s(G)\le c$ if and only if $G$ is one of the following.
+\begin{enumerate}
+\item A cycle of length divisible by four.
+\item A path with $L$ edges, decorated independently at its two ends.
+The allowed sets of marked distances from each endpoint are
+\[
+ \mathcal E=\{S:S\subseteq\{2,4,6\}\}\ \cup\
+             \{S:S\subseteq\{3,5,7\}\}.
+\]
+\end{enumerate}
+There are fifteen choices at each end, counting the empty set once.
+Every graph in the list has norm strictly less than $c$.
+\end{theorem}
+
+This answers the end-piece question in \cite[\S9, question 5]{EG}.
+That paper proves a bounded-end structure theorem. Its degree bound
+also shows that there are only finitely many exceptions below the
+stated diameter cutoff. The number $365$ is a sufficient cutoff,
+with no claim of optimality.
+
+\begin{cor}\label{cor:rays}
+A reduced connected graph formed by attaching a ray to a finite
+connected bipartite graph has norm at most $c$ if and only if
+it is a ray with one of the fifteen end patterns. All have norm $c$.
+\end{cor}
+
+\begin{theorem}\label{th:rate}
+Uniformly for the decorated paths in Theorem~\ref{th:list},
+\[
+ c-s(G)=\frac{4\pi}{3L^2}(1+o(1))\qquad(L\to\infty).
+\]
+Consequently if $A(\delta)$ counts finite reduced connected
+bipartite graphs up to isomorphism, sides interchangeable, of norm
+at most $c-\delta$, then
+\[
+ \lim_{\delta\downarrow0}\sqrt\delta\, A(\delta)
+   =\left(240+\tfrac12\right)\sqrt{\pi/3}.
+\]
+\end{theorem}
+
+Here we count graph types. Distinct graphs can have identical norm,
+and the corresponding limit for the number of distinct values in
+$\N$ is a further problem. We discuss it in Section~\ref{sec:count}.
+
+\section{The finite tests}\label{sec:tests}
+All lengths below are numbers of edges. Let $D$ be the path
+$0,\ldots,365$ with marks at $3,5,7$ and at $365-3,365-5,365-7$.
+Define the following six graphs.
+\begin{itemize}
+\item $Q$ consists of a square $xw y z x$, a leaf at $w$ and
+a path of length $10$ starting at $x$.
+\item $F$ consists of three arms of lengths $2,2,80$ at a common
+center.
+\item $Y$ is a path $0,\ldots,64$ with a mark at $8$.
+\item $B_j$ is a path $0,\ldots,24$ with marks at $2,j$,
+for $j=3,5,7$.
+\end{itemize}
+
+\begin{lemma}\label{lem:checks}
+We have
+\[
+ s(D)<1.273239<c<1.273240<\min\{s(Q),s(F),s(Y),s(B_3),s(B_5),s(B_7)\}.
+\]
+\end{lemma}
+\begin{proof}
+The integer checks are supplied in \texttt{ends.py}, with trial
+weights in \texttt{ends.json}. The bounds for $c$ follow from
+Machin's identity and alternating series. The six lower bounds,
+rounded down to millionths, are as follows.
+\begin{center}
+\begin{tabular}{c|cccccc}
+&$Q$&$F$&$Y$&$B_3$&$B_5$&$B_7$\\ \hline
+lower numerator&1278304&1273306&1273322&1275498&1274713&1274354
+\end{tabular}
+\end{center}
+For a mask $M$ the test uses integer vectors $x,y$ and an integer
+matrix $V$. The maximum absolute row sum $b$ of $V^\top V$ bounds
+its operator norm. Thus the Schur norm is at least
+\[
+ \frac{x^\top(M\circ V)y}{\sqrt{b(x^\top x)(y^\top y)}}.
+\]
+A rounded polar contraction of $\operatorname{diag}(x)M
+\operatorname{diag}(y)$ supplies $V$, and the comparison is checked
+by squaring.
+
+For $D$ order the two sides by reflection about the central edge.
+For the resulting $186$ by $186$ symmetric mask $M$ the program
+produces integer row and column vectors $X_i,Z_j$ in dimension
+$183$, with scale $h=10^{12}$. Put $R_{ij}=h^2 M_{ij}-X_i^\top Z_j$.
+It checks
+\[
+ \|X_i\|^2+\sum_j|R_{ij}|<1.273239\,h^2,\qquad
+ \|Z_j\|^2+\sum_i|R_{ij}|<1.273239\,h^2.
+\]
+Use one extra coordinate per pair, with the two entries
+$\sqrt{|R_{ij}|}$ and $\operatorname{sgn}(R_{ij})\sqrt{|R_{ij}|}$.
+Divide all vectors by $h$. This gives an exact factorization with
+both squared length bounds strictly below the claim.
+
+For reproducibility, the initial vectors come from the spectral
+factorization of the weighted symmetric mask omitting the singleton
+rows at $5,3,1$ and their mirrors. The omitted rows are recovered
+by alternating differences of successive two-entry rows and the
+singleton at $7$. The program checks the full matrix after rounding.
+Floating point is used only to generate candidate integers.
+\end{proof}
+
+\section{Forcing the ends}\label{sec:forcing}
+Suppose $s(G)\le c$ in Theorem~\ref{th:list}. By \cite[\S8.3]{EG},
+using its excluded $Y_{16}$ and $D=19$ in that paper, a diameter
+path either lies in a graph which is a cycle, or has a separating
+central subpath of degree-two vertices. More explicitly, in the second
+case along $x_0,\ldots,x_L$ we can take the segment
+$x_{37},\ldots,x_{L-19}$. Its internal vertices have degree two,
+and each is the unique vertex at its distance from $x_0$. Hence no
+path can go around it. In the cycle case the norm formula in
+\cite[\S8.1]{EG} gives exactly the stated divisibility condition.
+
+Work outward from the central segment, one end at a time. At a
+current vertex $x$ there is a long path back toward the middle,
+of which we use $80$ edges. Initially take an endpoint of the
+segment. At later steps ignore any previously found pendant leaves
+on the way to the middle. Let $W$ be the neighbors of $x$ on the
+unexamined side, and for $w\in W$ put $A_w=N(w)\setminus\{x\}$.
+These sets are pairwise distinct by reduction.
+
+There is at most one nonempty $A_w$. Indeed two incomparable sets
+would give an induced $F$, using one point of each set difference.
+Two nested nonempty sets would give an induced $Q$, using a common
+neighbor and one in the larger set only. In both cases use the path
+toward the middle for the long arm. There are no extra edges in
+these restrictions. The vertices from the sets $A_w$ are on the
+side of $x$, and the path behind $x$ has no available edges to the
+unexamined side.
+Thus we have at most one pendant and one continuing neighbor.
+Proceed to the latter if present. The path condition used in this
+argument persists, since the only other neighbor left behind is
+a leaf. When there is no continuation the possible final neighbor
+is the path endpoint. This exhausts the end by connectivity.
+
+In this description every pendant site has distance at least two
+from the endpoint, since a pendant at distance one gives twins.
+The path found runs between extremal vertices, since the extra
+leaves do not increase its diameter. No site is at distance eight
+or more by $Y$, using $56$ edges toward the middle. Finally if
+two sites have different parities, their difference is $1,3$ or $5$.
+Start the path restriction two steps before the nearer site and
+use $B_3,B_5$ or $B_7$. This proves necessity. The same argument
+starts on the bare tail of a finite graph with an attached ray and
+works back through its finite end.
+
+\section{Every pair works}\label{sec:sufficient}
+We recall the vertex formula of \cite[Theorem 2.1]{R}.
+On every edge choose a function $m_e(t)\in[0,1]$, measurable and
+of compact support in $(0,\infty)$, with
+$z_v=\sum_{e\ni v}m_e\le1$. Use finite edge support and put
+$h_v=\int z_v(t)\,2dt/\pi$. For a tree with at least one edge,
+\[
+ \log(s(G)/T)=\sup_m\frac{\sum_v\cL_T(v)}{\sum_v h_v}.
+\]
+Here $\cL_T(v)$ is the contribution in \cite[\S2]{R}, depending
+only on the functions incident to $v$, and
+$\cL_T(v)=\cL_1(v)-h_v\log T$. The denominator must be positive.
+
+Cut $D$ at its central edge into two mirror copies of the same end
+piece, on positions $0,\ldots,182$ with marks at $3,5,7$.
+For any assignment on one copy, including the function on the
+outgoing edge, reflect the functions into the second copy. Thus
+at $T=c$ the sum on the first copy is at most
+\begin{equation}\label{eq:cap}
+ -\log(c/s(D))\sum_{\text{copy}}h_v.
+\end{equation}
+In particular this holds with a strictly negative coefficient.
+For each intervening bare vertex $\cL_c(v)\le0$ by reflecting it
+to fill the infinite path, as in \cite[Theorem 3.1]{R}.
+Consequently two such end pieces joined by any number of bare
+vertices have norm at most $c$. One such piece with a bare ray
+also has norm at most $c$, and equality follows from long paths.
+
+Every subset of $\{3,5,7\}$ can be obtained by omitting leaves.
+Deleting the endpoint as well realizes every subset of $\{2,4,6\}$.
+These operations can be made independently at the two ends, starting
+with a path longer by one for each endpoint deleted. This proves
+sufficiency in Theorem~\ref{th:list} and Corollary~\ref{cor:rays}.
+For the finite graphs strictness follows since finite Schur norms
+are algebraic by the real Gram matrix description and quantifier
+elimination, whereas $4/\pi$ is transcendental.
+
+
+\section{Mass near a subcritical end}\label{sec:gradient}
+We prove a quantitative consequence of the formula which applies
+to any fixed pair of finite end trees whose reflected doubles
+across the outgoing edge have norm strictly below $c$. Throughout,
+$\log$ is natural.
+
+\begin{lemma}\label{lem:gradient}
+At a bare degree-two vertex let $a,b$ be the integrals of its two
+edge functions in the measure $2\,dt/\pi$. If
+$u=|a-b|/(a+b)>0$, then for an absolute constant $k>0$,
+\[
+ -\cL_c(v)\ge k\frac{(\sqrt a-\sqrt b)^2}{\log(e/u)} .
+\]
+For equal masses the lower bound is taken to be zero.
+\end{lemma}
+\begin{proof}
+Give alternate edges on a line weights $e^t,e^{-t}$, $0<t\le1$.
+An edge of positive weight $w$ adds $\log w$ times its integrated
+function to the contribution at each endpoint. This follows directly
+from the matching proof of \cite[Theorem 2.1]{R}, since the
+matching weight on that edge is multiplied by $w^2$.
+Use the same functions alternately on the line, placing the larger
+mass on weight $e^t$. Each vertex gives the same contribution,
+so repetition and truncation as in \cite[\S3]{R} give
+\[
+ \cL_c(v)+t|a-b|\le(a+b)\log(c(t)/c),\qquad
+ c(t)=\frac1{2\pi}\int_0^{2\pi}|e^t+e^{-t}e^{i\theta}|\,d\theta .
+\]
+For this inequality only the upper bound $c(t)$ on the weighted
+line norm is needed. Factor its symbol into two functions of equal
+modulus, the square root of its absolute value. Multiplying the
+two factors by the appropriate integer characters of the circle
+gives the desired Fourier coefficients as cross inner products
+and squared norms $c(t)$.
+
+The integrand is $2\sqrt{\cos^2(\theta/2)+\sinh^2t}$. Splitting
+at distance $t$ from $\pi$, the increase is $O(t)$ on the central
+interval and $O(t^2/|\theta-\pi|)$ outside. Thus
+$\log(c(t)/c)\le C t^2\log(e/t)$.
+Choose $t=\lambda u/\log(e/u)$ for a sufficiently small absolute
+constant $\lambda>0$. Indeed $\log(e/t)\le
+(2+\log(1/\lambda))\log(e/u)$, so the quadratic term is at most
+$tu/2$. Now $(a+b)u^2\ge(\sqrt a-\sqrt b)^2$ gives the result.
+\end{proof}
+
+Let $G$ have two fixed end pieces as above and $N$ intervening bare
+vertices. Write $s=s(G)$, $\delta=\log(c/s)$. By the ordinary path
+formula and the upper bound from reflection,
+$0\le\delta=O(N^{-2})$. We can choose a probability $p$ and
+edge masses $b_e\ge0$ so that
+\begin{equation}\label{eq:p}
+ \|D_{\sqrt p} A D_{\sqrt p}\|_1=s,\qquad p_v=\sum_{e\ni v} b_e,
+ \qquad p(\text{two end pieces})=O(\delta).
+\end{equation}
+Indeed take assignments approaching the log supremum and pass to a
+subsequence on which the integrated edge functions divided by
+$\sum_v h_v$ converge. The energy assertion follows from
+\cite[Theorem 2.1, (1)]{R}, the probability identity from the
+definitions, and the end estimate from \eqref{eq:cap} with the
+corresponding strict coefficients. This same limit in
+Lemma~\ref{lem:gradient} gives, numbering the consecutive edges
+from the left outgoing port by $0,\ldots,N$,
+\begin{equation}\label{eq:sum}
+ \sum_{i=1}^N
+ \frac{(\sqrt{b_i}-\sqrt{b_{i-1}})^2}{\log(e/u_i)}\le C\delta,
+ \qquad u_i=\frac{|b_i-b_{i-1}|}{b_i+b_{i-1}} .
+\end{equation}
+A summand at equal masses is zero. The estimate passes to the
+limit by continuity, since the summand tends to zero when both
+masses vanish.
+
+\begin{lemma}\label{lem:mass}
+Measured from either end, the edge masses satisfy
+\[
+ b_j\le C\delta(j+1)\log(e(j+1)).
+\]
+The constant depends only on the two fixed ends.
+\end{lemma}
+\begin{proof}
+We have $b_0\le C\delta$ by \eqref{eq:p}. For $j\ge2$ consider
+the first $j$ transitions. When $u_i<1/j$ and the masses differ,
+$\sqrt{b_i}\le e^{2/j}\sqrt{b_{i-1}}$. The same holds at equal
+masses. For $u_i\ge1/j$ the sum of the absolute changes of the
+square roots is at most $\sqrt{Cj\log(ej)\delta}$ by
+\eqref{eq:sum} and Cauchy--Schwarz. Iterating, all multiplicative
+factors together are at most $e^2$. This proves the estimate,
+with $j=1$ following by the same argument using threshold $1/2$.
+\end{proof}
+
+\section{Cutting to an ordinary path}\label{sec:cut}
+Let $f_v=\sqrt{p_v}$. Choose a real symmetric contraction $U$
+realizing the trace norm in \eqref{eq:p}, for instance the sign of
+the weighted adjacency. Set $B=A\circ U$. Then
+$\langle f,Bf\rangle=s$ and $\|B\|\le s$, since the two off-diagonal
+blocks are masked contractions. Hence $Bf=sf$. For any real cutoff
+$\phi$,
+\begin{equation}\label{eq:cut}
+ s\|\phi f\|_2^2-\langle\phi f,B\phi f\rangle
+   =\sum_{vw\in E(G)}B_{vw} f_v f_w(\phi_v-\phi_w)^2.
+\end{equation}
+Here $\phi f$ is coordinatewise multiplication. We will remove
+both ends at cost $o(N^{-2})$.
+
+Set $m=\lfloor\sqrt N\rfloor$ and put $\phi=0$ on the two end
+pieces. Increase it from each end over the first $m$ edges by the
+increments
+\[
+ \frac1{Z_m(j+1)\log(e(j+1))},\qquad
+ 0\le j<m,\qquad Z_m=\sum_{j=0}^{m-1}\frac1{(j+1)\log(e(j+1))}.
+\]
+Use $\phi=1$ on the remaining middle. We have $Z_m\to\infty$.
+The mass where $\phi<1$ is $O(\delta m^2\log(em))=o(1)$ by
+Lemma~\ref{lem:mass}. Since $|B_{vw}|\le1$ and
+$f_v f_w\le(p_v+p_w)/2$, that lemma bounds the absolute value
+of the right side of \eqref{eq:cut} by $O(\delta/Z_m)=o(N^{-2})$.
+
+Let $p_N^*$ be the norm of a path on $N$ vertices. The support of
+$\phi f$ lies in such a path, so compression in \eqref{eq:cut}
+gives
+\[
+ p_N^*\le s\le p_N^*+o(N^{-2}).
+\]
+For even $N=2n$ Levene's formula
+$p_N^*=\frac{2}{n+1}\cot\frac{\pi}{2(n+1)}$ is recorded in
+\cite[\S8.1]{EG}. For odd $N$ use the neighboring even sizes.
+This yields $c-s\sim4\pi/(3N^2)$ for any fixed ends with strict
+doubles. For the fifteen ends, sandwich between the ordinary
+diameter path and the construction with both full end pieces in
+Section~\ref{sec:sufficient}. Both have the same asymptotic since
+$N=L+O(1)$. This proves the first assertion of Theorem~\ref{th:rate}.
+
+\section{Counting}\label{sec:count}
+Each diameter $L\ge365$ gives exactly $\binom{16}{2}=120$ decorated
+path types. Indeed the two endpoints form the unique diametral pair
+since each pendant has distance at least two from the nearest end
+of the spine. The path is recovered up to reversal, leaving an
+unordered pair of end patterns. Each type contributes
+$(2\sqrt{\pi/3}+o(1))/\sqrt\delta$ lengths at norm at most
+$c-\delta$, by the uniform deficit estimate. The cycles of length
+$2s$ with $s$ even have norm $(2/s)\cot(\pi/(2s))$ and contribute
+$(\sqrt{\pi/3}/2+o(1))/\sqrt\delta$. Smaller diameters contribute
+only finitely many types since the reduced degree is at most four
+by \cite[Theorem B]{EG}. This proves Theorem~\ref{th:rate}.
+
+For distinct norm values, the cycle terms already occur among the
+path norms by the same cotangent formula. Below $c$ each value is a
+finite connected mask norm after reduction and removal of components
+of smaller norm, by \cite{EG}. Thus in particular
+\[
+ \sqrt{\pi/3}\le\liminf_{\delta\downarrow0}\sqrt\delta\,
+ |\N\cap[0,c-\delta]|
+ \le\limsup_{\delta\downarrow0}\sqrt\delta\,|\N\cap[0,c-\delta]|
+ \le240\sqrt{\pi/3}.
+\]
+The lower bound uses just the even vertex paths. Determining which
+end patterns give exactly coincident norm sequences, or coincidences
+after a shift of length, would sharpen this count.
+
+\begin{thebibliography}{EG}
+\bibitem{EG} N. Etz and J. Gray, \emph{Row degree and the set of norms
+of idempotent Schur multipliers}, version 1.0,
+\href{https://doi.org/10.5281/zenodo.25303561}{doi:10.5281/zenodo.25303561}.
+\bibitem{R} \emph{A local variational formula for Schur norms on
+trees and a sharp spacing theorem for pendant vertices},
+\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/reflection.pdf}{research note in this directory}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,336 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\title[Counting Schur idempotents by diameter]{Counting reduced Schur idempotents by diameter\\
+at the first perfect point}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+Count connected reduced bipartite graphs of a specified diameter
+under a Schur multiplier norm bound. At the first perfect point
+the number grows quadratically in the diameter. Below this point it
+is bounded and immediately above it the growth is exponential.
+At the threshold every sufficiently large graph is a decorated
+cycle or a decorated path with at most two interior marks and a
+bounded set of end choices. We give the corresponding structure
+for infinite connected masks and compare the growth at the infinite
+tripod norm.
+\end{abstract}
+\maketitle
+
+\section{Three thresholds}
+View a zero--one matrix as a bipartite graph $G$, and denote by
+$s(G)$ its Schur multiplier norm on operators between complex
+$\ell^2$ spaces. Reduced means no repeated rows or columns and
+none identically zero. All paths and distances count edges. Write
+\[
+ c=4/\pi,\qquad \sigma=s(Y),\qquad \tau=s(T),
+\]
+where $Y$ is a double ray with one extra pendant and $T$ consists
+of three rays meeting only at their origin. These are respectively
+the first accumulation point, the first point in a perfect subset,
+and the threshold for uniform norm recovery from bounded restrictions
+\cite{EG,P,T}. In particular
+$1.27470512367<\sigma<1.27470512368$ and
+$1.2902427<\tau<1.2902429$ by \cite{E,T}.
+
+Let $g_t(L)$ count isomorphism classes of finite connected reduced
+bipartite graphs of diameter exactly $L$ with $s(G)\le t$. We allow
+the two sides to be interchanged. This counts graph types and makes
+no assertion of distinctness of their norms.
+
+\begin{theorem}\label{th:growth}
+For fixed $0\le t<\sqrt2$, as $L\to\infty$,
+\[
+\begin{array}{c|c}
+\text{norm bound}&g_t(L)\\ \hline
+t<c & 0\text{ eventually}\\
+c\le t<\sigma & \Theta_t(1)\\
+t=\sigma & \Theta(L^2)\\
+\sigma<t<\tau & \exp(\Theta_t(L))\\
+\tau<t<\sqrt2 & \exp(\exp(\Theta_t(L))).
+\end{array}
+\]
+At $t=\tau$ we have $\log\log g_t(L)=o(L)$.
+All lower bounds in the table are already attained in order by
+trees with row degree at most two and column degree at most three.
+\end{theorem}
+
+In particular the count up to diameter $L$ jumps from linear to
+cubic at $\sigma$, then to exponential immediately above $\sigma$.
+Even the count of order $L^2$ at exact diameter holds with the
+strict bound $s(G)<\sigma$.
+
+A \emph{mark} at a site of a path or cycle is one new leaf at
+that site. A \emph{fork} at the start of a ray means two extra
+arms of length two there. For a finite path the corresponding
+operation is to add a second two-edge arm at the site two steps
+from the endpoint, retaining the first two edges of the path.
+
+\begin{theorem}\label{th:form}
+Suppose $G$ is connected and reduced with $s(G)\le\sigma$.
+\begin{enumerate}
+\item If $G$ is finite of diameter $L\ge 2000$, it is of one of
+the following forms.
+\begin{itemize}
+\item A cycle with at most two marks. If there are two, their
+shorter separation is within $301$ of half the circumference.
+\item A path of length $L$ with marks and an optional fork at
+each end. At most two marks are in $[300,L-300]$. If two such
+indices are $i<j$, then $j-i>\max(i,L-j)-300$.
+\end{itemize}
+\item If $G$ is infinite, it is a double ray with at most one
+mark or a ray with finitely many marks and an optional fork.
+In the latter case at most one mark lies at distance $290$ or
+more from the start of the ray.
+\end{enumerate}
+\end{theorem}
+
+The forms are necessary. The listed restrictions on marks do not
+by themselves ensure the norm bound. The constant $2000$ is used
+for convenience.
+
+\section{Local restrictions}\label{sec:local}
+By \cite[Appendix A]{EG} the reduced degrees are uniformly bounded
+for any fixed norm bound below $\sqrt2$. For an infinite graph this
+also follows by retaining a vertex and any prescribed finite number
+of its neighbors, and adding witnesses to all their pairwise
+distinctions before reduction.
+
+The following induced graphs are excluded under our bound. Write
+$(a_1,\ldots,a_k)$ for arms of the indicated lengths with common
+origin. Let $Q$ consist of a square, a pendant at one vertex of
+the square and a path of ten edges from an adjacent vertex. Then
+\[
+\begin{array}{c|cccc}
+ &Q&C_6&(2,3,48)&(1,2,2,20)\\ \hline
+s\text{ at least}&1.278304&4/3&1.275170&1.278215 .
+\end{array}
+\]
+These are the finite tests of \cite[\S2]{F} and \cite[\S3]{E}
+and the cycle formula of \cite[\S8]{EG}.
+
+\begin{lemma}\label{lem:local}
+At the midpoint of a geodesic of length $110$ there is at most
+one neighbor off the path, and any such neighbor is a leaf.
+\end{lemma}
+\begin{proof}
+Write the geodesic as $x_{-55},\ldots,x_{55}$. Any vertex off it
+with two neighbors on the path meets positions differing by two
+and has no other neighbor there. This follows from geodesicity and
+bipartiteness. Such a pair $x_{j-1},x_{j+1}$ with $|j|\le 10$
+is impossible. Indeed the off-path vertex $w$ and $x_j$ are
+distinguished by some vertex $u$. On the geodesic using the one
+of $w,x_j$ adjacent to $u$ at position $j$, the only possible
+further neighbors of $u$ are at $j-2,j+2$, at most one of them.
+The vertex $u$ is off both geodesics. Take ten edges outward in
+the direction free of this further neighbor. The square through
+$w,x_j$, with $u$ and the ten-edge path, induces $Q$.
+
+Now if $w$ is off the path and adjacent to $x_0$, that is its
+only path neighbor. Suppose it has another neighbor $z$.
+The only possible neighbors of $z$ on the path have indices
+$\pm1,\pm3$, and at most one occurs by the preceding paragraph.
+A neighbor at $\pm3$ gives an induced $C_6$. A neighbor at $1$
+gives $Q$, using the square $x_0,w,z,x_1$, pendant $x_2$ and
+the ten negative steps, and similarly at $-1$. With no neighbor
+there, $w,z$ give the two-edge arm of $(2,3,48)$. These
+contradictions leave only a leaf, unique by reduction.
+\end{proof}
+
+\section{The global shape}\label{sec:shape}
+Take a diameter geodesic $x_0,\ldots,x_L$. By Lemma~\ref{lem:local}
+the segment from $x_{55}$ through $x_{L-55}$ has only individual
+leaves off the path. Remove this segment and its leaves.
+If $a=x_{54}$ and $b=x_{L-54}$ still communicate, complete the
+original segment from $a$ to $b$ to a cycle using a shortest
+remaining path between them. Every arc of length $110$ is a
+geodesic in $G$. Indeed the original side is geodesic, and a
+shortcut for the other side through the removed segment would
+have to use its full length. For an arc through a join, a shortcut
+would either use the same join, contradicting shortestness on the
+two sides, or enter the original segment at the opposite join,
+too far away. An arc meeting both joins is impossible at this length.
+Thus by the local lemma and connectivity the cycle and individual
+leaves exhaust the graph.
+
+Suppose there are two marks on this cycle of length $n$, at shorter
+separation $d$. Cut out one vertex of the complementary arc.
+If $n-d\ge d+602$, we can retain an induced path with at least $300$
+edges before the pair and at least $d+300$ after it. This contradicts
+\cite[Theorem 1.2]{S}. Consequently $d>n/2-301$, which in
+particular implies the stated bound. Three marks would give a
+separation at most $n/3$, impossible since $n\ge2(L-2)$.
+
+If instead $a$ and $b$ are separated, we may work outward from
+the long central segment on each side. We spell out the argument,
+as in \cite[\S3]{E}. At the current $x$ keep $48$ steps of path
+behind it, free of edges to unexamined vertices except through $x$.
+For each forward neighbor $w$ put $A_w=N(w)\setminus\{x\}$.
+These sets are distinct by reduction. Intersecting distinct sets
+give $Q$ with the square through a common element and the pendant
+from the symmetric difference. So all nonempty sets are disjoint.
+With at most one nonempty set there is at most one additional leaf.
+We continue to the unique continuing neighbor if present, preserving
+the path condition.
+
+With two nonempty sets a third forward neighbor would give
+$(1,2,2,20)$. If a point of either set has a further neighbor,
+take this point, one point of the other set and the further neighbor.
+We obtain $C_6$ if that neighbor joins both points, and $(2,3,48)$
+otherwise. Thus each nonempty set consists of leaves, so has size
+one by reduction. The end is a fork. In all cases we have exactly
+a marked path with optional forks. At a terminal leaf we include
+its edge in the original path. At a fork use one of the two short
+arms. The length is the diameter, since the extra arms and leaves
+cannot increase the distance between the two ends. Drop the
+additional arms at the forks and apply \cite[Theorem 1.2]{S} to
+obtain the interior restrictions.
+
+For an infinite graph take a geodesic ray, which exists by local
+finiteness and connectivity. From the $55$th step onward the local
+lemma again leaves only individual pendants. Proceed backward as
+above. Either we terminate or continue forever, and connectivity
+again exhausts the graph. The ray and double-ray conclusions follow
+from \cite[Theorem 1.2]{S}. This proves Theorem~\ref{th:form}.
+
+\section{Two independently movable leaves}\label{sec:move}
+The upper bound $g_\sigma(L)=O(L^2)$ now follows immediately.
+There are only boundedly many choices on cycles, since
+$2(L-2)\le n\le2L$. On paths the $600$ end positions and the
+two fork flags give a bounded factor, leaving two positions to
+choose.
+
+\begin{prop}\label{prop:many}
+For all sufficiently large $L$ and every $2\le i,j\le L/200$,
+the path of length $L$ with marks at $i,L-j$ has norm strictly
+less than $\sigma$.
+\end{prop}
+\begin{proof}
+Let $\lambda_k$ be the norm of the ray marked at $k$.
+By the quantitative projection estimate \cite[\S3]{A},
+\[
+ \sigma^2-\lambda_k^2\ge(\sigma^2-c^2)Q_0^{-k-1},\qquad
+ Q_0=1+(2/\sigma^2-1)^{-2}<25.
+\]
+Indeed delete the missing end of the double ray, and peel from a
+vertex two steps beyond the retained endpoint until the mark's
+attachment site has been deleted. The remainder has norm $c$.
+
+Use $r=1.049$, $K=22$, $m=\lfloor L/3\rfloor$ and
+$b_m=\sqrt{1+K^2r^{2-2m}}$. The path overlap construction
+\cite[Lemma 2.1]{T} gives an upper bound
+\[
+ \max\{b_m\lambda_i,b_m\lambda_j,c(r+r^{-1})/2\}.
+\]
+Here are the details. At each marked end take the path from its
+endpoint through $m$ steps past the mark, retaining the leaf.
+Use a factorization scaled in cost by $b_m$, keeping the entries
+at one through the mark and its leaf and setting them to $b_m$
+on the $m$ steps. On a tree arbitrary edge attenuations are
+possible by averaging vertex signs with independent edge products.
+Use separate orthogonal spaces for the two ends.
+
+Weight the vectors by cosines, with angle zero up through the
+mark and on its pendant, and tangents $Kr^{h-m}$ at steps
+$1\le h\le m$ into the middle. Between the two end pieces take
+angle $\pi/2$. There is at least one such vertex. The first
+spine edge after a mark is correct since $b_m\cos\theta_1=1$.
+In a third orthogonal space add a path factorization on the open
+interval between marks, weighted by sines. For consecutive finite
+positive tangents $x,y$ the entries required before weighting are
+\[
+ \frac{\sqrt{(1+x^2)(1+y^2)}-b_m}{xy}
+ \in[0,(r+r^{-1})/2].
+\]
+This follows by taking the arithmetic mean in the numerator and
+using $x,y\ge Kr^{1-m}$. At the transition we need
+$\sqrt{1+K^{-2}}\le(r+r^{-1})/2$, and elsewhere one.
+This proves the upper bound by path attenuation and the sum of
+squared sines and cosines. The last term is strictly below $\sigma$.
+The first two are also strictly below it for large $L$, since
+$2(\log r)/3>(\log25)/200$.
+\end{proof}
+
+These trees are reduced and the unordered pair of distances to the
+nearer endpoints determines the two mark positions up to reversal.
+Indeed the long path between the extremal vertices is unique.
+Choosing the two marked sites of the same parity gives the claimed
+degree bounds. This proves $g_\sigma(L)=\Theta(L^2)$.
+
+\section{The other growth rates}\label{sec:other}
+For $t<c$ a geodesic of length $L$ eventually violates the norm bound
+by the path limit. At $c\le t<\sigma$ the same paths give the lower
+bound. The upper bound follows from \cite[\S8]{EG}, or directly by
+Theorem~\ref{th:form}. A path mark far enough from both ends would
+contain a finite restriction of $Y$ of norm greater than $t$.
+Only boundedly many end choices remain.
+
+For $\sigma<t$ take a large odd integer $q$ so the double ray with
+one mark every $q$ steps has norm less than $t$, by \cite{R}.
+On a path of length $L$ choose arbitrary subsets of the sites
+$2q,4q,6q,\dots$ up to $L-2$. They give reduced trees of the
+required degrees, and the unique diameter path allows at most two
+subsets per isomorphism class. Conversely when $t<\tau$ all
+distance spheres have size bounded in terms of $t$ by
+\cite[Lemma 3.1]{T}, since a sufficiently large finite tripod
+is forbidden. Numbering the vertices within each of the $L+1$
+layers allows only a bounded number of choices at each step,
+since edges can join only consecutive layers. This gives the
+exponential upper bound.
+
+At $t=\tau$, \cite[Lemma 8.3]{T} bounds all spheres of radius $R$
+by $B_\eta e^{\eta R}$ for each $\eta>0$. Hence the number of
+vertices is $\exp(o(L))$ or smaller. For any $t<\sqrt2$ the degree
+bound alone gives $\exp(O_t(L))$ vertices. Counting even all graphs
+on these vertex sets gives both remaining upper bounds.
+
+For $t>\tau$ take $k$ even and so large that every subdivision of
+a simple subcubic graph with all edge lengths at least $k$ has norm
+at most $t$, by \cite[Lemma 2.1]{T}. Take a path of length $L$ and
+attach at site $\lfloor L/2\rfloor$, by a path of length $k$, the
+root of any rooted unordered binary tree of height at most
+$m=\lfloor L/(4k)\rfloor-1$, with every edge replaced by a path of
+length $k$. The two halves of the diameter path count as two long
+subdivided edges. The resulting graph is reduced and all branching
+vertices have the same parity. The original diameter path is unique,
+and the tree is recovered by keeping the levels at multiples of $k$
+from the attachment. If $a_m$ counts rooted types allowing zero,
+one or two children, then $a_1=3$ and
+$a_{m+1}\ge a_m(a_m+1)/2$, so $a_m\ge2(3/2)^{2^{m-1}}$.
+This proves Theorem~\ref{th:growth}.
+
+\begin{thebibliography}{EG}
+\bibitem{EG} N. Etz and J. Gray, \emph{Row degree and the set of norms
+of idempotent Schur multipliers}, version 1.0,
+\href{https://doi.org/10.5281/zenodo.25303561}{doi:10.5281/zenodo.25303561}.
+\bibitem{G} J. Gray, \emph{Strict separation of idempotent multiplier norms},
+\href{https://github.com/Jason1649/Math/tree/main/papers/07-Fourier-Norm-Spectra/Separation-of-Idempotent-Norms}{Fourier norm spectra manuscripts}.
+\bibitem{A} \emph{Two more edges and the second accumulation point
+of Schur idempotent norms},
+\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/accumulation.pdf}{research note in this directory}.
+\bibitem{F} \emph{The fifteen ends at the first accumulation point
+of Schur idempotent norms},
+\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/ends.pdf}{research note in this directory}.
+\bibitem{P} \emph{The first perfect point of the Schur idempotent norm
+spectrum},
+\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/comb.pdf}{research note in this directory}.
+\bibitem{R} \emph{A local variational formula for Schur norms on
+trees and a sharp spacing theorem for pendant vertices},
+\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/reflection.pdf}{research note in this directory}.
+\bibitem{E} \emph{The first twenty-four accumulation points of the Schur idempotent norm spectrum},
+\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/rays.pdf}{research note in this directory}.
+\bibitem{S} \emph{Logarithmic accumulation at the first perfect point of the Schur idempotent norm spectrum},
+\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/spacing.pdf}{research note in this directory}.
+\bibitem{T} \emph{The tripod threshold for Schur idempotent norms},
+\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/tripod.pdf}{research note in this directory}.
+\end{thebibliography}
+\end{document}

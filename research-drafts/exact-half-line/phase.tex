@@ -1,0 +1,418 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\meas}{\,d\nu}
+\newcommand{\eps}{\varepsilon}
+\title[The sharp product formula]{A sharp product formula for Schur norms\\
+and the division of mass across an odd gap}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+For the join of two trees across a long odd gap, we compute
+the leading product of the separate savings in squared vector
+length. The formula uses just two scalar functions of price
+and a universal analytic periodic function. It also gives
+the ratio of the two marked masses at every optimizer. The
+error is uniform with no limit on the imbalance between
+the two pieces. In particular, shortening any long odd gap
+by two strictly increases the norm, uniformly near the first
+perfect point with large one-leaf neighborhoods at that gap.
+\end{abstract}
+\maketitle
+
+\section{From masses to prices}
+We use the setting of \cite{B}. A piece is a finite tree
+with finitely many bare infinite rays attached. At least one
+ray is present. A distinguished one starts at a mark (a vertex
+with an extra leaf). The ball of radius $R$ there agrees with
+the double ray $Y$ with a leaf at zero, matching the free ray
+to one arm. Replace the two free rays of pieces $G_-,G_+$
+by a path of length $d=2n+1$ between the two marks. Write
+$T$ for the norm of the join, using the Schur multiplier norm
+of a biadjacency mask on operators between complex coordinate
+Hilbert spaces. Assume throughout
+\[
+ R,n\longrightarrow\infty,\qquad s(G_\pm)\longrightarrow
+                        \sigma=s(Y).
+\]
+We allow both pieces to vary. The number $\sigma$ is the
+first perfect point of the spectrum.
+
+Use symmetric adjacency $A$ on the tree under consideration,
+$D_x=\diag(\sqrt x)$, $E(x)=\Tr|D_x A D_x|$ and $M(x)=\sum x_v$
+on nonnegative summable masses. Write $p$ for the optimizing
+probability on $Y$, $p_0$ its mass at the mark. For a piece
+and a price $t\ge s(G)$ the saving is
+\[
+  b_G(t)=\inf_{x_{\rm mark}=1}\big(tM(x)-E(x)\big).
+\]
+At the joined price set $b_\pm=b_{G_\pm}(T)$.
+By \cite[Corollary 1.2]{B}, eventually $T>\max s(G_\pm)$,
+$T\to\sigma$ and $b_-b_+\asymp z^{2n}$, where $z=z(T)$ is
+the inverse geometric price in \cite[Section 1]{B}.
+Let
+\[
+  r=z(\sigma)=0.88883153\ldots,\quad L=-\log r,\quad
+  \eta=n\bmod 2,\qquad
+  \theta=\frac{\log r}{\log z}\,\frac12\log\frac{b_-}{b_+}.
+\]
+
+Use the odd interaction $\JJ_\eta$ of \cite[Section 4]{O}.
+Define
+\begin{equation}\label{eq:dual}
+ g_\eta(v)=\JJ_\eta(e^v,e^{-v}),\qquad
+ \HH_\eta(u)=\max_{v\in\R}\frac{g_\eta(v)}{2\cosh(u+v)} .
+\end{equation}
+These positive even analytic functions are $2L$-periodic.
+Translation by $L$ switches the subscript.
+
+\begin{theorem}\label{th:sharp}
+For all such joins,
+\begin{equation}\label{eq:main}
+      \frac{p_0\sqrt{b_-b_+}}{z^n}=\HH_\eta(\theta)+o(1).
+\end{equation}
+For any maximizing probability of the joined tree, write
+$x_\pm$ for its masses at the two marks. Then
+\begin{equation}\label{eq:mass}
+   \frac{b_- x_- - b_+ x_+}{b_- x_- + b_+ x_+}
+           =-\frac{\HH_\eta'(\theta)}{\HH_\eta(\theta)}+o(1).
+\end{equation}
+Both errors are uniform, including when $b_-/b_+$ tends to
+zero or infinity. In particular $x_-/x_+\asymp b_+/b_-$.
+\end{theorem}
+
+\begin{cor}\label{cor:shorten}
+Eventually the norm at distance $d+2$ is strictly less than
+at $d$. This holds for every choice of the two pieces with
+$R,d$ sufficiently large and both norms sufficiently close
+to $\sigma$.
+\end{cor}
+
+\subsection{The dual functions}
+The identities of \cite[Theorem 1.1]{O} give
+$g_\eta(v+L)=g_{1-\eta}(v)$ and symmetry. For $\HH$ the
+same assertions follow by translation and reflection of $v$.
+The maximum in \eqref{eq:dual} is attained. By homogeneity
+it maximizes $\JJ_\eta(a,b)$ on
+$e^u a+e^{-u}b=1$, with $v=\frac12\log(a/b)$.
+It is interior by positivity and vanishing on the axes.
+Theorem 1.1 of \cite{A} gives analyticity and strictly
+negative second derivative along this segment. Thus $v=v(u)$
+is unique and analytic, and
+\begin{equation}\label{eq:slope}
+      (\log\HH_\eta)'(u)=-\tanh(u+v(u)),\qquad
+                        |u+v(u)|\le L
+\end{equation}
+by choosing the best translate by $2L$.
+Moreover the ratio between any two values of $g$ across both
+parities is at most $\cosh L$. Indeed, two successive translates
+of a point $(e^v,e^{-v})$ with the same $g$ value span a chord
+between log ratios $v$ and $v+2L$. Its midpoint in log ratio
+corresponds to the arithmetic midpoint divided by $\cosh L$.
+More generally an intermediate point of parameter $v+w$,
+$0\le w\le 2L$, is the linear combination of the endpoints
+with coefficients
+\[
+          \frac{\sinh(2L-w)}{\sinh(2L)},\qquad
+          \frac{\sinh w}{\sinh(2L)} .
+\]
+Their sum is at least $1/\cosh L$. Apply concavity and
+homogeneity. The same ratio bound follows for $\HH$ by
+\eqref{eq:dual}. Finally there is no loss of information.
+One has
+\[
+ g_\eta(v)=\min_u 2\HH_\eta(u)\cosh(u+v).
+\]
+Indeed the defining maximum gives one inequality and the
+supporting linear form to $\JJ_\eta$ at $(e^v,e^{-v})$
+gives equality for some $u$. Its coefficients are strictly
+positive since the function is nonnegative and grows without
+bound in either argument with the other fixed, by the
+geometric mean bounds of \cite{O}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:shorten} from the theorem]
+If $T_{d+2}\ge T_d$ along a subsequence, both savings increase
+weakly and $z$ decreases weakly. Thus the left side of
+\eqref{eq:main} increases by a factor at least $1/z(T_d)$.
+But $1/r>\cosh L$ and the two leading terms are bounded away
+from zero. This contradicts the ratio bound.
+\end{proof}
+
+\section{Moving the cut to equalize the scales}
+Write $n_-+n_+=2n$ and choose the integers to make
+\[
+       B_\pm=p_0 b_\pm z^{-n_\pm}
+\]
+comparable. This is possible by rounding the solution with
+equal values. The product estimate gives $B_\pm\asymp1$ and
+$n_\pm\to\infty$ since $b_\pm\to0$ by the truncated one-leaf
+test. Pass to a subsequence where the common parity of
+$n_\pm$ is $e$, and $B_\pm\to\beta_\pm>0$. The two
+quantities $n_\pm$ may grow at completely different rates.
+
+On each piece use a maximizing measure $y^\pm$ for
+$E+b_\pm x_{\rm mark}$ per unit mass, normalized to mass
+$p_0$ at the mark. Its value per unit mass is $T$. With
+index $j$ going out on the free arm,
+\begin{equation}\label{eq:y}
+       y^\pm_j\asymp z^j,\qquad
+       y^\pm_j/z^j\longrightarrow A_* d_{j\bmod2}
+                   \quad(j\to\infty)
+\end{equation}
+in the sense of difference tending to zero along our sequence.
+Here $p_j\sim A_* r^j d_{j\bmod2}$,
+$d_0=(r+r^{-1})/2$, $d_1=1$. This follows by multiplying
+the ratios in \cite[Lemma 2.1]{B}. Indeed after division by
+the exact geometric ratios at $z$, the log errors on the
+part after a fixed large index have uniformly small sum, and
+the finite initial segment converges to that of $p$.
+The mark's leaf mass is comparable to one, as is the
+mass of its first neighbor on the other side.
+
+Write $\Phi=E-TM$. For fixed positive $a_-,a_+$ take the
+two separate measures $a_\pm z^{-n_\pm} y^\pm$. Trim them
+past distances $n_--U,n_+-V$ on their free arms, for
+nonnegative integers $U,V$, and insert $U+V$ internal
+sites with masses $w\ge0$ to give distance $2n+1$.
+\begin{lemma}\label{lem:patch}
+The gain in $\Phi$ over the two separate measures tends to
+$F_e(a_-,a_+;U,V,w)$ of \cite[Lemma 4.1]{O}. This holds
+also for converging $a_\pm,w$ with limiting $a_\pm>0$,
+and the supremum of the limits over fixed $U,V,w$ is
+$\JJ_e(a_-,a_+)$.
+\end{lemma}
+\begin{proof}
+The matching identity of \cite[Section 2]{O} expresses
+the gain at frequency $u>0$ through the messages at the
+cuts and the inserted and deleted masses. A site of mass $m$
+sends the message $(u/m+\sum M)^{-1}$, zero at $m=0$,
+using incoming messages other than from the recipient.
+Each edge joining two separate components adds the integral
+of $\log(1+M_1M_2)$ against $d\nu=2\,du/\pi$ using the two
+messages toward the edge.
+
+By \eqref{eq:y} the masses in a fixed window at each cut
+have precisely the limits in \cite[Lemma 4.1]{O}, and
+the removed tails converge in $\ell^1$ by uniform geometric
+decay. For the outgoing messages use the log contraction in
+\cite[Section 2]{O} with $z$ in place of $r$. All constants
+are uniform, since the ratios to $z^j$ are bounded above
+and below in the original normalization, and $z$ stays
+bounded away from zero and one. In particular on odd sites
+the message is between fixed positive multiples of mass
+divided by frequency, and the logarithmic derivative in
+the incoming log message has modulus at most $\tau<1$.
+This follows by summing reciprocals of the masses at the
+odd sites back to the mark, using the lower bound on the
+leaf mass there. Hence one may start at an odd site a
+fixed large number of steps before each cut with exponentially
+small log error. The fixed remaining recursion converges.
+The integrated gain now converges as in that lemma, dominated
+by the sum of $\log(1+C_j/u^2)$ over changed edges with
+$\sum\sqrt{C_j}<\infty$ by geometric decay. The price in the
+mass term tends to $\sigma$. The supremum is the definition
+of $\JJ_e$.
+\end{proof}
+
+The separate measures have $\Phi$ equal to $-a_\pm B_\pm$.
+All joined measures have $\Phi\le0$. Thus
+\begin{equation}\label{eq:one}
+         \JJ_e(a_-,a_+)\le \beta_- a_-+\beta_+ a_+
+                         \qquad(a_\pm>0).
+\end{equation}
+
+\section{Attaining a supporting line}
+The joined tree is finite or has a finite core and bare
+rays, and $T>4/\pi$. A maximizing probability exists and
+is positive at both marks, by the cutting and projection
+arguments in \cite[Section 2]{B}. Scale it to masses $x$
+with
+\[
+ a_\pm=z^{n_\pm}x_\pm/p_0,\qquad a_-+a_+=1.
+\]
+These scaled parameters will now vary. In particular
+$\Phi(x)=0$. Cut an edge minimizing twice the geometric
+mean of its endpoint masses inside the gap, calling this
+minimum $m$. Extend each resulting side by zero along the
+free arm of its piece. Write $\Delta_\pm$ for the nonnegative
+deficits $TM-E-b_\pm x_\pm$ on these two measures. Then
+\begin{equation}\label{eq:low}
+        m\ge\Delta_-+\Delta_++ B_- a_-+ B_+ a_+ .
+\end{equation}
+Let $w^\pm=a_\pm z^{-n_\pm}y^\pm$. The arm masses of the
+two cut measures satisfy
+\begin{equation}\label{eq:hell}
+       \sum_{j\ge0}(\sqrt{x^\pm_j}-\sqrt{w^\pm_j})^2
+                                     \le C\Delta_\pm
+\end{equation}
+by \cite[Lemma 2.2]{B}, with $x^\pm$ the cut measures.
+
+\begin{lemma}\label{lem:local}
+The deficits and $m$ are bounded, $a_\pm$ are bounded away
+from zero, and the minimizing edge lies within bounded
+distance of site $n_-$ counting from the left.
+\end{lemma}
+\begin{proof}
+For a fixed integer $K$ sufficiently large, average over the
+edges within $K$ sites of $n_-+j$. For every fixed integer $j$
+these are in the gap eventually. Exactly as in the proof of
+\cite[(1)]{B}, \eqref{eq:hell} gives
+\[
+ m\le C_K(a_-z^j+a_+z^{-j})+\tfrac12(\Delta_-+\Delta_+),
+\]
+where $C_K$ is independent of $j$. Indeed each site belongs
+to one of the two cut pieces and its reference mass there
+is bounded by $C'_K$ times the corresponding term, by
+\eqref{eq:y}. Use $j=0$ and \eqref{eq:low} first. If
+$a_-\to0$, let $j$ be a fixed large negative integer and
+pass to the limit to contradict the lower bound on
+$B_+a_+$. Reversal treats $a_+$. Finally the first
+missing mass on each cut arm contributes at least
+$c a_\pm z^{l_\pm-n_\pm}$ to the left side of
+\eqref{eq:hell}, where $l_\pm$ is its index. Thus
+$l_\pm\ge n_\pm-O(1)$, proving the claim.
+\end{proof}
+
+We next show that for a suitable cut on each side of
+the central window one can replace the whole exterior up
+through that cut by the reference $w^\pm$. This step must
+control an absolute error even if the exterior mass diverges.
+
+\begin{lemma}\label{lem:swap}
+For each sufficiently large integer $K$, one can choose
+$K\le U,V\le 2K$ and make the replacements through
+$n_--U,n_+-V$, leaving the internal sites unchanged, with
+\[
+       \Phi(x)\le\Phi(\text{replaced})+
+                               C/\sqrt K+o_K(1) .
+\]
+Here $o_K(1)\to0$ along our sequence for fixed $K$. The
+masses left on the internal sites are bounded for fixed $K$.
+\end{lemma}
+\begin{proof}
+We give the details for one replacement. Use indices starting
+at its mark, $N=n_\pm$, $w=w^\pm$, and $x_j$ for the original
+path masses. The leaf at the mark is comparable in mass to
+$x_0$, and the first neighbor on the nonfacing side has mass
+$O(x_0)$. Indeed the local projection bound and the nine-site
+argument in \cite[Lemma 2.1]{B} apply here to the optimizer
+on the join. Its Gram converges locally to the one-leaf
+Gram since $T\to\sigma$ and both neighborhoods grow.
+
+By Lemma~\ref{lem:local} and \eqref{eq:hell}, for a large
+fixed integer $H$ we have on $1\le j\le N-H$
+\[
+ x_j\asymp w_j\asymp z^{j-N},\qquad
+ |\log(x_j/w_j)|\le C z^{(N-j)/2}e_j,\qquad
+ e_j=|\sqrt{x_j}-\sqrt{w_j}|,\qquad \sum e_j^2\le C .
+\]
+The mass at $N-H+1$ is bounded too. The same estimates on
+each side up to its cut in Lemma~\ref{lem:local}, using
+only the upper bounds within $H$ of the middle, give
+the last assertion of the lemma.
+
+Choose $h=N-U$, $K\le U\le 2K$, with
+$\sum_{j=1}^h z^{(h-j)/2}e_j\le C/\sqrt K$, possible
+by the summable convolution bound. For the outgoing messages
+$M,\widetilde M$ from the original and reference exteriors
+at $h$, the log contraction of Lemma~\ref{lem:patch} gives
+\begin{equation}\label{eq:small}
+ |\log(M/\widetilde M)|\le C\tau_1^h+
+                               C z^{(N-h)/2}/\sqrt K
+\end{equation}
+for some $\tau_1<1$. Indeed the initial log ratio is bounded
+by the leaf and neighbor estimates, each log mass has
+derivative of modulus at most one, and the initial error
+contracts at each odd step.
+
+Let $P,\widetilde P$ be the incoming messages from the
+rest of the joined tree and from the reference bare
+continuation, at $h+1$. Uniformly for functions of frequency
+$0<v\le C z^{h-N}/u$,
+\begin{equation}\label{eq:in}
+ \int_0^\infty\left|
+ \frac{vP}{1+vP}-\frac{v\widetilde P}{1+v\widetilde P}
+                      \right|\meas\le C' z^{(h-N)/2}.
+\end{equation}
+As in \cite[Lemma 3.1]{O}, truncate both strings after $N-H$.
+This costs $O(1)$ in the integral since the two masses
+at each truncation are bounded. The change of a fraction
+is bounded by $\min(1,C/u^2)$ by the message recursion.
+On the truncated string the derivative of the fraction
+in the log mass at $j>h$ is bounded by
+$\min(1,C z^{2(j-N)}/u^2)$ throughout log interpolation.
+For $j=h+1$ use the bound on $v$, and for later $j$ use
+the log derivative through the edge $j-1,j$. Integrate
+and sum $C z^{(j-N)/2}e_j$ to get \eqref{eq:in}.
+
+The change in the advantage of using the actual continuation
+over the reference continuation, between original and new
+exteriors, equals
+\[
+ \int_0^\infty\log
+       \frac{(1+MP)(1+\widetilde M\widetilde P)}
+            {(1+M\widetilde P)(1+\widetilde M P)}\meas .
+\]
+By integration in $\log v$ between the outgoing messages
+and \eqref{eq:small}--\eqref{eq:in} this has absolute value
+at most $C/\sqrt K+o_K(1)$. With the reference continuation
+the original exterior gives $\Phi\le-b_\pm x_\pm$, while
+the new one gives equality at that same marked mass. Thus
+the replacement loses at most the stated error. Do this
+twice. The estimates on the near part of the incoming
+string still hold at the second replacement since this
+part has not changed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:sharp}]
+Pass further to $a_\pm\to\alpha_\pm>0$. For each fixed $K$
+choose a further subsequence with fixed $U,V$ in
+Lemma~\ref{lem:swap} and converging internal masses. Use
+$\Phi(x)=0$ and Lemma~\ref{lem:patch} to conclude
+\[
+  \beta_-\alpha_-+\beta_+\alpha_+
+              \le \JJ_e(\alpha_-,\alpha_+)+C/\sqrt K .
+\]
+Let $K\to\infty$. Together with \eqref{eq:one} this gives
+equality in the supporting line at $(\alpha_-,\alpha_+)$.
+Consequently at $u=\frac12\log(\beta_-/\beta_+)$ we have
+\[
+ \sqrt{\beta_-\beta_+}=\HH_e(u),\qquad
+ \frac{\beta_-\alpha_- -\beta_+\alpha_+}
+      {\beta_-\alpha_- +\beta_+\alpha_+}
+       =\tanh(u+v(u))=-(\log\HH_e)'(u).
+\]
+The second identity uses $\alpha_-/\alpha_+=e^{2v(u)}$.
+
+Put $k=n_- -n$. Then
+\[
+ \frac{\log r}{\log z}\,\frac12\log(B_-/B_+)
+            =\theta+k L\longrightarrow u,\qquad
+                   e\equiv\eta+k\pmod 2 .
+\]
+Translation gives exactly
+$\HH_e(\theta+k L)=\HH_\eta(\theta)$, also for derivatives,
+even if $k$ is unbounded. Finally $B_\pm a_\pm=b_\pm x_\pm$
+in the common scaling, and
+$\sqrt{B_- B_+}=p_0\sqrt{b_-b_+}/z^n$. This proves both
+claims since the subsequence argument applies to every
+sequence under the stated hypotheses.
+\end{proof}
+
+\begin{thebibliography}{T}
+\bibitem{A} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/analytic.pdf}{Analyticity and strict curvature of the Schur interaction at all positive mass ratios}.
+\bibitem{B} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/joining.pdf}{A product test for joining two trees at a given Schur norm}.
+\bibitem{O} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/odd.pdf}{A nearest-neighbor formula for Schur norms at sparse odd spacings}.
+\end{thebibliography}
+\end{document}

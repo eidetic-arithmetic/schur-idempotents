@@ -1,0 +1,497 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\meas}{\,d\nu}
+\title[Relative estimates for sparse odd spacings]{Relative estimates at every leaf\\
+of a sparsely marked double ray}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+At a maximizing probability for the Schur norm of a double ray
+with finitely many leaves, suppose consecutive attachments are
+at odd distances at least $2n+1$. Each attachment has its own
+copy of the one-leaf profile, with relative squared error in
+the weighted norm of order $r^n$ through distance $n$.
+The estimates apply even to a leaf whose share of the total
+mass is arbitrarily small. The key is that a growing profile
+on the near half of a long gap would impose the wrong boundary
+condition on a geometric path.
+\end{abstract}
+\maketitle
+
+\section{The local profile}
+Use $P(S)$ for the double ray $\Z$ with a leaf at each
+$k\in S$. We call $k$ a mark and write $k^*$ for its leaf.
+Write $s$ for the Schur multiplier norm of the biadjacency matrix
+between complex coordinate Hilbert spaces, and put
+\[
+       Y=P(\{0\}),\qquad \sigma=s(Y),\qquad T_q=s(P(q\Z)).
+\]
+With $A$ symmetric adjacency and $D_x=\diag(\sqrt{x_v})$ write
+$H_x=D_x A D_x$ and $E(x)=\Tr|H_x|$.
+The norm is the supremum of $E$ over vertex probabilities.
+Let $p$ be the maximizing probability on $Y$. By \cite{P,E}
+it is positive, unique and reflection invariant. Put
+\[
+ \begin{gathered}
+ 0.8888315309\le r\le0.8888315316,\qquad
+ \rho=r^2,\qquad \omega=(1+\rho)/(2r)>1,\\
+ P_r=\sum_{j\ge0}\frac{\rho^j(1+\rho^{2j+1})}{(1-\rho^{2j+1})^2},
+ \qquad \sigma=\frac{\sqrt{2(1+\rho)}}{(1-\rho)\sqrt{P_r}}.
+ \end{gathered}
+\]
+In spine indexing, for $i\ge0$ we have
+\begin{equation}\label{eq:p}
+       p_i=a r^i d_i(1+O(\gamma^i)),\qquad
+       d_{2j}=\omega,\quad d_{2j+1}=1
+\end{equation}
+for some $a>0$ and $0<\gamma<1$, by \cite[Theorem 1.1]{P}.
+
+\begin{theorem}\label{th:arm}
+Let $S$ be finite nonempty with successive differences odd
+and at least $2n+1$. Take any probability $x$ maximizing $E$
+on $P(S)$. At each $k\in S$ put $\lambda=x_k/p_0$.
+Then $\lambda>0$ and, uniformly for all sufficiently large $n$,
+\begin{align}
+ x_{k+i}&\asymp \lambda r^{|i|}\qquad (|i|\le n),
+                          & x_{k^*}&\asymp \lambda,\label{eq:point}\\
+ \sum_{|i|\le n}\frac{(x_{k+i}-\lambda p_i)^2}{p_i}
+             +\frac{(x_{k^*}-\lambda p_{0^*})^2}{p_{0^*}}
+            &\le C\lambda^2 r^n. \label{eq:square}
+\end{align}
+The constants are independent of $S,k,x$. If a side of a
+mark has no further mark, one may include that entire bare
+arm when computing its mass, with $O(\lambda r^n)$ extra
+mass beyond distance $n$.
+\end{theorem}
+In particular consecutive marks a distance $2n+O(1)$ apart
+have comparable masses, with a constant depending only on the
+bounded offset. The estimate \eqref{eq:square} is relative to
+the local mass, which will allow changes at one end of an
+arbitrarily long pattern.
+
+\section{Facts about optimizers}\label{sec:opt}
+Write $T=s(P(S))$. By the sharp spacing bound of \cite{F}
+and the rate theorem of \cite{R},
+\begin{equation}\label{eq:T}
+             \sigma\le T\le T_{2n+1}\le \sigma+C r^n .
+\end{equation}
+We take $n$ sufficiently large that $T<1.28$. Maximizers exist
+and are positive at every spine site by the argument of
+\cite[Lemma 2.1]{C}. To recall why it applies with attachments
+on either side, near maximizers are tight by cutting the two
+bare tails between distances $N$ and $2N$ from the marked
+segment at a total cost $O(1/N)$ in trace norm. Each detached
+tail has norm at most $4/\pi<\sigma$. Continuity of $E$ in
+$\ell^1$ gives existence. Every connected component of the
+positive support has norm $T$. If such a component misses
+a spine site there is a vertex of the full graph at distance
+at least two from it. By \cite[Corollary 2.2]{D} one could
+delete its finitely many leaves without decreasing its norm,
+which is impossible.
+
+Take Hilbert factor vectors of cost $T$ and write $F$ for their
+two within-side Grams as a block diagonal matrix. Use real
+vectors by realification. At a maximizer, as in \cite[\S2]{S},
+\[
+           D_x F D_x=|H_x|,\qquad
+           F\diag(x) A=A\diag(x) F
+                         \quad\text{on all spine pairs}.
+\]
+The second identity follows by commutation. The first forces
+$F_{vv}=T$ at each site of positive mass by equality in trace.
+Let $G$ be the corresponding Gram on $Y$ and $G^k$ its translate.
+Restricting the factorization to just the mark $k$ and testing
+on the translate of $p$ gives
+\begin{equation}\label{eq:F}
+       |F_{k+i,j}-G^k_{k+i,j}|
+          \le\sqrt{2T(T-\sigma)/p_i}\le C r^{(n-|i|)/2}
+\end{equation}
+for spine indices, by the residual estimate of \cite[\S3]{R}.
+
+\begin{lemma}\label{lem:basic}
+Masses at consecutive spine sites are comparable, and
+$x_{k^*}\asymp x_k$ at every mark. On any spine segment $[b,e]$
+with no interior mark we have, for $\alpha=1.049$,
+\begin{equation}\label{eq:atten}
+       \sum_{b<i<e}\alpha^{2\min(i-b,e-i)}x_i
+                                     \le C(x_b+x_e).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For any spine site $v$ and $M=\sum_{u\sim v}x_u$,
+\[
+          T\le T(1-x_v)-T(2/T^2-1)^2M+2\sqrt{x_v M}.
+\]
+Indeed deleting $v$ costs at most $2\sqrt{x_v M}$. On each
+remaining component project the vector of its neighbor $u$ of
+$v$ off the vector of another neighbor of $v$. These have
+inner product at least $2/T-T$ after padding to squared
+length $T$, by resolving along the vector at $v$. The projection
+preserves the prescribed entries within the component. The
+average of squared lengths bounds the trace functional.
+This proves the inequality and gives the neighbor bounds,
+including the upper one on the leaf.
+
+For the lower bound at the leaf suppose along a sequence
+$n\to\infty$ that $x_{k^*}/x_k\to0$. Translate $k$ to zero
+and divide masses by $x_k$. The spine masses on $[-4,4]$
+have a nonzero finite subsequential limit $q$ by the neighbor
+bounds. In the commutation equations on $[-3,3]$ we can
+pass to the limit by \eqref{eq:F}. The leaf term vanishes
+because the Gram entries are bounded. This is impossible
+by the nine-site test in the proof of \cite[Lemma 3.1]{S}.
+Specifically that proof excludes every nonzero nonnegative $q$
+with
+\[
+ \sum_{s=\pm1}(G_{a,b+s}q_{b+s}-G_{a+s,b}q_{a+s})=0
+\]
+for opposite parity $a,b$ in the inner seven sites, by averaging
+$q$ with its reversal and applying the displayed linear
+functional there.
+
+For \eqref{eq:atten} put $U=\operatorname{sgn}H_x$,
+$V=A\circ U$, $f=\sqrt x$. We have $\|V\|\le T$ and $Vf=Tf$.
+On the open interval $J=(b,e)$ the compression has norm at most
+$c=4/\pi$. With diagonal entries $\alpha^{\min(i-b,e-i)}$
+on $J$ let $D$ be the corresponding multiplier. The symmetric
+part of $D V_J D^{-1}$ has norm at most
+$c(\alpha+\alpha^{-1})/2<\sigma$, since each entry is scaled
+by one or by $(\alpha+\alpha^{-1})/2$ and on a path signs can
+be removed by vertex signs. The weighted eigenvector equation
+now bounds $\|Df_J\|$ by $C(\sqrt{x_b}+\sqrt{x_e})$ as claimed.
+On an infinite bare arm take $e\to\infty$.
+\end{proof}
+
+
+\section{Excluding growth on the near half of a gap}\label{sec:growth}
+Translate a mark to zero and consider its positive arm. For
+the next two lemmas normalize $x_0=1$, writing $x$ also
+for the rescaled masses. The commutation identities are
+unchanged. Put $a_i=G_{i,i+2}$, $a_i^x=F_{i,i+2}$.
+On a bare arm the exact recurrence for $p$ transfers triples
+starting at $i$ to triples starting at $i-1$ by
+\[
+ M_i=\begin{pmatrix}
+ \sigma/a_{i-1}&-\sigma/a_{i-1}&a_i/a_{i-1}\\
+ 1&0&0\\0&1&0
+ \end{pmatrix}.
+\]
+The transfer for $x$ is $M_i^x$ given by $T,a_i^x$ in place
+of $\sigma,a_i$ wherever $i,i+1$ have just their two spine
+neighbors. All denominators are bounded below by
+$2/T-T$ by the common neighbor. By \cite[\S2]{R} the matrices
+$M_i$ approach two-periodic matrices $M_i^\infty$ exponentially.
+Their two-step products have eigenvalues $\rho^{-1},\rho,1$.
+The solutions to the limiting recurrence include $r^i d_i$
+and $r^{-i}d_i$, with $d_i$ from \eqref{eq:p}.
+Hence for some $\gamma<1$, increasing the one in \eqref{eq:p}
+if needed,
+\begin{equation}\label{eq:sum}
+ \sum_{i=H+1}^j\|r M_i^x-r M_i^\infty\|
+       \le C\big(\gamma^H+r^{(n-j)/2}\big)
+                              \quad(0\le H<j\le n),
+\end{equation}
+by \eqref{eq:F}.
+
+\begin{lemma}\label{lem:grow}
+If $x_i/r^i$ were unbounded for $0\le i\le n$ as the
+patterns vary with $n\to\infty$, there would be a sequence
+of sites $j$ with $j,n-j\to\infty$ and fixed parity such that
+\begin{equation}\label{eq:increasing}
+          \frac{x_{j+h}}{x_j}\longrightarrow
+                  z_h=r^{-h}d_{j+h}/d_j\qquad(h\in\Z).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose $j$ with $x_j/r^j\to\infty$. Then $j\to\infty$ by the
+neighbor bounds. Move $j$ left a number of steps tending to
+infinity sufficiently slowly so the ratio still diverges, again
+by those bounds. Pass to a subsequence of fixed parity on
+which all indicated local ratios have limits $z_h$ in
+$(0,\infty)$. They solve the limiting recurrence.
+
+To eliminate the solution growing to the left, let
+$X_i=(x_i,x_{i+1},x_{i+2})^\top$. Products of the $rM_i^\infty$
+in transfer order are uniformly bounded by diagonalization
+over two steps. By expanding in the errors, \eqref{eq:sum}
+therefore bounds the norm of the difference between the products
+of $rM_i^x$ and $rM_i^\infty$ on these steps by
+$C'(\gamma^H+r^{(n-j)/2})$. Indeed if all limiting products
+are bounded by $B\ge1$ and the sum of errors is $s$,
+the difference is bounded by $B(\exp(Bs)-1)$.
+Take $H$ fixed of the parity of $j$. The actual product applied to
+$X_j/x_j$ is $r^{j-H}X_H/x_j\to0$ by the choice of $j$.
+The limiting product tends to the projection at eigenvalue
+one of its normalized two-step matrix. It follows on letting
+$H\to\infty$ that this projection kills $(z_0,z_1,z_2)^\top$.
+
+Thus the profile is bounded to the left, with at most a
+two-periodic component and one decaying in that direction.
+Estimate \eqref{eq:atten} holds in the limit on every fixed
+interval. Applying it on $[-2l,0]$ and sending $l\to\infty$
+shows $z_{-l}\to0$, eliminating the periodic component.
+Since $z_0=1$, this proves \eqref{eq:increasing}.
+\end{proof}
+
+\begin{lemma}\label{lem:impossible}
+A profile as in \eqref{eq:increasing} is impossible.
+\end{lemma}
+
+\begin{proof}
+Write $y_h=x_{j+h}/x_j$. The positive direction cannot be
+an infinite bare arm, since \eqref{eq:atten} with left end $j$
+would bound the increasing limit by a decaying exponential.
+Let $D$ be the distance from $j$ to the next mark on that side.
+Then $D\to\infty$, and $j+D$ is odd.
+
+First the masses grow uniformly all the way to the next mark,
+up to constant factors. Choose a fixed integer $K$ large enough
+that $C\alpha^{-2K}<1/4$ in \eqref{eq:atten} and $z_h>2$
+for $K\le h<2K$. For large $n$ we have $y_h\ge1$ on this
+block. For $h\ge K$, $h+K\le D$, \eqref{eq:atten} from
+$0$ to $h+K$ in the new coordinates gives
+\[
+                 y_h\le (1+y_{h+K})/4 .
+\]
+It follows inductively that $y_{h+K}\ge3y_h$ throughout.
+Using the neighbor bounds for intermediate steps and
+Lemma~\ref{lem:basic} at the last mark, we have
+\begin{equation}\label{eq:recip}
+           \sum_{b=h}^{D}\frac1{y_b}+\frac1{y_{D^*}}
+                         \le C'/y_h\qquad(K\le h\le D).
+\end{equation}
+
+We identify the boundary condition this forces for the
+diagonal of the absolute value. At frequency $t>0$ use messages
+on the weighted tree with masses $y$. From a vertex $v$ toward
+a neighbor $u$ the message is
+\[
+       m_{v\to u}=\left(t/y_v+\sum_{l\sim v,\ l\ne u}
+                                             m_{l\to v}\right)^{-1}.
+\]
+If $Z_v$ is the sum of all incoming messages then
+\begin{equation}\label{eq:price}
+         \frac{|H_y|_{vv}}{y_v}
+        =\int_0^\infty \frac{Z_v}{t/y_v+Z_v}\frac{2\,dt}{\pi y_v}.
+\end{equation}
+Indeed elimination gives the diagonal resolvent and integration
+of $H_y^2/(t^2+H_y^2)$ gives the formula, as in \cite[\S2]{P}.
+The messages on infinite branches follow by finite truncation,
+or as the scaled diagonal of $(t+\mathrm i H_y)^{-1}$ on the
+branch. Scaling the masses by a common factor leaves the
+left side unchanged. Thus it is $T$ on the spine.
+
+Let $R_h=m_{h\to h-1}$. The leaf at $D$ gives
+$R_D\le t/y_{D^*}$. For $h<D$ of the parity of $D-1$
+we get successively
+\[
+        R_h^{-1}\le t/y_h+R_{h+2}^{-1}
+       \quad(h\le D-3),\qquad
+        R_{D-1}^{-1}\le t/y_{D-1}+t/y_{D^*}.
+\]
+Thus \eqref{eq:recip} gives
+\begin{equation}\label{eq:boundary}
+           c y_h/t\le R_h\le y_h/t
+           \quad(K\le h<D,\ j+h\text{ even})
+\end{equation}
+with fixed $c>0$. This parity will be decisive.
+
+
+Compare at a fixed site with the geometric model of masses
+$z_h$ on $(-\infty,H]$, ending at a large $H$ with $j+H$
+even. For each fixed $t$ the messages coming from the right
+converge, first along the sequence on fixed blocks and then as
+$H\to\infty$, to those of this model in the same limit.
+To verify the comparison, start its right message at $z_H/t$.
+For fixed $H$, first start instead at $y_H/t$ with the actual
+masses. By \eqref{eq:boundary} the initial logarithmic difference
+from the true message is bounded independently of $H$.
+Each step multiplies the difference in log coordinates by at
+most one. At each site of the indicated parity between $K$ and
+$H$ it multiplies by at most $1-c'$ with fixed $c'>0$.
+Indeed the modulus of the derivative in the incoming log message
+is $1-t R_h/y_h$, and \eqref{eq:recip} gives the lower bound
+of \eqref{eq:boundary} also for the truncated and intermediate
+recursions. This last assertion follows by the same two-step
+inequality starting at $H$. For fixed $H$ the truncated
+recursions converge to those for $z$ by
+\eqref{eq:increasing}. The resulting comparison error tends
+to zero as $H$ grows. At the other end, truncating at $-H$
+causes vanishing error since the incoming message there is
+bounded by the neighboring mass divided by $t$. One more step
+makes the log difference at most
+$\log(1+y_{-H}y_{-H-1}/t^2)$, which tends to zero in the
+successive limits. These comparisons also give the Cauchy
+property of the model messages, or one can use resolvent
+convergence in \cite{G}.
+
+The integrand in \eqref{eq:price} at a fixed site is bounded
+by $C\min(1,t^{-2})$ since the neighboring masses have finite
+positive limits. Hence the price there tends to the geometric
+model price. Read that model from right to left. In the notation
+$C_l,R_l,C_{l+1}$ of \cite[Theorem 1.1]{G}, $C$ is the
+starting parity $j+h$ even. By \eqref{eq:increasing} the ratio
+of the mass at $R_l$ to that at $C_l$ is
+\[
+                  r/\omega=2\rho/(1+\rho)<(1+\rho)/2 .
+\]
+The price on the $C$ parity is therefore strictly below $\sigma$
+by that theorem. This contradicts $T\to\sigma$.
+\end{proof}
+
+We have proved, undoing the normalization,
+\begin{equation}\label{eq:pointup}
+                 x_{k+i}\le C\lambda r^{|i|}\qquad(|i|\le n)
+\end{equation}
+on both arms. In particular the argument does not assume
+a lower bound on the share of total mass at the chosen center.
+
+\section{A stable recurrence for the relative errors}\label{sec:stable}
+The following estimate for a single truncated profile will
+also be useful on periodically repeated cells. For a finite
+nonnegative measure $u$ on $Y$ put
+$\Delta(u)=\sigma\sum u_v-E(u)\ge0$.
+
+\begin{lemma}\label{lem:stable}
+Suppose $u$ is supported on the spine interval $[-n,n]$ and
+the leaf, with $u_i\le B r^{|i|}$ on the spine and $u_{0^*}\le B$.
+Then for $\lambda=u_0/p_0$,
+\[
+                     \sum_{v\in Y}
+      \frac{(u_v-\lambda p_v)^2}{p_v}\le C B\Delta(u).
+\]
+\end{lemma}
+
+\begin{proof}
+On the positive arm put
+$D_i(u)=a_{i-1}u_{i-1}-\sigma u_i+\sigma u_{i+1}-a_i u_{i+2}$
+for $i\ge1$. The residual argument of \cite[Lemma 2.1]{R}
+gives the summed estimate
+\begin{equation}\label{eq:ell2}
+                 \sum_{i\ge1}r^{-i}|D_i(u)|^2
+                                   \le C B\Delta(u).
+\end{equation}
+Here are details retaining the individual errors.
+Use the symmetric factorization on two copies of the space
+with families $V,W$, $VW^*=A$, $VV^*=WW^*=G$.
+Let $e_j$ be the norm of row $j$ of
+$D_u V-(\operatorname{sgn}H_u)D_u W$.
+Expansion gives $\sum e_j^2\le2\Delta(u)$.
+Pair row $j$ with $V_b$ and multiply by $\sqrt{u_j}$.
+Sum over $j\sim a$ and subtract the transposed sum, canceling
+the symmetric term involving the sign. This gives
+\[
+ |(A\diag(u)G-G\diag(u)A)_{ab}|
+   \le\sqrt\sigma\sum_{j\sim a\ \mathrm{or}\ j\sim b}
+                            e_j\sqrt{u_j}
+\]
+for $a,b$ on opposite sides, whose neighbor sets are disjoint.
+Taking $a=i,b=i+1$ proves \eqref{eq:ell2} by bounded overlap.
+
+We record why the half-line operator has a uniform inverse
+bound with the first coordinate fixed. Write
+\[
+      (Lz)_i=r^{-i/2}D_i\big((r^{j/2}z_j)_{j\ge0}\big)
+                   \quad(i\ge1).
+\]
+Then
+\begin{equation}\label{eq:inv}
+              \|z\|_2\le C\|Lz\|_2
+                 \qquad(z\in\ell^2(\Z_{\ge0}),\ z_0=0).
+\end{equation}
+Indeed replace $a_i$ by its two-periodic limit and take the
+resulting operator on the full line. It is bounded below
+by Fourier series grouping sites in pairs. Its two-by-two
+symbol is invertible at every point of the unit circle:
+a kernel would give a solution with a multiplier of modulus
+one over two steps. The forward multipliers for $D_i$ in
+the limit are $\rho,1,\rho^{-1}$, so those for the rescaled
+equation are $r,r^{-1},r^{-3}$. This proves the full-line bound
+by compactness. Apply it to $z$ extended by zero. Beyond a
+fixed initial block the coefficient errors have arbitrarily
+small operator norm by their convergence and fixed bandwidth.
+Absorb them to get
+\[
+          \|z\|_2\le C\left(\|Lz\|_2+
+                                    \|(z_0,\dots,z_M)\|_2\right)
+\]
+for a fixed $M$. The kernel with $z_0=0$ is trivial: any such
+solution gives summable masses $r^{i/2}z_i$ of either sign
+satisfying the same exact recurrence as $p_i$. The wedge
+argument of \cite[Lemma 6.1]{E} implies proportionality.
+Explicitly the wedge of their triples at $N$ is $o(r^N)$
+and transfers back by a product of norm $O(r^{-N})$ on
+second exterior powers. Hence all wedges vanish, and $p_0>0$
+gives the assertion. If \eqref{eq:inv} failed, unit vectors
+with $Lz\to0$ would have a subsequence converging on the
+initial block and hence in norm by the preceding estimate,
+contradicting trivial kernel.
+
+Apply \eqref{eq:inv} to $z_i=r^{-i/2}(u_i-\lambda p_i)$,
+using $D_i(p)=0$, \eqref{eq:ell2} and $p_i\asymp r^i$.
+Repeat on the negative arm. Finally use the residual bound
+for $a=0,b=1$ and subtract the exact identity for $\lambda p$.
+All spine errors there are $O(\sqrt{B\Delta(u)})$ and the
+coefficient of the leaf error is $G_{0^*,1}\ge2/\sigma-\sigma>0$.
+This proves the lemma.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{th:arm}]
+Restrict to the mark $k$, its leaf and $n$ sites along each
+arm, and translate to $Y$. Let $u$ be the corresponding
+restriction of $x$. The two cut edges cost $O(\lambda r^n)$
+in trace norm by \eqref{eq:pointup} and Lemma~\ref{lem:basic}.
+The complement contributes at most $T(1-\sum u_v)$.
+Thus $\Delta(u)\le T\sum u_v-E(u)\le C\lambda r^n$.
+Lemma~\ref{lem:stable} with $B=C\lambda$ gives
+\eqref{eq:square}. In particular
+\[
+          |x_{k+i}/(\lambda p_i)-1|
+                      \le C r^{(n-|i|)/2}\qquad(|i|\le n).
+\]
+This proves the lower bound through $n-O(1)$, and the neighbor
+bounds cover the remaining bounded number of sites.
+The assertion on the mass of an unmarked continuation follows
+from \eqref{eq:atten} starting at distance $n$.
+\end{proof}
+
+\begin{cor}\label{cor:periodic}
+Take a reflection-symmetric maximizing cell probability $u$
+for $T_{2n+1}$, with sites $[-n,n]$ and the leaf.
+Then, extending it by zero on $Y$,
+\[
+                   \sum_{v\in Y}\frac{(u_v-p_v)^2}{p_v}
+                                      \le C r^n.
+\]
+\end{cor}
+\begin{proof}
+Such a cell exists by \cite[\S4]{F}. The proof of
+\cite[\S4]{R} gives $u_n\le Cr^n$, $\Delta(u)\le 2u_n$
+and $u_i\le C r^i$ for $0\le i\le n$ by its transfer
+lemma. Apply Lemma~\ref{lem:stable}. Since $u,p$ are
+probabilities, the resulting estimate implies
+$|1-u_0/p_0|\le C r^{n/2}$ by Cauchy--Schwarz, sufficient to
+replace the multiple of $p$ by $p$.
+\end{proof}
+
+\begin{thebibliography}{S}
+\bibitem{C} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/comb.pdf}{The first perfect point of the Schur idempotent norm spectrum}.
+\bibitem{D} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/accumulation.pdf}{Two more edges and the second accumulation point of Schur idempotent norms}.
+\bibitem{E} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/even.pdf}{The leading interaction of sparse leaves at the first perfect Schur norm}.
+\bibitem{F} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/reflection.pdf}{A local variational formula for Schur norms on trees and a sharp spacing theorem for pendant vertices}.
+\bibitem{G} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/geometric.pdf}{The polar factor of a geometric path and a decay equation for Schur multipliers}.
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/ratios.pdf}{An exact decay equation for the optimizing weights at the first perfect Schur norm}.
+\bibitem{R} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/rates.pdf}{Sharp rates of accumulation on both sides of the first perfect Schur norm}.
+\bibitem{S} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/spacing.pdf}{Logarithmic accumulation at the first perfect point of the Schur idempotent norm spectrum}.
+\end{thebibliography}
+\end{document}

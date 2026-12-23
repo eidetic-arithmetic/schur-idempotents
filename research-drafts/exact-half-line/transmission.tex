@@ -1,0 +1,245 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+\newcommand{\dd}{\,d\nu}
+\title[Two cuts in a tree]{How much of a trace norm passes through two cuts?}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+On a tree, a path between two cuts gives explicit bounds
+on the interaction of arbitrary changes beyond the cuts.
+The geometric mean of the sums of reciprocal masses on
+the two colors controls the mixed difference of trace
+norms, the total change of the mass gradient, and the
+entrywise sum of the absolute mixed derivatives.
+The mixed difference has a parity sign and a sharp
+universal constant. Branches attached along the path
+require no mass or degree bounds in the finite case.
+\end{abstract}
+\maketitle
+
+\section{Replacing both ends}
+Consider the energy used in computing the Schur multiplier
+norm of a bipartite mask,
+\[
+       E(p)=\Tr|D A D|,\qquad D=\operatorname{diag}(\sqrt{p_i}).
+\]
+Here $A$ is symmetric adjacency and $p$ consists of positive
+masses. We state results on finite trees. Take a path on
+$k\ge2$ sites, with masses $p_1,\ldots,p_k$, and one exterior
+at each end, attached by one edge. All path and attaching
+edges have weight one. Allow fixed additional branches at
+any of the $k$ sites. Other edges can have arbitrary positive
+weights. Put
+\[
+     H=\sqrt{\left(\sum_{j\ {\rm odd}}p_j^{-1}\right)
+              \left(\sum_{j\ {\rm even}}p_j^{-1}\right)}.
+\]
+Only the path occurs in $H$. Use $E(L,R)$ for the energy
+with the indicated exteriors, allowing either to be absent.
+A change of exterior may replace both its tree and its masses.
+Write $\partial_i=p_i\partial/\partial p_i$ for a log derivative.
+
+\begin{theorem}\label{th:cuts}
+For any four exteriors one has
+\begin{align}
+ |E(L,R)-E(L',R)-E(L,R')+E(L',R')|&\le 2/H,
+                                                      \label{eq:box}\\
+ \sum_{i\in L}|\partial_i(E(L,R)-E(L,R'))|&\le 4/(3\pi H),
+                                                      \label{eq:grad}\\
+ \sum_{i\in L,\,j\in R}|\partial_i\partial_j E(L,R)|
+                                     &\le 1/(3\pi H). \label{eq:mixed}
+\end{align}
+The constant $2$ in \eqref{eq:box} is sharp. For given
+path and fixed branches the supremum on the left is approached
+by single-vertex exteriors of mass tending to infinity
+versus absent exteriors at both ends. For such a choice
+with $L'=R'=\varnothing$ the mixed difference has sign
+$(-1)^k$. Each mixed derivative in \eqref{eq:mixed} has
+sign $(-1)^{\operatorname{dist}(i,j)-1}$.
+\end{theorem}
+
+In particular \eqref{eq:mixed} applies to the mixed
+derivative for scaling the two sides, the entry of the
+cut matrix in \cite[Section 2]{R}. The absolute sum
+allows separate changes at all exterior vertices.
+
+\section{A two by two calculation}
+At frequency $u>0$, the message sent by a site towards an
+edge is
+\[
+              M=(u/p+\textstyle\sum a_i^2 M_i)^{-1},
+\]
+where the incoming messages at the other edges are $M_i$
+and their weights are $a_i$. On the sending side,
+\begin{equation}\label{eq:prob}
+ \sum_i|\partial_i\log M|=1,\qquad
+ \operatorname{sign}(\partial_i\log M)=(-1)^{d_i},
+\end{equation}
+where $d_i$ is distance to the sending site. Indeed the
+derivative at the site itself is $uM/p$, and derivatives
+on the subtrees are multiplied by $-M a_i^2 M_i$.
+The absolute coefficients sum to one.
+
+Write $l,r$ for the exterior messages, zero when absent.
+On the path let $x_j$ be $u/p_j$ plus the contributions
+of the fixed branches at $j$. Set
+\[
+ P=\prod_{j=1}^{k}\begin{pmatrix}x_j&1\\1&0\end{pmatrix}
+      =\begin{pmatrix}A&B\\C&D\end{pmatrix},\qquad
+ F=(1,l)P(1,r)^\top .
+\]
+Use $d\nu=2\,du/\pi$. Up to terms depending separately
+on the two exteriors, the integrand for $E$ is $\log F$.
+Indeed $\log\det(I+\mathrm i D_p A_{\rm tree} D_p/u)$,
+with $D_p=\operatorname{diag}(\sqrt p)$, integrates to the
+trace norm by pairing eigenvalues. Eliminate the branches
+and the two exterior trees. The residual tridiagonal
+determinant has off-diagonals $\mathrm i$ and diagonals
+$x_j$ increased at the ends by $l,r$, up to factors
+independent of the exteriors. Its two-term recursion gives
+$F$. We take differences before integration.
+By direct differentiation,
+\[
+ \partial_{\log l}\partial_{\log r}\log F
+                  =(-1)^k lr/F^2.
+\]
+
+\begin{lemma}\label{lem:phi}
+Put $\theta=\arsinh\sqrt{\min(AD,BC)}$,
+$\Phi=\exp(-2\theta)$. Then $\theta\ge\arsinh(uH)$.
+For fixed $u$ the maximal absolute mixed difference of
+$\log F$ in $l,r\in[0,\infty)$, the maximal change of
+$\partial_{\log l}\log F$ in $r$ allowing any $l$, and
+the maximal absolute mixed log derivative are respectively
+\[
+             \log\coth^2\theta,\qquad \Phi,\qquad \Phi/4 .
+\]
+\end{lemma}
+\begin{proof}
+Since $AD-BC=(-1)^k$, one has
+$\sqrt{AD}+\sqrt{BC}=e^\theta$. For even $k$ the
+linear terms of $B,C$ are the sums of $x_j$ on the two
+colors, and for odd $k$ those of $A,D$ are these sums,
+by matrix multiplication. All coefficients are nonnegative.
+Thus the smaller product is at least $u^2H^2$.
+
+The mixed difference is largest in absolute value for
+the whole quadrant by the fixed sign, giving
+$|\log(AD/BC)|$. The variation in the first log derivative
+for fixed $l$ is
+\[
+                \frac{l}{(A+Cl)(B+Dl)} .
+\]
+Maximizing gives $(\sqrt{AD}+\sqrt{BC})^{-2}$ by the
+arithmetic-geometric mean inequality. Finally, for fixed
+$l$ maximize $lr/((A+Cl)+(B+Dl)r)^2$ in $r$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:cuts}]
+Apply the lemma, \eqref{eq:prob} and the chain rule.
+The parity sign for the derivative uses the $k+1$
+edges between exterior roots. The integrated majorants
+follow from
+\[
+ \int_0^\infty \log(1+s^{-2})\,ds=\pi,\qquad
+ \int_0^\infty e^{-2\arsinh s}\,ds=2/3
+\]
+by integration by parts and the substitution $s=\sinh z$.
+They justify differentiation of the differences and
+passage to the extremal exteriors by dominated convergence.
+For $k=2$ without branches $\theta=\arsinh(uH)$ exactly,
+proving sharpness.
+\end{proof}
+
+\section{Further estimates}
+
+\begin{cor}\label{cor:second}
+Take two relative directions $h,g$ supported in $L$, with
+entries in $[-1,1]$. Differentiate along the affine mass
+family $p_i(1+yh_i+zg_i)$. Then
+\[
+ |\partial_y\partial_z(E(L,R)-E(L,R'))|_{y=z=0}
+                                      \le 16/(3\pi H).
+\]
+If $r,r'>0$ with $|\log(r/r')|\le a$ at all frequencies,
+this estimate and \eqref{eq:grad} can both be multiplied
+by $\min(1,a/4)$.
+\end{cor}
+\begin{proof}
+At a frequency put $f=\partial_{\log l}\log F$.
+It lies between zero and one. By the resolvent distribution
+\cite[Theorem 1.1]{V}, $|l_y|,|l_z|\le l$ and
+$|l_{yz}|\le 2l$. Indeed the output there is $ul$, and
+the second derivative in a single unit direction has this
+bound by the quadratic remainder. For the mixed bound
+use the derivative estimate there, taking the directional
+step to zero. Thus
+\[
+ \partial_y\partial_z\log F
+        = f\, l_{yz}/l-f^2 l_y l_z/l^2 .
+\]
+Changing $r$ alters this by at most $4|\Delta f|$.
+Apply Lemma~\ref{lem:phi}, integrating the mixed log
+derivative over a log interval of length at most $a$ when
+the additional assumption holds.
+\end{proof}
+
+The estimates extend to summable masses on trees of bounded
+degree with bounded edge weights, including infinite
+exteriors. Truncate the components and use trace class
+convergence, by Hilbert--Schmidt convergence of the diagonal
+square roots. At each positive frequency the resolvents
+in \cite{V} converge in operator norm, as do their first
+two derivatives in bounded relative directions, by the
+resolvent identity. The displayed majorants apply uniformly
+on smaller neighborhoods of the masses in these directions.
+For the absolute sums pass first on finite sets of entries.
+
+\begin{lemma}\label{lem:block}
+Partition the path into consecutive blocks, forming $P_b$
+and $\theta_b$ on each. Then
+\[
+              \theta\ \ge\ \sum_b\theta_b .
+\]
+Thus one may replace $\Phi$ throughout the frequency
+estimates by $\prod_b \exp(-2\arsinh(uH_b))$, with
+$H_b$ computed on each block.
+\end{lemma}
+\begin{proof}
+For a product of two matrices of determinant $\pm1$ with
+nonnegative entries, Cauchy--Schwarz in the form
+$\sqrt{(a+b)(c+d)}\ge\sqrt{ac}+\sqrt{bd}$
+gives the two lower bounds
+\[
+ \begin{pmatrix}\sqrt{AD}\\ \sqrt{BC}\end{pmatrix}_{12}
+ \ \ge\
+ \begin{pmatrix}\sqrt{AD}&\sqrt{BC}\\
+                 \sqrt{BC}&\sqrt{AD}\end{pmatrix}_1
+ \begin{pmatrix}\sqrt{AD}\\ \sqrt{BC}\end{pmatrix}_2 .
+\]
+Sum the components and take logarithms.
+\end{proof}
+
+For a geometric string a simple consequence of
+\eqref{eq:mixed} is useful. Suppose $p_j\le C r^j$,
+$0<r<1$, on $k\ge2$ consecutive sites. For
+$m=\lfloor k/2\rfloor$ the bound there is at most
+\[
+        \frac{C r^{k-1/2}(1-r^2)}{3\pi(1-r^{2m})}.
+\]
+This follows by summing backwards from the last two sites.
+On dividing by $C r^{k/2}$ it decays geometrically in
+the separation. Additional fixed branches on the path
+may be included without changing the estimate.
+\begin{thebibliography}{T}
+\bibitem{R} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/ratios.pdf}{An exact decay equation for the optimizing weights at the first perfect Schur norm}.
+\bibitem{V} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/vary.pdf}{Changing all the masses at once in a Schur response test}.
+\end{thebibliography}
+\end{document}

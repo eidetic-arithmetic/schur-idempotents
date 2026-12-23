@@ -1,0 +1,709 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\title[Interaction of rare short gaps]{A second interaction law for Schur norms\\
+when short gaps become rare}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+The norm of a comb with two allowed spacings has a second
+small scale. Relative to a single occurrence of the shorter
+spacing, the excess for a list of such occurrences is governed
+by a new analytic interaction. It is given by linearizing a
+scalar iteration at an unstable fixed point and reflecting
+about the midpoint of the interval between its fixed points.
+We prove a price test and a mass ratio formula at an individual
+join, allowing arbitrarily unbalanced pieces. Summation gives
+a uniform variational formula on finite and infinite lists.
+Both the spacing and the minimum number of long gaps between
+short ones tend to infinity, with no relation between them.
+\end{abstract}
+\maketitle
+
+\section{Two separate scales}
+On the double ray put a leaf at each mark, with the marks
+unbounded in both directions. Use the Schur multiplier norm
+of the biadjacency matrix on operators between complex
+coordinate Hilbert spaces. Write $\sigma$ for the norm with
+just one mark and $p_0$ for the mass there in the optimizing
+probability. We consider odd spacings
+\[
+             q=2n+1,\qquad q+2K,\qquad K\ge1\ \text{fixed}.
+\]
+Call the long gap the default and each short gap a defect.
+Let $U=U_{q,K}$ be the norm with exactly one defect and
+$T_d$ the norm with constant spacing $d$.
+
+Use $r=0.88883153133\ldots$, $\rho=r^2$ and the functions
+$\JJ_\eta$ of \cite[Theorem 1.1]{O}. Set
+\[
+ \eta=n\bmod2,\quad D=r^n\JJ_\eta(1,1),\quad
+ a=\rho^K,\quad h=(1+a)/2,\quad \lambda=(1-a)/2 .
+\]
+Thus $T_q-\sigma\sim D$, $U-\sigma\sim hD$.
+Let $\alpha_0=\alpha(q,K,U)$ be the exact rate of
+\cite[Theorem 1.2]{S}. In the one-defect optimizer it is
+the limiting ratio of successive mark masses going out
+on either side, and $\alpha_0\to a$.
+
+\begin{theorem}\label{th:second}
+There is a symmetric, concave, homogeneous interaction
+$G=G_{\eta,K}$ comparable to $\sqrt{xy}$, analytic on the
+positive quadrant with strictly negative transverse curvature.
+It satisfies
+\[
+                  G(ax,y/a)=G(x,y).
+\]
+Take any nonempty list of defects. Suppose there are
+$2N+j_i$ default gaps between defects $i,i+1$, with all
+$j_i\ge0$. For the norm $f$ of this pattern one has
+\begin{equation}\label{eq:second}
+ \frac{f-U}{\lambda D\alpha_0^N}
+       =\sup_{\sum x_i=1,\ x_i\ge0}\ \sum_i
+                         G(x_i,a^{j_i}x_{i+1})+o(1)
+\end{equation}
+as $q,N\to\infty$, uniformly in all such lists. The supremum
+uses finitely supported probabilities on the ordered defects.
+\end{theorem}
+The theorem includes arbitrarily large offsets $j_i$.
+Neither the replacement of $\alpha_0^N$ by $a^N$ nor that
+of $U$ by its leading expansion is required. The new
+interaction can be calculated from the first one by a
+single real iteration. We give the construction before
+proving the local comparison that makes \eqref{eq:second}
+uniform.
+
+\section{An iteration between two fixed points}
+Use one fixed parity and put
+\[
+ F(x,y)=\JJ_\eta(x,y)/\JJ_\eta(1,1),\quad
+ F_K(x,y)=F(x,ay)=F(ax,y),\qquad
+ P(s)=\max_{v\ge0}(F(1,v)-sv).
+\]
+Both interactions are symmetric by \cite{O}, and by
+\cite[Theorem 1.1]{A} $P$ is analytic, strictly decreasing
+and has $P''>0$ on $(0,\infty)$. Indeed the maximizing
+$v=-P'(s)$ is positive and finite by the square root bounds,
+and the second derivative in $v$ is strictly negative.
+The analogous function for $F_K$ is $P_K(s)=aP(s)$ by
+homogeneity. Each is an involution since the supporting
+form can be reflected. Write
+\[
+           R(u)=1/2-P_K(a/2+u),\qquad 0\le u\le\lambda.
+\]
+The two endpoints are fixed, $R'>0$, $R''<0$,
+$R'(0)=1/a$, $R'(\lambda)=a$, and
+\begin{equation}\label{eq:rev}
+                R^{-1}(u)=\lambda-R(\lambda-u).
+\end{equation}
+These follow from $P(1/2)=1/2$, $P'(1/2)=-1$
+and the involution property.
+
+\begin{lemma}\label{lem:linear}
+The function
+\[
+       \psi(s)=\lim_{l\to\infty} R^l(a^l s)
+\]
+is analytic and maps $(0,\infty)$ onto $(0,\lambda)$ with
+$\psi'>0,\ \psi''<0$. Superscripts on maps mean iteration.
+Set
+\[
+        Q(s)=\psi^{-1}(\lambda-\psi(s)),\qquad
+        G(x,y)=\inf_{s>0}\{s x+Q(s)y\}.
+\]
+Then $Q$ is an analytic decreasing involution,
+$Q''>0$, $Q(as)=Q(s)/a$, and
+\[
+       a\le -s Q'(s)/Q(s)\le 1/a .
+\]
+The interaction has all the properties stated in
+Theorem~\ref{th:second}. For $x,y>0$ equality in
+$G(x,y)\le s x+Q(s)y$ holds exactly at $x/y=-Q'(s)$.
+\end{lemma}
+\begin{proof}
+Near zero write $B=R^{-1}$, analytic with
+$B(u)=a u+O(u^2)$. In a small complex disk
+$|B(u)|\le c|u|$ with $a<c<\sqrt a$. Thus $a^{-l}B^l(u)$
+converges there locally uniformly by summing differences
+bounded by $C(c^2/a)^l|u|^2$. The limit $L$ has
+$L'(0)=1$ and $L(B(u))=a L(u)$. Its local inverse $\psi$
+satisfies $R(\psi(as))=\psi(s)$ and extends by that formula
+to the whole positive axis. It increases strictly with
+positive derivative. The limit at infinity is the second
+fixed point. Since $B''(0)>0$, the equation for $L$ gives
+$L''(0)>0$, hence $\psi''<0$ near zero and everywhere by
+the extension formula. The displayed iteration follows
+from $R^l(a^l s)=\psi(a^{-l}L(a^l s))$, locally uniformly.
+
+Differentiate $\psi(Q(s))=\lambda-\psi(s)$ twice for the
+signs of $Q',Q''$. Equation~\eqref{eq:rev} gives the
+scaling identity. Thus $Q(s)\asymp1/s$. The derivative
+bounds follow by comparing its tangent with its values at
+$as,s/a$. The infimum in $G$ is attained uniquely at
+$x/y=-Q'(s)$, which has a unique solution since $Q'$ increases
+from $-\infty$ to zero. This proves analyticity and strictly
+negative second derivative in $x$ for fixed positive $y$.
+Symmetry, the square root bounds, concavity, homogeneity and
+the scaling identity follow from the definition, including
+the continuous extension by zero to the axes.
+\end{proof}
+
+\subsection{What the iteration optimizes}
+For $d\ge1$ set $z_0=x,z_d=y$ and put
+\[
+ C_d(x,y)=\max_{z_1,\ldots,z_{d-1}\ge0}
+      \left(\sum_{i=0}^{d-1}F_K(z_i,z_{i+1})
+              -h\sum_{i=1}^{d-1}z_i-\tfrac a2(x+y)\right).
+\]
+The last charge is the value of the two omitted outward
+tails, each with its initial mass prescribed. Indeed
+$F_K(u,v)\le(a u+v)/2$, with equality for $v=a u$.
+The maximum exists since $F_K(1,1)<h$ by strict curvature,
+and $F_K(u,v)\le F_K(1,1)(u+v)/2$.
+
+\begin{lemma}\label{lem:string}
+For every fixed integer $j$ and positive $x,y$,
+\begin{equation}\label{eq:limit}
+ \lim_{l,r'\to\infty}
+    C_{l+r'+j}(a^{-l}x,a^{-r'}y)=G(x,a^j y).
+\end{equation}
+Every term with $l,r'\ge0$, $l+r'+j\ge1$ is bounded above
+by the limit.
+\end{lemma}
+\begin{proof}
+Extending either end by one step with mass multiplied by
+$1/a$ preserves the score of a trial. For $0<u<\lambda$
+use the linear bound for $F_K$ with left price $a/2+u$
+and right price $P_K(a/2+u)$. The next left price is
+$h-P_K(a/2+u)=a/2+R(u)$. Summing gives
+\[
+                C_d(X,Y)\le u X+(\lambda-R^d(u))Y .
+\]
+Equality holds when $X/Y=(R^d)'(u)$, by taking successive
+positive masses in the corresponding tangent ratios.
+After the normalization in \eqref{eq:limit} take $u=a^l s$.
+The right coefficient of $y$ is
+\[
+   a^{-r'}\big(\lambda-R^{l+r'+j}(a^l s)\big)
+        = a^{-r'} B^{r'}\big(\lambda-R^{l+j}(a^l s)\big)
+        \ \longrightarrow\ L(\lambda-\psi(a^{-j}s))=a^j Q(s)
+\]
+locally uniformly with first derivatives. Here $L=\psi^{-1}$
+on $(0,\lambda)$ and $a^{-r'} B^{r'}(v)=
+a^{-r'}\psi(a^{r'}L(v))$. The limiting affine bound
+minimized in $s$ has a unique interior minimizer with
+positive second derivative of the objective. Hence for
+large $l,r'$ the finite bound has a critical point converging
+to that minimizer. This gives precisely the equality ratio
+above and proves \eqref{eq:limit}. Monotonicity under
+extension gives the last assertion.
+\end{proof}
+
+\section{Prices on actual combs}
+For symmetric adjacency $A$ and summable vertex masses $x\ge0$ put
+\[
+   E(x)=\Tr|\diag(\sqrt x) A\diag(\sqrt x)|,\qquad
+   M(x)=\sum_v x_v .
+\]
+The norm is the supremum of $E$ on probabilities. We allow
+nonnegative bonuses $\gamma_i$ at finitely many marks, of
+maximum size $o(D)$, adding $\sum\gamma_i x_i$ to $E$.
+Use \emph{value} for the resulting supremum on probabilities.
+Use \emph{score} at price $t$ for
+\[
+               \Phi_t(x)= E(x)+\sum_i\gamma_i x_i-tM(x).
+\]
+Initially all lists have finitely many defects, at least
+one, with the same infinite default background. The estimates
+will be uniform in their number. We record a few facts about
+these problems.
+
+\begin{lemma}\label{lem:price}
+For sufficiently large $q$ the following hold.
+\begin{enumerate}
+\item The value is attained, and strictly increases when
+any further default gap becomes a defect, preserving bonuses
+at the corresponding ordered marks.
+\item For $U\le t=U+o(D)$ call a list feasible when its
+value is at most $t$. At either mark of any defect in a
+feasible list the largest additional bonus $b$ preserving
+feasibility is attained and gives value $t$. It satisfies
+$0\le b\le b_*$, where $b_*$ is this bonus on a single defect
+with no initial bonuses. For $t>U$,
+\[
+                 b_*=(1+o(1))\frac{t-U}{\lambda p_0}.
+\]
+On a single defect with initial bonus $\gamma\le b_*$ at
+one end, the additional bonus at the other end satisfies
+$b=b_*-\gamma+o(b_*)$.
+\item Write $\alpha=\alpha(q,K,t)$ for the rate in
+\cite[Theorem 1.2]{S}. With $\delta=(t-U)/D$,
+\[
+                  |\log(\alpha/\alpha_0)|\le C\delta^{1/3}.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+By \cite[Theorem 1.2]{T}, \cite[Corollary 5.1]{S} and
+the first interaction formula \cite{O}, the unpriced norm
+lies between $U$ and $T_q$, and $U-T_{q+2K}\ge cD$.
+Thus the value is $\sigma+O(D)$ and a maximizing probability
+exists by cutting both default tails as in \cite[Section 5]{S}.
+The prices at equality satisfy the hypotheses of
+\cite[Lemma 2.1]{S}, giving the cell estimates there.
+In particular every mark has positive mass, and the two
+masses at every gap are comparable. Normalize at the gap to
+be shortened, with left mass $p_0$ and right mass $p_0 y$.
+The local comparison of \cite[Section 2]{T} applies with
+unchanged end masses. Its proof only uses these cell estimates,
+the messages of \cite{O} and the bounds on the price. Bonuses
+are unchanged. Along a subsequence with convergent $y$,
+the gain in score in units $D$ is at least
+$F(1,y)-F_K(1,y)$ at the limit, up to an arbitrarily small
+error. This is strictly positive since $F$ increases strictly
+in either variable at positive masses. This proves part one
+by contradiction, uniformly for varying lists.
+
+The supremum defining the value is continuous and increasing
+in the bonus, strictly so wherever the optimizer exists with
+positive mass there. By \cite[Corollary 5.1]{S} the single
+defect has the stated $b_*$, with $b_*=0$ at $t=U$. Remove
+all other bonuses and change all other defects to defaults
+to see that no larger bonus is possible, using part one.
+It suffices to test bonuses just above $b_*$, still $o(D)$.
+This proves existence and the bound, including the equality
+at the largest bonus. On a single defect with both bonuses
+$o(D)$ and value $U+o(D)$ the two marked masses still
+tend to $\lambda p_0$. Indeed the proof in
+\cite[Corollary 5.1]{S} works verbatim since neither
+bonus lies on the open outward tails and both vanish in
+the limiting score. Testing at the two optimizing probabilities
+with and without bonuses now gives the last assertion of part two.
+
+For part three compare one-defect optimizers at bonuses zero
+and $b_*$. Normalize at the outward starting mark on the
+side of this bonus to amplitude one, meaning mass $p_0$.
+They have bounded total mass by the one-defect estimates.
+The deficit of the second in the first problem is at most
+$C\delta D$. By \cite[Lemma 2.2]{S}, on the outward
+tail the successive differences of the square roots of
+their mass ratios obey
+\[
+       \sum_{i\ge0}\alpha_0^i(u_{i+1}-u_i)^2\le C\delta,\qquad
+           u_0=1 .
+\]
+Thus $|u_i-1|\le C\sqrt{\delta\alpha_0^{-i}}$. For $\delta>0$
+take $k$ with $(a/2)^k\asymp\delta^{1/3}$. The log ratios
+at step $k$ differ by $O(\delta^{1/3})$ since $\alpha_0\ge a/2$.
+They approximate the respective limiting log ratios with
+error $O((a/2)^k)$ by \cite[Theorem 1.2]{S} with
+$\kappa=a/2$. The assertion follows.
+\end{proof}
+
+\subsection{The local test}
+Take two feasible lists as pieces. On the left piece use
+the right mark of the last defect, and on the right piece
+the left mark of the first defect. Call these the facing
+marks. Allow initial bonuses only on or behind them.
+Replace their two outward default tails by $m$ consecutive
+default gaps between the facing marks. All other defects,
+spacings and bonuses remain in place. At either facing mark
+let $b_\pm$ be the largest additional bonus on its separate
+piece. Optimizers with that bonus will be called the separate
+optimizers.
+
+\begin{theorem}\label{th:local}
+Let $U\le t=U+o(D)$, $q\to\infty$ with fixed parity.
+Take arbitrary integers $N_-,N_+\to\infty$ and suppose
+\[
+       \frac{p_0 b_\pm}{D\alpha^{N_\pm}}\ \longrightarrow\ B_\pm
+                              \quad\text{finite},\qquad
+                 m=N_-+N_++j .
+\]
+For fixed integral $j$ the following assertions hold.
+\begin{enumerate}
+\item If the join is feasible, then
+\begin{equation}\label{eq:support}
+           G(x,a^j y)\le B_- x+B_+ y\qquad(x,y>0).
+\end{equation}
+In particular both coefficients are positive and
+$B_+\ge a^jQ(B_-)$.
+\item If the value of the join is at least $t$ and both
+coefficients are positive, then $B_+\le a^j Q(B_-)$.
+If the value is exactly $t$, then equality holds and
+every maximizing probability satisfies, at the facing marks,
+\begin{equation}\label{eq:ratio}
+          \frac{\alpha^{N_-}x_-}{\alpha^{N_+}x_+}
+                             \longrightarrow -a^j Q'(B_-).
+\end{equation}
+\end{enumerate}
+For $j\to+\infty$ with both coefficients positive the value
+is eventually strictly less than $t$.
+\end{theorem}
+
+We prove this test next, allowing all exterior lengths to
+vary. Statements about the value along a sequence can equally
+be applied along any subsequence on which the hypothesis holds.
+
+
+\section{Cutting a string of default gaps}
+Write amplitudes for marked masses divided by $p_0$. Normalize
+the separate optimizers to amplitude one at their facing marks.
+By \cite[Theorem 1.2]{S} their outward amplitudes satisfy
+\begin{equation}\label{eq:out}
+                   u_i^\pm=(1+o(1))\alpha^i
+                              \quad\text{uniformly for }i\ge0
+\end{equation}
+since $(t-\sigma)/D\to h>F_K(1,1)$. In particular the two
+pieces have the same exact $\alpha$.
+
+\subsection{A comparison in a fixed middle portion}
+We give some details on the score comparison used below.
+Choose two anchor marks a fixed positive number $d$ of
+default gaps apart, with no bonuses between or at them.
+Suppose in the units being used their amplitudes converge
+to $X,Y>0$. Write
+\[
+       \mathcal S(z)=\sum_{i=0}^{d-1}F_K(z_i,z_{i+1})
+                          -h\sum_{i=1}^{d-1} z_i
+\]
+for their string score with the anchor costs suppressed.
+For a separate tail starting at $X$ the analogous score
+with $l$ further marks $z_1,\ldots,z_l$ uses the sum of
+$l$ interactions and charges $h$ at all $l$ marks.
+It is at most $a X/2$ by the tangent bound after
+Lemma~\ref{lem:linear}, and tends to this number for
+$z_i=a^i X$ as $l\to\infty$.
+
+We will use the following two operations.
+\begin{enumerate}
+\item Starting with two separate optimizers, the anchors on
+their outward tails, replace the open tails after those
+anchors by $d$ default gaps. Suppose outward from each
+anchor the amplitudes obey \eqref{eq:out} relative to
+the anchor. The gain in $\Phi_t$ in units $D$ can be made
+at least $C_d(X,Y)-o(1)$.
+\item Starting with an optimizer of the join, replace the
+part between anchors by two separate default tails. The
+gain in $\Phi_t$ in units $D$ can be made at least
+$-C_d(X,Y)-o(1)$.
+\end{enumerate}
+In these operations keep all exterior bonuses, with no
+additional facing bonuses counted in $\Phi_t$. In the second
+case the optimizing value may be larger than $t$. It suffices
+that the original measures in both operations have the cell
+bounds of \cite[Lemma 2.1]{S}.
+
+Here is a justification. First use only fixed finite strings.
+As in \cite[Section 2]{T}, for a fixed string with positive
+limiting amplitudes, a change keeping the two exterior anchor
+amplitudes fixed can achieve the difference of the new and
+old limiting scores as a lower bound for the gain in units
+$D$, to arbitrary accuracy. The same comparison works between
+one string and two separate strings. Indeed, at distances
+$n-L_i$ with $L\le L_i\le2L$ on the arms one replaces
+the old central portions by the one-leaf profiles, using
+\cite[Lemma 3.1]{O} at cost $O(1/\sqrt L)+o_L(1)$ in these
+units. Here $o_L(1)$ tends to zero for fixed $L$. The
+hypotheses follow from the cell bounds. The anchor exterior
+contributions are retained. Undo all the internal joins,
+extending the corresponding profiles by bare arms. The old
+joins cost at most their interactions to undo, and the new
+ones can realize their interactions to arbitrary accuracy,
+by \cite[Section 4]{O}. These bounds are uniform in the
+continuation past the opposite arm of a profile. There is no
+connectivity requirement in adding the gains over disjoint
+components. Total mass changes by the difference of the
+sums of amplitudes up to $o_L(1)$, by the cell estimates
+and geometric tails. This accounts for $h$, and the anchor
+costs cancel. All of this uses $\Phi_t$ at the specified
+$t$, even if the original optimizing value differs.
+
+For the first operation cut each old default tail at a
+middle edge after $l$ more marks. The removed part has
+nonpositive score by $T_{q+2K}<t$. The cut costs at most
+$C D\alpha^l$ times the initial amplitude by the cell
+estimates and \eqref{eq:out}. The truncated last arm
+is allowed in the same comparison as in \cite[Section 2]{T},
+since it retains the first $n$ sites. Equivalently, once
+the last internal join is undone the remaining truncated
+one-leaf contribution to $E-\sigma M$ is nonpositive.
+Take the new internal amplitudes to approach a maximum
+in $C_d$, approximating any zeros by positive numbers.
+For the second operation use two new geometric strings
+of length $l$, each ending in a bare arm realized by
+assigning zero masses to further leaves. The original
+internal amplitudes have positive finite subsequential
+limits by the neighbor bounds on marks, so their string
+score minus $a(X+Y)/2$ is at most $C_d(X,Y)$. In both
+cases first take $l$ large for the desired accuracy, then
+$L$ large and $q$ sufficiently large. This proves the two
+comparisons. In particular their errors have no dependence
+on an upper bound for the total exterior mass.
+
+\begin{proof}[Proof of Theorem~\ref{th:local}, first assertion]
+Scale the optimizers by $x\alpha^{-N_-}$ and
+$y\alpha^{-N_+}$. Their sum of scores at the original bonuses
+in units $D$ tends to $-B_-x-B_+y$. Use anchors at
+$N_- -l$ and $N_+-r'$ default steps outward with $l,r'$
+fixed large. By \eqref{eq:out} their amplitudes converge
+to $a^{-l}x,a^{-r'}y$. Apply the first operation with
+$d=l+r'+j$ and use feasibility. Letting $l,r'$ increase,
+Lemma~\ref{lem:string} proves \eqref{eq:support}. The
+claims on its coefficients follow by the square root bounds
+and the equality ratios in Lemma~\ref{lem:linear}.
+\end{proof}
+
+\subsection{Localizing the optimizer of a join}
+Suppose the joined value is at least $t$, and $B_\pm>0$.
+It is $\sigma+O(D)$ by the first spacing bound and the bonus
+bounds, so its optimizer satisfies \cite[Lemma 2.1]{S}.
+Normalize its facing amplitudes to
+\[
+         v_0=X_-\alpha^{-N_-},\qquad v_m=X_+\alpha^{-N_+},
+                 \qquad X_-+X_+=1
+\]
+with $v_i$ the amplitude $i$ steps from the left facing
+mark. Let $w=\min_{0\le i<m}(v_i+v_{i+1})$.
+Cut the minimizing gap at its middle edge, paying at most
+$C D w$. Extend the two parts by zero along their separate
+default tails. On each let $\Delta_\pm$ be the deficit at
+$t$ including the additional bonus $b_\pm$. Then
+\begin{equation}\label{eq:low}
+ C w\ \ge\ (\Delta_-+\Delta_+)/D+
+       \sum_{\pm}\frac{p_0 b_\pm}{D\alpha^{N_\pm}}X_\pm.
+\end{equation}
+Indeed the original score is nonnegative.
+
+Index the two resulting tails from their facing marks by
+$i\ge0$, with amplitudes $v_i^\pm$, including zeros beyond
+the cut. On each we have
+\begin{equation}\label{eq:hell}
+  \sum_{i\ge0}
+  \left(\sqrt{v_i^\pm}-
+      \sqrt{X_\pm\alpha^{-N_\pm}u_i^\pm}\right)^2
+                                      \le C\Delta_\pm/D .
+\end{equation}
+Apply \cite[Lemma 2.2]{S} with the separate optimizer.
+It bounds $\sum_i\alpha^i(d_{i+1}-d_i)^2$ by the right
+side for $d_i=\sqrt{v_i^\pm/u_i^\pm}$. It therefore bounds
+$\sum_i\alpha^i(d_i-d_0)^2$ up to a constant by convolution
+with the summable geometric sequence of ratio $\sqrt\alpha$.
+This gives \eqref{eq:hell} by \eqref{eq:out}.
+
+For any integer $k$ with $N_-+k$ and $N_++j-k$ sufficiently
+large we have
+\begin{equation}\label{eq:average}
+             w\le C(X_-\alpha^k+X_+\alpha^{j-k}).
+\end{equation}
+Indeed average the defining adjacent sums over a fixed
+large number $H$ of gaps about $N_-+k$. Each mark belongs
+to one of the two cut pieces. Its amplitude is bounded by
+twice the corresponding reference amplitude plus twice
+the squared difference in \eqref{eq:hell}. The latter
+costs at most $C w/H$ on average by \eqref{eq:low}. Absorb
+and use \eqref{eq:out}, with the resulting constant
+independent of $k,j$. Since $w$ is bounded below by
+\eqref{eq:low}, this proves impossibility for $j\to\infty$
+by taking $k=\lfloor j/2\rfloor$.
+
+For fixed $j$, $w$ is bounded above as well. Neither
+$X_\pm$ can tend to zero, by first taking limits at fixed
+$k$ in \eqref{eq:average} and then sending $k$ to either
+end. The first absent mark on each cut tail contributes
+its entire reference amplitude in \eqref{eq:hell}, so its
+index is at least $N_\pm-O(1)$. Thus the cut is within
+boundedly many steps of $N_-$.
+
+\begin{proof}[Completion of Theorem~\ref{th:local}]
+Pass to limits $X_\pm\to A_\pm>0$. On each side choose
+an anchor $N_\pm-l$ steps out for the same fixed large $l$,
+so that each is on the corresponding cut piece.
+The amplitudes have positive finite subsequential limits
+$V_\pm$ with
+\[
+          \left|\sqrt{V_\pm}-\sqrt{a^{-l}A_\pm}\right|\le C
+\]
+by \eqref{eq:hell}. Use the second operation between these
+anchors. The separated measures still have the original
+facing amplitudes. Their scores in units $D$ sum to at
+most $-B_-A_--B_+A_++o(1)$ by the additional bonuses
+available. Since the original score was nonnegative,
+\[
+      B_-A_-+B_+A_+\le C_{2l+j}(V_-,V_+)
+                  \le G(a^l V_-,a^{l+j} V_+)
+\]
+by Lemma~\ref{lem:string}. Let $l\to\infty$. This gives
+$B_-A_-+B_+A_+\le G(A_-,a^j A_+)$. It forces
+$B_+\le a^j Q(B_-)$ by the defining bound for $G$.
+In case of feasibility we have equality and
+$A_-/A_+=-a^j Q'(B_-)$, proving \eqref{eq:ratio}.
+\end{proof}
+
+\section{Summing the tests}
+Take $N\to\infty$ and use
+\[
+       t=U+\lambda D\alpha_0^N z,\qquad
+           e_N=D\alpha_0^N/p_0
+\]
+for $z$ in a fixed compact subinterval of $(0,\infty)$.
+By Lemma~\ref{lem:price},
+\begin{equation}\label{eq:sc}
+                b_*/e_N=z+o(1),\qquad
+                      (\alpha/\alpha_0)^N=1+o(1).
+\end{equation}
+In a finite feasible list without bonuses write $b_i$ for
+the largest bonus on the right mark of the last defect of
+its prefix through $i$, with default continuations. Such
+prefixes are feasible by Lemma~\ref{lem:price}.
+Use $s_i=b_i/e_N$.
+
+\begin{lemma}\label{lem:update}
+When appending a defect after $2N+j$ defaults, $j\ge0$,
+the following statements hold uniformly.
+\begin{enumerate}
+\item For any feasible step,
+\[
+       G(x,a^j y)\le s_i x+(z-s_{i+1})y+o(1)(x+y)
+                                         \qquad (x,y\ge0).
+\]
+\item Given a fixed $\delta>0$, suppose $s_i\ge\delta$
+and $v\ge0$ satisfies
+\[
+                 v+a^j Q(s_i)\le z-\delta .
+\]
+Then the step is feasible with $s_{i+1}\ge v$ for all
+sufficiently large $q,N$.
+\item For bounded $j$ a feasible step has $s_i$ bounded
+away from zero and
+\[
+                s_{i+1}=z-a^j Q(s_i)+o(1).
+\]
+In every optimizer on any feasible finite continuation
+with the largest bonus at its final right mark, the ratio
+of the right marked mass of defect $i$ to the left marked
+mass of defect $i+1$ is
+\[
+                      -a^jQ'(s_i)+o(1).
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In part one split the prefix through $i+1$ with the bonus
+$b_{i+1}$ already applied. The left piece has additional
+bonus $b_i$ available, the right piece has
+$b_*-b_{i+1}+o(e_N)$ available by Lemma~\ref{lem:price}.
+For bounded $j$ pass to a subsequence on which $j$ is
+fixed and all scaled prices converge. Use
+Theorem~\ref{th:local} with $N_-=N_+=N$ and \eqref{eq:sc},
+including its equality assertion for the update in part
+three. The inequality is uniform by compactness on $x+y=1$.
+For $j\to\infty$ use the square root bound and
+$s_{i+1}\le z+o(1)$.
+
+In part two add the trial bonus $v e_N$ at the new right
+mark. The separate right piece is feasible with remaining
+scaled bonus $z-v+o(1)\ge\delta+o(1)$. If the joined
+value is at least $t$ along a subsequence, applying
+Theorem~\ref{th:local} again contradicts the strict margin
+for bounded $j$, and the last assertion of that theorem for
+$j\to\infty$.
+
+For the ratio assertion of part three, split the longer
+list at the indicated run, leaving the final bonus on the
+right. Both pieces are feasible by Lemma~\ref{lem:price}.
+Their available bonuses are bounded by $b_*$ and the left
+one is still $b_i$. Thus the equality assertion of
+Theorem~\ref{th:local} applies with exactly the same
+left coefficient.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:second}]
+Let $V$ denote the supremum on the right of
+\eqref{eq:second}. It is bounded uniformly by the square
+root comparison. If $f\le t$ every finite block of defects
+with default padding is feasible. For infinite lists this
+uses monotonicity for unpriced words \cite[Theorem 1.2]{T}.
+On a finite block sum the first inequality of
+Lemma~\ref{lem:update}. The coefficients telescope, with
+$s_1=z+o(1)$ and nonnegative final saving. The sum of
+errors on a probability is $o(1)$ uniformly in the length,
+so $V\le z+o(1)$.
+
+Conversely suppose $V\le z-2\delta$ for a fixed $\delta>0$.
+On any finite block put
+\[
+     u_1=z-\delta,\qquad
+           u_{i+1}=z-\delta-a^{j_i}Q(u_i).
+\]
+All $u_i\ge\delta$. Indeed the minimum over amplitudes
+on a prefix, with the last one fixed to $x_i>0$, of
+\[
+    (z-\delta)\sum_{k\le i}x_k-
+                     \sum_{k<i}G(x_k,a^{j_k}x_{k+1})
+\]
+is $u_i x_i$. Induct by eliminating the previous amplitude
+with Lemma~\ref{lem:linear}. At each step the lower bound
+$\delta x_i$ from $V$ proves positivity for the next
+elimination. Now $s_1\ge u_1$ for large $q,N$ by
+\eqref{eq:sc}. Part two of Lemma~\ref{lem:update} gives
+feasibility and $s_i\ge u_i$ inductively since $Q$ decreases.
+The constants are independent of block length.
+Exhaustion gives $f\le t$ for the entire list, as each finite
+restriction occurs in a sufficiently long padded block.
+
+Use the two conclusions at fixed positive distances on
+either side of $V$, or first pass to a subsequence where
+$V$ converges. At zero use $f\ge U$ by monotonicity.
+This proves \eqref{eq:second}.
+\end{proof}
+
+\begin{cor}\label{cor:balance}
+Under the hypotheses of Lemma~\ref{lem:update}, for every
+optimizer there the ratio of the two marked masses at
+each defect tends uniformly to one. In particular the
+ratio formula in that lemma holds between the two right
+marks as well.
+\end{cor}
+\begin{proof}
+Take the one-defect maximizing probability without bonuses,
+with equal central masses by symmetry and uniqueness.
+Keep the first $l$ default gaps outward on each side,
+cutting at the next middle edges. Transplant this measure
+into the list at the chosen defect. Its deficit in the
+problem with the final bonus is at most
+\[
+                  t-U+C D\alpha_0^l
+\]
+for fixed $l$ and sufficiently large $q,N$. Indeed removed
+parts have nonpositive score at $U$, the cuts have the
+indicated cost by \cite[Lemma 2.1 and Corollary 5.1]{S},
+and the bonus is nonnegative. Apply \cite[Lemma 2.2]{S}
+relative to the optimizer of the list. If $x,y$ are its
+two central masses at that defect and $c_q\to\lambda p_0$
+the transplanted central mass, the estimate gives
+\[
+                c_q(1-\sqrt{x/y})^2
+                   \le C\big((t-U)/D+\alpha_0^l\big).
+\]
+First take the limit superior as $q,N\to\infty$, then
+let $l$ grow.
+\end{proof}
+\begin{thebibliography}{T}
+\bibitem{O} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/odd.pdf}{A nearest-neighbor formula for Schur norms at sparse odd spacings}.
+\bibitem{A} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/analytic.pdf}{Analyticity and strict curvature of the Schur interaction at all positive mass ratios}.
+\bibitem{S} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/screening.pdf}{Forgetting the past on a sparse comb and an exact exponential rate on a marked tail}.
+\bibitem{T} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/three.pdf}{Three gaps suffice for an interval of Schur idempotent norms}.
+\end{thebibliography}
+\end{document}

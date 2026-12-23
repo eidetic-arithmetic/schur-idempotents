@@ -1,0 +1,360 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=.95in]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Z}{\mathbb Z}
+\title[Two or more marks on a cycle]{The last cycles admitting two or more leaves\\
+below the first perfect Schur norm}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+Two extra leaves at distinct sites of an even cycle of
+length at least $54$ force its Schur multiplier norm above
+the first perfect point. At length $52$ exactly three
+separations are possible. We classify all cyclic sets of
+two or more leaves through the threshold. At length $36$
+every arrangement of eight leaves on one side works,
+while at twelve leaves just two arrangements survive.
+For long cycles one compares two recentered Gram matrices.
+For intermediate lengths it suffices to compute path
+diagonals, using commutation to recover the needed
+off-diagonal entries.
+\end{abstract}
+\maketitle
+
+\section{All cases}
+A mark at a vertex adds one new leaf. Write $C_{2m}(S)$
+for a cycle of length $2m\ge4$ with marks on a set
+$S\subseteq\Z/(2m)$. Use $s$ for Schur multiplier norm
+on operators of the biadjacency mask and write
+$\sigma=1.274705123672569848\ldots$ for the norm of the
+double ray with one mark, the first perfect point.
+No reduction of twins is required in the following test.
+
+\begin{theorem}\label{th:all}
+Suppose $|S|\ge2$. Then $s(C_{2m}(S))\ne\sigma$.
+The cases strictly below $\sigma$ are exactly the following.
+\begin{enumerate}
+\item $m=2$ and $|S|\le3$.
+\item $m$ even with $4\le m\le26$, all marks on one
+side, with the restrictions in the table. After a rotation
+write $S=2B$ for a set $B$ of column indices modulo $m$.
+Distances in the table are shorter distances in these
+\emph{column} coordinates.
+\[
+\begin{array}{rl}
+\toprule
+m&\text{choices for }B\\ \midrule
+4,6,\ldots,16&\text{all}\\
+18,20&\text{the subset test using the accompanying list}\\
+22&\text{a pair at distance }1,6,7,8,9,10,11\\
+24&\text{a pair at distance }9,10,11,12\\
+26&\text{a pair at distance }11,12,13\\
+\bottomrule
+\end{array}
+\]
+\end{enumerate}
+In particular every two marks suffice from circumference
+$54$ on, and this is sharp among even circumferences.
+\end{theorem}
+
+For $m=18,20$ take all subsets of the sets marked
+\emph{maximal below} in
+\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/bracelet.csv}{\texttt{bracelet.csv}},
+allowing rotations and reflections. Equivalently exclude
+every set containing a copy of one marked \emph{minimal
+above}. Both lists refer to $B$, with indices starting at
+zero. The two lists have sizes $565,497$ at $m=18$ and
+$25,41$ at $m=20$. Here are the counts below $\sigma$
+up to these symmetries by cardinality $k$.
+\[
+\begin{array}{r|rrrrrrrrrrr}
+ k&2&3&4&5&6&7&8&9&10&11&12\\\hline
+ m=18&9&27&104&252&561&912&1282&1369&874&138&2\\
+ m=20&10&22&21&0&0&0&0&0&0&0&0
+\end{array}
+\]
+All sets of at most eight columns work at $18$, and
+the two twelve-element sets consist of runs of lengths
+$7,5$ or $6,6$, with both separating gaps consisting of
+three empty columns. At $22$, moving a second mark from
+one column away to two raises the norm across $\sigma$,
+and moving it to six columns away brings it back below.
+
+\begin{cor}\label{cor:girth}
+A connected reduced bipartite graph with a cycle, of
+girth at least $54$ and norm at most $\sigma$, is a bare
+cycle or a cycle of length divisible by four with a
+single mark. In particular it is finite. The girth cutoff
+is sharp.
+\end{cor}
+\begin{proof}
+A shortest cycle of length $n$ is induced. Each outside
+neighbor has just one attachment to the cycle, and two
+outside neighbors at distinct cycle sites cannot coincide
+or be adjacent, since a shortcut of length at most three
+would give a shorter cycle. Thus two such sites would
+contradict Theorem~\ref{th:all}. With just one site, a
+continuation by two steps off the cycle gives the induced
+tripod with arms $2,3,48$, taking the latter arms in the
+two directions on the cycle. Indeed a further adjacency
+back to the cycle would again give a shorter cycle.
+This tripod has norm above $\sigma$ by \cite[\S2]{G}.
+Reduction permits at most one leaf at the site. The
+parity restriction is \cite[Theorem 1.1]{C}, which gives
+strict excess for every marked cycle with odd $m$.
+The examples at $m=26$ are reduced.
+\end{proof}
+
+\section{Large cycles}
+Take the optimizer on the one-mark double ray $Y$ with
+branch mass one, denoted by $p$, including leaf mass $p_*$.
+Write $r=0.888831531331\ldots$ and $\rho=r^2$. By
+\cite[Eq.~(5)]{S} and \cite{R}, on the spine
+\[
+ .9r^{|i|}\le p_i\le r^{|i|},\qquad p_*>.16,\qquad
+                       p_{i-1}/p_i<1.2\quad(i>0).
+\]
+We improve the constants of the wrapping argument
+\cite[\S\S2--3]{C}. Let $H=D A_Y D$, $D=\diag(\sqrt p)$,
+$W_{ij}=\sqrt{p_i p_j}|(\sgn H)_{ij}|$. For an odd
+distance $h$, along one arm (allowing a start at zero or
+the leaf) the estimate in the proof of
+\cite[Lemma 2.1]{C} is $4\sqrt{p_b p_{b-1}}/\pi<2p_b$
+with $b$ the farther spine distance. Across the two
+open arms at distances $a,b$ from zero it is at most
+$2p_a p_b/p_*<13r^h$, using the leaf as in that proof.
+These estimates scale linearly in the mass. Even distances
+contribute zero.
+
+For $m\ge312$ the total $\Delta$ of all $W_{ij}$ at
+distances at least $2m-9$ satisfies
+\[
+ \Delta\le\sum_{h\ge2m-9}(26h+90)r^h\le1900 m r^{2m}.
+\]
+Indeed at distance $h$ use $2h$ ordered pairs across arms
+and at most four on individual arms for each $b\ge h-1$.
+The latter total is at most $8r^{h-1}/(1-r)<90r^h$.
+Use $1/(1-r)<9.1$, $r/(1-r)^2<82$, $r^{-9}<3$ in the
+sum. The endpoint tests are included in \texttt{window.py}.
+
+Suppose there are marks at zero and $d$, $1\le d\le m$,
+and the norm is at most $\sigma$. Restrict one factorization
+to each one-mark cycle and lift its spine vectors periodically.
+By \cite[Eq.~(4) in \S3]{C} the common spine Gram on
+$-4,\ldots,4$ is within
+\[
+          \sqrt{2\sigma\Delta/p_v}+\Delta/p_v
+\]
+entrywise of each of the optimal one-mark Grams centered
+at zero and at $d$, respectively. Here $v$ is the first
+index relative to the respective center, so $|v|\le m+4$.
+This estimate follows by testing the polar of $H$ against
+the lifted vectors, with the extra pairings from other
+turns around the cycle bounded by $\Delta$. In our
+normalization the possible term involving the difference
+of norms is nonpositive. Since $p_v>r^m/2$,
+$\Delta/p_v\le4000m(.889)^m$ and the displayed error is
+less than $1/20000$ at $312$ and thereafter. This contradicts
+the $10^{-4}$ separation of \cite[Lemma 3.1]{N}.
+
+\section{A one-mark test for all separations}
+Consider $60\le m<312$, $m$ even. Give the one-mark cycle
+arbitrary reflection symmetric positive masses $q$,
+with $q_j$ at each site of spine distance $j$ and
+$q_*$ at the leaf. Put $D=\diag(\sqrt q)$ on all sites,
+$H=D A D$, and
+\[
+         F=D^{-1}|H|D^{-1},\qquad
+         L=\sigma\sum_v q_v-\Tr|H|.
+\]
+If a factorization of cost at most $\sigma$ exists, its
+within-side Gram $G$ satisfies
+\begin{equation}\label{eq:compare}
+               |G_{ij}-F_{ij}|\le\sqrt{2\sigma L/q_i}.
+\end{equation}
+Indeed use the symmetric doubled vectors $X,Z$ of
+\cite[\S2]{N}, so $XZ^\top=A$ and $XX^\top=G$. The
+squared Hilbert--Schmidt norm of $D X-(\sgn H)D Z$
+is at most $2L$ by expanding. Pair row $i$ against $X_j$
+and use $(\sgn H)H=|H|$.
+
+Let $c=F_{-1,1}$ and $a_j=F_{j,j+2}$ for $0\le j<m$.
+Centering the one-mark comparison first at zero and then
+at $d$, on the original pair $1,-1$, gives the necessary
+condition
+\begin{equation}\label{eq:necessary}
+    c-a_{d-1}\le\sqrt{2\sigma L}
+                   (1/\sqrt{q_1}+1/\sqrt{q_{d-1}}).
+\end{equation}
+We verify strict failure at every $1\le d\le m$.
+This takes one trial per circumference.
+
+\subsection{Using just two path diagonals}
+Use the trial integers of \cite{P} scaled by $10^{-302}$.
+Write $u_*,u_0,u_1,\ldots$ for the trial leaf, branch,
+and arm masses there. Take
+\[
+       q_*=u_*,\qquad q_0=u_0,\qquad
+             q_j=u_j+u_{2m-j}\quad(1\le j\le m).
+\]
+Denote the symmetric and antisymmetric restrictions of
+$H$ by $H_+,H_-$. In orthonormal reflection coordinates
+these are path adjacencies weighted by square roots of
+masses. Use index zero for the leaf and index $i+1$
+for distance $i$ on the spine. The positive sector runs
+from $0$ to $m+1$ and has edge coefficients $\sqrt{2}$
+on edges beginning at $1,m$, ordinary coefficients one
+elsewhere. The negative sector runs from $2$ to $m$
+with all coefficients one. These descriptions refer to
+the two reflection signs.
+
+Use $P,N$ for the diagonals of $|H_+|,|H_-|$ respectively.
+Extend $N$ by zeros. On the original spine let
+$g_i=|H|_{ii}$. Then
+\[
+ c=(P_2-N_2)/(2q_1),\qquad
+ a_{m-1}=(P_m-N_m)/(2q_{m-1}),
+\]
+and $g_i=(P_{i+1}+N_{i+1})/2$ for $0<i<m$ with
+$g_0=P_1,\ g_m=P_{m+1}$. From commutation of $|H|$ with
+$H$ at sites $j+1,j+2$ we obtain
+\[
+ q_j a_j=g_{j+1}-g_{j+2}+q_{j+3}a_{j+1}
+             \quad(0\le j\le m-2),\qquad q_{m+1}=q_{m-1}.
+\]
+This backwards recurrence gives every entry needed in
+\eqref{eq:necessary}.
+
+\subsection{Diagonal bounds}\label{sec:diag}
+Run \texttt{python3 window.py} with python-flint. This
+uses \texttt{cycle\_prices.py} and the input bounds for
+$\sigma,r$ of \cite{P}. For either sector $B=H_\pm$ the
+diagonal integral for $|B|$ is
+\[
+           \frac2\pi\int_0^\infty
+     \big(B^2(t^2+B^2)^{-1}\big)_{ii}\,dt .
+\]
+The integrand before $2/\pi$ is the probability the site
+is covered in a matching on the path, with each edge
+weight $B_{ij}^2/t^2$. Indeed expanding the determinant
+of $I+\mathrm i B/t$ gives the matching sum. Deleting
+a site gives its uncovered probability by a diagonal
+minor ratio, the real part of the diagonal inverse.
+At frequency $t$ the right-to-left message is
+$u_i=q_i/(t+q_i w_i^2 u_{i+1})$ in path indexing, where
+$w_i$ is the edge coefficient before mass weighting.
+Start at the right endpoint with mass divided by $t$.
+Given availability of site $i$ from the left, the chance
+of using its right edge is $w_i^2u_i u_{i+1}$. Thus
+multiply this by one minus the preceding edge probability
+on the forward sweep. Sum incident edge probabilities
+for the coverage.
+
+Sample at $t=\exp(k/d)$, $-n\le k\le n$, with weights
+$2t/(\pi d)$. For either sector or the sum of both
+diagonals an absolute error bound is
+\[
+             48/(\exp(\pi^2 d)-1)+80\exp(-n/d).
+\]
+Indeed each nonzero absolute eigenvalue gives a translate
+of $1/(2\cosh)$ in log frequency times that eigenvalue.
+Sampling gives relative error at most $4/(\exp(\pi^2d)-1)$
+by its Fourier transform as in \cite[\S2]{P}. Each
+diagonal of $|B|$ is at most six by Cauchy--Schwarz,
+since all masses are below three and the sum of squared
+incident coefficients is at most four. For the omitted
+samples use the bound $\min(1,36/t^2)$ by the same
+second moment and sum the geometric series.
+The code chooses $d,n$ and checks this error is below
+$10^{-7}\rho^m/(m+2)$. Internal arithmetic uses Arb with
+$\lfloor .36m\rfloor+110$ bits. It checks $L>0$ and
+strict failure of \eqref{eq:necessary} with the
+enclosures. For instance the smallest excess of the left
+over the right at $m=60$ is greater than $.0037$.
+
+
+\section{Short cycles}
+Run \texttt{python3 bracelet.py} with NumPy and python-flint.
+The cases left are even $2\le m<60$. For the mask $A$
+use cycle columns at even sites and rows at odd sites,
+appending a new row for each marked even site and a new
+column for each marked odd site, ordered within each
+by increasing site. For each test the data in
+\texttt{bracelet.json.xz} specify the site bit set,
+a sign ($-1$ for below and $+1$ for above), and two
+positive integer vectors $x,y$ concatenated, on columns
+then rows. All decisions about the norm use exact integer
+or rational inequalities. The singular value decomposition
+in the script only supplies candidate matrices.
+
+\subsection{Testing a bit set}
+Write $D_y A D_x=U\Sigma V^\top$ using the two vectors
+as diagonal multipliers directly. Use the common scale
+$S_0=10^{14}$. For a lower bound take $C$ by rounding
+$S_0 UV^\top$ to integers. Set
+$h=\|C^\top C\|_\infty$ in maximum absolute row sum.
+Then $C/\sqrt h$ is a contraction for $h>0$ and
+\[
+          s(A)\ge
+   \frac{2\sum_{ij}y_i C_{ij}A_{ij}x_j}
+              {(\|x\|^2+\|y\|^2)\sqrt h}.
+\]
+Check positivity and square to verify that this bound
+exceeds $1.27470512368$.
+
+For an upper bound take a symmetric integer rounding $F$
+of $S_0 D_x^{-1} V\Sigma V^\top D_x^{-1}$. Check
+$F$ symmetric and all coefficients of $\det(tI+F)$
+strictly positive. Since its eigenvalues are real this
+implies $F$ positive definite. Use $F/S_0$ as the column
+Gram. Check every diagonal of this matrix and of
+$S_0 A F^{-1} A^\top$ strictly below $1.27470512367$.
+The latter is the Gram of the row vectors obtained by
+applying $A$ to the dual basis. This proves the upper
+bound by Schur factorization. The two decimals bracket
+$\sigma$ by \cite{P}.
+
+\subsection{Exhaustion}
+For $m=2$ test three marks below and four above, enough
+by restriction. For even $4\le m<60$ test every pair
+at odd separation up to $m$ above. It remains to consider
+one side only. For $4\le m\le16$ test the entire side
+below. From $28$ through $58$ test each pair above.
+For the five intermediate even $m$ the script tests the
+listed maximal sets below and the minimal exclusions above
+(including internal lists for $22,24,26$).
+
+The following finite recursion checks completeness. Represent
+a set of columns by $\sum_{j\in B}2^j$, taking the least
+code among all rotations and reflections. Start with the
+singleton and generate all one-element extensions of
+the current level, retaining a candidate only if all its
+one-element deletions belong to the current level, always
+canonicalizing. Mark the certified exclusions at this new
+level and use all others as the next level. Stop with an
+empty level. This enumerates precisely the sets avoiding
+the given exclusions by induction on size. Remove every
+one-element deletion of an enumerated set to find the
+maximal sets. The script checks that each of these has
+an upper certificate and every given exclusion was used.
+It also compares both lists with the associated codes
+and columns in the CSV file for $18,20$. This proves the
+classification for the short cycles. Together with the
+preceding sections and \cite[Theorem 1.1]{C} for odd
+$m$, it proves Theorem~\ref{th:all}.
+\begin{thebibliography}{T}
+\bibitem{G} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/growth.pdf}{Counting reduced Schur idempotents by diameter at the first perfect point}.
+\bibitem{C} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/cycles.pdf}{Two leaves on a long cycle force a Schur norm above the first perfect point}.
+\bibitem{S} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/copies.pdf}{Summing single-leaf Grams in the Schur norm of a sparsely marked line}.
+\bibitem{R} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/ratios.pdf}{An exact decay equation for the optimizing weights at the first perfect Schur norm}.
+\bibitem{N} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/spacing.pdf}{Logarithmic accumulation at the first perfect point of the Schur idempotent norm spectrum}.
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/precision.pdf}{High precision enclosures of the first perfect Schur norm and its geometric decay parameter}.
+\end{thebibliography}
+\end{document}

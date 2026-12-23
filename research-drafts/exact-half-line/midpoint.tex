@@ -1,0 +1,204 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\dd}{\,d\nu}
+\newcommand{\eps}{\varepsilon}
+\title[A finite bridge]{A finite bridge in the Schur interaction\\
+with control of both cut errors}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+Two geometric profiles can be joined through $200$ sites
+at a gain within $0.0000021$ of the limiting interaction.
+We bound both the sum of absolute interior residuals and
+the integral of the absolute change of edge occupation
+at each exterior. This gives a perturbation estimate when
+the two incoming messages change.
+\end{abstract}
+\maketitle
+
+\section{The comparison}
+Use the normalization of \cite[Section 1]{R}. Thus
+$r=0.8888315313311286\ldots$ is the decay of the
+one-leaf optimizer, $\sigma$ its price,
+$d_{2i+1}=1$, $d_{2i}=(r+r^{-1})/2$, and a pure path has
+masses proportional to $r^i d_i$. The energy is the trace
+norm of adjacency weighted by square roots of masses.
+The score is energy less $\sigma$ times total mass.
+Score differences on growing ends use the limiting
+convention of \cite{R}.
+
+Take $D=100$, parameter $-1\le x\le1$. Index from the
+left cut towards the center with pure masses
+\[
+        b_j=r^{j-D-x}d_j,\qquad -\infty<j<\infty .
+\]
+Use $-x$ in place of $x$ from the right cut towards the
+center. On both sides keep $j\le0$. Join the ends through
+the two lists $1\le j\le D$, making their last sites
+neighbors. Use masses
+\[
+        b_j+u_{D+1-j}(x)
+\]
+on the left and the reflected rule on the right. Here
+$u_i$ is the polynomial in increasing powers given by
+row $i$ of \texttt{midpoint.json} divided by $10^{13}$,
+starting with row one. Let $G$ be the gain in score over
+the two separate pure paths, and let $\eps_i$ be the
+log mass derivative of the joined score at each of the
+$200$ internal sites.
+
+Use messages at frequency $t>0$ with $d\nu=2\,dt/\pi$.
+A site of mass $p$ sends $(t/p+M)^{-1}$ along the path
+given the other incoming message $M$. At either cut
+between sites zero and one let $L$ be the message from
+site zero, $F,B$ those from site one after and before
+joining, respectively. Put
+\[
+           \Delta=\frac{LF}{1+LF}-\frac{LB}{1+LB}.
+\]
+
+\begin{theorem}\label{th:main}
+For all $|x|\le1$,
+\[
+ |G-0.159249653|<8\cdot10^{-8},\qquad
+ \sum_i|\eps_i|<3\cdot10^{-8},\qquad
+ \int|\Delta|\dd<0.109\quad\text{at either cut}.
+\]
+\end{theorem}
+The last estimate controls the sum of absolute log
+derivatives on \emph{each entire unchanged exterior}
+by \cite[Section 2]{T}. The assertion in the abstract
+now follows from \cite[Theorem 1.1]{P} for the limiting
+interaction. Multiplying all the masses by a common
+factor multiplies all three quantities, including the
+gain center in the first estimate, by that factor.
+
+\begin{cor}\label{cor:shift}
+Change the exterior messages at the two cuts by log
+increments bounded by $\delta_1,\delta_2$ at every
+frequency. Leave the joined string and the two deleted
+pure tails unchanged. The gain changes by at most
+\[
+        0.109\sum_{i=1}^2(e^{\delta_i}-1)
+                         +\frac{\delta_1\delta_2}{3\pi H},
+\]
+where $H$ is the geometric mean of the sums of reciprocal
+masses on the two colors of the joined internal string.
+The new integral of $|\Delta|$ at the first cut is at
+most $0.109e^{\delta_1}+\delta_2/(3\pi H)$,
+and likewise by reflection.
+\end{cor}
+\begin{proof}
+Changing the first log message changes the gain integrand
+at rate $\Delta$. The expression
+$L(F-B)/((1+LF)(1+LB))$ changes in absolute value
+by a factor at most $e^{|z|}$ under a log increment $z$
+of $L$. Integrate along this increment. For the mixed
+difference only the joined string enters. Apply
+\cite[Lemma 2.1]{T} to it at each frequency and integrate.
+The same bound on the mixed derivative gives the estimate
+for the absolute change at a single cut.
+\end{proof}
+
+\section{Gain and internal equations}\label{sec:gain}
+The certificate \texttt{midpoint.py} uses python-flint
+and the routines of \cite{O,P}. In each polynomial the
+constant coefficient $c_0$ is between $0.3$ and $4.2$,
+the remaining coefficients have absolute sum at most
+$0.2$, and $\sum_{k>0}7^k |c_k|\le0.3c_0$.
+Consequently the complex bounds in \cite[Lemma 2.1]{P}
+hold unchanged. On $|x|\le7$ the corrections have positive
+real part at least half their modulus and modulus at most
+$5.46$. The pure masses, sectors and contours are the
+same there, with fewer sites. In particular $G$ and each
+$\eps_i$ extend holomorphically with modulus at most
+$10^{12}$.
+
+Use the $24$ zeros of the Chebyshev polynomial $T_{24}$.
+At the positive nodes, and hence by reflection at all
+nodes, the test gives
+\[
+      |G-0.159249653|<10^{-8},\qquad \sum|\eps_i|<4\cdot10^{-9}.
+\]
+It uses the true $r,\sigma$ enclosed as in \cite{O}.
+At each node use the flux formula in \cite[Lemma 2.1]{R},
+with the sampling and recursion bounds of \cite[Sections 2--3]{O}.
+The geometric grid has ratio $8/7$, exponents $-250$ to
+$500$, $235$ two-step updates on the growing sides and
+a deleted-tail cutoff of $350$ in the indexing from the
+central edge. The code checks the error bounds
+$10^{-18}$ on the two-step data and $10^{-12}$ per
+sampled integral. Interpolate as in \cite[Section 3]{P}.
+The sum of absolute interpolation weights is at most
+$\sqrt{48}$ and each analytic remainder is bounded by
+$4\cdot10^{13}/13^{24}<10^{-12}$. Thus the first two
+inequalities of Theorem~\ref{th:main} follow.
+
+\section{An absolute integral}\label{sec:abs}
+We include the details of \texttt{midpoint.cpp}, since
+direct subtraction of nearly identical messages would
+lose the estimate. Scale frequency by $s=t/b_0$,
+writing $p_j=b_j/b_0$, $q_j=(b_j+u_{D+1-j})/b_0$ on the
+left half. On the right half use the same scaling by
+the \emph{left} $b_0$ throughout. Write $F_j,B_j$ for
+the facing messages sent by the joined and pure lists
+from $j$ to $j-1$. They satisfy
+\[
+            F_j=(s/q_j+F_{j+1})^{-1},\qquad
+            B_j=(s/p_j+B_{j+1})^{-1}.
+\]
+Initialize at $j=D+1$ with the first message from the
+opposite half at the central edge and the corresponding
+pure message. For $a_j=F_{j+1}F_j$, $c_j=B_{j+1}B_j$
+let $z_j=(F_j-B_j)/\sqrt{F_j B_j}$. Then
+\begin{align*}
+ z_j&=\sqrt{(1-a_j)(1-c_j)}
+              \frac{q_j-p_j}{\sqrt{p_j q_j}}
+                -\sqrt{a_j c_j}\,z_{j+1},\\
+ |\Delta|&=|z_1|\sqrt{W(LF_1)W(LB_1)},\qquad
+                                  W(v)=v/(1+v)^2 .
+\end{align*}
+These identities follow by subtraction. Use the supplied
+displacement directly for $q_j-p_j$ and positive fractions
+for $a_j,1-a_j,c_j,1-c_j$.
+
+Divide $[-1,1]$ into $16$ equal intervals. Powers of $r$
+at the phase endpoints use repeated square roots. Divide
+each octave of $s$ between $2^{-31}$ and $2^{15}$ into
+$64$ equal parts and use the upper endpoint of the
+interval enclosure of $|\Delta|$ on each part. For $L$
+start at $j=-89$ with $sL_j/p_j\in[1-r^2,1]$ by the
+two-step recursion in \cite[Section 2]{R}. Start the
+deleted list at $260$ and the opposite list at its
+retained site zero with messages between zero and the
+scaled mass divided by $s$.
+
+Use $|\Delta|\le1$ at the low end. At the high end the
+first two masses on both lists are bounded by $b_0$,
+the first displacement by one. Hence
+\[
+     |F_1-B_1|\le (b_0s)^{-1}+2s^{-3},\qquad L\le 1/s
+\]
+by subtracting the recursions. Use $b_0<160000$ in the
+tails. The checker uses \texttt{midpoint.hpp} and the
+binary64 conventions of \cite[Section 4]{S}. Run
+\begin{verbatim}
+python3 midpoint.py
+g++ -std=c++17 -O3 -ffp-contract=off -fno-fast-math \
+    midpoint.cpp -o midpoint
+./midpoint
+\end{verbatim}
+The maximum upper bound is below $0.108458$. Reflection
+gives the right cut and completes the proof.
+\begin{thebibliography}{T}
+\bibitem{O} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/oscillation.pdf}{An oscillation of order $10^{-35}$ in the approach to the first perfect Schur norm}.
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/period.pdf}{Bounding a full period of the Schur interaction by interpolating trial masses}.
+\bibitem{R} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/residual.pdf}{A quadratic error bound for the Schur interaction across a long odd gap}.
+\bibitem{S} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/stencil.pdf}{One frequency grid for integrals and uniform bounds}.
+\bibitem{T} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/transmission.pdf}{How much of a trace norm passes through two cuts?}.
+\end{thebibliography}
+\end{document}

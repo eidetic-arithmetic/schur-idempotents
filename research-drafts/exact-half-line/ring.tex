@@ -1,0 +1,272 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=.97in]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title[Ordering the cycle norms]{Ordering the Schur norms of cycles\\with and without a leaf}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+For a cycle on $2m$ sites the first odd $m$ at which adding
+one leaf strictly increases the Schur multiplier norm is
+thirteen. The even and odd one-leaf sequences lie on opposite
+sides of the first perfect Schur norm. We give quantitative
+monotonicity estimates and locate the terms among the bare
+cycles. A correction on the two paths obtained by reflection
+moves price errors off the lightest sites. One of the paths
+can be singular, in which case we couple three edges to
+preserve its kernel.
+\end{abstract}
+\maketitle
+
+\section{Order and collisions}
+Write $b_m,s_m$ for the Schur norms of a cycle of length
+$2m$ and of the same cycle with one leaf. We use the
+constants $\sigma=1.27470512367256\ldots$ and
+$\rho=r^2$, $r=.88883153133112\ldots$ of \cite{P}.
+Here $\sigma$ is the norm of a double ray with one leaf.
+Take $m\ge2$.
+
+\begin{theorem}\label{th:order}
+The $s_m$ increase strictly to $\sigma$ through the even
+indices and decrease strictly to $\sigma$ through the odd
+indices. The only repetitions in the four lists (two
+parities, with and without a leaf) are
+\[
+                    s_m=b_m\qquad(m=3,5,7,9,11).
+\]
+For all other $m$, the table gives $j$ such that $s_m$
+is strictly between $b_j$ and $b_{j+2}$.
+\[
+\begin{array}{cr|cr|cr}
+\toprule
+m&j&m&j&m&j\\\midrule
+ 2&2&12&47&13&11\\
+ 4&6&14&25&15&13\\
+ 6&10&16&21&17,19&15\\
+ 8&18&18,20,\ldots,30&19&\text{odd }\ge21&17\\
+10&36&\text{even }\ge32&17&&\\\bottomrule
+\end{array}
+\]
+More precisely, for even $m$ the deficit
+$(\sigma-s_m)/\rho^m$ belongs to
+\[
+\begin{array}{ccccc}
+2&4&6&8&\ge10\\\midrule
+(.190,.194)&(.065,.068)&(.038,.040)&(.028,.030)&(.017,.026).
+\end{array}
+\]
+For odd $m\ge13$ the excess $(s_m-\sigma)/\rho^m$ belongs
+to $(.023,.036)$.
+\end{theorem}
+
+The large-index bounds are \cite[Theorem 1.1]{A}. The
+intervals in the statement suffice for monotonicity,
+since $.036\rho^2<.023$, $.026\rho^2<.017$ and the same
+comparison holds at the four earlier even transitions.
+Also $b_{11}>\sigma+.036\rho^{13}$.
+
+\subsection{The bare cycles}
+Averaging vertex masses by rotations and summing the
+absolute eigenvalues gives
+\[
+ b_m=\frac1m\sum_{j=0}^{m-1}2|\cos(\pi j/m)|
+  =\frac2m\begin{cases}
+   \cot(\pi/(2m))&m\text{ even},\\
+   \csc(\pi/(2m))&m\text{ odd}.
+  \end{cases}
+\]
+They increase strictly to $4/\pi$ at even indices and
+decrease strictly to $4/\pi$ at odd indices by differentiation.
+Here $b_{19}<\sigma<b_{17}$. For $m=3,5,7,9,11$ the
+circulant Gram $|A|$, with $A$ the symmetric adjacency,
+has diagonal $b_m$ and inverse diagonal
+\[
+               \frac1m\sum_{j=0}^{m-1}\frac1{2|\cos(\pi j/m)|}
+                  < b_m.
+\]
+Indeed $|A|+A$ is a Gram for the mask with both squared
+costs $b_m$. The vectors on the side containing the new
+branch are independent. Their dual basis vector for that
+site realizes the extra leaf at the indicated inverse
+cost. Compression proves equality.
+
+\section{Two paths}
+For the other finite indices label the leaf by $0$ and
+the branch by $1$. Give mass $q_{i+1}$ to \emph{each} site
+of cycle distance $i$ from the branch, and mass $q_0$ to
+the leaf. These masses are strictly positive. The total is
+$M=\sum w_j$, with
+\[
+          w=(q_0,q_1,2q_2,\ldots,2q_m,q_{m+1}).
+\]
+By reflection and concavity it suffices to test symmetric
+competitors. The symmetric adjacency weighted on both
+sides by square roots of the masses splits into the two
+paths of \cite[\S3.1]{B}. The positive reflection sector
+$H_+$ has indices $0,\ldots,m+1$ and edge coefficients
+$\sqrt2$ at $1,m$ (index of the left site), one elsewhere.
+The negative sector $H_-$ has indices $2,\ldots,m$ with
+unit coefficients. Thus the weighted edges are
+$h_i=c_i\sqrt{q_iq_{i+1}}$.
+
+Put $B_\pm=|H_\pm|$, $J_\pm=\sgn H_\pm$ zero on the
+kernel, $R=\diag B_++\diag B_-$ with extension by zeros,
+and
+\[
+          \delta=\rho^m,\qquad e=(R-\sigma w)/\delta .
+\]
+Then
+\begin{equation}\label{eq:bounds}
+      \sum e_j/M \ \le\ (s_m-\sigma)/\delta
+                 \ \le\ \max_j e_j/w_j .
+\end{equation}
+The first inequality evaluates the trial by the weighted
+trace formula. For the second, under multiplication of
+masses by factors $v_j\ge0$, the new energy is at most
+$\sum v_j R_j$, by congruence of $B_\pm\succeq\pm H_\pm$
+with the square roots of the multipliers and trace
+duality. Thus the upper test works with any majorants
+of both signs.
+
+\subsection{Direct test}
+Run \texttt{python3 ring.py 2:150 151:231:2} with
+python-flint. This checks the bare comparisons above
+and both bounds in \eqref{eq:bounds} at even $m<150$
+and odd $13\le m<231$, using the arrays in
+\texttt{ring.json.xz} divided by $10^{52}$. For the
+table of strict slots test the same two endpoints,
+using $m=18,30$ for the range $18$ to $30$, and
+$m=32,21$ for the two unbounded ranges respectively.
+Monotonicity and $b_{19}<\sigma<b_{17}$ suffice for
+the rest. For example $b_{49}<s_{12}<b_{47}$.
+
+For both tests in this note, \texttt{cycle\_prices.py}
+uses the two sweeps and the absolute quadrature error
+bound proved in \cite[\S3.2]{B}. The masses are checked
+to lie below three. The allowed error per combined entry
+of $R$ is $10^{-7}\delta/(m+2)$, multiplied by
+$\min_j q_j$ for the direct test. All comparisons use
+ball arithmetic and the enclosures from \cite{P}.
+
+\section{Redistributing the price errors}
+For the remaining finite indices use the folded trial of
+\cite[\S3.1]{B}, now in the indexing above. Only a lower
+bound from \eqref{eq:bounds} is required. Write $b=-.017$
+at even indices and $b=.036$ at odd indices, and put
+\[
+       u=e-bw,\qquad l=-\sum u_i,\qquad
+                   f_i=u_i+l/(m+2).
+\]
+Run \texttt{python3 ring.py 150:231:2 231:1152}. In
+addition to the lower bound the checks give
+\begin{align}
+ \sum|u_i|+|l|&<4,\qquad
+             l>(m+2) C r^m,\label{eq:slack}\\
+ C&=18000\quad(m\text{ even}),\qquad
+ C=10^8\quad(m\text{ odd}).\nonumber
+\end{align}
+The following simple estimates specify the other tests
+and prove sufficiency.
+
+\subsection{Path bounds}
+In each sector $J_{i,i+1}>1/10$. Indeed the integral
+of the matching probability of an edge with measure
+$2\,dt/\pi$ equals $h_i J_{i,i+1}$, by differentiating the
+log determinant or by the off-diagonal cofactor formula.
+For the latter, in $(I+\mathrm i H/t)^{-1}$ the adjacent
+entry is $-\mathrm i h_i/t$ times the partition sum
+with the endpoints removed divided by the full sum.
+Use the two incoming messages as in \cite[\S2]{S}.
+The edge probability is at least
+\[
+        \frac{h_i^2 t^2}{(t^2+h_{i-1}^2+h_i^2+h_{i+1}^2)^2}
+\]
+with absent weights zero. Integrating gives the lower
+bound $1/(2\sqrt{1+(h_{i-1}^2+h_{i+1}^2)/h_i^2})$ for
+$J_{i,i+1}$. The argument of the square root is checked
+below $25$.
+
+For $H_+$ and, at odd $m$, for $H_-$,
+\[
+                   \|B^\dagger\|\le2\sum_i 1/q_i<40/r^m .
+\]
+To see this, for an even number of sites invert the
+bidiagonal block between the two colors. After removing
+the mass factors each entry of its inverse is zero or
+a signed quotient of products of alternate edge coefficients,
+with absolute value at most two. Reinstating both
+diagonal weights and using the Hilbert--Schmidt norm
+gives the first bound. For $H_+$ at odd $m$ delete site
+$m+1$ first. Restoring the extra column can only increase
+the smallest singular value on the smaller side. The
+second bound is checked directly.
+
+\subsection{Corrections on the two paths}
+Choose real skew matrices $X$ in the sectors to be
+corrected, killing the respective kernels. Use the
+majorants of \cite[Theorem 1.1]{F}
+\[
+              \tfrac12[B+(H-\delta X)B^\dagger(H-\delta X)^*].
+\]
+Their diagonal at $i$ changes from $B_{ii}$ by
+\[
+         -\delta\sum_j X_{ij}J_{ij}
+               +\tfrac12\delta^2(XB^\dagger X^*)_{ii}.
+\]
+We realize divergence $f$ by the flows $X_{ij}J_{ij}$
+summed over sectors. If the sum of the nonnegative
+quadratic terms at each index is at most
+$C\delta^2/r^m$, the new combined diagonal is strictly
+below $(\sigma+\delta b)w$ by \eqref{eq:slack}, as desired.
+
+At even $m$ use only $H_+$, which is invertible. Since
+$\sum f_i=0$ and $\sum|f_i|<4$, the successive partial
+sums give an edge flow of magnitude at most two, so
+$|X_{ij}|\le20$. With at most two entries in any row the
+quadratic bound follows.
+
+At odd $m$ write $a$ for the kernel vector of $H_+$
+supported on even sites. Its absolute entries are
+\[
+      1/\sqrt{q_0},\quad 1/\sqrt{2q_i}\ (2\le i\le m-1
+       \text{ even}),\quad 1/(2\sqrt{q_d}),\quad d=m+1,
+\]
+with alternating signs. We check
+$|a_0/a_d|,|a_2/a_d|<.001$ and $|a_d/a_{m-1}|<2$.
+In this sector set $X_{01}=f_0/J_{01}$, then solve
+\[
+   X_{12}J_{12}+X_{1d}J_{1d}=f_0+f_1,\qquad
+             X_{12}a_2+X_{1d}a_d=X_{01}a_0.
+\]
+We have $|X_{01}|\le20$. Since $|J_{1d}|\le1$,
+the coefficient after elimination has magnitude at
+least $.099$. Thus $|X_{12}|<21$ and $|X_{1d}|<.041$.
+Choose $X_{dm}$ to complete the divergence at $d$, then
+$X_{m,m-1}$ to annihilate $a$ in row $m$.
+Their magnitudes are at most $21,42$ respectively.
+This kills the entire kernel.
+
+The remaining divergence has sum zero on sites $2$ to
+$m$, and absolute sum at most
+$4+2.041+2.041+84<93$ by the flows entering this path
+and the internal correction at $m$. Route it on the
+invertible negative sector by partial sums. Every entry
+of this second correction is at most $470$ in absolute
+value. With at most three entries per row in each
+correction and the inverse bound above, the claimed
+quadratic allowance follows. This proves
+Theorem~\ref{th:order}.
+
+\begin{thebibliography}{T}
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/precision.pdf}{High precision enclosures of the first perfect Schur norm and its geometric decay parameter}.
+\bibitem{A} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/antipode.pdf}{Masses near the antipode and an effective winding bound for Schur idempotents}.
+\bibitem{B} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/bracelet.pdf}{The last cycles admitting two or more leaves below the first perfect Schur norm}.
+\bibitem{S} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/scattering.pdf}{Computing the end coefficients for Schur idempotents by a finite system and an alternating sum}.
+\bibitem{F} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/flow.pdf}{Skew corrections of Grams and a global quadratic test for weighted trace norms}.
+\end{thebibliography}
+\end{document}

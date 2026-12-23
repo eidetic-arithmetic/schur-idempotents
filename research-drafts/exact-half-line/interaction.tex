@@ -1,0 +1,400 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=.95in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\meas}{\,d\nu}
+\newcommand{\eps}{\varepsilon}
+\title[The even interaction constant]{Computing the even interaction constant\\
+for Schur idempotents}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+We enclose the interaction of two distant marks on the same
+side of the double ray. It cannot cancel any negative end
+correction at any integer offset. As a second application,
+cycles of length divisible by four with one extra leaf have
+norm strictly below the first perfect point for all sufficiently
+large lengths. We give explicit constants in a localization
+estimate for the entire optimal Gram.
+\end{abstract}
+\maketitle
+
+\section{Results}
+Write $\sigma$ for the Schur multiplier norm on operators of
+the biadjacency mask of the double ray $Y$ with one extra
+leaf, and $p$ for its optimizing probability on vertices.
+In site coordinates write $p_s$ for the mass at distance
+$s$ along either arm and $p_*$ for the extra leaf mass.
+As in \cite{E} let
+\[
+  r=0.8888315313311286\ldots,\quad \rho=r^2,\quad
+  a=\lim_{i\to\infty}p_{2i}/\rho^i>0,\quad
+  \A=\lim_{n\to\infty}
+          \frac{s(P(\{0,2n\}))-\sigma}{\rho^n}.
+\]
+Here $P(S)$ is the double ray with extra leaves at $S$,
+and $s$ denotes Schur norm.
+
+\begin{theorem}\label{th:main}
+The constant $U=\A/a$ satisfies
+\[
+                   |U-0.02022537887754|<6\cdot10^{-15} .
+\]
+Consequently for every negative end coefficient $G(W)$
+in \cite[Table 1]{S} and every integer $j$,
+\[
+                       |U+\rho^j G(W)|>0.000014 .
+\]
+\end{theorem}
+
+\begin{cor}\label{cor:cycle}
+The cycle of length $4k$ with one additional leaf has norm
+\[
+           \sigma-(\mathcal W_0-2\A)\rho^{2k}+o(\rho^{2k}),
+                    \qquad \mathcal W_0-2\A>0.009a .
+\]
+The norms are eventually strictly increasing to $\sigma$.
+For length $4k+2$ they are eventually strictly decreasing
+to $\sigma$ from above.
+\end{cor}
+\begin{proof}
+Combine Theorem~\ref{th:main} with \cite[Theorem 1.1]{W}
+and $\mathcal W_\eta>0.05a$ there.
+\end{proof}
+
+The finite tests below are in \texttt{interaction.py},
+using python-flint, the trial masses of \cite{P}, and the
+integral margin of \cite[\S2]{L}. We include details because
+the growing weight in the series for $U$ makes a uniform
+absolute error on entries alone insufficient.
+
+\section{An effective estimate for the infinite optimizer}
+Use the folded indexing of \cite{R}. Normalize the branch
+mass to one and denote by $m_0$ the mass at the pendant,
+$m_1=1$ at the branch, $m_j$ the mass per site at distance
+$j-1$ for $j\ge2$. Write $\xi_0=\log m_0$ and
+$\xi_j=\log(m_{j+1}/m_j)$ for $j\ge1$.
+For a reference $m^0$ use \texttt{precision.json} through
+index $1500$, continuing with ratios
+\[
+     b_{2i}=(1+\rho)/2,\qquad b_{2i+1}=2\rho/(1+\rho).
+\]
+Let $\zeta$ denote the reference log ratios. Set
+\[
+ \gamma=37/40,\qquad e_j=\gamma^{(j-900)_+},\qquad
+                  h_0=2,\quad h_j=1\quad(j>0).
+\]
+
+\begin{lemma}\label{lem:ratios}
+At every $j\ge0$,
+\[
+                |\xi_j-\zeta_j|\le 10^{-40} h_j e_j .
+\]
+\end{lemma}
+
+\subsection{Two histories}
+We give bounds used both here and in the Gram estimate.
+For either $m$ or $m^0$, at positive $j$ the difference of
+the log ratio from $\log b_j$ is at most
+\begin{equation}\label{eq:rough}
+                          .03\cdot .8^{\lfloor j/2\rfloor}
+                                             +2\cdot10^{-20}.
+\end{equation}
+Indeed the bound without the last term holds by the finite
+test \texttt{model()} at the reference. For $m$ use
+\cite[Theorem 1.1]{A}, noting that between $1500$ and
+$1900$ the reference there differs in log ratio from the
+geometric one by less than $2\cdot10^{-33}$.
+Both sequences have adjacent spine ratios in $(.85,.91)$.
+
+Fold $Y$ into its symmetric and antisymmetric paths. The
+symmetric path starts at index $0$, with the edge from $1$
+to $2$ weighted by $\sqrt2$. The antisymmetric one starts
+at $2$ with ordinary edges. Index $2i$ is called $C_i$,
+$2i+1$ is called $R_i$, so $R_i$ represents an original
+spine column. The geometric comparison uses ordinary edges,
+starting at $C_{-N}$ with $N\to\infty$, with geometric
+ratios and the limiting scale at infinity of the data
+under consideration. At frequency $t>0$ put $x_j=t/m_j$
+with the relevant masses in each case. Use the usual left
+and right messages
+\[
+       L_j=(x_j+a_{j-1}L_{j-1})^{-1},\qquad
+       R'_j=(x_j+a_jR'_{j+1})^{-1}
+\]
+with squared edge weights $a_j$. At $C_i$ set $y_i=x_{2i}L_{2i}$.
+Then $y_1\ge.08$ and
+\[
+        1/y_i\le 1+(m_{2i}/m_{2i-2})/y_{i-1}
+                                              \qquad(i\ge2).
+\]
+The first assertion uses $m_0>.16$ and $L_1\le t/m_0$
+on the symmetric path. The ratios over two steps are below
+$.794$ for $i\ge2$. For $2\le i\le20$ use
+\texttt{model()} with the mass estimate of \cite{A}, and
+thereafter use \eqref{eq:rough}.
+Thus $y_i\ge.08$ throughout and $y_i\ge.2$ from $20$ on,
+since $1/.206+(12.5-1/.206)\cdot .794^{19}<5$.
+The same bounds hold for the geometric history and along
+logarithmic interpolation of masses and the initial left
+message. An incoming log error is multiplied at $C_i$ by at
+most $.8$ for $i\ge20$, since the absolute
+log derivative is $1-y_i$. At every step the two absolute
+log derivatives in mass and incoming message sum to one.
+
+Suppose at $C_i,R_i$ for $i\ge1$ the log mass errors
+relative to the geometric comparison have absolute value
+at most
+\[
+                 H_i=.5\cdot .8^i+\kappa g^i,\qquad
+                    g=\gamma^2,\qquad 0\le\kappa\le10^{-8}.
+\]
+This holds for $m^0$ with $\kappa=0$ by summing the ratio
+errors. The right log message errors are bounded by $H_i$
+by truncation. For the left log error $E_i$ at $C_i$,
+$E_{20}\le3$ and
+\[
+ E_i\le .8E_{i-1}+.8 H_{i-1}+H_i
+ \quad\Longrightarrow\quad
+ E_i\le (300+i)\cdot .8^i+40\kappa g^i
+                                                    \quad(i\ge20).
+\]
+The implication follows by geometric summation, and the
+error at $R_i$ is bounded by $E_i+H_i$.
+
+\subsection{The price error}
+Use $g_j$ for the derivative of the trace energy of the
+symmetric adjacency in the common mass at index $j$, and
+$d_j$ for the multiplicity ($1$ at $0,1$, otherwise $2$).
+On each folded path the integrand of the derivative for
+one site with measure $d\nu=2\,dt/\pi$ is
+$Z_j/(m_j(x_j+Z_j))$ with
+$Z_j=a_{j-1}L_{j-1}+a_j R'_{j+1}$.
+For $j\ge1400$ at the reference the preceding comparison
+with $\kappa=0$ gives
+\[
+          |g_j(m^0)-d_j\sigma|
+                    \le(10^6+100j)\cdot .8^{\lfloor j/2\rfloor}.
+\]
+Indeed compare logs of the numerator, mass, and denominator
+using the message bounds at the neighboring sites, then
+integrate, using the geometric price $\sigma$ on each
+path \cite[Theorem 1.1]{G}. For $0\le j\le1400$ we have
+$|g_j(m^0)-d_j\sigma|<10^{-62}$. For this check cut both
+arms after index $2800$. The integrated probability of the
+cut edge is at most the geometric mean of its two masses.
+Conditioning on absence changes the integrated coverage
+at any site by at most this amount. Since $m^0_{2800}<10^{-143}$
+and $m^0_j>10^{-72}$ for the tested sites, the change in
+each derivative is below $10^{-69}$. See \cite[\S1]{A}.
+
+On the finite segments \texttt{prices()} uses the log grid
+$t=(17/16)^k$ for $-5300\le k\le2700$ as in \cite[\S2]{P}.
+The relative error on the infinite grid is at most
+$4/(\exp(\pi^2/\log(17/16))-1)<10^{-68}$, and the absolute
+contribution of omitted nodes per site is below $10^{-65}$
+by the bounds $1/m_j^0,3/t^2$ on the integrands and the
+geometric tail sums. The computed averages over the paths
+at every tested site are within $10^{-64}$ of $\sigma$.
+This proves the estimates.
+
+\begin{proof}[Proof of Lemma~\ref{lem:ratios}]
+Use the cut equations of \cite[\S2]{R},
+\[
+ f_0=g_0-\sigma,\qquad
+ f_j=\frac1{m_{j+1}}\sum_{k>j}m_k(g_k-d_k\sigma)
+                                                    \quad(j\ge1).
+\]
+The price bounds and the ratio $.91$ give
+$|f_j(\zeta)|<10^{-42}e_j$ by summation. In particular
+$(10^6+140100)\cdot .8^{700}/\gamma^{501}<2\cdot10^{-45}$
+and the ratio of this majorant over each successive pair
+is below $.94$. The segment from $\zeta$ to $\xi$ belongs
+to the box $\mathcal D$ of \cite[\S3]{R} by \cite{A}
+and \eqref{eq:rough} for the patched tail.
+
+For any $N>900$ maximize
+$|\xi_j-\zeta_j|/(h_j e_{\min(j,N)})$ over $j$. The maximum
+exists since the numerator tends to zero. At a maximizing
+$j$ the differential of $f_j$ along this segment has sign
+opposite to the change in coordinate $j$ and magnitude
+at least $.05|\xi_j-\zeta_j|$ unless the maximum is zero.
+Indeed use the differential in \cite[Lemma 2.2]{R}.
+For $j\le900$ the first sum has margin at least $.16$
+relative to the velocity there by \cite[Proposition 3.1]{R},
+as the weights apart from $h_j$ do not increase above one.
+For $j>900$ use the margin $.06$ of \cite[\S2]{L}.
+We verify that this latter test is applicable throughout
+this range. The ratios in its $330$-site window differ from
+the geometric ratios by less than $10^{-8}$ by \eqref{eq:rough},
+and the starting index is even and greater than $740$.
+The needed backward sum of derivatives at the start is at
+most $48$, since after $C_{40}$ each even step contracts by
+$.8$ and
+$(1+1/\gamma)/(1-.8/\gamma^2)<48$. Indeed the sum through
+$C_{40}$ is at most $81\gamma^{-80}$, whose remaining
+contribution after $329$ pairs is below $.001$.
+The factor of two at coordinate zero is covered as well
+by doubling this initial bound. The second, nested sum
+costs at most $44\cdot10^{-6}$ by the uniform bound on
+$f$ in \cite[proof of Theorem 1.1]{R}, since weights at
+later coordinates are no larger. Integrate to $f_j(\xi)=0$,
+then let $N\to\infty$. This proves the lemma.
+\end{proof}
+
+
+\section{Truncating the growing weight}
+Let $X$ and $B$ be the optimal column Gram of $Y$ and its
+Laurent limit \cite[Theorem 1.1]{L}. Let $K=X-B$, $C=X^{-1}$.
+By \cite[\S1]{E},
+\begin{equation}\label{eq:U}
+                 U=\sum_{i\in\Z}\rho^i(KCK)_{ii}.
+\end{equation}
+Pass to the orthonormal basis of symmetric and antisymmetric
+pairs of columns at equal distances, keeping column zero
+on the symmetric side. Use $\pm$ for the two blocks. In
+either block the column at index $i$ corresponds to $R_i$,
+$i\ge0$ on the plus side and $i\ge1$ on the minus side.
+Reflection invariance in \eqref{eq:U} allows the replacement
+of $\rho^i$ by $(\rho^i+\rho^{-i})/2$ before folding.
+
+Put $D=\operatorname{diag}(\sqrt m)$ and $H=DAD$ on one folded path,
+with adjacency $A$ including the edge weights. Write
+$W=D(t+\mathrm iH)^{-1}D$. For $i\le j$ put $u=2i+1$,
+$v=2j+1$. Then
+\[
+ W_{vv}=(x_v+Z_v)^{-1},\qquad
+ W_{uv}=(-1)^{j-i}W_{vv}
+                  \prod_{k=u}^{v-1}\sqrt{a_k}L_k .
+\]
+By \cite[\S2]{A} and \cite[\S3]{L},
+\begin{equation}\label{eq:input}
+ X^\pm_{ij}=-\int\frac{t W_{uv}}{m_um_v}\meas\quad(i<j),
+ \qquad C^\pm_{ij}=\int W_{uv}\frac{d\nu}{t}.
+\end{equation}
+For diagonal $X^\pm$ use the price integral of Section~2.
+We have $C^\pm_{jj}<4$ by
+$W_{vv}/t\le 1/(t^2/m_v+.08m_v)$ from $y_j\ge.08$
+and the adjacent ratios. At $R_0$ use $m_0>.16$ and the
+pendant term. The diagonal of $X^\pm$ is at most four by
+Cauchy--Schwarz, hence all these fixed-sign integrals have
+absolute integral at most four.
+
+\begin{lemma}\label{lem:tail}
+For $i\le j$ in either block,
+\[
+       |K^\pm_{ij}|\le b_i\, .65^{j-i},\qquad
+       b_i=(10^5+100i)\cdot .8^i+10^{-4} g^i .
+\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:ratios} the two mass errors at $C_i,R_i$
+relative to the normalized geometric path are bounded in
+logarithm by $H_i$ with $\kappa=10^{-8}$. Indeed sum the
+log ratio errors from index $2i$ on, using
+$10^{-40}\gamma^{-900}/(1-\gamma)< 10^{-8}$.
+The geometric comparison gives $B_{j-i}$ in the $X$ integral
+in the limit of the history, by \cite[Lemma 3.1]{L}.
+Its comparison to $B^\pm_{ij}$ involves also $\pm B_{i+j}$
+at positive indices, and the factor $\sqrt2$ at $i=0<j$.
+Use $|B_d|\le1.3\cdot .65^d$ for $d\ge0$ from the explicit
+formula \cite[Theorem 1.1]{L}.
+
+For $i\ge40$, on comparing absolute integrands for the folded
+and geometric $X$, the absolute log difference is bounded by
+\[
+  4\sum_{k\ge i}(E_k+H_k)
+       \le (6400+20i)\cdot .8^i+2\cdot10^{-5}g^i<1 .
+\]
+Indeed use the product above, the log bounds for $L_k,R'_k$
+and the two denominator masses. The same bound holds for
+the diagonal integrand. The numerical inequality follows
+by summing the estimates of Section~2. Thus the difference
+from $B_{j-i}$ is at most twice the middle expression times
+$|B_{j-i}|$. Adding $|B_{i+j}|$ proves the bound in this
+range since $.65^{2i}\le .8^i$.
+
+For $i<40$ and $j>i$, each consecutive pair of factors in
+the product starting at $2k+1$ has magnitude at most one
+apart from a possible factor $\sqrt2$ at the first edge.
+For $k+1\ge20$ it is at most $.8$ by the bound on $y_{k+1}$.
+The last pair is also bounded by
+$\sqrt2\min(1,2m_v^2/t^2)$ using the adjacent ratios, with
+the factor $\sqrt2$ needed only when that pair starts at index
+one. Use $W_{vv}\le m_v/t$, and
+$m_v/m_u\le1.3\rho^{j-i}$ by the check
+$.92<m_j^0/r^{j-1}<1.1$ in \texttt{model()}, the geometric
+continuation and Lemma~\ref{lem:ratios}. Integration gives
+\[
+       |X^\pm_{ij}|\le 10\cdot.8^{-(20-i)_+}\,.65^{j-i}
+\]
+since $.8\rho<.65$. Adding the Laurent entries gives the
+lemma, using the diagonal bound when $i=j$.
+\end{proof}
+
+\section{Finite calculation}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Set $N=350$. Compute both blocks on indices through $N$ by
+\eqref{eq:input}, using the true inverse integral before
+restriction. The routine \texttt{folded()} uses the reference
+masses through $2800$, stopping both paths there, and
+$t=(8/7)^k$ for $-1350\le k\le645$ with weight
+$(2/\pi)t\log(8/7)$. We justify the absolute entry enlargement
+$10^{-30}$.
+
+For the infinite grid the relative scalar error from
+\cite[\S2]{A} is below $4\cdot10^{-32}$ for both kernels.
+Thus the absolute error on any entry is at most
+$16\cdot10^{-32}$ by spectral Cauchy--Schwarz and the
+diagonal bounds. For the omitted frequencies use diagonal
+integrand bounds $\min(1/m_v,3/t^2)$ for $X^\pm$ and
+$\min(13/m_v,m_v/t^2)$ for $C^\pm$. The lower and upper
+endpoints satisfy
+$10^{-79}<t_{\min}<10^{-77}$ and $1/t_{\max}<10^{-37}$.
+Since $m^0_v>10^{-36}$ for the tested sites, the cost is
+below $10^{-35}$ by geometric summation. For the retained
+nodes the log error from stopping the paths is at most
+$m_{2800}m_{2801}/t_{\min}^2<10^{-126}$ at the last
+message. The uniform log mass error by Lemma~\ref{lem:ratios}
+is below $10^{-37}$ by summation. Each log message error is
+therefore below $2\cdot10^{-37}$ by the absolute derivative
+sum. This costs less than $10^{-33}$ in any entry by
+the product formula and the fixed sign. All numerical
+operations on the finite sums use Arb balls.
+
+For each retained index $i$ the omitted part of the $K^\pm$
+column has absolute sum at most
+$u_i=6b_i\cdot .65^{N+1-i}$ by Lemma~\ref{lem:tail}.
+If $v_i$ bounds the retained absolute sum, the error in
+the diagonal product is at most $4u_i(u_i+2v_i)$ since
+$|C^\pm_{jk}|\le4$. For $i>N$ the full absolute sum is at
+most $20 b_i$ by summing the lemma with $.65/.8<1$ on
+the lower indices. Put $q=g/r<1$. Since
+$b_{i+1}/b_i\le g$ (use $.8(1+10^{-3})<g$), the total
+error from these indices in the two blocks is at most
+\[
+           2\cdot4\cdot20^2\frac{(b_N/r^N)^2}{1-q^2}.
+\]
+The routine \texttt{interaction()} adds this bound and
+checks the enclosure in the theorem. It tests the fifteen
+deficit coefficients with the $10^{-17}$ errors from \cite{S}
+for $-20\le j\le20$. Outside this range monotonicity
+enlarges the separation at the corresponding endpoint.
+\end{proof}
+
+\begin{thebibliography}{T}
+\bibitem{E} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/even.pdf}{The leading interaction of sparse leaves at the first perfect Schur norm}.
+\bibitem{S} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/scattering.pdf}{Computing the end coefficients for Schur idempotents by a finite system and an alternating sum}.
+\bibitem{W} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/winding.pdf}{Winding around a cycle with sparse leaves in the Schur multiplier norm}.
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/precision.pdf}{High precision enclosures of the first perfect Schur norm and its geometric decay parameter}.
+\bibitem{L} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/localization.pdf}{Localization of an optimal Gram at the first perfect Schur norm}.
+\bibitem{R} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/ratios.pdf}{An exact decay equation for the optimizing weights at the first perfect Schur norm}.
+\bibitem{A} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/arm-table.pdf}{Computing both Grams on an infinite ray at the first perfect Schur norm}.
+\bibitem{G} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/geometric.pdf}{The polar factor of a geometric path and a decay equation for Schur multipliers}.
+\end{thebibliography}
+\end{document}

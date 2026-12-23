@@ -1,0 +1,369 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\title[Periodic obstructions to interpolation]{Periodic obstructions to Schur norm interpolation\\
+and the two ends of every gap}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+Allow any unbounded set of positive integer spacings between
+single leaves on a double ray. Its Schur norm spectrum is a compact
+perfect set. Every gap has a finite pattern at the upper endpoint
+and none at the lower endpoint. All gaps above any fixed
+positive width can be detected with finitely many patterns, and
+the inverse-square order of the approximation is sharp. Every failed greedy interpolation
+is eventually periodic. We give an exact converse in terms of
+a periodic past and finitely many terminal trials. This converts
+the search for gaps, even with no parity condition, to a search
+among periodic obstructions.
+\end{abstract}
+\maketitle
+
+\section{Menus and windows}
+For $\varnothing\ne S\subseteq\Z$ attach a new leaf at each
+site of $S$ on the double ray, giving $P(S)$. Write $f(S)$
+for the norm of Schur multiplication by its biadjacency
+matrix on operators between complex coordinate Hilbert spaces,
+and put
+\[
+          T_q=f(q\Z),\qquad \sigma=f(\{0\}).
+\]
+Let $A$ be any unbounded set of positive integers. A pattern
+is admissible if all its successive gaps belong to $A$. We allow
+finite, one-sided infinite and two-sided infinite sets of marks.
+Put
+\[
+ \C_A=\{f(S): S\text{ admissible}\},\qquad
+ D_n=\{f(S): S\subseteq\{0,\ldots,n-1\}\text{ admissible}\}.
+\]
+Empty patterns are excluded throughout. A finite pattern means
+a finite set of marks on the full double ray. A gap of the
+spectrum means a bounded component of its complement.
+
+\begin{theorem}\label{th:compact}
+The set $\C_A$ is compact and perfect, with minimum $\sigma$.
+Finite pattern values and periodic values are each dense.
+It is unchanged if one requires the pattern to have a minimum.
+For $n\ge2$ write $c_n=\cos(\pi/(n+1))$. Then
+\begin{equation}\label{eq:windows}
+   \C_A=\bigcap_{n\ge2}\ \bigcup_{d\in D_n}[d,d/c_n],\qquad
+   d_H(D_n,\C_A)\le T_1(1-c_n).
+\end{equation}
+If $q=\min A$ is odd, the distance from the maximum $T_q$
+to $D_n$ is asymptotic to $\pi^2 q^2 D_q^{\rm per}/n^2$,
+with $D_q^{\rm per}>0$ the cell constant of \cite{L}.
+\end{theorem}
+
+Here $d_H$ denotes Hausdorff distance. One can use \eqref{eq:windows}
+without a closed form for a single element of $D_n$. When
+membership in $A$ is decidable, this is an effective compact
+set. For each $\eps>0$ rational, a finite rational set at
+distance less than $\eps$ is computable. In particular exclusion
+of a closed rational interval is semidecidable.
+
+\subsection{Three facts about the norm}
+Restriction to rows and columns can only decrease the norm,
+and taking the supremum over finite restrictions recovers it.
+By \cite[Theorem 1.1]{F}, $\sigma\le f(S)\le T_1<\sqrt2$.
+We use the window estimate of \cite[Section 1]{G}, with site
+$i$ in layer $i$ and its leaf in layer $i+1$. In particular
+\begin{equation}\label{eq:local}
+       d_n(S)\le f(S)\le d_n(S)/c_n,\quad
+       d_n(S)=\max_{j\in\Z} f(S\cap[j,j+n-1]),
+\end{equation}
+ignoring empty intersections. Indeed each window of $n$
+consecutive layers is a restriction of the graph for the
+corresponding intersection, or of a bare path, whose norm
+is at most $\sigma$. The maximum is over finitely many shapes.
+For fixed finite patterns separated by a gap tending to infinity,
+the norm thus tends to the larger of their norms. The same holds
+for a periodic repetition of a fixed finite pattern with the
+separating gap tending to infinity.
+
+Finally, a finite pattern has a maximizing vertex probability
+in the weighted trace formula, and adjoining a nontrivial
+translate strictly increases its norm by \cite[Corollary 1.2]{U}.
+We use this strictness for the whole copy. No strictness under
+a single extra mark is assumed.
+
+\subsection{Attaining limits}
+\begin{lemma}\label{lem:splice}
+Every limit $x$ from below in $\C_A$ is attained with a
+minimum, and also with marks unbounded in both directions.
+In both cases there are continuum many pairwise nonisomorphic
+realizations whose every finite pattern has value strictly
+less than $x$. In the two-sided case each tail already has
+norm $x$.
+\end{lemma}
+\begin{proof}
+By restriction take finite patterns $Q_i$ with $f(Q_i)<x$
+and $f(Q_i)\to x$. Place them successively on the right,
+or alternately on the two sides, each time using a gap
+in $A$ so large that the combined finite pattern still
+has norm strictly below $x$. This is possible by
+\eqref{eq:local}. The limit has the required value by
+restriction. At each step allow at least two choices, fixing
+the placement of the first block. Distinct choices give
+distinct mark sets since the ordered blocks have prescribed
+numbers of marks. The spine is intrinsic and its isometries
+form a countable group. This proves the cardinality statement.
+The finite pattern assertion includes arbitrary subsets by
+restriction, whether admissible or not.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:compact}]
+Finite values are dense by exhaustion. Each finite value is
+approached strictly from above by periodic repetitions with
+joining gaps in $A$ tending to infinity, by the three facts
+above. This proves both density assertions and absence of
+isolated points. A value which is not a finite value is
+approached from below and hence realized with a minimum.
+
+For closedness it remains to consider limits $x$ from above.
+For each $i$ choose a finite pattern of norm in $(x,x+1/i)$.
+Take a contiguous nonempty subpattern $Q_i$ of smallest span
+still of norm above $x$. Here span means the difference between
+last and first sites. The spans $m_i$ tend to infinity since
+bounded span gives finitely many shapes. But every window of
+$m_i$ sites omits at least one of the two ends, so
+$d_{m_i}(Q_i)\le x$. By \eqref{eq:local},
+\[
+                x\ge d_{m_i}(Q_i)>c_{m_i}x.
+\]
+Thus $x$ is a finite value or is attained by
+Lemma~\ref{lem:splice}. This proves compactness.
+Both estimates in \eqref{eq:windows} follow directly from
+\eqref{eq:local} and closedness. For effectiveness, in the
+calculation of a finite pattern norm take the largest actual
+norm of an $N$-layer window. Up to translation there are only
+finitely many windows to test, and multiplying this maximum
+by $1/c_N$ bounds the norm from above. These finite Schur
+norms are computable, for example by real quantifier
+elimination on the Gram inequalities.
+
+For odd minimum $q$, the maximum is $T_q$ by
+\cite[Theorem 1.1]{F}. The largest possible number of marks
+in a run of step $q$ in $n$ sites is $\lceil n/q\rceil$,
+and this is attained by the pure progression. The uniform
+asymptotic of \cite[Theorem 1.1]{L} gives the claimed distance.
+Indeed maximizing patterns must have run lengths tending to
+infinity, since bounded lengths give a uniform strict loss
+by \cite[Theorem 1.1]{W}.
+\end{proof}
+
+
+\section{Asymmetry of the endpoints}
+\begin{theorem}\label{th:gap}
+Let $(a,b)$ be a gap of $\C_A$ and let $n\ge2$ satisfy
+$a<b c_n$. Then
+\begin{enumerate}
+\item $f(S)\le a$ if and only if every contiguous subpattern
+on at most $n$ consecutive sites has norm at most $a$.
+Equivalently, within the allowed spacings, finitely many
+forbidden binary words of length $n$ describe this sublevel.
+\item $b\in D_n$, and every pattern of value $b$ contains a
+subpattern on $n$ consecutive sites already of value $b$.
+Such a pattern contains no second translated occurrence of
+that subpattern.
+\item $a$ is approached strictly from below and is not a
+finite value. In any realization of $a$ with marks bounded on
+one side there is no maximizing vertex probability.
+\end{enumerate}
+If some odd $g\in A$ is at least $n$, the supremum $a$ on
+the sublevel is already attained by a two-sided word over
+$A\cap[1,g]$. Unless $S$ is two-sided with all gaps at most
+$g$, a pattern at $a$ has no maximizing probability.
+\end{theorem}
+\begin{proof}
+If $d_n(S)\le a$ then $f(S)\le a/c_n<b$, proving the first
+claim. At $b$ the first claim forces $d_n(S)=b$. Any second
+translated occurrence would contradict the strict increase
+under adjoining a copy. The lower endpoint cannot be a finite
+value, since these are all approached strictly from above.
+Apply Theorem~\ref{th:compact} and finite exhaustion.
+
+Suppose that $S$ is bounded below and $f(S)=a$. Across any
+gap $h\in A$, $h\ge n$, on the left of its first mark adjoin
+a reflected copy. No window of $n$ sites sees marks on both
+sides, hence the union still has norm $a$. Any optimizer on
+$P(S)$, extended by zero, and its reflection would be
+optimizers on the union. They agree by \cite[Theorem 1.1]{U}.
+In particular the spine masses are invariant under two
+different reflections, using two choices of $h$. This is
+impossible for a summable sequence positive on the spine.
+The same proof applies when $S$ is bounded above.
+
+Now suppose there is such an odd $g=2l+1$. First cut any
+pattern on the sublevel at all gaps longer than $g$.
+Give the two end marks on either side of a cut $l$ bare
+sites each towards the cut, leaving at least one unused
+site. At a last mark towards infinity use the same allowance.
+Reflect each resulting piece at both ends if finite, or
+at its one cut end if infinite in one direction. All new
+joins have gap $g$. By the window criterion each reflected
+graph has norm at most $a$. Thus there is no loss of the
+supremum if all gaps are bounded by $g$ and there are marks
+in both directions. Here are details for that assertion and
+the optimizer claim.
+
+For any of these pieces and any finitely supported edge
+assignment in the local formula of \cite[Theorem 2.1]{F},
+the sum of the contributions $\mathcal L_a$ on the piece
+is nonpositive, allowing arbitrary feasible edge data at
+the cuts. For a finite piece this is \cite[Theorem 3.1]{F}.
+For a half-infinite piece reflect the assignment at its one
+cut and apply the local formula. On each unused bare site
+the bound is $-h_v\log(a/(4/\pi))$ with $h_v$ the integrated
+coverage in that formula. For a finite pattern of norm $d$,
+the same argument with $a$ replaced by the largest norm of
+its reflected pieces shows that at least one reflected piece
+has norm at least $d$. For a sequence of finite patterns
+of norms tending up to $a$ take these periodic repetitions
+and concatenate successively longer finite portions, separated
+by the letter $g$, in both directions. The new pattern stays
+on the sublevel by the window criterion. Taking portions
+witnessing the successive norms to error tending to zero
+gives value $a$.
+
+If a probability $p$ maximizes the norm at $a$, the unused
+bare sites must have zero mass. To see this, truncate $p$ to
+finite intervals and normalize, giving $p_i$ with energies
+$\operatorname{Tr}|D_{\sqrt{p_i}} B D_{\sqrt{p_i}}|\to a$
+for the symmetric adjacency $B$ and diagonal multiplication
+$D$. Use the matching marginals of \cite[Section 2]{F} at
+these masses. The sum of $\mathcal L_a$ is at least the
+energy minus $a$, by optimizing the masses after fixing the
+marginals. One first restricts the frequency to a compact
+interval of $(0,\infty)$, then passes to the limit, with
+convergence of the log determinant integral. The integrated
+coverage at $v$ tends for fixed $i$ to
+$|D_{\sqrt{p_i}} B D_{\sqrt{p_i}}|_{vv}$ by the diagonal
+resolvent formula \cite[Section 2]{P}. This in turn converges
+to $a p(v)$ by operator norm continuity and
+\cite[Eq.~(1)]{U}. Thus any unused site would contribute a
+strict loss, impossible by positivity on the spine.
+\end{proof}
+
+\begin{cor}\label{cor:bracket}
+The open intervals between consecutive members of the
+finite union in \eqref{eq:windows} are certified exclusions.
+For each actual gap $(a,b)$ and $n$ with $a<b c_n$ one
+of these intervals is $(a_n,b)$ with $a\le a_n\le a/c_n$.
+\end{cor}
+\begin{proof}
+Every $d\in D_n$ is either at most $a$ or at least $b$, and
+$b\in D_n$. The interval covering $a$ is among those starting
+at or below $a$.
+\end{proof}
+
+
+\section{Greedy failure is periodic}
+For a finite nonempty seed $Q$, $f(Q)\le t$, stop on equality.
+Otherwise append the least gap in $A$ keeping the norm at most
+$t$, and iterate. The rule is well defined by \eqref{eq:local}.
+If the infinite result has norm strictly below $t$, call this
+a failure at $t$. A run which never stops but has norm exactly
+$t$ is a success.
+
+For a periodic two-sided admissible pattern $P$ put $u(P)=f(P)$.
+At each mark $i$ in a period let $g_i$ be its following gap.
+For each $h\in A$ with $h<g_i$ set
+\[
+    U(i,h)=f\big((P\cap(-\infty,i])\cup\{i+h\}\big),\qquad
+    v(P)=\min_{i,h} U(i,h).
+\]
+If the list is empty put $v(P)=+\infty$. The new mark is
+terminal. The rest of the spine to its right is bare.
+
+\begin{theorem}\label{th:failure}
+Suppose there is a failure at $t$ with resulting norm $s<t$.
+For any $n\ge2$ with $s<t c_n$, all gaps after the seed are
+at most $\min(A\cap[n,\infty))$. The tail is eventually
+periodic, with transient length plus period at most $2^{n-1}$
+in marks, and its two-sided periodic extension $P$ satisfies
+\begin{equation}\label{eq:obs}
+                        u(P)\le s<t\le v(P).
+\end{equation}
+Conversely if $u(P)<t<v(P)$ there is a finite seed for which
+the algorithm continues periodically with that word forever
+and fails at $t$. One seed suffices uniformly on any compact
+subinterval of $(u(P),v(P))$.
+\end{theorem}
+\begin{proof}
+Record the last $n-1$ site indicators ending at the current
+last mark, padding with zeros on the left. If a trial letter
+was accepted at any occurrence of a state, then it is feasible
+at every other occurrence along this run. Indeed every window
+of $n$ sites in that trial elsewhere either avoids the new
+mark or sees just a pattern present at the accepting occurrence.
+In either case its full double ray norm is at most $s$, by
+restriction from the resulting pattern. By \eqref{eq:local}
+the trial has norm at most $s/c_n<t$. A letter at least $n$
+is always feasible by the same argument since its new mark is
+seen alone. Therefore equal states lead to equal greedy decisions,
+and hence equal next states. This proves both finite bounds.
+
+Every finite part of $P$ occurs in the resulting pattern, so
+$u(P)\le s$. If $U(i,h)<t$, choose $N$ so large that
+$\max(s,U(i,h))<t c_N$. At a sufficiently late occurrence
+of that phase a trial with gap $h$ has all $N$-site patterns
+contained in the accepted pattern or the terminal trial in
+$U(i,h)$. This contradicts rejection by \eqref{eq:local}.
+
+Conversely fix a compact subinterval with maximum $t_0<v(P)$.
+For each of the finitely many trials pick a finite portion
+of the periodic past for which the shorter letter already
+gives norm greater than $t_0$, using exhaustion. Start with
+enough complete periods to contain all required past lengths
+at all subsequent phases. The intended next letter is feasible
+by restriction from $P$, and every smaller letter is rejected.
+The result contains arbitrarily many complete periods and has
+norm $u(P)$, so is a failure throughout that subinterval.
+\end{proof}
+
+\begin{cor}\label{cor:gap}
+For each gap $(a,b)$ and every $n$ with $a<b c_n$, there is
+a periodic word $P$ satisfying the bounds in
+Theorem~\ref{th:failure} and
+\[
+                         u(P)\le a<b\le v(P).
+\]
+In particular, let $q=\min A$ be odd. To prove
+$\C_A=[\sigma,T_q]$ it suffices to show that every nonconstant
+periodic pattern and every constant pattern of gap larger than
+$q$ has a terminal trial of cost at most its periodic norm.
+\end{cor}
+\begin{proof}
+Run the algorithm from a singleton at any $t\in(a/c_n,b)$.
+It must fail with $s\le a$. Each terminal trial is itself
+admissible, so \eqref{eq:obs} gives the first assertion.
+The constant pattern of gap $q$ cannot occur as a failure
+below $T_q$. Apply Theorem~\ref{th:compact}.
+\end{proof}
+
+The periodic condition concerns failure from \emph{some} seed.
+A periodic obstruction need not imply an actual gap. In
+particular, the sufficient condition in Corollary~\ref{cor:gap}
+can be relaxed for a band $[l,h]$ with endpoints in $\C_A$.
+It suffices to prove $v(P)\le\max(l,u(P))$ for all $P$ with
+$u(P)<h$. In this form one may
+change the permitted menu between bands.
+
+\begin{thebibliography}{T}
+\bibitem{F} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/reflection.pdf}{A local variational formula for Schur norms on trees and a sharp spacing theorem for pendant vertices}.
+\bibitem{G} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/greedy.pdf}{A greedy criterion for Schur norm intervals on a path with leaves}.
+\bibitem{L} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/periodic-loss.pdf}{The sharp loss at a periodic Schur norm and the longest run of equally spaced leaves}.
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/ratios.pdf}{An exact decay equation for the optimizing weights at the first perfect Schur norm}.
+\bibitem{U} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/unique.pdf}{Uniqueness of the optimizing probability for the Schur norm of an arbitrary comb}.
+\bibitem{W} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/uniform-loss.pdf}{Uniform bounds on the loss from a periodic Schur norm as both the run and the spacing grow}.
+\end{thebibliography}
+\end{document}

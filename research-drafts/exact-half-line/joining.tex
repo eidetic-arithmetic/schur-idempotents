@@ -1,0 +1,378 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\eps}{\varepsilon}
+\title[Joining trees at a given Schur norm]{A product test for joining two trees\\
+at a given Schur norm}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+Consider two trees, each ending in a single marked vertex
+and an infinite bare arm. Shorten the arms and join the trees
+so their marks are at odd distance $d$. At the norm $t$ of
+the joined graph, allow a squared vector length of $t$ in
+factorizations of the separate trees. The largest savings
+at their respective marks have product comparable to $z(t)^d$,
+where $z$ is the inverse geometric path price. The theorem is
+uniform as $t$ approaches the first perfect norm and the mark
+neighborhoods grow. The other ends can be finite. No lower bound
+on the proportion of optimizing mass at either mark is needed.
+\end{abstract}
+\maketitle
+
+\section{The two separate problems}
+Write $s(G)$ for the Schur multiplier norm of the biadjacency
+mask of a tree $G$ on operators between complex coordinate
+Hilbert spaces. Let $Y$ be the double ray with a pendant vertex
+at zero, calling zero the mark. Put $\sigma=s(Y)$, the first
+perfect point of the norm set. For $t$ near $\sigma$ let
+$z=z(t)$ be the local solution of
+\[
+ t=\frac{\sqrt{2(1+z^2)}}{(1-z^2)\sqrt{\mathcal P(z)}},
+ \qquad
+ \mathcal P(z)=\sum_{j\ge0}
+               \frac{z^{2j}(1+z^{4j+2})}{(1-z^{4j+2})^2}.
+\]
+Thus $z(\sigma)=r=0.88883153\ldots$, $z'(\sigma)<0$,
+by \cite{G,P}. We use both sides of this inverse.
+
+A piece $G$ is a finite tree with one or more bare rays
+attached, one distinguished as the free arm. Index the arm
+by $0,1,2,\ldots$ from a marked site zero. We require the
+ball of radius $R$ about zero to be that of $Y$ with the arm
+corresponding to its positive side. At a price $t\ge s(G)$ put
+\[
+ b_G(t)=\inf_{x_0=1}\{t M(x)-E_G(x)\},\quad
+ M(x)=\sum_v x_v,\quad E_G(x)=\Tr|D_x A_G D_x|.
+\]
+Here $A_G$ is symmetric adjacency, $D_x=\diag(\sqrt{x_v})$
+and masses are nonnegative and summable. The number $b_G(t)$
+is the maximum saving at zero in a Hilbert factorization
+with squared vector lengths at most $t$.
+
+Given pieces $G_-,G_+$, identify their marks with sites $0,d$
+respectively, facing one another. Use the path $0,\ldots,d$
+between them in place of the two free arms and retain everything
+else. Call the result $G$, and write $b_\pm=b_{G_\pm}(t)$.
+
+\begin{theorem}\label{th:join}
+There are constants $0<c<C$, $\eps>0$ and $R_0,d_0$ such
+that for $R\ge R_0$, $d\ge d_0$,
+$|t-\sigma|<\eps$ and $t\ge\max s(G_\pm)$,
+\begin{align}
+ b_- b_+ \ge C z(t)^d&\quad\Longrightarrow\quad s(G)\le t,
+                                                          \label{eq:suf}\\
+ s(G)\le t&\quad\Longrightarrow\quad
+                 \min(b_-,b_+)\ge c z(t)^d,              \label{eq:both}\\
+ s(G)\le t,\quad d\text{ odd}&\quad\Longrightarrow\quad
+                           b_-b_+\ge c z(t)^d.            \label{eq:nec}
+\end{align}
+\end{theorem}
+\begin{cor}\label{cor:threshold}
+As $R,d\to\infty$ and both piece norms tend to $\sigma$,
+the joined norm $T$ tends to $\sigma$ and eventually strictly
+exceeds both piece norms. For odd $d$,
+\[
+                     b_{G_-}(T)b_{G_+}(T)\asymp z(T)^d.
+\]
+\end{cor}
+
+The constants are independent of the sizes and decorations of
+the two pieces. In particular neither need be a restriction of
+the joined graph. We first establish uniform arm estimates.
+All uniform statements can equivalently be proved along arbitrary
+sequences with $R\to\infty$, $t\to\sigma$ and, for joins, $d\to\infty$.
+Failure of uniform constants would supply a contradicting sequence.
+
+\section{The normalized arm}
+Write $b=b_G(t)$ for one piece. Recall that $s(G)$ is the
+supremum of $E_G$ on probabilities \cite{T}. Let $p$ be the
+optimizing probability on $Y$ \cite{P,E}. Testing with the
+truncation of $p/p_0$ gives $0\le b=o(1)$. The bound
+$E_G(x)\le tM(x)-b x_0$ is equivalent to a factorization with
+squared length bounds $t$ except $t-b$ at zero. Indeed divide
+the two sides of the mask by the respective square roots
+of these prices, apply the trace formula with masses rescaled
+by the prices, and use Schur factorization as in \cite[\S1]{T}.
+All prices are positive in our range.
+
+The supremum of $E_G(x)+b x_0$ on probabilities is $t$ by
+definition of $b$. It is attained. On each fixed piece cut
+each of its finitely many bare rays at an edge between distances
+$N,2N$ whose endpoint masses sum to at most $2/N$. The cost
+per cut is at most $2/N$ in trace norm and the separated rays
+have norm at most $4/\pi<t$. Thus near maximizers are tight,
+and $E_G$ is continuous in $\ell^1$ on probabilities by
+Hilbert--Schmidt Cauchy--Schwarz. In any maximizer all
+nonterminal sites have positive mass. In fact if a vertex of
+degree at least two has zero mass, delete it and project each
+neighbor's vector off the vector of another neighbor in that
+component's separate test. The inner product is at least
+$2/t-t>0$ by the unit entries at the common neighbor, padding
+squared lengths to $t$ to check the inequality. This saves a
+positive cost on each neighbor, so all have zero mass by
+equality. Propagation would contradict total mass one.
+
+Use a maximizer $y$ normalized to $y_0=p_0$. Its total mass
+need not be bounded along a sequence. Let $F$ be the two
+within-side Grams of any factorization at these prices, as a
+block diagonal matrix. With realification understood we have
+\begin{equation}\label{eq:comm}
+ D_y F D_y=|D_y A_G D_y|,\qquad
+ F\diag(y)A_G=A_G\diag(y) F\quad\text{on positive pairs}.
+\end{equation}
+The first identity follows from domination of both signs and
+equality of traces. The second follows by commutation. All
+positive sites use their full prices.
+
+\begin{lemma}\label{lem:ratios}
+On the free arm, uniformly as $R\to\infty$ and $t\to\sigma$,
+\[
+ \frac{y_{j+1}}{y_j}=
+ \begin{cases}
+  2z^2/(1+z^2)+O(\gamma^j)&j\ \text{even},\\
+  (1+z^2)/2+O(\gamma^j)&j\ \text{odd},
+ \end{cases}
+ \qquad \gamma=37/40 .
+\]
+The masses converge locally on this arm to $p$, and
+$y_j\asymp z^j$ with uniform constants. The leaf at zero
+has mass bounded above and bounded away from zero.
+\end{lemma}
+\begin{proof}
+First the Grams converge locally to the one-leaf Gram.
+Indeed any subsequential limit gives an optimal factorization
+of $Y$, whose Gram is fixed by \eqref{eq:comm} with $p>0$.
+Adjacent nonterminal masses are comparable and any leaf mass
+is at most a constant times the mass of its neighbor. To see
+this, repeat the projection argument on deleting a nonterminal
+site $v$, now losing at most $2\sqrt{y_v m}$ in trace norm
+where $m=\sum_{w\sim v}y_w$. It gives
+$(2/t-t)^2 m/t\le 2\sqrt{y_v m}$.
+In particular all masses in fixed neighborhoods are bounded.
+If the leaf mass tended to zero, \eqref{eq:comm} on the seven
+inner spine sites of a nine-site window would give the bare
+commutation equations for a nonzero nonnegative vector with
+the one-leaf Gram. This is excluded by the linear functional
+in \cite[Lemma 3.1]{S}.
+
+On the free arm $\sum_{j>0}1.049^{2j} y_j\le C y_0$.
+Indeed $B=A_G\circ\operatorname{sgn}(D_y A_G D_y)$ has
+$(B+b e_0 e_0^\top)\sqrt y=t\sqrt y$ by equality in the
+trace bound. The compression of $B$ to the positive arm has
+norm at most $4/\pi$. Conjugate this compression by the
+diagonal $1.049^{\min(j,N)}$. The symmetric part has norm at
+most $(4/\pi)(1.049+1/1.049)/2<\sigma$, by removing signs
+on the path. Solve the weighted equation with the sole boundary
+term at site one and let $N\to\infty$. There is a fixed margin
+also for $t$ just below $\sigma$.
+
+Every limiting sequence of arm masses is therefore summable
+and solves the same one-leaf recurrence as $p$. The wedge of
+triples argument in \cite[Lemma 6.1]{E} makes it proportional
+to $p$ and the normalization fixes the multiple. This proves
+local convergence.
+
+We detail the use of \cite[Section 3]{T}, where the end and
+total mass were more restricted. Its proof of the uniform ratio
+estimate needs just the local convergence on the arm, the lower
+bound on the leaf, summability for each piece and the incoming
+message at zero. At frequency $u>0$ that message is
+$(u/y_0+\sum M)^{-1}$ with nonnegative incoming messages $M$,
+one equal to the leaf mass divided by $u$. In particular it is
+$O(u)$ and its logarithmic derivative in $u$ has modulus at
+most one by recursion and truncation. Scaling a whole history
+by a common multiplier just divides $u$ by that multiplier.
+
+More explicitly, these are the initial data in
+\cite[Lemma 3.1]{T}. At odd indices $j$ the outgoing message
+$L_j$ satisfies
+\[
+ \frac{y_j}{u L_j}\le
+      1+\frac{y_j}{y_{j-2}}\frac{y_{j-2}}{uL_{j-2}},
+\]
+starting with a bounded value at one. The products of the two
+reference ratios stay near $r^2<0.8$. Thus the uniform bound
+five in that lemma holds after a fixed number of accurate pairs,
+also in its small box of varied ratios. The finite integral
+bounds there have strict margins about the reference at $r$,
+and apply unchanged for $z$ on either side close to $r$.
+The initial logarithmic error contracts by $0.8$ per pair as
+there. Hence the same box argument, freezing the history through
+a fixed large odd site $J$, produces masses with prices $t$
+after $J$ and log ratio errors $O(\gamma^{j-J})$ there.
+No derivative in that argument varies part of the history
+before $J$ independently. By concavity these masses also
+maximize $E_G-tM+b x_0$ with that history fixed. They
+therefore satisfy \eqref{eq:comm} with the same $F$ as $y$.
+The last wedge argument in \cite[Section 3]{T} identifies
+them with $y$, since the backwards second exterior powers
+grow at most as $C z^{-l}$ over $l$ steps and $y$ is summable.
+This proves the claimed extension of the ratio estimate.
+\end{proof}
+
+\begin{lemma}\label{lem:stable}
+For every choice of summable masses $x$ on the piece, put
+$\Delta=t M(x)-E_G(x)-b x_0$. Then
+\begin{equation}\label{eq:arm}
+ \sum_{j\ge0}\left(\sqrt{x_j}-\sqrt{x_0 y_j/y_0}\right)^2
+                                                     \le C_1\Delta .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Here are the changes in the proof of \cite[Lemmas 2.1--2.2]{H}.
+For $a_j=F_{j,j+2}$, use
+\[
+       L_j(x)=a_j x_j-t x_{j+1}+t x_{j+2}-a_{j+1}x_{j+3}
+                                                  \quad(j\ge0).
+\]
+Both vertices $j+1,j+2$ have price $t$, and their only
+neighbors lie on the indexed path. Thus $L_j(y)=0$ by
+\eqref{eq:comm}. Solving for $a_j$ shows that these
+coefficients approach their geometric two-periodic limits
+at rate $O(\gamma^j)$. Indeed the multiplier of $a_{j+1}$
+is $y_{j+3}/y_j$, eventually bounded by $0.91^3$ by
+Lemma~\ref{lem:ratios}. Also $a_j\ge 2/t-t$.
+As in \cite[Lemma 2.2]{R} the backwards transfers on
+second exterior powers over $l$ steps have norm at most
+$C_2 z^{-l}$. This bound is uniform, since the limiting
+eigenvalues $z^2,1,z^{-2}$ stay separated and the errors
+are uniformly summable.
+
+Using the factorization at the stated prices, the squared
+residual in \cite[Lemma 2.1]{H} is at most $2\Delta$.
+Indeed its two squared terms cost at most $tM(x)-b x_0$
+each. Hence $|L_j(x)|\le e_j\sqrt{x_j+\cdots+x_{j+3}}$
+with $\sum e_j^2\le C_3\Delta$. Transferring wedges with
+$y$ gives
+\[
+ |x_{j+1}-(y_{j+1}/y_j)x_j|
+       \le C_4 \sum_{l\ge j} e_l\sqrt{x_l+\cdots+x_{l+3}} .
+\]
+The terminal wedge after division by $z^j$ tends to zero
+by summability. On cutting any edge $j,j+1$ the bonus
+remains in the other component from the bare tail, giving
+\[
+ (t-4/\pi)\sum_{l>j}x_l\le \Delta+2\sqrt{x_jx_{j+1}} .
+\]
+The proof of \cite[Lemma 2.2]{H} now applies verbatim,
+with a uniform positive margin in $t-4/\pi$. It bounds the
+sum of squared errors $\sqrt{x_{j+1}}-\sqrt{y_{j+1}/y_j}
+\sqrt{x_j}$ by $C_5\Delta$. If $\Delta=0$ the wedge bound
+gives exact proportionality. Iterate using the uniformly
+summable kernel $C_6 z^{l/2}$ to get \eqref{eq:arm}.
+\end{proof}
+
+\section{The join}
+\begin{proof}[Proof of \eqref{eq:suf}]
+Use arbitrary summable masses $x$ on the joined tree and
+cut a path edge $j,j+1$ minimizing $\sqrt{x_j x_{j+1}}$.
+Extend each side by zero to the corresponding piece. Use
+$\Delta_\pm$ for the two deficits of Lemma~\ref{lem:stable}.
+Then
+\[
+ E_G(x)-tM(x)\le
+  2\sqrt{x_j x_{j+1}}-\Delta_--\Delta_+-b_-x_0-b_+x_d .
+\]
+Fix a large integer $K$. For any real $l\in[K,d-K]$
+average the cut cost over edges whose two endpoints lie in
+$[l-K,l+K]$. Each site belongs to just one of the two
+separate tests. By \eqref{eq:arm}, the sum of the masses
+over the window is bounded by
+\[
+ C_K(z^l x_0+z^{d-l}x_d)+2(\Delta_-+\Delta_+).
+\]
+There are at least $2K-1$ edges, and the sum of costs is
+at most twice the sum of masses. Thus for fixed sufficiently
+large $K$ the minimum cost is at most
+\[
+ C_7(z^l x_0+z^{d-l}x_d)+\tfrac12(\Delta_-+\Delta_+) .
+\]
+Choose $l$ with $C_7 z^l\le b_-$ and
+$C_7 z^{d-l}\le b_+$. Such a choice exists if
+$b_-b_+\ge C_7^2 z^d$, and belongs to $[K,d-K]$ since
+$b_\pm=o(1)$. This proves the upper bound.
+\end{proof}
+
+For necessity take a factorization on the joined tree with
+squared lengths at most $t$ and within-side Gram $F^*$.
+Use $F^-$ and $F^+$ for the optimal priced Grams on the
+pieces. In left coordinates the first satisfies
+\begin{equation}\label{eq:pin}
+ |F^*_{ij}-F^-_{ij}|\le
+ C_8\sqrt{(b_-+z^{d+R-1})/z^i}
+                  \qquad (0\le i\le d+4,\ 0\le j\le d+4)
+\end{equation}
+on the spine. The analogous bound holds from the right
+in reversed coordinates. In particular one does not have
+to realize both infinite pieces in $G$.
+
+To prove it retain the left piece out to distance $d+R-1$
+by following the other piece's spine, dropping the leaf at $d$.
+Extend its vectors by zero elsewhere on the left piece.
+Use the two-copy symmetric factorization $V,W$ and
+$U=\operatorname{sgn}(D_y A_{G_-} D_y)$ at the left
+priced optimizer, normalized to $y_0=p_0$. Then
+\[
+ \|D_y V-U D_y W\|_{\HS}^2\le 2b_-p_0+C_9 z^{d+R-1}.
+\]
+Indeed the two squares cost at most $tM(y)$ each and the
+pairing loses only the omitted edges, of total weight
+$O(z^{d+R-1})$ by Lemma~\ref{lem:ratios}. Pair row $i$
+with $V_j$. The neighbors of $j$ in the left piece are
+retained, so \eqref{eq:comm} gives exactly
+$\sqrt{y_i}(F^*_{ij}-F^-_{ij})$. This proves \eqref{eq:pin}.
+
+\begin{proof}[Proof of \eqref{eq:both} and \eqref{eq:nec}]
+If $b_-=o(z^d)$, the estimate forces $F^-$ to converge
+on the nine sites about $d$ to the one-leaf Gram, since
+$F^*$ does so by the reversed estimate and local convergence
+for $F^+$. But the nine sites of the left piece are bare.
+Its positive optimizing masses, normalized to maximum one
+on these sites, give a nonzero limiting solution of the
+bare commutation equations. This again contradicts
+\cite[Lemma 3.1]{S}. Reversal proves the other bound.
+
+For odd $d$ suppose $b_-b_+=o(z^d)$. Set $u$ by
+$b_-/z^u=b_+/z^{d-u}$. Both ratios tend to zero.
+By \eqref{eq:both} both $u$ and $d-u$ tend to infinity.
+Take $i$ a nearest integer to $u$. At the entry $i,i+2$,
+\eqref{eq:pin} from both sides forces the two priced Grams
+to agree up to $o(1)$. But the indices $i$ and $d-i-2$
+are of opposite parity. The two-periodic limits in the proof
+of Lemma~\ref{lem:stable} at $z\to r$ are distinct by
+\cite[Lemma 2.1]{R}. This is a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:threshold}]
+For a fixed piece $b_G(s(G))=0$ by existence and positivity
+at zero, and $b_G(t')\ge b_G(t)+t'-t$ for $t'\ge t$.
+Also $b_G$ is continuous for $t>s(G)$ by concavity.
+At the larger of the two piece norms the smaller saving
+is zero, so \eqref{eq:both} gives strict increase. At a
+price above that maximum by $z_{\max}^{d/3}$, where
+$r<z_{\max}<1$ is fixed, both savings are at least this
+increment. Apply \eqref{eq:suf} for large $d$ to obtain
+$T\to\sigma$. Now take $t=T$ for \eqref{eq:nec} and let
+$t\uparrow T$ for the contrapositive of \eqref{eq:suf}.
+\end{proof}
+
+\begin{thebibliography}{T}
+\bibitem{E} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/even.pdf}{The leading interaction of sparse leaves at the first perfect Schur norm}.
+\bibitem{G} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/geometric.pdf}{The polar factor of a geometric path and a decay equation for Schur multipliers}.
+\bibitem{H} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/hellinger.pdf}{Hellinger stability at the first perfect Schur norm and an energy bound for arbitrary spacings}.
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/ratios.pdf}{An exact decay equation for the optimizing weights at the first perfect Schur norm}.
+\bibitem{R} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/rates.pdf}{Sharp rates of accumulation on both sides of the first perfect Schur norm}.
+\bibitem{S} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/spacing.pdf}{Logarithmic accumulation at the first perfect point of the Schur idempotent norm spectrum}.
+\bibitem{T} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/tail.pdf}{Optimal factorizations on a ray with one distinguished column}.
+\end{thebibliography}
+\end{document}

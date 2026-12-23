@@ -1,0 +1,389 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\A}{\mathcal A}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\eps}{\varepsilon}
+\title[Winding around a marked cycle]{Winding around a cycle with sparse leaves\\
+in the Schur multiplier norm}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+For cycles with at least two widely separated leaves on
+the same side the difference in Schur norm from the periodic
+cover is smaller than the first interaction, uniformly in
+the number of leaves and with no extra length hypothesis.
+For a single leaf there is a winding contribution of the
+same order as the interaction. We give its exact coefficient
+and identify the optimizing masses at the antipode.
+\end{abstract}
+\maketitle
+
+\section{The two regimes}
+Use $s$ for the Schur multiplier norm of a biadjacency mask,
+on operators between coordinate Hilbert spaces. Write $\sigma$
+for the first perfect norm, the norm of a double ray $Y$ with
+one added leaf, and $p$ for its maximizing probability.
+A mark means an additional leaf. Use sites along the spine
+with columns at even sites. Take a cycle of $2M$ sites with
+marks on columns, and write $T$ for its norm and $T_*$ for
+the norm of its periodic cover, the double ray with the same
+marks repeated every $2M$ sites. Write $l_1,\ldots,l_m$ for
+the cyclic gaps between the marks in \emph{column indices},
+so $\sum l_j=M$ and the distances along the cycle are $2l_j$.
+Set $n=\min l_j$, with $n=M$ in the one-mark case. Use
+\[
+ \alpha=1.049,\qquad
+ 0.8888315309<r<0.8888315316,\qquad \rho=r^2,\qquad
+ a=\lim_{i\to\infty}p_{2i}/\rho^i>0 .
+\]
+Here $p_s$ is the mass at site distance $s$ from the mark
+and $p_*$ is the leaf mass. Use the interaction constant
+$\A>0$ from \cite[Theorem 1.1]{E}, so the closely related
+quantity on the cover is
+\begin{equation}\label{eq:cover}
+ T_*=\sigma+\A\max_{j\bmod m}(\rho^{l_j}+\rho^{l_{j+1}})
+                                                   +o(\rho^n).
+\end{equation}
+
+\begin{theorem}\label{th:main}
+As $n\to\infty$, uniformly in the marks,
+\begin{align*}
+ m\ge2:\qquad & T-T_*=O(\alpha^{-6n})=o(\rho^n),\\
+ m=1:\qquad & T-T_*=(-1)^{n+1}\mathcal W_{n\bmod2}\rho^n
+                                                      +o(\rho^n).
+\end{align*}
+For $\eta=0,1$ the constants are
+\begin{align}
+ \mathcal W_\eta
+   &=\frac{4a^2}{\pi p_*}\int_0^\infty\frac{u}{L_\eta(u)}\,du,
+ \qquad
+ z_j=(r^j+r^{-j})d_{j+\eta},\quad
+ d_{2i}=1,\quad d_{2i+1}=\frac{2r}{1+r^2}, \label{eq:W}\\
+ L_\eta(u)
+   &=\sum_{\substack{b\ge1\ \mathrm{odd}\\ j_1<\cdots<j_b\\
+                  j_i+\eta\equiv i\bmod2}}
+          \prod_{i=1}^b u/z_{j_i} .\nonumber
+\end{align}
+In particular $\mathcal W_\eta>0.05a$.
+\end{theorem}
+
+Thus for two marks even at the antipodes, the two interactions
+along the two arcs add. With a single mark the sign of
+the extra term changes with the circumference modulo four.
+
+\section{Cycle and cover probabilities}
+Give one edge of the cycle a phase $e^{\mathrm i\theta}$, with
+conjugate in reverse, in symmetric adjacency $A(\theta)$.
+For probabilities $x$ on the marked cycle put
+\[
+  E_\theta(x)=\Tr|D_{\sqrt x} A(\theta)D_{\sqrt x}|,\qquad
+  \bar E(x)=\int_0^{2\pi}E_\theta(x)\frac{d\theta}{2\pi}.
+\]
+Then $T=\max E_0$ and $T_*=\max\bar E$ by the trace formula
+and \cite[Lemma 4.1]{R}. We use maximizing probabilities
+for each. For the cover take one obtained as a limit of
+cycle optimizers on successively more copies, invariant under
+shift by the period and normalized to total mass one
+\emph{per period}. Such a limit exists for each fixed pattern
+by the proof of the cited lemma. At each finite repetition
+one may average over these shifts by concavity and then
+rescale. We always use the original indices to describe
+one period.
+
+Both norms tend uniformly to $\sigma$ as $n\to\infty$.
+For the cycle, truncate $Y$ about a mark for the lower bound.
+For the upper bound cut in the middle third of each gap at
+an edge with sum of incident masses at most $C/n$ times the
+total on the gap. The total cost in trace norm is $O(1/n)$,
+and the pieces have norm at most $\sigma$. These bounds
+apply also on every repetition.
+
+\begin{lemma}\label{lem:mass}
+Write $x_j$ and $y_j$ for the masses at a marked column
+and its leaf. For both choices of probability, for large $n$,
+\[
+          y_j\ge c x_j,\qquad \max_j x_j>0 .
+\]
+On an arc of $2l$ sites in distance between successive
+marked columns with masses $x_j,x_{j+1}$, the mass $w_s$
+at site distance $s$ from the first satisfies
+\begin{equation}\label{eq:arm}
+      w_s\le C\big(\alpha^{-2s} x_j+
+                      \alpha^{-2(2l-s)} x_{j+1}\big)
+                              \qquad(0<s<2l).
+\end{equation}
+Here and below the two boundary columns may coincide.
+\end{lemma}
+\begin{proof}
+It suffices to argue uniformly on finite cycles, including
+all repetitions. Write $F$ for the block diagonal pair of
+within-side Grams in an optimal real factorization and $w$
+for all masses. At the optimum
+\begin{equation}\label{eq:comm}
+                      F D_w A=A D_w F,\qquad A=A(0)
+\end{equation}
+also at pairs with zero masses, by \cite[proof of
+Proposition 4.1]{Q}. Indeed for the two rectangular factor
+families, weighted by square roots of their respective
+masses, equality in the trace bound forces equality of
+their two covariance operators. Pair this identity with
+an unweighted column and row vector.
+
+On fixed neighborhoods of each mark the entries of $F$
+converge uniformly to the one-mark Gram $G$. This follows
+by the one-mark residual estimate of \cite[\S5]{Q} with
+two missing tails, or by compactness and uniqueness on $Y$.
+If $y_j/x_j\to0$ with $x_j>0$, divide the masses on the nine
+spine sites about the mark by their maximum and pass to
+the limit. Equation~\eqref{eq:comm} would yield a nonzero
+nonnegative solution of the bare equations for $G$ on the
+inner seven sites, excluded by \cite[Lemma 3.1]{S}.
+If all marked columns have mass zero, the energy per unit
+mass is at most $4/\pi$ by deletion, which is impossible.
+
+Put $U=\sgn(D_{\sqrt w} A D_{\sqrt w})$, $V=A\circ U$.
+The vector $\sqrt w$ is an eigenvector of $V$ at the norm
+$T$ by equality in the trace formula. On the open arc $J$
+the compression $V_J$ has norm at most $4/\pi$. For the
+diagonal $D$ with entries $\alpha^s$ the symmetric part of
+$D V_J D^{-1}$ has norm at most
+$(4/\pi)(\alpha+\alpha^{-1})/2<\sigma$. Thus
+$(T-D V_J D^{-1})^{-1}$ is bounded uniformly, and similarly
+with the weights measured from the other end. In the equation
+on $J$ split the two boundary sources, apply the corresponding
+weighted bound to each, and add and square. This proves
+\eqref{eq:arm}.
+\end{proof}
+
+\section{The winding term}\label{sec:wind}
+If any cycle site has mass zero then $E_\theta$ is independent
+of $\theta$. Otherwise put $Z(t)$ equal to the following
+monomer-dimer sum on the cycle. Each dimer covers two neighbors
+and has weight one. A monomer at a site of mass $w$ has weight
+$t/w$, augmented by $y/t$ if there is a leaf of mass $y$ there.
+Sum the products over all partitions into dimers and monomers.
+Then
+\begin{equation}\label{eq:det}
+ E_0-\bar E=\frac2\pi\int_0^\infty
+   \left(\log(Z+2e)-
+          \int_0^{2\pi}\log(Z+2e\cos\theta)\frac{d\theta}{2\pi}
+   \right)dt,\qquad e=(-1)^{M+1}.
+\end{equation}
+Indeed the winding permutations in the determinant of
+$I+\mathrm i D_{\sqrt w}A(\theta)D_{\sqrt w}/t$ contribute
+$2e\cos\theta$ after division by the product of $w/t$ over
+cycle sites. Every other permutation gives a matching,
+with a leaf edge contributing the indicated augmentation.
+Use the trace integral of \cite[Proposition 4.1]{C}.
+For $Z\ge4$ the parentheses equal $2e/Z+O(Z^{-2})$.
+
+Let $X=\max x_j>0$ and take a mark where it is attained.
+Suppose first $m\ge2$, and let $Y_1\le X$ be the largest
+other marked mass. Put $\beta=\alpha^{-2n}$.
+From the chosen mark proceed on either side inside its
+adjacent gap. On each side one can find three consecutive
+sites, row, column, row, of masses at most
+\[
+                U=C\max(\beta\sqrt{X Y_1},\ \beta^2 X).
+\]
+In fact take the distance from the chosen mark near
+$n+\log(X/Y_1)/(4\log\alpha)$, capped at $2n-4$, adjusting
+by bounded rounding for the triple. This is \eqref{eq:arm}
+with the next mass at most $Y_1$.
+
+If $Y_1\ge\beta^2 X$, use monomers at the two chosen marks
+and one row from each triple. The chosen rows are on the
+two complementary arcs between the chosen marks, so all
+other sites can be tiled by dimers. In the first triple
+we may instead use all three as monomers. This gives
+\[
+          Z\ge c\,\frac{X Y_1}{U^2}(1+t^2/U^2)
+                    \ge c'\beta^{-2}(1+t^2/U^2)
+\]
+by the leaf bounds. If $Y_1<\beta^2 X$, just use the first
+mark and the first triple, giving the same last bound from
+$c X/U$. Thus $|E_0-\bar E|=O(\beta^2 U)=O(\alpha^{-6n})$.
+For $m=1$ the same single triple argument, at distance
+$n+O(1)$, works with $U=C\beta X$ and gives
+\begin{equation}\label{eq:rough}
+                         |E_0-\bar E|=O(\alpha^{-4n}).
+\end{equation}
+Evaluating at the two maximizing probabilities bounds the
+difference of the maxima between their respective energy
+differences. This proves the first assertion of
+Theorem~\ref{th:main} and $T-\sigma=O(\alpha^{-4n})$ for
+the single mark.
+
+
+\section{The mass at the antipode}
+Now $m=1$, $M=n$. Use $w_s$ for the spine mass at site
+$s=0,\ldots,2n$ in one period with the mark at zero.
+For the cover take the limits of finite repetitions as above,
+retaining also the Gram entries on the lifted spine by a
+diagonal subsequence. This gives \eqref{eq:comm} locally on
+the lift with the norms converging to $T_*$. We may pad
+all vectors to the common squared length $T$ or $T_*$ by
+separate orthogonal additions, also on zero mass sites.
+
+\begin{lemma}\label{lem:middle}
+For either choice of maximizing probability, the masses
+converge near the mark to $p$. Uniformly on the cycle
+$w_s\gtrsim r^{\min(s,2n-s)}$. For $n\equiv\eta\bmod2$,
+\[
+            w_{n+j}/(a r^n)\longrightarrow z_j
+                             \qquad(j\in\mathbb Z\text{ fixed}).
+\]
+\end{lemma}
+\begin{proof}
+Cutting opposite the mark costs $O(\alpha^{-2n})$ per
+period by \eqref{eq:arm}. Thus the one-cell weights about
+the mark extended by zero to $Y$ have energy tending to
+$\sigma$, giving convergence by \cite[Lemma 6.1]{E}.
+
+We need the entries $F_{s,s+h}$ for bounded $h$ through
+$s=n+O(1)$ compared with $G$ on the outward arm of $Y$.
+For the cover, testing $p$ at the mark gives the usual
+bound $O((\rho^n/p_s)^{1/2})$ by \eqref{eq:cover}. For the
+cycle, repeat its vectors along $Y$ with just one leaf, as
+in \cite[\S3]{C}. The polar entry estimate of
+\cite[Lemma 2.1]{C} and $p_i\asymp r^{|i|}$ bound the
+total absolute weighted sign entries for pairs at distance
+$\ge2n-O(1)$ by $O(n r^{2n})$. Indeed for opposite arms
+the bound per pair is $C r^{|i|+|j|}$, and for one arm
+sum over the farther distance. This estimate includes all
+spurious entries in the residual square and those in the
+pairing with site $s+h$, for each fixed bound on $|h|$.
+Thus by \cite[equations (3)--(4)]{C} (with the same proof
+for any fixed bound on $|h|$), the error is
+\[
+       O\left(\sqrt{\frac{|T-\sigma|+n r^{2n}}{p_s}}
+                              +\frac{n r^{2n}}{p_s}\right).
+\]
+By \eqref{eq:rough} and $\alpha^{-4}<r$, both comparisons
+therefore have error $O(e^{-c n})$ up to the midpoint and
+any fixed number of sites beyond. Reflection gives the
+same estimate from the other end.
+
+Here are the details of how these comparisons determine
+both amplitudes. The nearest-pair equation in \eqref{eq:comm}
+on a bare segment reads
+\begin{equation}\label{eq:transfer}
+   b_{s-1}w_{s-1}-T w_s+T w_{s+1}-b_s w_{s+2}=0,
+                        \qquad b_s=F_{s,s+2},
+\end{equation}
+with $T_*$ on the cover. All $b_s$ are bounded below by
+$2/T-T$ or its cover counterpart by the common neighbor.
+The limiting two-periodic transfer for triples has the
+three independent solutions
+\[
+             r^s d_s,\qquad r^{-s} d_s,\qquad
+                  \text{a two-periodic solution}
+\]
+by \cite[Lemma 2.2]{D}. On $H+1\le s\le n+O(1)$ the sum
+of the errors in the transfer matrices from these limits
+is $O(e^{-cH}+n e^{-cn})$, by the preceding bounds and
+exponential convergence of the one-mark coefficients.
+The same holds from the right. The backward products
+multiplied by $r$ per step are bounded, and differ from
+their limiting products by $O(e^{-cH}+n e^{-cn})$ by expansion
+in the errors, since the scaled periodic two-step products
+are diagonalizable with eigenvalues $1,\rho,\rho^2$.
+
+We record that any local limit deep in the gap, after
+normalizing a triple to be bounded, has zero two-periodic
+component. The recurrence and its inverse are bounded so
+subsequential limits on every fixed window exist. There
+the full equations \eqref{eq:comm} hold with the limiting
+two-periodic Grams. The first two displayed solutions
+satisfy them by taking limits on the one-mark arm from
+either direction. For a periodic solution assigning constants
+$u,v$ to columns and rows, let $B$ be the limiting column
+Gram. The row Gram on the line is $J^\top B^{-1}J$ for the
+incidence matrix $J$ with columns $e_i+e_{i+1}$.
+This follows from \cite[Theorem 1.1]{L}, since every row
+on $Y$ uses its least-length representative. Both are
+Laurent operators with continuous symbols. The equations
+require $u BJ=v J J^\top B^{-1} J$, so
+\[
+              u\widehat B(\theta)^2=v|1+e^{\mathrm i\theta}|^2
+\]
+by cancellation and continuity. Since $\widehat B$ is
+strictly positive, evaluation at $\pi$ and then zero gives
+$u=v=0$.
+
+The triple centered at $s$ for $1\le s\le n$ has maximum
+at least $c r^s$ by transferring back to zero and using
+$w_0\to p_0>0$. Its middle entry has a uniformly positive
+share of this maximum. Otherwise pass to a limit with the
+triple maximum one. At bounded $s$ use convergence to $p$.
+At unbounded $s$ the limit is a nonzero nonnegative
+combination of the two geometric solutions, since a negative
+coefficient would dominate at one end of the limiting line.
+This gives the asserted lower bound, using reflection as well.
+
+Normalize now by $q_n=\max(r^n,w_{n-1},w_n,w_{n+1})$.
+Pass to limits with $r^n/q_n\to v$ and
+\[
+          w_{n+j}/q_n\to d_{n+j}(A r^j+C r^{-j})
+\]
+on the fixed parity. Transfer the triple centered at $n$
+back to the triple centered at fixed large $H$ of that
+parity, with the factor $r$ per step. The middle entry
+on the actual side tends to $v r^{-H}p_H$. The limiting
+periodic product gives $A d_H$ since it projects onto the
+first mode, with comparison error $O(e^{-cH})$. Sending
+$H\to\infty$ gives $A=va$, and reflection gives $C=va$.
+If $v=0$ this contradicts normalization. Thus the claimed
+limit holds along every subsequence.
+\end{proof}
+
+\section{Evaluating the single winding}
+Set $t=a r^n u$. The term in $Z$ using the leaf has weight
+$y_1/t$ times the monomer-dimer sum on the path of remaining
+$2n-1$ sites. That sum tends to $L_\eta(u)$ for fixed
+$u>0$. Indeed its monomers alternate starting and ending
+with a row, with exactly one tiling of the remainder by
+dimers. Their weights at offset $j$ from the midpoint
+converge to $u/z_j$ and are bounded by $C u r^{|j|}$ by
+Lemma~\ref{lem:middle}. The summable product majorant
+$\prod_{j\in\mathbb Z}(1+C u r^{|j|})$ suffices. The
+part of $Z$ ignoring the leaf is bounded for fixed $u$
+by twice such a product. Hence
+\[
+          r^n Z(a r^n u)\longrightarrow
+                            \frac{p_* L_\eta(u)}{a u}.
+\]
+Using the leaf and one or three monomers at the midpoint
+as in Section~\ref{sec:wind} gives $Z\gtrsim r^{-n}(1+u^2)$,
+now by the exact midpoint limit and positivity at the mark.
+Dominated convergence in \eqref{eq:det} proves the coefficient
+\eqref{eq:W}, the same for both optimizers. This proves the
+asymptotic for the difference of the two maxima.
+
+Finally $\sum_j z_j^{-1}<18$ by geometric summation, so
+$L_\eta(u)\le\sinh(18u)$. We have $a/p_*>5.8$ by
+\cite[Theorem 1.1]{P}, using the reference mass at site
+$1900$ in its indexing, continued by the geometric ratios.
+Using $\int_0^\infty v/\sinh(v)\,dv=\pi^2/4$ by elementary
+series summation gives
+$\mathcal W_\eta/a\ge\pi(a/p_*)/18^2>0.05$.
+\hfill$\square$
+
+\begin{thebibliography}{T}
+\bibitem{E} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/even.pdf}{The leading interaction of sparse leaves at the first perfect Schur norm}.
+\bibitem{R} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/reflection.pdf}{A local variational formula for Schur norms on trees and a sharp spacing theorem for pendant vertices}.
+\bibitem{Q} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/cover.pdf}{A local covering theorem for all row-two Schur norms at the first perfect point}.
+\bibitem{S} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/spacing.pdf}{Logarithmic accumulation at the first perfect point of the Schur idempotent norm spectrum}.
+\bibitem{C} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/cycles.pdf}{Two leaves on a long cycle force a Schur norm above the first perfect point}.
+\bibitem{D} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/rates.pdf}{Sharp rates of accumulation on both sides of the first perfect Schur norm}.
+\bibitem{L} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/localization.pdf}{Localization of an optimal Gram at the first perfect Schur norm}.
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/arm-table.pdf}{Computing both Grams on an infinite ray at the first perfect Schur norm}.
+\end{thebibliography}
+\end{document}

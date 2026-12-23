@@ -1,0 +1,266 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\title[Leaves on long cycles]{Two leaves on a long cycle force a Schur norm\\
+above the first perfect point}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+An even cycle of length at least $3400$ with two leaves at distinct
+vertices has Schur multiplier norm above the first perfect point
+$\sigma$, including the case of two antipodal leaves. If the length
+is $2$ modulo $4$, one leaf already suffices at every length.
+The main estimate controls how the polar contraction of a weighted
+tree changes the norm test when the spine is wrapped around a cycle.
+Across the central leaf the error involves the product of the two
+small masses, which permits detection even at the antipode.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+For a bipartite graph let $s$ be the Schur multiplier norm of its
+zero--one mask on operators between complex $\ell^2$ spaces.
+Write $C_n(S)$ for the cycle of even length $n\ge4$ with one extra
+pendant at each vertex in $S\subseteq\Z/n\Z$. Write $Y$ for the
+infinite double ray with one pendant at zero. We use the first
+perfect point $\sigma=s(Y)$ of the Schur norm spectrum \cite{P}
+and the bare path norm $c=4/\pi$.
+
+\begin{theorem}\label{th:main}
+The following strict inequalities hold.
+\begin{enumerate}
+\item If $n\ge3400$ and $|S|\ge2$, then $s(C_n(S))>\sigma$.
+\item If $n\equiv2\pmod4$ and $S\ne\varnothing$, then
+$s(C_n(S))>\sigma$.
+\end{enumerate}
+Consequently among reduced connected bipartite graphs of diameter
+at least $2000$ and norm at most $\sigma$, the only possibilities
+with a cycle are a bare cycle and a cycle of length divisible by
+four with a single leaf.
+\end{theorem}
+
+For the consequence use \cite[Theorem 1.2]{G}, since the cycle there
+has length at least twice the diameter minus four. We do not assert
+sufficiency for all cycles with one leaf and length divisible by four.
+The earlier path comparison excluded all but nearly antipodal pairs
+of leaves. To handle these pairs one must control inner products far
+from the first leaf on both arcs.
+
+\section{A bound across the center of a tree}\label{sec:polar}
+Let $A$ be symmetric adjacency on $Y$, with the pendant denoted by
+$*$. Use the reflection-invariant optimizing probability $p$ of
+\cite[\S2]{S}, with
+\[
+ f_v=\sqrt{p_v},\qquad D=\operatorname{diag}(f),\qquad
+ H=DAD,\qquad \Tr |H|=\sigma,\qquad U=\operatorname{sgn} H
+\]
+and sign zero on the kernel. Put $r=1.049$. We collect bounds
+\begin{equation}\label{eq:p}
+ p_*>10^{-7},\qquad f_{i+1}\ge0.03 f_i,\qquad
+ p_b\le1000 r^{-2(b-a)}p_a\quad (0\le a\le b).
+\end{equation}
+For the first, deleting the pendant gives
+$\sigma\le c(1-p_*)+2\sqrt{p_*p_0}$ and $\sigma-c>0.0014$.
+The second follows by the projection estimate in \cite[\S5]{S},
+since $\sigma(2/\sigma^2-1)^2/2>0.03$. For the third use the two
+edge weights incident to $b>a$ from \cite[Lemma 4.1]{S}. Their sum
+is $\sigma p_b$ and they are bounded respectively by
+$38^2r^{-2(b-a-1)}p_a/(2\sigma)$ and
+$38^2r^{-2(b-a)}p_a/(2\sigma)$.
+Here we use $1.27470512367<\sigma<1.27470512368$ from \cite{E}.
+
+\begin{lemma}\label{lem:polar}
+Write $W_{ij}=f_i f_j |U_{ij}|$. Pairs at even distance give zero.
+For pairs of odd distance the following estimates hold.
+\begin{enumerate}
+\item Along one arm, including the origin or a start at the pendant,
+$W_{ij}\le50p_b$ where $b\ge1$ is the farther spine distance.
+\item Between the two open arms,
+$W_{-a,b}\le50p_a p_b/p_*$ for $a,b\ge1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Bipartiteness gives the first assertion about parity. For $t>0$
+consider $D(tI-iH)^{-1}D$, using $i=\sqrt{-1}$ in this proof.
+On a finite tree this is the inverse of
+$\operatorname{diag}(t/p_v)-i A$. Each directed branch has
+a positive number
+\[
+ g_{v\to u}=\left(t/p_v+\sum_{w\sim v,\ w\ne u}g_{w\to v}\right)^{-1}.
+\]
+Use the same rule with all neighbors for $g_v$. These are
+diagonal inverses by eliminating leaves inward. For two sites choose
+a root on their joining path. The absolute value of the inverse
+entry is the product of $g$ at the root and the directed factors at
+all other path sites, directed toward the root. Indeed solve the
+inverse column with source at one endpoint. A child value is its
+parent value times $i g_{\rm child\to parent}$. Moving the root
+along an edge preserves the product since
+$g_u g_{v\to u}=g_v g_{u\to v}$, by the two recursions.
+In the product any two consecutive factors along a branch have
+product at most one, also for the root and a child. Every factor
+is bounded by its own $p_v/t$.
+
+On a path with odd edge count there are evenly many factors. Root
+at the nearer site and pair the factors, optionally leaving the
+last two unpaired. In (1) the bound is
+$\min(1,p_b p_{b-1}/t^2)$. In (2) put the root at zero, taking
+$a$ odd and $b$ even by symmetry. The root factor is at most
+$t/p_*$ because the pendant contributes $p_*/t$. Pair the $a$
+factors of the first arm except the last, which is at most $p_a/t$.
+The $b$ factors of the other arm give
+$\min(1,p_b p_{b-1}/t^2)$. This proves the two resolvent bounds.
+
+The bounds hold on the infinite tree by exhausting with symmetric
+finite segments including the pendant. Indeed the compressed $H$
+converge in norm, hence the resolvents converge for each $t>0$.
+By spectral calculus $U$ is the strong integral of
+$\operatorname{Im}(tI-iH)^{-1}$ against $2\,dt/\pi$, using limits
+of truncated integrals. The scalar truncated integrals are bounded
+by one. Integrating the bounds above and using
+\[
+ \frac2\pi\int_0^\infty\min(1,p_b p_{b-1}/t^2)\,dt
+ =c\sqrt{p_b p_{b-1}}<50p_b
+\]
+proves the result.
+\end{proof}
+
+\section{Wrapping the spine}\label{sec:wrap}
+Let $n=2m\ge3400$ and $l=m-5$. The preceding estimates imply
+\begin{equation}\label{eq:sum}
+ \Delta:=\sum_{\operatorname{dist}_Y(i,j)\ge2m-9} W_{ij}
+ \le 10^{18}(m+20)r^{-2(m-4)}p_l<10^{-45}p_l .
+\end{equation}
+Indeed, for $h\ge2m-9$ opposite arms with $a+b=h$ have
+$\max(a,b)\ge l$, so by \eqref{eq:p}
+\[
+ p_a p_b\le10^6 r^{-2(h-l)}p_l p_0.
+\]
+There are at most $2h$ such ordered pairs. On one arm sum over
+the farther distance $b\ge h-1$ including the possible start at
+the pendant, with at most four ordered pairs for each $b$.
+By Lemma~\ref{lem:polar} the total at distance $h$ is at most
+$2\cdot10^{15}(h+1)r^{-2(h-l)}p_l$. Sum the geometric series,
+using $1/(1-r^{-2})<12$. The last inequality of \eqref{eq:sum}
+holds at $m=1700$ by rational arithmetic and improves with $m$.
+
+
+Take a real factorization of $C_n(\{0\})$ of cost $T$, that is,
+with squared lengths at most $T$. Use the doubled form of
+\cite[\S2]{S}, with vectors $X,Z$ on both sides of its symmetric
+adjacency. Lift them periodically along the spine to $Y$ and keep
+one copy of the pendant. Write $M$ for the common within-side
+spine Gram, periodically repeated, and $G^0$ for the unique
+optimal spine Gram of $Y$. We first get
+\begin{equation}\label{eq:loss}
+ \|DX-UDZ\|_{\rm HS}^2\le2(T-\sigma+\Delta).
+\end{equation}
+Indeed the two squared norms are at most $T$ each. The mixed
+inner product uses the entries $A_{ij}$ giving $\Tr(UH)=\sigma$,
+plus spurious ones from winding around the cycle. Every spurious
+one has distance at least $n-1$ in $Y$ and their total error is
+at most $\Delta$. All such sums converge absolutely by
+\eqref{eq:sum} and the summability of the true edge weights.
+In particular even a single leaf gives $s(C_n(\{0\}))\ge\sigma-\Delta$.
+
+For $|v|,|w|\le m+4$ and $|v-w|\le8$ on the spine, taking row $v$
+of the difference in \eqref{eq:loss} against $X_w$ gives
+\begin{equation}\label{eq:gram}
+ |M_{vw}-G^0_{vw}|\le
+ \sqrt{2T(T-\sigma+\Delta)/p_v}+\Delta/p_v .
+\end{equation}
+In fact the true neighbors of $w$ give $(UH)_{vw}/f_w=f_vG^0_{vw}$
+using $UH=|H|$ and \cite[(1)]{S}. Extra spine neighbors have the
+form $w+kn\pm1$ with $k\ne0$, so their distances from $v$ are
+at least $n-9$. There is no extra pendant neighbor since $|w|<n$.
+This gives the last term of \eqref{eq:gram} after division by $f_v$.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}(1)]
+It suffices to keep two marks, at zero and $1\le d\le m$.
+In fact we claim
+\[
+ s(C_n(\{0,d\}))>\sigma+10^{-30}p_d.
+\]
+Otherwise take an optimal factorization with cost
+$T\le \sigma+10^{-30}p_d$. Keep in turn each of the two pendants
+with the same cycle vectors, recentering at the retained mark.
+Apply \eqref{eq:gram} on the nine sites $-4,\ldots,4$ in the original
+coordinates. In either comparison each of the indices $v$ relative
+to its own center has $|v|\le d+4\le m+4$. Thus
+\[
+ p_v\ge10^{-28}p_l,\qquad p_v\ge10^{-13}p_d
+\]
+by \eqref{eq:p}, using $(0.03)^{18}>10^{-28}$ and
+$(0.03)^8>10^{-13}$. Hence the right hand side of \eqref{eq:gram}
+is less than $1/20000$ in each comparison. The common spine Gram
+would give two translated single-leaf Grams within $10^{-4}$ of
+one another, contrary to \cite[Lemma 3.1]{S}.
+\end{proof}
+
+\section{The sign of the cycle term}\label{sec:sign}
+\begin{prop}\label{prop:cover}
+Let $G$ be a finite connected graph with just one cycle, of length
+$n\equiv2\pmod4$. Its Schur norm dominates that of its universal
+cover, a double ray with periodically repeated attached trees.
+\end{prop}
+\begin{proof}
+On symmetric adjacency put phases $e^{i\theta},e^{-i\theta}$ on
+the two orientations of one chosen cycle edge to obtain $A_\theta$.
+For a probability $p$ on the graph set $H_\theta=D_{\sqrt p}
+A_\theta D_{\sqrt p}$. Then
+\[
+ \|H_\theta\|_1=\frac2\pi\int_0^\infty
+ \log\det(I+iH_\theta/t)\,dt\le\|H_0\|_1.
+\]
+The identity follows by pairing opposite eigenvalues as in
+\cite[\S2]{R}. In the determinant expansion the only dependence
+on the angle comes from traversing the cycle in one of the two
+orientations. These give
+\[
+ 2(-1)^{1+n/2}\cos\theta\,
+   \prod_{v\ \mathrm{on\ cycle}}(p_v/t)
+\]
+times the matching sum of the forest remaining on deleting the
+cycle vertices. Thus the determinant is maximal at zero.
+
+To see the norm comparison, index copies of the cut graph in the
+cover by $k\in\Z$. A finite probability $q$ on the cover gives
+$p_v=\sum_k q_{v,k}$. On its positive support define the isometry
+$V_\theta e_v=\sum_k e^{ik\theta}\sqrt{q_{v,k}/p_v}\,e_{v,k}$.
+The weighted cover adjacency with weights $\sqrt q$ is the
+average of $V_\theta H_\theta V_\theta^*$ over the angle, orienting
+the cut edge consistently. This follows by integrating entries,
+which keeps ordinary edges within copies and the chosen edge
+between consecutive copies. Thus the weighted trace norm is at
+most $\|H_0\|_1\le s(G)$. Take the supremum over $q$ by trace
+duality \cite[\S2]{R}.
+\end{proof}
+
+For a cycle with one mark the cover contains the double ray with
+two marks at distance $n$ as a restriction. Its norm is strictly
+above $\sigma$ by \cite[Theorem 1.2]{S}, proving
+Theorem~\ref{th:main}(2).
+
+\begin{thebibliography}{EG}
+\bibitem{P} \emph{The first perfect point of the Schur idempotent norm
+spectrum},
+\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/comb.pdf}{research note in this directory}.
+\bibitem{R} \emph{A local variational formula for Schur norms on
+trees and a sharp spacing theorem for pendant vertices},
+\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/reflection.pdf}{research note in this directory}.
+\bibitem{E} \emph{The first twenty-four accumulation points of the Schur idempotent norm spectrum},
+\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/rays.pdf}{research note in this directory}.
+\bibitem{S} \emph{Logarithmic accumulation at the first perfect point of the Schur idempotent norm spectrum},
+\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/spacing.pdf}{research note in this directory}.
+\bibitem{G} \emph{Counting reduced Schur idempotents by diameter at the first perfect point},
+\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/growth.pdf}{research note in this directory}.
+\end{thebibliography}
+\end{document}

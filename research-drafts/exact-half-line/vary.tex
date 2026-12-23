@@ -1,0 +1,305 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\ee}{\varepsilon}
+\title[Changing all masses in a response test]{Changing all the masses at once\\
+in a Schur response test}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+A single diagonal resolvent gives a probability distribution
+for measuring all relative mass changes behind it. This
+distribution controls the remainder and every partial derivative
+after simultaneous changes. The estimate does not use the
+number of edges on a path. For a path between fixed masses
+we combine it with a bound on the transverse derivatives
+of the trace energy. One trial and a tangent vector give
+estimates on a whole interval of endpoint ratios.
+\end{abstract}
+\maketitle
+
+\section{A resolvent distribution}
+Take a bounded-degree bipartite graph with bounded positive
+masses $p$ and bounded real edge entries. Write
+$H=\diag(\sqrt p)A\diag(\sqrt p)$ with symmetric adjacency $A$.
+Use a real link vector $a$ of finite support in one color
+and a positive frequency $s$. The function to be estimated is
+\[
+          V=s\,a^\top\big(\diag(s/p)+\mathrm i A\big)^{-1}a.
+\]
+When the masses are not bounded below take the equivalent
+definition
+\[
+     G=(I+\mathrm i H/s)^{-1},\qquad b=\diag(\sqrt p)a,\qquad
+                   V=b^\top G b,\qquad h=b^\top G .
+\]
+For one edge this is the outgoing function in \cite{M},
+with masses expressed in units of the receiving mass.
+Take relative partial derivatives $R_j=p_j\partial_{p_j}V$.
+
+\begin{theorem}\label{th:res}
+One has $R_j=h_j^2$ and $\sum_j|R_j|=V$. For a real
+variation $v$ with $\theta=\|v\|_\infty<1$ write hats
+for the data at masses $p(1+v)$. Then
+\begin{align}
+ d^2&=\sum_j |R_j|v_j^2,\qquad
+                z_j=\widehat h_j/\sqrt{1+v_j},\nonumber\\
+       \|z-h\|_2&\le d/(1-\theta),\label{eq:vec}\\
+       \left|\widehat V-V-\sum_j R_j v_j\right|
+                                     &\le d^2/(1-\theta), \label{eq:rem}\\
+ \left|\sum_j w_j\left(\frac{\widehat R_j}{1+v_j}-R_j\right)\right|
+       &\le \frac{2d}{1-\theta}
+               \left(\sum_j |R_j|\,|w_j|^2\right)^{1/2}
+                       +\frac{\|w\|_\infty d^2}{(1-\theta)^2}
+                                           \label{eq:grad}
+\end{align}
+for any bounded $w$.
+\end{theorem}
+Thus the absolute partial derivatives, normalized by $V>0$,
+are a probability measure. For a perturbation far from the
+receiving site even one large relative change can have a
+small effect on all the measured derivatives.
+
+\begin{proof}
+Write $D=\diag(v)$. We have
+$\|G\|,\|I-G\|\le1$ and $GG^*=(G+G^*)/2$ by the spectral
+theorem. Bipartiteness makes $V$ real. Consequently
+$\|h\|^2=V$. The changed row satisfies
+\[
+ z=b^\top[I+(I+D)\mathrm i H/s]^{-1}
+                     =h[I+D(I-G)]^{-1}.
+\]
+Thus $z-h=-hD(I-G)[I+D(I-G)]^{-1}$, giving \eqref{eq:vec}.
+Moreover $\widehat V=z(I+D)b$ and $z-h=-zD(I-G)$ give
+$\widehat V-V=zD G b=zD h^\top$. This proves the partial
+derivative formula and \eqref{eq:rem}. Use it again at
+the changed masses, so $\widehat R_j/(1+v_j)=z_j^2$.
+Expand the difference of squares and apply Cauchy--Schwarz.
+\end{proof}
+
+\begin{cor}\label{cor:dual}
+On a finite list of varying sites $I$ choose a Euclidean
+metric on the relative increments. Write $m_j$ for the
+dual norm of the coordinate functional, $M=\max_{I}m_j$,
+and
+\[
+                  W=\sum_{j\in I}|R_j| m_j^2,\qquad B=d/(1-\theta).
+\]
+In this metric the dual norm of the change from $R$ to
+$(\widehat R_j/(1+v_j))_{j\in I}$ is at most
+$2B\sqrt W+M B^2$. Also
+\[
+           \left(\sum_{j\in I}\frac{|\widehat R_j|}{1+v_j}
+                                         m_j^2\right)^{1/2}
+                                      \le\sqrt W+M B .
+\]
+\end{cor}
+\begin{proof}
+Use \eqref{eq:grad} with a unit direction supported on $I$
+and use the triangle inequality in \eqref{eq:vec}.
+\end{proof}
+
+\section{Transporting the energy test}
+Use the single path of \cite[Section 1]{M} with endpoints
+of masses $a_1,a_2$ and free masses $p$ on the open path
+and the two leaves. Take fixed physical exterior functions
+$U_1,U_2$ as in \cite{L}. At price $t$ the objective $\KK$
+is the trace energy increment over the two detached exteriors
+less $t$ times the free mass. In varying the mass of an endpoint
+the masses on its exterior are scaled in the same proportion.
+For a vector $u$ indexed by the free sites consider the chart
+\begin{equation}\label{eq:chart}
+    a_1,\quad a_2(1+\lambda),\quad
+                   p_j(1+u_j\lambda+r_j).
+\end{equation}
+Write $F(r,\lambda)$ for the objective at price $t_0$.
+Fix a Euclidean norm $|r|$ with coordinate dual norms $m_j$
+and use the product norm
+$\|(r,\lambda)\|^2=|r|^2+b^2\lambda^2$, $b>0$.
+Set
+\[
+        M_0=\max\left(1/b,\max_j\sqrt{m_j^2+u_j^2/b^2}\right),
+   \qquad H=-F''(0,0),\qquad \|H\|\le C .
+\]
+Use the product norm for the last operator bound, identifying
+covectors by this metric. Take $|\lambda|\le l$ and
+$\gamma=M_0 b l<1$. In partial derivatives in the free
+directions use their own metric, so e.g. $H_{r\lambda}$
+does not include division by $b$.
+
+\begin{theorem}\label{th:taylor}
+At $(0,\lambda)$ the following estimates hold with other
+unmarked evaluation points at $(0,0)$:
+\begin{align}
+ \left|F(0,\lambda)-F(0,0)-\lambda F_\lambda
+                  +\tfrac12\lambda^2 H_{\lambda\lambda}\right|
+      &\le \tfrac12 C b^2\lambda^2\,\frac{\gamma}{1-\gamma},
+                                                        \label{eq:f}\\
+ \left|F_r(0,\lambda)-F_r+\lambda H_{r\lambda}\right|
+      &\le C b l\left[\frac{1-\gamma/2}{(1-\gamma)^2}-1\right],
+                                                        \label{eq:g}\\
+ \left\|F_{rr}(0,\lambda)+H_{rr}\right\|
+      &\le C[(1-\gamma)^{-3}-1].                     \label{eq:H}
+\end{align}
+Changing the price from $t_0$ to $t$ subtracts precisely
+$(t-t_0)\sum p_j(1+u_j\lambda+r_j)$.
+\end{theorem}
+\begin{proof}
+In every direction the full relative variation of any mass
+has modulus at most $M_0$ times the product norm.
+The exterior subtractions are affine. Apply the signed
+pencil formula \cite[Theorem 1.1]{P} to the entire weighted
+tree. As in \cite[Lemma 3.3]{M} each degree $k\ge2$
+Taylor polynomial has symmetric multilinear norm at most
+$C M_0^{k-2}/2$. Evaluating on copies of $(0,\lambda)$
+with zero, one or two free directions gives the bounds
+by summing the three series starting at $k=3$.
+\end{proof}
+
+A useful choice of $u$ is the derivative of the optimizing
+relative free masses. When the free Hessian is nonsingular
+this makes $H_{r\lambda}=0$. The displayed tests also allow
+an approximate choice and give a residual linear in $l$ for
+its error.
+
+\section{Transporting the response test}
+Use $U_i$ of finite atomic form throughout Sections 2--4, so
+the energy argument takes place on finite trees.
+Set $\kappa_1=0,\ \kappa_2=1$. Use the trial at $(0,\lambda)$
+and for the new individual relative coordinates $\rho_j$
+use the norm
+\[
+                    |\diag(1+u_j\lambda)\rho|.
+\]
+Thus orthonormal coordinates in the free space are the same
+for the two tests, since the vector inside the norm is $r$.
+For the output at end $i$ express the masses in units of
+that mark. Omit this mark, its leaf and its exterior. Give
+the opposite mark and its exterior slope $\kappa_{3-i}$,
+retaining the free slope at its leaf. For all remaining sites set
+\[
+ v_k=\frac{(u_k-\kappa_i)\lambda}{1+\kappa_i\lambda},
+ \qquad d_i^2=\sum_k |R_{ik}|v_k^2,\qquad
+             B=\frac{d_i}{1-\|v\|_\infty},
+\]
+where $R_{ik}$ are individual relative partials at the
+original trial, now including the extra sites. Assume
+$\|v\|_\infty<1$. Use the notation of \cite[Section 2]{M}
+for the free covectors $R_i,L_i$ in orthonormal coordinates,
+the weighted absolute sum $W_i$, and hats for the new trial.
+Write $m=\max_j m_j$ and $f_i=1+\kappa_i\lambda$.
+
+\begin{cor}\label{cor:move}
+At the same local frequency $s$ at end $i$,
+\begin{align*}
+  \left|\widehat V_i-V_i-\sum_k R_{ik}v_k\right|&\le d_i B,\\
+    |f_i\widehat R_i-R_i|=|f_i\widehat L_i-L_i|
+                                  &\le 2B\sqrt{W_i}+m B^2,\\
+      \widehat W_i&\le
+ \frac{(\sqrt{W_i}+m B)^2}{f_i\min_j(1+u_j\lambda)} .
+\end{align*}
+With $\omega=l\max(1,\max_j|u_j|)<1$ we also have
+\[
+                   \widehat\tau\le
+                 [(1+\omega)/(1-\omega)]^2\tau .
+\]
+\end{cor}
+\begin{proof}
+Apply Theorem~\ref{th:res} and Corollary~\ref{cor:dual},
+using $(1+v_j)/(1+u_j\lambda)=1/f_i$ on the free sites.
+In the new test the leaf term in $L_i$ is the old
+functional divided by $f_i$. The individual coordinate
+norms used in $\widehat W_i$ are $m_j/(1+u_j\lambda)$.
+For the last assertion compare the new matrix at frequency
+$u$ with the old one at $u/(1+\omega)$ as in
+\cite[Lemma 3.2]{M}. The $U_i$ term in each diagonal
+is at least $(1-\omega)/(1+\omega)$ times the comparison
+term by monotonicity, and the same bound holds for the leaf
+term even with both endpoint masses moving.
+\end{proof}
+
+For instance, at unchanged comparison weights, if the right
+side of the second bound has weighted $L^2$ norm $\epsilon_i$,
+then
+\[
+ f_1 f_2\widehat\chi\le
+     \chi+\epsilon_1 S_2+\epsilon_2 S_1+\epsilon_1\epsilon_2 .
+\]
+Indeed $\chi$ is the $L^2$ norm on the two frequency spaces
+of the scalar product of the rows. If changing the price
+changes the comparison weights by factors in $[1-\delta,1+\delta]$
+for the \emph{squared} norms, each $L^2$ bound needs a
+factor $\sqrt{1+\delta}$, twice for the two-space bound.
+Centering in $L^2$ is a minimum over constants, and the
+change of a mean is bounded by
+$\delta\|\Pi_i F\|_i/((1-\delta)\sqrt{N_i})$ by
+Cauchy--Schwarz. These weight factors are available directly
+from enclosing the two maximizing comparison leaves at the
+price endpoints, by monotonicity.
+
+\section{Computing the joint derivatives}
+Here are details for applying the tests without a large
+matrix of exterior sites. At global frequency $u>0$ use
+$T$ of \cite[Section 1]{M} and $G=T^{-1}$. Before taking
+the tangent in \eqref{eq:chart}, let the independent directions
+be a relative change of each free mass and, at either end,
+a relative scaling of the mark and its exterior excluding the
+leaf. Denote the corresponding derivatives of the diagonal by
+\[
+ \xi_j=-u/p_j\quad\text{(open path)},\qquad
+ \xi_{\ell_i}=c_i/s,\qquad
+ \xi_i=-s+(U_i-s U_i')/s \quad\text{(mark and exterior)} .
+\]
+Here $s=u/a_i$ at end $i$. Use $k'$ for the position on
+the spine, so a leaf uses its mark's position. Put
+\[
+ g_k={\bf1}_{k\text{ not a leaf}}+\xi_k G_{k'k'} .
+\]
+The derivatives of the increment of trace energy are the
+integrals of $g_k$ for $2\,du/\pi$, and the energy increment
+itself is the integral of their sum by homogeneity. The
+negative Hessian in these independent directions has entries
+given by integrating
+\begin{align*}
+     &\xi_k\xi_l G_{k'l'}^2 &&(k\ne l),\\
+     &g_k^2 &&(k=l\text{ free}),\\
+     &g_i^2-(s^2 U_i''+2U_i-2s U_i')/D_i
+                                       &&(k=l=i\text{ at a mark}).
+\end{align*}
+In fact the logarithm of the determinant has derivative
+$\xi_k G_{k'k'}$ and the normalizing mass product gives the
+indicator. In the mark direction the diagonal has second
+derivative $2s+s U_i''$. These give all three formulas.
+Differentiation under the integral follows also from the
+finite graph formula, since the nonzero spectrum stays
+away from zero locally by constant rank. For a single
+summand $U=wF$ with $F=s^2/(s^2+\mu^2)$ the numerator
+of the correction is $2U F(4F-3)$.
+
+Finally if $G^{(i)}$ uses the matrix with the receiving
+mark $i$ deleted and $n$ is its neighbor, the derivative
+of $V_i$ in each remaining direction is
+$-s\,\xi_k(G^{(i)}_{nk'})^2$. To obtain the sum of absolute
+partials over the opposite mark $j$ and its exterior use
+$s(s_j+U_j/s_j)|G^{(i)}_{nj}|^2$, where $s_j=u/a_j$.
+Indeed differentiating the effective diagonal with the
+exterior held fixed in absolute masses gives $-s_j$ for
+the mark, and the absolute exterior partials of its other
+term sum to $U_j/s_j$ by Theorem~\ref{th:res}. Hence
+the weighted displacement $d_i$ requires only the small
+matrix as well.
+
+\begin{thebibliography}{T}
+\bibitem{L} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/links.pdf}{A local criterion for exact Schur norms using one spacing at a time}.
+\bibitem{M} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/matched.pdf}{Certifying the response of a path to two unknown boundary functions}.
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/pencil.pdf}{The curvature of a trace norm from the nonreal eigenvalues of a signed pencil}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,297 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\RR}{\mathcal R}
+\title[Skew corrections of Grams]{Skew corrections of Grams and a global quadratic test\\
+for weighted trace norms}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+Given a simultaneous majorant of the two signs of a Hermitian
+matrix, one quadratic update reaches below its midpoint with
+any other such majorant, in positive semidefinite order. Thus
+one can cut every linear cost error in half simultaneously.
+The optimized quadratic improvement estimates the entire trace
+loss to within a sharp factor two, even at singular weights.
+For Schur multiplier problems we give a local version that routes
+the price errors of a trial along edges. The resulting sufficient
+test on a tree takes one sweep from the leaves.
+\end{abstract}
+\maketitle
+
+\section{Reaching the midpoint}
+Work first with matrices. For $H=H^*$ call $B$ feasible if
+$B\succeq\pm H$, meaning both signs. The variable $X$ will
+be skew-Hermitian. Define
+\begin{equation}\label{eq:update}
+ \mathcal U_B(X)=\tfrac12\big[B+(H-X)B^\dagger(H-X)^*\big],
+      \qquad X^*=-X,\qquad X\ker B=0 ,
+\end{equation}
+where the dagger denotes the Moore--Penrose inverse.
+With a fixed starting point, every diagonal cost is a convex
+quadratic in $X$.
+
+\begin{theorem}\label{th:mid}
+For feasible $B$, all the updates \eqref{eq:update} are feasible.
+For \emph{every} other feasible $C$ there is an $X$ with
+\begin{equation}\label{eq:mid}
+                 \mathcal U_B(X)\preceq(B+C)/2 .
+\end{equation}
+Real data allow real corrections. If $H$ is off-diagonal for
+a bipartition and $B,C$ are block diagonal, $X$ can be taken
+off-diagonal. The factor $1/2$ of $B$ is best possible uniformly,
+even on scalars.
+\end{theorem}
+
+Here and below the starting majorant need not be the absolute
+value of $H$. In Schur factorization, one takes $H$ to be
+the symmetric dilation of the mask, with arbitrary positive
+diagonal scalings, and $B$ to consist of the two within-side
+Grams, scaled the same way. Feasibility follows by changing
+the sign on one side. Conversely unscale $B+H$ to obtain
+a Gram, provided $B$ is block diagonal.
+See \cite[Section 1]{P} for the factor convention.
+
+\begin{proof}
+The kernel of $B$ is killed by $H$, by positivity of $B\pm H$.
+Completing a square gives
+\[
+ 2(\mathcal U_B(X)\mp H)
+       =(B\mp(H-X))B^\dagger(B\mp(H-X))^* .
+\]
+For the other direction take $B,C$ positive definite initially.
+Set $J=B^{-1/2}H B^{-1/2}$, $F=B^{-1/2}C B^{-1/2}$ and $D=F^{1/2}$.
+Then $J$ is a self-adjoint contraction with $-F\preceq J\preceq F$.
+In particular $JF^{-1}J\preceq F$ by squaring the contraction
+$F^{-1/2}J F^{-1/2}$. Now
+\[
+    (JD^{-1}J)^2\preceq JF^{-1}J\preceq F,
+\]
+so $JD^{-1}J\preceq D$ by monotonicity of the positive square root.
+Thus $-D\preceq J\preceq D$ as well.
+
+Solve $DW+WD=2J$. The solution
+\[
+           W=2\int_0^\infty e^{-sD}J e^{-sD}\,ds
+\]
+lies between $-I$ and $I$, by comparison with the same
+integral for $\pm D$. Put $K=B^{1/2}DW B^{1/2}$.
+The equation gives $K+K^*=2H$, and $W^2\preceq I$ gives
+$K B^{-1}K^*\preceq C$. Take $X=H-K$. The reality and
+block statements follow from the same formulas.
+
+For singular data add $\varepsilon I$ to $B,C$. The matrices
+\[
+ \begin{pmatrix}C+\varepsilon I&K\\K^*&B+\varepsilon I\end{pmatrix}
+\]
+are positive, so a bounded subsequence of the $K$ converges
+as $\varepsilon\downarrow0$. The limit kills $\ker B$, has
+Hermitian part $H$, and satisfies $KB^\dagger K^*\preceq C$
+by the Schur complement on the support. This gives
+\eqref{eq:mid}. For sharpness take $H=C=0$ and $B=1$.
+\end{proof}
+
+\begin{cor}\label{cor:iteration}
+Let $\ell_j$ be positive linear functionals and
+$\ell_j(C)\le t_j$ attainable simultaneously on the feasible set.
+If a starting point satisfies $\ell_j(B)\le t_j+d_j$ with
+$d_j\ge0$, then there is a sequence of updates satisfying
+$\ell_j(B_m)\le t_j+2^{-m}d_j$ for all $j,m$, starting at
+$B_0=B$. Each step requires only simultaneous convex quadratic
+inequalities. For finite lists with strict slack at the target, finitely many
+steps suffice.
+\end{cor}
+\begin{proof}
+Use \eqref{eq:mid} with the same $C$ at each step.
+For the last assertion take a finite list of inequalities, or
+uniformly positive slack and bounded starting errors.
+\end{proof}
+
+\section{A two-sided loss formula}
+For $D\succeq0$ set
+\[
+  A=B^{1/2}D B^{1/2},\qquad
+  J=(B^\dagger)^{1/2}H(B^\dagger)^{1/2},\qquad
+  \LL_B(D)=\Tr BD-\|D^{1/2}H D^{1/2}\|_1 .
+\]
+Here the subscript one denotes the trace norm. Let
+$\RR_B(D)$ be the best improvement $\Tr D(B-\mathcal U_B(X))$.
+The following estimate works without a lower bound on the
+eigenvalues of any of $B,D,|H|$.
+
+\begin{theorem}\label{th:loss}
+In an orthonormal eigenbasis of $A$ with eigenvalues $a_i$,
+\begin{equation}\label{eq:R}
+ \RR_B(D)=\tfrac12\left(\Tr A-
+             \sum_{i,j}\frac{2a_i a_j}{a_i+a_j}|J_{ij}|^2\right),
+ \qquad
+      \RR_B(D)\le\LL_B(D)\le 2\RR_B(D),
+\end{equation}
+omitting zero denominators. Both constants are sharp even
+for $B=|H|$ and diagonal $D$. If $B=|H|$, the first formula
+simplifies to
+\begin{equation}\label{eq:tri}
+       \RR_B(D)=\tfrac14\sum_{i,j}
+                 \frac{(a_i-a_j)^2}{a_i+a_j}|J_{ij}|^2
+\end{equation}
+on the support of $B$.
+\end{theorem}
+
+\begin{proof}
+On the support put $X=B^{1/2}Z B^{1/2}$. Thus $Z$ is
+skew-Hermitian. In the basis of $A$, minimize
+\[
+            \Tr A(J-Z)(J-Z)^*
+                 =\sum_{i,j}a_i|J_{ij}-Z_{ij}|^2 .
+\]
+For $a_i+a_j>0$ the minimum uses
+$Z_{ij}=(a_i-a_j)J_{ij}/(a_i+a_j)$, including zero on
+the diagonal. This proves the formula, also giving
+\eqref{eq:tri} since $J^2$ is identity on the support in
+that case. For the first inequality any feasible $G$ obeys
+$\Tr DG\ge\|D^{1/2}H D^{1/2}\|_1$, by using the two signs
+on the positive and negative eigenspaces. For the second use
+\[
+ \sum_{i,j}\frac{2a_i a_j}{a_i+a_j}|J_{ij}|^2
+    \le\Tr(A^{1/2}J A^{1/2}J)
+    \le\|A^{1/2}J A^{1/2}\|_1
+    =\|D^{1/2}H D^{1/2}\|_1 .
+\]
+The last equality is polar decomposition of $B^{1/2}D^{1/2}$.
+For $H$ exchanging two coordinates and $D=\diag(a,b)$ one has
+$\LL=(\sqrt a-\sqrt b)^2$ and $\RR=(a-b)^2/(2(a+b))$.
+Use $a=1$ and $b$ tending to one or equal to zero.
+\end{proof}
+
+\begin{cor}\label{cor:tc}
+Theorem~\ref{th:loss} holds for trace class feasible $B$
+and bounded $D\succeq0$ on a separable Hilbert space. Use
+$H=B^{1/2}J B^{1/2}$ with $J$ the self-adjoint contraction
+on the support, and the supremum of improvements from bounded
+finite rank skew-Hermitian $Z$, with the update written as
+\[
+          \tfrac12 B^{1/2}\big[I+(J-Z)(J-Z)^*\big]B^{1/2}.
+\]
+\end{cor}
+\begin{proof}
+The bound $-B\preceq H\preceq B$ defines the bounded
+form of $J$ on the range of $B^{1/2}$, giving the indicated
+contraction by extension. Everything takes place on the
+support. For the supremum use the optimizing $Z$ entries
+on growing finite squares in the eigenbasis of $A$, zero
+elsewhere. The omitted cost is bounded by the corresponding
+tail of $\sum_{i,j}a_i|J_{ij}|^2\le\Tr A$.
+The rest of the proof is unchanged.
+\end{proof}
+
+For $B=|H|$ and $D=I+sV$ this gives a global version
+of the harmonic-mean form in \cite[Theorem 1.1]{S}.
+Indeed when $|s|\|V\|<1$, the part of $\Tr D(B-\mathcal U_B(X))$
+linear in $X$ is $s\Rea\Tr V X J$ in finite dimensions,
+and the cost quadratic in $X$ lies within factors $1\pm|s|\|V\|$
+of that at $D=I$. Thus the leading improvement is $s^2$ times
+the supremum of
+\[
+       \Rea\Tr V X J-\tfrac12\Tr X B^\dagger X^*.
+\]
+In the eigenbasis of $H$, entries of $X$ between eigenvalues
+$a,-b$ for $a,b>0$ give $2ab|V_{ij}|^2/(a+b)$ at the maximum.
+All other pairs have zero optimal contribution. This recovers
+the exact second-order loss. In particular both bounds in
+\eqref{eq:R} can be used far from the trial, and the lower
+one is asymptotically exact at the trial.
+
+\section{Routing price errors}
+Use a finite real symmetric adjacency $M$ (weights are allowed),
+positive trial masses $p$, and
+\[
+ H=D_{\sqrt p}M D_{\sqrt p},\quad B=|H|,\quad J=\sgn H,
+ \quad e_i=B_{ii}-t_i p_i ,
+\]
+where $D_z=\diag(z)$ and $t_i$ are prescribed prices.
+When $H$ is invertible choose a tree on the sites rooted
+at $o$ and use only edges with $J_{ij}\ne0$. The tree can
+be unrelated to the support of $M$. For incident edges
+use flows $f_{ij}=-f_{ji}$, positive when routed out of $i$.
+
+\begin{prop}\label{prop:route}
+Suppose
+\begin{equation}\label{eq:route}
+       e_i-\sum_{j\sim i} f_{ij}
+           +\tfrac12\sum_{j,k\sim i}
+             \frac{f_{ij} f_{ik}}{J_{ij}J_{ik}}(B^{-1})_{jk}
+                    \le d_i .
+\end{equation}
+Then for every competitor $x\ge0$ one has
+\[
+  \|D_{\sqrt x} M D_{\sqrt x}\|_1-\sum_i t_i x_i
+                       \le\sum_i d_i x_i/p_i .
+\]
+For a singular $H$ replace the inverse by the pseudoinverse and
+require that $X_{ij}=f_{ij}/J_{ij}$ on the edges, zero elsewhere,
+kill the kernel. One can also allow flows on any graph.
+\end{prop}
+\begin{proof}
+Use \eqref{eq:update} with the stated $X$. Since
+$H B^\dagger=J$ and $H B^\dagger H=B$, the left side of
+\eqref{eq:route} is exactly $(\mathcal U_B(X))_{ii}-t_i p_i$.
+Apply feasibility at relative weights $x_i/p_i$.
+\end{proof}
+
+\subsection{One sweep on a tree}
+For an explicit upper bound pinned at $x_o=p_o$, take $d_i=0$
+away from $o$ and majorize the quadratic term in \eqref{eq:route}
+by $\sum_{j\sim i}c_{ij} f_{ij}^2$, where one may take
+\[
+       c_{ij}=\frac{\deg(i)(B^{-1})_{jj}}{2J_{ij}^2}
+\]
+by Cauchy--Schwarz for positive matrices. Starting at the leaves,
+at a nonroot $i$ with parent $k$ form
+\[
+  u_i=e_i+\sum_{j\text{ child of }i}
+                      (f_{ji}+c_{ij} f_{ji}^2).
+\]
+If $4c_{ik} u_i\le1$, send
+\[
+                  f_{ik}=\frac{2u_i}{1+\sqrt{1-4c_{ik}u_i}}
+\]
+to the parent. This solves $f_{ik}=u_i+c_{ik}f_{ik}^2$.
+If all steps succeed, use $d_o=u_o$ computed by the same sum
+at the root. The trial value is $\sum_i e_i$. The gap between
+this and the upper bound is exactly
+$\sum_{\{i,j\}}(c_{ij}+c_{ji})f_{ij}^2$ for this choice
+of $d_o$. There is no bound on the competitor's relative
+masses in the argument.
+
+One can also use the full local quadratic in
+\eqref{eq:route}. With child flows fixed, each nonroot test
+is a scalar quadratic inequality for the parent flow. Any
+choice satisfying the test may be used. Failure of a chosen
+routing gives no conclusion about the actual optimum.
+
+\subsection{A cut in a larger problem}
+One may freeze the masses of any exterior and set $t_i=B_{ii}/p_i$
+there. A flow supported on the remaining sites gives zero
+error on the frozen ones. A flow into one frozen root gives
+the pinned upper bound above, after subtracting the common
+exterior contribution, including its prices. Thus the same
+test compares two continuations using a trial for the first
+and a lower bound on the second. Only the indicated entries
+of $J,B,B^\dagger$ are needed from the first problem,
+even if the frozen part is very large.
+
+\begin{thebibliography}{T}
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/ports.pdf}{Rooted comparison for Schur multipliers by a finite convex containment test}.
+\bibitem{S} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/pencil.pdf}{The curvature of a trace norm from the nonreal eigenvalues of a signed pencil}.
+\end{thebibliography}
+\end{document}

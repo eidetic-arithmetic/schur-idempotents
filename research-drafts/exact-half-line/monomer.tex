@@ -1,0 +1,258 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=.99in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\title[Alternating monomers and a moment problem]{Alternating monomers, a moment problem, and the exact\\
+winding correction for Schur idempotents}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+The two winding integrals for a cycle with a single leaf are
+equal. In fact one can translate the midpoint of the mass
+profile by an arbitrary real number without changing any even
+moment of the associated density. We compute all the moments.
+A partial fraction identity splits each ordered monomer sum
+at a distinguished monomer. Two squares remain. Their relative
+weight changes with the translation, while a continued fraction
+fixes every moment independently of this weight. The resulting
+family of densities solves one indeterminate moment problem.
+\end{abstract}
+\maketitle
+
+\section{The winding correction}
+Let $s$ denote the norm of Schur multiplication by a biadjacency
+mask on operators. Write $\sigma=s(Y)$ for the first perfect
+point, where $Y$ is a double ray with one extra leaf, and $p$
+for the maximizing probability of $Y$ in the trace formula.
+Use $p_*$ for the mass at the leaf and $p_j$ for the mass
+at site distance $j$ along the spine from the branch. Put
+\[
+ r=0.8888315313311286\ldots,\quad \rho=r^2,\quad
+ a=\lim_{j\to\infty}p_{2j}/\rho^j,\quad
+ \mathcal A=\lim_{j\to\infty}
+           (s(P(\{0,2j\}))-\sigma)/\rho^j ,
+\]
+where $P(S)$ has leaves at the sites of $S$ on a double ray.
+These are the parameters of \cite{W}. Let $C_{2n}^+$ be the
+cycle on $2n$ sites with a single extra leaf.
+
+\begin{theorem}\label{th:cycle}
+The correction for winding around the cycle satisfies
+\[
+ \boxed{\displaystyle
+    \mathcal W_0=\mathcal W_1=\mathcal W
+       =\frac{4\sigma a^2}{p_*}\left(\frac{1-\rho}{1+\rho}\right)^2 .}
+\]
+Consequently
+\[
+ s(C_{2n}^+)=\sigma+
+         \big(2\mathcal A+(-1)^{n+1}\mathcal W\big)\rho^n+o(\rho^n).
+\]
+In particular $|\mathcal W/a-0.4196940319748172018980489256088234|
+<10^{-34}$.
+\end{theorem}
+
+\section{An identity for all moments}
+In this section take \emph{any} $0<r<1$, $d>0$, $x\in\R$.
+Put $h=-\log r$ and let
+\[
+ w(t)=\frac1{r^t+r^{-t}},\qquad d_{2j}=1,\quad d_{2j+1}=d,
+ \qquad f_j=\frac1{r^{-j}-r^j}\quad(j\ge1).
+\]
+For the whole lattice define the alternating sum
+\begin{equation}\label{eq:mon}
+ L_x(u)=\sum_{\substack{b\ge1\\ b\ {\rm odd}}}
+   \ \sum_{\substack{j_1<\cdots<j_b\text{ in }\Z\\ j_i\equiv i\bmod2}}
+       \ \prod_{i=1}^b\frac{u w(x+j_i)}{d_{j_i}} .
+\end{equation}
+These are the monomers of an odd path whose remaining sites
+have a unique dimer tiling, in the limit as both ends go to
+infinity through odd sites. The series is entire by summability.
+Let $J$ be the tridiagonal matrix indexed by $1,2,\ldots$,
+zero on the diagonal and with off-diagonal entries
+$J_{j,j+1}=J_{j+1,j}=1/\sqrt{f_j f_{j+1}}$. We use its powers
+entrywise on finite vectors. Put
+\[
+ P(r)=\sum_{j\ge0}\frac{r^{2j}(1+r^{4j+2})}{(1-r^{4j+2})^2}.
+\]
+
+\begin{theorem}\label{th:moment}
+For every integer $k\ge0$, independently of $x$,
+\begin{equation}\label{eq:all}
+ \int_0^\infty\frac{u^{2k+1}}{L_x(u)}\,du
+   =\frac{\pi d^{k+3/2}}{2 f_1\sqrt{rP(r)}}(J^{2k})_{11}.
+\end{equation}
+Hence the normalized densities $u/L_x(u)$ on $\R$ have the
+same moments as each other. They give uncountably many distinct
+probability measures.
+\end{theorem}
+
+\subsection{Two sums on the lattice}
+Write
+\[
+ H_o(x)=\sum_{j\ {\rm odd}} w(x+j),\qquad
+ H_e(x)=\sum_{j\ {\rm even}} w(x+j).
+\]
+Then
+\begin{equation}\label{eq:prod}
+                       H_o(x)H_e(x)=rP(r).
+\end{equation}
+In fact for a positive odd separation $l$, use
+\[
+ w(t)w(t+l)=
+  \frac{\tanh(h(t+l))-\tanh(ht)}{4\sinh(hl)}.
+\]
+In the product count both orders, so the smaller site runs
+over all integers. The differences telescope to $2l$. Sum
+$l/(2\sinh(hl))$ over positive odd $l$ and expand by a
+geometric series to obtain \eqref{eq:prod}.
+
+\subsection{Splitting at one monomer}
+Set $F_0=1$ and
+\[
+ F_n=\sum_{\substack{0<i_1<\cdots<i_n\\i_l\equiv l\bmod2}}
+              f_{i_1}\cdots f_{i_n},\quad
+ C(y)=\sum_{j\ge0}(-1)^j F_{2j}y^{2j},\quad
+ S(y)=\sum_{j\ge0}(-1)^j F_{2j+1}y^{2j+1}.
+\]
+Again these functions are entire.
+\begin{lemma}\label{lem:split}
+For $y=u/\sqrt d$,
+\[
+            \frac{L_x(u)}u=\frac1d
+                 \left(H_o(x) C(y)^2+H_e(x) S(y)^2\right).
+\]
+\end{lemma}
+\begin{proof}
+For $b=2p+1$ and distinct increasing offsets $v_1,\ldots,v_b$,
+\begin{equation}\label{eq:partial}
+ \prod_{i=1}^b w(t+v_i)
+   =\sum_{l=1}^b (-1)^{p+l-1} w(t+v_l)
+                        \prod_{i\ne l} f_{|v_i-v_l|}.
+\end{equation}
+Indeed divide by $r^t$ and use partial fractions in $r^{2t}$.
+At the pole $-r^{-2v_l}$, divide by the corresponding single
+factor $w(t+v_l)$ before evaluating. The remaining numerator
+gives sign $(-1)^p$, and for $i<l$ each denominator contributes
+a further minus sign.
+
+Sum \eqref{eq:partial} over translations of each allowed shape
+of $b$ sites by two steps. For $l$ odd the distinguished site
+contributes $H_o$, and for $l$ even it contributes $H_e$.
+The distances to its left and right, read outwards separately,
+start odd and alternate, giving $F_{l-1}F_{b-l}$ on summing
+over shapes. The sums after splitting converge absolutely by
+these same bounds. For $l$ odd both subscripts are even and
+the sign is $(-1)^p$. For $l$ even both are odd and the sign
+is $(-1)^{p-1}$. Since there are $p+1$ odd sites, the common
+power factor after division by $u$ is $y^{2p}/d$.
+This proves the two-square identity.
+\end{proof}
+
+\subsection{A continued fraction}
+The next calculation applies to any summable sequence
+$f_j>0$ with $C,S,J$ defined from it as above.
+\begin{lemma}\label{lem:continued}
+For every $\tau>0$ and $k\ge0$,
+\[
+        \int_{\R}\frac{\tau\,y^{2k}}{\tau^2 C(y)^2+S(y)^2}\,dy
+                    =\frac{\pi}{f_1}(J^{2k})_{11}.
+\]
+\end{lemma}
+\begin{proof}
+Cut off the sums defining $F_l$ at largest index $n$.
+The resulting vector $(C_n,S_n)^\top$ is the first column
+of $M_n\cdots M_1$, where
+\[
+ M_j(z)=\begin{cases}
+      \begin{pmatrix}1&0\\ f_j z&1\end{pmatrix}&j\text{ odd},\\[4pt]
+      \begin{pmatrix}1&-f_j z\\0&1\end{pmatrix}&j\text{ even}.
+                  \end{cases}
+\]
+This follows by appending the last index. On compact sets
+the whole product converges as $n\to\infty$ since
+$\sum_j f_j<\infty$. Its determinant remains one. In
+particular $C,S$ have no common zero.
+
+Let $(A_n,B_n)=(\mathrm i\tau,1)M_n\cdots M_1$ and
+$m_n=-B_n/A_n$. On the real line the determinant gives
+\[
+                \operatorname{Im}m_n(y)
+                   =\frac{\tau}{\tau^2 C_n(y)^2+S_n(y)^2}.
+\]
+Multiplying from the left gives $m_n$ by starting at
+$\mathrm i\tau$ for odd $n$, $\mathrm i/\tau$ for even $n$,
+and updating $v\leftarrow-1/(f_j z+v)$ for $j=n,\ldots,1$.
+Thus $m_n$ has no poles in the closed upper half-plane.
+
+For $n>k$, the expansion through $z^{-2k-1}$ at infinity
+is unchanged by starting the updates at zero, since each
+step improves the difference by two powers of $z^{-1}$.
+Starting at zero gives the first diagonal entry of
+$(J_n-zI)^{-1}$ divided by $f_1$, where $J_n$ is the
+$n$-site truncation. This is just elimination from the last
+site. Consequently
+\[
+ m_n(z)=-\frac1{f_1}\sum_{j=0}^k
+                 (J^{2j})_{11}z^{-2j-1}+O(|z|^{-2k-2}).
+\]
+Here odd moments vanish and a return walk of $2k$ steps
+stays within the first $k+1$ sites. Integrate $z^{2k}m_n$
+over an upper semicircle closed by its diameter, subtracting
+the real polynomial part. The coefficient of $z^{-1}$ gives
+\[
+         \int_{\R} y^{2k}\operatorname{Im} m_n(y)\,dy
+                         =\frac{\pi}{f_1}(J^{2k})_{11}.
+\]
+For $n>k+1$ the next even moment is fixed as well, so the
+tails of this integral beyond $|y|>R$ are $O_k(R^{-2})$
+uniformly. Compact convergence proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:moment}]
+Substitute $u=\sqrt d\,y$ in Lemma~\ref{lem:split}. Use
+Lemma~\ref{lem:continued} with $\tau=\sqrt{H_o/H_e}$,
+evenness, and \eqref{eq:prod}. This gives \eqref{eq:all}.
+The density $u/L_x(u)$ extends continuously to zero with
+value $d/H_o(x)$. The two-periodic function $H_o$ is
+nonconstant since its meromorphic continuation has a simple
+pole at $x=-1+\mathrm i\pi/(2h)$, from just the $j=1$ term,
+the remaining terms converging normally there. This proves
+the assertion on distinct measures.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:cycle}]
+Use $d=2r/(1+\rho)$. In \cite[Theorem 1.1]{W}, reindexing
+$j\mapsto j+\eta$ gives exactly $L_{-\eta}$ of
+\eqref{eq:mon}. Thus
+\[
+ \mathcal W_\eta=\frac{4a^2}{\pi p_*}
+             \int_0^\infty\frac{u}{L_{-\eta}(u)}\,du
+       =\frac{2a^2 d^{3/2}}{p_* f_1\sqrt{rP(r)}} .
+\]
+The equation $\sigma=\sqrt{2(1+\rho)}/((1-\rho)\sqrt{P(r)})$
+from \cite{G,L} gives the stated expression. For the decimal
+use the reference masses $m^0$ of \cite[\S2]{I} with branch
+mass one. The geometric continuation and \cite[Lemma 2.1]{I}
+give
+\[
+ \left|\log\frac{a}{p_*}
+        -\log\frac{m^0_{1500}}{d\,r^{1499}m^0_0}\right|
+       \le 10^{-40}\left(2+900+\frac{37}{3}\right)<10^{-37}.
+\]
+Substitute the entries of \texttt{precision.json} and the
+bounds of \cite[Theorem 1.1]{P}, as in \texttt{monomer.py}.
+\end{proof}
+\begin{thebibliography}{T}
+\bibitem{W} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/winding.pdf}{Winding around a cycle with sparse leaves in the Schur multiplier norm}.
+\bibitem{G} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/geometric.pdf}{The polar factor of a geometric path and a decay equation for Schur multipliers}.
+\bibitem{L} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/localization.pdf}{Localization of an optimal Gram at the first perfect Schur norm}.
+\bibitem{I} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/interaction.pdf}{Computing the even interaction constant for Schur idempotents}.
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/precision.pdf}{High precision enclosures of the first perfect Schur norm and its geometric decay parameter}.
+\end{thebibliography}
+\end{document}

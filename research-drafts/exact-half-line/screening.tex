@@ -1,0 +1,605 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\meas}{\,d\nu}
+\newcommand{\HS}{\mathrm{HS}}
+\title[Forgetting the past on a sparse comb]{Forgetting the past on a sparse comb\\
+and an exact exponential rate on a marked tail}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+At a fixed Schur norm price, consider two optimizing measures
+whose underlying marked paths and prices agree to the right.
+The differences of the log mass ratios at successive marks decay
+geometrically in the number of common gaps. For large odd
+spacings in a fixed window the geometric factor can be taken
+arbitrarily small. On a constant marked tail the masses therefore
+have an exact exponential rate independent of the past.
+This resolves an issue with passing from a one-step limit to
+a string of unbounded length. The proof uses the inverse weighted
+adjacency, an energy loss inequality and the mixed derivative
+across a cut.
+\end{abstract}
+\maketitle
+
+\section{The two estimates}
+At marks $s_i$, $i\in\Z$, add one leaf to a double ray.
+Use odd gaps
+\[
+       s_{i+1}-s_i=q+2j_i,\qquad q=2n+1,\qquad 0\le j_i\le K
+\]
+with $K$ fixed. Write $f$ for the norm of Schur multiplication by
+the resulting biadjacency mask on operators between complex
+coordinate Hilbert spaces. Denote by $\sigma$ the norm of
+the double ray with just one leaf, by $p$ its optimizing
+probability and by $p_0$ the probability at the mark.
+Use the parameter $r=0.88883153133\ldots$ of \cite{A,O} and put
+\[
+ \eps=r^n,\qquad \rho=r^2,\qquad
+ D=\eps J_\eta,\quad J_\eta=\JJ_\eta(1,1),\quad \eta=n\bmod2.
+\]
+Here $\JJ_\eta$ is the interaction in \cite[Theorem 1.1]{O}.
+
+For symmetric adjacency $A$, nonnegative summable vertex masses
+$x$ and $D_v=\diag(v)$ set
+\[
+   E(x)=\Tr|D_{\sqrt x} A D_{\sqrt x}|,\qquad
+      \Delta(x)=\sum_v t_v x_v-E(x).
+\]
+Assume $\Delta\ge0$ on all such measures and equality at some
+nonzero $y$, called an optimizer. Thus $t_v$ are admissible
+prices in Schur factorization, by scaling at vertices. The
+constant price $f$ gives the usual optimization when a maximizing
+probability exists. Allow
+\begin{equation}\label{eq:prices}
+     |t_v-\sigma|\le C_0\eps,\qquad
+     t_v=t\quad\text{off the marks},
+\end{equation}
+with $C_0$ fixed. Write $y_i$ for the mass at mark $s_i$,
+$y_{i,k}$ for that at site $s_i+k$ and $y_{i,*}$ for its leaf mass.
+
+\begin{theorem}\label{th:memory}
+Take two such problems, with optimizers $y,\widetilde y$,
+the same $q$ and $t$, identical gaps for $i\ge0$ and identical
+prices at marks $i\ge1$. For every $0<\kappa\le1/2$, once $q$
+is sufficiently large depending only on $K,C_0,\kappa$,
+\[
+ \left|\log\frac{y_{i+1}}{y_i}-
+                 \log\frac{\widetilde y_{i+1}}{\widetilde y_i}\right|
+                  \le C\kappa^i\qquad(i\ge0),
+\]
+where $C$ depends only on $K,C_0$. The masses are positive.
+\end{theorem}
+In particular the quotient $y_i/\widetilde y_i$ has a finite
+positive limit. Even very different amounts of mass in the
+two pasts are allowed.
+
+\begin{theorem}\label{th:rate}
+Suppose the gaps for $i\ge0$ are all $q+2K$ and the prices
+on marks $i\ge1$ are $t$. For large $q$, whenever such an
+optimizer exists there is a common $0<\alpha=\alpha(q,K,t)<1$
+with
+\[
+      y_i/y_0=B\alpha^i\exp(O(\kappa^i)),\qquad
+               B\asymp1\qquad(i\ge0).
+\]
+The prefactor may depend on the past. Fix $\eta$ along a sequence
+$q\to\infty$, and use
+\[
+ F=\JJ_\eta/J_\eta,\quad a=\rho^K,\quad F_K(x,y)=F(x,a y),
+ \quad P_K(s)=\max_{v\ge0}(F_K(1,v)-sv),\quad \xi=F_K(1,1).
+\]
+If $(t-\sigma)/D\to z>\xi$, then uniformly in the past
+\[
+ \alpha\longrightarrow -P_K'(d),\qquad
+ \sup_{i\ge0}\left|\frac{y_i}{y_0\alpha^i}-1\right|\longrightarrow0 ,
+ \qquad z=d+P_K(d),\quad d>\xi/2.
+\]
+In particular at $z=(1+a)/2$, $K\ge1$, one has
+$d=1/2$ and $\alpha\to a$.
+\end{theorem}
+
+The distinction between $\alpha$ and its limit matters for
+tails of unbounded length. A per-step relative error tending to
+zero does not alone give the supremum estimate.
+
+\section{Loss measured in the cells}
+Split each gap across its middle edge. A cell consists of a mark,
+its leaf and both half gaps up to the cuts. Put $m_i=n+j_i$.
+We will use the following consequences of the relative arm estimate.
+
+\begin{lemma}\label{lem:cell}
+For all sufficiently large $q$ one has
+$y_{i+1}\asymp y_i$, $y_{i,*}\asymp y_i$ and
+\begin{align}
+    y_{i,k}&\asymp y_i r^{|k|},\nonumber\\
+ \sum_{v\ {\rm in\ cell}\ i}
+         \frac{(y_v/y_i-p(v)/p_0)^2}{p(v)}&\le C\eps ,
+                                                        \label{eq:mass}
+\end{align}
+where $p(v)$ refers to the one-leaf problem centered at $s_i$.
+The first bound holds throughout the cell.
+\end{lemma}
+\begin{proof}
+These are the estimates of \cite[Theorem 1.1]{A}. We give
+the details needed to apply that proof under \eqref{eq:prices}.
+Take factor vectors with squared length bounds $t_v$, and let
+$G$ denote their two within-color Grams with zero cross blocks.
+With $H=D_{\sqrt y} A D_{\sqrt y}$ the domination of both signs
+of $H$ and equality of traces give
+\[
+     D_{\sqrt y}G D_{\sqrt y}=|H|,\qquad
+           G D_y A=A D_y G
+\]
+on pairs of positive mass for the second identity. Spine masses
+are positive by the deletion and projection argument in
+\cite[Section 2]{A}. Indeed on deleting a spine vertex, projecting
+its neighbors in their separate components off another neighbor
+saves at least a fixed positive constant in squared length at
+each. This uses $2/T-T>0$ with $T=\sigma+C_0\eps$, padding to
+that bound for the common-neighbor inequality. The lost energy at $v$ is at most $2\sqrt{y_v\sum_{w\sim v}y_w}$. Thus neighbor masses sum to at most $C$ times the spine
+mass. This also rules out any zero on the spine. The Gram
+near a mark differs from the one-leaf Gram in a row at
+distance $k\le n$ by $O(r^{(n-k)/2})$ entrywise on the
+one-leaf restriction, by testing at price $T$ as in
+\cite[Section 2]{A}. Consequently the same nine-site
+commutation test there bounds the leaf mass from below.
+
+For attenuation there it suffices to use the
+constant price $t$ on bare sites and
+$(4/\pi)(1.049+1/1.049)/2<\sigma$. The proof in
+\cite[Section 3]{A} of the bound $y_{i,k}\le C y_i r^{|k|}$
+through distance $n$ uses this attenuation, the Gram bound,
+commutation at consecutive bare sites and the resolvent
+diagonal at a bare site. These last two equations use precisely
+$t$ in place of the constant price there. The outgoing
+message at the far mark is still bounded by frequency divided
+by leaf mass. The proof thus applies to our infinite strings
+as well, since resolvents of summable masses are limits of
+truncations. Cutting the cell at distances $n$ costs
+$O(y_i\eps)$ in energy by the neighbor bound. Its complement
+has nonnegative deficit, so \cite[Lemma 4.1]{A} gives
+\eqref{eq:mass} through distance $n$. This gives the matching
+lower bound up to a fixed number of last sites, handled by
+the neighbor estimate, which also allows $K$ extra sites
+and compares adjacent marks.
+\end{proof}
+
+\begin{lemma}\label{lem:loss}
+Put $u_v=\sqrt{x_v/y_v}$, writing $u_i$ at the marks. For
+every summable competitor $x\ge0$,
+\begin{equation}\label{eq:loss}
+  \eps\sum_i y_i\left((u_i-u_{i+1})^2+
+       \max_{v\ {\rm in\ cell}\ i}|u_v-u_i|^2\right)
+                                             \le C\Delta(x).
+\end{equation}
+In any cell where $u_i>0$ and $u_v\asymp u_i$ throughout, also
+\begin{equation}\label{eq:variance}
+ \sum_{v\ {\rm in\ cell}\ i} y_v u_i^2
+      \left|\log\frac{x_v/y_v}{u_i^2}\right|^2\le C\Delta(x),
+\end{equation}
+with a constant depending also on these comparison bounds.
+\end{lemma}
+\begin{proof}
+Put $B=|H|$, $J=\sgn H$. We adapt the argument of
+\cite[Sections 3--4]{U}. The equations $Az=b$ can be solved
+pointwise on arbitrary sequences. First the leaf equations
+fix all mark values. Each open gap has even order and its
+ordinary path inverse has entries $0,\pm1$ by solving the
+two-step recurrence from the two ends. Finally the mark
+equations determine the leaves. In particular $H$ is
+injective, and every coordinate vector belongs to its range.
+The pointwise inverse of $A$ has bounded entries and its
+columns meet only a bounded number of neighboring cells.
+Thus at $v$ in cell $i$,
+\[
+  \langle e_v,B^{-1} e_v\rangle\le\|H^{-1}e_v\|
+       \le C(y_v\eps y_i)^{-1/2}
+\]
+by summing inverse masses in those cells.
+On each edge $vw$, $J_{vw}\ge c>0$. Indeed eliminating the
+branches at the endpoints in $bI+\mathrm i H$, $b>0$, gives
+two diagonal entries $d_i$ between $b$ and
+$b+\sum_{j\sim i}H_{ij}^2/b$. The resolvent formula for
+the sign gives
+\[
+  J_{vw}=\frac2\pi\int_0^\infty
+                \frac{H_{vw}\,db}{d_v d_w+H_{vw}^2}.
+\]
+Use $y_v\le b\le2y_v$ and the neighbor estimates.
+
+Start with finite support for $x$. Let $V$ be the sign
+of $D_{\sqrt x}A D_{\sqrt x}$ extended by identity on its
+kernel. For $R=V D_u-D_u J$ expansion gives
+\[
+  2\Delta(x)=\|R B^{1/2}\|_{\HS}^2,\qquad
+   |R_{vw}|^2\le\|e_v^\top R B^{1/2}\|^2\langle e_w,B^{-1} e_w\rangle .
+\]
+Here $B_{vv}=y_v t_v$ by equality of traces. The two entries
+$R_{vw},R_{wv}$ have sum of squares at least
+$J_{vw}^2(u_v-u_w)^2$, by minimizing over $V_{vw}=V_{wv}$.
+Summing over edges gives
+\[
+     \sum_{vw\ {\rm edge}}\sqrt{\eps y_i y_v}\,(u_v-u_w)^2
+                                                   \le C\Delta(x),
+\]
+where either endpoint $v$ and its cell $i$ can be used.
+The sum of reciprocal coefficients in a cell and its neighbors
+is $O(1/(\eps y_i))$. Cauchy--Schwarz on paths gives
+\eqref{eq:loss}. Pass to general $x$ by continuity of $E$ and
+Fatou's lemma.
+
+For the sharper estimate write $b=u_i^2$ and
+$z_v=x_v-b y_v$. Use the residual
+\[
+       M=A D_z G-G D_z A=A D_x G-G D_x A.
+\]
+As in \cite[Lemma 4.1]{A}, take two vector families with
+row matrices $V_0,W_0$ having Grams $G$ and cross Gram $A$.
+The row norms $e_j$ of
+$D_{\sqrt x}V_0-V D_{\sqrt x}W_0$ satisfy
+$\sum e_j^2=2\Delta(x)$ and
+\[
+    |M_{vw}|\le \sqrt{\sigma+C_0\eps}
+             \sum_{j\sim v\ {\rm or}\ j\sim w} \sqrt{x_j}\,e_j
+                 \qquad (v\sim w).
+\]
+Indeed pair with rows of $V_0$, multiply by $\sqrt{x_j}$ and
+sum over neighbors. The term with $V$ cancels on subtracting
+the transpose. This works directly for summable $x$.
+
+On one arm let $z_s$ denote the differences in order outward,
+setting them to zero beyond the half gap. In particular $z_0=0$.
+Write $a_s^\circ$ for the entry at $s,s+2$ of the one-leaf
+Gram. The inverse estimate of \cite[Lemma 4.1]{A} gives
+\[
+   \sum_{s\ge0} r^{-s} z_s^2
+     \le C\sum_{s\ge1} r^{-s}
+       |a_{s-1}^\circ z_{s-1}-\sigma z_s+\sigma z_{s+1}
+                                      -a_s^\circ z_{s+2}|^2.
+\]
+Through $s=n-L$, replace the expression by $M_{s,s+1}$ up
+to sign. The coefficient errors are $O(r^{L/2})$ by the
+Gram estimate in Lemma~\ref{lem:cell} and \eqref{eq:prices}.
+The resulting error in the bound is at most $C r^L$ times
+the left side by the fixed bandwidth, absorbable for fixed
+large $L$. The weighted squares of $M$ here sum to at most
+$C b y_i\Delta(x)$ by the row estimate and the upper bound
+on $u_v$. The remaining terms in the inverse estimate cost at
+most
+\[
+ C_{L,K}\eps b y_i^2\max_{v\ {\rm in\ cell}\ i}|u_v-u_i|^2
+                                   \le C_{L,K} b y_i\Delta(x)
+\]
+by \eqref{eq:loss}. Repeat on the other arm. For the leaf use
+$M_{0,1}$ in cell coordinates. The coefficient of its difference
+is $G_{*,1}\ge2/T-T$ with $T=\sigma+C_0\eps$, and the other
+terms are controlled by the arm bounds. Dividing the resulting
+estimates by $b y_i$ and using $u_v\asymp u_i$ proves
+\eqref{eq:variance}.
+\end{proof}
+
+\section{Exchanging continuations}
+Use the setting of Theorem~\ref{th:memory}. For $i\ge1$ put
+\[
+ \delta_{i,v}=\log\frac{y_v/y_i}{\widetilde y_v/\widetilde y_i},
+ \quad E_i^2=\sum_{v\ {\rm in\ cell}\ i}
+              r^{d(v)}\delta_{i,v}^2,\quad
+ w_{i-1}=\log\frac{y_i/y_{i-1}}{\widetilde y_i/\widetilde y_{i-1}},
+ \quad H_i=E_i/\sqrt\eps+|w_{i-1}|.
+\]
+Here $d(v)$ is distance from the mark on an arm, zero at
+the mark and its leaf. By Lemma~\ref{lem:cell}, $H_i\le C$
+uniformly.
+
+At a frequency $b>0$ use the directed messages of
+\cite[Section 2]{O}, with recursion
+\[
+                  (b/x_v+\textstyle\sum M)^{-1}
+\]
+at $v$ for the incoming messages $M$ other than from
+the receiving neighbor. The change in energy upon joining
+two parts by an edge is
+$\int_0^\infty\log(1+MN)\meas$ for the two messages toward
+this edge and $d\nu=2\,db/\pi$. Rescale each optimizer to
+mass one at mark $i$. Let $L_i$ be the supremum over $b$ of the
+absolute log ratio of messages from its cell to the right
+across the middle edge, $R_i$ the corresponding supremum
+toward the left. Use $L_i$ for $i\ge0$ and $R_i$ for $i\ge1$.
+
+\begin{lemma}\label{lem:prop}
+These suprema are bounded and, for $i\ge1$,
+\[
+  L_i\le C H_i+\tau_n L_{i-1},\qquad
+  R_i\le C H_i+\tau_n(H_{i+1}+R_{i+1}),\qquad \tau_n\to0 .
+\]
+\end{lemma}
+\begin{proof}
+A message is log-Lipschitz with constant one in frequency,
+meaning its log is $1$-Lipschitz in $\log b$, by the recursion
+and truncation. A common rescaling divides the frequency by
+that factor. Thus the incoming log differences from the two
+sides are bounded by $L_{i-1}+|w_{i-1}|$ and
+$R_{i+1}+|w_i|$ respectively when normalized at $i$.
+
+Each log message has partial derivatives in the log inputs
+of absolute value at most one. As in \cite[Section 2]{O},
+the message sent from the mark onto an arm is comparable
+to $(b+1/b)^{-1}$ because of the leaf. At every odd distance
+$s$ outward the outgoing message $M_s$ is at least
+$c y_{i,s}/b$ in units $y_i=1$, with the sign of $s$
+adjusted on the left. Indeed sum the two-step estimate
+$M_s^{-1}\le b/y_{i,s}+M_{s-2}^{-1}$ starting at $s=1$.
+Thus at those steps dependence on the preceding log message
+contracts by a fixed factor $1-c$. This holds also when
+interpolating the initial and arm data logarithmically.
+The bounded log differences at all arm sites and the mark
+therefore give bounded suprema by geometric summation.
+The incoming error through the mark picks up an exponentially
+small coefficient. The sum of absolute local log differences
+is at most $CE_i/\sqrt\eps$ by Cauchy--Schwarz, proving
+the assertions.
+\end{proof}
+
+\begin{lemma}\label{lem:exchange}
+For any sufficiently large fixed integer $N$ and $n\ge2N+4$
+sufficiently large, one has for $i\ge1$
+\[
+     H_{i+1}\le b_N(H_i+L_{i-1}+H_{i+1}+R_{i+1}),
+                       \qquad b_N\longrightarrow0 .
+\]
+\end{lemma}
+\begin{proof}
+Normalize at mark $i$ as above. On its left arm choose a cut
+between distances $h$ and $h+1$, $N\le h\le2N$. Exchange
+the entire right portions of the two optimizers, including
+the mark. These portions have identical prices and geometry.
+Both resulting deficits are nonnegative. Each is at least
+$c\eps H_{i+1}^2$ by \eqref{eq:loss} on the next gap and
+\eqref{eq:variance} in the next cell. Indeed the ratios in
+that cell are bounded above and below by Lemma~\ref{lem:cell}
+and at $i$ the masses agree.
+
+The sum of deficits is a mixed difference of joining energies.
+If $M_1,M_2$ are the two messages toward the cut from the
+left and $N_1,N_2$ those from the right, this sum equals
+\[
+      \int_0^\infty
+        \log\frac{(1+M_1N_1)(1+M_2N_2)}
+                      {(1+M_1N_2)(1+M_2N_1)}\meas .
+\]
+Use the log masses in the cell and the two log messages
+entering it as inputs, the latter treated pointwise in
+frequency. Give each extra input depth $m+1$ on its arm
+of length $m$. Interpolate linearly in these log inputs,
+one parameter for each side of the cut. Let $D_v$ bound
+the absolute log differences, using $|\delta_{i,v}|$ inside
+and the incoming bounds in Lemma~\ref{lem:prop} outside.
+Then
+\begin{equation}\label{eq:input}
+  \sum_v r^{d(v)}D_v^2
+          \le C\eps(H_i+L_{i-1}+H_{i+1}+R_{i+1})^2.
+\end{equation}
+
+We give integrated bounds on the mixed second partials
+of $\log(1+MN)$ for inputs across the cut. These bounds
+apply throughout the interpolation.
+\begin{enumerate}
+\item For two inputs on the left arm of depths $s\le h<d$,
+the bound is $C r^d$. In fact the two first log message
+derivatives are at most one, and the coefficient of their
+product is $MN/(1+MN)^2\le1$. There is also a bound
+$C(r^d/b)^2$ for the product including this coefficient.
+If $d=h+1$ use $MN$ and the endpoint mass bounds.
+Otherwise use the step from depth $d$ into depth $d-1$.
+The derivative with respect to the preceding log message
+has modulus the product of that message and the outgoing
+one, at most $C(r^d/b)^2$. This works also for the outer
+input as its message is at most $C\eps/b$.
+Integration gives the claim.
+\item For an input from the left at depth $d>h$ and one
+on the opposite arm at depth $s$, or the leaf at $s=0$,
+the bound is $C r^{3\max(s,d)/2}$. To see this, regroup
+the joining term at the mark. Up to terms with zero
+mixed partial for the pair it is
+\[
+               \log(b+P+Q+k/b)
+\]
+where $P,Q$ are incoming arm messages at the mark and $k$
+is the leaf mass. This follows by eliminating the arms
+first in the matching sum. Equivalently one can use the
+finite recursion with the two given outer messages, which
+can each be represented at frequency $b$ by a single extra
+site. Removing the joining edge leaves no term involving
+both inputs.
+
+The incoming messages $P,Q$ are uniformly bounded. For
+$b\ge\eps$ take an odd depth $j$ on the arm with
+$r^j\asymp\min(b,1)$, so its inward message $P_j$ is
+bounded. For $b\le1$ continue by
+$P_{j-2}\le b/y_{i,j-1}+P_j$ and geometric summation, using
+the interpolated masses in normalized units. For $b>1$
+use the first site directly. For $b<\eps$ one may take
+the exterior input at whichever endpoint gives the larger
+final message, by monotonicity with a fixed parity. This
+gives a full gap with $2m$ interior sites. Its far mark sends
+a message at most $Cb$ by its leaf, and the same two-step
+bound to the first site gives $C b/\eps$ by Lemma~\ref{lem:cell}
+on both halves. Thus the mixed coefficient
+$PQ/(b+P+Q+k/b)^2$, also with $Q$ replaced by $k/b$ for
+the leaf, is $O(\min(1,b))$. From the deeper input of
+depth $l=\max(s,d)$ we have as above a factor at most
+$C\min(1,(r^l/b)^2)$. Integration gives
+$C(1+l)r^{2l}\le C' r^{3l/2}$.
+\end{enumerate}
+The mark itself has zero discrepancy. Integrate the mixed
+derivative in the two interpolation parameters and average
+in $h$. On writing $v_d=r^{d/2}D_d$ separately on each arm,
+the first kernel after averaging is bounded by
+$C(d-s)r^{(d-s)/2}/N$, since at most $d-s$ cuts separate
+the inputs. Its row and column sums are $O(1/N)$.
+The second weighted kernel is bounded by $C r^{\max(s,d)/2}$
+with $\max(s,d)>N$, so its sum tends to zero. Thus the
+average deficit is at most $o_N(1)$ times the left side
+of \eqref{eq:input}, uniformly in $n$. The lower bound
+proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:memory}]
+Use weights $W_0=1$,
+$W_i=\kappa^{-\min(i-1,M)}$ for $i\ge1$, initially with
+finite $M$. Let $H,L,R$ be the corresponding weighted
+suprema of $H_i,L_i,R_i$. By Lemma~\ref{lem:prop}, for
+$\tau_n\le\kappa/2$ we have $L+R\le C(1+H)$. The constant
+is independent of $\kappa,M$. Lemma~\ref{lem:exchange}
+then gives
+\[
+      H\le C+C' b_N\kappa^{-2}(1+H),
+\]
+including the initial bound for $H_1$. Choose $N$ large
+depending on $\kappa$ and then $n$ large. Absorb and let
+$M\to\infty$.
+\end{proof}
+
+\section{Identification of the rate}
+\begin{proof}[Proof of Theorem~\ref{th:rate}]
+Compare the problem with its shift by one mark to the right,
+so the new masses are $y_{i+1}$. The log ratios of successive
+masses converge with error $O(\kappa^i)$ by summing the
+bounds of Theorem~\ref{th:memory}. Their limit is the same
+for all such pasts by the same theorem. Exponentiating and
+summing once more gives the first formula, with
+$\alpha$ the exponential of that limit. Summability forces
+$\alpha<1$.
+
+To identify the limiting first ratio, normalize $y_0=p_0$
+and write $x_i=y_i/p_0$. Cut at the first middle edge on
+the right. This costs $O(D)$ by Lemma~\ref{lem:cell} and
+the joining formula. The left part has nonnegative deficit
+and the right part has deficit at least its mass times
+$t-T_{q+2K}$. This difference is bounded below by $cD$
+since $(T_{q+2K}-\sigma)/D\to \xi$ by \cite{O}. Thus
+$\sum_{i\ge1} x_i\le C$. Along any subsequence we can take
+a further subsequence giving a positive summable limiting
+profile $X_i$ for $i\ge0$, with $X_0=1$.
+
+This profile maximizes
+\begin{equation}\label{eq:tail-score}
+      \sum_{i\ge0} F_K(X_i,X_{i+1})-z\sum_{i\ge1} X_i
+\end{equation}
+over such profiles. Indeed for a finite change with both
+end marks kept fixed, the score comparison of
+\cite[Section 2]{T} gives a gain in $E-\sum t_v y_v$
+at least $D$ times the change of score up to $o(D)$.
+Its proof uses the cell estimates and the message bounds
+of \cite{O} only on that fixed string and the adjacent
+cuts. Lemma~\ref{lem:cell} supplies those bounds here,
+and the only possible changed price relative to $t$ in
+the string is at mark zero, whose mass is kept. For
+infinite exteriors use the same joining formula by
+truncation. A strict gain contradicts optimality. This
+proves the comparison for every finite change. The functional
+is continuous in $\ell^1$ by $0\le F_K(x,y)\le C(x+y)$,
+so truncating changes and approximating zeros gives the claim.
+
+By \cite[Section 2]{B} and strict curvature \cite{C},
+$P_K(\xi/2)=\xi/2$ and the positive maximizing ratio
+$-P_K'(d)$ is less than one for $d>\xi/2$. Hence
+$d+P_K(d)=z$ has a unique solution in this range.
+In \eqref{eq:tail-score} use
+\[
+          F_K(x,y)\le P_K(d)x+d y .
+\]
+The bound $P_K(d)$ is attained precisely by the geometric
+profile of ratio $-P_K'(d)$. Thus $y_1/y_0$ converges
+uniformly over the pasts to that ratio.
+The same holds starting at every $i\ge0$ by shifting.
+It follows also for $\alpha$. The log errors relative
+to $\alpha$ tend to zero uniformly and are dominated by
+$C 2^{-i}$, so their absolute sum tends to zero. Finally
+$F_K(x,y)=F(a x,y)$ by \cite{O}, giving $P_K(1/2)=a/2$
+with maximizing ratio $a$.
+\end{proof}
+
+\section{One short gap}
+For $K\ge1$ let the letter $0$ occur just once, between
+marks $0,1$, with all other letters $K$. Let $U$ be this
+norm and put $h=(1+a)/2$. A bonus $\gamma$ at mark $0$
+means maximizing $E(x)+\gamma x_0$ on probabilities.
+Denote this value by $U(\gamma)$.
+
+\begin{cor}\label{cor:one}
+As $q\to\infty$ for fixed $K$,
+\[
+   U=\sigma+D(h+o(1)),\qquad
+   U(\gamma)=U+\gamma\left(p_0(1-a)/2+o(1)\right)
+                                     \quad(\gamma=o(D)).
+\]
+For all sufficiently large $q$ along any such sequence
+the maximizing probability exists and is unique. With
+$\alpha=\alpha(q,K,U(\gamma))$, uniformly in $i\ge0$,
+\[
+   y_{-i}/p_0,\ y_{1+i}/p_0
+             =\big((1-a)/2+o(1)\big)\alpha^i,\qquad
+                      \alpha\to a .
+\]
+In particular every $t=U+o(D)$ determines such a bonus.
+\end{cor}
+\begin{proof}
+In the limiting problem of \cite{O}, on every outward
+default gap use $F_K(x,y)\le(a x+y)/2$ and on the central
+gap $F(x,y)\le(x+y)/2$. The bound $h$ is attained by equal
+central amplitudes and geometric tails of ratio $a$.
+Further $\xi<h$ by strict curvature, so $U(\gamma)$ is
+strictly above $T_{q+2K}$ for small $|\gamma|/D$.
+Maximizing probabilities are tight in the limit along a
+maximizing sequence for each such $q,\gamma$. Indeed cut
+each default tail in a window of length $l$ at cost $O(1/l)$,
+by averaging the square root bound on cut costs. The two
+detached tails are bounded by $T_{q+2K}$ times their mass
+and the middle by $U(\gamma)$ times its mass. Let $l$
+increase. This gives attainment by continuity. Apply
+Lemma~\ref{lem:cell} with $t=U(\gamma)$ and price
+$t-\gamma$ at mark zero, and then \eqref{eq:loss} for
+uniqueness.
+
+Theorem~\ref{th:rate} gives both tails relative to their
+initial masses. By \eqref{eq:mass} every cell has mass
+$(1+o(1))y_i/p_0$ uniformly. The two central amplitudes
+are comparable, hence bounded away from zero.
+Their ratio tends to one. For example, pass to a limit
+and use the same finite-change argument as in
+\eqref{eq:tail-score}, now on both sides with no mass
+fixed in the limit. The bonus is $o(D)$. The limiting
+profile must achieve score zero after subtracting $h$
+times total mass, since one can compare to zero by
+exhaustion. Equality on the central gap forces equal
+amplitudes. Summing the tails now gives the probability
+formula. Testing the optimizers at zero and at $\gamma$
+in the other problem gives the expansion of $U(\gamma)$.
+Continuity, monotonicity and the positive mass at mark zero
+give the last claim, taking bonuses of both signs with
+magnitude a sufficiently large multiple of $|t-U|$.
+\end{proof}
+\begin{thebibliography}{T}
+\bibitem{A} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/arms.pdf}{Relative estimates at every leaf of a sparsely marked double ray}.
+\bibitem{O} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/odd.pdf}{A nearest-neighbor formula for Schur norms at sparse odd spacings}.
+\bibitem{U} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/uniform-loss.pdf}{Uniform bounds on the loss from a periodic Schur norm as both the run and the spacing grow}.
+\bibitem{T} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/three.pdf}{Three gaps suffice for an interval of Schur idempotent norms}.
+\bibitem{B} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/binary.pdf}{Intervals of Schur idempotent norms with just two spacings}.
+\bibitem{C} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/analytic.pdf}{Analyticity and strict curvature of the Schur interaction at all positive mass ratios}.
+\end{thebibliography}
+\end{document}
