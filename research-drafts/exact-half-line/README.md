@@ -2,7 +2,7 @@
 
 **Research draft — not a new version of Paper I.** The manuscript and its companion files are taken byte-for-byte from the Math research program's source snapshot `875255dc2e08c39fcf55c6a598bc08be4efe71f1`. This is a written proof with computational interval certificates, not an independently refereed paper or a full Lean formalization. It preserves the original research note and its wording.
 
-[Main paper (PDF)](spectrum.pdf) · [LaTeX source](spectrum.tex) · [Source-object manifest](SOURCE-BLOBS.tsv) · [Local citation crosswalk](CITATIONS.md) · [Verification record](VERIFICATION.md) · [Join checker](spectrum.py) · [Interval replay](spectrum.sh)
+[Main paper (PDF)](spectrum.pdf) · [LaTeX source](spectrum.tex) · [Source-object manifest](SOURCE-BLOBS.tsv) · [SHA-256 checksums](SHA256SUMS) · [Local citation crosswalk](CITATIONS.md) · [Verification record](VERIFICATION.md) · [Join checker](spectrum.py) · [Interval replay](spectrum.sh)
 
 For the set $\mathcal N_g$ of finite norms of zero–one Schur multipliers, allowing infinite masks whose incidence graph has girth at least a fixed positive integer $g$, the draft proves that
 ``

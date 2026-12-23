@@ -14,4 +14,6 @@ scales-a.dat.xz 33 51 185
 Connected ranges 1.2747051236733342 1.2749376424161627
 ```
 
-These reproduce endpoint joins, exact parsed binary64 adjacency and the fine-grid constant bounds. A separate compiled `spectrum.sh` replay has been started under g++ 14.2.0; no completion claim is made here. This is computational evidence under the proof's assumptions, not independent verification of the analytic ingredients, previously archived large periodic bands, or the whole theorem in Lean.
+These reproduce endpoint joins, exact parsed binary64 adjacency and the fine-grid constant bounds. The compiled `spectrum.sh` replay under g++ 14.2.0 passed the two-spacing integer recursion (`intervals 280 longest 45 worst 8996568/10000000`). The larger continuous interior tests are still pending; no completion claim is made here. This is computational evidence under the proof's assumptions, not independent verification of the analytic ingredients, previously archived large periodic bands, or the whole theorem in Lean.
+
+At the second public snapshot `7f7ad66e9ef0e7f1dc568e75bfcc071b8180fb6b`, a fresh checkout matched all 220 source-manifest byte lengths and Git SHA-1 blobs; SHA-256 of each source object is recorded in `SHA256SUMS`. The local citation crosswalk resolves all 103 distinct Schur PDF targets detected recursively from the 104 TeX source files. `pdfinfo` reads the original four-page synthesis PDF successfully. To check these exact source files, run `sha256sum -c SHA256SUMS` from this folder.
