@@ -34,7 +34,7 @@ python3 fine_grid.py
 bash spectrum.sh
 ```
 
-The archived combined input describes 258 finite range records, comprising 36,672 closed pieces. The earlier periodic band certificates involve additional large historical compressed archives (`runs{5,7,9,11}-*.json.xz`, `interval9.json.xz` and `asymmetric.json.xz`); those are not part of the freshly mirrored join package. Their mathematical proof texts remain in the collection. This package does not assert a fresh replay of those historical certificates. The existing [Lean declaration map](../../README.md#main-formal-statements) applies to Paper I, including the lower obstruction and previous half-line results; it does not verify the optimal-endpoint theorem or Theorems 1.2–1.3 in this draft.
+The archived combined input describes 258 finite range records, comprising 36,672 closed pieces. The earlier periodic band certificates involve additional large historical compressed archives (`runs{5,7,9,11}-*.json.xz`, `interval7.json.xz` and `interval9.json.xz`); those are not part of the freshly mirrored join package. Their mathematical proof texts remain in the collection. The smaller asymmetric-reflection archive and relevant supporting scripts are included; no fresh replay of that archive is claimed. This package does not assert a fresh replay of those historical certificates. The existing [Lean declaration map](../../README.md#main-formal-statements) applies to Paper I, including the lower obstruction and previous half-line results; it does not verify the optimal-endpoint theorem or Theorems 1.2–1.3 in this draft.
 
 ## Attribution
 

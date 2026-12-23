@@ -6,6 +6,7 @@ antipode.tex	0dc85d484aa4b58cf5fce86e07c76b111ad085de	16576	research/schur-idemp
 arm-table.tex	5a70657a28db5e153a246b75d0ac6b64ed366604	12182	research/schur-idempotent-norms/arm-table.tex
 arms.tex	2f2f0704c766993df1afd9adc9abf73b7fd36120	22161	research/schur-idempotent-norms/arms.tex
 asymmetric.json	4b5e0f02b842d6bfe396930cab19dab99cb00430	2992	research/schur-idempotent-norms/asymmetric.json
+asymmetric.json.xz	770671265a3be038e7110b5ece97afd4c0bcbbbc	1724884	research/schur-idempotent-norms/asymmetric.json.xz
 asymmetric.pdf	f150d6fbbcdfa5f2dfd9a9a8b3e2e208bf3177b6	180379	research/schur-idempotent-norms/asymmetric.pdf
 asymmetric.py	efbe93b7d7de7f60d48320b8a635db25ba458238	1421	research/schur-idempotent-norms/asymmetric.py
 asymmetric.tex	375b8283fc2ed7c8b8be5ae2658733ab4a172843	11418	research/schur-idempotent-norms/asymmetric.tex
@@ -41,6 +42,9 @@ doublet.cpp	314e7277415c3703505fa4eab1e0a6d05a2acf2e	3530	research/schur-idempot
 doublet.pdf	c5609093082ed094d26f886507b8245aa45d0daf	219403	research/schur-idempotent-norms/doublet.pdf
 doublet.tex	125f7941f6a7756d3802364f68ca9322b74fb2e3	16986	research/schur-idempotent-norms/doublet.tex
 end-law.tex	0b3f215084a59c9dc569ff36214e95dc2fa5888c	12706	research/schur-idempotent-norms/end-law.tex
+end_bounds.json	5d8126814f548668134b700cecc300508a4c9bf0	95712	research/schur-idempotent-norms/end_bounds.json
+ends.json	14cc5fe30d6b7571ce49370f2cef8736a6674e6b	5353	research/schur-idempotent-norms/ends.json
+ends.py	523804ffaa368c04d55d3af476e59f936e9bb719	4759	research/schur-idempotent-norms/ends.py
 ends.tex	cfa647594cd1bff508c8c12e91ad1c9962a78947	17641	research/schur-idempotent-norms/ends.tex
 escape.pdf	e0e2d449e73b55fb3adcc3926b42500f8367fbb5	190648	research/schur-idempotent-norms/escape.pdf
 escape.tex	0d157142575032ee31590fee267f5bd4111dc4c5	6800	research/schur-idempotent-norms/escape.tex
@@ -50,6 +54,8 @@ extension7.json.xz	68151699da096e3dcb00929bcfe0d3d505832797	142472	research/schu
 extension7.pdf	2b3aec44d12c21d0293088c7b183460a4ac387f0	206216	research/schur-idempotent-norms/extension7.pdf
 extension7.py	5e9f75be27683d8c71a9ec86a7375811d89a49ff	2489	research/schur-idempotent-norms/extension7.py
 extension7.tex	1bef4ae595e4ce9d20cb81b38c9a9357faa6e8b0	10711	research/schur-idempotent-norms/extension7.tex
+extension9.json	046d5c668567d074f1b44f8fc15d94f52ff8f21a	2794	research/schur-idempotent-norms/extension9.json
+extension9.json.xz	2ee8216a2df06de3f7d87540cfb90c58aa855fb1	182576	research/schur-idempotent-norms/extension9.json.xz
 fifteen.pdf	cbbae3e85bba4cf10c607676fd633f7053b69dde	197712	research/schur-idempotent-norms/fifteen.pdf
 fifteen.tex	691baad80b64fcba36940709006e9fa83ee17d6e	10531	research/schur-idempotent-norms/fifteen.tex
 fine.dat.xz	e8296692ad39168d92c82a55e656b6998c509f6b	1492	research/schur-idempotent-norms/fine.dat.xz
@@ -58,6 +64,7 @@ fine.pdf	e2da4b0df8ee78abe4b080e1306026bf34022a07	182630	research/schur-idempote
 fine.tex	a7c6b62192baaf2b36be33bf80f4f21554e09885	7897	research/schur-idempotent-norms/fine.tex
 fine_grid.py	6eec509a4730dd2006171428352d8df7eb384fab	2507	research/schur-idempotent-norms/fine_grid.py
 flow.tex	a726fdab1d74b447018d6e636c42a7a149c75ce2	11756	research/schur-idempotent-norms/flow.tex
+geometric.py	7ec6fdd6dff3dab7795f02f8e6193e3011c07a91	1159	research/schur-idempotent-norms/geometric.py
 geometric.tex	1d75ca23bc7a9ad16dd244c1df52c1df3521dcf6	8111	research/schur-idempotent-norms/geometric.tex
 girth.pdf	39e8edbc48b4c96fbccf336a0e786bf5e78df86d	194442	research/schur-idempotent-norms/girth.pdf
 girth.tex	b58d3c638ed1c9d57fe2f0c7cb89a9a7c646d649	8802	research/schur-idempotent-norms/girth.tex
@@ -76,6 +83,7 @@ interval3.json.xz	e08bbf97f4d2cce0f217c82d20dbb5fffb479b6b	1229040	research/schu
 interval3.pdf	7d1f6e9247747b890e8998a7b6ea3f2d3863550d	217535	research/schur-idempotent-norms/interval3.pdf
 interval3.py	bd0bc2d9f9b29a58512f657484fda0654b0a393f	4108	research/schur-idempotent-norms/interval3.py
 interval3.tex	59adf4740b7de66a4a9c4713c07949503cc7e538	17553	research/schur-idempotent-norms/interval3.tex
+interval7.py	617502d6aa0e5ef05b9d5ae71429c3017418deb7	9517	research/schur-idempotent-norms/interval7.py
 interval7.tex	a1454243f181402b7a03de3e1efca6a5bbfdc2f2	11395	research/schur-idempotent-norms/interval7.tex
 interval9.json	beb259db267255df99ae436ca1a71709fd56c57f	5156	research/schur-idempotent-norms/interval9.json
 interval9.pdf	cb708fa28e4bab70b1edcf5191e4bc966e1cdd40	195710	research/schur-idempotent-norms/interval9.pdf
