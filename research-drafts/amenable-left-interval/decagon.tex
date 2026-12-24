@@ -1,0 +1,389 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.82in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\qb}{\overline{\mathbb Q}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\K}{\mathcal K}
+\newcommand{\dd}{\,d}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Sym}{\mathfrak S}
+\newcommand{\W}{\mathcal W}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GSp}{\operatorname{GSp}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\ei}{\epsilon}
+\newcommand{\Ff}{\mathbb F_2}
+
+
+\newcommand{\fin}{\mathcal F}
+\newcommand{\am}{\mathcal A}
+\newcommand{\bs}{\mathcal B}
+\newcommand{\yy}{\mathcal Y}
+\newcommand{\cost}{\mathsf s}
+\newcommand{\cut}{1.33753}
+\title[The third accumulation point]{The third accumulation point of indicator norms\\
+on finite groups}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+The first three accumulation points of indicator Fourier
+norms over finite groups are $4/\pi$, the incidence norm of
+the honeycomb, and that of the double cover in which every
+hexagon changes sheets. The third is the first for which
+solvable groups require derived length three. We obtain
+the same three for Schur norms on discrete amenable groups
+and Fourier--Stieltjes norms on arbitrary discrete groups.
+The new rigidity step recognizes the entire second lattice
+family from a length-ten relation in the action on ordered
+edges. A finite search with rational exclusion bounds
+supplies the other cases, without a bound on the group order.
+\end{abstract}
+\maketitle
+
+\section{The three limits}
+On discrete groups take the indicator of any subset.
+Write $\fin$ for its possible Fourier norms on finite
+groups, equivalently the Schur norms of the translation
+matrices $(\mathbf1_E(x^{-1}y))_{x,y\in G}$ there.
+Write $\am$ for the latter finite norms on amenable groups
+and $\bs$ for the Fourier--Stieltjes norms on arbitrary
+groups when $\mathbf1_E\in B(G)$. Write $H,Y,P$ for the
+vertex versus edge incidence Schur norms of the honeycomb,
+its connected double cover with monodromy one modulo two
+around each hexagon, and the infinite cubic tree.
+Here $P=1.337120394314411\ldots$.
+
+\begin{theorem}\label{t:main}
+For each of $\fin,\overline{\fin},\am,\bs$, the derived
+set through $\cut$ consists of precisely
+\[
+ \frac4\pi,\qquad H=1.33553954871444190961\ldots,\qquad
+                 Y=1.33751233419339458354\ldots .
+\]
+The first is approached from both sides and the others
+only from below. On this same interval,
+\[
+       \overline{\fin}=\fin\sqcup\{4/\pi,H,Y\},\qquad
+       \am=\bs=\overline{\fin}\sqcup\{P\}.
+\]
+The three limits already occur as limits from finite
+solvable groups of derived length at most three using
+two cosets. The first two occur this way at length at
+most two, and $Y$ lies outside the whole metabelian
+spectrum and its closure.
+\end{theorem}
+
+In particular both laws of small gaps in \cite[Theorem 5.1]{M}
+apply to the \emph{whole} lists near these two limits. There
+are no intervening values from other graphs sufficiently
+close to either limit.
+
+\begin{theorem}\label{t:list}
+Extend the list of \cite[Theorem 2.1]{U} from $1.33742$
+through $\cut$ by the following entries:
+\begin{enumerate}
+\item $Y$ and the norms $Y_I$ of \cite{M} for nonzero
+Eisenstein ideals of index at least $36$, up to conjugation.
+\item The eight finite graphs of Table~\ref{t:extra} at
+their incidence norms.
+\end{enumerate}
+There are no repetitions. The same inverse statement holds.
+For a nonzero indicator, the norm determines the matrix
+of a connected component with repetitions of rows and
+columns removed, up to isomorphism and transposition,
+except for the two possibilities at $4/3$. Two disjoint
+right cosets of one subgroup still suffice for all the
+new entries.
+\end{theorem}
+
+\section{What the decagon determines}\label{s:decagon}
+We use connected simple cubic graphs with a faithful
+group transitive on arcs. Recall the notation of \cite[\S2]{F}.
+A vertex rotation $a$ has order three and $t$ reverses
+the initial arc. In table $1a$ the vertex group is
+$\langle a\rangle$ and $t^2=1$. In table $2a$ add an
+involution $l$ fixing the arc and satisfying
+$lal=a^{-1},\ ltl=t$, again with $t^2=1$.
+For a bit string $b$ write
+\[
+   w(b)=\prod_{i=0}^{|b|-1}ta^{(-1)^{b_i}},\qquad
+   b^+=0000100001,\quad b^-=b^+\oplus0101010101
+\]
+where $\oplus$ adds bits modulo two.
+
+\begin{lemma}\label{l:test}
+In either table, if the girth is at least ten and one of
+$w(b^+),w(b^-)$ is the identity, the graph is $\yy_I$ of
+\cite{M} for some ideal $I$, possibly zero.
+\end{lemma}
+
+\begin{proof}
+\emph{The planar action.}
+Take $F=C_3*C_2$ on $a,t$. Its graph on cosets of
+$\langle a\rangle$ with edges the translates of
+$\{\langle a\rangle,t\langle a\rangle\}$ is the cubic tree,
+by reduced words. Its arcs are indexed by $F$. On the
+ordinary honeycomb use the rotation about the base vertex
+and, for $t$, the half-turn about the arc midpoint in case
+$+$ or reflection in the perpendicular bisector in case
+$-$. These actions are arc-transitive by connectivity and
+the vertex rotations. In both cases their linear parts
+have order six as a group, respectively $C_6$ or $D_3$.
+The initial arc has trivial stabilizer. The only other
+possible isometry fixing it would be reflection in its
+line, absent even among the linear parts. The group
+contains the full lattice of translations $R=\Z[\rho]$,
+$\rho=e^{\pi\ii/3}$. Indeed this lattice has six orbits
+on arcs, and the translation subgroup of the action also
+has six by arc regularity and the linear parts.
+The kernel of the map from $F$ is thus the deck group of
+the cubic tree over this graph, identified with the
+fundamental group of the honeycomb as a graph.
+
+\emph{Filling pairs of faces.}
+The word in the respective case traces the boundary of
+two adjacent hexagons and restores the starting arc.
+For a half-turn the turns agree at eight convex corners
+and reverse at two reflex corners five steps apart.
+With reflection the orientation alternates at every
+step, giving the other string up to reversing all
+turn signs. By transitivity on edges the conjugates in
+$F$ fill all such decagons. More explicitly, each
+conjugate goes along a path to a translated decagon
+and returns, and conjugation by the kernel supplies all
+changes of path. Thus the quotient of the kernel by
+the normal closure of the indicated word in $F$ is
+the fundamental group after attaching these disks.
+
+This group is $C_2$. At any vertex the three incident
+oriented facial loops, all based there and oriented
+counterclockwise, are pairwise inverse by cancellation
+of the common edge in a decagon. Hence all three are the
+same involution or identity. Along an edge the element
+at the second vertex transports to the first by using a
+common face. All conjugated face loops therefore give
+the same element at the root. They generate since
+attaching the separate faces gives the plane.
+Nontriviality follows from the double cover $\yy_0$,
+in which precisely these decagons among the two types
+of boundaries close, whereas each individual hexagon changes
+sheets.
+
+It follows that $F$ modulo the indicated relation acts
+as the full group of lifts of the chosen planar action to
+$\yy_0$. In detail, lift $a$ fixing the chosen vertex and
+$t$ reversing its arc. Their prescribed powers hold by
+uniqueness of a lift. The word is trivial since the
+decagon closes, and a hexagon gives the other deck
+transformation. This exhausts the lifts with precisely
+the kernel just computed. In case $2a$ include reflection
+in the line of the arc, lifted to fix it. It conjugates
+$a$ to $a^{-1}$ and commutes with $t$ by uniqueness.
+It preserves the decagon relations by reflection and
+lies outside the first group by its linear part. Thus
+adding $l$ with the stated relations gives exactly this
+larger lift group.
+
+\emph{Quotients of the lift.}
+The lift group just obtained maps onto the given graph
+group, injectively on the vertex stabilizer. The induced
+map of graphs on vertex cosets is a covering since the
+three neighbors remain distinct, and its fibers are
+orbits of the kernel $N$. Every nonidentity element of
+$N$ moves each vertex by at least ten steps. Indeed $N$
+acts freely and a shortest path between distinct points
+of a fiber projects to a nonbacktracking closed walk.
+
+If an element of $N$ has nonidentity linear part $L$,
+choose a unit $u\in R$ with $Lu\ne u$. Commuting it with
+a lift of translation by $u$ gives an element of $N$ above
+translation by $Lu-u$. This is reachable in four steps
+on the honeycomb using two unit translations, each of
+length two. Either lift of the endpoint is reachable
+within six steps by replacing one two-step path by
+the other four edges of its hexagon. This is impossible.
+Hence $N$ consists of lifts of translations, namely
+elements of $M$ of \cite[\S1]{M}. It misses the involution
+$c$ since a hexagon changes sheets. Its commutators with
+$M$ lie in $N\cap\langle c\rangle$, so $N$ is central
+in $M$, projecting injectively into $2R$.
+
+Invariance under $a$ makes the projection an ideal $2I$
+since $\rho^2=\rho-1$. Its splitting differs from the
+equivariant section $\sigma$ in \cite[\S2]{M} by a
+rotation-invariant homomorphism $2I\to C_2$.
+This is zero by $1+\rho^2+\rho^4=0$. Hence
+$N=\sigma(2I)$ as required.
+\end{proof}
+
+\section{What is left after two geometric tests}\label{s:other}
+Recall $\cost(X)=\tau\sqrt{2+2A/3}$ for the vertex
+trace $\tau$ and adjacency $A$.
+
+\begin{theorem}\label{t:cubic}
+Among connected simple cubic arc-transitive graphs with
+$\cost(X)\le\cut$, all are bipartite and the cost
+determines the graph. The list consists of the two ideal
+families (ordinary and double) and 46 other finite
+graphs of orders at most 720.
+\end{theorem}
+
+\begin{proof}
+Run \href{decagon.py}{\texttt{python3 decagon.py}} with
+\texttt{magnetic.py} and the files and requirements of
+\cite[\S3]{F} alongside, including assertions, python-flint
+0.9, NumPy and g++ with C++17. We use exactly the seven
+tables, frame extension and spectral verification of
+\cite[\S\S2--4]{F}, with the higher cutoff $\cut$ and
+one additional test. At stage ten in tables $1a,2a$
+the adjacency moments through nine must agree with
+\[
+                (1,0,3,0,15,0,87,0,543,0)
+\]
+to apply this test. This is equivalent to girth at least
+ten by the first departure from tree walk counts.
+Develop $w(b^\pm)$ along the known edges starting at the
+identity and stop the branch on return to the identity
+\emph{including the frame}, by Lemma~\ref{l:test}.
+An unknown edge disables that test. In the notation of
+\cite[\S3]{F}, in frame $g_u a^i z$ with $z\in K$, read
+the edge $(q,y)$ at slot $3u+i$. Right multiplication by
+$ta^{\pm1}$ gives frame
+$g_{\lfloor q/3\rfloor} a^{q\bmod3}y^{-1} f(z)a^{\pm1}$.
+This is \texttt{turns} in the script.
+
+Here are the counts, with the decagon column counting
+branches removed by this additional test. The hexagon
+test is unchanged. Every remaining branch ends at a
+closed graph, an impossible extension, or a strict rational
+spectral exclusion.
+\[
+\begin{array}{c|r|r|r|r}
+\text{table}&\text{states}&\text{last stage}&\text{decagon}
+             &\text{retained}\\\hline
+1a &14031&32&4&72\\
+2a &15460&32&8&65\\
+2b &722&24&0&13\\
+3a &860&24&0&15\\
+4a &189&18&0&6\\
+4b &57&16&0&2\\
+5a &72&16&0&2
+\end{array}
+\]
+The 175 marked graphs give 53 distinct even characteristic
+polynomials with disjoint cost intervals. Within each
+polynomial the canonical adjacency lists agree. The first
+45 costs lie below $1.33742$. The other eight have the
+parameters in Table~\ref{t:extra}.
+
+\begin{table}[ht]
+\caption{The eight additional graphs, in increasing order.
+Here $n$ is the vertex count and $r_i$ counts closed
+nonbacktracking walks starting with one specified arc.
+Costs are truncated. The last column counts the distinct
+finite double-cover costs strictly below.}\label{t:extra}
+\[
+\begin{array}{r|rrrrr|l|r}
+ &n&g&r_g&r_{g+2}&r_{g+4}&\cost&\#\\\hline
+46&432&8&2&2&4&1.3374248482814886&15\\
+47&432&10&10&10&34&1.3374794894500639&27\\
+48&720&8&2&4&6&1.3374830652833904&30\\
+49&288&12&12&68&256&1.3374840075021978&30\\
+50&512&8&2&2&4&1.3374899921615219&35\\
+51&576&8&2&2&6&1.3375104496144823&160\\
+52&512&10&10&10&34&1.3375160836888460&\infty\\
+53&312&12&10&66&204&1.3375278976012100&\infty
+\end{array}
+\]
+\end{table}
+
+For the overlap with the earlier classification, the
+fourteen $\yy_I$ with cost below the old cutoff
+have indices
+\[
+     1,3,4,7,9,12,13,16,19,21,25,27,28,31 .
+\]
+In order they are entries
+\[
+    4,9,11,19,24,27,30,37,41,45,50,52,53,54
+                   \quad\text{of \cite[\S5]{F}}.
+\]
+Indeed \cite[Theorem 1.1]{M} and \texttt{magnetic.py}
+give this initial segment and the next index $36$. No
+graph here is an ordinary ideal graph since its order
+would require $8N$ to be an Eisenstein norm. The
+two-adic valuation of such a norm is even, by reduction
+of $a^2+ab+b^2$ modulo two and division by four.
+Thus the enclosures matching the ten-place truncations
+of the earlier table identify the entries by exhaustion.
+This leaves $52-14=38$ graphs outside both families
+below the old cutoff.
+
+Finally \texttt{decagon.py} compares the eight new costs
+with the two bounds on $Y$ and the prefix of 516 entries
+in \cite[\S4]{M} with exact rational inequalities.
+Every cost below $Y$ in the new table precedes the end
+of that prefix, and no tie occurs. This proves the table
+and gives the other eight graphs. Both families are
+strictly ordered internally by \cite{E,M}. Separation
+between them follows from the preceding overlap check
+and $H<1.33742$. This proves the theorem.
+\end{proof}
+
+\section{Passing to the whole spectrum}\label{s:all}
+By \cite[\S3]{U}, through $\cut$ the only possible
+additions to the indicator list are balanced cubic costs.
+Indeed the other degree and imbalance tests there hold
+through $1.338343$, with the additional four-cube value
+above our cutoff. Thus Theorem~\ref{t:cubic} and the
+two-coset realizations of \cite{U,M} prove
+Theorem~\ref{t:list}. At the upper endpoint there is
+still an open gap by the strict spectral exclusions,
+the strict comparisons on closed graphs and the upper
+bounds $H,Y$ for the two geometric stopping rules.
+The two families have only their respective upper
+limits. Both are strictly increasing and neither limit
+is a finite graph cost. This extends the closure and
+derived-set statements of \cite{U}. The metabelian list
+\cite[Theorem 1.1 and Corollary 1.2]{I} excludes $Y$
+even in the closure and supplies the first two limits,
+while \cite[Theorem 1.1]{M} gives the length-three
+realizations. This proves Theorem~\ref{t:main}.
+\begin{thebibliography}{T}
+\bibitem{M} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/magnetic.pdf}{The honeycomb with a central involution and two identical laws of small norm gaps}.
+\bibitem{F} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/foster.pdf}{Small cubic incidence costs from local symmetry and return bounds}.
+\bibitem{U} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/universal.pdf}{The least indicator norm requiring an infinite group and its two finite neighbors}.
+\bibitem{E} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/eisenstein.pdf}{An exact order on the incidence norms of all Eisenstein quotients of the honeycomb}.
+\bibitem{I} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/initial.pdf}{The first two accumulation points for metabelian indicator norms}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,447 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.92in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\qb}{\overline{\mathbb Q}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\K}{\mathcal K}
+\newcommand{\dd}{\,d}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Sym}{\mathfrak S}
+\newcommand{\W}{\mathcal W}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GSp}{\operatorname{GSp}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\ei}{\epsilon}
+\newcommand{\Ff}{\mathbb F_2}
+
+\newcommand{\ZetaL}{\mathcal Z}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\kk}{\kappa}
+\title[Ordering the honeycomb quotients]{An exact order on the incidence norms of\\
+all Eisenstein quotients of the honeycomb}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+A single Schur norm determines an Eisenstein ideal up
+to conjugation. The incidence norms of the corresponding
+honeycomb quotients are strictly ordered first by index
+and then by the angle of an ideal generator in the
+fundamental sector. The first dependence on angle occurs
+at order seven in inverse length, four orders later than
+the leading term. We give a uniform Fourier estimate by
+integrating along a moving branch cut, then a finite
+calculation with rational error bounds. This orders the
+infinite family that converges to the second accumulation
+point for metabelian indicator norms.
+\end{abstract}
+\maketitle
+
+\section{What the norm remembers}
+Set $\rho=e^{\pi\ii/3}$, $R=\Z[\rho]$. For each nonzero
+proper ideal $\alpha R$ use units and conjugation to write
+\[
+ \alpha=a+b\rho,\qquad 0\le b\le a,\qquad
+        r=|\alpha|,\quad N=r^2=a^2+ab+b^2,\quad
+        0\le\theta=\arg\alpha\le\pi/6 .
+\]
+Take two copies of $R/\alpha R$, joining vertices of
+difference $0,1,\rho$. Write $H_\alpha$ for the Schur
+multiplier norm of the vertex versus edge incidence matrix
+of this graph. Write $H$ for the corresponding value for
+the infinite honeycomb. As in \cite{I} the values are
+averages of
+\begin{equation}\label{e:symbol}
+ F(x,y)=\sqrt{1+\sqrt{1-\tfrac19|1+e^{\ii x}+e^{\ii y}|^2}}
+\end{equation}
+over the annihilator of the ideal and over the two-torus,
+respectively. Conjugation does not affect the norm, by
+symmetry of the three edge differences up to translation
+and the units. Equivalently, the Fourier coefficients of
+$F$ on $R$ have all symmetries of the hexagonal lattice.
+
+\begin{theorem}\label{t:order}
+For the representatives above, $H_\alpha$ increases
+strictly in the lexicographic order of $(N,b)$,
+equivalently of $(N,\theta)$. In particular it determines
+the ideal up to conjugation, and determines the graph
+up to isomorphism.
+\end{theorem}
+
+For example the index 49 graphs have values in the
+intervals $(1.33463321,1.33463323)$ for $7$ and
+$(1.33463351,1.33463353)$ for $5+3\rho$.
+In Section~\ref{s:finite} we also place all the other
+small metabelian indicator norms of \cite{I} among these
+values. The order has a quantitative explanation.
+Put
+\[
+ Z_{s,k}=\sum_{0\ne z\in R}\frac{\cos(6k\arg z)}{|z|^s},
+ \qquad \kk=\frac{1}{4\pi\sqrt2}.
+\]
+\begin{theorem}\label{t:angle}
+Uniformly as $r\to\infty$,
+\[
+ \frac{H-H_\alpha}{\kk}=
+ \frac{Z_{3,0}}{2r^3}+\frac{3Z_{5,0}}{64r^5}
+ +\frac1{r^7}\left(-\frac{25 Z_{7,0}}{4096}
+         +\frac{231 Z_{7,1}}{512}\cos(6\theta)\right)+O(r^{-9}).
+\]
+Here $Z_{7,1}>5$. In particular values at the same index
+are separated by at least a positive constant times $N^{-4}$.
+\end{theorem}
+
+\section{A uniform Fourier estimate}\label{s:fourier}
+Normalize Fourier coefficients by probability measure and
+the kernel $e^{\ii(ax+by)}$, labeling the index by
+$z=a+b\rho$ with length $r$ and angle $\theta$. We can
+always move it to the sector above. We will prove
+\begin{equation}\label{e:quant}
+ \left|-\widehat F(z)-\kk\sum_{j=0}^9 r^{-3-2j}
+                     \sum_{k\ge0} c_{jk}\cos(6k\theta)\right|
+                  \le 10^{24}r^{-23},\qquad r\ge80 ,
+\end{equation}
+with the rational coefficients of Section~\ref{s:coeff}.
+Only finitely many $k$ occur. The strategy is to get
+an explicit error by integration in one coordinate,
+then identify its expansion by the homogeneous Fourier
+transform in two coordinates. This way the polynomial
+bounds keep the angular cancellation.
+
+\subsection*{Moving the contour}
+Write $x=u+v,\ y=u-v$, so the frequency becomes $Mu+nv$
+for $M=a+b,\ n=a-b$, $M\ge r,\ 0\le n\le M$.
+This change preserves torus probability. Use
+$-\pi/2\le v\le\pi/2$ with doubled density by invariance
+under $(u,v)\mapsto(u+\pi,v+\pi)$. With $c=\cos v$ put
+\[
+         V(u,v)=(1+4c^2+4c\cos u)/9 .
+\]
+The function $\sqrt{1+\sqrt{1-V}}$ is analytic in the
+slit plane off $[1,\infty)$ with positive choices on the
+real line to the left. In the upper half $u$ strip the
+cut is on the imaginary axis, at $u=\ii s$ with
+$V(\ii s,v)\ge1$. For $s>0$ this occurs when
+$|v|\le w(s)$ with
+\[
+    c_0(s)=\frac{\sqrt{\cosh^2s+8}-\cosh s}2,
+                             \qquad w(s)=\arccos c_0(s).
+\]
+The limiting imaginary part of $F$ on the right of the cut
+is $\sqrt{(\sqrt{V(\ii s,v)}-1)/2}$.
+Integrating around it, the vertical sides cancel, the
+top vanishes by $O(e^{s/4})$ growth and the two banks
+give
+\begin{equation}\label{e:cut}
+ -\widehat F(z)=\frac1{\pi^2}\int_0^\infty e^{-Ms}
+ \int_{-w(s)}^{w(s)}
+     e^{\ii nv}\sqrt{\frac{\sqrt{V(\ii s,v)}-1}{2}}
+                                             \dd v\dd s.
+\end{equation}
+One can first omit the zero-measure exceptional parameters
+$v=0,\pm\pi/2$. The integrand before the exponential is
+bounded in magnitude by $e^{s/4}$ on the cut, justifying
+the integration order.
+
+\subsection*{Analytic disk}
+Write $v=t w(s)$ for $-1\le t\le1$, $W=w(s)/s$,
+$c_t=\cos(t w(s))$ and $\operatorname{sinc}(z)=\sin(z)/z$.
+The inner density including the Jacobian, before the
+exponential, becomes $s^2\sqrt{1-t^2}\,B(s,t)$ with
+\[
+ B=\frac{W^2}{3}
+  \left[\operatorname{sinc}\left(\frac{(1+t)w}2\right)
+        \operatorname{sinc}\left(\frac{(1-t)w}2\right)
+       \frac{c_t+c_0+\cosh s}{1+\sqrt{V(\ii s,tw)}}\right]^{1/2}.
+\]
+Indeed $V-1=4(c_t-c_0)(c_t+c_0+\cosh s)/9$.
+Both $B$ and $W$ are even and analytic across the closed
+unit disk in $s$, and there
+\begin{equation}\label{e:disk}
+       |W-1/\sqrt3|<1/10,\qquad |B|<2/5.
+\end{equation}
+
+Here are details on branches and constants. Let
+$A=\cosh s-1$, $d=(A+\sqrt{9+2A+A^2}-3)/6$ and
+$u_0=1-c_0=A/(3(1+d))$. We have $|A|<.544$,
+$|2A+A^2|<1.385$ and
+$|\sqrt{9+2A+A^2}-3|\le3-\sqrt{9-1.385}<.241$
+by the square root series. Thus $|d|<.131$, $|u_0|<.21$.
+Use
+\[
+ W=\frac1{\sqrt3}\frac{\sinh(s/2)}{s/2}
+      (1+d)^{-1/2}
+       \frac{\arcsin\sqrt{u_0/2}}{\sqrt{u_0/2}} .
+\]
+The three factors after the constant differ from one by
+less than $.043,.074,.020$, respectively, by their
+absolute series (for the last, use the first two nonconstant
+terms and bound the rest geometrically).
+This gives the first bound in \eqref{e:disk} and $|w|<.68$.
+Both sinc factors differ from one by less than $.08$,
+and $c_t,c_0$ differ from one by less than $.241$.
+Thus $c_t+c_0+\cosh s$ stays in the disk of radius $1.026$
+about three. Factoring $c_t-c_0$ as above gives
+$|V-1|\le(2/9)(.68)^2(1.08)^2\cdot4.026<1/2$,
+so $|1+\sqrt V|\ge1$. This proves the second bound
+and shows all needed analytic square roots exist.
+
+\subsection*{Explicit truncation}
+For fixed $h=Ms$, keep the phase
+$e^{\ii(n/M)ht/\sqrt3}$ and expand
+\[
+       B(s,t)\exp\left(\ii(n/M)ht(W(s)-1/\sqrt3)\right)
+\]
+at zero in $s$ through degree 18, holding $h$ fixed.
+All coefficients are bounded by $(2/5)e^{h/10}$ by Cauchy's
+estimate, and all odd powers vanish. Integrating this
+polynomial against the remaining factors of \eqref{e:cut}
+on the entire positive axis gives a sum of powers
+$M^{-3-2j}$, $0\le j\le9$, with coefficients depending
+only on $n/M$. To bound the error split at $s=A_0=4/5$.
+On the first interval the omitted series is bounded by
+\[
+       (2/5)e^{h/10}s^{20}/(1-A_0^2).
+\]
+On the second interval the integrated polynomial uses the
+same pointwise bound with $1/(1-A_0^2)$ replaced by
+$\sum_{j=0}^9 A_0^{2j-20}$. The sum of these two constants
+is less than 250. Using $\int_{-1}^1\sqrt{1-t^2}\dd t=\pi/2$
+and bounding the original tail by \eqref{e:cut} gives
+total error at most
+\[
+ \frac{(2/5)250}{2\pi}\frac{22!}{(.9M)^{23}}
+       +\frac{e^{-(M-1/4)A_0}}{M-1/4}
+                      <10^{24}M^{-23}.
+\]
+For the last term multiply by $M^{23}$ and use the value
+at 80 since the product is decreasing thereafter.
+It remains to identify the coefficients.
+
+\section{The first angular term}\label{s:coeff}
+Use Euclidean coordinates $\xi=(\xi_1,\xi_2)$ with
+$x=\xi_1,\ y=(\xi_1+\sqrt3\xi_2)/2$. Write $\xi$
+in polar coordinates $(s,\phi)$. The frequency is
+the vector $z=a+b\rho$. The inner radicand of $F$ is
+\[
+  U=\frac29\sum_{\nu=0}^2
+       (1-\cos(s\cos(\phi-\nu\pi/3)))
+      =\frac{s^2}6(1+\delta).
+\]
+In powers of $s^2$ and $e^{6\ii\phi}$, the coefficients
+of $\delta$ are, for $j\ge1$ and $k\in\Z$,
+\begin{equation}\label{e:delta}
+ \delta_{jk}=\frac{4(-1)^j}{2^{2j+2}(2j+2)!}
+                   \binom{2j+2}{j+1+3k}
+\end{equation}
+with out-of-range binomials zero. The even powers of $\sqrt U$
+in $F$ are smooth at the origin. For the rest write
+\[
+ \frac{s}{\sqrt6}\sum_{j\ge0}s^{2j}\sum_{k\in\Z}v_{jk}e^{6\ii k\phi}
+    =\frac{s}{\sqrt6}\sum_{i\ge0}\binom{1/2}{2i+1}
+          (s^2/6)^i (1+\delta)^{i+1/2}.
+\]
+In particular $|k|\le j/2$ when $v_{jk}\ne0$, by
+\eqref{e:delta}. Group conjugate modes and put, for $k\ge0$,
+\begin{equation}\label{e:coef}
+ c_{jk}=-v_{jk}(1+\mathbf1_{k>0})(-1)^k
+                    \prod_{h=-2j-1,-2j+1,\ldots,2j+1}(6k+h).
+\end{equation}
+The first rows are
+\[
+ \begin{array}{c|rr}
+ j & c_{j0}&c_{j1}\\\hline
+ 0&1/2&0\\
+ 1&3/64&0\\
+ 2&-25/4096&231/512\\
+ 3&3675/131072&-5577/16384
+ \end{array}
+\]
+
+For completeness, the Fourier transform of $s^{-1}$ in the
+plane off zero frequency is $2\pi/r$, by integrating Gaussian
+transforms. Multiplication by $s^2$ acts by minus the
+Laplacian. To handle a mode $s^p e^{\ii h\phi}$,
+$p=2j+1$, $h=6k\ge0$, apply
+$(\partial_{\xi_1}+\ii\partial_{\xi_2})^h$ to $s^{p+h}$
+and divide by $\prod_{l=0}^{h-1}(p+h-2l)$. This introduces
+no term at the origin since the resulting homogeneity is
+positive. Combining these operations with the measure
+factor $\sqrt3/(8\pi^2)$ and $1/\sqrt6$ gives precisely
+$\kk c_{jk}r^{-3-2j}\cos(6k\theta)$ in the negative
+Fourier coefficient after pairing modes.
+
+A smooth cutoff at the origin changes each homogeneous
+transform by a rapidly decreasing error away from zero at
+high frequency, by taking integrable derivatives of the
+removed tail of arbitrarily high order. Away from the
+origin the symbol on the torus is smooth. The omitted
+terms from $j=10$ on are $O(s^{21})$ with derivatives of
+order $l$ bounded by $O_l(s^{21-l})$ near zero, by analytic
+expansion in polar coordinates. Summing on dyadic annuli
+of radii $s$ with the smaller of the trivial bound
+$O(s^{23})$ and the bound $O(s^{23}(rs)^{-24})$ from
+integration by parts gives $O(r^{-23})$, as in \cite[\S2]{C}.
+For each lattice direction, compare the two asymptotic
+expansions on positive integer multiples. Since $M/r$
+and $n/M$ are fixed there, uniqueness identifies every
+coefficient. Hence the explicit error already proved
+applies to \eqref{e:coef}, establishing \eqref{e:quant}.
+
+\section{Separation at large index}\label{s:separation}
+The Fourier coefficients are absolutely summable. Averaging
+over the annihilator thus gives $H-H_\alpha$ by summing
+$-\widehat F(\alpha z)$ over $0\ne z\in R$.
+For $s\ge3$ one has $|Z_{s,k}|\le Z_{3,0}<16$.
+Indeed the hexagonal shell $\max(|a|,|b|,|a+b|)=j$
+has $6j$ points of length at least $\sqrt3 j/2$.
+For $s=7$ the contribution from shells $j\ge2$ is bounded
+in absolute value by
+$6(2/\sqrt3)^7(2^{-6}+2^{-5}/5)<1$.
+The units therefore give $Z_{7,1}>5$.
+By conjugation symmetry, for $r\ge80$
+\begin{align}
+ \frac{r^3}{\kk}(H-H_\alpha)
+   &=\sum_{j=0}^9 r^{-2j}
+                  \sum_k c_{jk} Z_{3+2j,k}\cos(6k\theta)
+                                  +E_\alpha,\label{e:sum}\\
+ |E_\alpha|&\le 3\cdot10^{26} r^{-20} .\notag
+\end{align}
+This gives the expansion in Theorem~\ref{t:angle}.
+For the finite coefficient bounds we use
+\begin{equation}\label{e:tests}
+ 16\sum_{j\ge1,k}|c_{jk}|80^{2-2j}<4/5,\qquad
+ 16\sum_{j\ge3,k} k^2|c_{jk}|80^{4-2j}<1/100 ,
+\end{equation}
+where $j\le9$ in both, checked by \eqref{e:delta}--\eqref{e:coef}
+in Section~\ref{s:finite}.
+
+\subsection*{Different indices}
+The main constant $Z_{3,0}/2$ is at least three. Thus
+\eqref{e:sum} and the first test show that the relative
+error from this leading term is at most $1/(3N)$.
+Since
+\[
+   \frac{1+1/(3(N+1))}{(N+1)^{3/2}}
+               <\frac{1-1/(3N)}{N^{3/2}}
+\]
+by $(1+1/N)^{3/2}\ge1+3/(2N)$, different indices are
+strictly ordered. The separation at successive integer
+indices in this bound is at least a constant times
+$N^{-5/2}$.
+
+\subsection*{Same index}
+For $\theta<\theta'$ in the sector write
+$\Delta=\cos(6\theta)-\cos(6\theta')$.
+Then $\Delta\ge1/(2r)$. If $\theta+\theta'\le\pi/6$,
+the difference of cosines formula gives
+$\Delta\ge\cos\theta-\cos\theta'$, and the two real
+projections of the lattice vectors are distinct half-integers.
+Otherwise reflect both angles in the sense of replacing
+$\theta$ by $\pi/6-\theta$ and reversing their order.
+Now use projection onto the angle $\pi/6$ axis, which
+takes values in $(\sqrt3/2)\Z$.
+Each higher cosine difference is at most $k^2\Delta$
+in absolute value by the Chebyshev derivative bound.
+
+In the difference of \eqref{e:sum}, divided by
+$r^{-4}\Delta$, the term $c_{21}Z_{7,1}$ exceeds two.
+The other polynomial terms contribute at most $1/100$
+by \eqref{e:tests}. The two errors together contribute
+at most $12\cdot10^{26}r^{-15}<1/20$.
+This proves strict order and the asserted uniform separation
+for large indices.
+
+\section{Finite prefix and all remaining positions}\label{s:finite}
+Run \href{eisenstein.py}{\texttt{python3 eisenstein.py}}
+with \href{imbalance.py}{\texttt{imbalance.py}} alongside,
+using the standard library and assertions enabled.
+The script checks \eqref{e:tests} by rational polynomial
+multiplication. It orders the 1998 representatives
+$3\le N\le80^2$ with 6337042 evaluations of \eqref{e:symbol}.
+The smallest certified separation of consecutive entries
+exceeds $1.59\cdot10^{-15}$. The endpoint $N=80^2$ belongs
+to both tests, finishing the proofs of Theorems~\ref{t:order}
+and \ref{t:angle}.
+
+Here are reproducibility details. In units of $2\pi/N$ the
+annihilator is generated modulo $N$ by
+$(a+b,b),(-b,a)$, the columns of the adjugate of the matrix
+with rows $(a,b),(-b,a+b)$. The first generator has order
+$N/g$ with $g=\gcd(a,b)$, leaving $g$ representatives from
+the second. Use scale $S=10^{48}$. Bound $\pi$ by the
+alternating series in Machin's identity. Compute the first
+cosine by degree 60 Taylor expansion on $[0,2.1]$ to within
+two units of $1/S$. Compute the remaining cosines by the
+double-step recurrence with downward rounding. In scaled
+units the recurrence has local error at most nine using
+the exact coefficient for the comparison and the checked
+absolute output bound $2S$. The propagation kernel at lag
+$j$ is the Chebyshev polynomial of the second kind bounded
+by $j+1$, so the errors are at most $10N^2$ units.
+For the inner radicand use
+$(6-2(\cos x+\cos y+\cos(x-y)))/9$ and clip its lower
+bound at zero. For both square roots take integer square
+roots with outward rounding. All final comparisons are
+rational.
+
+\subsection*{Interleaving with the other families}
+In the notation of \cite[Theorem 1.1]{I}, the numbers
+of distinct finite honeycomb quotient values strictly below
+each entry are as follows. None ties.
+\[
+\begin{array}{c|r}
+ \text{entry}&\text{number}\\\hline
+ c_m,\ m\ \text{even or }m\ge15,\ \text{including }\infty&0\\
+ c_5,c_7,c_9,c_{11},c_{13}&1\\
+ b_4&2\\
+ (1+4D(1/16))/5&3\\
+ b_6&6\\
+ (1+4\sqrt2)/5&7\\
+ c_3&11\\
+ b_8&246
+\end{array}
+\]
+The finite comparisons are included in the script, using
+the cycle monotonicity for the remaining $c_m$. In particular
+$b_8$ lies strictly between the values for $(20,11)$ and
+$(21,10)$ in $(a,b)$ coordinates. All other entries of
+that theorem except zero and one are at least $H$.
+After $H$ the order is $P,C,b_{10},b_{12},b_{14}$
+through the strict cutoff $3/\sqrt5$, by the same cycle
+formula and the bounds in \cite{H}.
+\begin{thebibliography}{T}
+\bibitem{C} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/cylinders.pdf}{Algebraically independent Schur norms approaching the hexagonal lattice from both sides}.
+\bibitem{I} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/initial.pdf}{The first two accumulation points for metabelian indicator norms}.
+\bibitem{H} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/honeycomb.pdf}{A sharp gap for finite metabelian groups and the incidence norm of a tree}.
+\end{thebibliography}
+\end{document}

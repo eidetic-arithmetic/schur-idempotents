@@ -1,0 +1,325 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.78in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\qb}{\overline{\mathbb Q}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\K}{\mathcal K}
+\newcommand{\dd}{\,d}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Sym}{\mathfrak S}
+\newcommand{\W}{\mathcal W}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GSp}{\operatorname{GSp}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\ei}{\epsilon}
+\newcommand{\Ff}{\mathbb F_2}
+
+\newcommand{\fin}{\mathcal F}
+\newcommand{\am}{\mathcal A}
+\newcommand{\bs}{\mathcal B}
+\newcommand{\cut}{1.33742}
+\title[Which norms require an infinite group?]{The least indicator norm requiring an infinite group\\
+and its two finite neighbors}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+The incidence norm of the infinite cubic tree distinguishes
+infinite from finite groups, even allowing limits of finite
+examples with arbitrary groups, dimensions and supports.
+It is the first such indicator norm for discrete amenable
+groups with the Schur norm, and also for arbitrary discrete
+groups with the Fourier--Stieltjes norm. The two neighboring
+finite values are given by graphs of orders 208 and 240.
+Through $1.33742$ we give the full list. Its only accumulation
+points are $4/\pi$ from both sides and the honeycomb from below.
+Except at $4/3$, one number determines the connected reduced
+translation mask up to transposition and isomorphism.
+\end{abstract}
+\maketitle
+
+\section{The first difference}
+For $E\subseteq G$ a subset of a discrete group, form
+$M_E=(\mathbf1_E(x^{-1}y))_{x,y\in G}$. Write
+\begin{itemize}
+\item $\fin$ for the Schur multiplier norms of $M_E$ on finite groups,
+\item $\am$ for the finite Schur multiplier norms of $M_E$ on
+amenable groups,
+\item $\bs$ for the Fourier--Stieltjes norms $\|\mathbf1_E\|_{B(G)}$
+on arbitrary groups with $\mathbf1_E\in B(G)$.
+\end{itemize}
+Here $\fin\subseteq\am\subseteq\bs$. Write $H$ for the
+incidence norm of the honeycomb. Put
+\[
+ P=\Tr\sqrt{h(2I+S+S^*)h},\qquad
+ h=\operatorname{diag}(2^{-j-1})_{j=0}^\infty
+\]
+with $S$ the unilateral shift and $\Tr$ the usual trace.
+Let $L,U$ be the incidence norms of graphs 30 and 31
+in \cite[\S5]{F}. Thus
+\[
+\begin{array}{c|l|l}
+ &\text{value}&\text{underlying graph}\\\hline
+ H&1.33553955\ldots\ \text{(rounded)}&\text{honeycomb}\\
+ L&1.3370978588283354\ldots&208\ \text{vertices, girth }10\\
+ P&1.337120394314411\ldots&\text{infinite cubic tree}\\
+ U&1.3371395313699209\ldots&240\ \text{vertices, girth }8
+\end{array}
+\]
+
+\begin{theorem}\label{t:gap}
+On the closed interval $[0,\cut]$ there are the disjoint
+unions
+\[
+       \overline{\fin}=\fin\sqcup\{4/\pi,H\},
+       \qquad
+       \bs=\am=\overline{\fin}\sqcup\{P\}.
+\]
+In particular
+\[
+       \min(\bs\setminus\overline{\fin})
+          =\min(\am\setminus\overline{\fin})=P .
+\]
+The points $L,U$ are consecutive in $\overline{\fin}$,
+with $\bs\cap[L,U]=\{L,P,U\}$. The only accumulation
+points through the cutoff in each of the four sets are
+$4/\pi$ from both sides and $H$ strictly from below.
+All three sets $\fin,\am,\bs$ in this range are unchanged
+by restricting to unions of at most two disjoint right
+cosets of the same subgroup.
+\end{theorem}
+
+In particular the numerical obstruction from the metabelian
+example \cite{H,T} survives removal of the restrictions on
+finite approximants. The gap has shrunk considerably.
+There are 19 finite values strictly between $H$ and $P$.
+
+\section{The list and the inverse statement}\label{s:list}
+Use $D(y)=\sqrt{1+\sqrt{1-y}}$. Define
+\[
+ c_j=\frac2j
+ \begin{cases}\cot(\pi/(2j))&j\text{ even},\\
+                \csc(\pi/(2j))&j\text{ odd},
+ \end{cases}
+ \qquad c_\infty=4/\pi,\qquad b_j=(\sqrt2+c_j)/2 .
+\]
+For a connected graph $X$ its incidence matrix has one
+column per edge with ones at both endpoints. Write $s(X)$
+for the ordinary Schur norm of this matrix.
+
+\begin{theorem}\label{t:list}
+The common list in $\am,\bs$ through $\cut$ is the following.
+\begin{enumerate}
+\item Zero and one.
+\item The cycle values $c_j$, $j\ge3$, and the double ray $c_\infty$.
+\item All the balanced cubic values of \cite[Theorem 1.1]{F}.
+These are the honeycomb $H$, its finite quotients by
+nonzero proper Eisenstein ideals and 52 further finite graphs.
+\item The unbalanced cubic value $P$.
+\item The values $b_4,b_6,b_8$ for cycles with vertices
+doubled, and
+\[
+       \frac{1+4D(1/16)}5,\qquad
+       \frac{1+6D(1/8)}7,\qquad
+       \frac{1+4\sqrt2}5
+\]
+for $K_{5,5}$ minus a matching, the bipartite complement
+of the Fano plane incidence graph, and $K_{5,5}$ respectively.
+\end{enumerate}
+Each graph value is $s(X)$. For $P$ use the infinite cubic
+tree. There is no repetition in this list with isomorphic
+graphs identified.
+
+For every nonzero example, take a connected component
+of the support and identify equal rows and equal columns.
+The resulting matrix, up to transposition and row and
+column permutations, is determined by the number. It is a
+single entry at one and the indicated incidence matrix
+elsewhere, with just one ambiguity. At $4/3$ one can have
+the triangle incidence matrix or $I+R_6+R_6^{-1}$ with
+$R_6$ the six-cycle shift.
+\end{theorem}
+
+\section{Reduction and balance}\label{s:proof}
+Work first with the invariant factorization cost on a bipartite
+support, with a group preserving the parts and transitive
+on each. This is the infimum of the products of the norms of two
+equivariant vector families giving the entries by inner
+products. In the translation
+case it is the Fourier--Stieltjes norm by definition,
+and agrees with the ordinary Schur norm on amenable groups
+by averaging. For a nonzero example every component gives
+the same cost with its stabilizer. Indeed this stabilizer
+is transitive on both parts there, restriction gives one
+inequality, and orthogonally inducing the component
+factorization over the components gives the other.
+Identification of repeated rows and columns preserves
+the cost by \cite[\S2]{T}.
+
+Now \cite[Theorem 1.2]{T} applies since $\cut<3/\sqrt5$.
+Besides the entry and the circulant this leaves incidence
+of a connected locally finite simple graph $X$, with a
+group $G$ transitive on vertices and on edges. The circulant
+is realized already on a cyclic group. Choose an edge
+$\{v,t^{-1}v\}$ and put $K=G_v$. Pulling back from the two
+orbits, the incidence problem is exactly the translation
+problem for $K\sqcup Kt$. Indeed the row indexed by $x$
+corresponds to $xv$ and the column indexed by $y$ to
+$\{yv,yt^{-1}v\}$. Pullback by these equivariant maps
+preserves cost by the same reduction of repetitions.
+
+Write $p,q$ for the two orbit sizes under $K$ of
+$t^{-1}v,tv$. They are equal on finite graphs by counting.
+At balance $p=q$, the invariant cost is
+\begin{equation}\label{e:cost}
+                   \tau\sqrt{2I+2A/d}
+\end{equation}
+where $d$ is degree and $\tau$ the rooted state.
+For $p\ne q$ the only possibility through the cutoff is
+$\{p,q\}=\{1,2\}$, giving the infinite cubic tree and $P$.
+
+For clarity these assertions use \cite[\S2]{H} also for
+the invariant cost on arbitrary groups. In that proof
+amenability serves solely to pass from the invariant norm
+to the ordinary one. Indeed in the permutation representation
+on $G/K$ the two source vectors are the root and its
+$t^{-1}$-translate, with the root as target. Formula (2)
+of \cite{O} for the invariant norm therefore gives
+\[
+ \tfrac12\inf_{T>0}\{2\varphi(T)+
+           2\Re\varphi(TQ)+\varphi(T^{-1})\}
+\]
+for $T$ boundedly invertible in the commutant, $Q$ the
+column average over the first directed orbit, $\varphi$
+the root state. Only this formula and the orbit counts
+enter the balance computation and \cite[Lemma 2.1]{H}.
+For the lower comparison with an ordinary tree incidence
+norm there, the invariant cost always dominates it.
+The action for $P$ is realized on $\Z[1/2]\rtimes\langle t\rangle$
+with $t$ doubling and $K=\Z$, so the norm is also attained
+in $\am$.
+
+\subsection*{The balanced cases}
+At degree one the underlying graph is an edge, yielding
+the single entry on reduction. At degree two \eqref{e:cost}
+gives the cycle family in Theorem~\ref{t:list}.
+For degree three balance forces arc-transitivity, since
+two distinct reversed orbits of the same size would
+give even degree. Apply \cite[Theorem 1.1]{F}. Its only
+infinite graph in range is the honeycomb, with an amenable
+action. All the other cubic graphs there are finite, so
+their ordinary incidence norms also agree with
+\eqref{e:cost}.
+
+For degree at least four, use \cite[\S4]{H}, whose proof
+uses only vertex and edge transitivity, balance and
+\eqref{e:cost}. To recall the cutoffs, the even part of
+the binomial series gives the lower bound
+$\tau D(A^2/d^2)$. At degree at least six its chord suffices.
+With repeated neighborhoods the remaining cases give
+$K_{5,5}$ or doubled cycles (including $K_{4,4}$ for the
+doubled four-cycle), with just the three indicated cycle
+lengths in range. Without repetitions the fourth moment
+test excludes degree five and degree four with
+$\tau A^4\le36$. The remaining degree-four analysis there
+leaves, through our cutoff, just $K_{5,5}$ minus a matching
+and the bipartite case with seven vertices per part and
+pairwise codegrees two.
+
+The three missing neighbors in each of the latter rows
+meet those in each other row in one point. Taking the
+seven missing triples as lines gives the projective
+plane of order two. Indeed each pair of points occurs
+exactly once by counting. After fixing the three lines
+through one point we have three pairs of remaining points.
+The four lines left take one point from each pair, and
+uniqueness of pair coverage forces the parity rule on
+the three binary choices up to flipping a pair. This
+is the Fano plane. Its bipartite complement is arc-transitive
+by the linear group on $\F_2^3$ and a polarity, using
+transitivity on pairs of a vector and a linear form
+taking value one on it. Its cost follows from
+$A^2=2I+2\mathbf1\mathbf1^*$ on one part. The other
+finite graphs just listed admit vertex- and edge-transitive
+actions by the obvious permutations of labels, fibers
+and parts.
+
+\subsection*{Order, realizations and closure}
+The table of \cite[\S5]{E} separates all the entries already
+present in the metabelian case. The remaining ones are
+the 52 additional cubic graphs in \cite{F} and the Fano
+complement. The latter comes after exactly 44 finite
+ideal norms. The checks in \texttt{compare} of
+\href{foster.py}{\texttt{foster.py}} separate these from
+all earlier families below $H$, using monotonicity of
+$c_j$ on each parity and $c_{15}<1.276142$. The remaining
+45 entries are all above $H$, strictly ordered by
+\cite[\S5]{F}, with $P$ strictly between entries 30
+and 31 by \cite[\S5]{H}. This proves both the absence
+of repetitions and the inverse assertion. The two
+possibilities at $4/3$ are both attained on finite
+cyclic groups.
+
+Every finite graph uses the construction $K\sqcup Kt$
+on its finite permutation group. The infinite cycle
+and honeycomb admit the actions and strict approximations
+of \cite[\S3]{H}. Thus the list has the claimed two-coset
+realizations, including the single coset and empty union.
+The cycle values have just the limit $4/\pi$, from both
+sides. The finite ideal values have just the limit $H$,
+from below. Both limits are distinct from all finite
+graph values on the list. Finite groups have balance
+and cannot give $P$, which lies strictly inside a gap in
+their closure. This proves Theorems~\ref{t:gap}
+and~\ref{t:list}. For the endpoint under closure we give
+the margin argument next.
+
+\subsection*{Why values above the cutoff add no endpoint}
+There is a neighborhood of $\cut$ disjoint from the
+spectra. In degrees other than balanced three, the same
+reductions apply up to $1.338343$ with the possible
+additional four-cube cost $1.3383427877\ldots$ and
+the same finite alternatives in \cite[\S4]{H}. For
+balanced degree three the exclusion bounds terminating
+the finite search \cite[\S4]{F} are all strictly above
+$\cut$. The closed graphs tested there also give strict
+comparisons, and the hexagon case is bounded by $H$.
+Taking a minimum of finitely many positive margins
+proves the assertion.
+\begin{thebibliography}{T}
+\bibitem{E} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/eisenstein.pdf}{An exact order on the incidence norms of all Eisenstein quotients of the honeycomb}.
+\bibitem{F} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/foster.pdf}{Small cubic incidence costs from local symmetry and return bounds}.
+\bibitem{H} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/honeycomb.pdf}{A sharp gap for finite metabelian groups and the incidence norm of a tree}.
+\bibitem{T} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/transport.pdf}{The first indicator norm requiring an infinite metabelian group and a three-step walk bound}.
+\bibitem{O} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/orbit.pdf}{Fourier--Stieltjes norms of linear combinations of cosets from finitely many return laws}.
+\end{thebibliography}
+\end{document}

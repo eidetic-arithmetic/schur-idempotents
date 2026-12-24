@@ -1,0 +1,318 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.92in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\qb}{\overline{\mathbb Q}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\K}{\mathcal K}
+\newcommand{\dd}{\,d}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Sym}{\mathfrak S}
+\newcommand{\W}{\mathcal W}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GSp}{\operatorname{GSp}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\ei}{\epsilon}
+\newcommand{\Ff}{\mathbb F_2}
+
+\newcommand{\one}{\mathbf1}
+\newcommand{\U}{\mathcal U}
+\newcommand{\I}{\mathcal I}
+\title[Metabelian groups have no interval]{Closed countable spectra for all metabelian groups\\
+and the sharp derived length for an interval}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+Every subset of every discrete metabelian group is allowed.
+The finite Schur norms of the translation masks form a
+closed countable set. This holds for integer functions too.
+In particular the minimum derived length for an interval
+in the closure from finite groups is three, even with
+unrestricted support. We prove a more general continuity
+theorem over all discrete groups for Fourier--Stieltjes
+norms with a fixed finite alphabet. The main step recovers
+a coset decomposition from the function by taking strict
+majorities of finitely many translates, then taking period
+groups. It makes the decomposition first-order with parameters.
+\end{abstract}
+\maketitle
+
+\section{The threshold without any size bound}\label{s:main}
+Write $s_G(f)$ for the Schur multiplier norm of
+$(f(x^{-1}y))_{x,y\in G}$, the supremum on finite submatrices.
+Write $b_G(f)$ for the norm in the Fourier--Stieltjes algebra
+$B(G)=C^*(G)^*$, using $+\infty$ outside it. Use discrete
+groups, with no countability hypothesis.
+
+\begin{theorem}\label{t:meta}
+Over all metabelian groups the finite values of $s_G(\one_A)$
+form a closed countable set. The same holds with $\Z$-valued
+functions, or functions into any fixed finite subset of $\C$.
+Every such value occurs on a countable metabelian group.
+\end{theorem}
+
+\begin{cor}\label{c:sharp}
+For indicators, the minimum derived length for a nondegenerate
+interval, or for a half-line, is three. This holds both for
+actual norms on discrete solvable groups and for the closure
+from finite solvable groups. For the interval three points of
+support already suffice, even using only two-groups on the
+finite side.
+\end{cor}
+\begin{proof}
+Theorem~\ref{t:meta} gives both lower bounds, since the
+closure from finite metabelian groups is contained in the
+same countable set. For the matching constructions see
+\cite[Theorem 1.1]{T} and \cite[Theorem 1.1 and its proof]{L}.
+\end{proof}
+
+For unrestricted groups our compactness result concerns $b$.
+We use algebraic ultraproducts with equality on a set belonging
+to the ultrafilter. For a finite alphabet $A$ the induced
+function $f$ on $G=\prod_{\U}G_n$ has value $a$ at $[g_n]$
+when $f_n(g_n)=a$ on such a set.
+
+\begin{theorem}\label{t:limit}
+For functions into a fixed finite alphabet $A\subset\C$,
+\[
+                    b_G(f)=\lim_{\U} b_{G_n}(f_n)
+                                      \quad\text{in }[0,\infty].
+\]
+The same holds for integer functions of uniformly bounded
+range. Consequently the finite $b$-values form a closed set
+on every class of groups closed under ultraproducts, also
+for integer functions without a range bound. For classes
+of amenable groups closed under ultraproducts all these
+conclusions apply to $s$.
+\end{theorem}
+
+\section{Recovering the cosets}\label{s:recover}
+We need a form of the idempotent theorem in which one can
+transfer a description back from an ultraproduct. A subgroup
+of an ultraproduct need not be an ultraproduct of subgroups.
+
+\begin{lemma}\label{l:recover}
+Suppose $f$ is a finite complex linear combination of
+left coset indicators in a group $G$. It admits a representation in which all subgroups are
+first-order definable
+with parameters in $(G,(f^{-1}(a))_{a\in A})$, where
+$A$ is the range. The coefficients can be taken in the
+additive group generated by $A$.
+\end{lemma}
+\begin{proof}
+Begin with any representation. Order its subgroups by
+$H\preceq K$ when $[H:H\cap K]<\infty$. This is transitive,
+with commensurability as mutual comparison. Take a maximal
+class, write $T$ for the intersection of its subgroups
+and $f_0$ for its partial sum. Then $f_0$ is invariant
+under right multiplication by $T$ and supported on a
+finite union of left $T$-cosets. Every remaining subgroup
+$H$ has $[T:T\cap H]=\infty$, by maximality.
+
+If there are $m$ remaining terms, choose $2m+1$ elements
+$t_j$ of $T$ in distinct left cosets of $T\cap H$ for each
+remaining $H$. At each step finitely many such cosets are
+forbidden. They cannot cover $T$ by the finite coset cover
+lemma of B.~H.~Neumann \cite{N}. Repetitions are allowed
+if there are no constraints. For each $x$, each remaining
+coset contains $x t_j$ for at most one $j$. Thus
+\begin{equation}\label{e:maj}
+          f_0(x)=\text{the strict majority value among }
+                     f(x t_1),\ldots,f(x t_{2m+1}).
+\end{equation}
+All level sets of $f_0$ are definable. Its right period group
+\[
+          K=\{k:\text{for all }x,\ f_0(xk)=f_0(x)\}
+\]
+is definable and contains $T$. Hence $f_0$ is a finite
+sum on distinct left $K$-cosets with coefficients in $A$,
+omitting zero. Apply the argument to $f-f_0$, which still
+has a representation by the remaining terms and whose
+level sets are definable. Induct on the original number
+of terms. This also handles a vanishing partial sum.
+\end{proof}
+
+For $b_G(f)<\infty$ and finite range, all level sets have
+indicators in $B(G)$ by polynomial interpolation in the
+unital algebra. By the Cohen--Host idempotent theorem
+\cite{H} these sets belong to the coset ring. Intersecting
+two left cosets gives either the empty set or one coset,
+so inclusion-exclusion gives the initial representation
+for Lemma~\ref{l:recover}. In the integer case we may
+expand integer coefficients into repeated signs.
+
+\begin{cor}\label{c:transfer}
+If the induced function $f$ of Theorem~\ref{t:limit} has
+finite $b$, it has a fixed finite coset representation
+which holds in almost all factors with the same coefficients
+and the same defining formulas. Here and below almost all
+means on a set in $\U$.
+\end{cor}
+\begin{proof}
+Represent the finitely many parameters, including all coset
+representatives, by sequences. The subgroup conditions and
+the identity with the indicated linear combination on the
+entire group are first-order. Indeed the latter just tests
+each pattern of membership against its required label.
+Apply \L o\'s's theorem. The resulting cosets in the
+ultraproduct are the original definable ones.
+\end{proof}
+
+\section{Norm continuity and closed spectra}\label{s:continuity}
+Recall that $b_G(f)$ is the infimum of $\|u\|\|v\|$
+over unitary coefficients $f(g)=\langle\pi(g)u,v\rangle$,
+by polar decomposition and the cyclic representation of a
+positive functional on the full group algebra. Inner products
+are linear in the first variable. In particular $s_G(f)\le b_G(f)$:
+use $\pi(y)u,\pi(x)v$ in the Hilbert space factorization
+of the mask.
+
+When $G$ is amenable, we have equality. For a finite sum
+$\sum_g a_g u_g$ take the representation by right translations
+$\xi(x)\mapsto\xi(xg)$. Compress to a finite right F{\o}lner
+set $F$, multiply entries by the mask, then pair against
+the normalized constant on $F$. This gives
+\[
+  \left|\sum_g a_g f(g)\frac{|F\cap Fg^{-1}|}{|F|}\right|
+          \le s_G(f)\left\|\sum_g a_g u_g\right\|_{C^*(G)} .
+\]
+Take the F{\o}lner limit.
+
+\begin{proof}[Proof of Theorem~\ref{t:limit}]
+If the ultralimit of the norms is finite, choose uniformly
+bounded coefficient vectors in the factors on a set in
+$\U$, with the two vector norms balanced and product
+within $\eta>0$ of the norm. The Hilbert ultraproduct
+representation gives a coefficient for $f$. Let $\eta$
+tend to zero. Thus $b_G(f)\le\lim_{\U} b_{G_n}(f_n)$,
+which is automatic for an infinite right side.
+
+Whenever $b_G(f)<\infty$, Corollary~\ref{c:transfer}
+supplies the coset description in the factors, on a set
+in $\U$. Theorem 1.2 of \cite{O} gives equality for that
+description, including finiteness of the right side.
+This proves continuity in all cases. Any convergent
+sequence of finite norms has a bounded range of values
+of the functions in the integer case since
+$\|f\|_\infty\le b_G(f)$. Apply continuity with a free
+ultrafilter to obtain closedness. The assertion for
+amenable groups follows from the norm identity above.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:meta}]
+Metabelian groups are amenable and closed under
+ultraproducts by the identity $[[x,y],[z,w]]=1$.
+Thus we have closedness. Each function of finite norm
+has a finite coset description with coefficients from a
+fixed countable set. Across all metabelian groups there
+are only countably many whole coset seminorms in each
+finite number of variables by \cite[Theorem 1.1]{O}.
+This proves countability. Finally take the subgroup
+generated by the row and column indices of finite
+witnesses approaching the Schur norm along a sequence,
+and restrict the function to this subgroup.
+\end{proof}
+
+Even for finite groups of unbounded derived length, every
+limit of bounded integer Fourier norms is therefore a
+$b$-value on a discrete group with a finite coset description.
+One must distinguish $s$ from $b$ on an ultraproduct which
+may be nonamenable.
+
+\section{Two uniform conclusions}\label{s:uniform}
+\begin{theorem}\label{t:uniform}
+Fix a finite alphabet $A\subset\C$ and $M<\infty$.
+All $A$-valued $f$ with $b_G(f)\le M$ admit coset
+descriptions from a finite list of formulas with group
+parameters, uniformly over all groups. In particular
+integer functions with $b_G(f)\le M$ have a uniform bound
+on the number of signed cosets.
+
+For each $\epsilon>0$ there is $\delta>0$ such that if
+$b_G(h)\le M$ and $\|f-h\|_\infty\le\delta$ for
+$A$-valued $f$, then $b_G(f)\le b_G(h)+\epsilon$.
+\end{theorem}
+\begin{proof}
+For the first statement enumerate the descriptions with
+coefficients in the additive group generated by $A$.
+If there were no finite list, take counterexamples to
+the first $n$ and a free ultraproduct. Theorem~\ref{t:limit}
+and Corollary~\ref{c:transfer} contradict the choice. Use
+$A=\Z\cap[-M,M]$ and repeated signs for integers.
+For the second statement suppose there are counterexamples
+with $\delta\to0$. The coefficient argument applied to
+$h_n$ gives $b_G(f)\le\lim_{\U} b_{G_n}(h_n)$, since
+their values have the same ultralimit as the labels.
+Apply Theorem~\ref{t:limit} to the labels.
+\end{proof}
+
+In particular the coset bound holds for continuous integer
+coefficients on arbitrary topological groups, with open
+subgroups. Indeed discretize the group, which cannot
+increase $b$. The majority construction preserves continuity
+for finite alphabets. Each nonzero piece has a closed period
+subgroup, finitely many translates of which contain a nonempty
+open set. That subgroup is open, since a finite union of
+closed sets with empty interior has empty interior.
+For explicit quantitative results on finite groups compare
+Sanders \cite{S}.
+
+\begin{cor}\label{c:local}
+Let $\mathcal C$ be a class of amenable groups all of
+whose ultraproducts are amenable. For each $M<\infty$ and
+$\epsilon>0$ there is $n$ such that on any $G\in\mathcal C$,
+if all submatrices of the translation mask of an integer
+function with at most $n$ rows and columns have Schur
+norm at most $M$, then $s_G(f)\le M+\epsilon$. The same
+holds for a fixed finite alphabet.
+\end{cor}
+\begin{proof}
+Otherwise take a counterexample for each $n$, using the
+one-entry test to bound the alphabet, then take a free
+ultraproduct. Every finite submatrix there has norm at
+most $M$. Apply Theorem~\ref{t:limit} and $s=b$ in the
+factors and the ultraproduct.
+\end{proof}
+
+This applies, for instance, to every fixed bound on derived
+length. There is no assumption of a global norm bound in
+the finite test.
+
+\begin{thebibliography}{T}
+\bibitem{O} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/orbit.pdf}{Fourier--Stieltjes norms of linear combinations of cosets from finitely many return laws}.
+\bibitem{T} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/trio.pdf}{Three shifts are necessary and sufficient for an interval of Fourier norms in the closure from finite two-groups}.
+\bibitem{L} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/lamps.pdf}{An interval in the closure of the Fourier norms of indicators on finite two-groups}.
+\bibitem{H} B.~Host, \href{http://www.numdam.org/item/BSMF_1986__114__215_0/}{Le th\'eor\`eme des idempotents dans $B(G)$}, Bull. Soc. Math. France 114 (1986), 215--223.
+\bibitem{N} B.~H.~Neumann, Groups covered by permutable subsets, J. London Math. Soc. 29 (1954), 236--248.
+\bibitem{S} T.~Sanders, \href{https://arxiv.org/abs/0912.0308}{A quantitative version of the non-abelian idempotent theorem}, arXiv:0912.0308.
+\end{thebibliography}
+\end{document}

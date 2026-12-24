@@ -1,0 +1,343 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.92in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\qb}{\overline{\mathbb Q}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\K}{\mathcal K}
+\newcommand{\dd}{\,d}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Sym}{\mathfrak S}
+\newcommand{\W}{\mathcal W}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GSp}{\operatorname{GSp}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\ei}{\epsilon}
+\newcommand{\Ff}{\mathbb F_2}
+
+\newcommand{\D}{\mathcal D}
+\newcommand{\M}{\mathcal M}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\lin}{\operatorname{span}}
+\title[Coset norms from return laws]{Fourier--Stieltjes norms of linear combinations\\
+of cosets from finitely many return laws}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+For any finite list of left cosets in a discrete group we
+recover the Fourier--Stieltjes norm as a function of all the
+coefficients from a finite list of locally finite colored
+graphs with finitely many orbits. Only the closed-walk counts
+at the specified vertices are required. The construction uses
+both the source and the target stabilizers, including cases of
+unequal degrees and infinite subgroups. Thus there are only
+countably many such seminorms on each $\C^m$ over all
+metabelian groups. We also prove continuity of the norm
+of a coset combination under algebraic ultraproducts.
+\end{abstract}
+\maketitle
+
+\section{The reduction}\label{s:main}
+For a discrete group $G$ use $B(G)$, the Fourier--Stieltjes
+algebra with its usual norm as the dual of the full group
+$C^*$-algebra. Write
+\begin{equation}\label{e:f}
+             f_c=\sum_{i=1}^m c_i\mathbf1_{g_i H_i},
+                                 \qquad c\in\C^m .
+\end{equation}
+There are no restrictions on the cardinalities of $G$ and its
+subgroups. We take the inner product linear in the first variable.
+
+\begin{theorem}\label{t:graph}
+The whole seminorm $c\mapsto\|f_c\|_{B(G)}$ is determined by
+finite combinatorial data and the tables of rooted closed-walk
+counts for all color words on finitely many connected locally
+finite directed colored graphs. Each graph has a group acting
+with finitely many vertex orbits which is a subquotient of $G$.
+In particular for each $m$ there are only countably many such
+seminorms over all metabelian groups.
+\end{theorem}
+
+\begin{theorem}\label{t:ultra}
+Fix $m,c$ and an ultrafilter. For a family of groups with
+lists as in \eqref{e:f}, use the algebraic ultraproduct group
+and the corresponding ultraproduct cosets. The norm of
+\eqref{e:f} on this group is the ultralimit of the norms.
+\end{theorem}
+
+A finite group formula often uses a trace of the absolute
+value of one operator. Here we use a variational formula with
+a positive operator in a commutant. The reduction to a
+\emph{finite} set of colors is important. Passing to all
+possible finite collections of auxiliary orbit relations at
+once would not imply countability.
+
+\section{A variational formula}\label{s:var}
+Let $\pi$ be a unitary representation on $\HH$,
+$\M=\pi(G)'$, and $f(g)=\langle\pi(g)x,y\rangle$. Then
+\begin{equation}\label{e:var}
+ \|f\|_{B(G)}=
+ \inf_{T\in\M,\ T>0}
+       \tfrac12\big(\langle Tx,x\rangle+
+                         \langle T^{-1}y,y\rangle\big),
+\end{equation}
+where $T>0$ requires a bounded inverse. We include a proof.
+By the quotient norm of a $C^*$-algebra representation and
+Kaplansky density the left side is
+$\sup_{V\in\M',\|V\|\le1}|\langle Vx,y\rangle|$.
+For $D\in\M$ form the seminorm
+\[
+ p(D)=\inf_{D=\sum B_j^*A_j}
+           \tfrac12\sum_j(\|A_jx\|^2+\|B_jy\|^2),
+             \qquad A_j,B_j\in\M ,
+\]
+with finite sums. Subadditivity follows by concatenation,
+homogeneity by scaling. Every contraction $V$ above gives
+$|\langle VDx,y\rangle|\le p(D)$. Conversely take a linear
+functional dominated by $p$ attaining $p(1)$ at the identity,
+by Hahn--Banach. Its value on $B^*A$ is bounded in modulus
+by $\|Ax\|\|By\|$ by reciprocal scaling. This defines a
+contraction from $\overline{\M x}$ to $\overline{\M y}$
+through its pairings on $Ax,By$. It intertwines $\M$ by
+moving an element to the other side with its adjoint, so
+extension by zero is in $\M'$. Hence $p(1)=\|f\|_{B(G)}$.
+
+For a decomposition of $1$, stack the $A_j,B_j$ into
+operators $A,B$. Then $B^*A=1$, so $T=A^*A$ is invertible
+and $T^{-1}\le B^*B$ by compressing $B$ with the projection
+$A T^{-1}A^*$. Conversely $A=T^{1/2}$, $B=T^{-1/2}$
+give a decomposition. This proves \eqref{e:var}.
+
+\section{A finite set of orbit matrices}\label{s:orbit}
+Take the permutation representation on the disjoint union of
+the $G/H_i$. Use
+\[
+                   x=\sum_i c_i e_{H_i},
+            \qquad y=\sum_i e_{g_i H_i},
+\]
+so that $f$ is \eqref{e:f}. We may add further transitive
+permutation representations with these vectors extended by
+zero. For any finite union of transitive $G$-sets, the
+commutant consists of the bounded matrices constant on
+orbits of ordered pairs. An entry can be nonzero only when
+the two point stabilizers are commensurable, meaning their
+intersection has finite index in each. Indeed its orbit
+has row and column degrees the corresponding indices, and
+a row or column of a bounded matrix is square summable.
+With both indices finite the orbit indicator is itself
+bounded, by the row and column sum estimate.
+
+Partition the support points used in $x$ into classes of
+commensurable stabilizers, using all $m$ points even if a
+coefficient vanishes. Do this separately for $y$. In each
+class with points $z_i$, take the intersection $L$ of their
+stabilizers and add a separate copy of $G/L$. Include as
+colors the orbit matrices for the maps
+\begin{equation}\label{e:colors}
+                       e_{gL}\longmapsto e_{g z_i}
+\end{equation}
+and their adjoints, extended by zero elsewhere. These have
+finite degrees. Also include the diagonal projections to
+all the transitive sets as loop colors. Let $\D$ be the
+unital $*$-algebra generated by this finite list. From now on
+$\HH,\pi,\M$ refer to the enlarged representation.
+
+Take one root in each of the $b$ transitive sets, using
+the identity coset in the added copies. Let $\Omega$ be
+the tuple of their unit vectors in $\HH^{\oplus b}$, and
+let matrices act diagonally there. Write $B_j\in\D$ for the
+sum of the maps in one source class with coefficients $c_i$,
+and $C_j\in\D$ for the sum in one target class with coefficients
+one. For every $T\in\M$,
+\begin{equation}\label{e:root}
+     \langle Tx,x\rangle=\sum_j\langle T B_j\Omega,B_j\Omega\rangle,
+\qquad
+     \langle Ty,y\rangle=\sum_j\langle T C_j\Omega,C_j\Omega\rangle .
+\end{equation}
+Indeed different classes have zero cross entries for every
+commutant operator, and a class sum acting on $\Omega$ gives
+its whole vector in one copy.
+
+\begin{lemma}\label{l:restrict}
+In \eqref{e:var} one can restrict $T$ to positive invertible
+elements of the norm closure of $\D$.
+\end{lemma}
+\begin{proof}
+We give the compression argument explicitly to handle
+nontracial root states. Complete $\M$ on $\Omega$ with
+$\|A\Omega\|^2=\varphi(A^*A)$, where
+$\varphi(A)=\langle A\Omega,\Omega\rangle$.
+Left multiplication acts boundedly. The orbit matrices $E$
+of finite row and column degrees $r_E,s_E$, normalized by
+$\sqrt{s_E}$, form an orthonormal basis on this completion:
+columns at one root per orbit determine an invariant matrix,
+and truncation to finitely many pair orbits approximates
+these columns in square norm. Right multiplication by every
+such $E$ is bounded as well. Indeed
+$\|AE\Omega\|^2\le s_E^2\|A\Omega\|^2$ by summing at most
+$s_E$ columns at the source root, each of the same norm as
+the corresponding representative column of $A$.
+
+For every $T\in\M$, direct counting at the two roots gives
+\begin{equation}\label{e:ratio}
+                \varphi(ET)=(r_E/s_E)\varphi(TE).
+\end{equation}
+Thus a product of orbit matrices is homogeneous: every orbit
+in it has ratio the product of the ratios, by moving the
+factors round one at a time and testing with each reverse
+orbit. Such a product has only finitely many orbits in it
+by finite degrees. Let $P$ project onto
+$\mathcal K=\overline{\D\Omega}$. This projection preserves
+the orthogonal spaces for each ratio since $\D$ is spanned
+by homogeneous products. Adjoint on the orbit coefficients,
+taking each matrix to its reverse and conjugating scalars,
+is antiunitary times $\sqrt{r_E/s_E}$ on each ratio space.
+It interchanges the corresponding parts of $\mathcal K$
+of reciprocal ratios, up to this factor. In particular if
+$T=T^*\in\M$, then $\xi=P T\Omega$ is a limit of
+$Q_n\Omega$ with $Q_n=Q_n^*\in\D$. To see this, truncate
+to finitely many reciprocal pairs of ratio spaces, approximate
+in each by homogeneous polynomials and symmetrize. The
+adjoint is bounded on each such finite collection.
+
+For $T$ in \eqref{e:var} compress its left action to
+$T_0=P T|_{\mathcal K}$. The right actions of $\D$ commute
+with $P$: each right orbit generator has adjoint the right
+action of a scalar times the reverse by \eqref{e:ratio}, and
+$\mathcal K$ is invariant under both. Thus
+\[
+            Q_n B\Omega\longrightarrow T_0 B\Omega
+                              \qquad(B\in\D)
+\]
+by right multiplication of the preceding approximation.
+On $\mathcal K$, the self-adjoint $Q_n$ converge to $T_0$
+on a dense subspace. Consequently their two resolvents at
+$\pm\ii$ converge strongly: check first on the images of
+that subspace by $T_0\mp\ii$ using the uniform resolvent
+bound. Polynomial approximation in the two resolvents gives
+strong convergence for each continuous function vanishing
+at infinity, and for constants plus such functions.
+
+Choose a real continuous function $h$ equal to the identity
+on a positive compact interval containing the spectrum of
+$T$, bounded below by a positive constant and constant off
+a compact set. Apply the convergence to $h$ and $1/h$.
+The compressions of $h(Q_n)$ and their inverses to $\mathcal K$
+converge strongly to $T_0$ and $T_0^{-1}$. Since
+$T_0^{-1}\le P T^{-1}|_{\mathcal K}$ by the inverse compression
+inequality, \eqref{e:root} gives a limiting cost no greater
+than the cost of $T$. The operators $h(Q_n)$ lie in the
+required norm closure.
+\end{proof}
+
+\section{Proofs of the theorems}\label{s:end}
+\begin{proof}[Proof of Theorem~\ref{t:graph}]
+Use the directed colored graphs of \eqref{e:colors}, their
+reverses and the projections. Read matrix products from right
+to left. The diagonal entry at a root of any color word is
+a closed-walk count. Every component containing a root has
+a group with at most $b$ vertex orbits: an element of $G$
+taking two vertices of that component to one another preserves
+the component. Take the image of this subgroup in the graph
+automorphism group.
+
+It suffices to know the finite recipe for $B_j,C_j$,
+the degrees and the rooted closed-walk tables. Indeed by the
+proof of Lemma~\ref{l:restrict} we take the infimum in
+\eqref{e:var} over $h(Q)$ for self-adjoint polynomials
+$Q$ in the colors and continuous real $h$ bounded above
+and bounded away from zero on the positive side
+($0<\inf h\le\sup h<\infty$ on $\R$). Use formal
+symmetrization to list these $Q$. For each polynomial we
+have a bound for its norm from the degrees and coefficients.
+On the resulting compact interval approximate $h$ and $1/h$
+by polynomials. All the required costs are determined by
+\eqref{e:root} and the tables. For metabelian $G$ apply
+\cite[Theorem 1.1]{T} to each of the finitely many rooted
+components. All extra combinatorial data run through a
+countable set.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:ultra}]
+Write $G$ for the ultraproduct, $G_n$ for the factors, and
+$f,f_n$ for the corresponding functions. Their norms are at
+most $\sum_i|c_i|$. For a finite formal sum $a=\sum_j a_j u_{w_j}$
+of group elements with representatives $w_{jn}$, form
+$a_n$ in the same way. Then
+\[
+             \lim_{\mathcal U}\|a_n\|_{C^*(G_n)}
+                                      \le \|a\|_{C^*(G)} .
+\]
+Indeed use isometric representations of the full group
+algebras in the factors and take the Hilbert space
+ultraproduct. The componentwise group action gives a unitary
+representation of $G$ and the norm of the represented sum
+is the ultralimit, by taking almost maximizing vectors.
+As $f(a)=\lim_{\mathcal U} f_n(a_n)$, this proves
+$\|f\|_{B(G)}\le\lim_{\mathcal U}\|f_n\|_{B(G_n)}$.
+
+For the reverse bound choose the classes in Section~\ref{s:orbit}
+in the ultraproduct. Form the \emph{same} intersections in
+the factors. All the finite indices used in constructing
+the colors hold on a set in the ultrafilter by \L o\'s's
+theorem, since each fixed finite index is a first-order
+condition. Work in the group language with a subgroup
+predicate and a marked element for each input coset.
+Thus the same list of colors gives uniformly bounded
+commutant operators on that set. For each fixed word $W$
+the quantities
+\[
+                 \langle W x,x\rangle,\qquad
+                 \langle W y,y\rangle
+\]
+agree with the corresponding quantities in the factors on
+a set in the ultrafilter. In fact the individual matrix
+entries are counts of paths of bounded length between marked
+vertices, with a fixed finite bound on branching. Existence
+of a prescribed number of distinct paths and absence of
+more are first-order, using representatives of cosets and
+testing equality in the indicated quotients.
+
+For any $h(Q)$ as above use exactly this polynomial $Q$ in
+the factors. Uniform polynomial approximation of $h,1/h$ on
+a common spectral interval gives convergence along the
+ultrafilter of both cost terms. Each factor cost bounds its
+own norm from above by \eqref{e:var}. We did not use
+\eqref{e:root} in the factors: their stabilizers may admit
+additional commensurations. Take the infimum in the limit
+to finish the proof.
+\end{proof}
+
+\begin{thebibliography}{T}
+\bibitem{T} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/tidy.pdf}{Countably many return laws for locally finite graphs with metabelian symmetry}.
+\end{thebibliography}
+\end{document}

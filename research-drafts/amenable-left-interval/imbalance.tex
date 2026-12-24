@@ -1,0 +1,451 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.92in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\qb}{\overline{\mathbb Q}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\K}{\mathcal K}
+\newcommand{\dd}{\,d}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Sym}{\mathfrak S}
+\newcommand{\W}{\mathcal W}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GSp}{\operatorname{GSp}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\ei}{\epsilon}
+\newcommand{\Ff}{\mathbb F_2}
+
+\newcommand{\M}{\mathcal M}
+\newcommand{\one}{\mathbf1}
+\newcommand{\Nn}{\mathbb N}
+\title[Unequal degrees and a cubic obstruction]{Unequal orbital degrees, a trace with geometric weights\\
+and a cubic obstruction}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+The first unequal-degree case in the norm of a row of
+subgroup indicators gives a trace with geometric weights.
+Its leading correction to the square root agrees exactly
+with that of a cubic graph. We separate the values at all
+positive integers in the problem. The first three tests
+use moments through order eight. An odd multiple of three
+is required in a short interval containing none.
+\end{abstract}
+\maketitle
+
+\section{The separated value}
+Fix an integer $L\ge3$ and put
+\[
+        z=1/L,\qquad g(x)=\sqrt{1+2zx},\qquad
+        b_L=\begin{cases}
+              49/50& L=3,\\
+              1-z^2/6 & L\ge4 .
+             \end{cases}
+\]
+Write $S$ for the unilateral shift on coordinates
+$0,1,\ldots$ and use the ordinary unnormalized trace.
+For $d\ge2$ let
+\begin{equation}\label{e:T}
+ h_d=\operatorname{diag}((1-1/d)d^{-j})_{j\ge0},\qquad
+ T_d(z)=\Tr\sqrt{h_d(I+z(S+S^*))h_d},\qquad
+ T=T_2(z).
+\end{equation}
+Thus $T<b_L$ as shown below. In the normalization for
+Schur norms the first value is
+\[
+           1.69697019855<\sqrt3\,T_2(1/3)<1.69697019856 .
+\]
+
+Use the orbital setup \cite[\S3]{A} on an arbitrary
+discrete group. In detail, $K$ is a subgroup, $\chi$
+a character of $K$ into $\{\pm1\}$ and $t\notin K$.
+On the representation induced by $\chi$, let $e$ be
+the identity coset vector and $w=\pm\pi(t^{-1})e$.
+Define the normalized cost
+\begin{equation}\label{e:cost}
+    F=\inf_{U\in\M,\ U>0}
+    \frac{\varphi(U)+2z\Re\langle Uw,e\rangle+
+                       \varphi(U^{-1})}{2},
+\end{equation}
+using boundedly invertible $U$ in the commutant $\M$
+and the vector state $\varphi$ at $e$. This is the norm
+divided by $\sqrt L$ after rescaling in \cite[(1)]{A}.
+The orbital degrees are
+\[
+        p=[K:K\cap t^{-1}Kt],\qquad q=[K:K\cap tKt^{-1}],
+\]
+both assumed finite. If the two characters disagree on
+the first intersection after transport by $t$, then
+$F=1$. Otherwise use the signed orbital operator
+$Q\in\M$ of \cite[\S3]{A}. Its columns have $p$ entries
+of absolute value $1/p$, its rows $q$ such entries, and
+\begin{equation}\label{e:rat}
+   \langle Uw,e\rangle=\varphi(UQ),\qquad
+                     \varphi(QU)=(q/p)\varphi(UQ).
+\end{equation}
+For $p=q$, $F$ is the mean of $g$ for the root law
+of $J=(Q+Q^*)/2$.
+
+\begin{theorem}\label{t:sign}
+In the case of character agreement the following hold.
+\begin{enumerate}
+\item For $\{p,q\}=\{1,d\}$, $d\ge2$, the value is
+$T_d(z)$. The only value below $b_L$ for unequal degrees
+is $T$, given exactly by degrees one and two.
+\item For equal degrees, $F<b_L$ requires one of the following.
+Here $J$ is described on its connected component at the root.
+\begin{itemize}
+\item A signed matching or a signed cycle or double ray
+with its adjacency divided by its degree. All give $F<T$.
+\item A signed simple cubic graph with adjacency divided
+by three.
+\item Only at $L=3$, the all-negative complete graph on
+five vertices up to switching signs at vertices, with
+adjacency divided by four. It gives $F<T$.
+\end{itemize}
+\item If the cubic graph is bipartite or is $K_4$ then
+$F\ne T$. In particular, for groups with a metabelian
+normal subgroup and elementary abelian two-group quotient,
+the only orbital cost equal to $T$ comes from degrees one
+and two.
+\end{enumerate}
+\end{theorem}
+The last group assertion uses only that the action on the
+underlying cubic graph is transitive on ordered edges.
+The proof also applies to the ordinary indicator situation
+where all signs are positive.
+
+\section{A nontracial calculation}\label{s:trace}
+Suppose $p=1$, $q=d\ge2$. Swapping the two vectors by
+translation, interchanging $t$ and $t^{-1}$, gives the
+other order with the same real part. Since every column
+has just one entry, $QQ^*=dI$. Put $V=Q^*/\sqrt d$,
+an isometry. From \eqref{e:rat},
+\[
+                     \varphi(VUV^*)=d^{-1}\varphi(U).
+\]
+The state is faithful since the translates of $e$ span.
+Consequently $V^j V^{*j}\downarrow0$. With $P=I-VV^*$
+we obtain the shift model $V=S\otimes I$ on the orthogonal
+sum of the copies $V^j P\mathcal H$ of $P\mathcal H$.
+The operators $V^iPV^{*j}$ form matrix units in $\M$.
+On $V^i P U P V^{*j}$ the state vanishes for $i\ne j$
+by moving factors via \eqref{e:rat}. The diagonal entries
+have weights $(1-1/d)d^{-j}$ times the state
+$\varphi(P\,\cdot\,P)/\varphi(P)$.
+
+Compress the multiplicity space to its state vector
+$Pe/\|Pe\|$. This preserves the first two terms of
+\eqref{e:cost} in the state with density $h=h_d$ and
+can only decrease the inverse term by the compression
+inequality for inverses. Conversely every operator on
+the shift coordinate alone belongs to $\M$ with the
+identity on the multiplicity space. Since
+$Q=\sqrt d\, S^*$ on that coordinate, the infimum becomes
+\[
+             \frac12\inf_{U>0}\Tr(AU+hU^{-1}),\qquad
+ A=h+z(Qh+hQ^*)=h^{1/2}(I+z(S+S^*))h^{1/2}.
+\]
+This equals $\Tr B$ for $B=(h^{1/2}Ah^{1/2})^{1/2}$.
+Indeed $\sqrt{1-2z}\,h\le B\le\sqrt{1+2z}\,h$ by operator
+monotonicity, so $B=h^{1/2}Rh^{1/2}$ for a bounded
+positive invertible $R$, using the form on the dense
+range of $h^{1/2}$. Thus $A=RhR$. Completing the square
+in Hilbert--Schmidt norm, or taking the squared difference
+of $U^{1/2}Rh^{1/2}$ and $U^{-1/2}h^{1/2}$, proves the
+claim with equality at $U=R^{-1}$. This gives \eqref{e:T}.
+
+\subsection*{Coefficients}
+Write $T_d(z)=1-\sum_{m\ge1} C_{2m}(d)z^{2m}$.
+For a walk of $2m$ steps $\pm1$ with total zero, write
+$j_i$ for the heights before the steps after subtracting
+the minimum. Then
+\begin{equation}\label{e:coeff}
+   C_{2m}(d)=\frac1{2m}\sum_{\rm walks}
+     \int_0^\infty\prod_{i=1}^{2m}
+              \frac1{1+d^{2j_i}x^2}\,\frac{\dd x}{\pi}.
+\end{equation}
+To prove this first truncate to $N$ coordinates. In the
+formula $\sqrt y=\int_0^\infty\log(1+y/x^2)\dd x/\pi$,
+subtract the trace at $z=0$. Factoring the determinant
+leaves $\log\det(I+zD(S+S^*)D)$ where
+$D=h(h^2+x^2)^{-1/2}$ and all matrices are truncated.
+The logarithmic series has zero odd traces and negative
+even terms, so the contributions to the deficit add
+by monotone convergence. Pass to the infinite matrix.
+Indeed truncating to the first $N$ rows of
+$h(I+z(S+S^*))^{1/2}$ changes its trace norm by at
+most $d^{-N}$, the sum of the omitted row lengths.
+For each walk sum over the possible minimum heights $k$
+by rescaling $x$ by $(1-1/d)d^{-k}$, giving
+\eqref{e:coeff}. Since $\|D(S+S^*)D\|\le2$, also
+\begin{equation}\label{e:tail}
+   C_{2m+2}(d)\le 4\frac{m}{m+1}C_{2m}(d),\qquad
+   C_2(d)=\frac1{2(d+1)}.
+\end{equation}
+The latter follows by partial fractions. For $d=2$ the
+next two are
+\[
+                    C_4=\frac{127}{1080},\qquad
+                    C_6=\frac{47531}{291600}.
+\]
+See Section~\ref{s:check} for reproducible rational checks.
+In particular
+\begin{equation}\label{e:simple}
+          1-\frac{z^2}6-\frac{127 z^4}{1080(1-4z^2)}
+                      \le T<1-\frac{z^2}6.
+\end{equation}
+
+\section{Eliminating other degrees}\label{s:other}
+For $d\ge3$ equations \eqref{e:tail} give
+\[
+          1-T_d(z)\le-\frac{\log(1-4z^2)}{8(d+1)} .
+\]
+At $z=1/3$ this is below $1/50$, and for $z\le1/4$
+it is below $z^2/6$ by bounding the ratio to $z^2$ at
+$1/4$. For instance sum through degree four in $4z^2$
+and bound the remaining geometric series with factor
+$1/5$. For unequal degrees both at least two,
+\cite[Lemma 3.1]{A} bounds $F$ below by the mean of
+$g$ under a probability on $[-1,1]$ of mean zero and
+second moment $(1/p+1/q)/4\le5/24$.
+
+For such a probability of second moment at most $a$ the
+quadratic through $-1,a$ with contact of order two at $a$
+gives the lower bound
+\[
+                  B_a=\frac{a\,g(-1)+g(a)}{1+a}.
+\]
+Indeed the third derivative is positive and the quadratic
+coefficient negative. For $L=3$ we have $B_{5/24}>49/50$.
+For $z\le1/4$ use $a=1/4$. The ratio $(1-B_{1/4})/z^2$
+increases with $z$ by the binomial expansion and at
+$z=1/4$ is below $1/6$. This proves the unequal-degree
+assertion, using the check of $T<b_3$ in Section~\ref{s:check}.
+
+For equal degrees with $J\ne0$, the orbit and its reverse
+are disjoint or identical. In the latter case $Q^*=Q$,
+since the two possible signs are fixed by equivariance
+and the negative choice gives $J=0$. Thus $J$ is a
+signed adjacency divided by its degree $r$, with $r=2p$
+or $p$, respectively. Its root law has mean zero and
+second moment $1/r$. By the preceding bounds only $r\le3$
+remains, except possibly $r=4$ at $L=3$.
+
+In this last case use the cubic through $-1,1/4,1$
+with double contact at $1/4$. This is again a minorant by
+the sign of the fourth derivative. Its cubic coefficient
+$\kappa$ is positive. The mean is at least
+\[
+                     B_{1/4}+\kappa(\E x^3+3/16).
+\]
+Here $64\E x^3$ is an even integer at least $-12$ by
+counting triangles. At $-12$ the neighbors form a clique,
+so the component is $K_5$, and the triangles at the root
+give the all-negative signing by switching. Its cost is
+$B_{1/4}<T$. Otherwise $B_{1/4}+\kappa/32>49/50$.
+The inequalities at $L=3$ are included in the checker.
+
+The cases of degrees one and two have cost at most
+$(g(1)+2g(-1/2))/3$ by the cycle ordering
+\cite[Theorem 1.1 and \S6]{A}. Indeed the second grid
+of order two giving one cannot occur for these simple
+graphs. The quadratic Taylor polynomial of $g$ with
+its cubic term added is a majorant by the negative fourth
+derivative. Hence this bound is at most
+$1-z^2/4+z^3/8<T$ by \eqref{e:simple}.
+
+\section{The cubic obstruction}\label{s:cubic}
+The action preserves signs up to switching, so it preserves
+every signed closed walk weight. In the cubic case it is
+transitive on ordered edges, since $r=p=3$ and reversal
+preserves the orbit.
+
+First, for the indicated group class a nonbipartite
+component must be $K_4$. Restrict to the component
+stabilizer, still transitive on ordered edges, and call
+its metabelian normal subgroup $H$ with elementary abelian
+two-group quotient. The $H$-stabilizer of each vertex is
+transitive on its three neighbors. Indeed its orbits form
+a transitive set for an elementary abelian two-group and
+their number divides three. Hence $H$ is transitive along
+paths of even length, thus on the component in the
+nonbipartite case. The vertex orbits of $H'$ carry a
+transitive abelian action. Stabilizers in such an action
+are trivial on the orbit set, so all neighbors of a
+vertex are in one $H'$-orbit. Even paths show again that
+$H'$ is vertex transitive. Its image is a regular abelian
+group of translations. The three neighbors of the identity
+are closed under inversion and transitively permuted by
+automorphisms induced by the vertex stabilizer. Since some
+neighbor is an involution all three are. They generate
+an elementary abelian group of rank two or three. Rank
+three gives the bipartite cube, leaving $K_4$.
+
+On $K_4$ all triangle products agree by transitivity on
+vertices. Up to switching we have the positive or negative
+complete graph. Its law for $J$ has atoms $1,-1/3$ of
+masses $1/4,3/4$ or their negatives. The negative choice
+has cost at most $1-z^2/6-z^3/9<T$ by the cubic Taylor
+bound. For the positive choice the cost is at least
+\[
+         1-z^2/6+z^3/9-\frac{5}{8}\frac{7}{27}
+                                  \frac{z^4}{1-4z^2}
+                      >1-z^2/6.
+\]
+Indeed the odd terms from degree three on are positive,
+and the even tail uses the fourth moment and $|x|\le1$.
+
+\subsection*{The moment tests}
+Suppose the graph is bipartite. Let $Y$ have the root
+law of the square of the signed adjacency $3J$, so
+$0\le Y\le9$. By symmetry the cost is $\E D(Y)$ with
+\[
+       D(y)=\frac{g(\sqrt y/3)+g(-\sqrt y/3)}2
+               =\sqrt{\frac{1+\sqrt{1-4z^2 y/9}}2}.
+\]
+Write $w_{2j}=\E Y^j$. Each $w_{2j}$ for $j\ge1$ is an
+odd multiple of three. It is divisible by three by sorting
+returns by their first edge and using transitivity. It
+is odd since modulo two it is the squared norm of the
+row of the $j$th adjacency power, congruent to its row
+sum $3^j$ after ignoring signs. The first moments satisfy
+\[
+           w_2=3,\qquad 9\le w_4\le27 .
+\]
+All derivatives of $D$ of positive order are negative by
+its series, whose initial terms are
+\[
+    D(y)=1-\frac{z^2 y}{18}-\frac{5z^4 y^2}{648}
+                        -\frac{21z^6 y^3}{16\cdot729}-\cdots .
+\]
+If $w_4=9$ we have $Y=3$ and $D(3)>T$. If $w_4\ge21$,
+the displayed terms through degree two in $y$ give
+$\E D(Y)<T$. For both statements use the checks below
+when $L=3,4,5$. For $L\ge6$ the latter follows from
+\eqref{e:simple}. For the former, the deficit after
+$z^2/6$ in $1-D(3)$ is at most
+$45 z^4/(648(1-4z^2))<127 z^4/1080$.
+
+This leaves $w_4=15$. Necessarily
+\[
+          75\le w_6\le111 .
+\]
+The first inequality is Cauchy--Schwarz. The second follows
+from $\E(9-Y)(Y-2)^2\ge0$. For $L\ge6$ we have
+\[
+ 1-\E D(Y)\le\frac{z^2}6+\frac{75z^4}{648}
+                     +\frac{21\cdot111}{16\cdot729}
+                                \frac{z^6}{1-4z^2}
+           <\frac{z^2}6+\frac{127z^4}{1080}+\frac{16z^6}{100}.
+\]
+The strict comparison reduces to $z=1/6$ after cancellation.
+Thus $\E D(Y)>T$. The coefficient $127/1080$ in
+\eqref{e:T} would require $w_4=381/25$ to match exactly.
+
+\subsection*{The three small cases}
+The following table gives lower or upper bounds on
+$\E D(Y)$ by averaging $D$ over the indicated nodes. Give
+two nodes weights matching moments $1,3$, and three nodes
+weights matching $1,3,15$. In each row a lower bound exceeds
+$T$, or an upper bound is less than $T$, by more than
+$3\cdot10^{-8}$.
+\[
+\begin{array}{c|l|c|l}
+ L&\text{condition}&\text{bound}&\text{nodes}\\\hline
+ 3&w_6\le87 &\text{lower}&0,4,9\\
+ 3&w_6=93 &\text{lower}&(11\pm\sqrt{109})/6,\ 9\\
+ 3&w_6\ge99 &\text{upper}&(9\pm\sqrt{33})/2\\
+ 4&w_6\le99 &\text{lower}&0,3,9\\
+ 4&w_6\ge105 &\text{upper}&5\pm\sqrt{10}\\
+ 5&\text{all}&\text{lower}&2,9
+\end{array}
+\]
+For each row interpolate at the indicated nodes, using
+double contact at interior nodes and simple contact at the
+endpoints. For lower bounds the error product contains one
+factor $y-9$ and all other factors are nonnegative.
+For upper bounds the product is nonnegative. The sign
+of the next derivative thus gives the asserted direction.
+The leading coefficient of each polynomial is negative
+by the sign of the corresponding divided difference.
+For rows one and four replace $w_6$ by its indicated upper
+bound and for rows three and five by the lower bound.
+The nodes and weights then match every required moment
+by substitution. The last row uses moments through $w_4$.
+
+For row two,
+$\E Y(9-Y)(Y-7/2)^2\ge0$ gives $w_8\le690$.
+As $w_8$ is an odd multiple of three, $w_8\le687$.
+Use this upper bound in the polynomial of degree four.
+The nodes give precisely the moments $1,3,15,93,687$,
+as can be seen by multiplying out
+$(y-9)(3y^2-11y+1)$. This explains the last use of
+integrality. The table exhausts the options by the same
+congruence for $w_6$.
+
+\section{Rational checks}\label{s:check}
+Run \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/imbalance.py}{\texttt{python3 imbalance.py}}
+using just the standard library. It checks the small
+comparisons above, including
+\[
+\begin{array}{c|c}
+  L&\lfloor10^{12}T\rfloor\\\hline
+ 3&979746200944\\
+ 4&989078947165\\
+ 5&993133920442
+\end{array}
+\]
+For \eqref{e:coeff} it expands at each pole in the variable
+$1+4^j x^2$ and integrates each reciprocal power $k$
+with $\dd x/\pi$, giving
+$2^{-j-1}\binom{2k-2}{k-1}/4^{k-1}$.
+For $T$ take $N=44$ coordinates at cost at most $2^{-44}$
+in the trace. To compare each square root of an eigenvalue
+with $a/b$, $b=10^{17}$, use the successive leading
+determinants for $(a/b)^2 I-h_2(I+z(S+S^*))h_2$,
+rescaled by positive factors. They satisfy
+\[
+ P_{-1}=0,\quad P_0=1,\quad
+ P_j=L(4^j a^2-b^2)P_{j-1}-b^4 P_{j-2}\quad(1\le j\le N).
+\]
+Sign changes from $P_0$ on, skipping zeros, count the
+eigenvalues strictly larger than $(a/b)^2$ by tridiagonal
+elimination and strict interlacing. Bisecting on this
+grid gives total width at most $N/b$ before adding the
+truncation error. All other square roots are enclosed by
+integer square roots after scaling. This finishes the
+proof of Theorem~\ref{t:sign}.
+\begin{thebibliography}{T}
+\bibitem{A} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/arcs.pdf}{The first accumulation after each block of $\omega^\omega$ derivatives}.
+\end{thebibliography}
+\end{document}

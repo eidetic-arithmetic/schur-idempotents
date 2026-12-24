@@ -17,3 +17,7 @@ Cited companion notes are included as draft LaTeX sources, along with the [incid
 ## The exact half-line (new research draft)
 
 [The exact half-line and the order of the Schur idempotent norm spectrum](exact-half-line/) joins the first interval to the entire half-line at the attained endpoint approximately 1.27470512367257, including the fixed-girth perfect-kernel result. Includes the original paper and a separate certificate and dependency package; see its own verification limits. This does not replace the published Paper I or any older draft.
+
+## An amenable left interval at the balanced cubic tree
+
+[New research draft](amenable-left-interval/) proposes actual six-shift indicator Schur norms throughout a punctured left neighborhood of the balanced cubic tree on countable virtually solvable groups of arbitrarily large prescribed finite girth. It extends the earlier finite-group closure construction. The endpoint and right neighborhood in the actual amenable spectrum remain open. Includes the original manuscript, five directly cited proofs and selected companions. See its separate verification record; the analytic proof awaits independent review.

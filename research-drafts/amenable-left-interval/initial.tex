@@ -1,0 +1,276 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.92in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\qb}{\overline{\mathbb Q}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\K}{\mathcal K}
+\newcommand{\dd}{\,d}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Sym}{\mathfrak S}
+\newcommand{\W}{\mathcal W}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GSp}{\operatorname{GSp}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\ei}{\epsilon}
+\newcommand{\Ff}{\mathbb F_2}
+
+\newcommand{\M}{\mathcal M}
+\title[The first two metabelian accumulation points]{The first two accumulation points for\\
+metabelian indicator norms}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+Below $3/\sqrt5$ all Schur norms of indicator translation
+masks on metabelian groups are obtained from cycles, quotients
+of the honeycomb by Eisenstein ideals, and a finite list.
+The only accumulation points in this range are $4/\pi$ and
+the incidence norm of the honeycomb, the latter approached
+only from below. Two disjoint cosets suffice for the whole
+list, including the first value outside the closure from
+finite metabelian groups.
+\end{abstract}
+\maketitle
+
+\section{The list}
+Write $\M$ for the finite Schur multiplier norms of
+$(\mathbf1_E(x^{-1}y))_{x,y\in G}$ for subsets of discrete
+metabelian groups. Let $\M_{\rm f}$ be the closure from
+finite groups of the same class. Use vertex versus edge
+incidence norms as in \cite{H}. Put
+\begin{align*}
+ c_m &=\frac2m
+ \begin{cases}
+ \cot(\pi/(2m)) &m\ \text{even},\\
+ \csc(\pi/(2m)) &m\ \text{odd},
+ \end{cases}
+ & c_\infty &= 4/\pi,\\
+ b_m&=(\sqrt2+c_m)/2,
+ & D(t)&=\sqrt{1+\sqrt{1-t}} .
+\end{align*}
+Write $H,P,C$ for the incidence norms in \cite{H} of the
+honeycomb, the infinite cubic tree and the four-cube, with
+$H=1.33553955\ldots$ to eight decimal places,
+$P=1.337120394314411\ldots$, $C=1.338342787782129\ldots$.
+Put $\rho=\exp(\pi\ii/3)$ and $R=\Z[\rho]$. For a proper
+ideal $I$ of $R$, including zero, define
+\[
+ H_I=\int_{\widehat{R/I}}
+       D\left(\frac{|1+\chi(1)+\chi(\rho)|^2}{9}\right)
+                                                   \dd\chi
+\]
+using Haar probability on the additive dual. Thus
+$H_{(0)}=H$.
+
+\begin{theorem}\label{t:list}
+The entire list in $\M$ strictly below $3/\sqrt5$ is
+\[
+\begin{array}{ll}
+ 0,\ 1,\ c_m & (3\le m\le\infty),\\
+ H_I & (I\subsetneq R),\\
+ b_m & (m=4,6,8,10,12,14),\\
+ \displaystyle\frac{1+4D(1/16)}5,\quad
+ \displaystyle\frac{1+4\sqrt2}5,\quad P,\quad C .&
+\end{array}
+\]
+The same list with $P$ deleted gives $\M_{\rm f}$ in that
+range. Each entry of the first list is attained with at
+most two disjoint right cosets of the same subgroup.
+For the second list these descriptions can be taken on
+finite metabelian groups before closure.
+\end{theorem}
+
+\begin{cor}\label{c:two}
+In either spectrum the only accumulation points below
+$3/\sqrt5$ are $4/\pi$ from both sides and $H$ only
+from below. Neither is a second accumulation point.
+\end{cor}
+Indeed the even and odd cycle sequences are respectively
+strictly increasing and strictly decreasing to $4/\pi$.
+Every nonzero ideal is $\alpha R$ with $\alpha\ne0$,
+since nearest lattice point division gives a Euclidean
+algorithm. Its shortest length is $|\alpha|$. Quotients
+therefore converge locally to the honeycomb as the index
+tends to infinity, giving convergence to $H$ by polynomial
+approximation in the rooted spectral formula. Each is
+strictly below $H$ by \cite[\S3]{H}, and there are only
+finitely many ideals of bounded index. This proves the
+corollary.
+
+\section{Incidence graphs and the cubic parameter}\label{s:cubic}
+The reduction \cite[Theorem 1.2]{T} leaves zero, one, the
+circulant of norm $4/3=c_3$, and incidence graphs. The
+underlying connected simple graph $X$ has a metabelian
+group $G$ transitive on vertices and on edges. Conversely
+each such case gives the required two disjoint cosets by
+\cite[\S2]{H}. We check the list by degree $d$.
+
+First, in the unequal case of directed degrees $p<q$
+in \cite[Lemma 2.1]{H}, only $(1,2)$ gives a cost below
+$3/\sqrt5$. For $p=1,q\ge3$ the very same four-row bound
+there is $>1.3417$. For $2\le p<q$ improve the fourth
+moment bound in that lemma to
+\[
+     \E U^2\le\frac{2/p+4/q}{16}\le\frac7{48}.
+\]
+Indeed each of the six balanced words of length four can
+also be read in reverse, with both directions interchanged,
+since all path weights are $1/(p^2q^2)$. Thus at most two
+words need the bound $1/p$ instead of $1/q$. The same
+quadratic minorant with $a=5/24,b=7/48$ gives more than
+$1.3437$. To make explicit the linear sign, the coefficient
+in \cite[Lemma 2.1]{H} is negative at $t=3/38$ by substitution.
+The case $(1,2)$ gives $P$.
+
+At balance use $\tau\sqrt{2+2A/d}$, with adjacency $A$
+and rooted expectation $\tau$. Degree one gives one and
+degree two gives exactly the cycle list, including the
+double ray. Translations suffice for those graphs.
+
+In degree three balance forces transitivity on ordered
+edges. The only nonbipartite case $K_4$ has cost above
+our range. Otherwise \cite[\S3]{H} gives $K_{3,3}$ or a
+graph on two copies of an abelian group with edge
+differences $0,a,b$, where the commutator subgroup acts
+regularly on both parts. Conjugation by a three-cycle in
+a vertex stabilizer acts on translations by
+$a\mapsto b-a,\ b\mapsto-a$ as in \cite[\S1]{T}.
+Identifying $a,b$ with the images of $1,\rho$ makes this
+multiplication by $\rho^2=\rho-1$. Thus the relation
+lattice is an ideal in $R$. The exceptional $K_{3,3}$
+also occurs by taking $I=(1+\rho)$, of index three.
+
+Conversely for every proper ideal the three differences
+are distinct, since each pairwise difference is a unit.
+Multiplication by $\rho^2$ on the first part and the same
+map plus one on the second, together with translations and
+negation interchanging the parts, give the required
+metabelian action, including on the infinite graph.
+Fourier transformation of the bipartite two-step walk
+gives exactly $H_I$, always at most $H$.
+
+\section{Degrees at least four}\label{s:upper}
+We use the codegree and fourth moment tests of \cite[\S4]{H}.
+Degrees six and up give at least
+$\sqrt2-(\sqrt2-1)/6>3/\sqrt5$. At degrees four and five
+the cases with twins in $X$ are complete bipartite graphs
+or cycles with each vertex doubled, including the double
+ray. The former give $b_4$ and $(1+4\sqrt2)/5$.
+The latter give $b_m$, and
+$b_{14}<3/\sqrt5<b_{16}$ while $b_\infty>3/\sqrt5$.
+They are realized by translations and independent flips
+of the two-element fibers. On a complete bipartite graph
+use independent cyclic translations on the parts with
+interchange. These groups are metabelian.
+
+With no twins let $m=\tau A^4$. For $d=5$, the bound
+\cite[(3)]{H} excludes $m\le95$. The moment is a multiple
+of five at most 105. With $n_j$ other vertices sharing $j$
+neighbors with the root, one has
+$105-m=\sum_{j=1}^4 j(4-j)n_j$, which cannot be five.
+At 105 all positive codegrees among distinct vertices
+are four. Thus a component of the bipartite double is
+$K_{6,6}$ minus a matching. Indeed the root shares four
+positions with five others, each position omitted by one
+of them. Any two of the others must share a fourth position
+beyond their three common root positions, forcing the same
+one new position throughout.
+
+If $X$ is nonbipartite it is $K_6$, of cost above
+$3/\sqrt5$ by direct calculation. In the bipartite case
+the part-preserving subgroup would act doubly transitively
+on the six matching labels by transitivity on ordered edges.
+This is impossible for a metabelian group. In its faithful
+permutation image the commutator is nontrivial abelian
+and transitive by primitivity, hence regular. Its five
+nonidentity elements would all have equal order by the
+point stabilizer action, impossible at order six.
+
+At $d=4$ the same moment test excludes $m\le32$.
+If $m=36$ then $n_3$ is even by \cite[\S4]{H} and
+$6n_3+2n_2=8$. Thus $n_2=4,n_1=4,n_3=0$.
+Every edge belongs to two squares, since the number
+per edge is $m/4-7$. Hence on the double the squares
+link the incident edges at each vertex by a simple
+two-regular graph on four points, a cycle. Apply
+\cite[Theorem 1.2]{F}. Its sharp lower bound
+$1.3417632242\ldots$ is above our cutoff.
+
+For $m\ge40$, the analysis in \cite[\S4]{H} leaves
+$K_5$, $K_{5,5}$ minus a matching, and the cases with
+all positive codegrees two, of part sizes seven or eight
+in the double. The first has cost above $3/\sqrt5$.
+The second gives $(1+4D(1/16))/5$, realized by the affine
+group on five labels with part interchange.
+
+At size seven the graph must be bipartite by the trace
+test there. We exclude metabelian symmetry. In the finite
+permutation image the part-preserving subgroup $J$ acts
+faithfully on each side since there are no twins. Its
+order is divisible by fourteen by edge transitivity on
+28 edges of the full group of order $2|J|$. It is transitive
+of prime degree seven, so its nontrivial abelian commutator
+is transitive and regular on each side. Here $J$ cannot
+be abelian by its order. Label both sides by this group
+$\Z/7$ of translations. The stabilizer of zero on the
+first side acts faithfully by automorphisms on translations
+and has even order, so contains inversion. On the other
+side that element acts by $y\mapsto b-y$. The three missing
+neighbors of zero must therefore be a three-term arithmetic
+progression. This contradicts codegrees two, since the
+sets of missing neighbors of two distinct vertices then
+meet in exactly one position by inclusion-exclusion,
+whereas one step of such a progression gives two.
+
+At size eight the bipartite graph gives $C$. Otherwise
+$X$ has eight vertices and degree four, with one disjoint
+partner per vertex, so $A^2=2I+2J-2R$ with all-ones $J$
+and the partner involution $R$. The eigenvalue four of
+$A$ is simple and the remaining nonzero eigenvalues are
+four signs times two. Zero trace gives one positive and
+three negative. Thus the cost is
+$(2+\sqrt3+3+3\sqrt2)/8>3/\sqrt5$.
+The four-cube itself is realized by translations and a
+cyclic permutation of coordinates.
+
+This finishes the classification. The comparisons near the
+cutoff are in \href{initial.py}{\texttt{python3 initial.py}},
+using \href{honeycomb.py}{\texttt{honeycomb.py}} and
+\href{imbalance.py}{\texttt{imbalance.py}}. The limit and
+gap assertions for finite groups now follow from the listed
+realizations and \cite[Theorem 1.1]{H}.
+\begin{thebibliography}{T}
+\bibitem{F} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/flat.pdf}{Two extremal sign choices on quotients of the square grid}.
+\bibitem{H} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/honeycomb.pdf}{A sharp gap for finite metabelian groups and the incidence norm of a tree}.
+\bibitem{T} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/transport.pdf}{The first indicator norm requiring an infinite metabelian group and a three-step walk bound}.
+\end{thebibliography}
+\end{document}

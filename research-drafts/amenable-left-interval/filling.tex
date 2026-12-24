@@ -1,0 +1,487 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.81in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\qb}{\overline{\mathbb Q}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\K}{\mathcal K}
+\newcommand{\dd}{\,d}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Sym}{\mathfrak S}
+\newcommand{\W}{\mathcal W}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GSp}{\operatorname{GSp}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\ei}{\epsilon}
+\newcommand{\Ff}{\mathbb F_2}
+
+
+\newcommand{\cost}{\mathsf s}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\Def}{\mathcal D}
+\newcommand{\gr}{g}
+\title[A whole interval up to the tree]{A whole interval up to the balanced cubic tree\\
+in the closure of finite-group indicator norms}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+For every even $g\ge2^{18}$, the interval $[T-2^{-g},T]$
+lies in the closure of indicator Fourier norms on finite
+groups. Here $T=1.33800991813542141722\ldots$ is the
+balanced cubic tree value. Six shifts suffice, and the
+incidence graphs before subdivision can have girth at
+least $g$. Every point is also an actual Fourier--Stieltjes
+norm on a countable discrete group. We count diagrams
+with one prescribed relation, retaining its entire length
+in the exponent by charging overlaps to other faces.
+There are exponentially more independent choices at each
+length than the resulting loss in the interpolation.
+\end{abstract}
+\maketitle
+
+\section{The endpoint is included}
+Let $X$ be a connected cubic graph with a group transitive
+on arcs, $A$ its adjacency operator, $\tau$ a vertex state and
+\[
+             \cost(X)=\tau\sqrt{2I+2A/3}.
+\]
+Write $T$ for this number on the cubic tree. Its digits
+are checked in \cite[\S8]{F}. We use the balanced
+spectral mean throughout, which on the tree differs from
+the ordinary Schur norm of its incidence matrix.
+
+\begin{theorem}\label{t:main}
+Fix any even integer $g\ge 262144$. Every number in
+\[
+                           [T-2^{-g},T]
+\]
+is a limit of $\cost(X)$ on finite simple bipartite
+cubic graphs of girth at least $g$ with a group acting
+regularly on arcs. It is also $\cost(X)$ for such a
+graph on a countable vertex set.
+\end{theorem}
+
+\begin{cor}\label{c:group}
+Every point of this interval is the Fourier--Stieltjes
+norm $\|\mathbf1_S\|_{B(G)}$ on a countable discrete
+group, as well as a limit of indicator Fourier norms on
+finite groups, equivalently translation Schur norms there.
+In both statements one may use
+\[
+       G=\langle a,t\rangle,\qquad |a|=3,\quad |t|=2,\qquad
+       S=\langle a\rangle\sqcup\langle a\rangle t .
+\]
+\end{cor}
+\begin{proof}
+Use a regular arc action. Take a generator of a vertex
+stabilizer and the unique element reversing one of its
+arcs. They generate by connectivity. The two-coset
+formula \cite[\S3]{U} identifies the invariant
+factorization cost with $\cost(X)$ and the
+Fourier--Stieltjes norm. On finite groups this agrees
+with the Schur norm.
+\end{proof}
+
+The support bound is sharp by \cite[Theorem 1.2]{F}.
+That paper gives intervals arbitrarily close below $T$
+even with solvable groups, with an upper bound on derived
+length depending on the interval. Here we fill an entire
+left neighborhood by allowing general finite groups.
+We make no amenability assertion for the countable groups
+in Corollary~\ref{c:group}.
+
+\section{The weight of a reduced word}\label{s:weights}
+Label the edges at each vertex by $0,1,2$, one each,
+with the same label at both ends. A reduced word has
+no consecutive equal letters. It specifies a vertex in
+the covering tree rooted at $o$. Write $P$ for simple
+walk on the tree. For a vertex $v$ at even distance
+$n>0$ put
+\[
+      w_n=\sqrt2\sum_{m\ge1}
+            \left|\binom{1/2}{2m}\right| P^{2m}(o,v).
+\]
+On any bipartite quotient with this labeling the
+binomial expansion and unique path lifting give
+\begin{equation}\label{e:words}
+        T-\cost(X)=\sum_{u} w_{|u|},
+\end{equation}
+summing over nonempty reduced words closing at the
+root. All terms are positive. The expansion is absolutely
+convergent up to the spectral endpoints.
+
+\begin{lemma}\label{l:weight}
+At even $n\ge2$ one has
+\[
+                 2^{-n-10} n^{-2}\le w_n\le3\cdot2^{-n}.
+\]
+\end{lemma}
+\begin{proof}
+The walk Green function at distance $n$ at parameter
+$s$ is $G_n(s)=h(s)^n/(1-sh(s))$, where $h$ is the
+first hit generating function of a given neighbor.
+First steps give $h=s(1+2h^2)/3$, with the branch
+vanishing at zero. Thus $h(1)=1/2$, $h'(1)=3/2$,
+$G_n(1)=2^{1-n}$ and $G_n'(1)/G_n(1)=3n+4$.
+At least half the mass is at times $k\le16n$. For
+$k\ge1$,
+\[
+       \left|\binom{1/2}k\right|
+           =\frac{\binom{2k}k}{4^k(2k-1)}\ge\frac1{4k^2}
+\]
+by the largest term of the binomial sum. These estimates
+give both bounds.
+\end{proof}
+
+\section{A pool of relations}\label{s:pool}
+Use three free generators $x_i$ with indices modulo
+three. An even word of colors stands for the word
+in these generators with alternating exponents
+$+1,-1,\ldots,+1,-1$. With each relation include
+its images under cyclic permutation of the colors
+and simultaneous change of all exponent signs. Also
+symmetrize by inverses and cyclic conjugation. A
+\emph{choice} adds the entire resulting set at once.
+
+\begin{lemma}\label{l:pool}
+At every even length $l\ge g$ we can prepare
+$\lfloor2^{l/256}\rfloor$ choices simultaneously so
+that all their symmetrized words satisfy $C'(1/16)$,
+none is a proper power, and different choices are
+disjoint. Each choice has at most $12l$ symmetrized
+words. Thus any common initial segment of distinct
+symmetrized words has length strictly less than
+one sixteenth of the shorter length.
+\end{lemma}
+\begin{proof}
+Represent a choice by the cyclic string
+\[
+           0,(1+b_1),0,(1+b_2),\ldots,0,(1+b_{l/2})
+\]
+for a binary necklace of length $l/2$. Put
+$d_l=\lfloor l/32\rfloor-1$. Require that length-$d_l$
+cyclic blocks of its bits be nonconstant, distinct at
+different starts, and disjoint from all their reversals
+(including reversal at the same start). In addition, for
+each earlier necklace of length $j/2$, $j\le l$, avoid
+all of its length-$d_j$ blocks and their reversals.
+These conditions imply the assertion. In a match of
+length at least $j/16$, the alternating constant positions
+must coincide, since otherwise there is a constant
+block. The permutation of colors is then fixed by the
+constant letter and the bits must match in one of the
+two directions. Equal starting positions in the same
+direction and necklace already give identical words
+if the first exponent agrees. A proper period would
+also give a forbidden match.
+
+We give details that allow infinitely many lengths.
+Choose the necklaces in increasing length, one at a
+time. Use independent fair bits for the new one. Each
+forbidden fixed block at a specified start of size $d_j$
+has probability $2^{-d_j}$. Include the two constant
+words for $j=l$. A self-match or reversed self-match
+of length $d_l$ has probability at most
+$2^{-(d_l-2)/2}$. Indeed the equality graph of bit
+positions has degree at most two counting multiplicity,
+and at most two trivial equalities, since translation
+is nonidentity or the comparison is a reflection.
+The remaining equalities have rank at least half their
+number, by paths and cycles, including doubled edges.
+
+For an event of size parameter $d_j$ assign the number
+$x=2^{-d_j/4}$. At any bit the sum of these numbers over
+events involving it is at most
+\[
+           \sum_{j\ge g} 20j^2\,2^{j/256}2^{-d_j/4}<1/100 .
+\]
+Indeed each fixed pattern has at most $d_j$ possible
+starts through the bit and there are at most $j$ oriented
+patterns per earlier necklace. Self-comparisons contribute
+at most $4l^2$ events at that bit. For the numerical
+bound use $d_j\ge j/32-2$ and
+$40j^2\le2^{j/512}$ from $2^{18}$ onwards, then a
+geometric series. An event uses at most $2d_j$ bits
+so the product of $(1-x')$ over events sharing a bit
+is at least $\exp(-4d_j/100)$. Multiplying by $x$
+still dominates its probability. The elementary local
+lemma gives avoidance. To recall its proof, induct on
+the number of avoided events in conditioning a further
+event. Condition first on non-neighbors, which gives
+independence, then divide by the conditional probability
+of avoiding the neighbors, bounded below by the product
+of their $1-x'$ by the induction hypothesis. This bounds
+each conditional event probability by its $x<1$ and
+proves positive probability of avoiding all events.
+Each stage therefore succeeds.
+\end{proof}
+
+\subsection*{The graphs}
+For any subcollection take the free group on $x_0,x_1,x_2$
+modulo precisely the chosen relators and their symmetries.
+Denote it by $D$. Let $\iota$ invert each generator,
+an automorphism, and use the subgroup generated by
+$s_i=x_i\iota$ in $D\rtimes\langle\iota\rangle$, with
+the involution factor external. These three involutions
+give a bipartite Cayley graph. An even color word closes
+exactly if its alternating word is trivial in $D$.
+The generators are distinct by the girth proof below.
+Rotation of colors gives an automorphism cycling the
+neighbors of the identity. Together with left translations
+this gives a regular action on arcs. All arguments with
+trivial words use finite diagrams, also for an infinite
+subcollection.
+
+\section{A length estimate with one face protected}\label{s:planar}
+Use a least-area planar van Kampen diagram for a nonempty
+cyclically reduced null word. We recall the particular
+diagram facts used here. The diagram can be read as a
+connected plane map, with a distinguished exterior face,
+each bounded face labeled by a relator and the exterior
+reading the given word up to direction. Boundary walks
+may repeat vertices or traverse bridges twice. At least
+one bounded face occurs since the word is freely reduced.
+Two cells whose boundary readings agree in full when
+started along a common edge in the same direction can
+be canceled by identifying the remaining boundary paths,
+contradicting least area. This is the usual reduced
+diagram form of the van Kampen lemma \cite[Ch.~V]{LS}.
+
+Suppress vertices of degree two, keeping the lengths of
+the resulting arcs. There are no leaves by cyclic reduction
+of every face word. A cycle on its own is treated as one
+bounded face. Otherwise there are at most $3(f-1)$ arcs
+for $f$ bounded faces, by Euler and minimum degree three.
+An arc with bounded faces on both sides has length
+less than $1/16$ of each perimeter, since it is a piece.
+This also holds if the two sides belong to the same
+bounded face, since a nontrivial cyclically reduced free
+word is never conjugate to its inverse. For instance,
+a reversing reflection of the cyclic reading would fix
+a letter or interchange adjacent inverse letters.
+
+\begin{lemma}\label{l:length}
+Mark any bounded face of perimeter $n$. Let $S'$ be the
+sum of all other bounded perimeters, $B$ the total
+length of arcs with the exterior on both sides, and $L$
+the exterior length. Then
+\[
+                         L\ge n+\tfrac38 S'+2B.
+\]
+\end{lemma}
+\begin{proof}
+In the suppressed dual map the graph induced by the
+bounded faces is simple. In fact a loop or a pair of
+parallel edges bounds on the sphere a disk with boundary
+length $b=1$ or $2$ away from the exterior vertex.
+Interior vertices of that disk have degree at least
+seven, since all the perimeter of the corresponding
+face is covered by internal arcs. The faces inside
+have length at least three by suppression. With $k$
+interior vertices, Euler bounds the edges by
+$3(k+b)-3-b$. The degree sum is at least $7k+2b$,
+impossible. This proof allows cut vertices and bridges
+in the original map.
+
+In a simple planar graph one can delete vertices of
+degree at most five leaving a prescribed vertex last.
+Indeed with at least three vertices the sum of six minus
+the degree is at least twelve, and at most six can come
+from the prescribed vertex. Charge each internal arc to
+the first of its incident vertices deleted in this order,
+protecting the marked face. Thus internal length is at
+most $5S'/16$. Subtract twice this from the total bounded
+perimeter and add $2B$ to get the result.
+\end{proof}
+
+Two useful consequences are as follows.
+\begin{enumerate}
+\item Every nonempty cyclically reduced return has length
+at least $g$ by marking any face. Thus the graphs are
+simple and have girth at least $g$.
+\item A relator from an omitted choice does not close.
+Otherwise put that relator on the exterior of its
+diagram. Now every arc is a piece even along the
+exterior. All faces would have degree at least seven
+after suppression, impossible by Euler. In the single
+cycle case two distinct choices would coincide.
+\end{enumerate}
+The decisive point of Lemma~\ref{l:length} is the
+coefficient one on $n$. A common fractional loss on
+\emph{all} faces would be too large for the number
+of choices in Lemma~\ref{l:pool}.
+
+\section{Counting all effects of one relation}\label{s:count}
+Let $\Def=T-\cost(X)$.
+\begin{lemma}\label{l:change}
+Independently of the subcollection already present,
+adding a single omitted choice of length $n$ increases
+$\Def$ by an amount in
+\[
+           \left[2^{-n-n/4096},\ 2^{-n+n/1024}\right].
+\]
+\end{lemma}
+\begin{proof}
+By \eqref{e:words} and the last observation, its own
+word gives the lower bound by Lemma~\ref{l:weight} and
+$10+2\log_2 n\le n/4096$ for $n\ge2^{18}$.
+
+For the upper bound take a new reduced return word.
+Delete its tails of equal end letters by cyclic reduction
+in colors. The result is a new nonempty cyclically reduced
+return. Indeed every color acts by an involution. For
+each cyclically reduced word of length $L$ the sum of
+weights allowing these tails is at most
+\[
+      3\cdot2^{-L}
+         \left(1+\sum_{h\ge1}3\cdot2^{h-1}2^{-2h}\right)
+                 \le 12\cdot2^{-L}.
+\]
+Choose a reduced diagram for the alternating word of
+the cyclic core. It has some face from the new choice,
+which we mark. We overcount the possible labeled diagrams,
+with no need for injectivity except that their boundary
+readings specify the words.
+
+Write $S=n+S'$ and let $l_2,\ldots,l_f$ be the other
+bounded lengths in any fixed ordering of the other faces
+of the map. For fixed $f,B$ and this ordered list we use
+the following bounds.
+\begin{enumerate}
+\item There are at most $2^{64f}$ suppressed plane maps
+with exterior and marked bounded face. Here is one
+elementary bound. For $e\le3(f-1)$ edges, cut the
+non-tree edges of a spanning tree embedding at their
+midpoints to leave pairs of stubs. A rooted plane tree
+with at most $2e$ edges records this object when the
+stub leaves are distinguished. Its contour takes at most
+$4e$ bits and the stub marks at most $2e$ bits. The ends
+are paired without crossings in the disk complementary
+to a thickened tree, so at most $2e$ more bits suffice
+by parentheses. These data reconstruct the map up to
+orientation preserving equivalence. Summing over tree
+sizes, allowing a root corner and the two face choices
+fits the displayed bound, for instance
+$(6f+2)^5 2^{24f}\le 2^{64f}$. For a single cycle
+use one map.
+\item Total unsubdivided edge length is at most $S+B$,
+counting each edge once. The number of positive arc
+length assignments is at most
+\[
+         2^{(S+B)/8192+42 f}.
+\]
+Indeed for $e$ arcs it is at most $\binom{S+B}e$, and
+one can use the binomial sum with variable $2^{-14}$
+since $\log_2(1+2^{-14})<1/8192$. A single cycle has
+fixed length. Starting point and direction on the
+exterior cost at most $2L\le 4(S+B)\le 2^{(S+B)/8192}$.
+\item All edges incident to bounded faces are determined
+by the face words, with at most $12n$ possibilities on
+the marked face and $12l_i\,2^{l_i/256}$ on each other
+face in the fixed ordering. Indeed one can fix a start
+side on each face before labeling it. The product is at
+most $2^{S/8192+S'/256}$ since $12l\le2^{l/8192}$
+for $l\ge2^{18}$. On exterior-only arcs use at most
+$6\cdot2^{h-1}$ possible alternating reduced labels
+for length $h$. This costs at most $2^{B+6f}$ in total.
+\end{enumerate}
+All bounds allow inconsistent choices. Including the
+weight $12\cdot2^{-L}$ and applying
+Lemma~\ref{l:length}, the contribution at the given
+parameters is at most
+\[
+         12\cdot 2^{128 f}\,
+           2^{-n+3n/8192}\,2^{-S'/3}\,
+                                 2^{-(1-2/8192)B}.
+\]
+Sum over $B\ge0$ at a cost below three, then over all
+ordered lengths $l_i\ge g$ and $f\ge1$. The latter sum
+including $2^{128 f}$ is at most $2^{129}$ by a
+geometric series. Finally $140\le5n/8192$ absorbs all
+remaining factors and proves the upper bound.
+\end{proof}
+
+\section{The full interval and finite groups}\label{s:fill}
+Start with the empty set of relations, $\Def=0$. Prescribe
+a target through $2^{-g}$ and use the blocks of choices
+in increasing lengths $n=g,g+2,\ldots$. At every choice
+include it if doing so does not exceed the target.
+A full block, if taken, gains at least
+\[
+   \lfloor2^{n/256}\rfloor 2^{-n-n/4096}
+                                \ \ge\ 2^{-n+n/512}.
+\]
+This dominates the initial target at the first block
+and $2^{-(n-2)+(n-2)/1024}$ at every later block.
+Thus if a block is taken in full it reaches the target
+in the induction, and if any choice is skipped, the
+remaining distance at the end of that block is at most
+$2^{-n+n/1024}$ by Lemma~\ref{l:change}. The distances
+tend to zero. In the union presentation the return words
+are exactly the increasing union of the finite-stage
+return words, since each triviality uses finitely many
+relations. Equation \eqref{e:words} gives the desired
+actual cost.
+
+For the finite assertion only the finite presentations
+are required to be residually finite. We use the standard
+consequence of the cubulation theorem for classical
+$C'(1/6)$ groups \cite{W} and the virtual special theorem
+for hyperbolic cubulated groups \cite{A}. In detail,
+our symmetrized $C'(1/16)$ presentations are finite at
+each stage and are classical $C'(1/6)$ with no relator
+a proper power. They have linear isoperimetric inequality
+(also by Lemma~\ref{l:length}), hence are hyperbolic.
+They admit a proper cocompact cubulation and are virtually
+compact special, hence residually finite.
+
+Choose finite quotients of $D$ separating increasing
+balls. Intersect the defining kernels with all their
+images under the finite group generated by color rotation
+and $\iota$, so both symmetries descend. Use the same
+three involutions and arc action on each finite quotient.
+They give the same balls as the infinite presentation to
+increasing radii, in particular retaining the girth bound
+once they separate all shorter words. Thus the costs
+converge by polynomial approximation on $[-3,3]$ and
+convergence of the rooted walk counts. Taking the finite
+stages and then their finite models proves
+Theorem~\ref{t:main}.
+\begin{thebibliography}{T}
+\bibitem{F} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/fourth.pdf}{Six shifts and four derived steps for intervals below the balanced cubic tree}.
+\bibitem{U} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/universal.pdf}{The least indicator norm requiring an infinite group and its two finite neighbors}.
+\bibitem{LS} R. C. Lyndon and P. E. Schupp, \emph{Combinatorial group theory}, Springer, 1977.
+\bibitem{W} D. T. Wise, Cubulating small cancellation groups, \emph{Geom. Funct. Anal.} \textbf{14} (2004), 150--214.
+\bibitem{A} I. Agol, The virtual Haken conjecture, with an appendix by I. Agol, D. Groves and J. Manning, \emph{Doc. Math.} \textbf{18} (2013), 1045--1087.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,638 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.83in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\qb}{\overline{\mathbb Q}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\K}{\mathcal K}
+\newcommand{\dd}{\,d}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Sym}{\mathfrak S}
+\newcommand{\W}{\mathcal W}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GSp}{\operatorname{GSp}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\ei}{\epsilon}
+\newcommand{\Ff}{\mathbb F_2}
+
+
+\newcommand{\cost}{\mathsf s}
+\newcommand{\LL}{\Lambda}
+\newcommand{\U}{\mathcal U}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cut}{3/\sqrt5}
+\newcommand{\Int}{\operatorname{int}}
+\newcommand{\tree}{\mathcal T}
+\title[Low intervals over solvable groups]{Six shifts and four derived steps\\
+for intervals below the balanced cubic tree}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+The closure of indicator Fourier norms over finite groups
+contains an interval of positive length between $1.33753$
+and $1.33801$. Six shifts on solvable groups of derived
+length four suffice simultaneously. Every value of the
+interval is attained on a countable group of the same
+type. Below $3/\sqrt5$, smaller support or smaller derived
+length gives only a countable closure. The construction
+uses four facial loops on the honeycomb, an integral
+path invariant of degree four, and interpolation by
+central quotients. There are intervals arbitrarily close
+below the balanced cubic tree value. They can be obtained
+with any prescribed finite lower bound on girth.
+\end{abstract}
+\maketitle
+
+\section{The change in the two minimum parameters}
+For a subset $S$ of a discrete group $G$ take the Schur
+multiplier norm of the matrix $(\mathbf1_S(x^{-1}y))$.
+On a finite group this is the Fourier norm of the indicator.
+Use the same convention on amenable groups when $S$ is
+finite. Write $T$ for the balanced cubic tree cost
+\[
+    T=\tau\sqrt{2I+2A/3}=1.33800991813542141722\ldots
+\]
+with $A$ adjacency of the infinite cubic tree and $\tau$
+the vector state at its root. This differs from the ordinary
+incidence norm $P=1.337120394314411\ldots$ of the same
+tree \cite{U}. Write $G^{(j)}$ for the $j$th derived
+subgroup, $G^{(0)}=G$.
+
+\begin{theorem}\label{t:interval}
+There is a nondegenerate closed interval in $(1.33753,T)$
+of actual norms on countable groups with $G^{(4)}=1$,
+each also a limit from finite groups with $G^{(4)}=1$.
+Use throughout
+\[
+               G=\langle a,t\rangle,\qquad
+           |a|=3,\quad |t|=2,\quad
+                S=\langle a\rangle\sqcup\langle a\rangle t .
+\]
+The reduced matrices are vertex versus edge incidence
+matrices of bipartite cubic graphs with a group acting
+regularly on arcs.
+\end{theorem}
+
+\begin{theorem}\label{t:min}
+Strictly below $\cut$ each of the following restrictions
+gives only a countable closure.
+\begin{enumerate}
+\item $G^{(3)}=1$, with arbitrary subsets of discrete groups
+and all finite Schur norms.
+\item $|S|\le5$ on arbitrary finite groups, or discrete
+amenable groups.
+\end{enumerate}
+Thus in this range the minimum derived length and support
+size for an interval in the closure from finite groups are
+four and six. The same minima hold for the perfect kernel
+and for actual intervals on countable amenable groups.
+\end{theorem}
+
+Without the low norm restriction, both minima for
+intervals are three \cite{I,R}. The higher symmetry
+forced by a low norm changes the group requirements.
+Below we also obtain the following upper endpoints.
+Put $F=C_3*C_2$ on the indicated generators $a,t$.
+For $j\ge4$ let $T_j$ be the norm for the displayed $S$
+on $F/F^{(j)}$.
+\begin{theorem}\label{t:top}
+$T_4<T_5<\cdots$ increase to $T$. In every left
+neighborhood of $T_j$ there is a nondegenerate closed
+interval as in Theorem~\ref{t:interval}, allowing derived
+length $j$. Consequently in every left neighborhood of
+$T$ there are such intervals with a finite bound on
+derived length depending on the neighborhood. Any given
+finite girth bound on the underlying cubic graphs is then
+possible, for both the actual and the approximating groups.
+\end{theorem}
+
+\subsection*{Idea of the construction}
+A central quotient changes the return probabilities by
+the mass of a subgroup. To interpolate we need a large
+supply of independent central elements. On the honeycomb
+the position of a single translated face relative to
+another supplies two parameters. Four faces supply six.
+Their iterated commutator can still be measured with a
+metabelian kernel. Powers of the faces produce coordinates
+of order $R^4$ at path length $O(R)$. The sixth power in
+the supply beats the fifth power in the interpolation
+cost. We implement this on an infinite group and show
+directly that every finite stage of the prescription can
+be reproduced to arbitrary accuracy on finite groups.
+
+\section{Why both smaller parameters fail}\label{s:lower}
+We first prove Theorem~\ref{t:min}. For discrete amenable
+groups the reduction to an invariant cost in \cite[\S3]{U}
+applies. By \cite[Theorem 1.2]{B}, after taking a connected
+component and removing repeated rows and columns, a nonzero
+mask below $\cut$ is an entry, a fixed circulant, or,
+up to transposition, the incidence matrix of a connected
+simple locally finite graph $X$. The acting group is
+transitive on vertices and edges. In item one it still
+has derived length at most three after these reductions.
+
+We recall exactly which further estimates use no group
+law. In \cite[\S2]{J} the two directional degrees, if
+unequal, have to be one and two by the improved fourth
+moment test, giving $P$. At balance the cost is
+$\tau\sqrt{2I+2A_X/d}$ in degree $d$. Degree one or two
+gives just the entry, cycles and the double ray. At $d\ge4$
+the estimates in \cite[\S3]{J}, before any metabelian
+exclusions, leave finitely many possibilities. Indeed
+$d\ge6$ is excluded by the chord, twins give complete
+bipartite graphs or doubled short cycles, and without
+twins degree five requires the double to have components
+of order 12. At degree four the fourth moment must be
+at least 40 since the square grid test excludes 36.
+The double then has components of order at most 16.
+These cases thus contribute only a countable closure.
+
+At balanced degree three the action is transitive on
+arcs since opposite distinct arc orbits of equal local
+size would give even degree. In item two, row and column
+sums before reduction both equal $|S|$. The numbers of
+repetitions are constant on each side by transitivity.
+Thus $3$ and $2$ both divide $|S|$, ruling this case out.
+
+For item one, the tree contributes at most $T$. All other
+graphs come from the seven tables of \cite[\S2]{C}.
+In any fixed table the acting group is a quotient of
+the amalgam $W$ of the finite vertex and edge stabilizers
+over their intersection, with the same vertex stabilizer.
+The abelianization of $W$ is finite. The group
+$W/W''$ is virtually finitely generated abelian by
+finite generation of the finite-index $W'$. Now
+$W''/W'''$ is finitely generated over $\Z[W/W'']$,
+since $W''$ is normally generated by commutators of
+generators of $W'$. This group ring is left Noetherian
+by the finite module argument over the group ring of a
+finite-index finitely generated abelian subgroup. Hence
+there are only countably many invariant subgroups of
+$W''/W'''$. There are also only countably many subgroups
+of $W/W''$, all finitely generated. A normal subgroup of
+$W/W'''$ is specified by its intersection with $W''/W'''$,
+its projection and finitely many lifts of generators,
+so there are only countably many.
+
+This last count passes to the closure. In any sequence
+take a fixed table and stabilize each word test in turn
+by a diagonal subsequence. The limiting kernel is normal
+and still contains $W'''$. Adjacency of the vertex cosets
+and equality of cosets are determined by finitely many
+tests on each ball since the vertex group is finite.
+Thus all rooted moments converge, and so do the costs
+by uniform polynomial approximation. This proves
+Theorem~\ref{t:min} once the interval is constructed.
+
+\section{Covers and paths on the honeycomb}\label{s:paths}
+Use the coset tree of $F$ with vertices $g\langle a\rangle$
+and edges the translates of $\{\langle a\rangle,t\langle
+a\rangle\}$. Its arcs are indexed by $F$. Map $F$ onto
+the orientation preserving symmetry group $\LL$ of the
+honeycomb by using a rotation around a vertex and the
+half-turn around the midpoint of an incident edge.
+This is a regular action on arcs and $\LL$ is a lattice
+of translations extended by $C_6$. In particular $\LL$
+is metabelian. Write $N$ for the kernel. It is the
+fundamental group of the honeycomb as a graph, via
+projection of paths in the tree. Quotients of $F$
+mapping onto $\LL$ give bipartite cubic graph covers,
+still regular on arcs. For such a quotient $\Gamma$
+write $X(\Gamma)$ for its graph and put
+\[
+         s(\Gamma)=\tau\sqrt{2I+2A_{X(\Gamma)}/3}.
+\]
+On amenable quotients this is the norm in
+Theorem~\ref{t:interval}, by \cite[\S3]{U}.
+The same holds for the finite coset graphs below as
+long as the three neighbors are distinct and no loop
+occurs.
+
+\subsection*{A metabelian group recording the path}
+Orient each honeycomb edge from the first color to the
+second. Let $E$ be the free abelian group on these oriented
+edges. Use commuting indeterminates $T_e$ with all monomials
+of total degree at least four set to zero, over $\Z$.
+Write $D$ for this ring, $X_e=1+T_e$, $X^v=\prod X_e^{v_e}$
+and $U=\bigoplus_e D u_e$. Thus $1+T_e$ is a unit.
+Use the metabelian group
+\[
+  (v,f)(w,h)=(v+w, f+X^v h),\qquad v,w\in E,\quad f,h\in U .
+\]
+Traversing a positive edge gives the pair $(e,u_e)$
+and traversing it backwards gives its inverse. Record
+the product along a path. Its first component is the
+signed edge count and the constant part of its second
+is $u(v)=\sum v_e u_e$.
+
+An isometry in $\LL$ maps $e$ to $\varepsilon e'$
+with $\varepsilon=\pm1$. It acts by
+$X_e\mapsto X_{e'}^\varepsilon$,
+$u_e\mapsto u_{e'}$ or $-X_{e'}^{-1}u_{e'}$ according
+to the sign. These substitutions are an action by
+automorphisms since they take edge pairs to the indicated
+pairs or their inverses and compose on all variables.
+Take the path from the root of the tree to its translate
+by $g\in F$, projected onto the honeycomb. Its record
+together with the image of $g$ in $\LL$ gives a
+homomorphism to the semidirect product. Concatenation
+works because a translated path gets the indicated action
+and backtracking cancels.
+
+Inside the pair group the elements $(0,f)$ with $f$
+homogeneous of degree three are central. On their free
+basis
+\[
+                  u_{e_0} T_{e_1}T_{e_2}T_{e_3}
+\]
+$\LL$ acts by permutation. All four signs agree and
+multiply to one. Factor this top group by all differences
+of elements and their $\LL$-translates. This is a
+normal quotient of the semidirect product. The resulting
+top group is free abelian on the orbits of these monomials
+and is central even in the semidirect product.
+Write $\Gamma$ for the image of $F$ after this quotient
+and $C$ for its intersection with the top group.
+In particular $\Gamma^{(4)}=1$, as it is metabelian
+by metabelian.
+
+\begin{lemma}\label{l:size}
+A path of length $n$ whose group record belongs to $C$
+has every top coordinate bounded by $O((n+1)^4)$ in
+absolute value, uniformly in the orbit of the monomial.
+\end{lemma}
+\begin{proof}
+Before the quotient, each step contributes $\pm X^v u_e$
+with $\|v\|_1\le n$, using the count just before the
+step for a positive edge and just after for a negative
+one. Its degree-three coefficient sum in absolute value
+is at most $\binom{n+2}3$, by multiplying at most $n$
+series majorized by $(1-T)^{-1}$. Projection to the
+orbits cannot increase this sum.
+\end{proof}
+
+\section{Six displacement coordinates}\label{s:supply}
+For a fixed finite quotient $Q$ of $F$ (possibly trivial)
+let $\Pi$ be the diagonal image in $\Gamma\times Q$ and
+$C_Q=\Pi\cap(C\times1)$. This finite extra factor will
+let us prescribe any finite list of word \emph{inequalities}
+realized on the tree, by choosing $Q$ appropriately.
+
+\begin{lemma}\label{l:many}
+In $C_Q$ there are an element $z$ of infinite order and
+elements $e_i$ with separating maps $\lambda_i$ as in
+\cite[Theorem 1.1]{L}, given by individual top coordinates.
+There are nested finite sets $I_R$ of these indices of
+size at least $cR^6$ for large integers $R$. For each
+$i\in I_R$ the vertex $(R^4e_i)o$ in $X(\Pi)$ is
+reached by a path of length at most $C_0R$. The constants
+may depend on $Q$.
+\end{lemma}
+\begin{proof}
+For a face use a path out from the root, the oriented
+facial boundary, and the return by the inverse path.
+The resulting element of $N$ has signed edge count
+$v$ of that boundary. Use four such elements $h_i$,
+$i=1,2,3,4$, and put $\ell_i=\sum_e(v_i)_e T_e$.
+With $[x,y]=xyx^{-1}y^{-1}$ the record of
+\[
+             [h_4,[h_3,[h_1,h_2]]]
+\]
+belongs to the top group and there equals the image of
+\begin{equation}\label{e:four}
+      \ell_4\ell_3\big(\ell_1 u(v_2)-\ell_2 u(v_1)\big).
+\end{equation}
+Indeed the commutator of pairs has first component zero
+and second $(1-X^w)f+(X^v-1)h$. The next two brackets
+multiply by $X^{v_i}-1$, leaving just the terms displayed.
+Replacing the four $h_i$ by their $R$th powers thus
+multiplies the result by $R^4$. Raising the final word
+to $|Q|$ kills its $Q$ coordinate. Both the original word
+and this powered construction have length $O_Q(R)$ for
+faces within distance $O(R)$, since each face is circled
+$R$ times on just one trip to it in the powered version.
+
+Here are details ensuring that taking orbits leaves
+enough independent coefficients. Use face centers in
+the triangular lattice with one center at zero. Fix a
+large integer $m$ and use centers $p_i$ in the lattice
+scaled by $m$, $p_1=0$. Take sets of four centers with
+no nonidentity orientation preserving symmetry and use
+one ordering and one representative per orbit under
+translations and rotations of order dividing six.
+Use diameter at most $R$ for $I_R$. There are
+$\gg R^6$ such orbits for fixed $m$. For example, take
+$p_2,p_3,p_4$ in three small disks of radii proportional
+to $R$ about three fixed fractions of $R$ in the plane,
+chosen so that all six distances are distinct and less
+than $R$. Only boundedly many choices represent any one
+orbit. The representatives may be chosen once and for all
+since the diameter is invariant.
+
+Every term of \eqref{e:four} chooses one edge from each
+face. If two monomials are in the same orbit, the four
+centers after applying the rotation and matching the
+edges have pairwise matching differences up to a bounded
+error, independent of $m$. Take $m$ larger than this
+error in lattice units. The differences must then agree
+exactly. Thus different chosen sets have disjoint supports
+after projection, and within one set the matching of
+centers must be the identity and the rotation trivial.
+For the first summand take the same translated boundary
+edge at all four faces, with the same orientation around
+each face. Another term matching it can only be a common
+translation and must still distinguish face two by the
+$u$ variable. Its coefficient has the same sign since it
+uses four copies of a common signed edge coefficient.
+Hence this orbit gives a nonzero coordinate. Taking these
+coordinates as $\lambda_i$ and the unscaled words raised
+to $|Q|$ as $e_i$ proves the assertion, reserving one
+separate orbit for $z$.
+\end{proof}
+
+\section{A bound for all long paths at once}\label{s:tail}
+We give a self-contained estimate with the exponent
+needed for interpolation. Forget all but the signed edge
+count and the planar isometry, and call the resulting
+quotient $\Gamma_1$. Its graph is the abelian cover of
+the honeycomb. In particular it is bipartite.
+\begin{lemma}\label{l:heat}
+The probability of return in $n$ steps of simple random
+walk on $X(\Gamma_1)$ is at most $C_1 e^{-c_1\sqrt n}$
+for constants $c_1,C_1>0$.
+\end{lemma}
+\begin{proof}
+Let $A$ be a finite nonempty vertex set and $D_A$ the set
+of elements of $\Gamma_1$ representing it, three per vertex.
+This set is invariant under right multiplication by $a$,
+and the number of elements that exit under right
+multiplication by $t$ is the edge boundary
+$|\partial A|$. Therefore at most $r|\partial A|$ elements
+exit under any word with $r$ letters $t$ by a union bound
+at the first exit, or by telescoping translates.
+
+Within $O(R)$ steps we can add any one of $b\gg R^2$
+independent commuting facial counts, using the based
+loops of Section~\ref{s:supply} with disjoint faces.
+If $R|\partial A|/|D_A|$ is sufficiently small, then
+for each of these $b$ elements at least half of $D_A$
+stays in $D_A$ under right multiplication by that element.
+This forces $\log_2|D_A|\ge b/2$. Indeed partition into
+left cosets of the free abelian group on the $b$ elements,
+choose coordinates on each, and choose a uniform point
+of $D_A$. For each coordinate, conditional on the coset
+and all other coordinates its entropy in bits is the
+mean logarithm of fiber size. This is at least the
+probability of remaining in the fiber on increasing that
+coordinate by one. Sum using the chain rule and that
+conditioning reduces entropy. Taking $R$ the integer
+part of a small constant times $|D_A|/|\partial A|$
+(or using the trivial bound for bounded ratio) proves
+\[
+             |\partial A|/|A|\ \ge\ c/\sqrt{\log(2|A|)} .
+\]
+
+Write $P_0$ for simple walk and $P_1=(I+P_0)/2$. For a
+nonnegative function $h$ with support size $\le V$,
+sum the last inequality over the level sets of $h^2$.
+Cauchy--Schwarz on
+$|h(x)^2-h(y)^2|=|h(x)-h(y)|(h(x)+h(y))$
+over edges gives
+\[
+      \langle h,(I-P_1)h\rangle
+                 \ge c\,\|h\|_2^2/\log(2V)
+\]
+with a possibly different constant. Take $f=P_1^j\delta_o$,
+$u=\|f\|_2^2$, and $h=(f-u/4)_+$. The support has size
+at most $4/u$, and $\|f-h\|_2^2\le(u/4)\|f\|_1=u/4$.
+Truncation only reduces the energy. As $0\le P_1\le I$,
+\[
+           u-\|P_1 f\|_2^2
+           \ \ge\ \langle f,(I-P_1)f\rangle
+           \ \ge\ c' u/\log(8/u).
+\]
+Thus at each step $(\log(8/u))^2$ increases by at least
+a positive constant. This bounds the lazy return at
+time $2j$ by $8\exp(-c''\sqrt j)$. Finally the spectral
+law of $P_0$ is symmetric and $x\le(1+x)/2$ for
+$0\le x\le1$, so its even returns are at most twice the
+lazy returns. Odd returns vanish.
+\end{proof}
+
+\section{An interval ending at each diagonal cost}\label{s:interp}
+For $K\le C_Q$, $X(\Pi/K)$ is a cover of the honeycomb.
+Let $\mu$ on $C_Q$ count paths in $X(\Pi)$ starting at
+$o$ and ending at $x o$ for $x\in C_Q$. This label is
+unique since $C_Q$ meets the vertex stabilizer trivially.
+Use all positive lengths $2m$, with mass per path
+\[
+                  \sqrt2\, 3^{-2m}
+                     \left|\binom{1/2}{2m}\right|.
+\]
+The series is summable. By the absolutely convergent
+binomial series and bipartiteness,
+\begin{equation}\label{e:quotient}
+                    s(\Pi/K)=\sqrt2-\mu(K).
+\end{equation}
+Indeed each returning path lifts uniquely from the root
+and has its endpoint in this orbit of $K$. The odd
+coefficients play no role. All groups here are amenable,
+since $\Pi$ is a subgroup of a solvable group times a
+finite group.
+
+\begin{theorem}\label{t:local}
+For every finite $Q$ there is an $\epsilon_Q>0$ such that
+all points of
+\[
+                    [s(\Pi)-\epsilon_Q,s(\Pi)]
+\]
+are $s(\Pi/K)$ for subgroups $K\le C_Q$, and are limits
+of such costs with $K$ finitely generated.
+\end{theorem}
+\begin{proof}
+Apply \cite[Corollary 3.1]{L}. The fixed paths to $z o$
+and $(-z)o$ of Lemma~\ref{l:many} can be appended at
+$x o$ by translation by $x$. Each operation is injective
+and retains a fixed positive fraction of mass by the
+binomial coefficient ratios. Every individual path has
+mass at least exponential in minus its length up to a
+constant factor. All paths counted return on
+$X(\Gamma_1)$, so Lemma~\ref{l:heat} bounds the tail by
+$O(e^{-c\sqrt n})$, summing over lengths above $n$ and
+decreasing $c$ if needed. Lemma~\ref{l:size} applies to
+the endpoint by lifting the path to the tree, canceling
+backtracking and choosing the final vertex representative
+in $C_Q$ (the final right power of $a$ costs no edges).
+Lemma~\ref{l:many} supplies the matching fourth powers
+in length $O(R)$. In the notation of that corollary,
+\[
+              \alpha=1/2,\qquad k=4,\qquad d=6>1+4=5.
+\]
+Equation \eqref{e:quotient} gives the claimed interval.
+\end{proof}
+
+\section{Finite approximation}\label{s:finite}
+\begin{lemma}\label{l:approx}
+For every finitely generated $K\le C_Q$, the marked
+group $\Pi/K$ is a limit of finite marked quotients
+of itself. These have derived length at most
+$\max(4,j)$ if $Q^{(j)}=1$.
+\end{lemma}
+\begin{proof}
+Tile the honeycomb periodically modulo $m$ times its
+translation lattice. Use this finite quotient of $\LL$,
+edge variables on the finite graph, counts and coefficients
+modulo $b$, and take the same orbits of the top monomials
+under the finite planar group. Require $m$ sufficiently
+large for the graph to be simple and $b$ a multiple of
+six times the desired coefficient modulus, as detailed
+next. Take the diagonal with $Q$ and impose the images
+of the finitely many generators of $K$.
+
+Precisely, use coefficient modulus $l$ and count modulus
+$b=6l$. In the truncated ring $(1+T_e)^b=1$ over
+$\Z/l$ by the three binomial coefficients. Thus the
+action used in the semidirect product descends. Folding
+edges and adding counts and coefficients gives homomorphisms
+to these finite groups by the path rule. The orbit
+relations in the top group also descend. In particular
+these are finite images of $\Pi/K$.
+
+Here is why they detect any fixed nonidentity element.
+The $Q$ coordinate is unchanged. A nontrivial planar
+motion survives for large $m$. For an element above the
+identity, the finitely supported signed counts, the
+lower-degree coefficients, and the top orbit coefficients
+can be read modulo the indicated moduli without unintended
+collisions for all large $m$. For the top part this is
+simultaneously true on the supports of the given element
+and the generators of $K$. Indeed a match of monomials
+anchors the translation by the $u$ variable, leaving
+only six rotations and finitely many permutations of
+the other variables. Each remaining edge equality
+modulo the period on a fixed list is an actual equality
+once the period is sufficiently large. A surviving
+signed count or lower coefficient cannot be removed by
+a top relation. In the remaining case membership in $K$
+is tested in the finite-rank free abelian group on the
+combined top support. Any element outside the subgroup
+stays outside modulo some $l$ and every multiple thereof,
+by the structure theorem for finitely generated abelian
+groups. Thus taking the periods to infinity and coefficient
+moduli through factorials suffices. Derived length is
+preserved as an upper bound by quotients.
+\end{proof}
+
+For any finitely generated $K$ here the costs converge by
+the same finite word and moment argument as in
+Section~\ref{s:lower}. Alternatively all finite quotients in
+the proof still cover the large finite periodic honeycomb.
+Theorem~\ref{t:local} gives convergence for arbitrary
+targets by first using finite stages and then finite
+quotients.
+
+Take $Q=1$. The graph $X(\Gamma)$ has a cycle since
+the non-solvable group $F$ cannot embed in $\Gamma$.
+For example $F'$ is free of rank two by the graph over
+the abelianization (two vertices and three edges).
+The kernel on the tree is nontrivial and meets the
+vertex group trivially. Every tree return also closes
+downstairs and some new even return occurs. Hence
+$s(\Gamma)<T$ by strict negativity of the even nonconstant
+binomial coefficients. By \cite[Theorem 1.1]{D} there
+is no interval through $1.33753$ in the finite closure
+or in actual amenable norms. Thus $s(\Gamma)>1.33753$.
+Shrink the interval of Theorem~\ref{t:local} if necessary.
+This proves Theorems~\ref{t:interval} and~\ref{t:min}.
+
+\section{How high can the same construction go?}\label{s:max}
+Write $F_j=F/F^{(j)}$ for $j\ge1$. These groups are
+residually finite. Here are the details to keep control
+of derived length. For $j=1$ the group is cyclic of
+order six. The graph for $F_{j+1}$ is the abelian cover
+of that for $F_j$, since $F^{(j)}$ acts freely on the
+tree and abelianizing its fundamental group records the
+signed edge counts. Use the same path rule as in
+Section~\ref{s:paths}, keeping only the $F_j$ motion
+and those counts. Its kernel is exactly $F^{(j+1)}$,
+since the homology class of a closed path in a graph
+is its integral edge chain. For the initial multigraph
+use separate variables on parallel edges. By induction
+one can separate every finite list of distinct edges
+on a finite quotient graph by separating their cosets
+of the finite edge stabilizer. Include the abelianization
+in that quotient to preserve the colors. Folding counts
+and reducing modulo a sufficiently large integer now
+detects any nonzero finite chain, as required.
+
+Each such abelian cover strictly increases the girth
+since a shortest circuit has nonzero edge chain.
+There are cycles at every stage since $F$ is not
+solvable. The spectral means are strictly increasing
+from $j\ge2$ by the even return argument, with limit
+$T$ by convergence of all fixed moments. For $j\ge4$
+one can choose finite quotients $Q$ of $F_j$ separating
+arbitrarily large fixed balls. As $\Gamma^{(4)}=1$,
+the diagonal image $\Pi$ is itself a quotient of $F_j$
+and agrees with it on these tests, so its cost can be
+made arbitrarily close to $T_j$. The cost is at most
+$T_j$ by the bipartite covering. The intervals of
+Theorem~\ref{t:local} thus contain nondegenerate closed
+subintervals arbitrarily close below $T_j$ and have
+the required finite approximation by
+Lemma~\ref{l:approx}. All models preserve the $Q$
+coordinate, so any lower girth bound forced by this
+finite factor persists. This proves Theorem~\ref{t:top}.
+
+\subsection*{The tree digits}
+Run \href{fourth.py}{\texttt{python3 fourth.py}} with
+assertions. It sums the binomial series for $T/\sqrt2$
+through degree 1000 with rational coefficients and
+integer walk counts by distance from the root.
+The adjacency norm is at most $2\sqrt2$, by orienting
+to an end and writing adjacency as the sum of the
+parent pullback of norm $\sqrt2$ and its adjoint.
+Hence the absolute tail is at most $(8/9)^{500}$ since
+the absolute nonconstant binomial coefficients sum to
+one. Squaring the endpoints gives the stated twenty
+decimal places.
+\begin{thebibliography}{T}
+\bibitem{U} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/universal.pdf}{The least indicator norm requiring an infinite group and its two finite neighbors}.
+\bibitem{I} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/internal.pdf}{Closed countable spectra for all metabelian groups and the sharp derived length for an interval}.
+\bibitem{R} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/trio.pdf}{Three shifts are necessary and sufficient for an interval of Fourier norms in the closure from finite two-groups}.
+\bibitem{B} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/transport.pdf}{The first indicator norm requiring an infinite metabelian group and a three-step walk bound}.
+\bibitem{C} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/foster.pdf}{Small cubic incidence costs from local symmetry and return bounds}.
+\bibitem{J} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/initial.pdf}{The first two accumulation points for metabelian indicator norms}.
+\bibitem{L} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/tuning.pdf}{An interval of subgroup masses from many independent displacements}.
+\bibitem{D} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/decagon.pdf}{The third accumulation point of indicator norms on finite groups}.
+\end{thebibliography}
+\end{document}

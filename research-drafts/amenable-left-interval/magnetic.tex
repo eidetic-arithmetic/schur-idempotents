@@ -1,0 +1,315 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.92in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\qb}{\overline{\mathbb Q}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\K}{\mathcal K}
+\newcommand{\dd}{\,d}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Sym}{\mathfrak S}
+\newcommand{\W}{\mathcal W}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GSp}{\operatorname{GSp}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\ei}{\epsilon}
+\newcommand{\Ff}{\mathbb F_2}
+
+
+\newcommand{\oddpart}{O}
+\newcommand{\yy}{\mathcal Y}
+\newcommand{\Mean}{\operatorname{mean}}
+\title[The honeycomb with a central involution]{The honeycomb with a central involution\\
+and two identical laws of small norm gaps}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+The double cover of the honeycomb in which every hexagon
+changes sheets has a distinguished family of finite quotients.
+Their vertex versus edge incidence norms strictly increase
+to $1.33751233419339458354\ldots$, in exactly the order
+of the underlying Eisenstein ideals by index and angle.
+We compute the part of the trace on which the involution
+acts by $-1$ and bound its dependence on the ideal exponentially.
+This transfers both successive gap distributions from the
+ordinary honeycomb and leaves a detectable change at the next
+scale. All the norms are indicator norms on solvable groups
+of derived length at most three.
+\end{abstract}
+\maketitle
+
+\section{A second family on the same lattice}
+Use $\rho=e^{\pi\ii/3}$, $R=\Z[\rho]$. Let
+\[
+ M=\langle x,y,c\mid c^2=1,\quad c\text{ central},\quad xy=cyx\rangle.
+\]
+Take two copies of $M$ with edges from each $g$ on the
+left to $g,gx,gy$ on the right, obtaining $\yy_0$.
+Modulo $c$ this is the honeycomb on two copies of
+$R$, with $x,y$ projecting to $1,\rho$.
+Use the section on $2R$ given by
+\[
+       \sigma(2m+2n\rho)=c^{m+n}x^{2m}y^{2n}.
+\]
+For each ideal $I$ form $\yy_I$ by the same construction
+on $M/\sigma(2I)$, and let $Y_I$ be the Schur multiplier
+norm of its incidence matrix. Write $Y=Y_0$. For $I\ne0$
+take the representative up to conjugation
+\[
+     I=(\alpha),\quad \alpha=a+b\rho,\quad 0\le b\le a,\qquad
+     r=|\alpha|,\quad N=r^2=a^2+ab+b^2 .
+\]
+The unit ideal is allowed. The graph has $16N$ vertices.
+Write $H_J$ for the ordinary honeycomb incidence norm
+at any proper ideal $J$, and $H=H_0$ \cite{E}.
+
+\begin{theorem}\label{t:order}
+The graphs are connected, simple, cubic, bipartite and
+arc-transitive. Conjugate ideals give isomorphic graphs.
+On the indicated representatives $Y_I$ increases strictly
+in $(N,b)$ to $Y$. In particular the norm recovers both
+the ideal up to conjugation and the graph. One has
+\begin{align*}
+    H &= 1.33553954871444190961\ldots ,\\
+    Y &= 1.33751233419339458354\ldots ,\\
+    \left|(Y-Y_I)-\tfrac12(H-H_{2I})\right|&\le 4^{-r}/2 .
+\end{align*}
+Each $Y_I$ including $Y$ is a translation Schur norm
+of the indicator of two disjoint right cosets of the
+same subgroup on a discrete group of derived length
+at most three, finite when $I\ne0$.
+\end{theorem}
+
+\section{Lifting the symmetries}\label{s:lifts}
+The normal forms $x^m y^n c^e$ are unique, as is seen by
+multiplying triples with the extra term $nm'$ in the
+last coordinate modulo two. The connection rule gives
+a connected graph since $x,y$ generate. A facial circuit
+of the honeycomb changes the sheet of the cover. For
+example its displacement is $xy^{-1}x^{-1}y=c$,
+and the translated faces exhaust all faces. Consequently
+every honeycomb isometry lifts. Indeed the monodromy
+homomorphism of loops to $\langle c\rangle$ is determined
+by its values on the facial boundaries and their conjugates,
+since the faces fill the plane. Isometries preserve these
+values, so lifting paths from a chosen vertex gives the
+desired automorphism.
+
+The lifts of translations are precisely the left $M$-action.
+The center of $M$ projects onto $2R$ by the commutator
+determinant modulo two. The displayed $\sigma$ is a
+homomorphism with central image. It is equivariant under
+all lifted isometries since for any lift $z\in M$ of
+$u\in R$ we have
+\[
+             \sigma(2u)=c^{\mathbf1_{u\notin2R}}z^2 .
+\]
+Indeed $m+n+mn$ detects the three nonzero classes.
+Thus the lifts of orientation preserving isometries descend
+to all $\yy_I$ and a suitable reflection gives the conjugate
+graph. The former group before descent is an extension
+of $C_6$ by $M$. It acts regularly on the arcs of $\yy_0$,
+by regularity on the arcs of the honeycomb and the two
+choices of lift. Quotienting by $\sigma(2I)$ preserves
+this property, since the three neighbors remain distinct
+already modulo $2I$. This proves the graph claims. Its
+action is amenable and balanced, with finite stabilizers.
+The two-coset construction of \cite[\S2]{U} now gives
+the group claim and identifies the incidence norm with
+the rooted mean of $\sqrt{2+2A/3}$ for adjacency $A$.
+
+\section{The two traces}\label{s:means}
+Define
+\[
+ D(t)=\sqrt{1+\sqrt{1-t}},\qquad
+ f(s)=\tfrac12\left[D((1+\sqrt s)/3)+D((1-\sqrt s)/3)\right].
+\]
+For $\chi$ in the dual of $R/I$ put
+\[
+ u=\tfrac19|1+\chi(1)+\chi(\rho)|^2,\qquad
+ O_I=\Mean_\chi f(1-u),\qquad O=O_0,
+\]
+using Haar probability throughout.
+\begin{lemma}\label{l:trace}
+For every ideal $I$,
+\[
+                   Y_I=(H_{2I}+O_I)/2.
+\]
+For $I\ne0$ one has $|O_I-O|\le4^{-r}$.
+\end{lemma}
+\begin{proof}
+For the bipartite adjacency with off-diagonal block
+$B=1+x+y$, average the two signs of its spectrum to
+obtain the group trace of $D(BB^*/9)$. This follows
+first for even polynomials in adjacency using the rooted
+walk counts, then by uniform approximation. The central
+projections $(1\pm c)/2$ both have trace $1/2$.
+On the plus part we have the ordinary honeycomb at $2I$.
+
+On the minus part take the normalized two-dimensional trace
+averaged over $\chi$, with
+\[
+   x=e^{\ii p}\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+   y=e^{\ii q}\begin{pmatrix}1&0\\0&-1\end{pmatrix},
+  \qquad e^{2\ii p}=-\chi(1),\quad e^{2\ii q}=-\chi(\rho).
+\]
+This gives the required conditional trace. A monomial with
+an odd exponent of $x$ or $y$ has trace zero. The others
+are $c^e\sigma(2u')$ and integrate to $(-1)^e\mathbf1_{u'\in I}$.
+The two eigenvalues of $BB^*$ are
+\[
+        3\pm2\sqrt{\cos^2 p+\cos^2 q+\sin^2(p-q)}
+                      = 3\pm3\sqrt{1-u},
+\]
+giving the formula.
+
+The series of $D(t)$ at zero has strictly negative
+nonconstant coefficients by successive square root series.
+Expanding about $1/3$ and taking the even part gives
+$f(s)=f(0)-\sum_{j\ge1}d_js^j$, $d_j>0$, with
+$\sum d_j4^j=f(0)-f(4)<1$ by continuity and monotone
+convergence. On the torus $0\le1-u\le1$, and $(1-u)^j$
+has frequencies of length at most $j$. Its two means
+agree if $j<r$ since the shortest nonzero vector of $I$
+has length $r$. Their difference is at most one otherwise.
+Summing proves the estimate.
+\end{proof}
+
+\section{Exact separation and endpoint checks}\label{s:check}
+For $r\ge40$ put $w=2r$. For two ideals in increasing
+order with first length $r$, the gap of the ordinary
+$H_{2I}$ values exceeds $1/(100w^8)$. To recall the constants
+from \cite[\S4]{E}, write $\kappa=1/(4\pi\sqrt2)>1/20$.
+At different indices the relative error about the leading
+term $A/w^3$, $A\ge3\kappa$, is at most $1/(3w^2)$.
+Setting $n=w^2$, use
+\[
+ 1-\tfrac1{3n}-
+      \frac{1+1/(3(n+1))}{(1+1/n)^{3/2}}>\tfrac1{2n}
+\]
+by $(1+1/n)^{3/2}\ge1+3/(2n)$.
+At equal indices the difference exceeds
+$\kappa w^{-7}(2-1/100-1/20)/(2w)$ by the angular
+separation there. These bounds suffice since
+$2\cdot4^{-r}<1/(100(2r)^8)$ at 40 and thereafter.
+
+The standard-library check
+\href{magnetic.py}{\texttt{python3 magnetic.py}} with
+assertions enabled and \texttt{eisenstein.py} and
+\texttt{imbalance.py} alongside orders all 516
+representatives through $r=40$ including the common
+endpoint. The least separation exceeds $1.57\cdot10^{-15}$.
+It uses the cosine enclosures and character representatives
+of \cite[\S5]{E} for both terms of Lemma~\ref{l:trace},
+taking the cosine at the trivial character exactly for $N=1$.
+The three successive radicals in the odd trace use integer
+square roots with outward rounding. Convergence follows
+from the lemma, finishing the strict order.
+
+For precision at the endpoints we also use the explicit
+Fourier estimate \cite[(2)]{E}. On the integer radii
+$w=100,115,130,145,165,185,210,240,270,320,400$, take
+the linear combination of $H_{(w)}$ preserving constants
+and killing $w^{-3},w^{-5},\ldots,w^{-21}$. The coefficients
+are obtained by rational elimination. Since the direction
+is fixed, the error per term before weighting is bounded
+by $16\cdot10^{24} w^{-23}$, summing over the nonzero lattice
+vectors. The resulting interval for $H$ has width less
+than $3\cdot10^{-22}$. The odd trace at $I=(80)$ with the
+error above gives $O=1.33948511967234725748\ldots$.
+This proves the remaining numerical claims of
+Theorem~\ref{t:order}.
+
+\section{Agreement of gap statistics}\label{s:gap}
+Index the two lists by the same nonzero proper ideals in
+the sector, and set $h_j=H_{I_j}$, $y_j=Y_{I_j}$.
+The single initial term $Y_R$ is immaterial. Let $A,A',A'',B$
+be the four coefficients of \cite[\S1]{F} and $\eta$ as in
+\cite[\S1]{G}. Thus
+\[
+ H-h_j=A r_j^{-3}+A' r_j^{-5}+
+ (A''+B\cos(6\theta_j))r_j^{-7}+O(r_j^{-9}).
+\]
+Use $G_j=r_j^8(h_{j+1}-h_j)/(6B)$ and
+$G_j^*=256r_j^8(y_{j+1}-y_j)/(6B)$.
+
+\begin{theorem}\label{t:transfer}
+All the limit sets of \cite[Theorems 1.1--1.2]{G} and
+counting and distribution laws of \cite[Theorems 1.1, 2.1,
+3.1 and Corollary 3.2]{F} hold for $Y,y_j,G_j^*$ with
+\[
+        (A,A',A'',B,\eta)\longmapsto
+        (A/16,A'/64,A''/256,B/256,\eta/4).
+\]
+In particular for $T$ a positive integer multiple of $3$
+or $3\sqrt3$, the positive finite limits of $r_j(T-G_j^*)$
+fill exactly $[35T^2/36,\infty)$. Whenever $G_j\to T<\infty$
+along a subsequence, on that same subsequence
+\[
+               r_j^2(G_j^*-G_j)\longrightarrow 3\eta T/4 .
+\]
+\end{theorem}
+\begin{proof}
+Lemma~\ref{l:trace} replaces $r$ by $2r$ and halves
+every coefficient of the deficit, with an error smaller
+than every inverse power. This gives the first four
+substitutions. As for $G_j$, gaps across indices diverge
+after normalization by Section~\ref{s:check}. For equal
+radii $r$, the chord formula \cite[(1)]{G} holds with the
+same chord and angles and the factor
+\[
+    1-\eta/r^2+O(r^{-4})\quad\text{replaced by}\quad
+    1-\eta/(4r^2)+O(r^{-4}).
+\]
+Indeed this follows by taking the ordinary formula on
+the doubled pair, whose chord length doubles, and using
+the normalizations. The exponentially small error is
+absorbed uniformly by the same angular separation. Taking
+the ratio proves the displayed limit. For a fixed chord
+the coefficient of the second correction thus changes as
+claimed, with its sign preserved. For growing chords
+the change vanishes even on multiplication by $r$ along
+bounded gaps. The classification by chords, adjacency,
+and all lattice counts in \cite{G,F} are unchanged.
+In particular the test against a fixed gap threshold still
+agrees eventually with the test against the chord limit,
+including equality, by the negative correction and the
+absence of limits from above in the set of chord limits.
+This also preserves the error term in the two-term count.
+\end{proof}
+\begin{thebibliography}{T}
+\bibitem{E} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/eisenstein.pdf}{An exact order on the incidence norms of all Eisenstein quotients of the honeycomb}.
+\bibitem{U} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/universal.pdf}{The least indicator norm requiring an infinite group and its two finite neighbors}.
+\bibitem{F} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/frequency.pdf}{Counting the small gaps at the honeycomb and the density on the limiting half-lines}.
+\bibitem{G} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/micro.pdf}{Successive norm gaps at the honeycomb, two arithmetic progressions and a half-line}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,622 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.83in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\qb}{\overline{\mathbb Q}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\K}{\mathcal K}
+\newcommand{\dd}{\,d}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Sym}{\mathfrak S}
+\newcommand{\W}{\mathcal W}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GSp}{\operatorname{GSp}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\ei}{\epsilon}
+\newcommand{\Ff}{\mathbb F_2}
+
+
+\newcommand{\cost}{\mathsf s}
+\newcommand{\defi}{\mathcal D}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\ddist}{\mathcal D}
+\title[Sharp width up to the tree]{Sharp width of the interval up to the tree\\
+under the one-sixth overlap condition}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+Use cubic graphs from symmetric presentations with
+alternating relators, girth at least $g$ and the classical
+$C'(1/6)$ condition. We find, to relative error tending
+to zero, the whole width of their costs and the length
+of the interval abutting the balanced cubic tree value.
+The leading constant depends on $g$ modulo six.
+An asymptotic packing of cyclic words uses almost every
+possible window of length $\lceil g/6\rceil$. A maximum
+spanning forest in the dual diagram gives an exponentially
+small error for all returns using two or more cells.
+The interval also occurs in the closure of indicator
+Fourier norms over finite groups with six shifts.
+\end{abstract}
+\maketitle
+
+\section{How much of the available width is an interval?}
+Use the balanced cubic cost $\cost(X)=\tau\sqrt{2+2A/3}$
+of \cite{F}, where $A$ is adjacency and $\tau$ a vertex
+state, and let $T=1.33800991813542141722\ldots$ be the
+tree value. We take the presentation family of \cite[\S3]{F}
+with a change in the overlap bound. On three colors
+$0,1,2$ take any collection of cyclically reduced even
+words of lengths at least $g$, with $g$ even. Adjacent
+colors including the first and last must differ. Use
+alternating exponents on the corresponding free group
+generators. Include the cyclic permutations of the
+alphabet, both initial exponent signs, cyclic shifts and
+inverses. Require no proper powers and $C'(1/6)$ on this
+symmetrized set. Thus any common initial segment of
+distinct relators has length strictly less than one
+sixth of the shorter length.
+
+An even color word returns just when its alternating
+word becomes trivial. As in \cite{F}, this gives a
+bipartite cubic Cayley graph with a group regular on
+arcs. The girth is at least $g$ by Section~\ref{s:dual}
+below. Allow infinite presentations and the empty one,
+and write $\defi_g$ for the resulting tree deficits
+$T-\cost(X)$.
+
+\begin{theorem}\label{t:sharp}
+As $g\to\infty$ through even integers, put
+\[
+     m=\lceil g/6\rceil,\qquad
+     A_g=\frac94\sqrt{\frac{2}{27\pi}}\,
+                       g^{-3/2}\,2^{-g+m}.
+\]
+Then
+\[
+               [0,(1-o(1))A_g]\ \subseteq\
+                       \defi_g\ \subseteq\ [0,(1+o(1))A_g].
+\]
+Every resulting cost is in the closure from finite
+bipartite cubic graphs of girth at least $g$ with a
+group regular on arcs. In particular the left interval
+of costs at $T$ occurs in the finite-group closure
+and as actual Fourier--Stieltjes norms on countable
+groups with six shifts as in \cite[Corollary 1.2]{F}.
+\end{theorem}
+
+The upper bound here is for the presentations just
+defined. We also give a bound without that assumption
+in Section~\ref{s:all}. For the lower bound an explicit
+$2^{-g}$ in place of $(1-o(1))A_g$ works from $2^{18}$
+by \cite{F}.
+
+\section{The contribution from one cell}\label{s:one}
+Write $r_l$ for the number of distinct length-$l$
+relator words in colors (using just the positive
+initial exponent). Their prefixes of lengths $\lceil
+l/6\rceil$, taken over all lengths, form a prefix code,
+by $C'(1/6)$. Using uniform reduced random colors gives
+\begin{equation}\label{e:kraft}
+              \sum_l \frac{r_l}{3\cdot2^{\lceil l/6\rceil-1}}\le1.
+\end{equation}
+For $w_l$ the weight of a tree vertex at distance $l$
+in \cite[\S2]{F} put
+\[
+              W_l=w_l+\sum_{h\ge1}2^{h-1}w_{l+2h}.
+\]
+This counts a cyclically reduced word together with all
+its possible tails. Indeed the adjacent tail letter must
+avoid two distinct colors, after which there are two
+choices per letter. Each reduced return has a unique
+such cyclic core.
+
+\begin{lemma}\label{l:weight}
+Along even lengths,
+\[
+       w_l\sim\sqrt{\frac{2}{27\pi}}\,l^{-3/2}2^{-l},
+                    \qquad W_l\sim\tfrac32 w_l .
+\]
+\end{lemma}
+\begin{proof}
+Normalize the tree transition probabilities at the
+given vertex by their sum $2^{1-l}$. Their time
+generating function before normalization is
+$h(s)^l/(1-sh(s))$ with $3h=s(1+2h^2)$ and $h(0)=0$
+\cite[Lemma 2.1]{F}. Hence time has mean $3l+4$ and
+variance $O(l)$ by differentiation at one. For time $j$
+the weight factor is $\sqrt2|\binom{1/2}j|\sim
+(2\pi)^{-1/2} j^{-3/2}$ by Stirling's formula.
+Since $j\ge l$, convergence of $j/l$ to three in
+probability suffices to give the first asymptotic and
+a uniform constant upper bound times $l^{-3/2}2^{-l}$.
+Dominated convergence in the tail sum proves the second.
+\end{proof}
+
+\begin{theorem}\label{t:single}
+Uniformly over the indicated presentations,
+\[
+   T-\cost(X)=\sum_l r_l W_l+O(2^{-5g/6-cg})
+\]
+for an absolute $c>0$.
+\end{theorem}
+
+The upper bound of Theorem~\ref{t:sharp} follows from
+this result and \eqref{e:kraft}. Indeed the largest of
+$3\cdot2^{\lceil l/6\rceil-1}W_l$ for even $l\ge g$
+is eventually the first by Lemma~\ref{l:weight}.
+For the matching lower bound we shall pack a fraction
+tending to one of all available prefixes at length $g$
+and still allow sufficiently many longer relations.
+
+\section{Slack in the dual graph}\label{s:dual}
+We use the suppressed plane maps of \cite[\S4]{F} for
+least-area diagrams of cyclically reduced null words.
+All assertions that an arc shared between bounded
+faces is a piece and that the bounded-face dual is
+simple hold unchanged. The proof excluding a loop
+or digon there needs only degree at least seven at
+a bounded face disjoint from the exterior, true for
+$C'(1/6)$. Likewise a missing relator cannot be implied
+by other choices if the combined pool has $C'(1/6)$.
+Write $f$ for the number of bounded faces, $S$ for their
+total perimeter, $I$ for total length of internal arcs,
+and $B$ for the total length of arcs having the exterior
+on both sides. Then the exterior length is
+$L=S-2I+2B$.
+
+\begin{lemma}\label{l:weighted}
+For any marked face of perimeter $n$,
+\begin{equation}\label{e:dual}
+               I\le (S-n)/2-g(f-1)/42 .
+\end{equation}
+If all pairs of relators longer than $g$ satisfy
+$C'(1/16)$ among themselves, one also has
+\begin{equation}\label{e:strong}
+                I\le(1/2-1/42)(S-n).
+\end{equation}
+Here and below this stronger condition includes pairs
+of distinct cyclic readings of a single long relation.
+\end{lemma}
+\begin{proof}
+The single-cell case is immediate. Let $e$ count edges
+of the simple dual on the $f$ bounded faces and $b$ count
+its vertices originally adjacent to the exterior. We have
+$2e\ge 7(f-b)$. Those $b$ vertices lie on one common face
+after the exterior vertex and its incident edges are
+deleted. Each component touches this face, so if necessary
+connect the components by bridges through that face. Its
+boundary still visits every one of the $b$ vertices.
+Euler and the lengths at least three of all other faces
+give $e\le 3f-3-b$, also valid at $f=2$. Consequently
+$b\ge(f-1)/7$ and
+\[
+                      e\le (3-1/7)(f-1).
+\]
+For an internal arc with shorter perimeter $l$, bound
+its length by $g/6+(l-g)/6$. The first part sums to
+$ge/6$. For the second integrate from $g$ upwards the
+number of edges between faces of perimeter at least
+the running threshold, divided by six. At each threshold
+the induced graph is simple planar, with at most three
+edges per vertex even after omitting the marked vertex
+from the \emph{count} of vertices, by the planar edge
+bound. Thus the integral is at most
+$(S-n-g(f-1))/2$. This proves \eqref{e:dual}. In the
+second case use $g/6+(l-g)/16$ instead, getting a
+coefficient $3/16$ on the excess. This implies
+\eqref{e:strong}.
+\end{proof}
+
+In particular $L\ge n+g(f-1)/21+2B$, proving the
+girth assertion and bounding $f$ and all lengths in a
+diagram of bounded exterior length.
+
+\subsection*{Using overlap to count labels}
+Choose a maximum weight spanning forest of the simple
+bounded-face dual with edge weights the internal arc
+lengths. Its weight is at least $I/3$. To see this, take
+edges in decreasing order, adding them when they join
+components. At every threshold the forest edges retained
+so far span the components of the graph of heavier edges.
+Each such component of $v$ vertices has at most $3(v-1)$
+edges. Integrate the resulting counts over the threshold.
+
+Root each tree and label from the root outwards. At a
+face of length $l$ with $h$ edge labels already specified
+on the arc to its parent, there are at most
+\[
+                          12\cdot2^{l/6-h}
+\]
+possible labelings. This follows by continuing the
+specified block up to $\lceil l/6\rceil$ at two choices
+per step, when the whole word is determined. At a root
+use $h=0$, allowing either exponent sign. Thus a fixed
+map with fixed lengths has at most
+\begin{equation}\label{e:entropy}
+                         12^f\,2^{S/6-I/3}
+\end{equation}
+possible bounded-face labelings. This saving compensates
+for the two appearances of each internal arc in the
+perimeter sum. If one marked face is from a single new
+choice, root its component there and replace its factor
+by $12n$, saving $2^{n/6}/n$.
+
+\section{Long words and the uniform error}\label{s:error}
+We first show that uniformly for $g$ sufficiently large
+the probability of return at time $j$ on the graph is
+at most $C\exp(-c_0 j^{1/3})$. Here and below positive
+absolute constants may change between displays.
+
+\subsection*{Many distinct words}
+In reduced color words avoid every consecutive block
+of length $\lceil l/4\rceil$ of a length-$l$ relator.
+Let $a_j$ be the number of allowed words of length $j$.
+Using \eqref{e:kraft}, the union bound at the last added
+letter gives
+\[
+    a_j\ge 2 a_{j-1}
+           -\sum_{g\le l\le4j} 3\cdot2^{l/6}\,
+                               a_{j-\lceil l/4\rceil}.
+\]
+The induction $a_j\ge(19/10)a_{j-1}$ follows for large
+$g$ since $\log_2(19/10)/4>1/6$.
+
+These words give distinct vertices. Otherwise concatenate
+two different such words, reversing the second, and cancel
+the common end. There is a nonempty reduced return
+consisting of at most two allowed pieces. Take a shortest
+nonempty contiguous returning subword. It is cyclically
+reduced and a reduced diagram for it has simple exterior
+boundary, since any identification would give a shorter
+return. For more than one face at least two faces have
+one exterior arc and at most three internal arcs. Indeed
+at each face let $d$ be its internal dual degree and $t$
+its number of exterior arcs. The sum of $6-d-2t$ is at
+least six by the bound $3(f-1)$ on the total number of
+suppressed arcs. For $t=0$ the summand is negative.
+For $t\ge2$ we have $d\ge t$ by the simple exterior
+boundary and maximality of arcs, so the summand is
+nonpositive. Each positive summand is at most four
+and gives the desired face. Of the two resulting exterior arcs on
+distinct faces, at least one avoids crossing the cut at
+the start of the subword. It gives
+a linear segment longer than half its relator. The same
+conclusion holds for a single face. This forces one
+of the two allowed pieces to contain a forbidden block,
+a contradiction.
+
+\subsection*{A uniform time cutoff}
+We spell out the passage from ball growth to returns.
+For a finite vertex set of size $V$ in the three-involution
+Cayley graph take a ball of radius $r=O(\log(2V))$ with at
+least $2V$ elements. Some right translate by a ball
+element moves at least half the set outside itself by
+averaging intersections. Factoring this element into
+generators shows the edge boundary has size at least
+$V/(2r)$. Now use the level-set proof in
+\cite[Lemma 5.1]{S}. In detail, for lazy walk $P_1$ and
+$u=\|P_1^i\delta_o\|_2^2$ truncate the density below at
+$u/4$ by taking the positive part after subtracting that
+level. The new support has size at most $4/u$ and its
+squared norm is at least $u/4$. Summing the boundary
+inequality on levels of its square and using Cauchy--Schwarz
+gives energy at least $c u/\log^2(8/u)$. Truncation
+reduces energy, so $u$ decreases by at least this amount
+per step. Hence $\log^3(8/u)$ grows at least linearly.
+By bipartiteness the even returns of simple walk are at
+most twice those of lazy walk. This proves the stated
+return bound. In the square root series the contribution
+of times above $g^4$ is therefore $O(e^{-c g^{4/3}})$.
+In particular this bounds the entire contribution of
+cyclic cores longer than $g^4$.
+
+\subsection*{Finishing the single-cell estimate}
+For $L\le g^4$ the possible suppressed maps, choices
+of a longest face of length $n$, starting positions,
+perimeters, arc lengths and subdivisions cost at most
+$g^{O(f)}$ possibilities for each $f$. Indeed
+Lemma~\ref{l:weighted} bounds $f$ by $1+21L/g$,
+every perimeter by $L$ and the total edge count by
+$fL+B$. There are at most $3(f-1)$ arcs and $2^{64f}$
+maps as in \cite[\S5]{F}. Exterior-only labels cost at
+most $2^{B+6f}$. Multiply \eqref{e:entropy} by these
+bounds and by $O(2^{-L})$ for the weight including
+tails. The exponent apart from the $g^{O(f)}$ factor
+is at most
+\begin{equation}\label{e:loss}
+   -5S/6+5I/3-B\le -5n/6-5g(f-1)/126-B.
+\end{equation}
+Thus the sum for $f\ge2$ has the exponential saving in
+Theorem~\ref{t:single}. A one-cell diagram for a
+cyclically reduced core is exactly one relator, and
+each such word and its tails occur. This proves
+Theorem~\ref{t:single}.
+
+\subsection*{One new choice in a dense pool}
+We will have an arbitrarily dense initial block of
+length $g$ subject to $C'(1/6)$, but the longer choices
+among themselves will have $C'(1/16)$. In these
+circumstances the effect of adding one new choice of
+length $n$ is still at most
+\begin{equation}\label{e:increment}
+                              2^{-n+n/1024}
+\end{equation}
+for all sufficiently large $g$, uniformly even when
+$n$ is arbitrarily large. Indeed mark a face from the
+new choice in each new core. Using the saving at the
+end of Section~\ref{s:dual}, \eqref{e:strong} replaces
+the exponent in \eqref{e:loss} by at most
+\[
+                   -n-5(S-n)/126-B
+\]
+with an extra factor $n$. To justify summing all maps
+without a size cutoff, fix the ordered list of other
+perimeters, $f,B$. As in \cite[\S5]{F} the cost of
+suppressed maps, subdivisions, exterior starting point,
+constants per face and the extra $n$ is at most
+$2^{O(f)+(S+B)/2048}$ for sufficiently large $g$.
+For example use the binomial sum with $2^{-14}$ for
+the at most $3f$ arcs, and absorb the polynomial
+$n\cdot4(S+B)$ by $2^{(S+B)/4096}$. The remaining
+sums over $B$ and the other perimeters converge
+geometrically and give \eqref{e:increment}.
+
+\section{Packing nearly every possible prefix}\label{s:packing}
+The next lemma accounts for the constant in
+Theorem~\ref{t:sharp}. We use $k=m-1$ and
+\[
+                           g=6k+b,\qquad b=2,4,6 .
+\]
+Code a cyclic color word by its successive turns,
+bits specifying $+1$ or $-1$ modulo three. The turns
+give a closed word exactly when their signed sum
+is zero modulo three. Reversing a color word reverses
+and complements the cyclic turn string.
+
+\begin{lemma}\label{l:pack}
+There are length-$g$ choices having
+$r_g=(1-o(1))3\cdot2^k$, satisfying the conditions of
+Section 1. They can be taken together with all the
+lengths $l>g$ of the pool in \cite[Lemma 3.1]{F}.
+\end{lemma}
+\begin{proof}
+We construct cycles in the shift graph on binary words
+of length $k$, moving by deleting the first bit and
+appending one bit. We want disjoint cycles of length
+$g$ covering a fraction tending to one of the states.
+Each must have signed sum zero modulo three, and they
+will come in reversed complemented pairs. Then the
+$k$-bit windows are distinct over all starts of the cycles.
+Together with the initial color these give the required
+distinct length-$m$ windows of relators.
+
+\emph{Base cycles.}
+Weight is the number of one bits. Use all full bands of
+six successive integer weights $w,\ldots,w+5$ below
+$k/2$, starting at zero. Leave at most six weights near
+the middle unused on this side, and use the upper side
+by reversing and complementing at the end. The discarded
+fraction is $o(1)$ by the binomial bound. On a band use
+six slots according to the table. Paired letters
+represent adjacent slots.
+\[
+\begin{array}{c|cccccc|c}
+ b&0&1&2&3&4&5&\text{sum of offsets}\\\hline
+ 2&S&S&A&A&S&S&16\\
+ 4&A&A&B&B&S&S&17\\
+ 6&A&A&B&B&C&C&18
+\end{array}
+\]
+A single $S$ slot at $i$ uses the rotation cycles of
+$k$-bit words of weight $w+i$. A pair beginning at slot
+$i$ uses the rotation cycles of $(k+1)$-bit words of
+weight $w+i+1$, viewed through their $k$-bit windows.
+These windows partition the states of the two weights
+since the one missing bit is uniquely determined.
+Each of the cycles for that pair is assigned to one of
+its slots by an independent fair coin. We discard the
+cycles of shorter period. Their vertices occupy a
+vanishing fraction since a string of period properly
+dividing its length $q$ is specified by at most $q/2$
+bits and the period.
+
+We will join one base cycle from each of the six slots.
+Their lengths add up to $6k+b$. For a short cycle its
+number of ones among the initial bits of its states
+is $w+i$. For a long cycle it is the weight of its
+$(k+1)$-bit string, the upper weight of the pair.
+Thus the six weights sum to $6w$ plus the offset sum in
+the table. Twice this sum minus $6k+b$ is divisible
+by three in every row.
+
+\emph{How to join.}
+Two states $0v$ and $1v$ have the same two possible
+successors. Interchange the successors in the current
+permutation to merge distinct cycles. Between consecutive
+slots use switches from states of weight $w+i$ beginning
+in zero to states of weight $w+i+1$ beginning in one.
+An assigned long cycle supplies states only for its
+assigned slot in these tests, but retains \emph{all}
+its vertices when joined. The switches for the five
+edges of a path through six distinct base cycles are
+disjoint, since each state has just one possible partner.
+They therefore merge the six into one cycle as required.
+
+\emph{Matchings between slots.}
+Here are details that these paths cover almost every
+cycle. All exceptional estimates below are summed over
+the bands, in units of $M=2^k/k$. For most strings of
+length $q=k,k+1$ the frequencies of each bit and each
+cyclic pair of consecutive bits differ from $1/2$ and
+$1/4$ respectively by $o(1)$. For example take tolerance
+$k^{-1/4}$ and use variance $O(k)$ for the counts.
+Also all length-$r$ cyclic blocks are distinct for
+$r=\lceil 12\log_2 k\rceil$ with probability $1-o(1)$,
+by the rank bound for self-matches in \cite[\S3]{F}.
+Discarding exceptional cycles affects $o(M)$ cycles of
+full period and $o(kM)$ states. Periodic exceptions count
+as $o(M)$ even when counted individually.
+
+Before splitting the pairs randomly, form the multigraph
+of switches for a given slot interface. A typical short
+cycle has $(1/2+o(1))k$ incident switches, using one
+specified first bit. A typical long one has
+$(1/4+o(1))k$ using both the specified first bit and
+the specified omitted bit, which immediately precedes
+it cyclically. These are the counts to the corresponding
+whole class on the opposite side, before any discards.
+The weight changes automatically put the partner in
+that class. Within a pair the same long cycle cannot
+be on both ends for a typical cycle. Such a switch
+would give two distinct starts of the same $(k-1)$-bit
+block.
+
+For clarity the number of switches to any one other
+typical cycle is $O(r)$, which suffices for concentration
+under the random splitting. Each switch gives an equality
+of two consecutive blocks of length $k-1$ in the two
+cyclic strings, preceded by different bits. Fix one such
+match at starts $0,0$, and take another at $p,q'$ in
+strings of lengths $u,v\in\{k,k+1\}$ respectively, with
+$0\le p<u$. If $r+3\le p\le u-r-3$, the matched blocks
+overlap in the first string both without wrapping and
+after wrapping, on segments of length at least $r$ each.
+Comparing the two images of each segment in the second
+string and using distinct $r$-blocks gives
+$q'\equiv p$ and $q'\equiv p-u$ modulo $v$. Hence
+$u=v$ and $p=q'$, but now the bit preceding the second
+match agrees by the first match. This contradiction
+leaves $O(r)$ starts, each having at most one match.
+
+Deleting atypical and short-period cycles costs at most
+$o(kM)$ incident switches across all interfaces by the
+state count. Discarding their incidents from the degree
+calculation changes all but $o(M)$ of the typical degrees
+by $o(k)$. After splitting, condition on the slot of
+one given cycle. Its remaining switch count to a long
+slot on the other side has mean half the preceding
+count, with variance $O(kr)$ by the multiplicity bound
+and independence across partner cycles. For a short
+opposite slot the count is unchanged. Consequently
+there is an assignment for which, apart from $o(M)$
+vertices, degrees on \emph{both} sides of a slot
+interface are $(1+o(1))D$, where
+\[
+       D=k/2,\ k/4,\ k/8
+\]
+for two short slots, one of each, or two long slots.
+Indeed the expected total number of exceptions is
+$o(M)$ by Chebyshev, using for example tolerance
+$k^{3/4}$ for the random fluctuation.
+
+For each interface take a maximum matching separately
+in each band. Together these leave only $o(M)$ cycles
+unmatched at that interface. To see this, for any
+subset of the first side count its incident edges and
+bound the same count by the degrees of its neighbors.
+All degrees are at most $k+1$, so the deficit in Hall's
+inequality over the disjoint union of bands is $o(M)$.
+The reverse count gives the same on the other side.
+The five matchings form disjoint paths, with all but
+$o(M)$ vertices in complete paths of six. Thus joining
+as above leaves only $o(2^k)$ states uncovered. Reflect
+the construction by reversing and complementing to
+cover the same fraction on the upper side.
+
+\emph{Compatibility with all the longer choices.}
+Remove both members of any pair of cycles containing
+an $m$-color window with every other color constant
+in either parity. Only $O(2^{\lceil m/2\rceil})$ turn
+windows can give this, by choosing the constant color,
+parity and the remaining colors. Each deleted pair
+loses at most $2g$ states per bad window. The loss is
+still $o(2^k)$. Every longer word of \cite[Lemma 3.1]{F}
+has the excluded feature in every such window.
+For the remaining cycles take one color word per pair,
+with its symmetries. Every covered state gives exactly
+three distinct rooted prefixes according to initial
+color. No proper periods or other matches of length
+$m$ are possible, proving the lemma.
+\end{proof}
+
+\section{Interpolation with a dense first block}\label{s:fill}
+Take the collection in Lemma~\ref{l:pack} and then
+the longer choices there. The deficit using the whole
+first block alone is at least
+$r_g W_g=(1-o(1))A_g$. Prescribe any target from zero
+to that deficit. Add choices in order of length, skipping
+an addition if it would exceed the target. The deficit
+increases with each addition by \cite[(1)]{F}. If the
+first block is completed without a skip, the target
+has been reached. Otherwise the residual after this
+block is at most $2^{-g+g/1024}$ by
+\eqref{e:increment}. Thereafter the lower bound of
+\cite[Lemma 5.1]{F} applies to a single new word, since
+the missing relator does not close and has weight
+at least $2^{-l-l/4096}$. Each full later block thus
+suffices for the largest residual allowed at the previous
+block, and \eqref{e:increment} applies at any skip.
+The residual tends to zero exactly as in \cite[\S6]{F}.
+The same increasing union of presentations gives actual
+costs. For finite models use the same cubulation and
+virtual specialness argument there. The hypotheses here
+are classical $C'(1/6)$ and no proper powers. Finite
+presentations have linear isoperimetric inequality also
+by \eqref{e:dual}. This completes Theorem~\ref{t:sharp}.
+
+\section{A bound for all graphs}\label{s:all}
+The preceding asymptotic is specific to a condition on
+relations. Here is a simple comparison with the wider
+question. For any cubic graph of girth at least $g$ the
+absolute difference between the rooted spectral mean
+and $T$ satisfies
+\[
+           \left|\tau\sqrt{2I+2A/3}-T\right|
+                         =O(g^{-1/2}2^{-g/2}).
+\]
+Indeed use the covering tree and the absolute binomial
+coefficients for all lengths, as in
+Lemma~\ref{l:weight} including odd lengths. Distinct
+lifts of the root are at tree distance at least $g$.
+At distance $l\ge g$ at most one such lift lies above
+each prefix of length $l-\lfloor(g-1)/2\rfloor$. Thus
+at most $O(2^{l-g/2})$ vertices there contribute,
+each with weight $O(l^{-3/2}2^{-l})$. Sum over lengths.
+Whether arbitrary symmetric cubic graphs give an
+exponent smaller than $5/6$ for a whole interval of
+costs remains open.
+\begin{thebibliography}{T}
+\bibitem{F} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/filling.pdf}{A whole interval up to the balanced cubic tree in the closure of finite-group indicator norms}.
+\bibitem{S} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/fourth.pdf}{Six shifts and four derived steps for intervals below the balanced cubic tree}.
+\end{thebibliography}
+\end{document}

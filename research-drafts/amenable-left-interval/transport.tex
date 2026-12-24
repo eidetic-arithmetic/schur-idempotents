@@ -1,0 +1,575 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.92in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\qb}{\overline{\mathbb Q}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\K}{\mathcal K}
+\newcommand{\dd}{\,d}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Sym}{\mathfrak S}
+\newcommand{\W}{\mathcal W}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GSp}{\operatorname{GSp}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\ei}{\epsilon}
+\newcommand{\Ff}{\mathbb F_2}
+
+\newcommand{\cost}{\gamma}
+\newcommand{\M}{\mathcal M}
+\newcommand{\HH}{\mathcal H}
+\title[The first infinite metabelian indicator norm]{The first indicator norm requiring an infinite\\
+metabelian group and a three-step walk bound}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+In the metabelian indicator spectrum, the first value
+missing from the closure from finite groups is the incidence
+norm of the infinite cubic tree. We prove a reduction theorem
+for small invariant factorizations on arbitrary groups. After
+identifying twins, the only connected example with minimum
+degree at least three and cost below $3/\sqrt5$ is a six
+by six circulant. A three-step walk with independently chosen
+edge orbit probabilities gives a substitute for uniform
+counting when stabilizer indices change along paths.
+\end{abstract}
+\maketitle
+
+\section{The first difference}
+Write $\M$ for the finite Schur norms of the matrices $(\mathbf1_E(x^{-1}y))_{x,y\in G}$
+on discrete metabelian groups, and $\M_{\rm f}$ the closure
+using finite metabelian groups. Write $H,P,C$ for the three
+incidence norms in \cite{H}, of the honeycomb, the infinite
+cubic tree and the four-cube respectively.
+
+\begin{theorem}\label{t:first}
+One has
+\[
+       (\M\setminus\M_{\rm f})\cap[0,C]=\{P\},\qquad
+       \M\cap[H,C]=\{H,P,C\}.
+\]
+In particular the least norm that cannot even be approximated
+by indicator norms on finite metabelian groups is
+$P=1.337120394314411\ldots$. With $S$ the unilateral shift
+and $h=\operatorname{diag}(2^{-j-1})_{j\ge0}$ this is
+$\Tr\sqrt{h(2I+S+S^*)h}$. It is isolated in $\M$.
+\end{theorem}
+
+We prove the structural result behind the theorem in greater
+generality. Let $G$ act on a connected bipartite graph
+with parts $X,Y$, transitively on each and preserving both.
+An invariant factorization of its zero-one matrix consists
+of equivariant vectors $r_x,c_y$ in a unitary representation,
+with inner products the entries. Its cost is the product
+of the two vector norms. Work with the infimum $\cost_G$.
+This bounds the usual Schur norm from above. For amenable groups
+the norms agree by averaging the Gram matrix over $G$.
+For translation masks the invariant cost is the
+Fourier--Stieltjes norm on any discrete group.
+
+\begin{theorem}\label{t:general}
+Assume $\cost_G<3/\sqrt5$ and identify equal rows and
+equal columns. The graph becomes locally finite, and
+is one of the following, up to transposition.
+\begin{enumerate}
+\item An edge.
+\item The incidence graph of a connected locally finite
+simple graph with $G$ transitive on vertices and on edges.
+\item The graph with matrix $I+R_6+R_6^{-1}$ for the
+cyclic shift $R_6$, of cost $4/3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Deduction of Theorem~\ref{t:first}]
+Connected components of a nonzero translation mask are
+isomorphic. The stabilizer of one component is transitive
+on each part there and is still metabelian. The cases of
+an edge and the circulant are realized on finite cyclic
+groups. For incidence graphs apply \cite[Theorem 1.1]{H}
+through $C<3/\sqrt5$. To see the finite approximation below
+$H$, recall the cases in that proof. Unequal directional
+degrees give at least $P$. At balance, degrees at least six
+give more than $C$, and degree five below $H$ requires the
+complete bipartite graph. At degree four below $H$ all graphs
+are finite. The infinite cycle in degree two is approximated
+by cycles. In degree three the only infinite graph is the
+honeycomb, since rotation of its three edge differences
+preserves the relation lattice as shown below. Its finite
+approximation is given in \cite[\S3]{H}. A finite graph uses
+the finite permutation image of the acting group and the
+two-coset construction of \cite[\S2]{H}. Reference \cite{H}
+gives the example and the gap on the finite side.
+
+For the rotation assertion, the infinite cubic graph at
+balance has two copies of an abelian group acted on regularly
+by the commutator subgroup, with edge differences $0,a,b$,
+as in \cite[\S3]{H}. The stabilizer of the first origin
+acts transitively on the three neighbors, hence contains
+a three-cycle on them. Conjugation is linear on translations.
+Choosing the cyclic order $0,a,b$, we get
+$a\mapsto b-a$, $b\mapsto-a$ on translations.
+The integral action on the free lattice has characteristic
+polynomial $t^2+t+1$ and no rational invariant line.
+Thus a nonzero kernel has finite index.
+\end{proof}
+
+\section{A test without balance}\label{s:test}
+Identification of twins preserves the invariant cost.
+Take at each class the point of least norm in the closed
+convex hull of its vectors. The inner products with the other
+side are unchanged and equivariance is preserved. We now
+assume the graph reduced.
+
+There is no strict inclusion of neighborhoods among vertices
+of the same part. Otherwise a group element $g$ takes one
+neighborhood properly into itself. For a vertex in the
+difference an entry along powers of $g$ has different
+one-sided Ces\`aro limits. This is impossible for a unitary
+coefficient. Indeed the two means of the powers both converge
+strongly to the fixed-space projection, by telescoping on
+the range of $I-g$ and taking its closure.
+
+Thus every set of rows separates ordered pairs, and likewise
+columns. By \cite[Lemma 2.1]{B}, among any $l\ge5$ neighbors
+of a vertex, all proper traces of size at least two have
+size at most three and are pairwise equal or disjoint.
+Indeed four points inside and one outside exclude a larger
+proper trace. Two distinct intersecting traces of size two
+or three fit in a set of five. Each of the $l$ positions
+has a singleton witness by choosing five positions including
+its entire possible proper nonsingleton block. The matrix of a
+full column and $l$ singleton columns gives a Schur lower
+bound $\sqrt{2l/(l+1)}$ by the weighted trace bound
+\cite[(2)]{B}, with uniform row probabilities, mass
+$(l+2)/(2(l+1))$ on the full column and the rest equally
+divided. In particular all degrees are at most eight.
+
+\subsection*{Choosing a walk}
+An edge orbit $i$ has degrees $a_i,b_i$ on $X,Y$.
+Choose probabilities $w_i$ on the orbits. Walk back and
+forth between the parts, each time choosing an orbit with
+these probabilities and a uniform edge in it. Individual
+edge probabilities are
+\[
+           p_i=w_i/a_i\quad\text{from }X,\qquad
+           q_i=w_i/b_i\quad\text{from }Y .
+\]
+We allow further states later by using this same construction
+on incidence graphs. Let $L$ be the probability that after
+three steps from $x\in X$ we are adjacent to $x$.
+
+\begin{lemma}\label{l:walk}
+For any such probabilities and $1/4\le u\le1$,
+\[
+             \cost_G\ \ge\ \frac{3u-L}{2u^{3/2}} .
+\]
+In particular if $\cost_G<3/\sqrt5$ then $L>5/9$ for
+\emph{every} choice.
+\end{lemma}
+\begin{proof}
+Fix the representation of an invariant factorization.
+Equivariant vector fields on each part form a Hilbert space
+with inner product at one vertex, since they identify with
+a stabilizer fixed space. Averaging neighbors defines a
+contraction $T$ from fields on $Y$ to fields on $X$.
+Its adjoint is precisely reverse averaging. For a single
+orbit this follows by evaluating the pairing on any one
+edge of that orbit, and then by linearity. Consequently
+\[
+               \langle r,Tc\rangle=1,\qquad
+               \langle r,TT^*Tc\rangle=L .
+\]
+By singular value calculus $(3uT-TT^*T)/(2u^{3/2})$
+is contractive, since the odd cubic maps $[-1,1]$ into
+itself for $u\ge1/4$. This proves the lemma.
+\end{proof}
+
+We use the following rule to calculate $L$. Take the
+middle edge by its orbit probability. Given its representative
+$(x,y)$ choose $x'$ from $y$ and $y'$ from $x$ independently
+by the walk. Test whether $(x',y')$ is an edge. This is
+equivalent by writing the pairing as
+$\langle T^* r,T^*(Tc)\rangle$ and evaluating its middle
+average. In particular the contribution at middle edge $i$
+from one or more immediate reversals is
+\begin{equation}\label{e:loose}
+          w_i(p_i+q_i-p_iq_i)
+            \ \le\ 2w_i^2-w_i^3 .
+\end{equation}
+Every additional success completes a square, meaning a
+four-cycle.
+
+\subsection*{Index ratios}
+All stabilizers are commensurable since the graph is
+connected and locally finite. The ratio
+\[
+ \delta(x,y)=
+ \frac{[G_x:G_x\cap G_y]}{[G_y:G_x\cap G_y]}
+\]
+is invariant and multiplicative along paths, by using
+a common subgroup of finite index. It is $a_i/b_i$
+on edges oriented from $X$ to $Y$. In particular the
+products on the two diagonals of the two by two array of
+edge ratios in any square agree. We call the action balanced
+when the ratios on all edges agree. This common ratio
+is $k/l$ for degrees $k,l$ on $X,Y$.
+
+\section{When each square extends uniquely}\label{s:blocks}
+At an edge $(x,y)$ take the zero-one matrix between the
+other neighbors of $x$ and the other neighbors of $y$.
+Call this the corner at that edge. First suppose the ones
+in every corner form a rectangle, allowing the empty set.
+This applies whenever at least one degree is at least five,
+by equality or disjointness of the proper traces above.
+
+Each edge in a square then lies in a unique maximal complete
+bipartite graph with both sides of size at least two,
+called a block here. Indeed the nonempty rectangle and its
+two defining vertices give exactly this maximal graph.
+Thus blocks are edge disjoint, and every square is in one
+of them. Call the edges in no square loose. Assume from
+now on that $k,l\ge3$.
+
+\subsection*{No blocks}
+If at least three edge orbits occur, put probability $1/3$
+on each of any three. Equation~\eqref{e:loose} gives
+$L\le5/9$. For a single orbit
+$L=1/k+1/l-1/(kl)\le5/9$. For two orbits, if one has
+both degrees at least two, give it weight $2/3$ and the
+other $1/3$. Then $L\le(2/3)(2/3-1/9)+5/27=5/9$.
+
+Otherwise the orbits have degrees $(1,b),(a,1)$ with
+$a,b\ge2$. Direct each edge from its endpoint of outgoing
+degree one. Every vertex has just one outgoing edge.
+An undirected cycle would be consistently directed,
+contradicting multiplication of the ratios along it, since
+each directed ratio is less than one. The tree contains
+the ball of radius four of the cubic tree as an induced
+subgraph, of Schur norm greater than $3/\sqrt5$ by
+Section~\ref{s:local}.
+
+\subsection*{Choosing blocks}
+Fix one orbit of blocks. Let $m,n$ be the numbers incident
+at a vertex on the two sides, respectively. On one block
+the block stabilizer partitions the $X$ positions into
+orbits of sizes $\alpha_i$. For each $x$, exactly $m_i$
+incident blocks in this family use $x$ in position type $i$.
+Define $\beta_j,n_j$ on $Y$ in the same way. All these
+counts are positive and $\sum m_i=m,\sum n_j=n$.
+Put
+\[
+ u=\sum_i\frac{m_i^2}{m^2\alpha_i},\qquad
+ v=\sum_j\frac{n_j^2}{n^2\beta_j}.
+\]
+If $m=1$ then $u\le1/2$, and otherwise
+$u\le((m-1)^2+1)/m^2\le1-1/m$.
+Indeed with just one position type there are at least two
+positions, and with two or more use positive integer parts
+of $m$. The same bounds hold on the other side.
+
+Give this family probability $w$. When it is chosen from $X$,
+take a uniformly incident block from the family and then
+a $Y$ position in it with probabilities $n_j/(n\beta_j)$
+per position. Use the reverse convention from $Y$.
+This is a walk allowed in Lemma~\ref{l:walk}. To check
+the orbit weights, in a representative block choose the
+two positions independently with probabilities
+$m_i/(m\alpha_i)$ and $n_j/(n\beta_j)$ per position.
+This gives the orbit law from either end. Indeed from a
+fixed $x$ the type is chosen with probability $m_i/m$,
+and within one type the law of the resulting orbit is
+unchanged by the choice of position. Equivariance gives
+uniform probabilities within each orbit at the starting
+vertex.
+
+The total contribution from middle edges in the family
+is exactly
+\begin{equation}\label{e:block}
+    F(w)=w^2(v/m+u/n)+w^3(1-u-v)/(mn).
+\end{equation}
+In fact for a given middle edge with individual step
+probabilities $p,q$, immediate reversals contribute
+$p+q-pq$. Every other success is obtained by staying
+in its block on both steps, contributing
+$(w/m-p)(w/n-q)$. Average with $\E p=wv/m$,
+$\E q=wu/n$ conditional on this family and multiply by $w$.
+
+If two block orbits occur, choose them with weights $1/2$.
+One has $F(w)\le w^2$ since $F(w)/w^2$ is affine,
+$v/m+u/n\le1$ by the bounds above, and $F(1)\le1$.
+This gives $L\le1/2$. With just one orbit and $m,n\ge2$
+choose it alone. Then
+\[
+           F(1)=\frac{1+(m-1)u+(n-1)v}{mn}
+                   \le\frac{m+n-2}{mn}\le1/2
+\]
+using $1/m+1/n\le1$.
+
+Suppose $m=1$. There must be a loose edge at each vertex
+on $X$, since otherwise the $X$ vertices in one block
+would be twins. Hence there are loose edges at every
+vertex on $Y$ as well. Since the degree is at most eight
+and the block has at least two rows, $n\le3$. For $n=2,3$
+we have $F(w)\le3w^2/4$: check the two endpoints of the
+affine function using $u\le1/2$ and $v\le1/2,5/9$
+respectively. Give the block orbit probability $3/5$ and
+one loose orbit the rest. This gives
+$L\le27/100+2(2/5)^2-(2/5)^3<5/9$.
+The reversed case follows by transposition.
+
+\subsection*{One block per vertex on both sides}
+It remains to treat $m=n=1$. Direct the loose edges from
+the block of the row to that of the column. There are
+no loops or opposing directions, and all edges between
+two fixed blocks form a matching. Otherwise a loose edge
+would be in a square via entries of the full blocks.
+Each block has an outgoing edge. If there is a directed
+cycle take a shortest one, of length $N\ge3$. It has no
+chords. If there is none, we have arbitrarily long induced
+directed paths: take shortest paths to distant reachable
+vertices. The reachable set is infinite by absence of
+cycles, and local degrees are finite.
+
+In each block select two rows and two columns, including
+endpoints of one chosen link to the next block and one
+from the preceding block when present. Order the rows
+and columns independently, with the chosen positions
+first. The restricted matrix has two by two blocks of
+ones on the diagonal. Each link is $\operatorname{diag}(1,b_i)$
+with $b_i=0$ or $1$. In the path case insert one link
+with $b_i=0$ to close the chain. Under the probabilities
+below this alters the weighted trace norm by at most
+$1/N$. Average by simultaneous cyclic shift of the blocks
+to obtain constant $b\in[0,1]$ in place of the $b_i$.
+This averaging can only reduce the weighted trace norm.
+
+Put row and column probabilities $a/N,(1-a)/N$ in every
+block, with $a=2/3$. As in \cite[\S3]{B} Fourier
+transformation gives the mean over $\xi^N=1$ of
+\[
+ f_b(x)=
+ \left\|\begin{pmatrix}
+  a(1+\xi)&\sqrt{a(1-a)}\\
+  \sqrt{a(1-a)}&(1-a)(1+b\xi)
+ \end{pmatrix}\right\|_1,\qquad x=\Re\xi .
+\]
+This mean is minimized at $b=0$. Indeed it is convex
+and the derivative at zero of each summand is
+$(1-a)(x+a)/f_0(x)$ by the determinant formula, where
+$f_0(x)=\sqrt{1+2a-a^2+2a^2x}$.
+We have $1\le f_0\le5/3$, so
+$\E[x/f_0(x)]\ge-(2/5)\E x_-\ge-1/5$ by $\E x=0$,
+while $\E[a/f_0(x)]\ge2/5$.
+At zero the quadratic test of \cite[\S3]{B} gives
+$(1+2\sqrt{7/3})/3>3/\sqrt5$, uniformly in $N$.
+For paths pass to unbounded $N$. This excludes the
+last case with rectangular corners.
+
+\section{The eight local pairs}\label{s:local}
+We may suppose that some corner is not a rectangle,
+and that $3\le k\le l\le4$ after transposition.
+Use the trace lists of \cite[\S3]{B}, at this stage without
+the uniform edge counts or global moment test. Recall that
+the neighbors of a vertex are labeled $1,2,4,8$ as needed
+and each other vertex meeting them is recorded by the sum
+of the labels of those it meets.
+
+The same corner shapes must occur at both parts, viewing
+every corner from $X$ (thus transposing on the other side).
+We compare sets of shapes up to row and column permutations,
+without multiplicity. The following table gives all remaining
+pairs. A dash means the same list on both sides.
+\[
+\begin{array}{c|c|l|l}
+ & (k,l)&X&Y\\\hline
+ 1&(3,3)&1,2,5,6&-\\
+ 2&(3,4)&1,1,2,2,4,5,6&1,2,5,10,12\\
+ 3&(3,4)&1,1,2,5,6,6&1,2,4,9,14\\
+ 4&(4,4)&1,1,1,2,2,4,4,8,10,12&-\\
+ 5&(4,4)&1,1,2,2,4,5,8,10,12&-\\
+ 6&(4,4)&1,1,2,2,4,11,12,12&-\\
+ 7&(4,4)&1,1,2,4,9,14,14&-\\
+ 8&(4,4)&1,2,3,4,5,8,10,12&-
+\end{array}
+\]
+Run \href{transport.py}{\texttt{python3 transport.py}} with
+\href{antichain.py}{\texttt{antichain.py}} alongside and NumPy
+installed. The script generates the lists by filling the
+$l-1$ remaining positions at each of $k$ neighbors and
+reversing roles for the other side. Use only proper traces,
+separation of ordered pairs, the three-pair test and the
+strict integer tests of \cite[\S4]{B}. Up to relabeling
+one gets $(3,3),(5,8),(23,23)$ lists on the two sides in
+the three degree pairs, before the corner tests.
+To read the corner at label $i$, keep just traces containing
+$i$ and delete $i$ from each. Empty results are retained.
+The test for the tree in Section~\ref{s:blocks} uses the
+same integer witnesses, with the matrix of the four levels
+around one root plus the root itself.
+
+\subsection*{Exceptional multiplicities}
+In lines 2 and 3 there is a corner shape appearing once
+at $X$ and twice at $Y$. Its ratio is $1/2$, since its
+edges must form one orbit. All other ratios are one.
+Indeed in line 2 the other shape has multiplicities two
+and two, so consists of one orbit or two orbits of degrees
+$(1,1)$. In line 3 the other shapes each occur once per
+vertex. Explicitly, in line 2 the exceptional edges are
+those in two squares, labels $4$ at $X$ and $4,8$ at $Y$.
+In line 3 they are again in two squares, labels $2$ at $X$
+and $2,4$ at $Y$. In each line there is a square using
+exactly one exceptional edge at its $Y$ center, via trace
+$5$ or $14$ there. The exceptional edge is unique at
+its $X$ end. Thus the only possible second exceptional
+edge is diagonally opposite, and neither one nor two in
+this arrangement can satisfy the ratio identity.
+
+In line 6 the edges in four squares are unique at both
+ends, with label $8$. At $X$, the two edges $1,2$ lie in
+the three-column intersection given by trace $11$.
+At $Y$ the same shape of corner (two other columns and
+one other row in the squares) occurs only at label $4$.
+Take two rows with that triple of common columns.
+For each row, among the three edges to these columns two
+must be of the indicated shape, since $11$ is the only
+triple. The two pairs must share a column, contradicting
+uniqueness there.
+
+\subsection*{Balance in the remaining lines}
+In lines 1, 4, 5, 7 each shape has equal multiplicities
+on the two sides, each at most two, so every orbit has
+equal degrees. In line 8, squares link the four edges
+at each vertex as a four-cycle, with a unique square
+on consecutive edges. Balls have at most quadratic growth.
+Here is the direct argument. Label the four directions at
+one vertex $E,N,W,S$ in cyclic order. Transport the labels
+along any edge, giving the reverse edge the opposite
+direction. The two squares containing the edge transport
+the two perpendicular directions, and the remaining
+direction is forced. Reversal restores all labels. Two
+perpendicular steps commute with their final labels,
+since the two ways across their square agree on the two
+edges of the square at the opposite vertex, determining
+all four labels there. Thus every path reduces, preserving
+its endpoint, to at most one horizontal and one vertical
+run by commuting and canceling. A ball of radius $r$
+has size at most $(2r+1)^2$.
+
+If two ratios differ, one can cross two edges from $x$
+to a vertex $gx$ on the same side with
+$\delta(x,gx)=\lambda>1$, using transitivity at the middle
+vertex to access both types. Then
+$\delta(x,g^j x)=\lambda^j$ and the orbit of $g^j x$ under
+$G_x$ has at least $\lambda^j$ vertices in the ball of
+radius $2j$. This contradiction proves balance also in
+line 8.
+
+\section{Completion in the balanced cases}\label{s:end}
+We give details for transferring the finite proof in \cite{B}.
+Let $A$ now denote the possibly infinite incidence block
+from $Y$ to $X$ of the bipartite graph being classified.
+It has norm at most $\sqrt{kl}$ by the degree bounds.
+For any balanced action the uniform walk (weights
+$a_i/k=b_i/l$) in Section~\ref{s:test} gives
+\begin{equation}\label{e:trace}
+      \cost_G\ \ge\
+           \sqrt{l/k}\ \tau_X\sqrt{AA^*},
+\end{equation}
+where $\tau_X$ denotes a diagonal entry on $X$.
+In fact
+\[
+      \langle r,T(T^*T)^j c\rangle
+             = \frac{\tau_X((AA^*)^{j+1})}{k(kl)^j}
+\]
+by counting walks closed by one last edge.
+Consequently one can use any continuous function in place
+of the monomial by uniform approximation. Use
+$f(t)=(t+\varepsilon)^{-1/2}$, for which $Tf(T^*T)$
+is contractive, and let $\varepsilon\downarrow0$.
+This proves \eqref{e:trace}. For equal degrees the sum
+$\tau_X+\tau_Y$ is tracial on the full commutant on the two
+parts, since ratios along every path are one. Indeed the
+two diagonal sums of a product in opposite orders agree
+by grouping entries into pair orbits, whose two counts
+coincide. This also follows from \cite[\S2]{T}.
+
+In lines 4 and 5 there are two and three squares per vertex,
+respectively. The second moment inequality \cite[(3)]{B}
+now follows unchanged from \eqref{e:trace} and gives
+$\cost_G^2\ge16/(7+3/2)>9/5$. In line 8 the three
+rooted moments of $AA^*$ are $4,36,\text{at least }400$
+by the same local triangle count as in \cite[\S3]{B}.
+Indeed each column gives 24 ordered triples of rows,
+each contributing four. At a fixed row there are four
+columns and six ordered choices after it in each. No triple
+is counted twice. The cubic minorant there gives a bound
+above $1.42$.
+
+In line 7 the unique copies of the complete three by three
+matrix through each vertex partition both parts into blocks,
+and $A$ is their sum plus a matching $P$ between blocks.
+Use the pinching in \cite[\S3]{B} inside the tracial
+commutant, with projections $Q_X,Q_Y$ onto constants on
+each triple, of trace $1/3$ on their respective sides.
+The first diagonal block contributes at least one by pairing
+with the partial isometry between constant spaces on
+corresponding triples. The complementary block is contractive
+and contributes at least its squared Hilbert--Schmidt norm
+for this trace,
+\[
+       1-2/3+\|Q_X P Q_Y\|_2^2\ge 1/3+1/9.
+\]
+Indeed in normalized block coordinates each row of the
+compression sums to one with at most three entries.
+Thus the total is at least $13/9$.
+
+Finally in line 1 each edge in two squares is the unique
+one of that kind at each endpoint. Each square uses two
+such edges, since at every corner of it exactly one of the
+two incident edges is of that kind. Contract this matching
+and make one edge per square, giving a connected simple
+graph of degree two as in \cite[\S3]{B}. The double ray
+is excluded by the same restriction to six consecutive
+indices as for cycles of length at least seven. Only the
+six-cycle after contraction survives, giving exactly the
+circulant of Theorem~\ref{t:general}. Its polar factorization
+is invariant since its Gram blocks are functions of the
+incidence operator and its adjoint, so the cost is $4/3$.
+If a part had degree one or two we had an edge or a simple
+graph incidence matrix immediately by reduction.
+This proves Theorem~\ref{t:general}.
+\begin{thebibliography}{T}
+\bibitem{B} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/antichain.pdf}{Small Schur norms with two transitive parts and a five-row antichain test}.
+\bibitem{H} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/honeycomb.pdf}{A sharp gap for finite metabelian groups and the incidence norm of a tree}.
+\bibitem{T} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/tracial.pdf}{Two finite traces for a coset norm and computability on metabelian groups}.
+\end{thebibliography}
+\end{document}

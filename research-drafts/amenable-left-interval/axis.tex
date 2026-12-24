@@ -1,0 +1,633 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.80in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\qb}{\overline{\mathbb Q}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\K}{\mathcal K}
+\newcommand{\dd}{\,d}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Sym}{\mathfrak S}
+\newcommand{\W}{\mathcal W}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GSp}{\operatorname{GSp}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\ei}{\epsilon}
+\newcommand{\Ff}{\mathbb F_2}
+
+
+\newcommand{\cost}{\mathsf s}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\ddist}{\mathcal D}
+\newcommand{\tree}{\mathcal T}
+\newcommand{\dist}{\operatorname{dist}}
+\title[An interior point at the tree]{The balanced cubic tree is an interior point\\
+of the closure of finite-group indicator norms}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+We fill an interval above the balanced cubic tree value
+using odd relations. Together with the bipartite case,
+this puts a whole neighborhood of $1.33800991813542141722\ldots$
+in the closure of indicator Fourier norms over finite groups,
+with six shifts and arbitrarily large prescribed girth.
+The countable models give actual Fourier--Stieltjes norms.
+The sign of a change can be obscured by infinitely many
+walks involving earlier odd cycles. We sum the walks meeting
+a translation axis by a first return matrix on the integers.
+Off-axis connections are small enough that after a change
+of signs the relevant inverse matrices have positive
+entries.
+\end{abstract}
+\maketitle
+
+\section{The other side of the tree}
+For a cubic graph with adjacency $A$ and vertex state
+$\tau$ write $\cost(X)=\tau\sqrt{2I+2A/3}$. Take
+$T=\cost(\tree)$ on the infinite cubic tree, as evaluated
+in \cite[\S8]{S}. We consider graphs with a group acting
+regularly on ordered edges, or arcs.
+
+\begin{theorem}\label{t:main}
+For every sufficiently large integer $g$, every number in
+\[
+                         [T-2^{-g},T+2^{-g}]
+\]
+is $\cost(X)$ on a countable simple cubic graph of girth
+at least $g$ with a regular arc action, and a limit of
+such costs on finite graphs. Consequently these numbers
+occur as Fourier--Stieltjes norms of indicators on discrete
+groups and in the closure of indicator Fourier norms on
+finite groups. In both statements one can use six shifts
+\[
+        S=\langle a\rangle\sqcup\langle a\rangle t,\qquad
+       |a|=3,\quad |t|=2,\quad G=\langle a,t\rangle.
+\]
+\end{theorem}
+
+The last implication is the balanced two-coset formula
+of \cite[\S3]{U}, as in \cite[Corollary 1.2]{F}.
+This statement concerns the invariant cost for infinite
+groups. In particular it makes no assertion that the
+ordinary Schur norm on the infinite tree is $T$.
+The lower half follows also from \cite[Theorem 1.1]{P}
+for the next even girth bound. The new issue is sign.
+Throughout, constants are absolute unless a dependence
+is stated.
+
+\section{Relations over a finite graph}\label{s:graph}
+Use three involutions $s_0,s_1,s_2$ as edge colors,
+with words reduced by deleting equal consecutive letters.
+Impose cyclically reduced words of lengths at least $g$
+as relations. We require the following.
+\begin{enumerate}
+\item Each word closes already on the complete graph on
+four vertices, colored by the three nonzero elements
+of $\F_2^2$ acting by translation. Include all cyclic
+permutations of the three colors.
+\item Include cyclic shifts and reversals of words.
+Require $C'(1/100)$ on this symmetrized set, meaning
+common initial segments of distinct words have length
+less than $1/100$ of the shorter length. Exclude proper
+powers. We will also require, within one choice, that
+all the $6n$ readings of its length-$n$ word are
+distinct (three colors for the first letter after color
+permutation, $n$ shifts and two directions).
+\end{enumerate}
+Call these $6n$ words a choice. We may include any
+subcollection of the choices. Write $D$ for the group
+presented by the involutions and the chosen relations,
+$X$ its Cayley graph. Left translations and the rotation
+of colors give a regular arc action. The graph covers
+the four-vertex graph, so is simple.
+
+\subsection*{Why ordinary diagrams and finite quotients suffice}
+The kernel of the map from $C_2*C_2*C_2$ onto
+$\F_2^2$ is the fundamental group of this colored
+four-vertex graph, by its tree cover. In that graph
+attach faces along the chosen words at every starting
+vertex. Its new fundamental group is exactly the kernel
+of $D\to\F_2^2$. Indeed conjugating a relator by a word
+amounts to following a path to a starting vertex, reading
+that face and returning. Equivalently use the ordinary
+free group on the six edges with one orientation fixed
+for each, and the face readings in these generators.
+The quotient is the new fundamental group free product
+with a free group on a spanning tree. This follows by
+using tree paths to change each non-tree generator to
+its based loop. In particular a closed path is trivial
+if and only if its edge word is trivial in this ordinary
+presentation. The overlap and power conditions hold
+for it since the initial oriented edge and color reading
+determine the lifted word.
+
+Thus a least-area planar diagram is available for
+every nonempty cyclically reduced null word, and can
+be read just in colors. We use the same elementary
+diagram facts as in \cite[\S4]{F}. For finitely many
+choices the ordinary presentation is residually finite
+by the classical small cancellation cubulation and
+virtual specialness argument \cite[\S6]{F}. The kernel
+above inherits this property, so its finite extension
+$D$ is residually finite, by intersecting conjugates
+of finite-index subgroups. Finite models retaining the
+rotation are obtained by intersecting each separating
+kernel with its rotated copies. With increasing balls
+separated, the costs converge by polynomial approximation
+and the girth bound persists.
+
+\section{Estimates with a sparse set of relators}\label{s:diagrams}
+For a cyclically reduced trivial word of length $L$, let
+a reduced planar diagram have $f$ bounded faces of
+total perimeter $S$, internal length $I$ and length $B$
+of edges with exterior on both sides. Suppress degree
+two vertices, treating a single cycle separately.
+Recall that the dual induced on bounded faces is simple
+and planar \cite[Lemma 4.1]{F}. Summing $1/100$ of the
+smaller perimeter on each internal arc, by integrating
+the edge counts of the dual induced on faces above each
+threshold, gives
+\[
+   I\le .03(S-n),\qquad
+        L=S-2I+2B\ge n+.94(S-n)+2B
+\]
+for \emph{any} marked perimeter $n$. Indeed the edge
+count after thresholding is at most three times the
+vertex count even if a marked vertex is omitted from
+that count, by planarity. Thus these graphs have girth
+at least $g$. A missing choice does not close by the
+same exterior-face argument as in \cite[\S4]{F}.
+
+Here are counting bounds for later use. In the estimates
+one can fix the ordered perimeters, the marked face if
+any, and $B$. The number of labelings, maps and starting
+points together is at most
+\begin{equation}\label{e:count}
+       2^{.04S+1.1 B},\qquad
+       2^{\epsilon n+.04(S-n)+1.1 B}
+          \quad\text{for a specified marked choice}.
+\end{equation}
+In the second estimate $\epsilon>0$ is arbitrary for
+$g$ sufficiently large depending on $\epsilon$. Both
+bounds may include summing over the ordered lists for
+fixed total (fixed $S-n$ in the second). To check them,
+there are at most $3\cdot 2^{l/100}$ readings per
+perimeter $l$ by prefix separation, and only $6n$
+for the specified choice. Suppressed plane maps cost
+$2^{O(f)}$, exterior-only labels $2^{B+O(f)}$.
+Subdivisions and rootings cost $2^{\delta(S+B)+O_\delta(f)}$
+for arbitrary $\delta>0$, by the binomial sum on at most
+$3f$ arcs whose total length is at most $S+B$, as in
+\cite[\S5]{F}. The same binomial bound counts ordered
+lists of lengths, or one can use
+$\sum_{l\ge g}2^{-\delta l}<1/2$ to sum over them.
+Now $fg\le S$ and $(f-1)g\le S-n$.
+This proves \eqref{e:count} by first choosing $\delta$
+small and then $g$ large.
+
+\subsection*{Accounting for unrestricted walks}
+For $0<u\le1/3$ use weight $u^j$ per walk of length $j$.
+The sum of weights reducing to one prescribed reduced
+color word of length $l$ is
+\[
+            \frac{h^l}{1-3uh},\qquad
+            h=h(u)=u(1+2h^2),\quad h(0)=0 .
+\]
+This is the same tree Green function as in
+\cite[Lemma 2.1]{F} at parameter $3u$.
+Here $u\le h\le3u/2$, $h\le1/2$. Permitting also
+cyclic reduction to a prescribed nonempty core costs
+only a bounded factor since each tail of length $p$
+adds $2p$ letters with at most $3\cdot2^{p-1}$ choices
+when $p\ge1$. In particular the total weight at
+$u=1/3$ of walks closing with nonempty reduced word
+is $O(2^{-c g})$ for some $c>0$, by \eqref{e:count}
+and $L\ge.94S+2B$.
+
+When adding a single choice of length $n$, each newly
+closing walk has a cyclic core with a diagram containing
+a new face. Its total effect in absolute values, summed
+over all such walks at $u=1/3$, is at most
+$2^{-n+\epsilon n}$ for any fixed $\epsilon>0$ and
+large enough $g$, by the marked estimate with
+$\epsilon/2$ and geometric summation. If we restrict
+to diagrams having at least two new faces, or having
+a new face disjoint from the exterior, the bound improves
+to
+\begin{equation}\label{e:bad}
+                               2^{-3n/2}.
+\end{equation}
+Indeed the former case gives $S-n\ge n$, and the latter
+gives $n\le I\le .03(S-n)$. These estimates require
+only that a diagram of the indicated kind exists.
+
+\section{The axis in the old graph}\label{s:axis}
+Fix a choice about to be added. Work for now in the
+old group $D$, with any other choices already present.
+For a reading $r$ of the new word, repeat it in both
+directions to obtain a path $L_r=(v_i)_{i\in\Z}$
+through $v_0=1$, $r v_i=v_{i+n}$. The following
+geometric assertion will ensure that summing over
+conjugates counts each walk correctly.
+
+\begin{lemma}\label{l:line}
+The path is a line. Its segments are unique shortest
+paths. If a reduced path goes from $v_i$ to $v_j$,
+$i\ne j$, leaving the line by a non-line edge and
+not meeting it before its endpoint, put $d=|i-j|$.
+There is a diagram on this path and the line segment
+with bounded perimeter sum $S\ge\max(g,100d)$, and the
+off-line path has length at least $.93 S+2B$.
+\end{lemma}
+\begin{proof}
+First the repeated word is simple. A shortest segment
+closing up would be cyclically reduced, and its diagram
+would have every exterior arc a piece, as well as every
+internal arc. Indeed a match with a new periodic word
+cannot reach one hundredth of the length of either
+word, using their cyclic readings. This is impossible
+by the planar degree bound, with the single cycle
+excluded by the same overlap test.
+
+For the excursion, the combined word is cyclically
+reduced. Its line segment visits distinct vertices in
+the diagram, and does not meet the other path except
+at its ends. Here we use the map of the diagram to the
+old Cayley graph given by development in colors.
+Thus every edge of the line segment is incident to a
+bounded face. To see that each such face contributes
+at most one arc on the line, draw a chord in the
+exterior between its endpoints, making one auxiliary
+face along the segment. After suppression the induced
+dual including this face is still simple. In the
+loop or digon argument of \cite[Lemma 4.1]{F} every
+strictly interior dual vertex would have degree at
+least seven, since the auxiliary face touches the
+exterior across the chord, and all other internal
+arcs including contacts with the segment are pieces.
+The two endpoints of the chord have degree at least
+three. Thus the segment has length at most $.01 S$.
+The old bound $L\ge .94S+2B$ gives the result.
+Every detour is strictly longer than the segment
+it replaces, proving uniqueness of shortest paths.
+\end{proof}
+
+\begin{lemma}\label{l:class}
+Use one start, all three color rotations and both
+directions for $r$. These six elements belong to
+distinct conjugacy classes in $D$, and each has
+centralizer $\langle r\rangle$.
+\end{lemma}
+\begin{proof}
+If $x r' x^{-1}=r$, the lines $L_r$ and $xL_{r'}$
+are translated by $r$ through $n$ steps each. If
+they are disjoint, take a shortest connector of
+length $a$ between them. Follow it, go $kn$ steps on
+the second line and return by the translated connector.
+This is a reduced detour with no intermediate visit to
+the first line. Its length $kn+2a$ contradicts
+Lemma~\ref{l:line} for large $k$. If the lines meet,
+use each pair of successive translates of a meeting
+point. Uniqueness of geodesics makes the oriented
+lines identical. The $6n$ distinct readings now force
+$r'=r$ and the shift of starting point to be a
+multiple of $n$, giving the assertion.
+\end{proof}
+
+\section{Summing the signs before taking a bound}\label{s:matrix}
+For the line of $r$, let $H_{ij}(u)$ sum $(-u)^k$
+over all positive-length walks of length $k$ from $v_i$
+to $v_j$ with no intermediate visit to the line,
+summing over $k$. We may use $0<u<1/3$ and bounds
+uniform up to the endpoint. Set
+\[
+     M_{ij}=(-1)^{i-j}H_{ij},\qquad
+     J_{ij}=u\mathbf1_{|i-j|=1}
+                    +uh(u)\mathbf1_{i=j}.
+\]
+Matrices are indexed by the integers and periodic
+under simultaneous translation of the indices by $n$.
+
+\begin{lemma}\label{l:small}
+For some absolute $c>0$ and a constant $C$,
+\[
+  |M_{ii}-uh|\le C e^{-cg},\qquad
+  |M_{ij}-J_{ij}|\le C e^{-cg}h^{20|i-j|}\quad(i\ne j).
+\]
+The same estimates hold for the sums with absolute
+walk weights before sign changes, compared with $J$.
+\end{lemma}
+\begin{proof}
+A diagonal excursion makes its first step into the
+third edge. On the tree, those excursions reducing to
+the empty word that first return to the line at the
+same point have total weight $uh$, by the first hit
+formula. Empty reductions here contribute positively
+and at most this much by lifting to the tree. All such
+tree excursions of length less than $g/2$ still avoid
+the line until the last step. An earlier hit would give
+a distinct lift within this ball by the geodesic
+property, contradicting the girth. The tree tail is
+exponentially small in $g$ by the adjacency bound
+$2\sqrt2$ in \cite[\S8]{S}. Nonempty reductions are
+bounded by Section~\ref{s:diagrams}.
+
+Off diagonal the direct step contributes $u$ to $M$
+when available. All longer walks reduce to detours as
+in Lemma~\ref{l:line}. Indeed free reduction retains
+a subpath in the sense of deleting backtracking with
+its two endpoints identified. Returning to the initial
+vertex or reaching the final one early was forbidden,
+so the first and last steps survive. For a fixed
+detour its unrestricted lifts in the tree have total
+weight at most $2h^{.93 S+2B}$. Use \eqref{e:count}
+on the combined core. A choice of cut into the two
+paths costs at most $2(S+2B)$, which can be included
+even though the segment length is fixed.
+Since $20|i-j|\le .2S$ and $S\ge g$, extracting
+$h^{20|i-j|}$ still leaves a geometrically summable
+bound exponentially small in $g$.
+\end{proof}
+
+Define
+\[
+       Z_{ij}(u)=\sum_{k\ge1}\frac{(M^k)_{ij}}k
+          =\int_0^1\big((I-tM)^{-1}_{ij}
+                         -\mathbf1_{i=j}\big)\frac{dt}{t}.
+\]
+These series converge absolutely by Lemma~\ref{l:small},
+since the row sum of $J$ is at most $5/6$, and the
+same row bound with an exponentially small error applies
+to the absolute excursion sums.
+
+\begin{lemma}\label{l:inverse}
+For any fixed small $\epsilon>0$, uniformly in the old
+choices and $i$, for large enough $g$ and $n\ge g$,
+\[
+       \int_0^1 Z_{i,i+n}(s/3)
+               \frac{ds}{s^{3/2}\sqrt{1-s}}
+                          \ \ge\ 2^{-n-\epsilon n}.
+\]
+\end{lemma}
+\begin{proof}
+First take $1/2\le t\le1$. On finite intervals truncate
+$M$ to its principal submatrix, also truncating $J$.
+Interpolate linearly between $J$ and $M$, writing
+$M'$ for intermediate matrices. The inverse columns
+$f=(I-tM')^{-1}\delta_j$ remain strictly positive
+and satisfy
+\begin{equation}\label{e:cone}
+            f_i>(u/4) f_{i\pm1}
+\end{equation}
+at existing neighbors. This holds at $J$ by its
+nonnegative series and the equation for $f$.
+At first possible contact with the boundary of these
+inequalities all entries are nonnegative. A zero
+would propagate to every site, impossible. Moreover
+for each side of $i$, writing $a=u/4$ and using
+Lemma~\ref{l:small},
+\[
+    \sum_{d\ge1} h^{20d} f_{i\pm d}
+       \le f_{i\pm1}\,\frac{h^{20}}{1-h^{20}/a}
+                    \le C u f_{i\pm1},
+\]
+omitting missing terms. Here $h\le 1/2$ and
+$h\le3u/2$. Thus for some $\eta=O(e^{-cg})$ independent
+of $t,u$,
+\begin{equation}\label{e:comp}
+   (1-tuh+t\eta) f_i
+       \ge \mathbf1_{i=j}
+                       +tu(1-\eta)(f_{i-1}+f_{i+1}).
+\end{equation}
+This gives strict \eqref{e:cone}, ruling out first
+contact. The inverses exist continuously by the row
+bound. Passing to the line is justified by the
+uniform geometric bound on the series and absolute
+convergence of each power.
+
+Set $D_0=1-tuh+t\eta$ and $b=tu(1-\eta)/D_0$.
+Iteration of \eqref{e:comp} now bounds the inverse
+entry below by that of the constant tridiagonal
+comparison,
+\[
+      (I-tM)^{-1}_{ij}
+        \ \ge\ \frac{1}{D_0\sqrt{1-4b^2}}
+         \left(\frac{1-\sqrt{1-4b^2}}{2b}\right)^{|i-j|}.
+\]
+Indeed $b\le2/5$ and the displayed kernel solves
+the corresponding equality by substitution.
+As $(t,s,\eta)\to(1,1,0)$ with $u=s/3$, the base
+of this power tends to $1/2$. Integrating on a fixed
+small rectangle just below $(1,1)$ therefore gives
+at least a positive constant depending on $\epsilon$
+times $2^{-n-\epsilon n/2}$. All other contributions
+from $t\ge1/2$ are nonnegative.
+
+For $0\le t\le1/2$ the weighted row norm
+$\sup_i\sum_j |M_{ij}|(5/2)^{|i-j|}$ is at most
+$5u+uh+O(e^{-cg})<1.9$, by the same lemma.
+The norm is also $O(u)$ uniformly, since every
+excursion has positive length and the absolute sums
+at $u=1/3$ obey the bound. Submultiplicativity and
+the series give a contribution after $t$ integration
+bounded in absolute value by
+$C u (2/5)^n$. This remains exponentially smaller
+after $s$ integration for all small $\epsilon$.
+Combining the estimates proves the lemma.
+\end{proof}
+
+\section{One choice has a definite sign}\label{s:sign}
+\begin{theorem}\label{t:sign}
+Fix $\epsilon>0$. For sufficiently large $g$, adding
+a single length-$n$ choice in the setting of Section 2
+has the following effect, uniformly in the collection
+already used:
+\[
+  2^{-n-\epsilon n}\ \le\
+     (-1)^{n+1}\big(\cost(X_{\rm new})-\cost(X_{\rm old})\big)
+                         \ \le\ 2^{-n+\epsilon n}.
+\]
+\end{theorem}
+\begin{proof}
+Write $W$ for the set of all newly closing walks in
+colors at the root, with immediate reversals allowed.
+By the binomial expansion the cost difference is
+\begin{equation}\label{e:log}
+   -\frac{\sqrt2}{2\pi}\int_0^1
+      \sum_{w\in W}\frac{(-s/3)^{|w|}}{|w|}
+                          \frac{ds}{s^{3/2}\sqrt{1-s}} .
+\end{equation}
+Indeed $j|\binom{1/2}j|$ is the beta integral of
+$s^{j-3/2}(1-s)^{-1/2}$ divided by $2\pi$.
+Absolute integration follows from the summable
+binomial series. Section~\ref{s:diagrams} already
+gives the upper bound on absolute change.
+
+For each of the six words $r$ of Lemma~\ref{l:class},
+count walks in the old graph from $x$ to $rx$ that
+visit $L_r$, up to simultaneous translation by powers
+of $r$. They give distinct words in $W$, without
+duplication across the six counts. Indeed the color
+word as an element of $D$ is $x^{-1}rx$. Equality of
+words implies equality of these elements, and the
+centralizer and conjugacy statements give precisely
+the required uniqueness.
+
+Conversely suppose the cyclic core of a new walk has
+a diagram with just one new face, which touches the
+exterior at a vertex. Start the exterior reading there.
+In the old group this word equals the new face reading
+based at the same vertex, in one of its two directions.
+For example cut from the exterior through this common
+vertex into the new face. The remaining diagram fills
+the difference of the two readings using only old faces.
+Since a shift of the face word is $v_i^{-1}rv_i$ for
+some $i$, the exterior can be read from $v_i$ to
+$rv_i$. Undoing the cyclic shift of the exterior retains
+a visit to the line, with translation by $r$ on the
+part moved across the cut. Restoring a tail and its
+inverse, or any backtracking, also retains a visit.
+Thus the walks outside our six counts are covered by
+\eqref{e:bad}. Their contribution to the cost has
+absolute value at most $\sqrt2\,2^{-3n/2}$ since the
+absolute binomial coefficients are at most one.
+
+For one count, the inner sum in \eqref{e:log} is
+\begin{equation}\label{e:trace}
+                      (-1)^n\sum_{i=0}^{n-1} Z_{i,i+n}(s/3).
+\end{equation}
+Here are details of the factor $1/|w|$. At fixed walk
+length $j$, regard the path as repeated using $r$ after
+every $j$ steps. Let $k$ be the number of visits to
+the line in the half-open period, counting multiplicity.
+Cyclically moving the starting point by any number of
+steps is a bijection modulo $\langle r\rangle$ for
+fixed $j,k$. Summing the indicator of a visit at each
+of the $j$ possible starts shows that counting all
+walks with weight $1/j$ is the same as counting just
+walks starting on the line with weight $1/k$. This
+argument does not require a free cyclic action. For
+the latter walks choose the unique initial $v_i$ with
+$0\le i<n$. They end at $v_{i+n}$. Successive first
+visits give the power $H^k$ and conjugation by the
+alternating signs gives the factor $(-1)^n$.
+This proves \eqref{e:trace}. Apply Lemma~\ref{l:inverse}
+with a smaller $\epsilon$ and absorb \eqref{e:bad}.
+\end{proof}
+
+\section{Filling on both sides}\label{s:choice}
+\begin{lemma}\label{l:pool}
+For all sufficiently large $g$ we can use
+$\lfloor 2^{n/1000}\rfloor$ choices for each integer
+$n\ge g$, satisfying all the conditions in Section 2
+simultaneously.
+\end{lemma}
+\begin{proof}
+Choose one word at a time, in order of length. Use
+the usual turn bits on a reduced color string, giving
+the successive increments $1$ and $-1$ modulo three.
+Choose the first $n-b$ colors by independent fair turns
+after the initial color, reserving a fixed number $b$
+of final letters for a reduced cyclic completion closing
+in the four-vertex graph. Such a fixed $b$ exists.
+Indeed the nonbacktracking transition graph on its
+oriented edges is strongly connected (one can turn
+back using a triangle through the other two edges)
+and has cycles of lengths three and four through any
+oriented edge. Thus from the last edge one can arrive
+at the prescribed first edge in exactly $b+1$ steps,
+by a fixed connecting path followed by circuits of
+lengths three and four. Use the intervening $b$ letters.
+
+At length $l$ write $d_l=\lceil l/100\rceil-1$.
+To forbid a match with an earlier length-$l$ choice,
+at each start forbid matching its $d_l$ turns in
+either direction (reversed turns are negated).
+Ignore any positions involving the reserved letters.
+This costs probability at most $2^{-d_l+O(b)}$ per
+event. Within the new word forbid matches at distinct
+starts in the same direction, and any matches after
+reversing and negating, including at the same start.
+Use $d_n$ turns, again ignoring the bounded number
+of positions in either list for which the bits are
+unassigned. The probability is at most
+$2^{-d_n/2+O(b)}$ by the degree-two comparison graph
+of \cite[Lemma 3.1]{F}. These restrictions exclude
+matches after any completion, and in particular exclude
+periods and the coincidences within one choice.
+
+For detail on the local lemma, assign
+$x_l=2^{-d_l/4}$ to events of parameter $l$, taking
+$l=n$ for self-comparisons. At any free bit the sum
+of these numbers over events involving it is at most
+\[
+                  \sum_{l\ge g} C l^2 2^{l/1000} x_l=o(1).
+\]
+There are at most $2d_l$ free bits per event. Hence
+the product of $(1-x)$ over its neighbors is at least
+$\exp(-o(1)d_l)$, uniformly. Multiplying this by
+$x_l$ dominates both probability bounds above for
+large $g$. Apply the elementary local lemma as in
+\cite[\S3]{F}. Thus every finite step succeeds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Use only the odd lengths for the right side and only
+the even lengths for the left. In order of increasing
+length, add a choice precisely when doing so would
+not pass the target. By Theorem~\ref{t:sign} with
+$\epsilon=1/10000$, the gain toward the target on
+taking a whole block of length $n$ is at least
+\[
+       \lfloor2^{n/1000}\rfloor\, 2^{-n-\epsilon n}
+                                         \ge2^{-n+n/2000}.
+\]
+This is more than the initial distance $2^{-g}$ at
+$n=g$ or $g+1$, and more than
+$2^{-(n-2)+\epsilon(n-2)}$ subsequently. Thus at each
+length the target is reached or there is a skip leaving
+distance at most $2^{-n+\epsilon n}$. The union
+presentation gives the limiting cost since every
+finite set of word tests stabilizes, by finite use
+of relations in proving triviality. At each finite
+stage take finite quotients as in Section~\ref{s:graph}
+and let the accuracy tend to zero. This proves the
+claim on both sides including the common endpoint.
+\end{proof}
+\begin{thebibliography}{T}
+\bibitem{S} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/fourth.pdf}{Six shifts and four derived steps for intervals below the balanced cubic tree}.
+\bibitem{U} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/universal.pdf}{The least indicator norm requiring an infinite group and its two finite neighbors}.
+\bibitem{F} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/filling.pdf}{A whole interval up to the balanced cubic tree in the closure of finite-group indicator norms}.
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/packing.pdf}{Sharp width of the interval up to the tree under the one-sixth overlap condition}.
+\end{thebibliography}
+\end{document}

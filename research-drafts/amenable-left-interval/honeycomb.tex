@@ -1,0 +1,492 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.92in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\qb}{\overline{\mathbb Q}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\K}{\mathcal K}
+\newcommand{\dd}{\,d}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Sym}{\mathfrak S}
+\newcommand{\W}{\mathcal W}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GSp}{\operatorname{GSp}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\ei}{\epsilon}
+\newcommand{\Ff}{\mathbb F_2}
+
+\newcommand{\one}{\mathbf1}
+\newcommand{\met}{\mathcal M}
+\newcommand{\ind}{\mathcal I}
+\title[A gap filled by a tree]{A sharp gap for finite metabelian groups\\
+and the incidence norm of a tree}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+One can distinguish infinite from finite metabelian groups
+by a single real number, the norm of an indicator Schur
+multiplier. The incidence norms of the honeycomb and the
+four-cube are consecutive in the closure from finite groups
+of this class. Between them lies the incidence norm of the
+infinite cubic tree, given by two cosets in the group of
+dyadic affine transformations. We give the same separation
+for the closure of norms of disjoint pairs of cosets. The
+tree is the sole exception inside the gap for vertex- and
+edge-transitive incidence matrices with metabelian symmetry.
+\end{abstract}
+\maketitle
+
+\section{The three numbers}
+Let $\met$ be the spectrum of finite Schur multiplier norms
+of $(\one_E(x^{-1}y))_{x,y\in G}$, where $G$ is a discrete
+metabelian group and $E\subseteq G$. Let $\met_{\rm f}$
+be the closure using only finite metabelian groups.
+Write $s(X)$ for the Schur norm of the vertex versus edge
+incidence matrix of a simple graph $X$. Denote by $\ind$
+the set of these norms for connected locally finite graphs
+with at least one edge, admitting a metabelian group of
+automorphisms transitive on vertices and on edges. Put
+\begin{align*}
+ D(u)&=\sqrt{1+\sqrt{1-u}},\\
+ H&=\int_{\T^2}D\left(\frac{|1+x+y|^2}{9}\right)\dd x\dd y,
+ \qquad
+ C=\frac{1+4D(1/4)+3\sqrt2}8,\\
+ P&=\Tr\sqrt{h(2I+S+S^*)h},\qquad
+ h=\operatorname{diag}(2^{-j-1})_{j\ge0},
+\end{align*}
+with Haar probability on each circle, unilateral shift $S$
+and ordinary trace. Here are rational bounds proved in
+Section~\ref{s:numbers}.
+\[
+\begin{array}{rcccl}
+  1.33553954&<&H&<&1.33553956\\
+  1.337120394314411&<&P&<&1.337120394314412\\
+  1.3383427877821299&<&C&<&1.3383427877821300
+\end{array}
+\]
+
+\begin{theorem}\label{t:gap}
+The following hold.
+\begin{enumerate}
+\item $\met_{\rm f}\cap[H,C]=\{H,C\}$.
+The point $H$ is approached strictly from below and is
+not attained on any finite metabelian group.
+\item $\ind\cap[H,C]=\{H,P,C\}$. The three graphs are
+respectively the honeycomb, the infinite cubic tree and
+the four-dimensional cube, uniquely up to isomorphism.
+\item $P\in\met\setminus\met_{\rm f}$. It is given by
+$\one_K+\one_{Kt}$ on $\Z[1/2]\rtimes\langle t\rangle$,
+where $K=\Z$ and $t x t^{-1}=2x$ on the additive subgroup.
+\end{enumerate}
+The first assertion holds also if the finite models are
+restricted to disjoint unions of at most two right cosets.
+\end{theorem}
+
+Thus the separation is at the level of a numerical spectrum,
+without retaining any of the group, marking, degrees,
+stabilizers or cost of the description. In particular there
+is no need here to first take transfinite derivatives as in
+\cite{D}. We will use
+\[
+            H_-=1.33553<H,\qquad C_+=1.338343>C .
+\]
+
+\section{An edge seen in both directions}\label{s:orbit}
+Let $G$ be a transitive group as in the definition of $\ind$.
+We can use any amenable such group for this section.
+Take a vertex $v$ with stabilizer $K$ and an edge
+$\{v,t^{-1}v\}$. Repeating rows or columns, its incidence
+mask is precisely the translation mask for $K\cup Kt$.
+Indeed translate the vertex by $x$ and the pair by $y$.
+Conversely this gives an indicator on the same group.
+Write $p$ for the size of the $K$-orbit of $t^{-1}v$ and
+$q$ for the reverse degree, the size of the $K$-orbit of
+$tv$. If the action is transitive on ordered edges they
+both equal the degree $d$. Otherwise the two ordered edge
+orbits are reverses, with $p+q=d$.
+
+For $p=q$ one has with adjacency $A$ and rooted expectation
+$\tau$ at any vertex
+\begin{equation}\label{e:balanced}
+                 s(X)=\tau\sqrt{2I+2A/d}.
+\end{equation}
+For completeness let $e$ be the basis vector at $v$ and
+$Q$ the averaging operator whose column at $v$ is uniform
+on the orbit of $t^{-1}v$, defined elsewhere by equivariance.
+Use the commutant of the permutation representation and
+$\varphi(T)=\langle Te,e\rangle$. By the commutant formula
+\cite[(2)]{O} and amenability,
+\[
+ s(X)=\tfrac12\inf_{T>0}\big(2\varphi(T)
+       +2\Re\varphi(TQ)+\varphi(T^{-1})\big)
+\]
+over boundedly invertible positives in this commutant.
+This is the two-term case of \cite[(1)]{A}.
+Replace the first coefficient 2 by $L>2$ and decrease
+$L$ to 2. The infima converge to the displayed value,
+by fixing any one competitor for the upper limit.
+For equal degrees \cite[Lemma 3.1]{A} gives the rooted
+mean of $\sqrt{L+Q+Q^*}$ by the same proof for real
+$L>2$. This proves \eqref{e:balanced} since
+$Q+Q^*=2A/d$.
+
+\begin{lemma}\label{l:directed}
+If $p\ne q$, then either $\{p,q\}=\{1,2\}$ and $X$ is
+the infinite cubic tree of cost $P$, or $s(X)>C_+$.
+\end{lemma}
+\begin{proof}
+As in \cite[Lemma 3.1]{A}, $\varphi(QT)=(q/p)\varphi(TQ)$.
+On the completion in $\|T\|_\varphi^2=\varphi(T^*T)$,
+right multiplication $R$ by $Q$ is contractive with adjoint
+right multiplication by $(p/q)Q^*$. For $J=(R+R^*)/2$,
+that lemma and the limit in $L$ give
+\[
+                 s(X)\ge\langle \sqrt{2+2J}\,1,1\rangle .
+\]
+Only words with equal numbers of forward and backward
+steps have nonzero expectation, by the commutation identity
+and its adjoint applied around the word. Thus this law is
+symmetric, and for $U=J^2$ the bound is the mean of $D(U)$.
+We have
+\[
+           \E U=\frac{1/p+1/q}4,\qquad
+           \E U^2\le\frac3{16}(1/p+1/q).
+\]
+Indeed $Q$ and $(p/q)Q^*$ are stochastic on columns in
+the respective directions. Each of the six balanced words
+of length four has return probability at most the reciprocal
+of the number of choices on the last step. Three end in
+each direction.
+
+If $p,q\ge2$ the displayed bounds are at most
+$a=5/24,b=5/32$ respectively. Interpolate $D$ at $1$ and
+doubly at $t=(a-b)/(1-a)$. The quadratic is a minorant with
+negative linear and quadratic coefficients. Indeed $D$ has
+negative derivatives of all positive orders on $[0,1)$
+by the even binomial series for $\sqrt{2+2x}$. For the linear sign
+use the explicit coefficient
+\[
+          D'(t)-2t\,\frac{1-D(t)-(1-t)D'(t)}{(1-t)^2}<0.
+\]
+This last inequality follows directly by substitution
+at $t=5/76$. The expectation is at least
+$w+(1-w)D(t)>C_+$, where $w=(a-t)/(1-t)$.
+
+If $p=1$ or $q=1$ reverse orientations to have $p=1$.
+The unique outgoing edge makes $X$ a tree. Indeed any
+cycle must be consistently directed by counting tails,
+impossible by the commutation identity. By
+\cite[\S2]{I} the infimum with coefficient $L>2$ is
+\[
+             \Tr\sqrt{h_q(LI+S+S^*)h_q},
+ \qquad h_q=\operatorname{diag}((1-1/q)q^{-j})_{j\ge0}.
+\]
+One can pass to $L=2$ since deleting all but the first $N$
+rows of $h_q(LI+S+S^*)^{1/2}$ costs at most $\sqrt L\,q^{-N}$
+in trace norm. This gives $P$ for $q=2$.
+For $q\ge3$ the tree contains a four-regular tree, whose
+incidence norm for $q=3$ exceeds $C_+$ by the four-row
+test of Section~\ref{s:numbers}. The calculation applies to
+the four-regular tree itself by taking dilation by three
+in the example below.
+\end{proof}
+
+The affine group of Theorem~\ref{t:gap} acts on its left
+cosets $G/K$, with edges the translates of
+$\{K,t^{-1}K\}$. The degrees $p,q$ are one and two by the
+two subgroup inclusions and the graph is connected since
+$K,t$ generate $G$. This proves the claimed realization
+(and with three in place of two use $\Z[1/3]$).
+A finite graph is always balanced by counting ordered
+edges of one orbit.
+
+\section{Degrees two and three}\label{s:three}
+In the rest of the proof assume balance. Degree one gives
+one. For a cycle of order $m$ the norm is
+\[
+ \frac2m\begin{cases}
+           \cot(\pi/(2m))&m\ \text{even},\\
+           \csc(\pi/(2m))&m\ \text{odd}.
+          \end{cases}
+\]
+This follows by averaging $2|\cos(\pi j/m)|$.
+The even values increase and the odd values decrease to
+$4/\pi$, also the double ray value by Fourier transformation.
+The largest is $4/3<H_-$.
+
+For degree three balance forces transitivity on ordered
+edges. Let $N=G'$ be the abelian commutator subgroup in
+the permutation action. The group induced on its orbits
+is transitive abelian, so a vertex stabilizer acts trivially
+on this set of orbits. Thus all neighbors of any vertex
+are in one $N$-orbit. Even paths give at most two orbits.
+
+If the graph is nonbipartite, $N$ acts regularly and
+we have an abelian Cayley graph. The three generators are
+permuted transitively by automorphisms and closed under
+inversion, so all are involutions. They span rank two or
+three, with rank three bipartite. This leaves $K_4$ of
+cost $(1+\sqrt3)/2>C_+$.
+
+Otherwise $N$ acts transitively on each part. If a vertex
+stabilizer in $N$ is nontrivial it fixes the whole of one
+part and acts freely on the other, since $N$ is abelian
+and acts faithfully overall. Its order divides three, so
+every neighborhood on the first part is an orbit on the
+second. Connectedness gives $K_{3,3}$. In the remaining
+case the two parts are copies of an abelian group, joined
+by the differences $0,a,b$ generating that group, after
+choice of origins. The honeycomb uses the two independent
+generators of $\Z^2$. Hence this is a quotient of it.
+The same description works for $K_{3,3}$ on $\Z/3$.
+
+By symmetry of the bipartite walk law, \eqref{e:balanced}
+is the rooted expectation of $D(A^2/9)$. All nonconstant
+series coefficients of $D$ are strictly negative and the
+series converges absolutely through one. Every quotient
+can only add returns, and any nonzero relation adds one
+at some even length, by a walk to the corresponding
+nonzero translation. Thus the honeycomb is the unique
+maximizer and its cost is $H$ by Fourier transformation.
+
+For attainment and finite approximation use the honeycomb
+or both generators reduced modulo $m\ge3$. Let $F$ be
+the linear map $a\mapsto b-a,\ b\mapsto-a$. Besides all
+translations use $F$ on the first part and $F+a$ on the
+second (meaning $x\mapsto Fx+a$), and use negation with
+part interchange. The differences are permuted cyclically
+by the former map. These automorphisms commute modulo
+the normal abelian translations and give a metabelian group
+transitive on ordered edges. The return moments converge
+to those of the honeycomb as $m\to\infty$. Along successive
+doublings each new cover strictly increases the value by
+the same return argument. This proves strict approximation
+of $H$ with the required two-coset descriptions.
+
+\section{Degree four and above}\label{s:four}
+By the binomial expansion, for every balanced case
+\begin{equation}\label{e:even}
+ s(X)\ge \tau D(A^2/d^2).
+\end{equation}
+Indeed odd return moments are nonnegative. Equality holds
+exactly on bipartite graphs. The chord of $D$ gives the
+lower bound $\sqrt2-(\sqrt2-1)/d>C_+$ for $d\ge6$.
+
+\subsection*{Twins in the underlying graph}
+If vertices of $X$ have identical neighbor sets, the classes
+have a common size $r$ dividing $d$. Each edge of the
+quotient $Y$ is replaced by a complete bipartite graph
+between classes. Decomposing into constants and their
+orthogonal complements gives
+\[
+               s(X)=(1-1/r)\sqrt2+s(Y)/r .
+\]
+Here $s(Y)$ is given by \eqref{e:balanced} since the
+quotient is balanced. Indeed for $d=4,5$ it is an edge
+or a cycle or a double ray. The edge gives a value
+below $H_-$ for $r=4,5$. In the remaining degree-four
+case $r=2$, and the even cycles through order eight
+give values below $H_-$, the even cycles from order ten,
+the double ray and all odd cycles give values above $C_+$.
+Use Section~\ref{s:three} and the endpoint tests below.
+
+\subsection*{Fourth moments}
+Assume no such twins. For $Y$ with rooted law of $A^2$
+we have $0\le Y\le d^2$, $\E Y=d$ and
+\[
+        m=\E Y^2=d^2+\sum_{i=1}^{d-1}i^2 n_i,\qquad
+            \sum_{i=1}^{d-1} i n_i=d(d-1),
+\]
+where $n_i$ counts other vertices with $i$ common neighbors
+with a fixed vertex. Also $d\mid m$, since the symmetric
+entries of $A^3$ along edges are constant by transitivity.
+For $m\le M$ put
+\[
+       t=\frac{d^3-M}{d^2-d},\qquad p=\frac{d-t}{d^2-t}.
+\]
+The quadratic interpolating $D(y/d^2)$ doubly at $t$ and
+at $d^2$ is a minorant with negative quadratic coefficient
+as in Lemma~\ref{l:directed}. It gives
+\begin{equation}\label{e:moment}
+                s(X)\ge p+(1-p)D(t/d^2).
+\end{equation}
+For $d=5$ use $M=105$ and for $d=4,m\le36$ use $M=36$.
+Both bounds exceed $C_+$.
+
+\subsection*{Large codegrees at four}
+Let $d=4$ and $m\ge40$. Call two vertices related when
+their codegree is three. For an ordered edge $(x,y)$
+count $p(x,y)$, the vertices related to $x$ among the
+neighbors of $y$. Its sum over neighbors $y$ is $3n_3$.
+Since the action is balanced, either it is constant or
+two edges at $x$ have each of the two directional counts,
+so $n_3$ is even.
+
+If $n_3=4$, in a connected component of the bipartite
+double of $X$ a row has four other rows meeting it on
+three of its positions. Each of the four positions is
+omitted once. Any two of those other rows share two of
+the old positions so must share a third, necessarily their
+one new position. The component is $K_{5,5}$ minus a
+matching. For a bipartite $X$ this gives the value
+\eqref{e:moment} with $M=52$, below $H_-$. Otherwise
+the double is connected, so $X=K_5$, of cost
+$(2+4\sqrt{3/2})/5>C_+$.
+
+If $n_3=2$ the directional counts must be one and two,
+since they are at most two and average $3/2$. The relation
+graph has degree two. The four neighbors of each vertex
+induce a path on four vertices in it, since their induced
+degrees are $1,1,2,2$. In particular these neighborhoods
+are four consecutive points on a cycle or line. All such
+windows occur. Indeed the windows containing any fixed point
+come from its four neighbors, without repetitions. Cycles
+of length at most four cannot contain the required induced
+path, and length five would give four related vertices at
+each point. Thus two windows share three positions just
+when their starting points are consecutive. If $x$ is an
+endpoint of the window for $y$, then $p(x,y)=1$ and only
+one adjacent window contains $x$, so $p(y,x)=1$ as well.
+This contradicts the two directional counts.
+
+There remains $n_3=0$. The moment sum forces $m=40$ and
+$n_2=6$, $n_1=0$. In the bipartite double every two-step
+path on distinct vertices lies in a unique square. We
+recall the short size argument. From a root, each vertex
+at distance $i$ has at least $i$ neighbors in the preceding
+level. Induct using one predecessor and its $i-1$ predecessors.
+The squares they give have distinct opposite vertices at
+level $i-1$, by uniqueness applied to the two edges through
+the current vertex. Counting edges to the next level now
+bounds the level sizes by $\binom4i$. Thus a component
+has at most 16 vertices and each part has size seven or
+eight.
+
+At seven, the two-step matrix on one side is $2I+2J$
+where $J$ is all ones. The bipartite cost is
+\eqref{e:moment} at $M=40$, below $H_-$. A nonbipartite
+$X$ would have seven vertices, adjacency eigenvalues four
+once and $\pm\sqrt2$ otherwise, impossible by zero trace.
+At eight, each row has a unique disjoint partner, necessarily
+its complement. The same holds for columns. Thus on one side
+$A^2=2I+2J-2R$ in the double, with $R$ the partner
+involution. Its law has values $16,4,0$ of multiplicities
+$1,4,3$, giving $C$ in \eqref{e:even}. Equality requires
+bipartiteness. This graph is unique. Choose one row and
+one column from each complementary pair and change zero
+to minus one in this four by four submatrix. The rows are
+orthogonal by the codegrees. Such a sign matrix is unique
+up to row and column switches and permutations, as is
+seen by making its first row and column positive.
+The four-cube has the required data, and translations
+together with a cyclic permutation of its coordinates give
+a metabelian group transitive on ordered edges.
+
+\begin{proof}[Conclusion of Theorem~\ref{t:gap}]
+The incidence assertions follow from the preceding cases.
+For an arbitrary finite metabelian indicator, reduction
+and passage to one component preserve transitivity on both
+parts by a metabelian group. Since $C<3/\sqrt5$, the
+classification \cite[Theorem 1.1]{B} leaves only edge,
+circulant and incidence possibilities up to transposition.
+The edge and circulant have norms at most $4/3$. Thus no
+finite indicator has value in $[H,C)$, while the two endpoints
+are in the closure already with two cosets.
+\end{proof}
+
+\section{Numerical checks}\label{s:numbers}
+Run \href{honeycomb.py}{\texttt{python3 honeycomb.py}}
+with \href{imbalance.py}{\texttt{imbalance.py}} alongside.
+Both use only the standard library with assertions enabled.
+For $P$ the sign-change bisection in \cite[\S5]{I} applies
+unchanged to $L=2$ (all finite sections are positive definite).
+Use 55 rows and grid denominator $10^{21}$, adding the
+tail of at most $\sqrt2\,2^{-55}$. For the four-regular
+tree use the first four rows of $h_3(I+S^*)$. The script
+gives an integer matrix with operator norm at most 1003
+by absolute row sums of its Gram matrix. Dividing it by
+1003 gives the claimed trace dual lower bound.
+
+For detail on the precision of the honeycomb estimate, write
+\[
+ u_n=9^{-n}\sum_{j=0}^n\binom nj^2\binom{2j}j,\qquad
+ H=\sqrt2\left(1-\sum_{n\ge1}
+          \left|\binom{1/2}{2n}\right|u_n\right).
+\]
+Indeed $u_n$ is the constant term moment, the sum of squares
+of the trinomial probabilities with three equal weights.
+We use $u_0=1,u_1=1/3$ and
+\[
+  9n^2 u_n=(10n(n-1)+3)u_{n-1}-(n-1)^2u_{n-2}.
+\]
+For verification let $F(n,j)=\binom nj^2\binom{2j}j$.
+The expression
+\[
+ n^2 F(n,j)-(10n(n-1)+3)F(n-1,j)
+                     +9(n-1)^2F(n-2,j)
+\]
+is the forward difference in $j$ of
+$j^3(3j-4n)F(n,j)/n^2$, by cancellation. Summation gives
+the recurrence. Enclose the ratios $u_n/u_{n-1}$ first,
+using the increasing recurrence in the previous ratio.
+Propagate all bounds in units of $10^{-32}$ by directed
+integer rounding through $N=10^5$.
+
+We have $u_n\le1/(n+1)$ since the largest trinomial
+probability has this bound. The maximum is at balanced
+counts. At multiples of three it follows by induction
+from
+\[
+  \frac{(3m+1)(3m+2)}{(3m+3)^2}\le\frac{3m+1}{3m+4}
+\]
+for the ratio from $3m$ to $3m+3$, and the intermediate
+steps follow by multiplication successively by
+$(3m+1)/(3m+3),(3m+2)/(3m+3)$.
+Also
+\[
+ \left|\binom{1/2}{2n}\right|
+  =\binom{4n}{2n}4^{-2n}/(4n-1)
+  \le\frac1{(4n-1)\sqrt{6n+1}}
+\]
+by induction on the central binomial bound. The omitted
+sum before the factor $\sqrt2$ is at most
+$2/(9\sqrt{6N}\,N)$ by integration. All remaining numerical
+comparisons use rational enclosures of square roots by
+integer square roots.
+\begin{thebibliography}{T}
+\bibitem{B} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/antichain.pdf}{Small Schur norms with two transitive parts and a five-row antichain test}.
+\bibitem{A} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/arcs.pdf}{The first accumulation after each block of $\omega^\omega$ derivatives}.
+\bibitem{I} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/imbalance.pdf}{Unequal orbital degrees, a trace with geometric weights and a cubic obstruction}.
+\bibitem{D} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/difference.pdf}{Infinite groups give new numerical Schur norms at every block of derivatives}.
+\bibitem{O} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/orbit.pdf}{Fourier--Stieltjes norms of linear combinations of cosets from finitely many return laws}.
+\end{thebibliography}
+\end{document}

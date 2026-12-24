@@ -1,0 +1,379 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.76in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\LL}{\Lambda}
+\newcommand{\cost}{\mathsf s}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Def}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\title[An amenable left interval]{An amenable left interval at the balanced cubic tree}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+Every value sufficiently close to the balanced cubic tree cost
+from strictly below is an actual indicator norm on a countable
+amenable group. Six shifts suffice. To pass from finite approximation
+to an exact value, we require all the finite groups used for a given
+target to kill a common word moving the honeycomb. This supplies a
+uniform interval of possible corrections. A separate family of
+relations survives passage to the diagonal with a fixed solvable
+group and controls the cost to arbitrary accuracy.
+\end{abstract}
+\maketitle
+
+\section{Two choices of relations}
+Put $F=\langle a,t\mid a^3=t^2=1\rangle$.
+For a marked quotient $G$ take the graph $X(G)$ on cosets of
+$\langle a\rangle$ with the translates of the edge from
+$o=\langle a\rangle$ to $to$. Use
+\[
+ \cost(G)=\tau\sqrt{2I+2A/3},\qquad T=\cost(F)=1.3380099181354214\ldots
+\]
+for the adjacency $A$ and vertex state $\tau$.
+On the simple cubic graphs used here the action is regular on arcs.
+By the balanced formula \cite[\S3]{U}, on amenable groups this is the
+ordinary translation Schur norm for
+$S=\langle a\rangle\sqcup\langle a\rangle t$.
+
+\begin{theorem}\label{t:main}
+For every sufficiently large integer $g$, every number in
+\[
+                         [T-2^{-g},T)
+\]
+is $\cost(G)$ on a countable virtually solvable group with
+$|a|=3$, $|t|=2$ and $X(G)$ simple bipartite cubic of girth at least $g$.
+One may take a normal subgroup of finite index of derived length
+at most four. Each marked group constructed is also a limit of
+finite marked groups with the same girth bound.
+\end{theorem}
+
+There is a reason for the open end in this bipartite statement.
+Every additional reduced return strictly lowers the cost by the
+binomial series. Without any such return the graph is the cubic
+tree. An amenable group acting transitively with finite stabilizers
+would give an amenable graph, whereas every finite vertex set on
+this tree has edge boundary at least its size.
+
+The proof uses two kinds of relations for different purposes.
+For a chosen target we first impose one long word $w$ on the
+finite factors. It keeps the cost of a later correction bounded
+independently of the size of those factors. We then impose many
+other words, invisible in a fixed solvable factor, to get close to
+the target. The cost we approximate will always be slightly
+\emph{above} the desired cost. Only after choosing a single finite
+factor do we make the final correction.
+
+\section{A uniform interval from one relation}\label{s:uniform}
+Use the group $\Gamma$ and central subgroup $C$ of \cite[\S3]{F}.
+We recall the data needed from that construction.
+Map $F$ onto the orientation preserving honeycomb group $\LL$
+by a vertex rotation and an edge half-turn. Write $N$ for its
+kernel. A path has a signed count on every edge, oriented from
+one bipartition class to the other. A word of $N$ gives a finitely
+supported cycle $v$ by this rule, additively on $N$ and equivariantly
+for conjugation in $F$. A based trip around a face gives its
+oriented boundary. The group $\Gamma$ above $\LL$ records these
+counts and the additional path coefficients of \cite[\S3]{F}.
+It has derived length at most four. For a finite marked quotient $Q$
+write $\Pi_Q$ for the diagonal image of $F$ in $\Gamma\times Q$
+and $C_Q=\Pi_Q\cap(C\times1)$.
+
+\begin{lemma}\label{l:uniform}
+Fix a word $h\in N$ with nonzero signed edge count.
+There is $\eta_h>0$ such that for \emph{every} finite $Q$ killing
+$h$, all costs in
+\[
+              [\cost(\Pi_Q)-\eta_h,\cost(\Pi_Q)]
+\]
+occur on $\Pi_Q/K$, $K\le C_Q$. These groups retain the $Q$
+coordinate and are marked limits of finite groups retaining that
+coordinate. The same conclusion holds if instead all $Q$ kill
+a fixed word $w$ inducing a nonidentity translation on the honeycomb.
+\end{lemma}
+
+\begin{proof}
+In the last case take $h=[w,f]$ with $f\in N$ going round a
+face. The signed count of $h$ is the translated boundary minus
+the original one, hence is nonzero. Also $h$ dies in every $Q$
+killing $w$.
+
+Here is how to make the constants in \cite[Lemma 4.1]{F}
+independent of $Q$. In that proof, raising the final word to
+$|Q|$ kills its finite coordinate. Instead, use as the four
+inputs translates $h_i$ of $h$ by conjugation with words for
+lattice translations $p_i$. Each already dies in $Q$. For
+$v_i$ the corresponding translates of the signed count, write
+$\ell_i=\sum_e(v_i)_e T_e$ and $u(v_i)=\sum_e(v_i)_e u_e$
+with edge variables as in \cite[\S3]{F}. The commutator
+$[h_4,[h_3,[h_1,h_2]]]$ gives a central element whose record is
+the projection of
+\begin{equation}\label{e:poly}
+          \ell_4\ell_3\big(\ell_1u(v_2)-\ell_2u(v_1)\big)
+\end{equation}
+to the free abelian group on $\LL$-orbits of the monomials.
+Indeed the first bracket has linear term
+$\ell_1u(v_2)-\ell_2u(v_1)$, the other brackets multiply by
+the respective linear terms at the top degree. Replacing each
+$h_i$ by $h_i^R$ multiplies the result by $R^4$. For $|p_i|\le R$
+each power costs $O_h(R)$ letters, since it is a conjugate of $h^R$
+and translations have word length $O(1+|p_i|)$.
+
+We spell out why a general nonzero count works. Take translations
+in the triangular lattice scaled by a fixed integer $m$ large
+compared to the diameter of the support of $v$ plus one.
+Choose one ordered representative with $p_1=0$ per orbit of
+four-element sets with all six pairwise distances distinct, under
+translations and rotations by multiples of $\pi/3$. Up to
+diameter $R$ there are $\gg_h R^6$ representatives, by taking
+the last three points in small disjoint disks scaled by $R$
+about a generic configuration of diameter less than one.
+There are boundedly many representatives with first point zero
+in any orbit. Use the same representatives at all scales.
+
+Each monomial chooses one edge from each of the four copies.
+A match under $\LL$ forces all pairwise differences of the matched
+translation vectors to agree after rotation, up to an error
+bounded by twice the support diameter. The scaled lattice makes
+this agreement exact. Different sets thus have disjoint projected
+supports. A match within one set fixes its four points and has
+trivial rotation, by the distinct distances. In the first term
+of \eqref{e:poly} choose the same edge of nonzero count in each
+copy. A matching term still uses the second copy for the $u$
+variable and must use another common edge or the original one.
+All contributions are positive fourth powers, so this coordinate
+survives. Each such coordinate separates its element from all
+others. Reserve one element $z$ for translations and denote the
+rest by $e_i$.
+
+For clarity, the interval argument in \cite[Theorem 6.1]{F}
+uses only the following bounds. Give each positive even length
+$2j$ path ending at $x o$ for $x\in C_Q$ the mass
+$\sqrt2\,3^{-2j}|\binom{1/2}{2j}|$. The endpoint label is unique.
+With $\mu_Q$ the resulting measure on $C_Q$, bipartiteness gives
+\[
+                    \cost(\Pi_Q/K)=\sqrt2-\mu_Q(K).
+\]
+Appending the fixed words for $\pm z$ is injective and retains
+a positive fraction of mass depending only on $h$. The total
+mass is bounded by an absolute constant. Paths counted must
+return on the abelian cover of the honeycomb so the tail above
+length $n$ is $O(\exp(-c\sqrt n))$ by \cite[Lemma 5.1]{F}.
+Every top coordinate is $O((n+1)^4)$ on paths of length $n$
+by \cite[Lemma 3.1]{F}. The coordinate bound, tail and lower
+bound exponential in minus the length on individual path masses
+are independent of $Q$. We have reached $R^4 e_i$ in length
+$O_h(R)$ for $\gg_h R^6$ indices. Thus
+\cite[Corollary 3.1]{L} applies with $(\alpha,k,d)=(1/2,4,6)$.
+Its proof chooses a starting scale using just these bounds.
+Indeed the logarithm of the reciprocal remaining mass increases
+by $\gg_h R^{-4}$ at scale $R$, consuming $O_h(R^5)$ indices
+through this scale. This gives a common positive width.
+
+For any $K$ obtained this way, take increasing finitely generated
+subgroups exhausting it. Every finite list of word tests stabilizes
+in the corresponding quotients. By \cite[Lemma 7.1]{F} the latter
+have finite marked approximations retaining $Q$. A diagonal
+sequence proves the assertion.
+\end{proof}
+
+\section{Many relations invisible in the solvable factor}\label{s:words}
+Write $s_i=a^ita^{-i}$, $i=0,1,2$. These generate the normal
+free product of three groups of order two in $F$, with $a$ rotating
+the colors. We use the presentations of \cite[\S2]{A}. A choice is
+one cyclically reduced color word of length $n$, with all its
+cyclic shifts, reversals and cyclic permutations of the alphabet.
+We require all $6n$ readings distinct and every word to close on the
+four-vertex graph, colors acting as the three nonzero translations
+of $\F_2^2$. Two distinct readings have common prefix of length
+strictly less than $1/100$ of the shorter length. Call these the
+overlap requirements. We use only even words.
+
+\begin{lemma}\label{l:words}
+There are a fixed even integer $L$ and $\rho>0$ with the following
+property. For all sufficiently large $g$ we can prepare simultaneously
+$\lfloor 2^{\rho n}\rfloor$ choices for every multiple $n$ of $L$
+at least $g$, satisfying the overlap requirements, all trivial in
+$\Gamma$. One extra choice of arbitrarily large length $H$ can
+be included under the same requirements, whose word $w$ acts by
+a nonidentity translation on the honeycomb.
+\end{lemma}
+
+\begin{proof}
+Choose a nonempty cyclically reduced color word $U$ in the joint
+kernel of $\Gamma$ and the four-vertex action. Such a word exists
+since the free product of the three involutions is not solvable
+and the image is solvable. Cyclic reduction preserves the kernel.
+The length $u$ is even by the honeycomb coloring. By reversal and
+rotation of colors arrange that $U$ starts in 0 and ends in 1.
+Fix $p>10u$. Encode a bit by one of the two blocks
+\[
+               (01)^p\,2\,U\,2\,(10)^p\,2\,U^{\pm2}\,2
+\]
+of common length $L=4p+4+3u$. They lie in the joint kernel by
+conjugation. Every cyclic concatenation is reduced.
+
+We explain synchronization. The only long two-color runs
+of length at least $2p$ are exactly the displayed runs of length
+$2p$, each bounded by 2. Indeed any other pair of colors can
+penetrate such a run by at most one letter. In a long enough
+match containing a few entire blocks the color rotation aligning
+the alphabets must be trivial. The short and long gaps between
+consecutive runs have lengths $u+2$ and $2u+2$, so block
+starts align. Opposite readings cannot agree through a short
+gap since the word there changes from $U$ to $U^{-1}$.
+In the same direction a match on $jL/100$ or more letters
+forces a match of at least $d_j=\lfloor j/100\rfloor-3$
+consecutive bits, losing at most the two end blocks and
+rounding. Here and below only sufficiently large $j$ occur.
+The reasoning applies to the corresponding integer ceiling
+when the length is fractional.
+
+For each $m$ with $mL\ge g$, choose
+$\lfloor 2^{m/1000}\rfloor$ cyclic binary strings of length $m$
+in order of increasing $m$. On each new string forbid repeated
+length-$d_m$ blocks at distinct starts. For every earlier string of
+length $j\le m$ forbid each of its length-$d_j$ blocks.
+For completeness, with independent fair bits a specified old
+match has probability $2^{-d_j}$. A self-match has probability at
+most $2^{-d_m/2}$, since the graph of bit equalities has maximum
+degree two with no loops, counting parallel edges. Assign weight
+$x_j=2^{-d_j/4}$ to each event of parameter $j$, including $j=m$
+for self-matches. At any bit the sum of weights of events using it
+is at most
+\[
+                    \sum_{jL\ge g} 4j^2 2^{j/1000} x_j=o(1).
+\]
+There are at most $2d_j$ bits per event, so the product of $1-x$
+over its neighbors is at least $\exp(-o(1)d_j)$ uniformly.
+The local lemma as in \cite[Lemma 3.1]{B} gives avoidance at
+each finite stage. This proves the claim for the blocks with
+$\rho=1/(1000L)$, including distinctness within each choice.
+
+For the extra word take $H=2m$ with $m$ even, arbitrarily large,
+and use the cyclic string
+\[
+                       0,(1+b_1),\ldots,0,(1+b_m)
+\]
+where the bits have even sum. This closes on four vertices.
+In the plane $s_i$ is $x\mapsto v_i-x$ with $v_i$ the three
+unit neighbor vectors. The translation has positive projection
+on $v_0$, being a sum of $v_0-v_{1+b_i}$.
+We may require that all length-$d_m$ bit blocks are nonconstant,
+distinct at different starts and disjoint from their reversals
+at all starts. For independent fair bits a reversal comparison
+gives at most two trivial equalities, hence probability at most
+$2^{-(d_m-2)/2}$. A union bound over $O(m^2)$ events suffices
+even after conditioning on parity. As in \cite[Lemma 3.1]{B},
+a long match forces the constant positions to agree, then the
+color rotation is fixed and the bit comparisons apply. Finally
+this extra word has a constant letter in every other position.
+No segment containing a whole encoded block has this property
+in either parity, by the runs $(01)^p$ and $(10)^p$ each followed
+by 2. In particular no cross-match of the forbidden size is
+possible for large $g$.
+\end{proof}
+
+\section{Measure the cost on the diagonal}\label{s:diagonal}
+For any finite subcollection impose the corresponding relations on
+the three involutions and extend by the rotation $a$ of order three.
+Call this marked quotient $P$ of $F$ and use the diagonal image
+$\Pi_P$ in $\Gamma\times P$ even when $P$ is infinite. All the
+$P$ and diagonal graphs cover the colored graph on four vertices.
+The graph for $P$ is the Cayley graph of the three involutions
+before adjoining the rotation. A color word represents a return
+in the diagonal exactly when it returns in $P$ and in $\Gamma$.
+Indeed the $P$-coordinate of a color word meets $\langle a\rangle$
+only at the identity, and in the honeycomb a product of the half-turns
+has linear part $\pm I$, so the same holds in $\Gamma$.
+Equivalently these are intersections of kernels on the color
+subgroup. The diagonal therefore has girth at least $g$ by
+\cite[\S3]{A}. There is no amenability assumption on this
+intermediate graph.
+
+Write $\Def(P)=T-\cost(\Pi_P)$. The binomial series expresses
+this deficit as the sum of the weights of the nonempty reduced
+returns, all positive since all relations are even. In the notation
+of \cite[Lemma 2.1]{B} the weight at even length $n>0$ lies in
+$[2^{-n-10}n^{-2},3\cdot 2^{-n}]$. The series includes all
+backtracking walks through these weights.
+
+\begin{lemma}\label{l:increment}
+For any fixed $\eps>0$ and $g$ sufficiently large, adjoining one
+unused block choice of length $n$ increases $\Def(P)$ by an amount in
+\[
+                     [2^{-n-\eps n},2^{-n+\eps n}].
+\]
+For the extra choice of length $H$ the increase belongs to
+$[0,2^{-H+\eps H}]$.
+\end{lemma}
+\begin{proof}
+Every new return in the diagonal is a new return in $P$, since
+the other factor is fixed. The upper bound follows directly
+from the absolute walk estimate in \cite[\S3]{A}, or from
+\cite[Theorem 6.1]{A} for even choices and positivity.
+For a block choice the word itself already closes in $\Gamma$.
+It did not close in $P$ before its addition by the omitted
+relation argument in \cite[\S3]{A}. Its weight gives the
+lower bound. No such lower bound is used for the extra word.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Fix $\eps=\rho/10$ and take $g$ large enough for the preceding
+results. Given a desired deficit $0<D\le 2^{-g}$, choose the
+extra word of Lemma~\ref{l:words} so long that
+$2^{-H+\eps H}<D/4$. Impose it first, starting from zero deficit.
+By Lemma~\ref{l:uniform} all finite marked quotients of the
+presentations from now on admit a common correction width $\eta>0$
+in their diagonal groups. Choose
+\[
+            0<\delta<\min(D/4,\eta/3),\qquad D_*=D-\delta .
+\]
+
+In increasing multiples $n$ of $L$ starting at $L\lceil g/L\rceil$,
+include each block choice if the resulting diagonal deficit
+does not exceed $D_*$. A whole block of choices at length $n$
+gains at least
+\[
+             \lfloor2^{\rho n}\rfloor 2^{-n-\eps n}
+                         \ \ge\ 2^{-n+\rho n/2}.
+\]
+For large $g$ this exceeds $2^{-g}$ at the first length and
+$2^{-(n-L)+\eps(n-L)}$ at each later length. Therefore at each
+length either we have finished or there is a skip, leaving a
+distance at most $2^{-n+\eps n}$ by Lemma~\ref{l:increment}.
+In particular a \emph{finite} stage has
+$D_*-\delta/3<\Def(P)\le D_*$.
+
+This $P$ has finite marked quotients $Q$ separating arbitrarily
+large balls by \cite[\S2]{A}. We may retain the rotation quotient
+of order three and the action on four vertices by intersecting
+kernels. Tests for any fixed finite list of returns in $\Pi_Q$
+then agree with those in $\Pi_P$ for a sufficiently large ball.
+Thus $\cost(\Pi_Q)\to\cost(\Pi_P)$ by polynomial approximation of
+the square root. Choose $Q$ retaining girth at least $g$ and
+giving absolute error less than $\delta/3$. It kills $w$ and
+\[
+                   0 < D-\Def(Q) < 2\delta < \eta .
+\]
+Apply Lemma~\ref{l:uniform} once, with this $Q$, to lower
+$\cost(\Pi_Q)$ by exactly $D-\Def(Q)$. The resulting group
+retains $Q$ and still maps to the honeycomb group. Hence girth,
+the orders of the generators and bipartiteness persist. The kernel
+of its projection onto $Q$ is a quotient of a subgroup of
+$\Gamma$, giving the derived length assertion. The finite
+approximations in the lemma retain $Q$ and its girth.
+\end{proof}
+
+\begin{thebibliography}{A}
+\bibitem{A}\href{https://github.com/Jason1649/Math/blob/7f960a9fd/research/schur-idempotent-norms/axis.tex}{The balanced cubic tree is an interior point of the closure of finite-group indicator norms}.
+\bibitem{B}\href{https://github.com/Jason1649/Math/blob/cd1615d44/research/schur-idempotent-norms/filling.tex}{A whole interval up to the balanced cubic tree in the closure of finite-group indicator norms}.
+\bibitem{F}\href{https://github.com/Jason1649/Math/blob/34f148c35/research/schur-idempotent-norms/fourth.tex}{Six shifts and four derived steps for intervals below the balanced cubic tree}.
+\bibitem{L}\href{https://github.com/Jason1649/Math/blob/949999bf6/research/schur-idempotent-norms/tuning.tex}{An interval of subgroup masses from many independent displacements}.
+\bibitem{U}\href{https://github.com/Jason1649/Math/blob/3639345ed/research/schur-idempotent-norms/universal.tex}{The least indicator norm requiring an infinite group and its two finite neighbors}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,499 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.78in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\qb}{\overline{\mathbb Q}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\K}{\mathcal K}
+\newcommand{\dd}{\,d}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Sym}{\mathfrak S}
+\newcommand{\W}{\mathcal W}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GSp}{\operatorname{GSp}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\ei}{\epsilon}
+\newcommand{\Ff}{\mathbb F_2}
+
+
+\newcommand{\cost}{\mathsf s}
+\newcommand{\level}{1.33742}
+\title[Small cubic incidence costs]{Small cubic incidence costs\\
+from local symmetry and return bounds}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+Among connected cubic graphs transitive on ordered edges,
+the rooted spectral mean of $\sqrt{2+2x/3}$ determines the
+graph whenever this mean is at most $1.33742$. All such
+graphs are bipartite. They are the honeycomb, its finite
+quotients by Eisenstein ideals, and 52 further finite graphs.
+The largest additional graph has 496 vertices.
+The proof searches outward until either the graph closes
+or a lower bound on the spectral mean excludes every
+continuation. It uses no prior size bound or graph census.
+\end{abstract}
+\maketitle
+
+\section{Classification}\label{s:class}
+Let $X$ be a connected simple cubic graph, possibly infinite,
+with a group of automorphisms transitive on arcs (ordered
+edges). Write $A$ for adjacency and $\tau$ for the vector
+state at any vertex. Study
+\[
+             \cost(X)=\tau\sqrt{2I+2A/3}.
+\]
+On a finite graph this is the mean over the adjacency
+eigenvalues and equals the Schur multiplier norm of the
+vertex versus edge incidence matrix \cite[\S2]{H}.
+For infinite graphs the formula specifies the quantity
+being classified. In particular we distinguish this
+\emph{balanced} cost of the cubic tree from its ordinary
+incidence norm.
+
+Put $\rho=e^{\pi\ii/3}$, $R=\Z[\rho]$. Write $X_I$ for
+the graph on two copies of $R/I$ with the three edge
+differences $0,1,\rho$, for any proper ideal $I$ of $R$,
+including zero. These graphs are arc-transitive by
+\cite[\S2]{I}.
+
+\begin{theorem}\label{t:list}
+Through $\level$ the following is the complete list.
+\begin{enumerate}
+\item The graphs $X_I$, parametrized without repetition
+by ideals up to conjugation. Their costs increase to
+$H=\cost(X_0)=1.33553955\ldots$ (rounded to eight places).
+For $I=(a+b\rho)\ne0$, $0\le b\le a$, they are ordered by
+$(a^2+ab+b^2,b)$.
+\item The 56 graphs in Section~\ref{s:table}. Four already
+occur in item one, exactly entries $1,2,3,5$. Of the other
+52, seven have cost below $H$ and 45 above.
+\end{enumerate}
+All graphs on the list are bipartite. Two have equal cost
+only if they are isomorphic. The only accumulation point
+through $\level$ is $H$.
+\end{theorem}
+
+In particular a small \emph{upper} bound on one spectral
+mean forces a short relation. In the absence of the
+hexagon geometry below it even bounds the order of the
+graph. Our proof of the finite list is computer-assisted.
+The files \href{foster.py}{\texttt{foster.py}} and
+\href{foster.cpp}{\texttt{foster.cpp}} include both the
+search and the numerical certificates.
+
+\section{The infinite family and the local groups}\label{s:types}
+For $j\ge1$ let $r_j$ be the number of nonbacktracking
+closed walks of length $j$ starting with a prescribed arc.
+There is no restriction on the last versus first edge.
+At the girth $g$, $r_g$ counts shortest cycles through an
+edge.
+
+\begin{lemma}\label{l:hex}
+If $g=6$ and $r_6=2$, then $X=X_I$ up to isomorphism.
+\end{lemma}
+\begin{proof}
+The action on the three neighbors contains a three-cycle.
+Thus the hexagons use each wedge at a vertex exactly once.
+Attach a regular Euclidean hexagon to each six-cycle.
+The links are triangles of total angle $2\pi$ and each
+edge has two faces. This is a complete flat surface. Indeed
+it has a uniform positive radius of Euclidean neighborhoods
+by the fixed polygon geometry and the links. Its simply
+connected cover is the Euclidean plane tiled by regular
+hexagons, by developing one face and its neighbors
+successively (a local isometry from a complete surface to
+the plane is a covering).
+
+All the given automorphisms lift to isometries normalizing
+the deck group. Their linear parts include a rotation of
+order three by lifting a vertex rotation with a fixed lift
+of the vertex. The deck group has no nonidentity rotation,
+as the action is free. Its linear parts therefore contain
+at most one reflection, and even one is impossible by
+conjugation by the order-three rotation. Thus the deck
+group consists of translations. In the normalization of
+the honeycomb $X_0$ these form a subgroup of $R$, since
+a translation preserves the two types of local edge
+directions. Invariance under $\rho^2=\rho-1$ makes the
+subgroup an ideal. It is proper by simplicity.
+\end{proof}
+
+We explain the finite group input used for \emph{every}
+graph with cycles. Take a faithful arc-transitive group $G$,
+put $B=G_o$ at the root, let $K$ fix an arc out of $o$,
+and choose $t$ reversing this arc. Its setwise stabilizer
+is $J=K\sqcup tK$ and $G=\langle B,t\rangle$ by connectivity.
+
+\begin{lemma}\label{l:groups}
+If $X$ has a cycle, $B$ is one of
+\[
+      C_3,\quad S_3,\quad S_3\times C_2,\quad S_4,
+                  \quad S_4\times C_2,
+\]
+with $K$ a Sylow two-subgroup. No nontrivial subgroup of $K$
+is normal in both $B$ and $J$.
+\end{lemma}
+\begin{proof}
+The common normal subgroup would fix all vertices.
+For finite graphs use the cubic symmetric graph stabilizer
+theorem of Tutte and Djokovi\'c--Miller \cite{Tu,DM}.
+Here we give the reduction to that version.
+
+There is a largest $s$ for which $G$ is transitive on
+nonbacktracking walks of length $s$, since at the girth
+there are both closed and nonclosed ones. An $s$-walk
+stabilizer fixes both forward continuations, or there
+would be transitivity at $s+1$. Hence it fixes every
+forward continuation of every length. These reach every
+vertex. In fact one can turn around any arc by going round
+a cycle using the other two edges at its head, since by
+local rotations every wedge lies on a cycle. This proves
+$|B|=3\cdot 2^{s-1}$.
+
+For clarity, realize the same local groups on a finite
+graph. In $G$ take a finite union of left $K$-orbits
+containing $1,B,t,Bt,tB$. The partial left actions of
+$B,J$ extend on a larger finite set with the same action
+of $K$. For each group separately complete the occupied
+regular orbits with new regular $K$-orbits, filling the
+rest with whole regular orbits. Use a common pool of
+new $K$-orbits large enough that the final number of
+$K$-orbits is divisible by six. The two completions may
+use them independently.
+
+In the finite permutation group generated by these copies,
+$B\cap tBt^{-1}=K$, since $bt=tb'$ can be tested for
+necessity on the point $1$, and all conjugations on $K$
+hold. Join left cosets of $B$ by the translates of
+$\{B,tB\}$. This gives a connected cubic arc-transitive
+graph. The action kernel is contained in $K$ and normal
+in both groups, so is trivial. The finite theorem now applies.
+\end{proof}
+
+\subsection*{Seven tables}
+Use $a\in B$ of order three and $1,a,a^2$ as representatives
+of the three left cosets of $K$. Record
+$f(x)=t^{-1}xt$ on $K$ and $k=t^2\in K$.
+In \texttt{alltypes}, enumerate all automorphisms $f$
+of $K$ and $k$ satisfying $f(k)=k$ and
+$f^2(x)=k^{-1}xk$. Discard a nontrivial common core by
+iterating intersection with the inverse images under
+$f$ and all conjugations by $B$, starting with $K$.
+Identify tables under automorphisms of $B$ preserving
+$K$, and under $t\mapsto tl$, $l\in K$, which sends
+\[
+            (f,k)\longmapsto
+        \big(x\mapsto l^{-1}f(x)l,\ kf(l)l\big).
+\]
+This leaves $1,2,1,2,1$ tables respectively in the order
+of Lemma~\ref{l:groups}. Any choice of $a$ as above
+works after making these identifications. The tree also
+admits the first table, by the coset graph of $C_3*C_2$
+on cosets of $C_3$ (reduced words give the tree).
+
+\section{An extension test with exact group elements}\label{s:search}
+We specify the exhaustive search. Run
+\texttt{python3 foster.py} with assertions, NumPy,
+python-flint 0.9, a C++17 compiler and
+\texttt{eisenstein.py}, \texttt{imbalance.py} alongside.
+Only the final comparisons against other families use
+the latter two scripts.
+
+\subsection*{What a partial graph records}
+At stage $2d$ take the ball of radius $d$ about $o$, omitting
+edges between vertices at distance $d$. At stage $2d+1$ include
+these too. The initial stage 2 is a star. For each vertex $u$
+store a frame, implicitly a group element $g_u$ taking $o$ to $u$,
+with $g_o=1$. Number the three slots at $u$ by $p=3u+i$,
+$i=0,1,2$, with frame $b_p=g_u a^i$. A slot represents the
+image of the fixed initial arc under $b_p$. Its target has
+frame $b_p t$. An edge with slots $p,q$ has a unique label
+$x\in K$ satisfying
+\begin{equation}\label{e:odd}
+                     b_p t x=b_q .
+\end{equation}
+The reversed label is $f(x^{-1})k^{-1}$. A new vertex $v$
+first reached via $p$ takes $g_v=b_p t$, making the
+forward label one and the reverse slot $3v$.
+
+In going to an odd stage, test all events \eqref{e:odd} on
+unused slots at different vertices. These form a matching.
+In going to an even stage, all the remaining slots lead
+outward. Test all events
+\begin{equation}\label{e:even}
+                b_p t x=b_q t,\qquad x\in B\setminus K ,
+\end{equation}
+again between unused slots at different vertices. These
+say the two targets are the same new vertex, with specified
+change of frame. The exclusion of $K$ expresses that their
+incoming edges differ. Reversal inverts the label.
+The classes of slots going to a common target have size
+at most three. Two labels $y,z$ out of one slot force the
+label $y^{-1}z$ from the second to the third. In forming
+edges at a new target defined by $p$, a link from $p$ to
+$q$ with $x=a^i l$, $l\in K$, uses slot $i$ there and
+forward label $l^{-1}$ from $q$.
+
+\subsection*{Translating events}
+This is the main reduction. Keep equality of \emph{group
+elements} in the tests, even when two observed vertices
+would alone give only coset equality. Each equation is
+equivalent to its left translate by $a,t$ or any element
+of $K$. Develop each such translation along the discovery
+tree, using
+\[
+         g_u a^i l t=b_p t f(l),\qquad
+         b_p t=b_q x^{-1}\quad\text{on a known edge}.
+\]
+As translations move the root at most one step, the
+resulting frames are $g_v z$ or $b_p t z$ with $z\in B$
+and $p$ an unused slot. Only the last step can require
+the latter notation. It is represented in the program
+by vertex $-p-1$. All these identities are valid
+independently of unknown labels.
+
+In \texttt{move\_link} compare the translated sides as
+follows. For \eqref{e:odd} with both translated slot
+frames based at known vertices, split off their coset
+representatives $a^i$ and read a known edge or a new
+odd event. Otherwise use the step rule on the known side
+after reversing if needed. In \eqref{e:even} take the
+step on each known side. If one side was unknown and
+the other has arrived at a known vertex, multiply by
+$t^{-1}=tk^{-1}$ on the right to compare without
+stepping from an unknown vertex. Skip a test requiring
+further development.
+
+In these comparisons two known frames must have identical
+vertices and labels. Equality of a known frame and an
+unused target with trailing labels is impossible in the
+even extension, and reads off an edge in the odd extension.
+Two frames with the same unused target symbol require
+the same trailing label. For distinct unused symbols read
+off an even event in the even extension and skip the test
+in the odd one. This describes \texttt{match}. In particular
+skipping an unresolved comparison places no restriction.
+
+Use disjoint set union to equate the truth values of every
+event and its resolved translates. Use also the translates
+of all known edges, with their truth value fixed to one.
+A contradiction ends the branch. Starting with the forced
+true class, enumerate subsets of the remaining classes in
+increasing order, closing each choice under the triple
+rule and rejecting overfilled slots. A forced class already
+skipped is a contradiction. A class impossible on its own
+with the forced data can be discarded at the outset.
+These are precisely the operations in \texttt{add},
+\texttt{enumerate} and \texttt{run}. Any genuine graph
+extends along a branch, by taking the next least true
+class not already forced. No sufficiency assumption about
+the partial tests is needed.
+
+\section{Ending a branch}\label{s:stop}
+\subsection*{Spectral exclusion}
+Write $A_k$ for adjacency of a partial graph at stage $k$,
+and let $m=k$ for odd $k$, $m=k+1$ otherwise. For $0\le j<m$
+the moments of $(3I+A_k)^j$ at the root are exact for any
+continuation, since the first omitted edge cannot participate
+in a shorter closed walk. For $j=m$ they are lower bounds
+by positivity of the counts. At stage 6, the moment list
+for $A_6$ itself
+\[
+                     (1,0,3,0,15,0,93)
+\]
+gives precisely $g=6,r_6=2$. Indeed the first departure from
+the tree counts a shortest cycle, and the tree sixth moment
+is 87. In this case apply Lemma~\ref{l:hex} and stop.
+
+\begin{lemma}\label{l:cut}
+Take $r=(m-1)/2$ distinct rational numbers $u_i$ strictly
+between zero and two. Interpolate $\sqrt y$ simply at zero
+and four and doubly at the $u_i^2$, by a polynomial $P$
+of degree at most $m$. Then
+\[
+                   \cost(X)\ge \tau P(2I+2A_k/3)
+\]
+for every continuation.
+\end{lemma}
+\begin{proof}
+The derivative of order $m+1$ is negative and
+$y(y-4)\prod_i(y-u_i^2)^2\le0$, giving a minorant by
+the interpolation remainder. One can first apply this
+argument to $\sqrt{y+\eps}$ and let $\eps$ decrease to
+zero. The leading coefficient in degree $m$ is nonnegative
+by the positive derivative of that order, with the same
+limit argument. Thus the moment inequalities give the result.
+\end{proof}
+
+The program suggests the nodes by a short Lanczos iteration
+on $A_k$, completing the tridiagonal matrix with one row
+and column to include $-3,3$ as eigenvalues. It checks
+admissibility and the lower bound with exact rational
+arithmetic, using Newton divided differences. Only a proved
+strict lower bound above $\level$ excludes a branch. No
+floating point accuracy hypothesis is needed.
+
+\subsection*{Closed graphs}
+When every slot is filled, develop the same translations
+and check that the resulting maps are permutations respecting
+all labeled edges. Failure excludes the chosen frames in
+any genuine action. Check simplicity and adjacency preservation.
+The root rotation and the motion to a neighbor witness
+arc-transitivity by connectivity.
+Use the integer characteristic polynomial, its squarefree
+decomposition with multiplicities, and rational sign changes
+in disjoint intervals for each squarefree factor. Treat
+$-3$ separately. The number of intervals equals the
+remaining degree, so bisection after $x=3y^2/2-3$ gives
+certified bounds on the mean with $10^{-19}$ precision.
+This again uses numerical suggestions only for intervals
+checked exactly. See \texttt{eigen\_cost}.
+
+Here are the counts in one run. A state is a visit before
+testing, including the initial star. The last column counts
+completed graphs retained with markings, before removing
+repetitions.
+\[
+\begin{array}{c|r|r|r}
+\text{table}&\text{states}&\text{last stage reached}&\text{retained}\\\hline
+ 1a &7529&32&79\\
+ 2a &8465&32&66\\
+ 2b &483&24&12\\
+ 3a &606&24&14\\
+ 4a &133&18&6\\
+ 4b &40&16&2\\
+ 5a &45&16&2
+\end{array}
+\]
+The guards on search depth and number of unused slots
+are assertions. Exceeding them would fail verification.
+Every branch has terminated by a test just described,
+including branches that could otherwise have continued
+to infinite graphs.
+
+\subsection*{From marked graphs to numbers}
+All 181 retained characteristic polynomials are even,
+so the graphs are bipartite by vanishing of odd traces.
+The 56 distinct polynomials yield disjoint cost intervals.
+For each repeated polynomial, \texttt{canonical} checks
+isomorphism by producing the same labeled adjacency list.
+It starts with a distinguished arc, refines by multisets
+of neighbor colors and splits tied colors recursively.
+Only equality of the final adjacency lists is needed.
+
+For the overlap with the first family in Theorem~\ref{t:list},
+the graphs $X_I$ of indices $3,4,7,9$ have orders
+$6,8,14,18$. They are in this search outside
+Lemma~\ref{l:hex}. For the first two there must be a square,
+by counting distinct vertices reached in two steps. For
+indices seven and nine there is a further six-cycle or
+a square. Indeed a generator $2+\rho$ or $3$ is reached
+by three two-step translations using $1,\rho$, giving a
+reduced closed walk of length six in addition to the
+facial ones. At these orders the table has just the four
+entries stated.
+
+The strict ordering and distinctness for the entire ideal
+family follow from \cite[Theorem 1.1]{E}. By
+\cite[\S5]{E} and the rational checks in \texttt{compare},
+the numbers of finite ideal entries strictly preceding
+entries $4,6,7,8,9,10,11$ are respectively
+\[
+                   3,\ 4,\ 7,\ 9,\ 12,\ 17,\ 26 ,
+\]
+without ties. All further entries exceed $H$. This proves
+Theorem~\ref{t:list}.
+
+\newpage
+\section{The 56 graphs}\label{s:table}
+Read down each half, starting on the left.
+Here $n$ is the order, $g$ the girth,
+$r,s,t$ abbreviate $r_g,r_{g+2},r_{g+4}$. The five
+integers distinguish the graphs within this table.
+The decimal column truncates $\cost(X)$ after ten places.
+Exact values use the mean over the adjacency eigenvalues.
+The program prints the first sixteen places and one
+marking per row, given by the group table and successive
+zero-based child indices in the search.
+{\small
+\[
+\setlength{\arraycolsep}{3pt}
+\begin{array}{r|rrrrrr@{\qquad}r|rrrrrr}
+  &n&g&r&s&t&\cost & &n&g&r&s&t&\cost\\\hline
+1&6&4&4&8&48&1.2761423749&29&168&12&34&118&392&1.3370668004\\
+2&8&4&2&10&26&1.2953851375&30&208&10&10&24&76&1.3370978588\\
+3&14&6&8&16&64&1.3187112894&31&240&8&2&4&6&1.3371395313\\
+4&16&6&6&16&62&1.3215799074&32&182&12&28&120&340&1.3371458107\\
+5&18&6&4&20&44&1.3238972432&33&216&10&10&12&64&1.3371584165\\
+6&20&6&4&12&60&1.3253711129&34&256&8&2&2&12&1.3371844807\\
+7&30&8&16&32&128&1.3307427192&35&240&10&10&22&60&1.3371872719\\
+8&40&8&8&32&104&1.3328266035&36&192&12&26&96&390&1.3371967309\\
+9&48&8&8&18&88&1.3336808413&37&256&10&10&24&76&1.3372088468\\
+10&56&8&4&24&68&1.3344702035&38&204&12&24&80&392&1.3372492479\\
+11&64&8&2&22&68&1.3350303451&39&256&10&10&12&36&1.3372706599\\
+12&80&10&20&56&188&1.3357525688&40&220&10&4&8&96&1.3372718949\\
+13&96&8&4&4&44&1.3359323488&41&304&10&10&24&76&1.3372778960\\
+14&90&10&16&48&176&1.3360332625&42&220&10&2&18&76&1.3372845702\\
+15&112&8&4&4&32&1.3361751345&43&216&12&22&92&338&1.3372890288\\
+16&112&8&2&2&50&1.3363654075&44&224&12&28&70&292&1.3373060792\\
+17&120&8&2&8&34&1.3364055075&45&336&10&10&24&76&1.3373105711\\
+18&110&10&12&32&184&1.3364212073&46&224&12&24&80&300&1.3373122311\\
+19&112&10&10&36&186&1.3364650888&47&336&8&2&2&8&1.3373152372\\
+20&120&10&12&40&108&1.3365312066&48&360&8&2&4&6&1.3373235280\\
+21&128&10&10&28&136&1.3366556353&49&336&8&2&2&4&1.3373470933\\
+22&192&8&4&4&40&1.3366594398&50&400&10&10&24&76&1.3373570151\\
+23&144&8&2&2&18&1.3367228051&51&250&10&2&14&86&1.3373685540\\
+24&144&10&10&24&118&1.3367929483&52&432&10&10&24&76&1.3373739670\\
+25&162&12&36&120&444&1.3370291729&53&448&10&10&24&76&1.3373813122\\
+26&162&12&32&144&384&1.3370327446&54&496&10&10&24&76&1.3373998654\\
+27&192&10&10&24&76&1.3370450190&55&400&8&2&2&6&1.3374114121\\
+28&168&12&36&108&416&1.3370645519&56&256&12&14&70&294&1.3374178216\\
+\end{array}
+\]}
+For the recurrence used here $3r_j=\tau P_j(A)$,
+where $P_1=x$, $P_2=x^2-3$ and
+$P_j=xP_{j-1}-2P_{j-2}$ thereafter. This follows by
+extending one step and removing the walks doubling back.
+In particular entries 30 and 31 have respective costs
+$1.3370978588283354\ldots$ and $1.3371395313699209\ldots$.
+\begin{thebibliography}{T}
+\bibitem{H} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/honeycomb.pdf}{A sharp gap for finite metabelian groups and the incidence norm of a tree}.
+\bibitem{E} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/eisenstein.pdf}{An exact order on the incidence norms of all Eisenstein quotients of the honeycomb}.
+\bibitem{I} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/initial.pdf}{The first two accumulation points for metabelian indicator norms}.
+\bibitem{Tu} W.~T.~Tutte, On the symmetry of cubic graphs,
+\emph{Canad.\ J.\ Math.} \textbf{11} (1959), 621--624.
+\bibitem{DM} D.~{\v Z}.~Djokovi\'c and G.~L.~Miller,
+Regular groups of automorphisms of cubic graphs,
+\emph{J.\ Combin.\ Theory Ser.\ B} \textbf{29} (1980), 195--230.
+\end{thebibliography}
+\end{document}

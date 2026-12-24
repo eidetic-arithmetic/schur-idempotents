@@ -1,0 +1,6 @@
+# Verification record
+
+- The original PDF/TeX and included companion files are recorded in SOURCE-BLOBS.tsv and SHA256SUMS. The public Git blob IDs were checked against the source snapshot.
+- Independently evaluated the exact recurrence in fourth.py in arbitrary-precision integer/rational arithmetic through degree 1000, including the tail bound (8/9)^500. All three assertions passed: strictly positive lower bracket, lower square exceeds (133800991813542141722/10^20)^2, and upper square lies below ((133800991813542141722+1)/10^20)^2. This verifies the quoted 20 decimal places only.
+- The new main note is self-contained LaTeX apart from mathematical citations (no `input` or figure dependencies); the archived PDF is preserved, not rebuilt. The earlier computational companion scripts are copied but were not independently rerun. For the fourth.py numerical check, use `python3 fourth.py` with assertions enabled; foster/decagon use NumPy, python-flint, and g++ (see their respective notes).
+- No mathematical theorem of the new note has been independently formalized in Lean; the uniform interval, small-cancellation/overlap, and finite approximation arguments require independent checking. No claim of acceptance of the full proof is made.
