@@ -20,3 +20,9 @@ g++ -std=c++17 -O3 -fno-fast-math -ffp-contract=off sided-rays.cpp -o rays
 ```
 
 Use `sha256sum -c SHA256SUMS` in this package. These finite tests do not establish all analytic, arithmetic, or group-theoretic claims.
+
+## Dependency and portability update — December 26, 2026
+
+* `lambert.py` is restored exactly from the archival source snapshot, blob `6dc52726d16f1ce69c6dc81e139eef28e44c9630` (original checkpoint 2026-12-25 23:50:38 UTC). A fresh execution of the exact original helper passed: "Lambert crossing, price, Fourier coefficient and slope bounds passed."
+* The independent source-side audit (`85c64b2255`, follow-up `7d0d450888`) reports that adding this unchanged helper permits the original `fork-prices.py` to replay all **610 cylinders**, with rounded enclosing bounds 1.275074125585776425770873 and 1.275074125585776425995616. The stated exclusion interval [1.27507412558577642580, 1.27507412558577642586] remains unchanged and concerns the derived spectrum D′, not exclusion of all points of D. This replay is source-audit evidence, not a new full execution in this release environment (python-flint unavailable).
+* The same audit found a separate floating-proposal portability issue in `fork-finite.py`: on SkylakeX OpenBLAS 0.3.30, the fifth upper proposal overshoots by about 5.43e-27 and the exact checker rightly rejects it. With `OPENBLAS_CORETYPE=Haswell python3 fork-finite.py` (or Sandybridge), the unchanged source is reported to pass. Alternatively the proposal target alone can be reduced by 1e-26 on SkylakeX; the printed interval is unchanged. The independent 256-bit Arb checks report all ten strict endpoint inequalities passed. The certificate code, data, and bounds are preserved exactly. The audit used Python 3.12.14, NumPy 2.3.5, SciPy 1.17.0, python-flint 0.9.0, NetworkX 3.5. No fresh full analytic or Lean audit is claimed.

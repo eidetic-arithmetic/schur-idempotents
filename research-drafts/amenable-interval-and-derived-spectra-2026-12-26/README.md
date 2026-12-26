@@ -38,3 +38,7 @@
 | Virtual wreath quotients of honeycomb covers | [PDF](face-lines.pdf) · [TeX](face-lines.tex) | 2026-12-26 02:39:59 UTC | [0874f5bbb](https://github.com/Jason1649/Math/commit/0874f5bbbfc557f663376ca50d36a98f08651b82) |
 
 Five directly referenced earlier manuscripts not already archived at matching public blob identities are included as supplementary source dependencies: tracial, gates (including finite-check source and certificate data), ordinal, tilt (including its checker), and effective. See [direct citations](CITATIONS.md). The private corpus is not mirrored; not all transitive historical citations are duplicated. Original manuscript links are unchanged.
+
+## Reproducibility correction — December 26, 2026 UTC
+
+The original `lambert.py` dependency of `fork-prices.py` is now supplied byte-for-byte. No interval or mathematical claim is changed. See the [verification record](VERIFICATION.md#dependency-and-portability-update-december-26-2026) for the independent replay of all 610 cylinders and the fifth finite-witness BLAS portability information.

@@ -59,3 +59,4 @@ source_snapshot	original_path	original_git_blob	original_checkpoint_UTC	public_f
 14d4cf83792073c86fa94f1c0b28b3d5bb182447	research/schur-idempotent-norms/tilt.tex	ccf97d0ce07bf82fb05e3e93533080ec1ed9702e	historical direct proof dependency	tilt.tex
 14d4cf83792073c86fa94f1c0b28b3d5bb182447	research/schur-idempotent-norms/tracial.pdf	29ab52a7727cf63b5f9fca7c57bda486d32bfa65	historical direct proof dependency	tracial.pdf
 14d4cf83792073c86fa94f1c0b28b3d5bb182447	research/schur-idempotent-norms/tracial.tex	819bb88ae4c3f4e6234c52ffde86ed126236d94c	historical direct proof dependency	tracial.tex
+14d4cf83792073c86fa94f1c0b28b3d5bb182447	research/schur-idempotent-norms/lambert.py	6dc52726d16f1ce69c6dc81e139eef28e44c9630	2026-12-25T23:50:38Z	lambert.py
