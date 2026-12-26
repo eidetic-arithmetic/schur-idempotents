@@ -48,3 +48,21 @@ The source reports period two: 2,815 visited boxes, 2,570 networks, 3 local boxe
 | 3 | 7 | 25174 | 24427 | 1 | 70 |
 
 No period-four search or derivative replay was attempted in this synchronization; its local crossing checks are source-reported only. No other older expensive replay was rerun. The fresh replay covers the checker under its stated interval and truncation hypotheses; no full analytic proof audit or Lean audit is claimed.
+
+## Further December 26 continuation (19:09–20:36 UTC)
+
+The sixteen later original notes/checkers/data are reproduced byte-for-byte, using same-identity local copies of three earlier dependencies for relative links and data loading. The previous period-four local-only boundary refers to the earlier edition. The expanded period-four theorem now reports 15 masks, 4,526,480 visited boxes, 4,351,274 networks, 65 terminal crossing boxes, maximum depth 91; this expensive replay is source-reported, not a fresh independent execution. The checker is unchanged.
+
+The original `ray-cuts.py` was executed freshly: all nine exact integer trace/sturm trials passed. The compressed fork-cover manifest was also freshly decompressed and counted: 545 records, 286 consecutive indices 80–365. These are **only** a count and distinct-index check, not an independent verification of its partition against the lower-cylinder roots or of the real-variable assertions. The checker and data are supplied exactly for that purpose. The source reports completed coverage of 206+80 lower cylinders. The first 80 remain outside the supplied manifest. The numerical rigidity/admission scripts and full fork-cover real-variable tests were not rerun in this snapshot. No full independent analytic or Lean audit claimed.
+
+Replay using the requirements and arithmetic assumptions in each original note:
+
+```sh
+python3 -B ray-cuts.py
+python3 -B ray-tube.py
+python3 -B ray-admit.py
+python3 -B ray-small.py
+OPENBLAS_NUM_THREADS=1 python3 -B fork-cover.py --start 80 --coverage-only
+OPENBLAS_NUM_THREADS=1 python3 -B fork-cover.py --start 80
+/tmp/schur-periods 4
+```

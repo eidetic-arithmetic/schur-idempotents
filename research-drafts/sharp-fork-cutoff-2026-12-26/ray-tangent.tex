@@ -1,0 +1,481 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.81in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\s}{\mathsf s}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Del}{\Delta}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,ds}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title[A universal response at infinity]{The leading price of an arbitrary remote attachment\\
+on a grounded incidence ray}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+A single function of the attachment determines the first
+variation of the Schur norm at a distant column. It depends
+on the original graph only through its price. The finite
+core supplies two positive scale factors, one for each sign.
+The error tends to zero exponentially relative to the natural
+geometric scale, uniformly over arbitrary attachments separated
+from the price by a fixed exterior gap. For singleton sets the
+function scales exactly under translation. Its range is the
+limit of the rescaled cylinders of the norm spectrum.
+\end{abstract}
+\maketitle
+
+\section{A limit for all distant completions}\label{s:main}
+Use a grounded finite incidence core followed by one bare ray,
+as in \cite{H}. Let $t$ be its Schur multiplier norm. Suppose
+\begin{equation}\label{e:window}
+          T_2<t\le T(.876),\qquad t=T(\sqrt q)
+\end{equation}
+where $T_2=1.2749984877167\ldots$ is the fully marked path
+price and $T$ the decreasing function of \cite{L}. Write $G$
+for this mask. For a maximizing probability $x$ in its symmetric
+trace formula write $p_i,w_i$ for the masses of column $i$ and
+the row joining it to column $i+1$. Set
+\[
+        c(x)=\lim_{i\to\infty} q^{-i}p_i,\qquad
+           c_-=\min_x c(x),\quad c_+=\max_x c(x).
+\]
+We will see that $0<c_-\le c_+<\infty$.
+
+Cut just before column $n$, keeping the preceding row. Attach a
+new rooted zero--one matrix $B$ by one entry equal to one from that row
+to its root column. Denote the resulting mask by $G_n(B)$.
+Allow also the empty choice, leaving that last row a singleton.
+Set $s_n(B)=\s(G_n(B))$. Fix $T_2\le h<t$. Require that
+attaching $B$ in the same way to a bare left-infinite ray costs
+at most $h$. This is the only restriction on $B$. In particular
+one may take any finite or infinite incidence path with arbitrary
+singleton rows, using its first column as root. The notation
+$u_+=\max(u,0)$ and $u_-=\max(-u,0)$ is used throughout.
+
+\begin{theorem}\label{t:main}
+There is a bounded real function $\Phi_q(B)$ of the attachment
+with
+\begin{equation}\label{e:main}
+ s_n(B)=t+q^n
+      \big(c_+\Phi_q(B)_+-c_-\Phi_q(B)_-+O(\lambda^n)\big)
+\end{equation}
+for some $\lambda<1$. The error is uniform for the indicated
+class of $B$. The function is independent of the core and of
+the choice of the common upper bound $h$. Prefixing the attachment
+with $k$ bare columns and their forward rows multiplies $\Phi_q$
+by $q^k$. For the unchanged bare ray its value is zero and for
+the empty choice its value is strictly negative.
+
+The same conclusions hold for any $T_2<t<\sqrt2$ with an optimizer
+such that for $d=2q/(1+q)$ and some $c>0$, $0<\alpha<1$,
+\begin{equation}\label{e:hyp}
+ p_j=cq^j(1+O(\alpha^j)),\qquad
+ w_j=cdq^j(1+O(\alpha^j)).
+\end{equation}
+\end{theorem}
+
+The general hypothesis implies $t=T(\sqrt q)$ by \cite{L}. In
+\eqref{e:window} it holds by \cite[Theorem 1.1]{S}, since
+$T(.879)<T_2$. All constants may depend on $G,h$. The function
+itself will be defined by a pressure optimization with an
+explicit left boundary, without reference to $G$.
+
+\begin{cor}\label{c:digits}
+For $T_2<t<t_*=1.27507412558577\ldots$ as above and $S\subseteq
+\{0,1,\ldots\}$, let $\Phi_q(S)$ use the infinite continuation
+with singleton rows on $S$. It is continuous in the product
+topology and nondecreasing under inclusion. For nonempty $S$,
+\[
+        \Phi_q(S)\asymp q^{\min S},\qquad
+        \Phi_q(k+S)=q^k\Phi_q(S).
+\]
+In particular the compact set of possible prices after marking
+arbitrary columns from $n$ on, translated by $-t$ and divided
+by $c_+q^n$, converges in Hausdorff distance at an exponential
+rate to
+\[
+      \{0\}\ \cup\ \bigcup_{k\ge0}q^k
+                  \{\Phi_q(S):0\in S\}.
+\]
+The set in braces on the right is compact and separated from
+zero. For $t_*<t\le T(.876)$ the response on singleton sets
+is identically zero.
+\end{cor}
+\begin{proof}
+The empty marking still keeps the whole bare ray. For each
+fixed $n$ the price is continuous in the choices by the tail
+gap and the cutting estimate of \cite[Theorem 2.1]{D}. Indeed
+the subfamily with a fixed prefix shares the retained part,
+and the remaining tails have cost at most $T_2$ with a common
+gap below $t$. All these changes are nonnegative by restriction.
+Now use the uniform limit in \eqref{e:main}, the strict two-sided
+bounds of \cite[Theorem 1.1]{H} for the first mark, and the free
+insertion above $t_*$ of \cite[Corollary 1.2]{S}.
+\end{proof}
+
+\section{Two normalization constants}\label{s:normal}
+Use $E(y)=\Tr|D_y A D_y|$ for a nonnegative summable trial $y$,
+where $A$ is the Hermitian dilation and $D_y=\diag\sqrt y$.
+We allow unnormalized masses. Put $\Del(y)=t\sum y_i-E(y)$
+on $G$. Fix the index $I$ of the forward row in
+\cite[Theorem 1.2]{H}, increasing it if necessary.
+For a fixed optimizer $x$ and any trial $y$ on $G$, the
+sum of the squared differences of square roots between $y$
+and $a x$ on the ray after that row is at most $C\Del(y)$,
+where $a=y_{w_I}/w_I$. Here a subscript naming a mass also
+denotes its site. This bound is unchanged up to a fixed
+factor on increasing $I$, by testing at the new normalization
+site and using summability of $x$. In particular every
+optimizer has exactly the same tail up to a constant.
+The optimizing probabilities form a compact set in $\ell^1$
+by the tail gap, and each is positive on that row by
+\cite[Lemma 2.1]{A}. Thus $c(x)$ is a fixed positive multiple
+of $w_I$ and the asserted extrema exist.
+
+For now take $B$ finite. Let $y$ be an optimizing probability
+on $G_n(B)$, and let $\bar y$ be its restriction to the part
+strictly before column $n$, including row $n-1$, extended
+by zero on the old graph. There is a common gap above $h$
+for $s_n(B)$ for large $n$, by comparison with the stopped
+graph. We have uniformly
+\begin{equation}\label{e:size}
+ |s_n(B)-t|+\Del(\bar y)+\sum_{v\in B}y_v=O(q^n).
+\end{equation}
+Here is the argument from \cite[Section 4]{H} allowing both
+signs. The old trial loses at most $C q^n$ on stopping, giving
+the lower bound for $s_n(B)$. Write $W_i$ for the new row
+masses and $R_i$ for the total mass strictly past row $i$.
+Cutting the last bridge gives
+\[
+ \Del(\bar y)+(t-h)R_{n-1}
+      \le 2\sqrt{W_{n-1}R_{n-1}}+C q^n .
+\]
+Cutting earlier and using $s_n(B)$ on the retained part gives
+$(s_n(B)-h)R_i\le2\sqrt{W_iR_i}$. Thus
+$R_i\le C W_i\le C(R_{i-1}-R_i)$ for $I<i<n$.
+Consequently for each fixed $l\ge1$ and $n$ sufficiently large,
+\[
+ W_{n-1}\le C\beta^l W_{n-1-l}
+           \le C'\beta^l\left(q^{n-l}+\Del(\bar y)\right)
+\]
+with $\beta<1$, using the stability bound. Taking $l$ large
+and absorbing gives \eqref{e:size}, including the upper price
+bound by the same last cut.
+
+Choose $x$ attaining $c_+$ if $s_n(B)\ge t$, and attaining
+$c_-$ otherwise. Put $a=W_I/w_I$. We will need
+\begin{equation}\label{e:amp}
+ a\asymp1,\qquad
+ (a-1)(s_n(B)-t)\le C q^{3n/2}.
+\end{equation}
+To see this, replace the tail of $\bar y$ strictly after $I$
+by $a x$. By stability and Cauchy--Schwarz the change in
+$\ell^1$ is $O(q^{n/2})$. We show that the resulting list
+is within $O(q^{n/2})$ in $\ell^1$ of an optimizer.
+
+Fix an optimal factorization of $G$ with real vectors $f_v$
+on both sides. For any trial $u$ put
+\[
+  M(u)=\sum_v \epsilon_v u_v f_v f_v^*,\qquad
+        L(u)=\sum_v u_v(t-\|f_v\|^2),
+\]
+with opposite signs $\epsilon_v$ on the two sides.
+Both maps are bounded from $\ell^1$, taking trace norm
+for $M$. At $\bar y$ we have $L\le\Del(\bar y)$ and
+$\|M\|_1=O(\sqrt{\Del(\bar y)})$ by the polar comparison
+in \cite[Lemma 2.1]{H}, factoring the covariance difference
+as the sum of two products of Hilbert--Schmidt operators.
+The replacement thus has $L$, $M$ and its total mass error
+all of size $O(q^{n/2})$.
+
+In the finite-dimensional space of lists with this prescribed
+tail shape the optimizer conditions are linear. They are
+nonnegativity, mass one and $L=M=0$. Indeed equality of the
+two covariances makes the polar trace bound exact, since the
+two synthesis operators with this common left absolute value
+differ by a right unitary after padding with zeros. The range
+of $M$ here is finite dimensional. Hoffman's error bound \cite{Ho}
+for a consistent finite system of linear inequalities therefore
+gives the claimed distance, imposing equalities in both directions.
+The bounds \eqref{e:amp} follow from the extrema of $w_I$.
+We will use equally the consequence
+\[
+           (1-1/a)(s_n(B)-t)\le C q^{3n/2}.
+\]
+
+\section{The conditional pressure}\label{s:pressure}
+For an integer $K\ge1$ cut immediately before column $j=n-K$.
+Hold the masses strictly to the left fixed. In the frequency
+variable $s>0$ the scalar input from the left is
+\[
+ L(s)=\frac{w_{j-1}}s
+   \left[(1+\mathrm i D A_-D/s)^{-1}\right]_{j-1,j-1},
+\]
+where $A_-$ is the dilation of the detached left graph and $D$
+uses its masses. The diagonal is at the terminal row. Define
+$R_z(s)$ in the same way on a right trial $z$, using the first
+column and its mass. Both are real and nonnegative by
+bipartiteness. The part of $E-t\sum y_i$ depending on the
+right trial is
+\begin{equation}\label{e:pressure}
+ \mathcal P_L(z)=E_+(z)-t\sum z_i
+              +\frac2\pi\int_0^\infty\log(1+L(s)R_z(s))\dd .
+\end{equation}
+Indeed a one-entry Schur complement gives the last factor in
+the determinant of $1+\mathrm i D_y A D_y/s$, and integration
+of its logarithm gives the energy by pairing opposite eigenvalues.
+This holds also for summable trials by finite restriction
+and domination using the endpoint masses divided by $s$.
+If $L\le b/s$ the last term is at most $2\sqrt{b\sum z_i}$.
+Since each detached right graph has cost at most $h<t$, the
+supremum of \eqref{e:pressure} uses only total masses
+$\le4b/(t-h)^2$, by comparison with zero.
+
+Let $A_{n,K}(B)$ be the supremum of \eqref{e:pressure}
+on the new right part minus that on the old right part,
+using $x$ on the left. The old supremum is attained by $x$
+on the right. Equivalently $A_{n,K}$ is the supremum of the
+full new energy minus $t$ times mass with the prescribed
+left part. For $j>I$ sufficiently large we have
+\begin{equation}\label{e:easy}
+         A_{n,K}(B)\le s_n(B)-t+O(q^n q^j).
+\end{equation}
+Indeed every relevant total mass including the left part
+is $1+O(q^j)$ by the preceding bound, and \eqref{e:size}
+applies.
+
+Here is the universal choice of input. Put column and forward
+row masses $q^i,dq^i$ on the doubly infinite bare path indexed
+by $i\in\mathbb Z$. Use the limiting message at the row
+immediately before $-K$, coming from the left. We recall
+the recursion. Passing one vertex with mass $m$ replaces a
+message $M$ by
+\[
+                    (s/m+M)^{-1}.
+\]
+For $J=sL$ at a terminal row, adding a column of mass $p$
+and a row of mass $w$ gives
+\begin{equation}\label{e:two}
+          J_{\rm new}^{-1}=w^{-1}+(J+s^2/p)^{-1}.
+\end{equation}
+This update is $1$-Lipschitz in $J^{-1}$.
+Starting with a single row arbitrarily far to the left yields
+a limit by monotonicity and summability of the reciprocal
+row masses in that direction. Its $J$ is between $1-q$
+and one times the current row mass. Call the input $L_K^\circ$.
+Define
+\[
+ \Phi_K(B)=\sup_{\text{new}}\mathcal P_{L_K^\circ}
+                 -\sup_{\text{bare}}\mathcal P_{L_K^\circ},
+\]
+where both right parts start at column $-K$ and the attachment
+replaces column zero and all later sites in the new part.
+
+Uniformly in $K,B$ as $j=n-K$ grows,
+\begin{equation}\label{e:input}
+ \frac{A_{n,K}(B)}{c(x)q^n}=\Phi_K(B)+O(q^{-K}\gamma^j)
+                            \qquad(\gamma<1).
+\end{equation}
+To prove this, first work in the original units, comparing $x$
+to the masses $c(x)q^i,c(x)d q^i$. At the fixed row $I$,
+$sL$ is bounded above and below by positive constants for $x$.
+Indeed at zero the diagonal resolvent limit is the kernel
+projection and the incoming row participates in a linear
+relation on the preceding active columns by the active ground,
+as in \cite[Section 2]{S} and \cite[Lemma 2.1]{L}. Take $I$ beyond the finite core.
+The bound follows at all frequencies by the spectral theorem.
+Thus by \eqref{e:two} the value of $J$ at row $\lfloor j/2\rfloor$
+is comparable to $q^{\lfloor j/2\rfloor}$ for both inputs.
+The effect of switching just this initial value on $\log L$
+at the final cut is $O(q^{j/2})$, since the final reciprocal
+is at least the reciprocal of the last row mass.
+Changing the masses from there on costs at most the sum of
+the absolute logarithmic mass changes, by the one-step recursion.
+This is $O(\alpha^{j/2})$ by \eqref{e:hyp}. In units of $c(x)q^n$
+for all masses and for frequency, the limiting input is exactly
+$L_K^\circ$. The comparison gives a uniform $O(\gamma^j)$
+logarithmic error. With right mass $O(q^{-K})$ the derivative
+of the logarithm in \eqref{e:pressure} with respect to $\log L$
+is bounded by $\min(1,Cq^{-2K}/s^2)$ in these units.
+Integrating proves \eqref{e:input}.
+
+\section{Exchanging the two prefixes}\label{s:splice}
+We prove the opposite inequality to \eqref{e:easy} with a
+controlled loss in $K$. Put $u=y/a$ for the rescaled optimizer
+from Section~\ref{s:normal}. On sites strictly past row $I$
+and strictly before the attachment let
+\[
+  d_i^2=(\sqrt{u_{p_i}}-\sqrt{p_i})^2+
+              (\sqrt{u_{w_i}}-\sqrt{w_i})^2,\qquad I<i<n .
+\]
+By stability, \eqref{e:size} and \eqref{e:amp},
+$\sum d_i^2=O(q^n)$. Fix $K_0$ large. For $I<i\le n-K_0$
+the two lists are comparable and both logarithmic mass changes
+at $i$ are bounded by $C d_i q^{-i/2}$. This follows by taking
+$K_0$ so large that the square root errors are less than half
+of either original amplitude.
+
+At $j=n-K$ with $K_0\le K\le n/3$, exchange the portions
+strictly before column $j$ between the two lists $x,u$, keeping
+each right portion on its own graph. Write $v$ for the resulting
+trial on $G$ and $w$ for that on $G_n(B)$. Denote by $J_j$
+the absolute change in the sum of the two energies. The
+following bound uses the common bare segment only.
+\begin{lemma}\label{l:exchange}
+For fixed $\eta<1$ sufficiently close to one,
+\begin{equation}\label{e:cross}
+     J_j\le C\left(q^{3j}+q^n\eta^{n-j}
+                   +\sum_{I<i<n}\eta^{|i-j|}d_i^2\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The detached terms cancel. Write $L,L'$ and $R,R'$ for the
+respective messages of $x,u$ at this cut. The left ones obey
+\[
+       \|\log L'-\log L\|_\infty
+         \le C\left(q^j+\sum_{I<i<j}d_i q^{-i/2}\right)
+                        =:D_L .
+\]
+Indeed both initial values $sL$ at row $I$ are bounded away
+from zero. For $u$ this is uniform for large $n$ by compactness.
+By \eqref{e:size}, every limit of the restricted probabilities
+$\bar y$ optimizes on $G$, passing to subsequences using the
+tail bound in Section~\ref{s:normal}. Each limit has an
+active relation involving row $I$ on the fixed left piece.
+The same relation with coefficients divided by the square
+roots of the corresponding positive row masses continues to
+give a kernel vector with normalized coordinate at $I$
+bounded below for the approaching trials. It is a relation
+on all the columns of that piece, since every column is
+active in the limit. Now use \eqref{e:two} and the one-step
+logarithmic bound as for \eqref{e:input}.
+
+For the right messages the corresponding weighted estimate is
+\begin{equation}\label{e:right}
+ \int_0^\infty\min(1,C q^{2j}/s^2)
+                 |\log R'-\log R|\dd
+       \le C'\left(q^n+\sum_{i=j}^{n-K_0} q^{i/2}d_i\right).
+\end{equation}
+To see this, first cut both right graphs just past row $n-K_0$.
+Each following part has total mass $O_{K_0}(q^n)$ by
+\eqref{e:size}, stability and the original geometric estimates.
+At that row deleting the corresponding message changes the
+logarithm by at most $\log(1+C_{K_0}q^{2n}/s^2)$, with integral
+$O_{K_0}(q^n)$. Transmission of a logarithmic change through
+each earlier site has modulus at most one. Now vary each mass
+on the common remaining segment separately. At its own site
+the derivative in logarithmic coordinates has modulus at most
+one. At the very next step towards the cut, transmission is at
+most $\min(1,Cq^{2i}/s^2)$ for a change at index $i$, since
+the two participating masses are $O(q^i)$. For the very
+first column use the weight on the left of \eqref{e:right}
+instead. Integration costs $O(q^i)$ times the logarithmic
+mass change, proving \eqref{e:right}.
+
+The mixed derivative of $\log(1+LR)$ in the two logarithms
+is $LR/(1+LR)^2$. It is bounded by the weight of
+\eqref{e:right} throughout the intervening rectangle, using
+the endpoint mass bounds at $j$. The double difference in
+\eqref{e:pressure} is therefore bounded in absolute value
+after integration by a constant times $D_L$ times the right
+side of \eqref{e:right}. Multiply the first factor by $q^{j/2}$
+and the second by $q^{-j/2}$. Their product is at most half
+the sum of their squares. Apply Cauchy--Schwarz to the two
+geometrically weighted sums to obtain \eqref{e:cross}.
+\end{proof}
+
+\section{Decay of the exchange error}\label{s:decay}
+Write $m(z)$ for total mass. Since $v$ uses the rescaled
+prefix, its row $I$ has exactly the original mass. Put
+\[
+             F(k)=\sum_{I<i<n-k}d_i^2 .
+\]
+The stability estimate applied to $v$ gives $F(K)\le C\Del(v)$.
+By definition of $J_j$ and preservation of the sum of masses,
+\begin{equation}\label{e:loss}
+ \Del(v)+s_n(B)m(w)-E(w)
+      \le J_j+(s_n(B)-t)(m(w)-1/a) .
+\end{equation}
+Here $m(w)=1+O(q^j)$ since the entire new right part has
+mass $O(q^j)$ by stability and \eqref{e:size}. By
+\eqref{e:amp} the last term in \eqref{e:loss} is bounded above
+by $C q^{3n/2}$ in this range. The two terms on the left
+are nonnegative. Since $q^{3j}\le q^{2n}$, we obtain
+\[
+ F(k)\le C\left(q^n\eta^k+
+      \sum_{l\ge1}\eta^{|k-l|}\big(F(l-1)-F(l)\big)\right)
+                       \quad (K_0\le k\le n/3),
+\]
+after increasing $\eta<1$ if necessary.
+
+Let $N=\lfloor n/3\rfloor$, and take $r>1$ close to one with
+$r\eta\le(1+\eta)/2$. Sum with weights $r^k$ for $0\le k\le N$,
+using $F(k)=O(q^n)$ at the first $K_0$ sites. The total weight
+on the $l$th difference is at most $C' r^{\min(l,N)}$, with
+$C'$ independent of $r$. But
+\[
+ \sum_{l\ge1}r^{\min(l,N)}\big(F(l-1)-F(l)\big)
+     = F(0)+(r-1)\sum_{k=0}^{N-1}r^k F(k).
+\]
+Taking $r-1$ sufficiently small permits absorption. This proves
+$\sum_{k=0}^N r^k F(k)=O(q^n)$.
+Using the same weighted sum on \eqref{e:cross} gives
+\[
+                  J_{n-K}=O(q^n r^{-K})
+                              \qquad(K_0\le K\le N).
+\]
+Finally $E(w)-tm(w)\le A_{n,K}(B)$. Using the exchange
+directly with price $t$ on both graphs gives
+\[
+    \frac{s_n(B)-t}{a}
+       \le -\Del(v)+A_{n,K}(B)+J_j .
+\]
+Together with \eqref{e:easy} and \eqref{e:amp} we have proved
+\begin{equation}\label{e:asymp}
+   \frac{s_n(B)-t}{c(x)q^n}
+          =\Phi_K(B)+O\left(r^{-K}+q^{-K}\gamma^{n-K}\right),
+               \qquad K_0\le K\le n/3 ,
+\end{equation}
+by \eqref{e:input}, taking $r$ closer to one as needed.
+
+\begin{proof}[Conclusion of Theorem~\ref{t:main}]
+For two fixed sufficiently large values of $K$, compare
+\eqref{e:asymp} as $n\to\infty$. Its left side uses the same
+choice of $x$ for both. Thus the functions $\Phi_K$ are uniformly
+Cauchy, with uniform error to the limit $O(r^{-K})$. They are
+bounded for each fixed $K$ by \eqref{e:pressure}. Let
+$\Phi_q=\lim_K\Phi_K$. This definition uses only $q$ and $B$.
+Now take $K=\lfloor\varepsilon n\rfloor$ with a fixed positive
+$\varepsilon<1/3$ small enough that
+$q^{-\varepsilon}\gamma^{1-\varepsilon}<1$. This gives an
+exponential error on the left of \eqref{e:asymp}.
+The inverse to division by the indicated normalization constant
+is the Lipschitz function $u\mapsto c_+u_+-c_-u_-$, which
+proves \eqref{e:main}.
+
+Infinite attachments follow by taking finite restrictions
+containing the root. Both the actual norms and the new
+conditional suprema increase to the full values, using finite
+witnesses and finitely supported trials respectively.
+All bounds are uniform, so the two limits commute.
+Prefixing $k$ bare sites replaces $s_n(B)$ by $s_{n+k}(B)$,
+giving the scaling rule by uniqueness of the limit.
+The unchanged ray gives zero by definition. For the empty
+attachment use the two-sided cutting estimate of
+\cite[Section 4]{H}. Its proof uses just the hypotheses
+\eqref{e:hyp} in the general range, giving strict negativity.
+\end{proof}
+
+\begin{thebibliography}{R}
+\bibitem{A}\href{balance.tex}{Balance on an infinite incidence graph and second accumulation of Schur norms}.
+\bibitem{D}\href{rank.tex}{Finite ends, the second derivative and the remaining row-two window for Schur idempotent norms}.
+\bibitem{H}\href{ray-stability.tex}{A backward equation for Schur optimizers and the scale of a remote change}.
+\bibitem{Ho}A. J. Hoffman, \emph{On approximate solutions of systems of linear inequalities}, J. Res. Nat. Bur. Standards \textbf{49} (1952), 263--265.
+\bibitem{L}\href{lambert.tex}{When is a distant singleton free? Two geometric profiles and an odd divisor sum}.
+\bibitem{S}\href{sided-rays.tex}{Exponential convergence of the optimal mass ratios on a grounded incidence ray}.
+\end{thebibliography}
+\end{document}

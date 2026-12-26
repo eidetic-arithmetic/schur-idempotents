@@ -12,7 +12,7 @@ $$
 $$
 where $(P_i,W_i,Z_i)$ has period $k$. Equivalently the column ratios $p_{i+1}/p_i$, edge ratios $w_i/p_i$ and singleton ratios $z_i/p_i$ have common period $k$ and the geometric mean of the column ratios is $q$. No bound on their oscillations is required.
 
-**Theorem.** For $k\le3$ and
+**Theorem.** For $k\le4$ and
 $$
  t_*\le t\le 1.2751590669
 $$
@@ -32,7 +32,7 @@ The theorem concerns the local equations, without assuming the profile has an un
 
 ## A trace test using the same active classes
 
-For the periodic profiles above the two forms $L$ and $P$ are comparable by the reverse triangle inequality with the geometric weight $q^i$. The [hardy and resolvent argument](lambert.tex#L133-L225) gives bounded mutually inverse positive $X,Y$ with
+For the periodic profiles above the two forms $L$ and $P$ are comparable by the reverse triangle inequality with the geometric weight $q^i$. The [Hardy and resolvent argument](lambert.tex#L133-L225) gives bounded mutually inverse positive $X,Y$ with
 $$
  XPX=L,\qquad YLY=P,\qquad LY=XP
 $$
@@ -150,7 +150,7 @@ $$
 $$
 Use the left path resistance and the single incoming edge. At $k+d-1$ the right incoming conductance lies between zero and $q^{k+d-1-\lfloor k/2\rfloor}$. No error estimate on truncating the responses is needed beyond these input intervals.
 
-For the reference check in (2), take $q=1$ and start both incoming intervals at $[0,1]$ at distance 216. At the center put $u,v$ for the neighboring conductances to ground excluding the incident edges. Both include the full site shunt $z_j+s^2/p_j$ at the corresponding neighbor $j$. Then for
+For the reference check in (2), take $q=1$ and start both incoming intervals at $[0,1]$ at distance 216. Each exterior response lies in this interval since the incoming edge has conductance below one. The full intervals propagate through the recursion for each frequency, enclosing all exterior choices. The allowance below only pays for quadrature. At the center put $u,v$ for the neighboring conductances to ground excluding the incident edges. Both include the full site shunt $z_j+s^2/p_j$ at the corresponding neighbor $j$. Then for
 $$
  T=S(w_{i-1},u)+S(w_i,v)+z_i,\qquad g=(T+s^2/p_i)^{-1}
 $$
@@ -273,11 +273,13 @@ Compile [ray-periods.cpp](ray-periods.cpp) with the command in its header. The f
 g++ -O3 -std=c++17 -fno-fast-math -ffp-contract=off ray-periods.cpp -o /tmp/periods
 leancap-run /tmp/periods 2
 leancap-run /tmp/periods 3
+leancap-run /tmp/periods 4
 ```
 
 | period | masks | visited boxes | network tests | terminal crossing boxes | maximum depth |
 | --- | --- | --- | --- | --- | --- |
 | 2 | 3 | 2,815 | 2,570 | 3 | 36 |
 | 3 | 7 | 86,913 | 80,995 | 19 | 70 |
+| 4 | 15 | 4,526,480 | 4,351,274 | 65 | 91 |
 
-The first two rows pass. Period four has passed the crossing test for all 15 masks. Full outer coverage for period four is still in progress. With no arguments the checker requests all three periods.
+All three rows pass. The period-four totals combine separate runs of the 15 masks. With no arguments the checker requests all three periods.
