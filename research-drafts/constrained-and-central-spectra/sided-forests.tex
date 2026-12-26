@@ -1,0 +1,357 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.96in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\eps}{\varepsilon}
+\title[Interpolation with unequal tree degrees]{Interpolation at the largest Schur norm of a forest\\
+with unequal degree bounds}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+Fix any row bound at least three. Each sufficiently large
+increase of the column bound by one adds an entire interval
+of forest norms, from the previous maximum to the new maximum.
+The threshold for the column bound is absolute. Only the column
+levels need to change. After a finite prefix one may prescribe
+the child counts modulo an integer proportional to the column
+bound. We compare two continuations by looking for a maximum of
+the remaining level amplitudes. After normalization at this
+maximum the following amplitudes converge to one, uniformly
+over the earlier levels.
+\end{abstract}
+\maketitle
+
+\section{The interval}
+
+For a bipartite graph write $s$ for the norm of Schur
+multiplication by its biadjacency mask. Write $S(a,b)$ for
+the norm of the infinite $(a,b)$-biregular tree. This is the
+maximum over all forests with row bound $a$ and column bound
+$b$, since every finite tree with those bounds embeds and
+norms are recovered on finite restrictions. We use trees
+rooted at a row with $a-1$ children at every even level
+and $d_j$ children at level $2j+1$, $j\ge0$.
+
+\begin{theorem}\label{t:main}
+There is an absolute $b_0$ such that for $a\ge3$, $b\ge b_0$,
+\[
+                      S(a,b-1)<S(a,b).
+\]
+Every number in this closed interval is realized on a tree
+as above with $2\le d_j\le b-1$. Every finite restriction has
+strictly smaller norm. At every interior value $t$ there is
+a fixed finite prefix after which one may prescribe
+$d_j\bmod k$ independently at every column level, where
+$k=\lfloor(b-1)/8\rfloor$. The realizations have a tail
+of norm at most $S(a,b-1)<t$.
+\end{theorem}
+
+The same tree rules work if $a>b$. In particular only
+finitely many pairs $3\le a<b$ remain to be considered to
+interpolate from $S(a,a)$ all the way to $S(a,b)$ for every
+pair. For $a\ge b_0$ each forest spectrum with bounds
+$a\le b$ contains $[1.40175,S(a,b)]$, by the equal-degree
+theorem \cite[Theorem 1.1]{O}. In these classes every accumulation
+point is approached from below, using \cite[Theorem 1.2 and proof]{R}
+below $\sqrt2$. The second derivative is precisely the perfect
+kernel and equals the part of the first derivative at or above
+the norm of the double ray with one extra leaf,
+by \cite[Theorem 1.2]{K} below $\sqrt2$ and the same interval
+above. The argument here gives no numerical value for $b_0$.
+
+The proof follows the interpolation scheme of \cite{F}.
+The new issue is that arbitrarily small child counts on one
+color, down to two, occur in alternation with the large
+variable counts. The comparison in \cite[Theorem 4.1]{L}
+requires changes on consecutive levels and lower bounds on
+both child counts.
+
+\section{The level calculation}
+
+Truncate at level $2n$ and let $z_i$ be the square root of the
+total mass at level $i$. Use
+\[
+ x_j=z_{2j},\quad y_j=z_{2j+1},\quad
+ q_{2j}=\alpha=1/(a-1),\quad q_{2j+1}=\beta_j=1/d_j,
+ \quad q_{-1}=0,\quad e_i=z_i z_{i+1}.
+\]
+In particular $0<\alpha\le1/2$. Throughout $z_i\ge0$.
+By \cite[Theorem 1.1]{L} the norm is the maximum of
+$\EE_q(z)/\sum z_i^2$ over nonzero trials, with
+\[
+ \EE_q(z)=\sum_{h=0}^{2n-1}(1-q_{h-1})\Tr|C_h|,\qquad
+ C_h=\operatorname{path}
+      ( e_h,\ q_h e_{h+1},\ q_h q_{h+1}e_{h+2},\ldots).
+\]
+Here the path matrix is symmetric adjacency with the listed
+weights through the last edge. The formula results from
+averaging vertex probabilities equally within each level,
+then decomposing the weighted adjacency into paths starting
+with vectors orthogonal to the sibling averages.
+
+In the sum of trace norms the combined coefficient of edge $i$
+equals
+\[
+ \sum_{h\le i}(1-q_{h-1})\prod_{j=h}^{i-1}q_j=1 .
+\]
+Thus a change of one edge weight $e_i$ changes the energy by
+at most twice its absolute change. At any maximizer of value
+$t$, decreasing $y_j$ infinitesimally gives
+\begin{equation}\label{e:y}
+                        t y_j\le x_j+x_{j+1}.
+\end{equation}
+Indeed the trial maximizes $\EE_q-t\sum z_i^2$ with value zero.
+
+Write $\beta=\max_j\beta_j$. In the limit $\beta_j=0$
+the energy becomes
+\begin{equation}\label{e:limit}
+  2\sum_{j<n} y_j F_\alpha(x_j,x_{j+1}),\qquad
+ F_\alpha(u,v)=\sqrt{u^2+\alpha^2v^2}+(1-\alpha)v .
+\end{equation}
+For later use we record two precise forms of this convergence.
+
+\begin{lemma}\label{l:limit}
+As $n\to\infty$, $\beta\to0$ and $\alpha\to p\in[0,1/2]$,
+the optimal values tend to
+$T=\sqrt{1+p^2}+1-p$.
+For changes of any one $y_j$ or $x_j$ among bounded neighboring
+amplitudes, the change in energy differs from that in
+\eqref{e:limit} by $O(\beta)$. The bound only needs the amplitudes
+in the affected cells $j$ for $y_j$, or $j-1,j$ for $x_j$,
+and the next cell, omitting indices outside the tree.
+\end{lemma}
+\begin{proof}
+In a path starting at $2j$ or $2j+1$, cut edge $2j+2$ if
+present. Its coefficient in either path is at most $\beta$.
+For changes confined to that cell, everything after the cut
+is unchanged. The starting coefficient at $2j$ differs from
+one by at most $\beta$, while at $2j+1$ it is exactly
+$1-\alpha$. This gives the cell contribution in
+\eqref{e:limit} up to $O(\beta)$. If two cells change,
+apply this argument to each of their two starting indices,
+bounding the effect on the earlier cut path of changing
+the first edge of the second cell by the same cut estimate.
+Paths starting before the affected cells have combined
+coefficient at most $\beta$ on the changed edges, since
+each coefficient contains the immediately preceding odd
+reciprocal. Use the edge change bound. This argument is
+independent of the amplitudes in the earlier cells.
+
+For a global bound, discard the tail of every path from the
+same cut onward. On each edge all discarded coefficients
+sum to at most $\beta$. Hence the global error from
+\eqref{e:limit} is $O(\beta\sum z_i^2)$, also accounting for
+the changed initial coefficients. By the triangle inequality
+in $\ell^2$,
+\[
+ \|(F_\alpha(x_j,x_{j+1}))_{j<n}\|_2
+    \le (\sqrt{1+\alpha^2}+1-\alpha)\|x\|_2 .
+\]
+Use Cauchy--Schwarz in \eqref{e:limit} and test with all
+amplitudes equal to one for the matching limit.
+\end{proof}
+
+\section{The maximum on the remaining levels}\label{s:peak}
+
+\begin{lemma}\label{l:peak}
+Suppose $\beta\to0$ and $n-i\to\infty$, where $0\le i<n$.
+For a maximizing trial suppose that some $x_j$, $i+1\le j\le n$,
+is positive. Choose any $k\ge i+1$ maximizing $x_j$ on these
+levels, and scale to $x_k=1$. Then
+\[
+ n-k\longrightarrow\infty,\qquad
+ x_{k+h},\ y_{k+h}\longrightarrow1
+                   \quad\text{for every fixed }h\ge0 .
+\]
+This is uniform in the smaller child count $a-1\ge2$, the
+earlier choices and the maximizer.
+\end{lemma}
+\begin{proof}
+Pass to a subsequence with $\alpha\to p$,
+$n-k\to l\in\{0,1,\ldots,\infty\}$, taking a constant
+subsequence if $l$ is finite. The $x$'s at and after the peak
+are bounded by one and the $y$'s are bounded by \eqref{e:y}.
+Take limits on these sites, renumbering the peak as zero.
+If $l$ is finite then $k>i+1$ eventually, so we may also
+take limits for $x_{-1},y_{-1}$ with $x_{-1}\le1$.
+
+By Lemma~\ref{l:limit}, the limiting amplitudes individually
+maximize the limiting energy minus $T$ times the squared
+amplitudes under each permitted single-site change. This only
+uses differences of energies on the infinite sequence.
+In particular $Ty_j=F_p(x_j,x_{j+1})$. Here $j\ge0$ with
+$j<l$, also $j=-1$ in the finite case. Since $x_0=1$,
+all subsequent $x_j$ are positive. Otherwise the first zero
+would have a positive incoming linear gain from the term
+$2(1-p)y_{j-1}x_j$, while all other terms are nondecreasing.
+
+At a positive site $x_j$ with the preceding cell available,
+stationarity and substitution of the two neighboring $y$'s
+give
+\begin{equation}\label{e:stationary}
+ T^2=L(x_{j-1}/x_j)+R(x_{j+1}/x_j),
+\end{equation}
+with the $R$ term omitted at a final site. Here $c=1-p$ and
+\[
+ L(u)=p^2+c^2+c\left(\sqrt{u^2+p^2}
+                   +\frac{p^2}{\sqrt{u^2+p^2}}\right),
+ \qquad R(v)=1+\frac{cv}{\sqrt{1+p^2v^2}},
+\]
+using continuity at $p=u=0$. These are the contributions
+of $F_p\partial_2 F_p$ and $F_p\partial_1 F_p$ divided by
+$x_j$. Both increase strictly and $L(1)+R(1)=T^2$.
+If $l$ is finite, apply \eqref{e:stationary} at the maximum
+$x_0=1$. Both neighbors must also equal one and the right
+one must exist. Propagating right gives a contradiction
+at the final site.
+
+It remains to treat $l=\infty$. For $r>0$,
+\[
+           L(1/r)+R(r)\ge T^2
+                   \quad\text{with equality exactly at }r=1.
+\]
+After cancellation, squaring the positive sides reduces the
+difference to $(r-r^{-1})^2\ge0$. If $r_j=x_{j+1}/x_j<1$,
+then \eqref{e:stationary} one step later forces
+$r_{j+1}<r_j$. Such a decreasing sequence stays bounded
+away from zero because $L(1/r)\to\infty$ at zero.
+Its limit would give equality at a ratio smaller than one.
+Thus every ratio is at least one, so all $x_j=1$ by choice
+of the peak. The equations give $y_j=1$ too. Every subsequential
+limit has these properties, as desired.
+\end{proof}
+
+\section{Compensation on a single color}
+
+We continue to use $q$ as real variables between reciprocals
+of integer child counts. By \cite[Lemma 2.1]{L} the sensitivity
+$P_h=-\partial_{q_h}\EE_q(z)$ at fixed trial is nonnegative
+and, for $h\le2n-2$,
+\begin{equation}\label{e:sens}
+  2(1-q_{h-1})\left(e_{h+1}-q_h e_{h+1}^2/e_h
+                         -q_{h+1}e_{h+2}\right)
+      \le P_h\le 2e_{h+1}.
+\end{equation}
+The lower bound is used only for $e_h>0$, and missing edges
+are set to zero. We also allow zero trial entries. The
+integrated inequalities needed below follow by positive
+approximation of the trial and continuity of the energy
+on each finite tree.
+
+\begin{lemma}\label{l:change}
+There is an absolute $\eps>0$ with the following property.
+Take two infinite words with the same $a\ge3$ and odd
+reciprocals $0<\beta_j,\beta'_j\le\eps$.
+If for one $i$ and some $\delta>0$
+\[
+ \beta'_j=\beta_j\quad (j<i),\qquad
+ \beta'_i-\beta_i\le2\delta,\qquad
+ \beta_j-\beta'_j\ge\delta\quad (j>i),
+\]
+then the second tree has norm at least that of the first.
+\end{lemma}
+\begin{proof}
+We show the comparison on truncations whenever
+$\max_j(\beta_j,\beta'_j)$ is small enough and $n-i$ large
+enough, with absolute thresholds. Otherwise take violations
+with these quantities tending to zero and infinity respectively.
+Optimize the old word and use its trial for both words.
+If all $x_j$ after $i$ vanish, the upper sensitivity
+bound gives zero loss at $2i+1$ and there can be no violation.
+
+Normalize at $k$ from Lemma~\ref{l:peak}. At $h=2i+1$,
+$P_h\le2x_{i+1}y_{i+1}\le4$ by \eqref{e:y} and $t\ge1$.
+For the twenty odd positions $h=2j+1$ with $k\le j<k+20$,
+Lemma~\ref{l:peak} shows that the edge weights in the
+parenthesis of \eqref{e:sens} tend to one.
+Uniformly along the straight segment in reciprocal coordinates
+their lower sensitivity bounds are at least
+$2(1-\alpha)^2-o(1)\ge1/2-o(1)$. Thus the increase at the
+twenty positions is at least $(10-o(1))\delta$ and the loss
+at the one earlier position at most $8\delta$. All other
+changes are favorable. This contradicts a violation.
+Finite exhaustion proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+For strictness, evaluate the old and new constant words
+at all amplitudes one on a long truncation. At each interior
+odd level the sensitivity from \eqref{e:sens} is at least
+$2(1-\alpha)(1-\alpha-1/(b-2))$, positive for $b$ large.
+The improvement divided by the total mass stays positive
+in the limit for each fixed pair of bounds. These constant
+profiles converge to the respective norms by
+\cite[Section 5, equation for $S(a,b)$]{G}.
+
+Take $S(a,b-1)<t<S(a,b)$ and put
+\[
+ D=b-1,\qquad k=\lfloor D/8\rfloor,\qquad
+ d=D-2k,\qquad h=d+k-1 .
+\]
+Increase $b_0$ so $1/d$ is at most the $\eps$ in
+Lemma~\ref{l:change}, and $k\ge1$, $d\ge2$.
+All letters below are column child counts. Starting with
+$h^\infty$, raise consecutive letters to $D$ one unit at
+a time until the norm first exceeds $t$. This happens
+by exhaustion and the constant word comparisons. Thus
+for a prefix $P$ and $h\le r<D$,
+\[
+               s(P r h^\infty)\le t<s(P(r+1)h^\infty).
+\]
+By Lemma~\ref{l:change} the completion $P r(h+1)^\infty$
+also exceeds $t$, since $1/r-1/(r+1)\le1/h-1/(h+1)$.
+
+After $P r$, at each step use the two letters $l_j$ and
+$u_j=l_j+k$ of the prescribed residue with $d\le l_j\le h$.
+For the current prefix consider the interval of norms between
+its all-low and all-high completions. Monotonicity under rooted
+inclusions shows that the two child intervals are contained
+in it and cover its endpoints. They overlap by
+Lemma~\ref{l:change}, comparing a high letter followed by
+all low letters with a low letter followed by all high
+letters. Indeed the ratio of the largest to smallest possible
+reciprocal difference is
+\[
+             \frac{h(h+k)}{d(d+k)}<2,
+\]
+using $d\ge3D/4$. The initial interval contains $t$ by the
+previous comparison. Choose successive letters retaining $t$.
+
+The limit word has norm at most $t$ by finite exhaustion.
+For the opposite inequality take a finite trial on an upper
+completion after $N$ choices. Among the $N$ transitions
+at these column levels choose one with total mass on its two
+levels at most $2/N$ for a probability trial. Cutting this
+transition costs at most $2/N$ by the edge change bound and
+the arithmetic--geometric mean inequality. The initial tree
+is contained in the limit word, and all remaining components
+are bounded by $S(a,b-1)$ since $h+k=D-1$. Taking suprema
+and then $N\to\infty$ proves equality and the stated tail
+bound. Constant words give the two endpoints.
+
+Finally every such tree has finite restrictions strictly
+below its norm. For a truncation at any level choose a
+maximizing level profile. Its last nonzero amplitude must be
+at the last level, since otherwise adding a small next
+amplitude gains a positive linear term from the path starting
+at that last nonzero level. Indeed its coefficient is at
+least $1/2$, all other paths can be compressed back, and
+the extra mass cost is quadratic. The same argument on
+extending the truncation gives strict increase. Every finite
+restriction lies in some truncation.
+\end{proof}
+
+\begin{thebibliography}{R}
+\bibitem{F} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/forest.pdf}{Schur idempotent norms up to two on trees of the least possible maximum degree}.
+\bibitem{G} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/sided-girth.tex}{The high-girth limit is interior to the Schur spectrum with two degree bounds}.
+\bibitem{K} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/kernel.pdf}{The second derivative of the Schur idempotent norm spectrum is perfect}.
+\bibitem{L} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/levels.pdf}{Changing the number of children in the Schur norm of a tree}.
+\bibitem{O} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/observations.pdf}{Observation boxes for the trace at a vertex and a tree interval of Schur norms}.
+\bibitem{R} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/realization.pdf}{Connected realization of the entire Schur idempotent spectrum and its accumulation points}.
+\end{thebibliography}
+\end{document}

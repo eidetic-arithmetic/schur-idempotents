@@ -1,0 +1,647 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\N}{\mathbb N}
+\title[Open intervals from infinite combs]{Open intervals of subcubic tree Schur norms\\
+from periodic trees with infinite combs}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+For an odd periodic decoration of a double ray, allow a single
+infinite comb in each period and arbitrary finite branches. If
+the Schur norm lies between $1.373$ and $\sqrt2$, it is interior
+to the set of tree norms at the same maximum degree. In particular
+we find open intervals about infinitely many values strictly
+between $1.374$ and $1.40175$. We change the combs far from their
+roots and compare one change to many later ones. A pair of leaves
+determines the ratio of their neighbors' masses, even if the
+leaves carry zero mass. Using the periodic optimizer against
+a new Gram and then the new optimizer against a periodic Gram
+gives estimates up to a distance growing as the inverse square
+root of the price change.
+\end{abstract}
+\maketitle
+
+\section{The intervals}
+Use $s$ for the Schur multiplier norm of the biadjacency
+mask on operators between complex coordinate Hilbert spaces.
+Infinite masks are allowed. Start with a double ray, called
+the spine. Repeat a cell of $q$ consecutive sites, with
+arbitrary finite trees attached to them by identifying roots.
+At one vertex in the cell attach a ray of new vertices
+$v_1,v_2,\ldots$, each with one new leaf $l_j$. This last
+part is called the comb. Thus each period has one comb.
+Allow arbitrary finite stems by including them in the initial
+cell. Index the cells by $i\in\Z$ and add $i$ as first
+subscript to specify a vertex in the tree $G$.
+
+\begin{theorem}\label{th:main}
+Suppose $q$ is odd and
+\[
+                      1.373<T=s(G)<\sqrt2.
+\]
+An open neighborhood of $T$ consists of norms of connected
+trees of maximum degree at most that of $G$. On either side
+of $T$ one common depth in the combs suffices. Above $T$,
+extend some of the leaves at this depth to paths of length
+three from the ray. Below $T$, stop some combs at this
+depth, keeping the leaf there.
+\end{theorem}
+
+Here and throughout, the depth may depend on the desired
+value of the norm. For the example let $G_g$ have a side ray
+starting at every spine site, with a leaf on each vertex at
+distance $g$ or more from the spine. Set $T_g=s(G_g)$,
+including $g=\infty$ for no leaves at all.
+
+\begin{cor}\label{cor:fan}
+Every finite $g\ge1$ gives an interior point of the subcubic
+tree spectrum. Moreover
+\[
+ 1.374<T_\infty<T_g\le T_1<1.40175,\qquad
+ 1.3976<T_1<1.3992,\qquad T_g\downarrow T_\infty .
+\]
+In particular there are infinitely many distinct such
+interior points in this range.
+\end{cor}
+
+We give the numerical checks and the proof of the corollary in
+\S\ref{sec:example}. The argument for the theorem uses only the
+bound $1.373$ for the double ray with a path of length three
+attached at every site. This bounds a detached comb even with
+an extension at one level.
+
+\section{Local estimates at near equality}\label{sec:local}
+For a tree with symmetric adjacency $A$, nonnegative summable
+masses $x$ and $D_x=\diag(\sqrt{x})$, put
+\[
+ M(x)=\sum_p x_p,\qquad E(x)=\Tr|D_x A D_x|.
+\]
+We use the Schur trace formula $s=\sup_{M(x)=1}E(x)$ and
+the equivalent factorization bound. At price $t\ge s$ we
+can represent the two colors by real vectors of squared
+length at most $t$ with prescribed cross inner products $A$.
+See \cite[\S2]{R} and \cite[\S2]{J}. Write $F$ for the within-color
+Grams together in a block diagonal matrix.
+
+We recall the local calculation of \cite[\S2]{H}. It matters
+that the output applies to vertices of zero mass too. Use
+two orthogonal copies of the space to write
+$VV^*=WW^*=F$, $VW^*=WV^*=A$, interchanging the copies
+for the two colors in $W$. Set
+\[
+ U=\sgn(D_x A D_x),\qquad Z=D_x V-U D_x W,\qquad
+                 \Delta_t(x)=t M(x)-E(x).
+\]
+The matrices $D_xV,D_xW$ are Hilbert--Schmidt. Expanding gives
+$\sum_p\|Z_p\|^2\le 2\Delta_t(x)$, where $Z_p$ is row $p$.
+Since
+\[
+     A\diag(x) F=A D_x Z V^*+ A D_x U D_x A ,
+\]
+the second term is symmetric. In particular for leaves
+$l,l'$ with respective neighbors $v,v'$ of opposite colors,
+\begin{equation}\label{eq:pair}
+ | x_v F_{v,l'}-x_{v'} F_{l,v'} |
+ \le\sqrt t\big( \sqrt{x_v}\,\|Z_v\|
+                  +\sqrt{x_{v'}}\,\|Z_{v'}\|\big).
+\end{equation}
+Also
+\begin{equation}\label{eq:absolute}
+ D_x F D_x=|D_x A D_x|+ Z V^* D_x .
+\end{equation}
+
+Here are two further elementary estimates we will use.
+Take prices in a fixed compact subset of $(1.373,\sqrt2)$.
+Two neighbors of one vertex have inner product at least
+$2/t-t>0$, by resolving along its vector and padding squared
+lengths to $t$. Deleting a vertex of degree at least two
+allows a saving of at least $(2/t-t)^2/t$ at any chosen
+neighbor. In its component project that neighbor's vector
+off the vector of another neighbor of the deleted vertex.
+The other component is factored separately. The same argument
+works for separated simultaneous deletions whenever the
+projections can be made in the different components without
+interference. In particular, on deleting terminal paths beyond
+a cut, projections at the retained vertices can use a second
+vertex on each deleted path. Each projecting direction is
+orthogonal to the retained opposite color and the projecting
+directions of opposite colors on distinct paths are orthogonal.
+
+It follows as in \cite[Lemma 2.1]{J} that a maximizing probability
+is positive on all nonterminal vertices, with comparable masses
+at adjacent nonterminal vertices and leaf masses bounded by
+a constant times the parent's mass. Indeed deletion at $v$
+loses at most $2\sqrt{x_v\sum_{w\sim v}x_w}$ in trace norm.
+Saving at a largest neighbor bounds the sum by $C x_v$.
+Throughout, constants can depend on $G$, including the fixed
+finite part of its cell.
+
+\section{The stationary mass and Gram}\label{sec:profile}
+There are masses $y$ repeated in every cell of $G$, of total
+one per cell, with
+\begin{equation}\label{eq:stationary}
+             \sum_{p\text{ in a cell}} |D_y A D_y|_{pp}=T .
+\end{equation}
+We give details for the infinite cells. With finite combs
+cut at depth $d$, the periodic trace formula
+\cite[Lemma 4.1]{R} maximizes the left side over the cell
+simplex. It is the average over the circle of the trace
+of the absolute value of the weighted cell matrix with
+phase on the join. The maxima increase to $T$ by finite
+restriction. They eventually stay a fixed distance above
+$1.373$. For a cut just past $v_j$, the detached tail
+has norm at most $1.373$. Its contribution to the average
+trace after cutting is bounded by this times its mass, and
+the contribution on the retained part is bounded by the
+current maximum times the retained mass. The cut itself
+costs at most $2\sqrt{y_{v_j}y_{v_{j+1}}}$. Thus
+\[
+   \sum_{h>j}(y_{v_h}+y_{l_h})\le C y_{v_j},\qquad
+             y_{v_{j+k}}\le C\rho^k y_{v_j},\quad 0<\rho<1.
+\]
+The second bound follows by geometric decrease of the tail
+sums. This gives compactness in the cell simplex in $\ell^1$.
+The averaged trace is continuous there by Hilbert--Schmidt
+Cauchy--Schwarz applied to the two diagonal factors, uniformly
+in phase. Fourier transformation along the spine yields
+\eqref{eq:stationary} for a limit.
+
+For future use multiply $y$ by $w_i=\phi_i^2$ in cell $i$,
+with $\phi$ finitely supported and nonnegative. Testing with
+$\sgn(D_y A D_y)$, the within-cell terms have the original
+multipliers $w_i$, and each join has $\phi_i\phi_{i+1}$
+in place of $(w_i+w_{i+1})/2$. Thus
+\begin{equation}\label{eq:taper}
+                \Delta_T(wy)\le C\sum_i(\phi_{i+1}-\phi_i)^2.
+\end{equation}
+In particular $y$ has the same positivity and comparability
+properties as a maximizing probability. For detail, take
+$\phi=1$ on $[-N,N]$ and taper linearly to zero over $N$
+sites at either end. Delete one fixed nonterminal vertex
+in every third cell of the flat part, saving at a chosen
+neighbor. Within each remaining component the projecting
+vectors from the other components have no edges to the
+opposite color there, and projecting directions at distinct
+cuts have no edges to one another. One may instead take any
+larger fixed spacing to ensure disjoint neighborhoods.
+Dividing the deletion estimate by the number of cuts and
+letting $N$ tend to infinity gives $\sum_{w\sim v}y_w\le C y_v$
+as before. Positivity propagates from any positive mass.
+
+For every price-$T$ factorization of $G$, \eqref{eq:absolute}
+and this taper give
+\begin{equation}\label{eq:gram}
+                  D_y F D_y=|D_y A D_y|.
+\end{equation}
+Indeed the weighted adjacency matrices are uniformly bounded
+and converge strongly, hence so do their absolute values.
+The error in any fixed entry tends to zero. In particular
+on positive vertices the Gram is fixed. The closed spans of
+the two active families agree. To see this, on the two
+colors separately use the vectors scaled by $\sqrt y$ as
+the columns of two synthesis operators. They are bounded
+by \eqref{eq:gram}. If $B$ is the rectangular weighted
+adjacency between the colors, the Gram of their union is
+\[
+    \begin{pmatrix}(BB^*)^{1/2}&B\\ B^*&(B^*B)^{1/2}\end{pmatrix}.
+\]
+The polar decomposition of $B$ shows that the two synthesis
+operators have the same closed range span.
+
+At least one leaf $l_r$ has positive mass. Indeed otherwise
+the two colors of the bare ray would both have uniformly
+bounded dual vectors at every sufficiently late site, obtained
+by projecting the leaf vectors onto the common span. Here
+is the argument of \cite[Theorem 3.1]{K}. Write successive
+ray columns as $a_k$ and intervening rows as $b_k$.
+The dual vectors $u_k,z_k$ to the respective families
+satisfy $u_k+u_{k+1}=b_k$, by testing on all active columns.
+Both sequences are weakly null by boundedness and duality.
+For fixed $j$, the numbers $\langle u_k,z_j\rangle$ satisfy
+the recursion with consecutive sums $\mathbf1_{k=j}$.
+They must vanish for $k>j$ by weak convergence, so their
+absolute values are one for $k\le j$. Fixing $k$ and letting
+$j$ increase is impossible. The same argument excludes
+an entirely inactive tail of leaves.
+
+Fix such an $r$. The two coefficients in \eqref{eq:pair}
+for $l_{i,r},l_{i+1,r}$ are equal and nonzero. Indeed $q$
+is odd, so these leaves have opposite colors. Equality
+follows from \eqref{eq:pair} with the taper. For nonvanishing,
+each coefficient joins two positive vertices at even positive
+distance with all intervening vertices positive. For a weighted
+tree $H=D_y A D_y$ the entry of $|H|$ between such vertices
+is nonzero. In the integral
+\[
+            |H|=\frac2\pi\int_0^\infty H^2(s^2+H^2)^{-1}\,ds
+\]
+the off-diagonal integrand has one strict sign. On finite
+subtrees this follows by eliminating branches off the path
+in $sI+\mathrm i H$. Each diagonal pivot is positive, between
+$s$ and $s+\|H\|^2/s$. The end-to-end inverse entry on a
+path of length $2k$ has sign $(-1)^k$ and magnitude the
+product of its weights divided by the product of the path
+pivots, by tridiagonal inversion. Its real part is the
+corresponding entry of $s(s^2+H^2)^{-1}$. Strong convergence
+and the pivot bounds preserve strictness in the limit.
+
+\section{Controlling a remote depth}\label{sec:depth}
+Write $c_i=x_{v_{i,1}}$, $x_{ij}=x_{v_{i,j}}$ and
+$y_j=y_{v_j}$, and set
+\[
+      D_i(x)=\sum_{j\ge1}
+           \left(\sqrt{x_{ij}}-\sqrt{c_i y_j/y_1}\right)^2 .
+\]
+For every summable trial on $G$,
+\begin{equation}\label{eq:control}
+ \sum_i D_i(x)+\sum_i(\sqrt{c_i}-\sqrt{c_{i+1}})^2
+                                  \le C\Delta_T(x).
+\end{equation}
+To see this, apply \eqref{eq:pair} to consecutive leaves
+within each comb. Both coefficients are bounded below by
+$2/T-T$ and above by $T$, and their ratio is fixed by $y$,
+using \eqref{eq:taper}. Division by the sum of the corresponding
+square roots and summation give
+\[
+ \sum_{i,j}\left(\sqrt{x_{i,j+1}}-
+                     \sqrt{y_{j+1}/y_j}\sqrt{x_{ij}}\right)^2
+                                          \le C\Delta_T(x).
+\]
+Iterating this difference equation uses coefficients bounded
+by $C\rho^{k/2}$ over $k$ steps, which proves the first bound
+by convolution. Use the horizontal pair at height $r$ from
+\S\ref{sec:profile} and then the first bound at $r$ to get
+the second one. None of the tests on consecutive leaves
+require positive masses on those leaves.
+
+At depth $n>r+1$ and for $S\subset\Z$ use two families.
+In $G^+_n(S)$ extend $l_{i,n}$ by two more vertices for
+$i\in S$. In $G^-_n(S)$ retain the full comb for $i\in S$
+and stop after $v_{i,n},l_{i,n}$ in all other cells.
+Write $s^\pm_n(S)$ for the norms. In estimates set
+\[
+                         \delta=y_n,\qquad m_i=x_{i,n}.
+\]
+In either family restrict $x$ to $G$ by discarding any
+extra vertices or using zero masses on absent ones, and
+denote this trial by $\bar x$.
+
+We will use maximizing probabilities with prices staying
+in a fixed compact subset of $(1.373,\sqrt2)$. Initially
+we can require such a range when the price is close to $T$.
+For the upper bound on the plus family, a uniform upper
+bound below $\sqrt2$ for all sufficiently large $n$ follows
+also from the following window argument. Layer by distance
+from the union of the finite parts of the cells. A fixed
+number of consecutive layers sees a restriction of $G$ or
+a disjoint union of decorated combs of cost at most $1.373$,
+eventually. The window estimate of \cite[\S3]{I}, with
+factor $\sec(\pi/(h+1))$ for $h$ layers, gives the assertion
+by taking $h$ large. The same bound applies to restrictions
+to a finite interval of complete cells.
+
+For these maximizers let $X_i$ be the total mass in cell $i$.
+As in \S\ref{sec:profile}, a cut on the ray leaves a tail
+of cost at most $1.373$, so
+\begin{equation}\label{eq:decay}
+ X_i\le C c_i,\qquad x_{i,j+k}\le C\rho^k x_{ij}
+\end{equation}
+with possibly larger $\rho<1$. The finite parts and the
+extra vertices use just adjacent mass comparisons.
+For each $\epsilon>0$ there is $C_\epsilon$ such that
+uniformly for large $n$,
+\begin{equation}\label{eq:two}
+ m_i\le\epsilon D_i(\bar x)+C_\epsilon\delta c_i,\qquad
+ \delta c_i\le\epsilon D_i(\bar x)+C_\epsilon m_i .
+\end{equation}
+Indeed compare at level $n-k$, first taking $k$ large
+depending only on $\epsilon$. For the first bound use
+$m_i\le C\rho^k x_{i,n-k}$ and
+$x_{i,n-k}\le2D_i+2c_i y_{n-k}/y_1$. For the second use
+$\delta\le C\rho^k y_{n-k}$ and the reverse square root
+estimate. In both cases shifting forward $k$ levels costs
+at most a fixed multiple by adjacent comparability. All
+centers through $n$ are nonterminal, also in the stopped
+combs.
+
+\section{Dense and sparse changes}\label{sec:sparse}
+We call $S$ sparse at spacing $L$ if distinct elements
+have distance at least $L$. There are constants $b,B>0$
+such that, for all sufficiently large fixed $L$ and all
+sufficiently large $n$ depending on $L$,
+\begin{align}
+ T+b\delta &\le s^+_n(\Z)\le T+B\delta,&
+           s^+_n(S)&\le T+B\delta/L,\label{eq:up}\\
+ T-B\delta &\le s^-_n(\varnothing),&
+           s^-_n(S)&\le T-b\delta \label{eq:down}
+\end{align}
+for every $S$ sparse at spacing $L$.
+
+Here is a useful form of the projection saving when passing
+from a low to a high choice in either family. For any
+factorization at price $t$ of the graph with the high choices,
+and any trial $x$ on the graph with the corresponding low
+choices, we have
+\begin{equation}\label{eq:saving}
+       E(x)\le t M(x)-b_0\sum_{i\text{ changed}} m_i
+\end{equation}
+with $b_0>0$ uniform in our price range. In the minus family
+use a projection at $v_{i,n}$ off the vector of $v_{i,n+2}$.
+In the plus family delete the two added vertices and save
+at $l_{i,n}$ by projection off the new tip whenever
+$x_{l_{i,n}}\ge\eta m_i$. Otherwise delete $l_{i,n}$ as well
+and save at $v_{i,n}$ by projection off the first new
+vertex. Restoring the old leaf in the trace estimate costs
+at most $2\sqrt\eta m_i$. Take $\eta$ small and use the
+simultaneous projections of \S\ref{sec:local}.
+
+For the first lower bound of \eqref{eq:up} use
+\eqref{eq:saving} on $wy$ with the taper of
+\S\ref{sec:profile} and let the flat part grow. For
+\eqref{eq:down} on the left restrict the same trials to
+the stopped combs. In each cell the loss from the discarded
+tail and its joining edge is at most $C\delta w_i$ by
+exponential decay and the trace triangle inequality.
+This proves the lower bounds.
+
+For upper bounds one may first keep any finite interval
+of complete cells. A maximizing probability exists whenever
+the norm exceeds $1.373$. Indeed cut the finitely many
+infinite arms at edges of small incident mass between levels
+$N$ and $2N$. The detached parts have a fixed price gap,
+so maximizing sequences are tight. Continuity of $E$ in
+$\ell^1$ on bounded sets follows by Hilbert--Schmidt
+Cauchy--Schwarz. We extend such probabilities by zero in the
+other cells.
+
+In the plus family take a maximizer at a price $t'>T$.
+Discarding the new vertices costs at most $C m_i$ per
+changed cell by adjacent comparisons. Consequently
+\[
+   \Delta_T(\bar x)+(t'-T)\le C\sum_{i\in S}m_i .
+\]
+Use \eqref{eq:two} with small $\epsilon$ and absorb with
+\eqref{eq:control} to get
+\begin{equation}\label{eq:pluscost}
+   \Delta_T(\bar x)+(t'-T)\le C\delta\sum_{i\in S} c_i .
+\end{equation}
+This proves the dense upper bound. For a sparse set use
+\begin{equation}\label{eq:sampling}
+    \sum_{i\in S} c_i\le \frac{2}{L}\sum_i c_i+
+                2 L\sum_i(\sqrt{c_i}-\sqrt{c_{i+1}})^2
+\end{equation}
+by averaging on disjoint intervals of length $L$ starting
+there. The last term is $O(L\delta)$ by
+\eqref{eq:control} and \eqref{eq:pluscost}.
+
+In the minus family it is enough to treat $t'>T-\delta$.
+Here $\Delta_T(\bar x)=T-t'$. By \eqref{eq:decay} the sum
+of $c_i$ is bounded below and by \eqref{eq:sampling} the
+sum outside $S$ is bounded below as well. On the other hand,
+\eqref{eq:saving} at price $T$ gives
+$\Delta_T(\bar x)\ge b_0\sum_{i\notin S}m_i$.
+Thus \eqref{eq:two} and \eqref{eq:control} give
+$\delta\le C\Delta_T(\bar x)$. Finite exhaustion proves
+all the upper bounds.
+
+\section{Using the two factorizations}\label{sec:comparison}
+The next comparison is uniform in the previous choices.
+Fix a spacing $L$. Suppose $S$ is finite with last element $a$.
+Set
+\[
+     S'=(S\setminus\{a\})\cup\{a+L,a+2L,\ldots\}.
+\]
+We claim that in either family, for all sufficiently large $n$,
+\begin{equation}\label{eq:switch}
+ s^\pm_n(S)>s^\pm_n(\varnothing)
+       \quad\Longrightarrow\quad s^\pm_n(S')\ge s^\pm_n(S).
+\end{equation}
+
+Let $t'=s^\pm_n(S)$, so $|t'-T|\le C\delta$ by
+\S\ref{sec:sparse}. The strict inequality in the premise
+ensures a maximizing probability $x$. To see this, first
+cut on both sides of the finite changed part at spine edges
+of small incident mass, using $s^\pm_n(\varnothing)<t'$
+for the outer pieces. This bounds the escaping mass in the
+spine direction. The finitely many remaining arms are then
+handled as in \S\ref{sec:sparse}. Fix a price-$t'$
+factorization with within-color matrix $F'$.
+
+\subsection*{A bound along the spine}
+Put $R=\lfloor\delta^{-1/2}\rfloor$. For $|i-a|\le2R$
+we have
+\begin{equation}\label{eq:harnack}
+                             c_i\asymp c_a .
+\end{equation}
+To prove this use $y$ against $F'$. Choose $\phi_i=1$
+on $|i-a|\le 2R+1$ and taper linearly to zero over $R$
+more cells on both sides. Restrict $wy$, $w_i=\phi_i^2$,
+to the graph for $S$, with zero on any added sites.
+By \eqref{eq:taper} the price-$t'$ deficit is at most
+$C(1/R+\delta R)\le C\sqrt\delta$, allowing for the
+change of price and the possible removal of tails.
+
+For the horizontal pair of leaves at height $r$ in
+\S\ref{sec:profile}, write
+\[
+         A_i=F'_{v_{i,r},l_{i+1,r}},\qquad
+         B_i=F'_{l_{i,r},v_{i+1,r}} .
+\]
+These are bounded away from zero uniformly for large $n$.
+Indeed after translating any chosen cell to the origin,
+a subsequential local limit of factorizations is a price-$T$
+factorization of $G$, by compactness of Gram entries.
+On these positive vertices \eqref{eq:gram} fixes the
+nonzero entries. Now \eqref{eq:pair} for the restricted
+stationary trial gives
+\[
+               \sum_{|i-a|\le 2R}|A_i-B_i|^2\le C\sqrt\delta .
+\]
+For $x$ the same identity is exact, so
+$A_i x_{i,r}=B_i x_{i+1,r}$. The sum of the absolute
+logarithms of these ratios on this interval is at most
+$C\sqrt{R\sqrt\delta}$ by Cauchy--Schwarz. Thus the
+masses at height $r$ are comparable throughout, and fixed
+vertical shifts prove \eqref{eq:harnack}.
+
+\subsection*{A bound along the combs}
+Now use $x$ against a price-$T$ factorization on $G$.
+This time take $\phi=1$ on $|i-a|\le R$ and taper to
+zero over $R$ cells on each side. Testing $wx$ with
+$\sgn(D_x A' D_x)$ for the graph $A'$ on which $x$ is
+optimal gives
+\[
+ \Delta_{t'}(wx)
+ \le C\sum_i(\phi_i-\phi_{i+1})^2\sqrt{c_i c_{i+1}}
+ \le C c_a/R .
+\]
+Indeed on each positive vertex $p$ the diagonal of
+$|D_x A'D_x|$ is $t'x_p$ by \eqref{eq:absolute}, and
+the only cross terms changed from this sum are at the
+spine joins. We used adjacent comparisons on the finite
+part of the cell. By \eqref{eq:harnack}, \eqref{eq:decay}
+and the cost of removing any added paths,
+\[
+ \Delta_T(w\bar x)\le C c_a(1/R+\delta R)
+                            +C\sum_i w_i m_i .
+\]
+Since $D_i(w\bar x)=w_i D_i(\bar x)$, \eqref{eq:two}
+and \eqref{eq:control} absorb the last sum as before. This
+proves
+\begin{equation}\label{eq:small}
+           \sum_{|i-a|\le R}D_i(\bar x)\le C c_a\sqrt\delta .
+\end{equation}
+
+Apply the first estimate of \eqref{eq:two} at $a$, with
+arbitrary $\epsilon>0$. By \eqref{eq:small},
+\[
+                           m_a=o(c_a\sqrt\delta)
+\]
+uniformly. On $J=\{a+kL:1\le k\le R/L\}$ we have
+$\delta\sum_{i\in J} c_i\ge c(L)c_a\sqrt\delta$
+by \eqref{eq:harnack}. Hence the second estimate of
+\eqref{eq:two}, with $\epsilon$ small depending on $L$,
+gives
+\[
+                         \sum_{i\in J}m_i\ge c'(L)c_a\sqrt\delta .
+\]
+If the graph for $S'$ admitted a factorization at $t'$,
+restrict $x$ to the common low choices at $a$ and at
+all the new positions. This loses at most $C m_a$ in
+energy by \eqref{eq:decay} and a cut at $n$ in the minus
+family, or by removal of the two extra vertices in the
+plus family. Apply \eqref{eq:saving} to this trial with
+the factorization for $S'$ at the new positions in $J$.
+It would give $b_0\sum_{i\in J}m_i\le C m_a$, a
+contradiction. This proves \eqref{eq:switch}, in fact with
+strict inequality in the conclusion.
+
+\section{Interpolation}\label{sec:greedy}
+Let $h=|t-T|>0$ be small and take the plus or minus family
+according to the sign of $t-T$. Choose the last $n$ such
+that $b\delta>h$ with $b$ from \S\ref{sec:sparse}.
+Since consecutive $y_n$ are comparable, $h\ge c\delta$
+with $c>0$ independent of $h$. The spacing $L$ may now
+be fixed large enough that $B/L<c$. For small enough
+$h$, equations \eqref{eq:up} and \eqref{eq:down} give
+\[
+           s^\pm_n(\Z)>t,\qquad s^\pm_n(S)\le u<t
+        \quad\text{whenever $S$ is sparse at spacing $L$}
+\]
+for a common $u$. Here the all-high minus family has norm
+$T$. Also $n\to\infty$, so \eqref{eq:switch} applies.
+
+Starting at zero, make consecutive high choices with all
+other cells low until the first trial strictly above $t$.
+Such a trial exists by translation and exhaustion. Reject
+its last choice at $a$, and try the sites $a+L,a+2L,\ldots$
+in order, each time keeping the high choice if the norm
+with only the accepted sites high stays at most $t$.
+After every rejection the accepted prefix followed by all
+remaining offers taken high has norm above $t$ by
+\eqref{eq:switch}. Thus rejections continue indefinitely,
+since otherwise exhaustion would bound one such norm by
+$t$. The limiting set of accepted choices has norm at most
+$t$. For the reverse inequality, a completion after a
+late rejection agrees with it for arbitrarily many cells
+after $a$. Cut at one of $k$ successive spine joins there
+at cost at most $2/k$ on any probability. The part on the
+right costs at most $u$ by sparsity and the part on the
+left is a restriction of the limit. Taking $k\to\infty$
+proves equality. This proves Theorem~\ref{th:main}.
+
+\section{The example and finite bounds}\label{sec:example}
+Write $B_m$ for a double ray carrying at each site a path
+of length $m$. Write $C_d$ for $G_1$ stopped on every
+comb just after $v_d,l_d$. We use the following bounds.
+\begin{equation}\label{eq:numbers}
+\begin{gathered}
+ s(B_1)<1.345,\qquad s(B_3)<1.373,\qquad s(B_6)>1.374,\\
+                  1.3976<s(C_{16})<1.3986 .
+\end{gathered}
+\end{equation}
+For the passage to $G_1$, first multiply the edges of $C_{16}$
+by $a=1.0004$. One can reduce all entries apart from the
+sixteen edges on each side ray back to one by independent
+edge sign averaging on a tree. Apply the overlap of
+\cite[Lemma 2.2]{X} with $\cosh v=1.04$, using
+$2(a-1)\sinh^2(16v)>1$. The same argument works for combs.
+Give each tooth the angle of its center. The additional
+factorization on the side ray is a comb factorization, with
+unit entries on teeth and entries at most $1.04$ on the
+ray. Indeed the old and new coefficients on a tooth sum to
+one by the squared sine and cosine identity. Thus
+\[
+    T_1\le\max(1.3986a,1.04\cdot1.345)<1.3992 .
+\]
+This proves the required price range for every finite $g$.
+
+Inclusion gives $T_g\ge T_\infty\ge s(B_6)$. The layer
+window estimate used in \S\ref{sec:depth} gives convergence
+to $T_\infty$ by layering from the spine as $g$ grows.
+For strict inequality suppose $T_g=T_\infty$. The same
+compactness proof as in \S\ref{sec:profile}, with bare arms,
+gives stationary masses at $T_\infty$. Extend by zero on
+all leaves to get stationary masses at $T_g$, contrary to
+the two-color argument there. This proves
+Corollary~\ref{cor:fan} subject to \eqref{eq:numbers}.
+
+\subsection*{Checking the numbers}
+Run \texttt{python3 sided-fans.py} with NumPy and python-flint.
+Replace the spine by an even cycle of $N=128$ sites.
+The cyclic and infinite norms each bound the other after
+multiplication by $1/\cos(\pi/N)$. Indeed the restrictions
+to $N-1$ consecutive cells agree. Apply the sine window
+estimate on each spine, summing over translates modulo
+$N$ on the cycle. One can also obtain this version directly
+by testing a trial with the sine weights on each window.
+The averaged within-cell coefficients are unchanged and the
+join coefficients have the common factor $\cos(\pi/N)$.
+In the localized tests on paths one can reduce the former
+to this same factor by sign averaging.
+
+The cyclic symmetric adjacency has Fourier blocks $A_j$
+on a cell with entry $2\cos(2\pi j/N)$ at the spine diagonal
+and the ordinary within-cell edges elsewhere. The norm for
+the symmetric adjacency mask equals the biadjacency norm
+by the two off-diagonal blocks. For a lower bound use the
+listed positive amplitudes $x$ repeated around the cycle.
+Test the weighted Fourier blocks against real matrices $W_j$
+of norm at most $1.000001$ before dividing by this factor
+and $N\sum x_i^2$. The norm check bounds the row sums of
+absolute values in $W_jW_j^\top$.
+
+For an upper bound take real factors $L_j,R_j$ on each block.
+Repair $A_j-L_jR_j^\top$ in orthogonal coordinates, paying
+the absolute row and column sums of the error on their
+respective sides. The maximum corrected squared length after
+averaging over $j$ bounds the cyclic norm by Fourier inversion.
+Equivalently take the direct sum of the factors with the phase
+of the cell and common multiplier $1/\sqrt N$. The program
+chooses candidates by singular value decomposition and rounds
+entries to multiples of $2^{-30}$. It checks all charges
+with integers, allowing $2^{-60}$ for the certified error in
+each twice-cosine. It checks the overlap condition by the
+recurrence for $\sinh(kv)/\sinh v$. These checks prove
+\eqref{eq:numbers}.
+
+\begin{thebibliography}{R}
+\bibitem{H}\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/hellinger.pdf}{Hellinger stability at the first perfect Schur norm and an energy bound for arbitrary spacings}.
+\bibitem{I}\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/interval3.pdf}{A Schur idempotent norm interval through the tripod}.
+\bibitem{J}\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/joining.pdf}{A product test for joining two trees at a given Schur norm}.
+\bibitem{K}\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/kernel.pdf}{The second derivative of the Schur idempotent norm spectrum is perfect}.
+\bibitem{R}\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/reflection.pdf}{A local variational formula for Schur norms on trees and a sharp spacing theorem for pendant vertices}.
+\bibitem{X}\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/extension7.pdf}{A connected Schur norm interval between two periodic patterns}.
+\end{thebibliography}
+\end{document}

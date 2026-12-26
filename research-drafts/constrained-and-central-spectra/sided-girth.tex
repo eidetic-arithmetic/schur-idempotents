@@ -1,0 +1,550 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.96in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\title[The high-girth limit with two degree bounds]{The high-girth limit is interior to the Schur spectrum\\
+with two degree bounds}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+For any two finite degree bounds at least two, one at least three,
+we identify the limit of the maximal Schur idempotent norm as the
+girth tends to infinity. It belongs to the interior at every finite
+girth bound. The excess over the limit is exponentially small in
+the girth for unequal degrees, and at most inverse quadratic for
+equal degrees. For both bounds at least three, a single interval
+reaches the limit and continues past it from below the square root
+of two. In particular an accumulation only from above, if one
+exists, has to lie strictly above the high-girth limit.
+\end{abstract}
+\maketitle
+
+\section{The two tree values}
+
+Write $s(G)$ for the Schur multiplier norm of the biadjacency
+mask of a bipartite graph. Fix $2\le a\le b<\infty$, $b\ge3$,
+and let $D_g=\N(a,b;g)$ consist of the norms with row degree at most
+$a$, column degree at most $b$ and girth at least $g$.
+We allow infinite masks. Write $M_g=\max D_g$, using closedness
+under the norm operation for a class stable under restrictions
+and countable disjoint sums \cite[\S4]{E}. The maximum exists since
+$s(G)\le\sqrt a$. The case $g=\infty$ means forests.
+
+Let $T$ be the infinite $(a,b)$-biregular tree, $A$ its
+symmetric adjacency, and $u,v$ vertices on the row and
+column sides. Define
+\[
+ S=S(a,b)=s(T),\qquad
+ K=K(a,b)=\sqrt{b/a}\,|A|_{uu}=\sqrt{a/b}\,|A|_{vv}.
+\]
+The two formulas agree by approximating absolute value by
+polynomials and counting closed walks on finite biregular graphs
+of arbitrarily large girth. Indeed the two unnormalized block
+traces of the absolute adjacency agree and the class sizes are
+in ratio $b:a$. Also $S=M_\infty$, by embedding finite trees
+and passing to restrictions. We prove $S<K$ below.
+
+\begin{theorem}\label{t:main}
+For every finite $g\ge1$ and every odd $m\ge3$ with
+$2m\ge g$ and $S+1/m<K$, put
+\[
+ \eta_m=\frac{1}{\pi m\sqrt{ab}}
+                   \log\left(1+\frac{2}{(b+4)^{2m}}\right).
+\]
+Then
+\begin{equation}\label{e:band}
+ [S,K+\eta_m]\subset D_g,\qquad
+ \bigcap_{g<\infty}\left(D_g\cap[S,\infty)\right)=[S,K].
+\end{equation}
+In particular $K$ is an interior point even with both degree
+bounds fixed. The maximum satisfies
+\[
+ 0<M_g-K\le
+ \begin{cases}
+ O_b(g^{-2})&a=b,\\
+ O_{a,b}(\rho^{g/2})&a<b,\qquad
+ \rho=1-\dfrac{(\sqrt{b-1}-\sqrt{a-1})^2}{ab}<1 .
+ \end{cases}
+\]
+Thus for unequal bounds $M_g-K=\exp(-\Theta_{a,b}(g))$.
+The same estimates hold for the excess of the right endpoint
+of the interval component of $K$ over $K$.
+\end{theorem}
+
+\begin{theorem}\label{t:side}
+If $3\le a\le b$, then for every finite $g$ and $m$ as above,
+\[
+               [1.40175,K+\eta_m]\subset D_g .
+\]
+An accumulation point of $D_g$ approached only from above
+must be strictly above $K+\eta_m$. Through $K+\eta_m$ the
+perfect kernel is already reached by the second derivative.
+Precisely, for every ordinal $\alpha\ge2$,
+\[
+ D_g^{(\alpha)}\cap[0,K+\eta_m]
+   =\Perf(D_g)\cap[0,K+\eta_m]
+   =D_g'\cap[\sigma,K+\eta_m],
+\]
+where $\sigma$ is the norm of a double ray with one extra leaf.
+For $a=2$ there is no accumulation point only from above.
+\end{theorem}
+
+The asymptotic upper bound concerns all masks with the prescribed
+degrees, including masks with missing incidences. The interval to
+the right uses short cycles in an otherwise tree-like graph. We
+first compare the determinant with the matching polynomial by a
+choice of complex phases. The masks realizing the interval are
+zero--one throughout.
+
+\section{An upper bound from the first moments}\label{s:upper}
+
+It suffices to bound finite masks, since the norm is the supremum
+over finite restrictions. Add infinite trees in the missing
+degree slots, completing the graph to an $(a,b)$-biregular graph
+of the same girth or greater. Write $B$ for the completed symmetric
+adjacency and $C$ for its row by column block. At every vertex
+the moments of $B$ of orders less than $g$ agree with those of
+$A$ on the corresponding side. Indeed every closed walk of such
+length lifts closed after cancelling immediate reversals.
+
+For any bounded adjacency $B$, factoring with $|B|^{1/2}$ and the
+spectral sign gives squared lengths $|B|_{ii}$. Rescale the two
+sides inversely to bound the Schur norm by the geometric mean of
+the two side maxima (or suprema). In particular $S\le K$.
+Since $\|B\|\le\sqrt{ab}$, polynomial approximation gives
+$M_g\le K+o(1)$. On finite biregular graphs the opposite
+asymptotic inequality follows by testing the trace norm of $C$
+against uniform weights,
+\begin{equation}\label{e:trace}
+ s(C)\ge \frac{\|C\|_1}{\sqrt{r c}}
+ =\frac{a+b}{2\sqrt{ab}}\,\frac{\Tr|B|}{r+c},
+\end{equation}
+where $r,c$ are the side sizes and the subscript denotes trace
+norm. In general $s(C)$ equals the maximum of
+$\|D_{\sqrt p} B D_{\sqrt p}\|_1$ over vertex probabilities $p$
+on a finite graph, with $D$ denoting a diagonal matrix.
+Indeed trace duality applied to the rectangular block maximizes
+over input contractions to the Schur map, and the two unit
+vectors testing its output give the square roots of the masses
+on the two sides, up to phases and scaling. The symmetric
+formula doubles the rectangular trace norm and is maximized
+at total mass $1/2$ on each side. The right side of
+\eqref{e:trace} tends to $K$ when the girth tends to infinity.
+Finite examples exist by \cite[\S5]{E}, or by the elementary
+covering argument in Section~\ref{s:match}. Consequently
+$M_g\to K$, so $K(a,b)$ is nondecreasing in each degree bound.
+
+\subsection*{Unequal degrees}
+Set $Z=C^*C/(ab)$, $Y=CC^*/(ab)$ and
+\[
+ h(x)=\sum_{j=0}^{n}\binom{2j}{j}4^{-j}(1-x)^j .
+\]
+On $0\le x\le1$, $h\ge1$ and
+$1-(1-x)^{n+1}\le \sqrt{x}\,h(x)\le1$, by comparing
+the binomial tail coefficientwise with the full series.
+Thus
+\[
+ xh(x)\le\sqrt{x},\qquad
+ h(x)^{-1}\le xh(x)+2(1-x)^{n+1}.
+\]
+Use the row and column Gram matrices
+\[
+ \sqrt{ab}\,Y h(Y),\qquad \sqrt{ab}\,h(Z)^{-1}
+\]
+with cross block $C$. They come from the factorization
+$(ab)^{-1/4} C h(Z)^{1/2}$ times
+$(ab)^{1/4} h(Z)^{-1/2}$. Choose the largest $n$ with
+$2(n+1)<g$, for $g$ large. The polynomial diagonal bounds
+therefore agree with those on the tree. The column operator
+$Z$ on the tree has spectrum in $[1-\rho,1]$. In fact orient
+toward an end. The part of $C$ mapping each parent column to
+its child rows is $\sqrt{b-1}$ times an isometry. The part
+summing child columns at their parent rows has norm
+$\sqrt{a-1}$. Use the reverse triangle inequality.
+Thus the row bound is at most $|A|_{uu}$ and the column
+bound is at most $|A|_{vv}+2\sqrt{ab}\,\rho^{n+1}$.
+The geometric mean gives the stated error. The two different
+Gram matrices avoid any error from the atom at zero on the
+row side.
+
+\subsection*{Equal degrees}
+With $a=b=d\ge3$ the tree spectral measure at a vertex has density
+\[
+ \frac{d\sqrt{4(d-1)-x^2}}{2\pi(d^2-x^2)}
+                         \quad (|x|\le 2\sqrt{d-1})
+\]
+and zero elsewhere. To see this, the resolvent of a forward
+branch at its root satisfies $h=1/(z-(d-1)h)$ with
+$h\sim1/z$ at infinity. The full diagonal is $1/(z-dh)$.
+Solving the quadratic and taking boundary values gives the
+density, with no poles off the indicated interval.
+In $x=d\cos\theta$ this measure has bounded density relative
+to angular measure.
+
+Use the nonnegative trigonometric polynomial
+$J_n(t)=c_n(\sin(nt/2)/\sin(t/2))^4$ normalized to integral
+one on $[-\pi,\pi]$. Its degree is $2n-2$ and
+$m_n=\int\cos t\,J_n(t)\,dt=1-O(n^{-2})$.
+Indeed the unnormalized integral is at least a constant
+times $n^3$ on $|t|\le1/n$ and the integrand is bounded
+by $O(\min(n^4,|t|^{-4}))$ everywhere. For large $n$ the
+even trigonometric polynomial
+\[
+ P(d\cos\theta)=\frac{d}{m_n}\int |\cos(\theta-t)|J_n(t)\,dt
+\]
+defines an algebraic polynomial $P$ of degree at most $2n-2$.
+By the triangle inequality $P(x)\ge|x|$ on $[-d,d]$.
+Its total excess in angular measure is $O_d(n^{-2})$, by
+integrating the convolution. The same holds in tree spectral
+measure by the density bound and nonnegativity. Taking
+$2n-2<g$ with $n\asymp g$ bounds every diagonal of $|B|$
+as required.
+
+\section{Matching polynomials and lifts}\label{s:match}
+
+For a finite bipartite graph $G$ on $N$ vertices set
+\[
+ Z_G(t)=\sum_{j\ge0}m_j(G)t^{-2j},\qquad
+ \mu_G(z)=\sum_{j\ge0}(-1)^j m_j(G)z^{N-2j}
+\]
+where $m_j$ counts matchings of size $j$. Take $t>0$.
+For a Hermitian adjacency $H$ with unit phases on the edges put
+\[
+ L_H(t)=\frac1N\log\det(I+\ii H/t)
+       =\frac1{2N}\Tr\log(I+H^2/t^2).
+\]
+The determinant is positive by bipartite symmetry.
+Define $L_T(t)$ by taking the diagonal of
+$\tfrac12\log(I+A^2/t^2)$ at the two kinds of roots of $T$,
+averaged with weights $b/(a+b)$ and $a/(a+b)$.
+
+\begin{lemma}\label{l:match}
+For every finite $(a,b)$-biregular graph,
+\[
+                   N^{-1}\log Z_G(t)\ge L_T(t).
+\]
+Suppose that along a sequence of such graphs every simple cycle
+of length less than $h$, where $h\to\infty$, has phase product
+$\pm\ii$ in the Hermitian adjacency $H$. Then
+$L_H(t)-N^{-1}\log Z_G(t)\to0$ at each $t>0$.
+\end{lemma}
+\begin{proof}
+We include the polynomial facts used here. All zeros of
+$\mu_G$ are in $[-b,b]$ for maximum degree at most $b$.
+Indeed split matchings at a vertex $v$ to get
+\[
+ \frac{\mu_G}{\mu_{G-v}}=z-\sum_{w\sim v}
+                              \frac{\mu_{G-v-w}}{\mu_{G-v}} .
+\]
+By induction the reciprocal of this ratio is the diagonal
+resolvent at the root of the tree of simple paths starting
+at $v$, joined by one-step extension. This follows from the
+same recursion by Schur complements, since the branches start
+at $w$ in $G-v$. The path tree has norm at most $b$.
+Any zero not inherited from $\mu_{G-v}$ gives a resolvent pole,
+so induction proves the bound. By pairing opposite roots,
+$N^{-1}\log Z_G(t)$ is the average of
+$\tfrac12\log(1+x^2/t^2)$ over the zeros, with multiplicity.
+
+In the characteristic polynomial of $H$ all terms through
+degree loss less than $h$ agree with $\mu_G$. A permutation
+cycle of length at least three cancels with its reversal when
+its phase product is imaginary. Transpositions give the matching
+terms. Thus the moments of orders less than $h$ agree by
+Newton's identities. Approximate the continuous logarithm
+above by polynomials on $[-b,b]$ to get the second assertion.
+
+For a double cover $G'$ of a bipartite graph one has
+$Z_{G'}(t)\le Z_G(t)^2$. Project a matching to $G$.
+Its components of positive degree are single paths, even
+cycles and doubled edges. Each path and cycle has at most
+two lifts, since choosing the copy for its first edge forces
+the remaining choices. Each doubled
+edge has just one lift. In the trivial double cover every
+choice of starting copy works since cycles are even.
+The projected weights are identical. This proves the inequality.
+
+Any finite graph admits a tower of double covers with girth
+tending to infinity. In one round give vertices a sheet label
+in $\{0,1\}^{E(G)}$ and flip the coordinate of an edge at
+each traversal. This factors into double covers by introducing
+one coordinate at a time. The girth strictly increases if
+finite, since a shortest nonbacktracking closed walk in the
+base is a simple cycle and flips nonzero parity. The same
+construction works for multigraphs, treating loops and parallel
+pairs as cycles of lengths one and two and using the two
+directions of a loop. On a tower from the given biregular
+graph, the normalized log matching polynomial therefore
+decreases weakly. Its limit is $L_T(t)$ by the second
+assertion with the girth as $h$, real unit entries, and
+local moment convergence. This proves the first assertion.
+\end{proof}
+
+\section{Cycles giving a strict gain}\label{s:gain}
+
+Fix an odd $m\ge3$. We construct finite $(a,b)$-biregular
+graphs in which vertex-disjoint marked $2m$-cycles have density
+$1/(m(a+b))$ per vertex and every unmarked simple cycle has
+length at least $h\to\infty$. Start on $bm$ rows and $am$
+columns with one marked cycle. Pair the remaining row and
+column slots arbitrarily, allowing parallel edges. Contract the
+marked cycle and take finite covers of the resulting multigraph
+of girth at least $h$ as in Lemma~\ref{l:match}. Expand
+every copy of the contracted vertex, preserving the original
+incidences of all other edges. The degree counts and cycle
+density follow. A simple cycle using an outside edge gives a
+closed trail on contraction, so has length at least $h$.
+In particular the expanded graphs are simple for $h\ge3$.
+
+Let $H_0$ give each marked cycle imaginary phase product by
+changing one edge and its reverse. All other entries on edges
+are one. Let $H_1$ be ordinary adjacency. We claim
+\begin{equation}\label{e:gain}
+ \liminf_{h\to\infty} L_{H_1}(t)\ge
+ L_T(t)+\frac{\mathbf1_{[1,2]}(t)}{m(a+b)}
+               \log\left(1+\frac2{(b+4)^{2m}}\right).
+\end{equation}
+Change the cycles one by one from imaginary product to one.
+For the current cycle take the Schur complement of its exterior
+in $tI+\ii H$. With $R$ the block from the cycle to its exterior
+in $H$, it is
+\[
+       tI+\ii H_{\rm cyc}+R(tI+\ii H_{\rm ext})^{-1}R^* .
+\]
+The last matrix has real diagonal in $[0,b/t]$ by bipartiteness
+and the bound on the squared lengths of the rows of $R$.
+Its off-diagonal entries tend uniformly to zero at fixed $t$
+over all the changes and all marked cycles. Indeed any path
+through the exterior between distinct cycle vertices would
+give an unmarked cycle on adding a cycle arc. Its length is
+at least $h-2m$. Approximate $(t+\ii x)^{-1}$ on $[-b,b]$
+by a polynomial to conclude.
+
+Write $w_j\in[t,t+b/t]$ for the diagonal of the complement.
+Up to a uniform $o(1)$ its determinant equals
+\[
+ \det(\operatorname{diag}(w)+\ii H_{\rm cyc})
+  =\sum_{M}\prod_{j\text{ missed by }M}w_j
+       +2(-1)^{m+1}\operatorname{Re}\omega ,
+\]
+where $M$ runs over matchings on the cycle and $\omega$ is its
+phase product. The sign follows from the two cyclic permutations.
+The matching sum is unchanged in this step and at least $t^{2m}$.
+For $1\le t\le2$ it is at most $(b+4)^{2m}$ by the row norm
+bound on the determinant at imaginary phase. Since $m$ is odd,
+the change adds two. Thus the log determinant gain per step
+has nonnegative lower limit at each $t$ and at least the
+indicated positive lower bound on $[1,2]$, uniformly in the
+step for fixed $t$. Sum, normalize, and apply
+Lemma~\ref{l:match} to $H_0$ to obtain \eqref{e:gain}.
+
+By integrating $\log(1+x^2/t^2)$ in $dt$ from zero to infinity,
+\[
+ \frac{\Tr|H_1|}N=\frac2\pi\int_0^\infty L_{H_1}(t)\,dt,
+ \qquad K=\frac{a+b}{\pi\sqrt{ab}}\int_0^\infty L_T(t)\,dt .
+\]
+Fatou's lemma, \eqref{e:trace} and \eqref{e:gain} give
+$\liminf s(G)\ge K+\eta_m$ on the expanded graphs.
+
+\begin{proof}[Proof of Theorem~\ref{t:main} given $S<K$]
+For every fixed size, all sufficiently late restrictions of
+that size have only the marked cycles. Delete a uniformly
+random edge of each surviving marked cycle. This gives a
+forest with the original degree bounds, of norm at most $S$.
+The expected deleted mask is $1/(2m)$ times a disjoint union
+of cycles of norm at most two, by the row bound. Convexity
+and the triangle inequality therefore bound the original
+restriction by $S+1/m<K$.
+
+We recall the interpolation argument of \cite[\S\S4--5]{E}.
+If all bounded restrictions eventually cost at most $U$ and
+the whole norms have lower limit at least $L>U$, every
+$x\in(U,L)$ belongs to the closed spectrum. A gap about $x$
+would give $U<y<x<z<L$ with no norm in $(y,z)$. A minimal
+restriction of norm at least $z$ then has at most
+$z^2/(z^2-y^2)$ vertices on either side by deleting a light
+coordinate in an optimal norm test. This contradicts the
+bounded restriction estimate. Closedness adds the endpoints.
+
+Finite biregular graphs of girth tending to infinity first
+give $[S,K]$. The expanded graphs with $2m\ge g$ give
+$[S+1/m,K+\eta_m]$ by the same argument. For any
+$x\in(S,K+\eta_m]$ with $x$ above the infinite tripod
+norm, connected interpolation \cite[Theorem 1.2]{C}
+also applies, since at fixed degrees each fixed-radius
+ball has bounded size. This yields a one-ended realization
+with every finite restriction strictly cheaper and every
+cofinite restriction of norm $x$. Section~\ref{s:upper}
+proves the remaining assertions, taking the smallest
+admissible odd $m$ for the exponential lower bound.
+\end{proof}
+
+\section{Comparing the two tree values}\label{s:join}
+
+\begin{lemma}\label{l:compare}
+For $3\le a\le b$ one has $S(a,b)<K(a,b)$.
+For $3\le a<b$ one even has $S(a,b)<K(a,b-1)$.
+\end{lemma}
+\begin{proof}
+Put $q=1/(a-1)$, $r=1/(b-1)$ and write $F(q,r)$ for the
+trace norm of symmetric path adjacency with successive weights
+$1,q,qr,q^2r,(qr)^2,\ldots$. The level formula of
+\cite[Theorem 1.1]{L} gives
+\begin{equation}\label{e:S}
+ S(a,b)=\tfrac12\big((1-r)F(q,r)+(1-q)F(r,q)\big).
+\end{equation}
+Indeed take the rooted tree with $a-1,b-1$ children
+alternately. It contains every finite tree of the prescribed
+bounds by rooting at a leaf and choosing the appropriate
+starting parity, so its norm is $S$. A probability used in
+the trace test may be equally shared within each level by
+concavity. Its total masses on the two colors may be taken
+equal by homogeneity on each side. Shifting by two levels
+preserves its energy since it spreads over identical subtrees.
+Sum $k$ consecutive such translates of any finitely supported
+trial. By concavity and homogeneity the energy is at least
+$k$ times the original. Its mass on each level is at most
+$1/2$. Compare by monotonicity to constant level masses
+$1/2$ on $2k+O(1)$ levels. Hence long constant profiles
+converge to the supremum after normalization. In the path
+formula the two kinds of starting levels have coefficients
+$1-r$ and $1-q$ after the first level, giving
+\eqref{e:S} by averaging.
+
+Let $b\to\infty$. By monotonicity and geometric summability,
+\[
+              S(a,b)\le 1-q+\sqrt{1+q^2}.
+\]
+For two small pairs we use a sharper bound. Group the edges
+of the path four at a time and sum the trace norms to get
+\[
+ \tfrac12 F(q,r)\le
+ \frac{\sqrt{(1+q^2)(1+q^2r^2)+2qr\sqrt{1+q^2+q^4}}}
+      {1-q^2r^2}.
+\]
+In fact the two squared singular values for four edges have
+sum $(1+q^2)(1+q^2r^2)$ and product $q^2r^2(1+q^2+q^4)$.
+Substitution gives $S(3,4)<1.515$, $S(3,5)<1.539$.
+
+For clarity we give the six lower bounds on $K$ and a
+rational recipe to check them.
+\[
+\begin{array}{c|rrrrrr}
+ (a,b)&(3,3)&(3,4)&(3,5)&(4,4)&(5,5)&(6,6)\\ \hline
+ n&80&20&32&64&12&20\\
+ K(a,b)>&1.516&1.550&1.620&1.722&1.781&2.000
+\end{array}
+\]
+At the degree-$b$ root $v$ take $X=A^2/(ab)$, and put
+$h_j=[(I-X)^j]_{vv}$. Starting with $c_0=1$, let
+$c_j=c_{j-1}(2j-3)/(2j)$ for $j\ge1$.
+Since $c_j<0$ for $j\ge1$ and $\sum c_j=0$, the binomial
+series gives
+\[
+ K=a[\sqrt X]_{vv}\ge a\sum_{j=0}^n c_j(h_j-h_n).
+\]
+For the entries of $X^k$ count closed walks of length $2k$
+and divide by $(ab)^k$. At distance $j$ the number of
+outward choices is $b$ for $j=0$, $a-1$ for odd $j$ and
+$b-1$ for positive even $j$, with one inward choice if $j>0$.
+The companion \texttt{sided-girth.py} gives the full rational
+calculation. Now use the table and monotonicity of $K$.
+The bound $1-q+\sqrt{1+q^2}$ is below $1.620,1.722,1.781$
+for $a=3,4,5$ respectively, and always below two.
+This proves both assertions.
+\end{proof}
+
+\begin{lemma}\label{l:two}
+For $a=2$ and $b\ge3$ one has $S<K$.
+\end{lemma}
+\begin{proof}
+We extend the signed square root argument of
+\cite[\S6]{T} from a cubic to a $b$-regular tree. Suppose equality
+and take finite vertex trials $p$ with
+$\|D_{\sqrt p} A D_{\sqrt p}\|_1\to K$, with mass one half on each color
+by the trace formula above. Set
+$w_i=|A|_{ii}/K$, $R=D_{p/w}$, $Q=|A|^{1/2}$.
+The two weights $w$ on opposite colors multiply to one.
+Thus $U=R^{1/2}Q$, $V=R^{1/2}(\operatorname{sgn} A)Q$
+satisfy $\|UV^*\|_1\to K$ while their squared
+Hilbert--Schmidt norms are $K$. A polar unitary on the finite
+output space aligns them with Hilbert--Schmidt error tending
+to zero. Hence $\|U^*U-V^*V\|_1\to0$, and multiplication
+on both sides by $Q$ gives
+\[
+                   \big\||A| R |A|-ARA\big\|_1\to0.
+\]
+
+The degree-$b$ vertices form the vertices of a $b$-regular
+tree $Y$ on suppressing all degree-two vertices. On that
+side $A^2=bI+A_Y$. Conjugate by alternating signs of $Y$.
+The corresponding block of $|A|$ becomes
+$W=(bI-A_Y)^{1/2}$, with common diagonal $d>0$ and
+off-diagonals $-a_n<0$ at distance $n\ge1$. Strict negativity
+follows from the binomial series and a walk joining the vertices.
+
+Orient $Y$ toward one end. At each vertex $z$ pick two distinct
+child branches. Take pairs $x,y$ of descendants at depth $n$
+through the first and second branch respectively. At such
+a pair $ARA$ vanishes, while
+\[
+       (W R_Y W)_{xy}\ge a_n^2 R_{zz}-d a_{2n}(R_{xx}+R_{yy}),
+\]
+where $R_Y$ is the restriction of $R$ to this color.
+There are $M^2$ pairs per $z$ with $M=(b-1)^{n-1}$, and each
+vertex occurs at most $M$ times as an endpoint, by its unique
+ancestor at depth $n$. The matrix selecting the pairs has
+operator norm at most $M$ by row and column sums.
+Sum the inequality and apply trace duality for fixed $n$.
+Since $\Tr R_Y$ is a fixed positive constant, the limit gives
+$a_{2n}/d\ge M(a_n/d)^2$. Iterating at $n=2^j$ forces
+$2^{-j}\log(a_{2^j}/d)\to+\infty$, contradicting boundedness.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:side}]
+For $a\ge3$, \cite[Theorem 1.1]{O} gives
+$[1.40175,S(a,a)]\subset D_\infty$.
+The intervals $[S(a,j),K(a,j)]$ for $a\le j\le b$
+overlap by Lemma~\ref{l:compare}. Apply Theorem~\ref{t:main}
+at the last pair. Below $\sqrt2$, every accumulation point
+is approached from below by \cite[Theorem 1.2 and proof]{R},
+and the second derivative agrees with the perfect kernel
+and with the first derivative above or at $\sigma$ by
+\cite[Theorem 1.2]{P}. The interval just proved contains
+$\sqrt2$ in its interior and is perfect. Its points above
+$1.40175$ are approached from below, including its upper
+endpoint. This gives all the stated conclusions.
+For $a=2$ the finite column bound implies $M_g<\sqrt2$
+by \cite[Theorem 1.1]{D}, so the same left limit result
+applies throughout.
+\end{proof}
+
+For forests with equal bounds the same conclusions about
+approach from below and the derivatives hold throughout,
+using $S(a,a)$ as endpoint. For unequal bounds the forest
+argument here reaches $S(a,a)$. For finite $g$ the right
+neighborhood in Theorem~\ref{t:main} uses actual cycles.
+Whether a point strictly past that neighborhood can be
+approached only from above remains open.
+
+\begin{thebibliography}{R}
+\bibitem{C} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/connected.pdf}{Connected interpolation for Schur idempotent norms}.
+\bibitem{D} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/designs.pdf}{Two degree bounds for Schur idempotents. Extremal designs and the gap at the top}.
+\bibitem{E} Etz--Gray, \href{https://github.com/Jason1649/Math/blob/main/staging/idempotent-norms/papers/row-degree/Row-Degree-and-Schur-Idempotent-Norms.tex}{Row degree and the set of norms of idempotent Schur multipliers}.
+\bibitem{L} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/levels.pdf}{Changing the number of children in the Schur norm of a tree}.
+\bibitem{O} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/observations.pdf}{Observation boxes for the trace at a vertex and a tree interval of Schur norms}.
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/kernel.pdf}{The second derivative of the Schur idempotent norm spectrum is perfect}.
+\bibitem{R} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/realization.pdf}{Connected realization of the entire Schur idempotent spectrum and its accumulation points}.
+\bibitem{T} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/tripod.pdf}{The tripod threshold for Schur idempotent norms}.
+\end{thebibliography}
+\end{document}

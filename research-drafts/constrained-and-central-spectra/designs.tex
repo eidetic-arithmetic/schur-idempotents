@@ -1,0 +1,328 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\title{Two degree bounds for Schur idempotents\\
+Extremal designs and the gap at the top}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+We bound the Schur multiplier norm of zero--one matrices with row
+and column bounds $a,b$. The extremal value is attained precisely by
+masks containing an entire Steiner design component. It is isolated
+by an explicit gap of sharp order $b^{-3}$ for fixed $a$ whenever
+the design exists. This determines the maximum for every pair $(2,b)$
+and relates the equal-degree problem to projective planes. For each
+fixed row bound we compute the first-order loss from $\sqrt a$ as the
+column bound tends to infinity through all integers.
+\end{abstract}
+\maketitle
+
+\section{The extremal problem}
+Let $\R_{a,b}$ be the set of Schur multiplier norms $s(C)$ of zero--one
+matrices with at most $a$ ones per row and $b$ ones per column.
+The multiplier acts on operators between the corresponding complex
+$\ell^2$ spaces. The set is closed by \cite[\S4]{EG}, using stability
+under restrictions and countable disjoint sums. It has a maximum
+$M_{a,b}$, since factoring against the column coordinate vectors
+gives $s(C)\le\sqrt a$. We address the top of the spectrum in the
+last question of \cite[\S9]{EG}.
+
+By transposition assume $2\le a\le b<\infty$. Set
+\[
+ d=b(a-1),\quad v=d+1,\quad r=\sqrt{b-1},\quad R=\sqrt{ab},
+ \qquad U_{a,b}=\sqrt{\frac ab}\,\frac{R+d r}{v}.
+\]
+A design here means a collection of $a$-subsets of $v$ points such
+that every pair occurs exactly once, also called a $2$-$(v,a,1)$
+design. Each point is then in $b$ blocks. Its mask has blocks for
+rows and points for columns. Components refer to the bipartite graph
+of a mask.
+
+\begin{theorem}\label{th:main}
+We have $M_{a,b}\le U_{a,b}<\sqrt a$. A mask has norm $U_{a,b}$
+if and only if it has a design component. More precisely, put
+\[
+ \theta=\frac1{ab-1+\sqrt{ab(b-1)}},\quad
+ P=a(1-(a-1)\theta),\qquad
+ \Delta=\frac{2\theta^3}{(1-d\theta)(1+\theta)^2(1+d\theta)}.
+\]
+Every mask without a design component satisfies
+\begin{equation}\label{eq:gap}
+ s(C)^2\le U_{a,b}^2-P\Delta .
+\end{equation}
+\end{theorem}
+
+\begin{cor}\label{cor:examples}
+For all $b\ge2$,
+\[
+ M_{2,b}=\frac{2+\sqrt{2b(b-1)}}{b+1}.
+\]
+The extremal component is edge--vertex incidence of $K_{b+1}$.
+For $a=b=k\ge3$,
+\[
+ M_{k,k}\le\frac{k+k(k-1)\sqrt{k-1}}{k^2-k+1}
+\]
+with equality exactly when a projective plane of order $k-1$ exists.
+\end{cor}
+\begin{proof}
+For $a=2$ take all pairs. For $a=b$ a design has $v$ blocks.
+Any one meets $a(b-1)=v-1$ other blocks in a single point each,
+so any two lines meet. For $k\ge3$ the usual nondegeneracy follows
+by taking a noncollinear triple and a point outside its three lines,
+whose union has $3k-3<v$ points.
+\end{proof}
+Thus even an exact decision about one candidate endpoint for every
+equal degree would decide the projective plane existence problem.
+For example, the degree bounds $(2,3)$ give
+maximum $(1+\sqrt3)/2$, and the Fano plane gives maximum
+$(3+6\sqrt2)/7$ for $(3,3)$.
+
+\begin{theorem}\label{th:asymptotic}
+Fix $a\ge2$.
+\begin{enumerate}
+\item Whenever the design exists, the distance from $U_{a,b}$ to the
+next smaller point of $\R_{a,b}$ is $\Theta_a(b^{-3})$ as $b\to\infty$.
+\item Through all integer values of $b$,
+\[
+ 0\le U_{a,b}-M_{a,b}
+      =O_a\left(\frac{\log b}{b^2}\right),
+ \qquad
+ \lim_{b\to\infty}b\left(1-\frac{M_{a,b}}{\sqrt a}\right)
+       =\frac{\sqrt a-1}{2(\sqrt a+1)}.
+\]
+\end{enumerate}
+\end{theorem}
+The construction for part (2) is elementary and does not require
+design existence results. For part (1), examples with unbounded $b$
+when $a$ is a prime power include the points and affine lines of
+$\mathbb F_a^m$, with $b=(a^m-1)/(a-1)$.
+
+\section{The graph on the columns}
+Associate to $C$ the simple graph on its columns in which two distinct
+vertices are adjacent if they occur together in at least one row.
+Write $B$ for its adjacency operator. It has degrees at most $d$.
+Ignoring multiplicities is important for columns that occur together
+many times. Each row of size $k$ is the indicator of a $k$-clique.
+
+\begin{lemma}\label{lem:resolvent}
+For any simple graph of maximum degree at most $d$, $0<z<1/d$,
+and vertex $j$,
+\[
+ [(I-zB)^{-1}]_{jj}\le
+ Q(z):=\frac1{d+1}\left(\frac1{1-dz}+\frac{d}{1+z}\right).
+\]
+Unless the component of $j$ is $K_{d+1}$, the upper bound decreases by
+at least $2z^3/((1-dz)(1+z)^2(1+dz))$.
+\end{lemma}
+\begin{proof}
+Write $f(t)=(1-zt)^{-1}$. Its quadratic majorant on $[-d,d]$ is
+\[
+ H(t)=\frac1{1+z}+\frac{z(t+1)}{(1+z)^2}
+         +\frac{z^2(t+1)^2}{(1-dz)(1+z)^2},
+ \qquad H(t)-f(t)=
+ \frac{z^3(d-t)(t+1)^2}{(1-dz)(1+z)^2(1-zt)}.
+\]
+The diagonal of $H(B)$ is maximal at degree $d$, since $B_{jj}=0$
+and $(B^2)_{jj}=\deg(j)$. This maximum is $Q(z)$ by evaluation
+on a clique, whose two eigenvalues $-1,d$ are contact points.
+
+For the strict estimate, let $S$ be the closed neighborhood of $j$.
+Since $(I+B)e_j=\mathbf1_S$,
+\[
+ [(dI-B)(I+B)^2]_{jj}=d|S|-2|E(S)|.
+\]
+If $|S|=d+1$ and $S$ is not complete, this is at least two.
+If $|S|\le d$, it is at least $|S|(d+1-|S|)\ge d\ge2$.
+A complete $S$ of size $d+1$ is a whole component.
+The result follows by spectral calculus using $1-zt\le1+dz$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Take $z=\theta$, so $0<z<1/d$ since $1/z-d=r(R+r)$.
+Use column vectors $(I-zB)^{-1/2} e_j$ and row vectors
+$(I-zB)^{1/2}\mathbf1_E$ for the row supports $E$.
+Cross inner products recover $C$. For $k=|E|$ the row squared length is
+\[
+ k-zk(k-1)\le a-za(a-1)=P,
+\]
+since $2z(a-1)<1$. The column squared lengths are at most $Q(z)$
+by Lemma~\ref{lem:resolvent}. A factorization with row and column
+squared lengths at most $P,Q$ gives Schur norm at most $\sqrt{PQ}$,
+by the Hilbert space factorization formula \cite[\S2]{G}.
+Using $1/z+1=R(R+r)$ and $v=R^2-r^2$ gives
+$PQ(z)=U_{a,b}^2$.
+
+If a column component is $K_v$, all $d$ other columns at every
+vertex must be supplied by exactly $b$ rows of size $a$, without
+any pair repeated. The rows meeting these columns stay in the
+component, hence give exactly a design. This proves \eqref{eq:gap}
+when no design occurs.
+
+For the converse, let $C$ be a design mask. Then
+$C^*C=(b-1)I+J$, with $J$ all ones. For any finite mask with $m$
+rows and $n$ columns,
+\begin{equation}\label{eq:trace}
+ s(C)\ge\frac{\|C\|_1}{\sqrt{mn}},
+\end{equation}
+where $\|\cdot\|_1$ denotes trace norm. Test a polar contraction
+of $C$ against the two constant unit vectors after masking.
+The singular values of the design mask are $R$ once and $r$ with
+multiplicity $d$, and $m=vb/a$. This gives $U_{a,b}$ and thus
+equality for every mask with such a component by restriction.
+Finally $(R+d r)/v<\sqrt{(R^2+d r^2)/v}=\sqrt b$.
+\end{proof}
+
+\section{The first gap below the extremal design}
+\begin{proof}[Proof of Theorem~\ref{th:asymptotic}(1)]
+The lower bound follows from \eqref{eq:gap} since
+$P\to a$, $b\theta\to1/(a+\sqrt a)$ and $d\theta$ stays away
+from one. The next smaller point exists by closedness and the gap.
+
+Take two disjoint copies of a design. In one specified block of
+each copy exchange the same specified point with its counterpart
+in the other copy. The resulting mask $C$ still has row degree $a$
+and column degree $b$. No pair occurs twice. Its column graph $B$
+is obtained from two disjoint $K_v$ by deleting $2(a-1)$ edges and
+adding the same number across the two copies. Both original cliques
+stay connected after the deletions because the deleted edges in
+each lie in a star of degree $a-1<d$. The graph is connected on $2v$
+vertices, so the norm is strictly smaller than $U_{a,b}$.
+
+We estimate the loss in \eqref{eq:trace}. Put $N=C^*C=bI+B$.
+For $0\le t\le R^2$ put
+\[
+ H(t)=r+\frac{t-r^2}{2r}-\frac{(t-r^2)^2}{2r(R+r)^2}.
+\]
+Writing $y=\sqrt t$ gives
+\[
+ H(t)-y=(t-r^2)^2(R^2-t)
+       \frac{R+y+2r}{2r(y+r)^2(R+r)^2(R+y)}.
+\]
+The last factor is $O_a(b^{-5/2})$ uniformly. The normalized trace
+of $H(N)$ is still $(R+d r)/v$, since $B$ is simple and $d$-regular,
+so the first two moments agree with those of the two original cliques.
+Moreover
+\[
+ \frac1{2v}\Tr (B+I)^2(dI-B)=O_a(1).
+\]
+Indeed, the trace vanishes before the exchange, and all lower moments
+are unchanged. A change in $\Tr B^3$ is six times the change in the
+triangle count. Each deleted edge loses at most $d-1$ triangles.
+The spectrum of $N$ lies in $[0,R^2]$ by the degree bounds.
+Consequently $\Tr\sqrt N/(2v)$ is at least
+$(R+d r)/v-O_a(b^{-5/2})$. Multiplying by $\sqrt{a/b}$ proves
+the matching upper bound for the gap.
+\end{proof}
+
+\section{Near-extremizers at every column bound}
+\begin{lemma}\label{lem:pack}
+For fixed $a$ there is a family of $a$-subsets of $n$ points covering
+each pair at most once and missing at most $O_a(\log(2n))$ pairs
+at each point.
+\end{lemma}
+\begin{proof}
+Split the points as evenly as possible into $a$ groups. Pad each
+with auxiliary points to a common size $m\ge\lceil n/a\rceil$
+with $m\equiv1\pmod{(a-1)!}$, taking the smallest such $m$.
+The total number added is $O_a(1)$. Label the groups by
+$i=0,\ldots,a-1$, each identified with $\mathbb Z/m\mathbb Z$.
+For $x,y\in\mathbb Z/m\mathbb Z$ take the block consisting of
+$x+iy$ in group $i$ for every $i$. Any two points of different
+groups determine a unique block since all nonzero group differences
+are units modulo $m$. Discard blocks meeting an auxiliary point.
+Each original point loses at most $O_a(1)$ blocks at this step.
+Recurse inside the original groups, stopping at size less than $a$.
+There are $O_a(\log(2n))$ levels along the branch of each point.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:asymptotic}(2)]
+Apply Lemma~\ref{lem:pack} at $n=v$ and let $C$ be the block mask.
+Write $D=\operatorname{diag}(b_j)$ for the point degrees, so
+$b-O_a(\log b)\le b_j\le b$. Let $L$ be the simple graph of missing
+pairs, also denoting its adjacency matrix by $L$. We have
+\[
+ C^*C=D-I+J-L,\qquad S=\Tr D=vb+O_a(v\log b).
+\]
+Use the polar contraction of $CD^{1/2}$, testing against the
+constant unit row vector and the unit column-side vector with
+entries $\sqrt{b_j/S}$. Since the number of rows is $S/a$,
+\begin{equation}\label{eq:weighted}
+ s(C)\ge\frac{\sqrt a}{S}\Tr\sqrt X,\qquad
+ X=D^{1/2}C^*CD^{1/2}.
+\end{equation}
+
+To evaluate this bound, write
+\[
+ Y=D^2-D+D^{1/2}J D^{1/2},\qquad E=X-Y=-D^{1/2}LD^{1/2}.
+\]
+For large $b$, both $X$ and $Y$ are bounded below by $(b^2/2)I$
+since $\|L\|=O_a(\log b)$. We claim
+\[
+ \Tr\sqrt X\ge\Tr\sqrt Y-O_a(\log b).
+\]
+Indeed, writing $Z=\sqrt X-\sqrt Y$, expansion gives
+\[
+ \Tr Z=\tfrac12\Tr Y^{-1/2}E-\tfrac12\Tr Y^{-1/2}Z^2.
+\]
+The first term is nonnegative. The off-diagonal entries of
+$Y^{-1/2}$ are nonpositive, as seen by integrating
+$(Y+tI)^{-1}$ against $dt/(\pi\sqrt t)$ on $(0,\infty)$.
+For a positive diagonal matrix $A$, the inverse of $A+uu^*$
+is $A^{-1}-A^{-1}uu^*A^{-1}/(1+u^*A^{-1}u)$, and here
+$u_j=\sqrt{b_j}$. Also $\sqrt X Z+Z\sqrt Y=E$, so taking the
+Hilbert--Schmidt inner product with $Z$ gives
+$\|Z\|_2\le\|E\|_2/(\sqrt2\,b)$. The squared Hilbert--Schmidt norm
+of $E$ is $O_a(vb^2\log b)$ by the number of missing pairs.
+Thus $\Tr Y^{-1/2}Z^2=O_a(v\log b/b)=O_a(\log b)$ as claimed.
+
+Ordered eigenvalues cannot decrease under the positive rank-one
+addition to $D^2-D$. The largest eigenvalue of $Y$ is at least
+$\min_j b_j(b_j-1)+S=ab^2-O_a(b\log b)$ by testing on $u$.
+Keeping this increase in the top eigenvalue gives
+\begin{align*}
+ \Tr\sqrt Y
+ &\ge \sum_j\sqrt{b_j(b_j-1)} + b(\sqrt a-1)-O_a(\log b)\\
+ &\ge S-v/2+b(\sqrt a-1)-O_a(\log b).
+\end{align*}
+Substitute in \eqref{eq:weighted}, use $v=b(a-1)+1$, and expand
+$U_{a,b}$ to get
+\[
+ 1-\frac{\sqrt a-1}{2(\sqrt a+1)b}-O_a\left(\frac{\log b}{b^2}\right)
+ \le\frac{s(C)}{\sqrt a}\le\frac{U_{a,b}}{\sqrt a}
+ =1-\frac{\sqrt a-1}{2(\sqrt a+1)b}+O_a(b^{-2}).
+\]
+This proves the assertion.
+\end{proof}
+
+\section{An inverse question}
+As $x$ increases to $\sqrt a$ from below, the least column bound
+allowing \emph{some} norm at least $x$ under row bound $a$ is
+asymptotic to
+\[
+ \frac{\sqrt a(\sqrt a-1)}{2(\sqrt a+1)(\sqrt a-x)}.
+\]
+This follows by monotonicity and Theorem~\ref{th:asymptotic}.
+In particular every realization of $\sqrt a$ with the minimum
+row bound has unbounded column degree, including the connected ones
+in \cite{C}. Requiring the exact value $x$ instead of a norm at
+least $x$ raises a different interpolation question. The isolated
+design endpoint shows why a maximum alone cannot settle it.
+
+\begin{thebibliography}{EG}
+\bibitem{EG} N. Etz and J. Gray, \emph{Row degree and the set of norms
+of idempotent Schur multipliers}, version 1.0,
+\href{https://doi.org/10.5281/zenodo.25303561}{doi:10.5281/zenodo.25303561}.
+\bibitem{G} J. Gray, \emph{Strict separation of idempotent multiplier norms},
+\href{https://github.com/Jason1649/Math/tree/main/papers/07-Fourier-Norm-Spectra/Separation-of-Idempotent-Norms}{Fourier norm spectra manuscripts}.
+\bibitem{C} \emph{Connected interpolation for Schur idempotent norms},
+\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/connected.pdf}{research note in this directory}.
+\end{thebibliography}
+\end{document}

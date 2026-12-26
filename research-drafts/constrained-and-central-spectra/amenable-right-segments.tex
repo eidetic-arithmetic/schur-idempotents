@@ -1,0 +1,362 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.83in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\id}{\mathbf 1}
+\title[Signs of lifts of long segments]{Signs of lifts of long segments\\
+in nonbipartite cubic graphs}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+On the cover recording edge counts modulo three, the square root of
+the signless Laplacian has a definite sign between the endpoints of
+every lifted geodesic, under a high girth assumption and a polynomial
+spectral gap at the bottom. This holds for unbounded distances in a
+single amenable graph. The argument also handles uniformly
+quasigeodesic segments. We take a first return operator on whole
+fibers, use the gap to localize its errors, then pass to a single
+lift. An excursion avoiding that lift needs almost twice as many
+steps on the line as the distance, unless the errors already pay
+for a substantial fraction of the distance.
+\end{abstract}
+\maketitle
+
+\section{The sign on the whole segment}
+Let $Y$ be a simple connected cubic graph. Choose one orientation
+of each edge. Its cover $X$ recording edge counts modulo three has
+vertices $(y,f)$, with $f$ a finitely supported function on the
+edges with values in $\F_3$. Traversing an edge adds its signed
+basis vector to $f$. Take the connected component of one vertex.
+Let $A$ denote adjacency on $X$ and $P=A/3$. Write
+\[
+   h=h(u)=u(1+2h^2),\qquad 0<h\le1/2,\qquad 0<u\le1/3
+\]
+for the tree first hit series.
+
+\begin{theorem}\label{t:line}
+Fix $L\ge1$ and $B>0$. Suppose $Y$ has girth at least $g$ and
+$P\ge -1+g^{-B}$. For $g$ sufficiently large depending only on
+$L,B$, let $(y_i)_{i=0}^d$ be a path in $Y$ with
+\[
+                      \dist_Y(y_i,y_j)\ge |i-j|/L.
+\]
+For any lift $(v_i)_{i=0}^d$ in $X$, $d>0$, there are constants
+$c,C>0$ depending only on $L,B$ such that, with $\eps=e^{-cg}$,
+\[
+ C^{-1} h^d e^{-\eps d}
+  \le (-1)^d (I+uA)^{-1}_{v_0,v_d}
+  \le C h^d e^{\eps d}.
+\]
+In particular for the balanced cubic square root,
+\[
+ C^{-1} d^{-3/2} 2^{-d}e^{-\eps d}
+ \le (-1)^{d+1}(\sqrt{2I+2P})_{v_0,v_d}
+ \le C d^{-3/2} 2^{-d}e^{\eps d}.
+\]
+\end{theorem}
+
+Here the path need not come from a relation in any group. The
+estimates concern matrix entries, including their sign, with all
+walks allowed. They apply on infinite amenable examples in
+Section~\ref{s:examples}. They do not require an upper spectral gap.
+
+\section{First return to all the fibers}\label{s:first}
+
+Put $\kappa=g^{-B}$ and $s=3u$. Over each $y_i$ keep its whole
+fiber, writing $E$ for their union and $D$ for the complement.
+Use the subscripts $E,D$ on operators for compression and rectangular
+blocks. Set
+\[
+          H=-u A_{EE}+u^2 A_{ED}(I+sP_{DD})^{-1} A_{DE}.
+\]
+Thus $(I+u A)^{-1}_{EE}=(I-H)^{-1}$ by the Schur complement.
+This is the signed first return matrix, defined by the inverse also
+at $s=1$. Each pair of consecutive fibers is connected by a
+bijection. Identify all the fibers along the segment by these
+bijections, so that the canonical vertices $v_i$ all have the
+same fiber index. Conjugate $H$ by $(-1)^i$ on the $i$th fiber,
+calling the result $M$. On the segment define the scalar matrix
+\[
+ J_{ij}=u\id_{|i-j|=1}+b_i u h\id_{i=j},
+ \qquad b_i=1+\id_{i=0}+\id_{i=d}.
+\]
+The second diagonal term at an endpoint accounts for its extra
+edge off the segment.
+
+\begin{lemma}\label{l:error}
+For some $c_0>0$, writing $J$ also for the matrix tensored
+with the identity on the fiber, we have
+\[
+          M=J+\sum_{\ell\ge1} E^{(\ell)},\qquad
+          \|E^{(\ell)}_{ij}\|\le C e^{-c_0g} e^{-c_0\kappa\ell}.
+\]
+Every nonzero entry of $E^{(\ell)}_{ij}$ connects states that
+can be joined by a walk of length at most $\ell$ over $Y$,
+without traversing a segment edge. In particular $|i-j|\le L\ell$.
+\end{lemma}
+\begin{proof}
+Take $N=\lfloor g/(10(L+1))\rfloor$. No edge joins nonconsecutive
+vertices of the segment for large $g$. Any excursion with interior
+outside the segment, of length less than $N+2$ starting off the
+segment, can only return to its starting vertex. Indeed an excursion
+to a different vertex would give a circuit of length at most
+$(L+1)(N+2)$, by erasing loops on the excursion. The same local
+tree argument gives exactly the tree diagonal terms up to this
+length. They have zero net edge counts. The full tree excursion
+sum per available first edge is $u h$, and the omitted tree tail
+is $O(e^{-cg})$ since cubic tree adjacency has norm $2\sqrt2$.
+It is a scalar error supported at the starting state.
+
+After the first $N$ terms of the inverse power series in $-sP_{DD}$,
+write the remaining operator as
+\[
+       (-sP_{DD})^N\frac1{1+s}
+               \sum_{j\ge0}
+                  \left(\frac{s}{1+s}(I-P_{DD})\right)^j .
+\]
+The norm of the operator in parentheses is at most $1-\kappa/2$
+by compression. For any one fiber the block of
+$A_{ED}P_{DD}^N$ with output on that fiber has norm at most
+$3(2\sqrt2/3)^N$. Indeed apply its adjoint to that fiber.
+Up to length $N+1$ the balls from its distinct states are
+disjoint, since a path of length at most $2N+2$ between two such
+states would project to a closed tree walk and give identical
+counts. Each ball is a tree, and the nonnegative kernel with
+deletions is bounded by the unrestricted tree kernel. This
+proves the block bound. Use $\ell=N+j+2$ for the resulting
+terms. Powers of $I-P_{DD}$ only allow steps inside $D$ and
+stays. The support assertion follows, and the scalar tree tail
+can be included at $\ell=N+2$. Reducing $c_0$ absorbs this offset.
+\end{proof}
+
+\section{A detour must cross twice}\label{s:twice}
+
+Split $E$ into the canonical vertices $V=\{v_i\}$ and the rest
+$W=E\setminus V$. The norm of $M$ is less than one, since the
+row sums of $J$ are at most $5/6$, and the errors have row and
+column sums of block norms $O(e^{-c_0g}\kappa^{-2})$. Put
+\[
+       M_0=M_{VV}+M_{VW}(I-M_{WW})^{-1}M_{WV}.
+\]
+This is the first return to the single lifted segment after
+the same sign conjugation. In particular the signed entry in the
+first assertion of Theorem~\ref{t:line} is
+$(I-M_0)^{-1}_{0d}$.
+
+\begin{lemma}\label{l:small}
+For some $c_1,c_2>0$ we have
+\[
+        |(M_0-J)_{ij}|\le C e^{-c_1g}h^{|i-j|}
+                                      e^{-c_2\kappa|i-j|}.
+\]
+\end{lemma}
+\begin{proof}
+Expand the inverse in the formula for $M_0$. The terms without
+errors are exactly $J$. In a term with $q\ge1$ errors of lengths
+$\ell_1,\ldots,\ell_q$, the intervening parts are $q+1$ runs
+of $J$, allowing empty runs. Only the first and last states are
+canonical, by the projections in the formula. Write $w_\nu$ for
+the range of each run (largest minus smallest index visited),
+$w=\sum w_\nu$, $r$ for the number of its direct steps summed over
+all runs (diagonal entries do not count), and $d'=|i-j|$.
+
+We claim the following necessary conditions for a nonzero term
+with these runs and prescribed error blocks, for a constant $C_L$:
+\[
+              w\ge d',\qquad
+              r\ge2d'-C_L\sum_{\nu=1}^q(\ell_\nu+1).
+\]
+Indeed read any contributing sequence in the actual fibers,
+undoing their identifications. Only direct steps use segment
+edges. Each of the $d'$ edges between the endpoints must be used,
+by its prescribed nonzero count modulo three. This gives the
+first inequality. For each error starting at index $p$ with length
+$\ell$, mark the interval of indices
+$[p-L\ell-1,p+L\ell+1]$ and all edges it meets.
+Consider a required edge outside all marked intervals. If crossed
+only once by direct steps, all errors before that crossing lie
+on one side and all later errors on the other, since no error
+can jump across it. In addition the sets of off-segment edges
+touched by the two collections are disjoint. Their base balls of
+the indicated radii $\ell$ are disjoint by the distance assumption
+on the segment. All off-segment counts at the crossing must
+therefore be unchanged from the initial counts, since they agree
+again at the end. All segment counts at the crossing also have
+their canonical values. To see this for edges on the starting
+side use the final counts, and for edges on the other side use
+the initial counts. Thus the direct crossing is between canonical
+states, impossible in a term with an error and no intermediate
+canonical visit. Counting the marked edges gives the second
+inequality. This support argument applies to the operator products
+before taking norms, by the finite propagation in Lemma~\ref{l:error}.
+
+We sum the absolute bounds. Weight each direct step of $J$ by
+an additional $e^\gamma$, with $\gamma=\gamma_0\kappa$ and
+$\gamma_0>0$ sufficiently small depending on $L,c_0$.
+On the full line with diagonal $uh$ and new step weight $u e^\gamma$
+the Green kernel is
+\[
+       C_\gamma h_\gamma^{|i-j|},\qquad
+        \frac{h_\gamma}{1+h_\gamma^2}
+                   =\frac{u e^\gamma}{1-uh},\quad 0<h_\gamma<1.
+\]
+This follows by substitution, with
+$C_\gamma=((1-uh)^2-4u^2 e^{2\gamma})^{-1/2}$ uniformly bounded.
+The Green kernel for the weighted finite $J$ is bounded above
+by this full-line kernel. Indeed removing the two outside
+half-lines adds $u e^\gamma h_\gamma\ge u h$ to the diagonal
+at each endpoint. At $\gamma=0$ one has $h_0=h$ and
+\[
+      \partial_\gamma\log h_\gamma
+           =\frac{1+h_\gamma^2}{1-h_\gamma^2}\le 1.8
+\]
+for small enough $\gamma_0$, since at zero the ratio is at most
+$5/3$. Thus $h_\gamma\le h e^{1.8\gamma}$.
+
+For a fixed starting index the sum of weights of direct runs of
+range $k$, including diagonal stays and the added weight, is at
+most $C(k+1)^2 h_\gamma^k$. Choose the extreme indices and the
+endpoint, and sum by three Green kernels, to one extreme, across
+to the other, and to the endpoint. The two possible orders give
+only a constant. This also bounds runs with forbidden intermediate
+states, since projections have norm one.
+
+By the conditions above, removal of the added weight costs at most
+\[
+            e^{-2\gamma d'}\prod_\nu e^{C_L\gamma(\ell_\nu+1)} .
+\]
+Extract $h^{d'}e^{1.9\gamma d'}$ from the run bounds using
+$w\ge d'$ and $he^{1.9\gamma}<1$. This leaves
+$e^{-.1\gamma k}$ to sum the polynomial for each separate run,
+giving $O(\gamma^{-3})$ each. For each error starting index
+there are at most $2L\ell+1$ possible destination indices.
+Use Lemma~\ref{l:error} and choose $C_L\gamma_0<c_0/2$.
+The sum per error is then at most
+$C e^{-c_0g}\kappa^{-2}$ including the displayed cost.
+The geometric sum over $q\ge1$ is exponentially small in $g$,
+since $\kappa^{-1}$ is polynomial. What remains in $d'$ is
+$h^{d'}e^{-.1\gamma d'}$, as required.
+\end{proof}
+
+\section{Inverting with the tree ratio}
+\begin{proof}[Proof of Theorem~\ref{t:line}]
+We refine the positive cone argument of \cite[Lemma~5.2]{A}.
+Let $R=M_0-J$. Interpolate from $J$ to $M_0$ and write $f$ for
+any column of the inverse of $I-J-\theta R$, $0\le\theta\le1$.
+The row bound ensures invertibility. Choose
+$\delta=e^{-c_1g/2}$ with $c_1$ as in Lemma~\ref{l:small}, and
+put $a_0=h(1-\delta)$. At $\theta=0$ all entries are positive
+and $f_i>a_0 f_{i\pm1}$ at existing neighbors, since the unperturbed
+inverse is the full-line kernel restricted to the segment.
+At a first possible boundary contact the entries are nonnegative,
+and a zero would propagate to every site. Moreover
+\[
+                 |(Rf)_i|\le C e^{-c_1g}\kappa^{-1} f_i .
+\]
+Indeed use the ratio inequalities and sum the geometric series
+in Lemma~\ref{l:small}, since $\delta=o(\kappa)$.
+If $f_i=a_0 f_j$ for a neighbor $j$, the other neighbor
+contributes at least $u a_0 f_i$ to the equation, with the
+additional diagonal $u h f_i$ serving at an endpoint. Hence
+\[
+       (1-uh-u a_0+C e^{-c_1g}\kappa^{-1})a_0\ge u.
+\]
+This is impossible. The function $x(1-uh-u x)$ equals $u$
+at $h$, and has derivative at least $1-3uh\ge1/2$ up to $h$.
+Thus the ratio bounds and positivity persist.
+
+At $\theta=1$, for the column with source at $d$, $f_d\ge1/2$
+by the equation and the same error bound. This gives
+$f_0\ge a_0^d/2$. For the reverse estimate, put
+$\xi=C e^{-c_1g}\kappa^{-1}$ using the error constant above.
+Then
+\[
+                        f\le \mathbf1_d+(J+\xi I)f .
+\]
+Iteration bounds $f$ by the corresponding nonnegative inverse.
+On the full line with diagonal $uh+\xi$ the adjacent ratio
+$h'$ solves $h'/(1+(h')^2)=u/(1-uh-\xi)$ and therefore
+$h\le h'\le h e^{C\xi}$ uniformly. Removing the outside
+half-lines gives an endpoint correction $u h'\ge u h$,
+so this full-line Green kernel bounds the finite one as before.
+This gives $f_0\le C(h')^d$ and proves the first assertion.
+
+Off the diagonal the square root has the integral
+\[
+     (\sqrt{2I+2P})_{v_0,v_d}
+      =-\frac{\sqrt2}{\pi}\int_0^1
+        (I+sP)^{-1}_{v_0,v_d}\,\frac{\sqrt{1-s}}{s^{3/2}}\,ds
+\]
+by the binomial series and the beta integral. Absolute integration
+of individual coefficients follows from the summability of the
+absolute binomial coefficients. Since $h(s/3)\le s/2$ and
+$h(s/3)\ge 1/2-C(1-s)$ near one, integrating $h(s/3)^d$ against
+this weight gives comparable upper and lower bounds of order
+$2^{-d}d^{-3/2}$. Use the first assertion to complete the proof.
+\end{proof}
+
+\section{Amenable examples and the remaining distinction}
+\label{s:examples}
+Here are examples with unbounded girth satisfying all the
+hypotheses. For an odd $m\ge7$ use the orientation-preserving
+$(2,3,m)$ triangle group with vertex rotation $a$ of order three
+and edge half-turn $t$ on the regular hyperbolic tessellation by
+$m$-gons, three at a vertex. Its graph has girth $m$. Indeed for
+a simple circuit bounding $f\ge1$ faces and having length $l$,
+the inner vertices have degree three and the other vertices have
+degree at least two in the disk. Euler's formula and the face
+degrees give $l\ge 6+(m-6)f$. Take a finite quotient $J$ retaining
+the orders and separating a sufficiently large ball to preserve
+this girth. Such quotients exist by residual finiteness of finitely
+generated linear groups, applied to the hyperbolic isometries.
+
+Let $Y$ be the graph for the group obtained by abelianizing the
+kernel of this map to $J$, as in \cite[\S3]{D}. It is infinite
+and virtually abelian. Indeed the free product kernel before
+imposing the face relations has first homology of rank $1+|J|/6$,
+while the relations from $(at)^m$ impose at most $|J|/m$
+generators. The graph $Y$ retains the girth and an odd face through
+every vertex. The edge-count cover modulo three is again amenable.
+For example, record the motion and finite edge counts in the
+semidirect product with the signed permutation action on oriented
+edges, as in \cite[\S3]{F}. This is an abelian extension of a
+virtually abelian group, and taking the image of the marked free
+product gives precisely the connected cover. It still has a
+closed walk of odd length $3m$ through every vertex.
+
+For completeness this walk implies $P\ge -1+2/(27m^2)$.
+At each root choose the threefold traversal of a face in a
+consistent orientation with uniformly randomized starting arc.
+The distribution of each successive directed edge under counting
+measure on roots is uniform, since the successor permutation on
+arcs preserves that measure. Telescoping the sum of consecutive
+vertex values with alternating signs around the odd walk, and
+then using Cauchy--Schwarz and summing over roots, gives
+$4\|f\|^2\le 2(3m)^2\langle f,(I+P)f\rangle$.
+In particular the stated weaker bound suffices. Thus a single
+amenable model has the asserted signed coefficients over lifted
+segments of \emph{every} length, with constants uniform for large
+$m$.
+
+There is an additional condition for using these coefficients
+as changes in the cost of a group quotient. The endpoints of a
+lifted geodesic here project to different base vertices. They
+are not elements of a central deck group. The disjointness of
+the past and future off-segment supports in Lemma~\ref{l:small}
+also uses the full edge coordinates. Identifying arbitrary
+translates of a long path can destroy that step. The theorem
+does not by itself give a central correction for the exact
+amenable tree cost.
+\begin{thebibliography}{A}
+\bibitem{A}\href{https://github.com/Jason1649/Math/blob/7f960a9fd/research/schur-idempotent-norms/axis.tex}{The balanced cubic tree is an interior point of the closure of finite-group indicator norms}.
+\bibitem{D}\href{https://github.com/Jason1649/Math/blob/f0e34810e/research/schur-idempotent-norms/amenable-right.tex}{Independent approximation for central double covers near the balanced cubic tree}.
+\bibitem{F}\href{https://github.com/Jason1649/Math/blob/34f148c35/research/schur-idempotent-norms/fourth.tex}{Six shifts and four derived steps for intervals below the balanced cubic tree}.
+\end{thebibliography}
+\end{document}

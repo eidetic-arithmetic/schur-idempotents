@@ -1,0 +1,322 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cost}{\mathsf s}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\title[One family of central quotients]{A neighborhood of the cubic tree\\
+among central quotients of one group}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+We put a whole neighborhood of the balanced cubic tree cost in the
+Fourier--Stieltjes norms of six shifts on central quotients of one
+countable group. Every value has continuum many nonisomorphic
+realizations. For each positive accuracy, one virtually solvable
+group gives that accuracy on the entire neighborhood, using finitely
+many central quotients. All signs are uniform over the other choices
+of quotient. The argument assigns a separate involution to each of
+exponentially many relations of a given length, using an amenable
+group with exponentially many independent central elements.
+\end{abstract}
+\maketitle
+\section{A coherent family}
+We use the notation and cost of \cite[\S1]{D}, with $T$ the cost
+of the cubic tree. The six shifts are
+$\langle a\rangle\sqcup\langle a\rangle t$ for a quotient of
+$F=\langle a,t\mid a^3=t^2=1\rangle$. Lengths below are color
+lengths in $s_i=a^ita^{-i}$, $i=0,1,2$.
+
+\begin{theorem}\label{t:switch}
+For every sufficiently large $g$ there is a single marked group $G$
+and a sequence of independent central involutions $(z_i)$ such that
+the costs of
+\[
+                 G_J=G/\langle z_i:i\in J\rangle
+\]
+for subsets $J$ of the sequence include $[T-2^{-g},T+2^{-g}]$.
+Every point there occurs on continuum many pairwise nonisomorphic
+groups. These are Fourier--Stieltjes norms. All the graphs are
+simple cubic of girth at least $g$, with a common odd return.
+
+For every $\delta>0$ one can use a single countable virtually
+solvable group and a finite list of central involutions to get
+within $\delta$ of every point in the interval, now in ordinary
+translation Schur norm. One can also do this on a single finite
+group. The common odd return and girth bound persist, as does
+the sign of every individual change over that finite list.
+\end{theorem}
+
+The group and the marked set are fixed in the first statement.
+In the amenable statement they may depend on the accuracy. The
+distinction is essential to the argument. Its infinite presentation
+still projects onto the small cancellation group.
+
+\section{An exponential supply of central involutions}\label{s:supply}
+\begin{lemma}\label{l:exponential}
+There is a fixed virtually solvable marked quotient $\Omega$ of $F$
+retaining the rotation quotient of order three and killing
+$(at)^{21}$. It has independent central involutions, at least
+$2^{cR}$ of them represented at length $O(R)$ for every large
+integer $R$, by even words closing on the four-vertex graph.
+The group has a normal subgroup of finite index of derived length
+at most four and is residually finite.
+\end{lemma}
+\begin{proof}
+First take the group of \cite[\S3, A change of coefficients]{D}
+recording just the motion in
+$\Lambda=H\times\langle\omega\rangle$ and the first crossed
+homomorphism $v$ with values in $\F_4[H]$. Call this group $Y$.
+Recall that $H$ is an extension of
+$J=\operatorname{PSL}_2(\F_7)$ by the free abelian $B$ of rank
+at least six, with faithful $J$ action. The action on the lamp
+coordinates is $\alpha(h,\omega^j)f=\omega^j h f$.
+The kernel of $Y\to\Lambda$ contains all translates of a nonzero
+finite lamp vector $f$ by \cite[Lemma~3.1]{D}. The group $Y$
+is virtually metabelian, and reducing $H$ modulo $mB$ and folding
+the finite supports proves residual finiteness. The element $at$
+has order $21$ in $Y$ since its seventh power has motion
+$(1,\omega)$ and $1+\omega+\omega^2=0$.
+
+Put $D=\F_2[Y]$, with involution $*$ induced by inversion.
+Use the crossed homomorphism $w$ from $F$ to $D$ for left
+multiplication, given by $w(a)=0$, $w(t)=1+t$. A finite multiplier
+$M\in D$ can be chosen so that
+\[
+       w((at)^{21})M=0,\qquad
+               u=w(k)M\ne0\quad\text{for some }k\in\ker(F\to Y).
+\]
+Here is a dimension argument. Use a large finite left
+F\o lner set $S$ in $Y$ and restrict $M$ to support in $S$.
+The first product is invariant on the left by $at$ and is supported
+on a set of size at most $(1+o(1))|S|$. Hence the rank of this
+condition is at most $(1+o(1))|S|/21$. On the other hand, the
+span of the conditions $w(k)M=0$ for \emph{all} such $k$ has rank
+at least $(1/6-o(1))|S|$. Indeed use the graph for $Y$ with arcs
+indexed by $Y$. Take all edges whose two arcs belong to $S^{-1}$.
+There are $(1/2-o(1))|S|$ such edges and their vertices number at
+most $(1/3+o(1))|S|$ by right F\o lner invariance of $S^{-1}$
+under $a,t$. Each binary cycle on those edges is a sum of loop
+counts $w(k)$, recording an edge by its two arcs, as in
+\cite[Lemma~3.1]{D} without a character projection. The coefficient
+of the identity in $w(k)M$ pairs the inverted cycle against $M$.
+Thus every independent cycle gives an independent equation.
+The strict inequality of the two ranks proves the choice.
+
+Use the group on $D\oplus D$ with product
+\[
+           (x,z)(x',z')=(x+x',z+z'+x^*x').
+\]
+Let $Y$ act by left multiplication on $x$ and trivially on $z$.
+In the semidirect product lift $a$ by zero and $t$ by
+$((1+t)M,0)$. This preserves the order two relation by
+$(1+t)^2=0$. The first coordinate is $w(\cdot)M$.
+Kill the binary span of the last coordinate $z_0$ of $(at)^{21}$,
+and take the image $\Omega$ of $F$. The last group is central
+of exponent two. The asserted derived length follows from the
+class-two group over $Y$. Reducing $Y$ to its finite quotients
+and folding the supports gives finite quotients detecting any fixed
+nonidentity word, since the supports of the word and of $z_0$
+can be preserved together.
+
+For $b\in Y$, with a lift $\tilde b$, use the commutator of $k$
+and $\tilde b k\tilde b^{-1}$. It has only a last coordinate,
+represented by
+\begin{equation}\label{e:support}
+                       u^* b u+u^* b^{-1}u .
+\end{equation}
+Both inputs are color words, hence act by translations on four
+vertices. The commutator is thus an even color word closing there.
+We next ensure that exponentially many of these records have
+nonempty, mutually disjoint supports avoiding $\supp z_0$.
+
+Choose $d\in B$ such that its $J$-orbit has $|J|$ distinct members
+and no two are negatives. This is possible by avoiding finitely
+many proper rational subspaces. Indeed $-I$ cannot belong to the
+faithful image of the centerless $J$. Choose a lift $s\in Y$
+of $(d,1)$ and let $b$ run through
+\[
+          b=L s^R,\qquad L=\sum_{i=1}^R \epsilon_i d^i f,
+                    \qquad \epsilon_i\in\F_2 ,
+\]
+in lamp notation. Scale $d$ first so the displayed translates of
+$f$ are disjoint. These $2^R$ elements have length $O(R)$ by
+walking along the translates in order, applying the fixed lamp
+word where required.
+
+For all large $R$ no term $x b y$ in the first summand of
+\eqref{e:support} can equal a term $x' b^{-1}y'$ in the second.
+Their projections to $H$ would require a member of the orbit of
+$d$ to be the negative of another, since the four outside factors
+are fixed from finite sets. All these projections escape every
+fixed ball. Two different terms within the first summand could
+coincide only if $b c b^{-1}=c'$ for fixed nonidentity $c,c'\in Y$.
+If $c'$ has nonidentity motion with $J$ component outside the
+identity, the projection to $H$ rules this out for large $R$
+by the choice of $d$. If its motion is $(d',\omega^j)$ with
+$d'\in B$ and the motion is nonidentity, coincidence determines
+$(1-\omega^j d')L$. This determines $L$ uniquely, by injectivity
+of the nonzero Laurent polynomial on the free $\F_4[B]$-module
+$\F_4[H]$. Finally if $c'$ is a pure lamp, so is $c$, and its
+nonempty support would have to be the translate by $d^R$ of the
+fixed support of $c$, impossible for large $R$. Thus all but a
+bounded number of candidates give a nonempty support.
+Each candidate conflicts with only boundedly many others over
+all scales, by solving $x b^{\pm1} y=x' b'^{\pm1}y'$ for $b'$.
+Choose $\lfloor 2^{R/2}\rfloor$ at each sufficiently large
+successive $R$, skipping conflicts with all earlier choices.
+This proves the claim and the lemma.
+\end{proof}
+
+\section{Assigning the relations}\label{s:words}
+For all large $g$ one can prepare $\lfloor2^{\rho n}\rfloor$
+choices at each length $n=jl$ and at $n=jl+1$ with $jl\ge g$,
+for fixed even $l$ and small $\rho>0$. They satisfy the overlap
+requirements of \cite[\S2]{D}. Each has image in $\Omega$ equal
+to a different one of the independent involutions of
+Lemma~\ref{l:exponential}. Include also one odd choice of length
+at least $3g$ with trivial image in $\Omega$.
+
+Here are details allowing the prescribed words to have growing
+length. Use the binary blocks of \cite[\S4]{D}, of length $l$,
+using the even word $(at)^{42}$ and odd kernel word $(at)^{21}$
+as there. For each $j$ reserve a budget of $p_j=\lfloor j/10^4\rfloor$
+blocks for the prescribed part. By Lemma~\ref{l:exponential}
+we can choose distinct prescribed words of length at most
+$p_j l/100$ for both lengths, for all large $j$. Indeed the number
+available up to this bound grows exponentially in $j$, so a
+sufficiently small fixed $\rho$ permits even the cumulative demand.
+Use cyclic reduction, inversion and color rotations to arrange that
+the prescribed word starts in 0 and ends in 1. These operations
+preserve its central image. Insert between successive letters
+a length-$42$ kernel word (a rotation or inverse rotation of the
+period-three color pattern), choosing the first and last colors
+to avoid cancellation. All six ordered pairs of distinct endpoint
+colors are available. Pad on the right to exactly $p_j l$ or
+$p_jl+1$ using kernel words of lengths $21$ and $23$. For length
+$23$ conjugate the length-$21$ word by the third color distinct
+from its ends. Rotate colors separately in the pieces so as to
+avoid cancellation with the previous piece and, in the last
+piece, with the following initial color 0. The two lengths are
+coprime, so the available room suffices. The special odd choice
+can use the length-$21$ word alone as its prescribed part.
+
+Throughout any prescribed part the lengths of two-color runs are
+bounded by an absolute constant, independently of $p$ in the binary
+block construction. Take $p$ larger than this constant. Fill the
+other $j-p_j$ blocks by a cyclic bit string. In a match of length
+one hundredth of the shorter word, remove its prescribed part,
+of length at most $jl/10^4+O(1)$ for the smaller block count $j$.
+Any remaining ordinary segment intersecting the other prescribed
+part in more than $3l$ letters would place a long two-color run
+inside that part. Thus even at very different scales we still get
+an ordinary match of length at least $jl/400-O(l)$, by cutting
+at the two prescribed parts. The synchronization of
+\cite[\S4]{D} now forces a same-direction bit match of length at
+least $\lfloor j/600\rfloor-4$, with distinct starts in a
+self-comparison. Apply the same local lemma proof there, with this
+bit length and weight $2^{-(\lfloor j/600\rfloor-4)/4}$.
+The sum at each bit is at most
+$\sum_{jl\ge g} C j^2 2^{\rho jl}2^{-j/2400}=o(1)$ after shrinking
+$\rho$. This gives all choices simultaneously.
+
+\section{Switching a single central element}\label{s:switch}
+Impose all choices on the color subgroup, extend by $a$ and call
+this group $P$. Use the diagonal $G$ in $\Omega\times P$.
+The choices other than the special odd one are indexed by $i$
+and have images $z_i$. Thus $G$ contains each $(z_i,1)$, written
+again $z_i$. Write $K_J$ for the subgroup of $\Omega$ generated
+by $z_i$ with $i\in J$. Then $G_J$ is also the diagonal in
+$(\Omega/K_J)\times P$.
+
+\begin{lemma}\label{l:toggle}
+For any fixed small $\epsilon>0$, for all sufficiently large $g$
+and every $i\notin J$, writing $n$ for the length at $i$, we have
+\[
+      2^{-n-\epsilon n}
+       \le (-1)^{n+1}\big(\cost(G_{J\cup\{i\}})-\cost(G_J)\big)
+       \le 2^{-n+\epsilon n}.
+\]
+This holds also with just any finite set of the choices present,
+for indices in that set.
+\end{lemma}
+\begin{proof}
+Omit just the choice at $i$ from $P$ to form $P^-$. On the
+diagonal with $P^-$, the two quotients of the first factor yield
+identical return tests. Indeed every word closing in $P^-$ maps
+in $\Omega$ into the span of the other involutions, which excludes
+$z_i$ even modulo $K_J$. Thus the difference in the lemma comes
+entirely from newly closing walks upon adjoining the choice to
+$P^-$. The test for these walks is that their image in $\Omega$
+belongs to $z_i K_J$.
+
+In the signed line calculation of \cite[Lemmas~2.1 and 2.2]{D},
+every reading of the new word maps to $z_i$. Thus for walks
+counted on its line the test on the decoration is membership in
+$K_J$. Average over characters of the central binary space trivial
+on $K_J$. The inverse estimate holds with its positive lower bound
+for every character, and the absolute exceptional-diagram bound
+is unchanged. This proves the assertion. Equivalently, in the
+factor $\Omega/K_J$ the decoration on the line must be zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:switch}]
+Before any central quotients, a nonempty cyclically reduced return
+has either a diagram containing the special choice, or a diagram
+containing at least two ordinary faces. Indeed each ordinary
+choice must occur an even number of times by independence of the
+central records. Hence the total perimeter is at least $2g$.
+The diagram count of \cite[\S3]{A}, with boundary length at least
+$.94 S+2B$ and multiplicity at most $2^{.04S+1.1B}$ at total
+perimeter $S$ and exterior-only length $B$, gives
+\[
+                          |\cost(G)-T|=O(2^{-1.8g}).
+\]
+The same bound holds if any finite collection was used.
+
+Take $0<\epsilon<\rho/10$. At successive stages $n=jl$, use the
+choices at $n$ and $n+1$. Use one of two reserved choices at
+length $n$ according to an arbitrary binary string, one bit at
+each stage, leaving the other reserved choice unused forever.
+Now move toward the target with the available parity of the
+remaining choices, stopping on the first crossing or equality.
+By Lemma~\ref{l:toggle} a whole parity gives at least
+$2^{-n+\rho n/2}$, enough to cover the initial error at the first
+stage and the previous error plus the reserved change thereafter.
+Thus the error after the stage is at most $2^{-n+\epsilon n}$.
+The limiting quotient realizes the target by stabilization of
+fixed word tests under increasing unions and polynomial approximation.
+
+The reserved bits are recovered by testing whether the associated
+color words vanish. Thus we get continuum many marked groups per
+value. Each countable group admits only countably many markings.
+All graphs retain the presentation coordinate, hence simplicity
+and girth, and the special odd relation persists. The balanced
+formula \cite[\S3]{U} identifies the Fourier--Stieltjes norms.
+
+For the uniform approximation assertion use just the choices
+through a large finite stage chosen from the error bound, keeping
+the special odd choice. Replace the resulting $P$ by a finite
+marked quotient separating a sufficiently large ball as in
+\cite[\S2]{A}. The diagonal with $\Omega$ keeps the designated
+central involutions and approximates all the finitely many quotient
+costs simultaneously. Require errors smaller than $\delta/3$ and
+less than one fourth of the smallest lower bound for a single
+change in that finite family. All signs are preserved. Finally,
+residual finiteness of $\Omega$ allows the same simultaneous
+approximation on finite groups, preserving the finite central
+space injectively and separating the required ball together
+with all its translates by that space.
+\end{proof}
+
+\begin{thebibliography}{A}
+\bibitem{A}\href{https://github.com/Jason1649/Math/blob/7f960a9fd/research/schur-idempotent-norms/axis.tex}{The balanced cubic tree is an interior point of the closure of finite-group indicator norms}.
+\bibitem{D}\href{https://github.com/Jason1649/Math/blob/f0e34810e/research/schur-idempotent-norms/amenable-right.tex}{Independent approximation for central double covers near the balanced cubic tree}.
+\bibitem{U}\href{https://github.com/Jason1649/Math/blob/3639345ed/research/schur-idempotent-norms/universal.tex}{The least indicator norm requiring an infinite group and its two finite neighbors}.
+\end{thebibliography}
+\end{document}

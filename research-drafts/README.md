@@ -21,3 +21,7 @@ Cited companion notes are included as draft LaTeX sources, along with the [incid
 ## An amenable left interval at the balanced cubic tree
 
 [New research draft](amenable-left-interval/) proposes actual six-shift indicator Schur norms throughout a punctured left neighborhood of the balanced cubic tree on countable virtually solvable groups of arbitrarily large prescribed finite girth. It extends the earlier finite-group closure construction. The endpoint and right neighborhood in the actual amenable spectrum remain open. Includes the original manuscript, five directly cited proofs and selected companions. See its separate verification record; the analytic proof awaits independent review.
+
+## Constrained spectra and central quotient neighborhoods (December 26, 2026)
+
+[Nine further research notes](constrained-and-central-spectra/) cover the high-girth maximum, density of constrained interiors, unequal-degree forest intervals, open subcubic tree neighborhoods, and a corrected row-two derived-set classification. They also give two-sided neighborhoods of the balanced cubic tree via central quotient families, simultaneous prices for double covers, and signed long-path and return estimates. Exact amenable realization at and above the balanced-tree endpoint remains open, and the exact row-two rank-three conclusion is conditional. See the dated source table and finite verification record.

@@ -1,0 +1,243 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.97in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title[Intervals on branching trees]{Schur idempotent norms up to two on trees\\
+of the least possible maximum degree}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+The Schur norms of forests contain a whole interval ending at
+two, starting at the norm of the regular tree of degree eleven.
+Every intervening value is realized on a single rooted tree
+with the least possible maximum degree among forests.
+The number of children can depend just on depth. Strictly
+between successive regular tree norms, one can prescribe
+the number of children modulo a growing integer at every
+sufficiently late level. Each realization in this construction
+has a unique positive maximizing probability and a strict
+gap at infinity.
+\end{abstract}
+\maketitle
+
+\section{The interval}
+For a bipartite graph $G$ write $s(G)$ for the norm of Schur
+multiplication by its biadjacency mask on operators between
+the two coordinate Hilbert spaces. Write $T(d_0,d_1,\ldots)$
+for the tree rooted at depth zero with $d_i$ children at each
+vertex of depth $i$. Put $S_d=s(T(d,d,\ldots))$, also the
+norm of the regular tree of degree $d+1$. The equality follows
+since every finite tree of that degree bound embeds in either
+tree as an induced subtree.
+
+\begin{theorem}\label{th:main}
+The set of Schur norms of forests contains
+\[
+                    [S_{10},2],\qquad
+    1.82716120806974\le S_{10}\le 1.82716120806975 .
+\]
+For each integer $D\ge11$ and
+$S_{D-1}<t\le S_D$ the least maximum degree among forests
+of norm $t$ is $D+1$. The least maximum degree at $S_{10}$
+is eleven, and at two it is infinite. Every minimum in
+these statements can be realized by a single connected,
+locally finite reduced tree $T(d_0,d_1,\ldots)$.
+\end{theorem}
+
+\begin{theorem}\label{th:encode}
+Take $D\ge11$ and $S_{D-1}<t<S_D$. Put
+\[
+           k=\lfloor D/8\rfloor,\qquad d=D-2k.
+\]
+There is a fixed finite prefix of child counts such that for
+\emph{every} sequence $b_i\in\{0,\ldots,k-1\}$ on the
+subsequent levels, one can complete the tree at norm exactly
+$t$ with
+\[
+          d_i\in\{d+b_i,d+k+b_i\}
+                \qquad\text{on every subsequent level}.
+\]
+All child counts including the prefix lie in $[d,D]$.
+Each tree has a unique maximizing vertex probability in the
+trace formula. It is positive everywhere and the mass outside
+a ball decays exponentially in the radius. Every maximizing
+sequence converges to it in $\ell^1$.
+\end{theorem}
+Thus for $D\ge16$ we may independently specify the residue
+class modulo $k$ at every level after the prefix. Distinct
+prescriptions give distinct rooted trees, so there are
+continuum many isomorphism types even without a root. At
+length $n$ we can distinguish $k^n$ prefixes of completions.
+The ratio $\log k/\log D$ tends to one.
+
+\section{Interpolation}\label{sec:proof}
+Use the comparison theorem of \cite[Theorem 4.1]{L}. We give
+the details of why a single-level comparison suffices. A
+word denotes successive child counts, the norm of an
+infinite word being that of its rooted tree. It is increasing
+in the weak sense in each letter by induced restriction.
+A constant infinite word $l$ is written $l^\infty$.
+Take $m$ large enough for the comparison theorem,
+using the following table.
+\[
+\begin{array}{c|ccc}
+              &d&D&B\\\hline
+ k=1&\ge9&d+2&1\\
+ k=2&\ge12&d+4&1.23\\
+ k\ge3&\ge18&\le4d/3&1.55
+\end{array}
+\]
+For the second row $D\le4d/3$ too. In reciprocal letters
+$q_j=1/d_j$, a rise at a position $i\ge m$ by at most
+$B\delta$ is compensated by falls of at least $\delta$
+in the next $24$ positions if no other letters in reciprocal
+coordinates increase. The resulting norm is at least the
+old norm.
+
+\subsection{A common prefix}
+Write $h=d+k-1$. Start with $h^\infty$ of norm at most
+$S_{D-1}<t$. Keep the first $m$ letters and then increase
+each successive letter from $h$ to $D$ one unit at a time,
+leaving all later letters at $h$. Some finite stage has
+norm greater than $t$, since rooted subtrees of every finite
+height with $D$ children occur along the way. At the first
+crossing we have a finite word $P$ of length at least $m$
+and a letter $h\le r<D$ such that
+\[
+          s(P\,r\,h^\infty)\le t<
+                    s(P\,(r+1)\,h^\infty).
+\]
+Apply the comparison to this last word, taking the letter
+back to $r$ and changing the infinite continuation to
+$(h+1)^\infty$. Indeed
+\[
+      1/r-1/(r+1)\le 1/h-1/(h+1).
+\]
+Consequently $P\,r$ is the required initial word in the
+sense that its all-$h$ and all-$(h+1)$ continuations
+straddle $t$.
+
+\subsection{Prescribed choices}
+Fix the requested sequence. The low letter at site $i$ is
+$l_i=d+b_i\le h$ and the high letter is
+$u_i=d+k+b_i\ge h+1$. For each current prefix, consider
+the closed interval between the norms of its all-low
+and all-high completions, using these letters site by site.
+The initial interval contains $t$.
+
+The two child intervals cover the parent interval.
+Indeed the necessary comparison keeps the earlier letters,
+reduces $u_i$ to $l_i$ and changes every later letter
+from low to high. The ratio of the largest possible
+reciprocal difference to the smallest is
+\[
+             \frac{(d+k-1)(d+2k-1)}{d(d+k)}\le B.
+\]
+It equals one at $k=1$, is at most $195/168$ at $k=2$,
+and is smaller than $4/3$ for larger $k$.
+This proves overlap. Choose a child containing the target
+successively.
+
+\subsection{The value of the infinite tree}
+For the chosen word $W$ we have $s(W)\le t$ by exhaustion
+and the lower endpoints of the successive intervals. Let $p$
+be the length of the common prefix. Consider a completion
+at the upper endpoint after choosing $n$ more letters.
+In the trace formula take any finitely supported vertex
+probability. Among the $n$ transitions of levels starting
+at $p,\ldots,p+n-1$ choose one with total mass of the
+two levels at most $2/n$. Removing the edges of this
+transition costs at most $2/n$ in trace norm. In fact for
+a transition with two masses $u,v$ the off-diagonal
+rectangular block has trace norm at most $\sqrt{uv}$,
+by disjoint stars and Cauchy--Schwarz. The two orientations
+give at most $2\sqrt{uv}\le u+v$.
+The initial component is a restriction of $W$ and all other
+components have degree at most $D$, so
+\[
+            t\le\max\{s(W),S_{D-1}\}+2/n
+\]
+by \cite[Corollary 1.2]{L}. Letting $n$ grow gives $s(W)=t$.
+The strict inequality $S_{D-1}<t$ is important here. A high
+continuation able to support the target on its own would
+give no such conclusion about the limiting word.
+
+\section{Masses and optimal degrees}\label{sec:attain}
+All components beyond depth $p$ have norm at most $S_{D-1}$.
+Thus by \cite[Corollary 1.2]{E} every maximizing sequence is
+relatively compact in $\ell^1$. Optimize on successively
+deeper finite truncations, with probabilities equally shared
+within levels, and take a limit. The uniform edge ratios
+of \cite[Lemma 3.1]{L} force the maximizing limit to have
+positive mass on every level, hence at every vertex.
+
+Here is the uniqueness argument, including the relevant
+injectivity condition. With symmetric adjacency $A$ we
+have $\ker A\cap\ell^1=0$. If $Ay=0$, summing the
+equations at the children of any vertex shows that the
+sum of absolute values at its grandchildren is at least
+the absolute value there times its number of children.
+Iterating excludes any nonzero $\ell^1$ solution. Thus
+$H=\diag(\sqrt z)A\diag(\sqrt z)$ is injective on
+$\ell^2$ for any everywhere positive probability $z$,
+since $\sqrt z\,u\in\ell^1$ for $u\in\ell^2$.
+
+This is the injectivity used in the proof of
+\cite[Lemma 5.1]{U}. To recall the argument, given
+two optimizers with positive average $z$, take the
+within-side blocks $F$ of the Gram matrix of any
+factorization at $t$, setting the cross blocks to zero.
+For each optimizer $y$,
+$\diag(\sqrt y)F\diag(\sqrt y)$ dominates both signs
+of the weighted adjacency and has trace equal to its
+trace norm, so equals its absolute value. Apply this
+commutation identity to $z$ and to the average of $z$
+with either optimizer, all positive by construction.
+After cancelling the exterior diagonals it reads
+$F\diag(y)A=A\diag(y)F$, hence holds for both original
+optimizers by linearity. Conjugating by $\diag(\sqrt z)$
+gives $|H| R H=H R|H|$ with
+$R=\diag(y_i/z_i)$ bounded. Injectivity and dense
+range give $R\sgn H=(\sgn H)R$. Every edge entry of
+$\sgn H$ is strictly positive by the cut resolvent
+formula in \cite[Lemma 5.1]{U}. Thus $R$ is constant,
+proving uniqueness and convergence of all maximizing
+sequences.
+
+Write $m_i$ for the optimizing mass on level $i$ and
+$M_i=\sum_{j\ge i}m_j$. Cutting after level $i\ge p$
+as above gives
+\[
+          (t-S_{D-1})M_{i+1}\le m_i+m_{i+1}.
+\]
+In particular $M_{i+2}\le M_i/(1+t-S_{D-1})$.
+This proves the exponential assertion and completes
+Theorem~\ref{th:encode}.
+
+Finally $S_d$ is strictly increasing to two and is the
+sharp upper bound for degree $d+1$ by
+\cite[Corollary 1.2]{L}. This proves minimality and
+settles equality at all regular endpoints. The quoted
+enclosure of $S_{10}$ is verified in \cite[\S5]{L}.
+All forests have norm at most two by finite restriction
+or by orienting edges away from a root in each component
+and using two masks with one entry per row or per column.
+The tree $T(2,3,4,\ldots)$ contains every finite regular
+branching pattern of constant child count as a restriction
+at sufficient depth. Its norm is therefore two. All trees
+constructed here are reduced, since they have no leaves
+and no four-cycles. This proves Theorem~\ref{th:main}.
+
+\begin{thebibliography}{T}
+\bibitem{E} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/escape.pdf}{Escape to the ends in the variational formula for the Schur multiplier norm}.
+\bibitem{L} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/levels.pdf}{Changing the number of children in the Schur norm of a tree}.
+\bibitem{U} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/localized.pdf}{A whole interval of Schur norms with unique exponentially localized maximizers}.
+\end{thebibliography}
+\end{document}

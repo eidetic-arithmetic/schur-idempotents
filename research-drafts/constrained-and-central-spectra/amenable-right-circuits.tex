@@ -1,0 +1,390 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.82in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\id}{\mathbf1}
+\title[Circulation and signed returns]{Circulation around a long cycle\\
+and the sign of a return coefficient}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+On the cover recording edge counts modulo three of a high-girth
+cubic graph, we estimate the signed return sum for an exact
+prescribed circulation around a long cycle. Assume a polynomial
+gap at the bottom and that graph distances along the cycle are
+at least a fixed fraction of circular distances. The circulation
+then has the sign of the cycle length, after allowing all possible
+detours and summing over roots. A renewal calculation at edges used
+once separates the return into intervals with independent count
+conditions. We obtain infinitely many such coefficients in one
+amenable example.
+\end{abstract}
+\maketitle
+
+\section{The coefficient of a circulation}
+Use the cover $X$ of a simple connected cubic graph $Y$ from
+\cite[\S1]{S}. It records the signed count of each edge modulo
+three. Let $P$ be simple walk on $X$. Fix an oriented cycle $C$
+in $Y$ with vertices $y_0,\ldots,y_{n-1}$ in order and let
+$x_C$ be its signed edge count modulo three. This is a deck
+translation of order three. Define
+\[
+        D(C)=-\sum_{y\in Y}
+            (\sqrt{2I+2P})_{\tilde y,\,x_C\tilde y},
+\]
+using any one lift $\tilde y$ per vertex.
+
+\begin{theorem}\label{t:main}
+Fix $L\ge1$ and $B>0$. Suppose the girth of $Y$ is at least $g$,
+$P\ge-1+\kappa$ for $\kappa=g^{-B}$, and
+\[
+    \dist_Y(y_i,y_j)\ge L^{-1}\min(|i-j|,n-|i-j|).
+\]
+For sufficiently large $g$ and $n\ge g^{2B+2}$, there are
+$c,K>0$ depending only on $L,B$ such that, with $\eps=e^{-cg}$,
+\[
+   K^{-1} n^{-1/2}2^{-n}e^{-\eps n}
+       \le (-1)^n D(C)\le K n^{-1/2}2^{-n}e^{\eps n}.
+\]
+\end{theorem}
+
+These are return coefficients in the same signed expansion as
+the central quotient formula of \cite[\S5]{D}. Here each
+prescribed charge is a deck translation. Section~\ref{s:examples}
+explains the orbit sum when a transitive group acts and the
+remaining distinction from an invariant quotient.
+
+\section{Cutting at an edge used once}\label{s:cuts}
+For $0<s<1$ put $u=s/3$ and let $h$ be the smaller root of
+$h=u(1+2h^2)$. Let $E$ consist of the whole fibers over $C$.
+As in \cite[\S2]{S}, let $H$ be signed first return to $E$,
+with a walk of length $m$ weighted by $(-u)^m$,
+\emph{without} alternating sign conjugation. Define
+\[
+       Z(s)=\sum_{k\ge1}\frac1k\sum_{i=0}^{n-1}
+                        (H^k)_{\tilde y_i,x_C\tilde y_i}.
+\]
+Then
+\begin{equation}\label{e:beta}
+          D(C)=\frac{\sqrt2}{2\pi}\int_0^1
+                        Z(s)\,\frac{ds}{s^{3/2}\sqrt{1-s}} .
+\end{equation}
+Indeed the binomial coefficient in absolute value multiplied by $m$
+is the beta integral of $s^{m-3/2}(1-s)^{-1/2}$ divided by $2\pi$.
+Every walk realizing $x_C$ visits $C$. Rotating the start of a
+closed projected walk preserves its charge. Thus at length $m$,
+for walks with $k$ visits to $C$ in the half-open period, counting
+all starts with weight $1/m$ is the same as counting starts on
+$C$ with weight $1/k$. This is the visit identity of \cite[\S6]{A}.
+All rearrangements of walks here can first be made with an
+additional factor $r^m$ for $0<r<1$, giving $Z(rs)$ in the
+integral and $\sqrt{2I+2rP}$ on the left. Indeed the visit
+identity bounds the sum over roots of the unsigned probabilities
+at length $m$ by $nm$.
+
+Here are details for passing to $r=1$. Set $T_0=(I-P)/2$ and
+let $T_1$ be its compression outside $E$, extended by zero.
+Both have norm at most $\lambda=1-\kappa/2$. A matrix entry
+from $\tilde y$ to $x_C\tilde y$ vanishes for every power of
+$T_1$, since it must use cycle edges. For any deck-equivariant
+operator $U$ and the projection $J$ onto the fibers over the
+closed one-neighborhood of $C$,
+\[
+            \sum_y\|JU\delta_{\tilde y}\|^2
+                         \le 4n\|U\|^2 .
+\]
+Indeed for one output fiber, transfer the deck translations to
+the input and sum the squared entries of one row. Since
+$T_0-T_1=J(T_0-T_1)J$, telescoping powers and applying
+Cauchy--Schwarz gives
+$\sum_y |(T_0^m)_{\tilde y,x_C\tilde y}|\le8nm\lambda^{m-1}$.
+Expand the square root using
+$I+rP=(1+r)(I-2r T_0/(1+r))$. This proves absolute convergence
+and continuity on the left, uniformly through $r=1$.
+On the right the estimates below bound $Z(rs)$ by a constant
+times $s^n$ for fixed $n,g$, sufficient for the limit.
+
+As in \cite[Lemma~2.1]{S}, $H$ is the sum of direct cycle steps
+of weight $-u$, diagonal stays of weight $uh$, and errors
+$E^{(\ell)}$ of propagation at most $\ell\ge1$. They satisfy
+\[
+                 \|E^{(\ell)}_{ij}\|
+                       \le K e^{-c_0g}e^{-c_0\kappa\ell}
+\]
+between any two fibers. The proof there applies with circular
+distance throughout, since the assertion only uses local tree
+balls and distances between the endpoints of a single excursion.
+Error steps can change counts only within a ball of radius $\ell$
+at their start, on edges outside $C$. All operators commute with
+deck translations. The sum of the norms of the blocks in each row
+and column, even counting these summands separately, is at most
+$5/6+O(e^{-c_0g}\kappa^{-2})<1$. This justifies the expansion of
+$Z$ in the indicated terms.
+An error starting at $i$ marks all cycle edges meeting the
+circular interval of radius $L\ell+1$ around $i$. Call an edge a
+\emph{cut} of a term in the expansion if it is used exactly once
+as a direct step and is not marked. Since the prescribed charge is
+$+1$ on each oriented cycle edge, every cut is crossed forward.
+A marked interval contains the start and destination of its error.
+In a term with cuts, the crossings of the cuts must therefore be
+in cyclic order. Errors in distinct arcs between consecutive cuts
+have disjoint off-cycle supports. Indeed their marking intervals
+do not meet, and the metric hypothesis then separates their
+base balls. Consequently the off-cycle counts must vanish within
+each arc separately.
+
+Unroll the cycle periodically and index its edges by their starting
+vertices. For $a<b\le a+n$ put $D_{ab}$ equal to the sum of the
+following signed weights, multiplied by $(-1)^{b-a}$. Start by
+crossing the cut $a$ forward. End immediately before the next
+cut $b$. In between, confine direct steps to vertices $a+1,\ldots,b$,
+require the errors to have their marking intervals inside the arc
+and to mark neither end cut, and impose the following tests:
+\begin{itemize}
+\item every interior edge has net count one modulo three, and
+all off-cycle counts are zero,
+\item there is no interior cut.
+\end{itemize}
+For $b=a+n$ the two end cuts are the same edge. The interval
+condition always uses the lift of the error interval through its
+starting index. All summands are translation invariant in the
+lamp coordinates. Thus the sum for several consecutive arcs is
+the product of their sums. Conversely these rules impose exactly
+the global conditions on a term with the specified cuts. The
+marking and single-use tests can be read from the sequence of
+fiber blocks, without distinguishing paths inside an error.
+
+Counting once more by visits, this time at the cuts, gives
+\begin{equation}\label{e:cuts}
+       (-1)^n Z(s)=\sum_{i=0}^{n-1}\int_0^1
+                      F_t(i,i+n)\,\frac{dt}{t}+\mathcal R ,
+       \qquad F_t=(I-tD)^{-1},
+\end{equation}
+where $D$ is strictly upper triangular, with other entries zero.
+Only a finite interval is needed for each entry of $F_t$.
+Here $\mathcal R$ is the contribution from terms without cuts.
+The inverse gives a weight $t^j$ for $j$ cuts, and integration
+gives $1/j$, replacing $1/k$ when we start at a cut. This counting
+is valid at the level of the expanded terms. For a fixed number
+of factors and fixed error lengths the finite propagation makes
+all intermediate sums finite, and the row bounds permit summing
+these identities.
+
+\section{The kernel between consecutive cuts}
+
+\begin{lemma}\label{l:kernel}
+There are constants $c_1,c_2>0$ such that, writing
+$\xi=e^{-c_1g}$,
+\[
+ \begin{split}
+       D_{a,a+j}&=h^j(p_j+\epsilon_{aj}),\qquad
+               |\epsilon_{aj}|\le \xi e^{-c_2\kappa j},\\
+       |\mathcal R|&\le K n\kappa^{-3} h^n e^{-c_2\kappa n}.
+ \end{split}
+\]
+Here $p_j$ are nonnegative, sum to one, have a uniformly bounded
+exponential moment, and $p_1\ge4/5$.
+\end{lemma}
+\begin{proof}
+First take no errors between cuts. Every direct walk across the
+interval has the same sign $(-1)^j$, including the first cut.
+Define $p_j$ by these terms divided by $h^j$, on an abstract
+interval of any length $j$. Without the test of no interior cut,
+the normalized weights are
+\[
+         \sum_{r\ge1}p^{*r}(j)
+              = h^{-j}u(I-J_j)^{-1}_{1j}
+              =\frac{1-h^2}{1-h^{2j+2}} .
+\]
+Here $J_j$ has diagonal $uh$ and two off-diagonals $u$ on
+$1,\ldots,j$. The equality follows by the two-term determinant
+recursion using $1-uh=u(h+h^{-1})$. The convolution identity
+uses the unique splitting at edges crossed once.
+The last expression lies in $[3/4,1]$, and at $j=1$ is
+$1/(1+h^2)$. Thus the series for $p$ sums to one by taking its
+generating function up to one from below, since the renewal sum
+there diverges.
+
+We recall the estimates on direct runs of \cite[Lemma~3.1]{S}
+to bound the remaining terms. In an arc of length $j$, after
+the initial direct step, a term with $q$ errors of propagation
+lengths $\ell_\nu$ has $q+1$ direct runs including diagonal stays.
+Their total range is at least $j-1$, by the edge counts.
+The number of direct non-diagonal steps is at least
+\[
+                  2(j-1)-C_L\sum_{\nu=1}^q(\ell_\nu+1),
+\]
+because every interior edge outside the footprints is used at
+least twice. Weight the direct steps additionally by $e^\gamma$,
+where $\gamma=\gamma_0\kappa$ and $\gamma_0>0$ is sufficiently
+small depending only on $L,c_0$. From a given initial site the
+sum over all runs of range $k$ is at most
+$K(k+1)^2(h e^{1.8\gamma})^k$. Indeed the full-line tridiagonal
+inverse after this tilt has adjacent ratio $h_\gamma$ with
+$h_\gamma/(1+h_\gamma^2)=u e^\gamma/(1-uh)$, so
+$\partial_\gamma\log h_\gamma\le1.8$ for small $\gamma$.
+Sum by the two extreme sites and endpoint of the run.
+Using $e^{-.1\gamma k}$ to sum the polynomial per run and
+then removing the tilt gives a total bound, with the leading
+$u\le h$ restored, of
+\[
+        K h^j e^{-.1\gamma(j-1)}
+               (K\gamma^{-3})^{q+1}
+               (K e^{-c_0g}\kappa^{-2})^q .
+\]
+The cost per error includes the sum over lengths, the at most
+$2L\ell+1$ destination indices, and the removal factor
+$e^{C_L\gamma(\ell+1)}$. This is a block norm estimate after
+imposing the necessary range and step counts. For given blocks
+the final lamp coordinate tests are entries of the product,
+bounded by its norm. For $q=0$ we can take $\kappa=1$ and a
+fixed small tilt, proving the uniform exponential moment of
+$p_j$. For $q\ge1$ the displayed bounds sum to the desired
+error after decreasing the constants in the exponents.
+
+For a term without any cut use the same argument on the entire
+cycle. Each direct run lifts to a walk on the line. The sum of
+the lifted ranges is at least $n$ since every cycle edge is used,
+and the required direct step count is at least twice $n$ less
+the footprint bound. There are $n$ choices of starting index
+and we may drop the factor $1/k$. Including also the case of
+zero errors gives the bound on $\mathcal R$.
+\end{proof}
+
+\section{Stability of the renewal sum}
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Normalize $F_t(a,b)$ by $h^{b-a}$ and denote the result by $f(a,b)$.
+It is one on the diagonal. The first-step equation is
+\[
+             f(a,b)=t\sum_{j=1}^{b-a}
+                  (p_j+\epsilon_{aj}) f(a+j,b).
+\]
+We give the estimates because the small signed errors are allowed
+at arbitrarily large distances.
+
+Choose a sufficiently small fixed $\sigma>0$. For
+$1-\sigma\kappa\le t\le1$ we claim that for some fixed $K$,
+with $\eta=K\xi/\kappa$,
+\[
+ \begin{split}
+      f(a,b)&\ge \tfrac34 \big(t(1-\eta)\big)^{b-a},\\
+      f(a,b)&\ge\tfrac12 f(a,k)f(k,b)\qquad (a<k<b).
+ \end{split}
+\]
+Use induction on the interval length. On smaller intervals the
+two bounds imply
+$f(a+j,b)\le 3 [t(1-\eta)]^{-(j-1)} f(a+1,b)$ for $j\ge1$.
+For large $g$ the reciprocal base is at most
+$e^{c_2\kappa/2}$. The errors thus cost at most
+$K'\xi f(a+1,b)/\kappa$. Taking $K$ large and using
+$p_1\ge4/5$ shows that the equation dominates the positive
+renewal equation with weights $t(1-\eta)p_j$. Its solution
+is at least $[t(1-\eta)]^{b-a}$ times the untilted renewal sum
+since each path has at most $b-a$ terms. This proves the first
+bound, using the explicit sum in Lemma~\ref{l:kernel}.
+
+In the second bound, paths through $k$ give the product exactly.
+For paths jumping across $k$ at $p<k<q$, use the shorter-interval
+bounds on $f(a,p)$ and $f(q,b)$ relative to $f(a,k)$ and $f(k,b)$.
+The negative contribution, as a fraction of the product, is at most
+\[
+            9\xi\sum_{p<k<q}e^{-c_2\kappa(q-p)/2}
+                                    \le K''\xi/\kappa^2<1/2 .
+\]
+This proves the induction, including lengths one where only the
+first bound is needed.
+
+For the upper estimate choose a small constant $\alpha>0$ and put
+$\theta=\alpha(1-t)-K_1\xi/\kappa$ on this same range of $t$.
+Then
+\[
+          t\sum_{j\ge1}
+               (p_j+\xi e^{-c_2\kappa j})e^{\theta j}\le1
+\]
+for $K_1$ sufficiently large, by the uniform exponential moment,
+the first mass bound and $\theta\le c_2\kappa/2$.
+Induction gives $f(a,b)\le e^{-\theta(b-a)}$.
+For $t\le1-\sigma\kappa$ the same weighted sum with a small
+positive $\theta=c_3\kappa$ is at most $1-c_4\kappa$, by reducing
+$c_3$. Summing the positive majorant gives
+$|f(a,b)|\le K t\kappa^{-1}e^{-c_3\kappa(b-a)}$ off the diagonal.
+
+It follows from \eqref{e:cuts} that for some $c>0$,
+\[
+         K^{-1}h^n e^{-e^{-cg} n}
+                 \le (-1)^n Z(s)\le K h^n e^{e^{-cg} n}.
+\]
+For the lower bound integrate over $1-1/n\le t\le1$, and for
+the upper bound integrate the exponential upper estimate.
+The factor $n$ from the initial cut cancels the $1/n$ integral
+scale. The two possibly signed errors have an extra factor
+$e^{-c'\kappa n}$ up to polynomial factors in $n,\kappa^{-1}$,
+which suffices for the stated lower length bound. Finally
+$h(s/3)\le s/2$ and $h(s/3)\ge1/2-K(1-s)$ near one, so
+\eqref{e:beta} gives the claimed bounds.
+\end{proof}
+
+\section{Infinitely many circulations in an amenable model}
+\label{s:examples}
+The examples of \cite[\S5]{S} are periodic graphs with a free
+abelian translation group of rank at least two and finite quotient.
+Such a graph has arbitrarily long cycles satisfying the metric
+condition with $L=10$. Here is a short argument. Project two
+lattice directions to the coordinate vectors of the plane, and
+the rest to zero. Extend equivariantly to the vertices, choosing
+one point per orbit, and use straight segments for the edges.
+The resulting map is Lipschitz. Signed area of a closed walk
+is additive under cutting along paths. There are closed walks
+of length $O(r)$ with area $r^2$, by traversing a commutator
+rectangle using fixed paths to the two unit translates and their
+reverses. The opposite translated sides cancel their individual
+area errors.
+
+Among walks up to a length bound maximize absolute area divided by
+length to the power $3/2$. The maximizing lengths are unbounded.
+Any repeated vertex or chord of length at most $a/10$, cutting off
+arcs $a\le b$, gives two shorter walks contradicting maximality.
+Indeed
+\[
+               (1.1a)^{3/2}+(b+.1a)^{3/2}<(a+b)^{3/2},
+\]
+as is seen at $b=a$ and then by differentiation. This proves the
+metric condition.
+
+Apply Theorem~\ref{t:main} to these cycles on any one of the
+examples with $g$ sufficiently large. The sum over roots also
+has an orbit interpretation. Suppose a group $\Lambda$ acts
+transitively on the base with finite vertex stabilizer
+$\Lambda_o$. Equivariance of the edge-count cover and counting
+translates give
+\[
+ -\sum_{x\in\Lambda x_C}
+       (\sqrt{2I+2P})_{\tilde o,x\tilde o}
+       =\frac{|\Lambda_o|}{|\Lambda_{x_C}|}\,D(C).
+\]
+Indeed each base vertex occurs $|\Lambda_o|$ times as a translate
+of the root, and each charge occurs $|\Lambda_{x_C}|$ times in
+the corresponding sum. The charge stabilizer is finite since the
+cycle is finite. Thus the sign persists after taking the full
+orbit sum at a fixed root.
+
+An invariant quotient identifying this charge must also identify
+all its translates and all their linear combinations. The argument
+separates the charge and its orbit, but need not apply to those
+combinations. Moreover the normal submodules of edge counts over
+a fixed virtually abelian group in this example are only countable
+in number, by finite generation over a Noetherian Laurent polynomial
+ring. Additional geometry is needed for exact amenable interpolation.
+\begin{thebibliography}{A}
+\bibitem{A}\href{https://github.com/Jason1649/Math/blob/7f960a9fd/research/schur-idempotent-norms/axis.tex}{The balanced cubic tree is an interior point of the closure of finite-group indicator norms}.
+\bibitem{D}\href{https://github.com/Jason1649/Math/blob/f0e34810e/research/schur-idempotent-norms/amenable-right.tex}{Independent approximation for central double covers near the balanced cubic tree}.
+\bibitem{S}\href{amenable-right-segments.tex}{Signs of lifts of long segments in nonbipartite cubic graphs}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,371 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.96in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\EE}{\mathcal E}
+\title[Changing the number of children]{Changing the number of children\\
+in the Schur norm of a tree}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+For rooted trees with a prescribed number of children at
+each level we give a path formula for the Schur norm and
+a first variation in the reciprocal branching numbers.
+For large branching a change at one generation can be
+compensated by smaller changes farther out. We give uniform
+constants independent of the earlier generations. The
+estimates use a bound for ratios of neighboring level
+masses and a trace norm comparison obtained by cutting
+two consecutive edges in the path formula.
+\end{abstract}
+\maketitle
+\section{The path formula}
+Write $s(G)$ for the norm of the Schur multiplier on operators
+given by the biadjacency mask of a bipartite graph $G$. Start
+with a root at level zero and give each vertex at level $i$
+exactly $d_i\ge1$ children, stopping at level $n$ or continuing
+forever. Denote the resulting tree by $T(d_0,d_1,\ldots)$.
+Let $N_i$ be the size of level $i$, so $N_0=1$ and
+$N_{i+1}=N_i d_i$. Set
+\[
+ q_i=1/d_i,\qquad q_{-1}=0 .
+\]
+For nonnegative $x_i$ put $a_i=x_i x_{i+1}$. In a finite
+tree the last edge index is $n-1$. Write $C_j$ for the
+symmetric path matrix on $j,\ldots,n$ with zero diagonal
+and consecutive edge weights
+\[
+        a_j,\quad q_j a_{j+1},\quad
+             q_j q_{j+1} a_{j+2},\quad \ldots ,
+         \qquad F_j=\Tr|C_j|.
+\]
+
+\begin{theorem}\label{th:formula}
+For such a tree the norm is
+\[
+ s(T)=\sup_{\substack{x\ge0,\ \sum x_i^2=1\\ x\ {\rm finitely\ supported}}}
+          \EE_q(x),\qquad
+ \boxed{\displaystyle \EE_q(x)=\sum_{j\ge0}(1-q_{j-1}) F_j .}
+\]
+In the infinite case only the levels through the support
+are needed. The optimizing variables $x_i^2$ are total
+probability masses of levels.
+\end{theorem}
+\begin{proof}
+It suffices to use finite trees by exhaustion. For adjacency
+$A$ the objective on vertex probabilities $p$ is the trace
+norm of $\diag(\sqrt p) A\diag(\sqrt p)$. Its supremum is
+$s(T)$ by trace duality. The objective is concave in $p$.
+Indeed for strictly positive $p$ it is the infimum of
+$\sum p_i B_{ii}$ over $B\ge\pm A$ by congruence and the
+trace norm formula for self-adjoint matrices. Extend by
+continuity. Averaging over rooted automorphisms permits
+$p_v=x_i^2/N_i$ on level $i$.
+
+The map sending each coordinate vector to the normalized
+sum on its children is an isometry from one level
+into the next. At level $j$ take the orthogonal
+complement to the preceding image, of dimension
+$N_j-N_{j-1}$ with $N_{-1}=0$. Propagate an orthonormal
+basis forward by the isometries. All these chains together
+are an orthonormal basis. The weighted adjacency on each
+chain starting at $j$ has successive edges $a_i/N_i$
+for $i\ge j$. Its contribution is $F_j/N_j$, proving
+the result.
+\end{proof}
+
+\begin{cor}\label{cor:regular}
+Write $S_d=s(T(d,d,\ldots))$. It is the largest Schur
+norm of a forest with degree at most $d+1$. We have
+$S_1=4/\pi$. For $d\ge2$, $q=1/d$,
+\[
+ S_d=(1-q)\Tr|C(1,q,q^2,\ldots)|,\qquad
+          \frac{2d}{d+1}\le S_d\le\frac{2\sqrt{d^2+1}}{d+1},
+\]
+where $C$ is symmetric path adjacency with the indicated
+edges. In particular $S_d$ increases strictly to two.
+\end{cor}
+\begin{proof}
+Every finite tree of this degree embeds as an induced
+subtree by rooting it at a leaf. The maximum rule on
+components and exhaustion prove the first assertion.
+For $d=1$ use the path norm \cite[\S8.1]{E}.
+For $d\ge2$ constant $x_i=1$ on $n+1$ consecutive levels
+gives, after division by $n+1$, the displayed trace
+expression in the limit by Ces\`aro averaging. Conversely
+the energy of any finite level sequence is unchanged by
+a shift to the right with zeros inserted. The extra
+channels from earlier starting levels sum to restore the
+initial coefficient one. Equivalently the translated
+vertex probability divides equally among isomorphic
+subtrees. Sum $m$ consecutive translates of a finite
+level probability. By concavity and homogeneity its
+energy is at least $m$ times the original, and its mass
+at each level is at most one. Monotonicity in the masses
+follows from trace norm contraction under two-sided
+diagonal compression. Comparison with all ones on an
+interval of length $m+O(1)$ proves the upper bound
+by the same trace expression.
+
+Keep just the even edges by pinching to disjoint pairs
+to obtain the lower numerical bound. For the upper one
+sum the trace norms of the paths of two successive edges
+$q^{2j},q^{2j+1}$. The lower bound at $d+1$ exceeds the
+upper one at $d$ since $(d+1)^4-(d+2)^2(d^2+1)=d^2-3>0$.
+\end{proof}
+
+\section{Sensitivity to a branching number}
+We use the formula for $\EE_q$ at fixed positive $x$,
+now allowing real $0<q_i\le1$. Set $a_i=0$ past the last
+edge. A path matrix with positive edges has constant rank
+under these changes, by alternating substitution. Its trace
+norm derivative is therefore given by pairing with its
+spectral sign, zero on the kernel. Write $J^{(j)}_i$
+for the entry of $\sgn C_j$ on edge $i$. These entries
+are in $[0,1]$ by contraction and monotonicity in each
+edge (pinch at the edge, then use convexity). In particular
+\begin{equation}\label{eq:first}
+ J^{(i)}_i\ge\frac{a_i}{\sqrt{a_i^2+q_i^2 a_{i+1}^2}},
+ \qquad
+ J^{(i)}_{i+1}\le q_i a_{i+1}/a_i
+\end{equation}
+when the respective edges exist. Indeed the first entry
+is $a_i$ times the diagonal of $|C_i|^\dagger$ at site
+$i+1$, by the first row. That coordinate is in the range.
+Apply Jensen to $z^{-1/2}$ for $C_i^2$. The second bound
+follows by the squared norm of column $i+1$ of the sign.
+
+\begin{lemma}\label{lem:change}
+For $0\le i\le n-2$,
+\[
+ 2(1-q_{i-1})\left(a_{i+1}
+       -q_i\frac{a_{i+1}^2}{a_i}-q_{i+1}a_{i+2}\right)
+ \ \le\ -\partial_{q_i}\EE_q(x)\ \le\ 2a_{i+1}.
+\]
+The middle quantity is always nonnegative.
+\end{lemma}
+\begin{proof}
+For $j\le i$ put $w_{ji}=(1-q_{j-1})\prod_{k=j}^{i-1}q_k$.
+These numbers sum to one over $j\le i$. By differentiation
+the middle quantity is the weighted average with these
+weights of
+\[
+   F_{i+1}-\Tr\big((\sgn C_j)_{[i+1,n]}\,C_{i+1}\big).
+\]
+Each expression is nonnegative by contraction. For the upper
+bound at fixed $j$, view $F_j$ as a convex function of $q_i$.
+At zero one sees just the initial segment through $i+1$.
+For positive $q_i$, pinching off the edge at $i+1$ gives at
+least that initial norm plus
+$q_i(\prod_{k=j}^{i-1}q_k)q_{i+1} F_{i+2}$.
+Thus the derivative, after division by
+$\prod_{k=j}^{i-1}q_k$, is at least $q_{i+1} F_{i+2}$.
+By the triangle inequality $F_{i+1}-q_{i+1} F_{i+2}\le2a_{i+1}$.
+
+For the lower bound keep only $j=i$. Pinching off the
+second edge in $C_{i+1}$ gives
+$F_{i+1}\ge 2a_{i+1}+q_{i+1}q_{i+2}F_{i+3}$.
+The pairing on the final part is at most that final term,
+and the first two edge pairings are bounded above by
+$2q_i a_{i+1}^2/a_i$ and $2q_{i+1}a_{i+2}$ using
+\eqref{eq:first}. Omit nonexistent terms at the boundary.
+\end{proof}
+
+\section{Uniform bounds on the optimizing masses}\label{sec:ratio}
+Suppose $d\le d_i\le D$ are integers, and choose any applicable
+row below. Take $\alpha=1/d$ and $U=2\sqrt{D^2+1}/(D+1)$.
+The column $C$ bounds $U/(1-\alpha)$ from above.
+\[
+\begin{array}{c|c|ccc}
+ d&D&C& L&B\\\hline
+ \ge9&\le d+2&2.072&.751&1\\
+ \ge12&\le4d/3&2.058&.775&1.23\\
+ \ge18&\le4d/3&2.035&.800&1.55
+\end{array}
+\]
+The bounds on $C$ follow at the first $d$ in each row.
+Indeed $U$ increases with $D$, and with $D$ at the displayed
+upper limit the logarithmic derivative of $U/(1-\alpha)$
+is less than $D'/D^2-1/(d(d-1))<0$.
+
+\begin{lemma}\label{lem:ratios}
+At every maximizing level probability on a finite tree
+in the table with $n\ge1$, all $x_i$ are positive and
+\[
+                 .3\le R_i=x_{i+1}/x_i\le2.6 .
+\]
+There is an absolute $m$ such that for
+$\min(i,n-1-i)\ge m$,
+\[
+                         L\le R_i\le 1.5 .
+\]
+\end{lemma}
+\begin{proof}
+The norm $t$ is positive and at most $U$ by
+Corollary~\ref{cor:regular}. The positive support is a union
+of intervals, with additive energies. Each interval on its
+own must maximize after normalization. Any such interval
+ending early can be extended one step for a strict improvement.
+Indeed adding a small value $h$ of $x$ at the next level
+gains at least $2(1-\alpha)h$ times the previous final $x$,
+from the chain starting at that final level. All other chains
+can be compressed back to the old values. The new mass
+is only $h^2$. Thus there is a single positive interval
+ending at $n$. Temporarily give it initial index zero by
+the shift property.
+
+At a positive optimizer on this interval, differentiation
+and homogeneity give
+\begin{equation}\label{eq:opt}
+    t x_i=e_{i-1}x_{i-1}+e_i x_{i+1},\qquad
+    e_i=\sum_{j\le i}w_{ji}J^{(j)}_i\le1 ,
+\end{equation}
+omitting absent terms. By \eqref{eq:first},
+\[
+          e_i\ge\frac{1-\alpha}
+                  {\sqrt{1+\alpha^2 R_i^2 R_{i+1}^2}}
+                 \qquad(R_n=0).
+\]
+It follows backwards from $R_i/\sqrt{1+\alpha^2 R_i^2R_{i+1}^2}
+\le C$ that $R_i\le 2.6$. Indeed
+$2.6/\sqrt{1+2.6^4/81}>2.072$ and the expression
+is increasing in $R_i$. Using the same bound in the
+equation at $i+1$ gives $R_i\ge .3$.
+
+If a level was discarded before this interval we can now
+add back one with value $h$. Denote its reciprocal branching
+number by $q$. In the new initial chain we prepend the edge
+$h x_0$ to $q C_0$, with the old indexing for $C_0$.
+The change in total energy is exactly the change in the
+norm of this chain relative to $q C_0$. In the rectangular
+trace norm test take site zero as a row. Append auxiliary
+zero columns, extending the rows of its testing polar
+contraction to orthonormal vectors by the square root of
+the row Gram deficit. Replace just row zero by its cosine
+multiple plus the sine multiple of the unit vector of the
+new edge column, orthogonal to all old vectors. All other
+rows are unchanged. Optimize the angle and drop the
+auxiliary columns. This gains at least
+\[
+ 2\big(\sqrt{v^2+h^2 x_0^2}-v\big),\qquad
+                  v=q a_0 J^{(0)}_0\le q a_0 ,
+\]
+in the symmetric trace. The gain divided by $h^2$ has
+limit inferior at least $1/(q R_0)\ge9/2.6>2$. This
+contradicts optimality, proving positivity throughout.
+
+Take the compact set of all two-sided limits of ratio
+sequences seen from sites at distances tending to infinity
+from both boundaries, over all trees in one row of the
+table. This set is compact by diagonal selection, also
+allowing the degree bounds to vary. Use the largest
+$\alpha$ in the row for the estimates on this set.
+If $M$ is the largest ratio in the limits then
+\[
+ C\ge\frac{M+1/M}{\sqrt{1+\alpha^2 M^4}}
+\]
+by the equation at a site realizing $M$. Thus $M<1.5$.
+Indeed $(s+1)^2-2.072^2s(1+s^2/81)>0$ on
+$[1.5^2,2.6^2]$ by positivity at the left endpoint and
+positivity of its derivative (a concave quadratic positive
+at both endpoints).
+
+Let $u$ be the least limiting ratio. If $u\le L$ and
+the next ratio is $v$, then the equation one step later
+gives
+\[
+ C\ge
+ \frac{1}{u\sqrt{1+\alpha^2 u^2 v^2}}+
+ \frac{v}{\sqrt{1+\alpha^2(1.5)^2 v^2}}
+ \ge\frac{1}{L\sqrt{1+\alpha^2 L^4}}+
+ \frac{L}{\sqrt{1+\alpha^2(1.5)^2 L^2}}> C .
+\]
+For the middle inequality the expression increases with
+$v\in[u,1.5]$ (the negative derivative contribution has
+magnitude at most $\alpha^2uv$), then decreases with
+$u=v\le .8$. For the last comparison the three right
+sides exceed $2.073,2.060,2.047$ respectively by squaring.
+The strict bounds on all limits give the uniform $m$.
+\end{proof}
+
+\section{One generation against twenty-four}
+\begin{theorem}\label{th:compare}
+In any row of the table of Section~\ref{sec:ratio} consider
+two infinite trees $T,T'$ with child counts between $d$ and
+$D$. There exists an absolute $m$ such that if $i\ge m$,
+$\delta>0$ and
+\[
+ q'_i-q_i\le B\delta,\qquad
+ q_j-q'_j\ge\delta\quad(i<j\le i+24),\qquad
+ q'_j\le q_j\quad\text{otherwise},
+\]
+where $B$ is the last column, then $s(T')\ge s(T)$.
+\end{theorem}
+\begin{proof}
+Take the optimizing $x$ on the truncation of $T$ at level
+$n$ sufficiently far beyond $i+24$ for Lemma~\ref{lem:ratios}.
+Keep this $x$ fixed and interpolate the $q$ linearly to
+$q'$. All sensitivities $P_j=-\partial_{q_j}\EE_q(x)$
+are nonnegative by Lemma~\ref{lem:change}, with $P_i\le
+2a_{i+1}$. Write $v_j=a_{j+1}/a_j=R_j R_{j+1}$ and use
+$L^2\le v_j\le 1.5^2$ for the following ratios.
+Throughout the interpolation
+\begin{align*}
+ \frac{\sum_{j=i+1}^{i+24} P_j}{2(1-\alpha)}
+ &\ge\sum_{j=i+1}^{i+24}
+       \big((1-\alpha v_j)a_{j+1}-\alpha a_{j+2}\big)\\
+ &\ge \alpha a_{i+2}+\sum_{j=i+1}^{i+23}
+                (1-\alpha-\alpha v_j)a_{j+1}\\
+ &\ge a_{i+1}\left(\alpha L^2+
+           (1-\alpha-\alpha L^2)\sum_{k=1}^{23}L^{2k}\right).
+\end{align*}
+The first comparison uses positivity of each parenthesis.
+The discarded final coefficient is at least $1-5.5\alpha$.
+For the last inequality, $v(1-\alpha-\alpha v)$ increases
+through $1.5^2$, and $a_{j+1}=a_j v_j$. Multiplying the
+final parenthesis by $1-\alpha$ gives a lower bound strictly
+greater than $B$ in each row, by rational arithmetic at
+the largest $\alpha$ (the three bounds exceed $1.005$,
+$1.240$ and $1.559$). Hence the directional derivative
+is at least $\delta(\sum_{j=i+1}^{i+24}P_j-BP_i)\ge0$.
+The intermediate real reciprocals are used only to compare
+two evaluations at $x$. The endpoint values are energies
+on the actual trees. Take $n\to\infty$.
+\end{proof}
+
+\section{Reproduction}
+Run \texttt{python3 levels.py} for the rational comparisons
+in Sections~3--4. For reference,
+\[
+ 1.46445224035848\le S_2\le 1.46445224035849,\qquad
+ 1.82716120806974\le S_{10}\le 1.82716120806975 .
+\]
+The same file checks the decimal enclosures by truncating the
+trace formula of Corollary~\ref{cor:regular} after $l$ edges.
+Compression gives the lower bound and adding back the remaining
+edges increases the answer by at most $2d^{-l}$. On the finite
+tridiagonal path the number of eigenvalues above $z>0$ is the
+number of sign changes of the leading determinants of $zI-C$
+starting with the empty determinant, skipping zeros. Indeed
+symmetric elimination gives the changes as negative pivots
+when there are no zeros. Zeros are isolated and an internal
+zero has neighbors of opposite signs by the determinant
+recursion. A final zero is handled by approaching from the
+right, since there the determinant has the sign of the
+preceding one. This also follows from the simple pole with
+positive residue of the last resolvent diagonal, as no
+eigenvector vanishes at the last site. Bisect at dyadic $z$
+and double the sum over positive eigenvalues by symmetry.
+The decimal estimates are independent of the comparison
+theorem.
+
+\begin{thebibliography}{T}
+\bibitem{E} Etz--Gray, \href{https://github.com/Jason1649/Math/blob/main/staging/idempotent-norms/papers/row-degree/Row-Degree-and-Schur-Idempotent-Norms.tex}{Row degree and the set of norms of idempotent Schur multipliers}.
+\end{thebibliography}
+\end{document}

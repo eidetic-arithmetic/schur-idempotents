@@ -1,0 +1,599 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.95in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\title[Free singletons on geometric tails]{When is a distant singleton free?\\
+Two geometric profiles and an odd divisor sum}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+We classify geometric limiting profiles on incidence rays for the
+Schur multiplier norm. A single threshold separates tails on which
+every sufficiently distant singleton can be added for free from
+tails on which every sufficiently distant singleton costs extra.
+The threshold comes from the divisor function on the odd integers.
+Above it, a convergent profile has eventually no active singletons.
+Below it, a second profile with positive mass on every singleton
+exists down to the norm of the fully marked path. Both price laws
+are strictly monotone. The passage from a finite core to a limiting
+operator uses a weighted Hardy inequality. We require convergence
+of the local mass ratios and distinguish this hypothesis from
+exponential decay.
+\end{abstract}
+\maketitle
+
+\section{The transition}
+Use the vertices of a connected simple graph as columns and
+one row with ones at the endpoints of each edge. A mark is
+a further row with just one entry one. Allow a finite core
+with finitely many disjoint rays leaving it and an arbitrary
+set of marks, at most one per column. Let $t$ be the Schur
+multiplier norm on operators between the coordinate Hilbert spaces.
+Assume
+\begin{equation}\label{e:range}
+  t<\sqrt2,\qquad
+  \text{outside a finite set the norm is at most }t'<t .
+\end{equation}
+Call the graph grounded if there is a mark or the graph on
+columns has an odd cycle. With no ground every new mark costs
+extra by \cite[Theorem 1.1]{B}. In the grounded case there is
+a finite linear combination of the existing rows representing
+any singleton. We determine the limiting minimum squared
+length for representing it in an optimal factorization.
+
+Use a maximizing probability for the symmetric trace formula,
+whose existence follows from \cite[Lemma 2.1]{B}.
+On a chosen ray write $p_j$ for the mass of column $j$,
+$w_j$ for the mass of the edge row joining $j$ to $j+1$,
+and $z_j$ for the mass of the singleton there, zero if absent.
+Call the ray geometric for this probability if
+\begin{equation}\label{e:ratios}
+ p_{j+1}/p_j\to q,\qquad w_j/p_j\to d,\qquad z_j/p_j\to e.
+\end{equation}
+Necessarily $0<q<1$, $d>0$, $e\ge0$ by the mass comparison
+and decay in \cite[Lemma 2.1]{B}. Put $r=\sqrt q=\exp(-h)$.
+
+For $0<r<1$ set
+\begin{align}
+ F(r)&=\frac{1-r^2}{2r}\sum_{\substack{n\ge1\\ n\ {\rm odd}}}
+                   \tau(n)r^n,\label{e:F}\\
+ T(r)^2&=\frac{2r(1+r^2)}{(1-r^2)^2}
+   \left(\sum_{\substack{n\ge1\\ n\ {\rm odd}}}\sigma_1(n)r^n\right)^{-1},
+                                                        \label{e:T}
+\end{align}
+where $\tau$ counts divisors and $\sigma_1$ sums divisors.
+Let $F(r_*)=1$ and $t_*=T(r_*)$. Then
+\[
+ .8763917209935206<r_*<.8763917209935207,\qquad
+ 1.27507412558577<t_*<1.27507412558578 .
+\]
+Write $T_2=1.2749984877167\ldots$ for the norm of the fully
+marked double ray \cite[\S3]{W}. We use $T_2<t_*$.
+
+\begin{theorem}\label{t:main}
+Assume \eqref{e:range}, grounding and \eqref{e:ratios}.
+Let $b_j$ denote the minimum squared length of a vector
+representing the singleton at $j$ against all the columns in
+an optimal factorization. It is independent of the factorization.
+\begin{enumerate}
+\item If $e=0$, then
+\[
+    d=\frac{2q}{1+q},\qquad t=T(r),\qquad b_j\longrightarrow t F(r).
+\]
+The function $T$ decreases strictly from $\sqrt2$ to $4/\pi$,
+and $F$ increases strictly from $1/2$ to infinity.
+\item If $e>0$, all sufficiently late columns are marked with
+positive mass. Then $r_*<r<1$, $T_2<t<t_*$ and $t$ is a
+strictly decreasing continuous function of $r$ with endpoint
+limits $t_*,T_2$. The ratios $d,e$ are uniquely determined
+by $r$. Section~\ref{s:positive} gives them and the common
+price explicitly.
+\end{enumerate}
+In particular if $t>t_*$ every sufficiently late mark is
+inactive. Deleting any of these marks or inserting all missing
+marks there leaves the norm fixed. If $t<t_*$ and $e=0$,
+there are only finitely many marks on this ray and each new
+mark sufficiently far out increases the norm strictly.
+\end{theorem}
+
+This distinguishes the two geometric laws even where their
+prices overlap. For example the first applies to a bare
+continuation of a grounded core as soon as the first two
+limits in \eqref{e:ratios} exist. At $t=t_*$ it only asserts
+$b_j\to t$ and $e=0$. The classification is of limiting
+profiles. It does not assert that every such profile occurs
+at the end of an unweighted mask.
+
+\section{Localizing the column Gram}\label{s:local}
+Use signs on the rows and columns so that the edge rows
+on each ray are $l_j=\delta_j-\delta_{j+1}$, with
+$\delta_j$ the coordinate vectors. This preserves all costs.
+Let $M$ be the signed rectangular mask, $P$ the diagonal of
+column masses, $Q$ that of row masses and
+\[
+        L=M^*QM,\qquad H=P^{1/2} L P^{1/2}.
+\]
+All columns are active, as are all edge rows on the rays
+\cite[Corollary 3.1]{B}. Recall that an optimal factorization
+has squared vector lengths at most $t$. Its column Gram $X$
+satisfies $P^{1/2} X P^{1/2}=H^{1/2}$ by equality in the
+trace test. Indeed the direct sum of the within-side Grams
+after weighting dominates both signs of the weighted symmetric
+adjacency. Equality of the traces with its absolute value
+forces equality of operators by testing on an eigenbasis.
+
+\begin{lemma}\label{l:hardy}
+There are positive constants $c,C$ such that
+\[
+ cP\le L\le CP,\qquad cP^2\le H\le CP^2 .
+\]
+Thus $X$ is bounded and boundedly invertible.
+For a finitely supported row $l$ the least squared length
+in this factorization equals $l^*X^{-1}l$.
+\end{lemma}
+\begin{proof}
+The active graph is connected. It has an active ground.
+Indeed otherwise the alternating signs on all columns of
+the unsigned active graph sum to zero against every active
+row. By \cite[Theorem 2.2]{B} the same holds at all omitted
+rows, contradicting grounding. Thus a fixed finite core has
+its coordinates controlled by a finite set of active rows,
+using a path to a singleton or an alternating sum on an odd
+cycle. Enlarge this core for the finitely many rays.
+
+On each ray $p_{j+k}\le C_0\theta^k p_j$ for some $\theta<1$,
+$w_j\asymp p_j\asymp p_{j+1}$, and $z_j\le C_0 p_j$ by
+\cite[Lemma 2.1]{B}. Write a coordinate as the initial value
+plus successive differences. Multiplication by $\sqrt{p_j}$
+then bounds its absolute value after weighting by convolution
+of the weighted initial value and differences with
+$C_1\theta^{k/2}$, $k\ge0$. The $\ell^2$ bound gives the
+first lower inequality. The upper one follows from the same
+mass comparisons and finite degree. Congruence gives the
+second pair. Taking square roots and using operator monotonicity
+gives the two bounds on $X$. For the last assertion project
+onto the column span and solve the Gram equations.
+\end{proof}
+
+Every active row attains squared length $t$ and lies in the
+column span by the trace equality. The cost of each column
+is $X_{jj}=t$. A new row of minimum squared length at most
+$t$ may be used, and any collection of such rows can be
+used simultaneously since there are no mutual requirements
+on the row vectors. A cost greater than $t$ rules out equality
+of norms by existence of an optimal factorization on the
+enlarged graph.
+
+\begin{lemma}\label{l:limit}
+Center at column $j$, using integer offsets. Under
+\eqref{e:ratios} the entries at fixed offsets of $X$ and
+$X^{-1}$ converge to the corresponding entries of
+\[
+  D^{-1/2}\mathcal H^{1/2} D^{-1/2},
+  \qquad D^{1/2}\mathcal H^{-1/2} D^{1/2},
+  \quad D=\diag(q^k)_{k\in\Z},
+\]
+where $\mathcal H$ is the positive operator with closed form
+\begin{equation}\label{e:H}
+ \sum_{k\in\Z} q^k\left(
+ d|q^{k/2} f_k-q^{(k+1)/2} f_{k+1}|^2+e|q^{k/2} f_k|^2\right),
+ \quad f\in\dom D .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Divide all masses by $p_j$, which leaves $X$ unchanged.
+At any fixed finite set the diagonal masses and the entries
+of the new $H$ converge to those in the assertion. The form
+\eqref{e:H} is comparable to $\|Df\|^2$ by
+Lemma~\ref{l:hardy} on finite sequences and then by density.
+In particular the indicated form domain fixes the boundary
+condition at the unbounded end.
+
+For $\lambda>0$ solve $(H+\lambda)f=g$ with $g$ of fixed
+finite support in the moving coordinates. Both $\|f\|$ and
+$\|Pf\|$ are bounded uniformly by Lemma~\ref{l:hardy}.
+Every coordinatewise limit on $\Z$ belongs to $\dom D$
+by Fatou's lemma. It solves the limiting weak equation
+when tested on finite sequences by locality, hence on
+$\dom D$ by form density. Uniqueness gives convergence of
+the resolvent entries. To pass to powers integrate
+$H(H+\lambda)^{-1}$ and $(H+\lambda)^{-1}$ against
+$d\lambda/(\pi\sqrt\lambda)$ for the positive and negative
+half powers respectively. For the first integrand a fixed
+diagonal is bounded by $\min(1,H_{kk}/\lambda)$, for the
+second by $(cP_{kk}^2+\lambda)^{-1}$. These bounds suffice
+also for mixed entries by Cauchy--Schwarz. For the inverse
+the identity $X^{-1}=P^{1/2} H^{-1/2}P^{1/2}$ holds in
+quadratic forms at finite vectors. This follows by taking
+the supremum of $2\Re\langle P^{1/2}v,f\rangle-
+\langle f,H^{1/2}f\rangle$ over $f$ and using density of
+the range of $P^{1/2}$. This proves the lemma.
+\end{proof}
+
+\section{Factoring the geometric covariance}\label{s:factor}
+Let $S\delta_k=\delta_{k+1}$ on $\ell^2(\Z)$. We give a
+single formula for both limiting matrices. Choose $\kappa>0$
+and $0<\beta\le r$ by
+\begin{equation}\label{e:ke}
+        d=\kappa^2 r\beta,\qquad
+        e=\kappa^2(1-r\beta)(1-\beta/r).
+\end{equation}
+The ratio $e/d$ determines $\beta$ uniquely, by strict
+decrease of $\beta+\beta^{-1}$ on $(0,1)$. Write
+$\beta=\exp(-a)$, so $a\ge h$. Set
+\begin{equation}\label{e:Y}
+ Y(z)=\exp\left(-\sum_{n\ge1}
+       \frac{\beta^n(z^n+z^{-n})}{2n\cosh(nh)}\right),
+ \qquad G(z)=Y(z)^{-1}.
+\end{equation}
+For a Laurent series a subscript denotes a coefficient. Both
+series are analytic in $\beta r<|z|<1/(\beta r)$ and strictly
+positive on the unit circle. They satisfy
+\begin{equation}\label{e:factor}
+       Y(rz)Y(z/r)=(1-\beta z)(1-\beta/z).
+\end{equation}
+
+\begin{lemma}\label{l:factor}
+The limiting matrices in Lemma~\ref{l:limit} are
+$\kappa Y(S)$ and $\kappa^{-1}G(S)$ respectively. Thus
+\begin{equation}\label{e:price}
+ t=\kappa Y_0=2(G_0-G_1)/\kappa,\qquad
+ \lim b_j=G_0/\kappa,\qquad
+ e>0\ \Longrightarrow\ G_1/G_0=1/2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $W=\kappa Y(rS)$. This is bounded and invertible.
+On $\dom D$ one has $DW^*=WD$ and
+$D(W^*)^{-1}=W^{-1}D$. Indeed for finite sequences both
+follow by absolute convergence at radii $r,1/r$, then by
+closedness on the full domain. Thus $WD$ is self-adjoint,
+since $W^*$ preserves $\dom D$ in both directions. On the
+finite sequences, a core for $WD$, its quadratic form equals
+that of $D^{1/2}\kappa Y(S)D^{1/2}$ and is positive.
+By \eqref{e:factor},
+\[
+ \|WD f\|^2=\kappa^2\|(1-\beta S)D f\|^2.
+\]
+Expanding the last square gives exactly \eqref{e:H}, since
+the coefficients on $D f$ there are $d(1+1/q)+e$ on the
+diagonal and $-d/r$ between neighbors. This identifies the
+positive square root. The inverse formula follows by the
+same variational argument as in Lemma~\ref{l:limit}.
+Use the active columns and edge rows, and if $e>0$ the
+eventually active marks, to get \eqref{e:price}.
+\end{proof}
+
+We record two coefficient identities. Set
+\[
+ c_n=G_n/G_0,\qquad f_n=Y_n/Y_0,\qquad u=\tanh h,\qquad
+ B=\cosh a/\cosh h,\qquad L_0=2B-2c_1>0.
+\]
+The sequences are real and even. Expanding
+$Y(z)=(1-\beta rz)(1-\beta/(rz))G(qz)$ gives
+\[
+ L_0 f_n=q^n\big(2B c_n-(1+u)c_{n-1}-(1-u)c_{n+1}\big).
+\]
+Adding and subtracting with index $-n$ gives
+\begin{align}
+ c_{n-1}+c_{n+1}&=2B c_n-L_0\cosh(2nh) f_n,\label{e:sum}\\
+ u(c_{n-1}-c_{n+1})&=-L_0\sinh(2nh) f_n.\label{e:diff}
+\end{align}
+
+\section{The bare profile and the two divisor functions}\label{s:bare}
+For $e=0$ one has $\beta=r$ and $B=1$.
+Writing $v_n=(G_n-G_{n+1})/\kappa$ for $n\ge0$,
+\eqref{e:sum}--\eqref{e:diff} give
+\[
+ v_n=\frac{\sinh((2n-1)h)}{\sinh((2n+1)h)}v_{n-1}
+ =\frac{t}{2}\frac{(1-q)q^n}{1-q^{2n+1}}\qquad(n\ge1),
+\]
+where $v_0=t/2$. Thus $G_0/\kappa=\sum_{n\ge0}v_n=t F(r)$
+by expanding the denominators. In particular
+\[
+              F(r)=\frac12\sum_{n\ge0}
+                   \frac{\sinh h}{\sinh((2n+1)h)} .
+\]
+Every term for $n>0$ is strictly increasing in $r$ since
+$x\coth x$ is strictly increasing for $x>0$. This proves
+the first monotonicity with the stated limits by comparison
+at $r$ near zero and monotone convergence near one.
+
+For the second formula write $X_0^\circ=\kappa Y(S)$
+and $C^\circ=(X_0^\circ)^{-1}$. Squaring the positive root
+gives the entrywise identity
+\[
+ X_0^\circ D X_0^\circ=\mathcal L,\qquad
+ \mathcal L=d\sum_{k\in\Z}q^k l_k l_k^* .
+\]
+Taking the origin entries after multiplying by $C^\circ$
+on the right and then on both sides gives
+\[
+ t=d(1+q^{-1})v_0,\qquad
+ 1=d\sum_{n\ge0}(q^n+q^{-n-1})v_n^2 .
+\]
+All products follow also as form identities by truncating the
+column of $C^\circ$, which decays as $O(q^{|n|})$ by the
+formula for $v_n$. Thus $d=2q/(1+q)$ and
+\[
+ T(r)^2=\frac{2(1+q)}{(1-q)^2P(q)},\qquad
+ P(q)=\sum_{n\ge0}\frac{q^n(1+q^{2n+1})}{(1-q^{2n+1})^2}
+     =\sum_{n\ge0}\sigma_1(2n+1)q^n .
+\]
+The last equality uses $(1+x)/(1-x)^2=\sum_{j\ge0}(2j+1)x^j$.
+This recovers the price of \cite[Theorem 1.1]{G} in the
+orientation with the singleton prescription available.
+
+\begin{lemma}\label{l:mono}
+$T(r)$ is strictly decreasing on $(0,1)$ with endpoints
+$\sqrt2$ and $4/\pi$.
+\end{lemma}
+\begin{proof}
+For $0<q\le1/4$ put $N(q)=(1+q)/(1-q)^2$.
+The coefficients of $P-N$ are nonnegative, with zero
+constant and positive linear term. Thus
+$q(P-N)'/(P-N)\ge1>qN'/N=q(3+q)/(1-q^2)$, as required.
+
+For $q\ge1/4$ use Jacobi's four-square identity in the
+form $\vartheta_2(r)^4=16rP(q)$ and the theta transformation
+$\vartheta_2(\exp(-h))=\sqrt{\pi/h}\,\vartheta_4(\exp(-\pi^2/h))$.
+Here the theta constants use the nome convention
+$\vartheta_2(r)=\sum_{j\in\Z}r^{(j+1/2)^2}$ and
+$\vartheta_4(r)=\sum_{j\in\Z}(-1)^j r^{j^2}$.
+For the first identity one may subtract the even-index
+terms from the four-square series for $\vartheta_3^4$,
+using $\vartheta_2^4=\vartheta_3^4-\vartheta_4^4$.
+Consequently
+\[
+     T(r)=\frac4\pi\frac{h\sqrt{\cosh h}}{\sinh h}
+                     \vartheta_4(\exp(-\pi^2/h))^{-2}.
+\]
+The last factor increases with $h$ by the product
+$\vartheta_4(x)=\prod_{j\ge1}(1-x^{2j})(1-x^{2j-1})^2$.
+For $0<h\le\log2<1$ the logarithmic derivative of the middle
+factor is $1/h+\tfrac12\tanh h-\coth h>0$. Indeed
+$\tanh h\ge h-h^3/3$ by integrating $1-\tanh^2 h$,
+and $\coth h\le1/h+h/3$ by the power series of hyperbolic
+sine and cosine. The endpoint values now follow.
+\end{proof}
+
+\section{Positive mass at the singletons}\label{s:positive}
+We solve the remaining stationarity equations and prove
+monotonicity. Put $h_*=-\log r_*$. For $0\le h<h_*$
+choose $\beta$ by
+\begin{equation}\label{e:c}
+               c_1=1/2,\qquad 0<\beta<\exp(-h).
+\end{equation}
+The common price and both relative masses are given by
+\begin{equation}\label{e:marked}
+   t=\sqrt{Y_0 G_0},\qquad \kappa=\sqrt{G_0/Y_0},\qquad
+   d=\kappa^2 r\beta,\qquad e=\kappa^2(1-r\beta)(1-\beta/r).
+\end{equation}
+
+\begin{lemma}\label{l:beta}
+For each such $h$ there is a unique solution of
+\eqref{e:c}. It is smooth, with $\beta$ strictly increasing
+in $h$, and extends continuously to $\beta=r_*$ at $h_*$.
+There is no solution with $e>0$ for $h\ge h_*$.
+\end{lemma}
+\begin{proof}
+Factor $G(z)=U(z)U(1/z)$ by taking the positive powers
+in the exponent of $G$ for $\log U$. Write $U(z)=\sum_{j\ge0}b'_j z^j$.
+Then $b'_0=1$ and
+\begin{equation}\label{e:bk}
+      x_j=\frac{b'_j}{b'_{j-1}}
+        =\beta\frac{\sinh((2j-1)h)}{\sinh(2jh)}
+                    \quad(j\ge1)
+\end{equation}
+with the continuous interpretation at zero. Indeed
+$(1-\beta rz)U(z)=(1-\beta q r z)U(q^2 z)$
+by comparing logarithms. At $h=0$ use $U(z)=(1-\beta z)^{-1/2}$.
+All the $x_j$ are positive, increasing in $j$, strictly
+increasing in $\beta$ and decreasing in $h$ at fixed $\beta$.
+Now $c_1$ is the average of $x_{j+1}$ for weights $(b'_j)^2$.
+Increasing $\beta$ increases the terms and shifts normalized
+weight to the right by the increasing likelihood ratio.
+Increasing $h$ at fixed $\beta$ does the reverse. In particular
+$\partial_\beta c_1>0$, since even the contribution from
+changing the terms is positive.
+
+At $\beta=r$ and $h>0$ the bare formula gives
+$c_1=1-1/(2F(r))$. The endpoint $\beta\downarrow0$ gives
+$c_1\to0$. For $h=0$ the probability density proportional to
+$G(e^{i\theta})=|1-\beta e^{i\theta}|^{-1}$ concentrates
+at zero as $\beta\uparrow1$, giving $c_1\to1$.
+This proves the assertions using the implicit function theorem,
+with one-sided smoothness at $h=0$ by termwise differentiation.
+\end{proof}
+
+At $h=0$ the price in \eqref{e:marked} equals $T_2$ exactly.
+Indeed the squared symbol $(\kappa Y)^2$ is
+$e+d(2-2\cos\theta)$. The edge and singleton costs both
+equal $\kappa Y_0$ by \eqref{e:c}, so multiplication by
+the inverse symbol and averaging gives $d+e=1$.
+This factorization gives the upper bound. Equal column
+masses, edge and singleton masses in proportions $d,e$,
+on growing even cycles give the matching lower bound by
+Fourier diagonalization, deleting one edge row at vanishing
+cost as in \cite[\S3]{W}.
+
+\subsection*{A comparison of all the Fourier coefficients}
+Here is the point needed to show that the marked profile
+never returns to its terminal price.
+For $0<h\le h_*$ take $\beta$ as above, with $c_1=1/2$.
+Then $c_n>0$ decreases strictly to zero by \eqref{e:bk} and
+$G_n=\sum_{k\ge0} b'_k b'_{k+n}$ for $n\ge0$.
+In particular $f_n<0$ for $n\ge1$ by \eqref{e:diff}.
+Define
+\[
+ V_n=\tanh(nh)\frac{c_{n-1}-c_{n+1}}{c_n}\qquad(n\ge1).
+\]
+
+\begin{lemma}\label{l:slopes}
+The sequence $V_n$ is strictly increasing.
+\end{lemma}
+\begin{proof}
+Put $x=\coth(nh)$ and
+\[
+ A_n=x/2-u(x^2+1)/4,\qquad B_n=x/2+u(x^2+1)/4 .
+\]
+Both are positive since $1<x\le1/u$. By
+\eqref{e:sum}--\eqref{e:diff},
+\[
+          c_{n+1}/c_n=B-A_n V_n,\qquad
+          c_{n-1}/c_n=B+B_n V_n .
+\]
+In particular $(B-A_n V_n)(B+B_{n+1}V_{n+1})=1$.
+Set $J_n(v)=(B-A_n v)(B+B_{n+1}v)$ and
+$\delta_n=\coth(nh)-\coth((n+1)h)$. Direct multiplication
+using $x-y=u(xy-1)$ for $y=\coth((n+1)h)$ gives
+\begin{align*}
+ B_{n+1}-A_n&=u(1+\delta_n^2/4),\\
+ 4 A_n B_{n+1}&=1-u^2+(1/u-u)\delta_n-(3+u^2)\delta_n^2/4 .
+\end{align*}
+For fixed $v>0$, $J_n(v)$ is therefore a strictly convex
+quadratic in the strictly decreasing parameter $\delta_n$.
+For fixed $n$, $J_n(v)>1$ on the positive interval below
+its unique positive crossing of one, since $B\ge1$ and the
+linear term is positive.
+
+We check the first step. One has $0<u<.132$ and
+$1\le B<1.013$. For the latter use $\beta>.855$ already
+at $h=0$ as verified below, and
+$B\le(\beta+1/\beta)/2$. Since $V_1=(2-B)/B_1$,
+\[
+  J_1(V_1)=
+ \left(B-(2-B)\frac{1-u^2}{3+u^2}\right)
+ \left(B+(2-B)\frac{5+10u^2+u^4}{4(3+u^2)}\right)<1.
+\]
+Both factors increase in $B,u$ in these ranges and the
+upper endpoints suffice. Thus $V_2>V_1$.
+
+Suppose the first failure occurs at $V_{n+1}\le V_n$.
+Then $J_{n-1}(V_n)<1\le J_n(V_n)$. By convexity in $\delta$,
+$J_k(V_n)>1$ for all $k>n$, including the limit
+$\delta_\infty=0$. Use $V_n$ as a fixed upper barrier.
+Whenever $k>n$ and $V_k\le V_n$ we have $J_k(V_k)>1$
+by the positive crossing property, so $V_{k+1}<V_k$.
+But $c_{k+1}/c_k\to\beta r$ by \eqref{e:bk}, since
+this ratio is a weighted average of $x_j$ with $j\ge k+1$.
+Thus $V_k$ tends to the positive number
+$V_\infty=(\beta r)^{-1}-\beta r$ satisfying
+$J_\infty(V_\infty)=1$. This contradicts
+$J_\infty(V_n)>1$ and $V_\infty\le V_n$.
+\end{proof}
+
+\begin{proof}[Strict monotonicity of the marked price]
+Write $z=\exp(i\theta)$ and denote circle means by angle
+brackets. Differentiate in $h$ along \eqref{e:c}, with
+$a=-\log\beta$. The logarithmic variation of $G$ is
+\[
+ \frac{d}{dh}\log G=\sum_{n\ge1}D_n\cos(n\theta),
+ \qquad D_n=\frac{\beta^n}{\cosh(nh)}(-a'-\tanh(nh)).
+\]
+The derivative of $c_1=1/2$ and the logarithmic derivative
+of $Y_0G_0$ are respectively
+\begin{align*}
+ 0&=\sum_{n\ge1}D_n Z_n,\quad
+           Z_n=(c_{n-1}+c_{n+1}-c_n)/2,\\
+ \frac{d}{dh}\log(t^2)&=\sum_{n\ge1}D_n(c_n-f_n).
+\end{align*}
+The series converge absolutely locally uniformly.
+By \eqref{e:sum},
+$2Z_n=L_0(c_n-\cosh(2nh) f_n)>0$.
+By \eqref{e:diff},
+\[
+   \frac{c_n-f_n}{Z_n}=\frac{2}{L_0}
+   \left(1+\frac{u}{L_0}
+            \left(\frac{1}{V_n}+
+                \frac{u}{L_0(\cosh(2nh)-1)}\right)^{-1}\right)^{-1}.
+\]
+This decreases strictly by Lemma~\ref{l:slopes}.
+The signs of $D_n$ change only once, from positive to
+negative, with a possible zero, since their weighted sum
+vanishes. Subtracting a constant between the two groups of
+ratios from each ratio proves that the second sum is strictly
+positive. This proves the monotonicity in $h$, hence strict
+decrease in $r$.
+\end{proof}
+
+\begin{proof}[Conclusion and numerical bounds]
+Equations~\eqref{e:price} and \eqref{e:marked} and the two
+strict monotonicities give the alternatives in
+Theorem~\ref{t:main}. The ground guarantees the interpretation
+of $b_j$ by Lemma~\ref{l:hardy}. At $t>t_*$ the limiting cost
+is strictly below $t$. Removing all the indicated inactive
+rows preserves the optimizing probability and its trace value.
+The simultaneous additions were justified after
+Lemma~\ref{l:hardy}. The strict test when $t<t_*$ and $e=0$
+follows in the same way from the opposite inequality.
+
+Run \texttt{python3 lambert.py} for the rational checks.
+For $F,P$ truncate the two series in $q$ before term $N=260$,
+rounding each term down to a multiple of $10^{-30}$.
+Add $N10^{-30}$ and respectively
+$q^N/(2(1-q))$ and $2q^N/(1-q)^3$ for upper bounds.
+At $h=0$, $\beta=.855$, sum
+$(b'_j)^2(2x_{j+1}-1)$ for $0\le j<30$. The sum plus
+$(b'_{30})^2/(1-\beta^2)$ is negative, proving $c_1<1/2$.
+The remaining checks are the endpoint substitutions in
+Lemma~\ref{l:slopes}.
+\end{proof}
+
+\section{Consequences for accumulation}\label{s:consequence}
+For a fixed row bound two, column bound at least three and any
+girth lower bound, including forests, write $\mathcal D$ for
+the spectrum. Here is how the geometric test applies to a
+whole family of marked tails.
+
+\begin{cor}\label{c:cantor}
+Consider a grounded graph with a distinguished bare ray and
+$T_2<t<t_*$ satisfying \eqref{e:range}. Suppose that after
+any finite set of permitted marks on the ray, whenever the
+new norm is below $t_*$ there is an optimizer satisfying
+\eqref{e:ratios} on it. Then $t$ belongs to the perfect kernel
+of $\mathcal D$, provided the original mask satisfies the
+bounds. Only marks arbitrarily far out on this ray are needed.
+\end{cor}
+\begin{proof}
+For a fixed finite decoration the theorem gives a strict
+increase from each sufficiently late new mark. These increases
+tend to zero uniformly even allowing arbitrary additional marks
+farther out. To see this, cut a light edge among $N$ consecutive
+edges before the first change in a vertex probability. The loss
+in the trace norm is at most the sum of the endpoint masses,
+at most $2/N$ for a suitable edge. The detached part costs
+at most $T_2$ and the rest is a restriction of the previous
+mask. This also keeps the tail gap \eqref{e:range} for every
+finite addition. Choose one branch keeping the current norm
+and one making a strict increase below $t_*$. Start all later
+changes so far out that the two intervals of possible norms
+are disjoint, have lengths tending to zero with the depth
+and stay below $t_*$. Iterating gives a continuous injective
+map from binary sequences into the norms, with the all-zero
+branch giving $t$. The late columns have room for each mark
+and the girth is unchanged.
+\end{proof}
+
+The strict inequalities at every finite stage are important.
+Exponential upper bounds on the masses alone do not give the
+ratio limits used here. The outstanding question for a general
+grounded ray is whether every translated limiting solution of
+the local price equations is geometric, including when the set
+of active marks is initially unknown.
+
+\begin{thebibliography}{W}
+\bibitem{B} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/balance.tex}{Balance on an infinite incidence graph and second accumulation of Schur norms}.
+\bibitem{G} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/geometric.tex}{The polar factor of a geometric path and a decay equation for Schur multipliers}.
+\bibitem{W} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/gates.tex}{A window of the row-two accumulation set with a single branching vertex}.
+\end{thebibliography}
+\end{document}

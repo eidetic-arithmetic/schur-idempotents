@@ -1,0 +1,767 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.80in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cost}{\mathsf s}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\operatorname{im}}
+\title[Simultaneous approximation for double covers]{Independent approximation for central double covers\\
+near the balanced cubic tree}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+We keep an infinite virtually solvable factor throughout approximation
+on both sides of the balanced cubic tree. In every finite approximation
+of the other factor, the diagonal group has at least a constant times
+$R^6$ independent central involutions of length $O(R)$, and a common
+odd return. We can prescribe simultaneously, to arbitrary accuracy,
+the costs of one graph and all the intermediate central double
+covers from a fixed binary deck group. Fourier averaging over a
+normal elementary abelian two-group preserves the signed change
+upon adding a long relation.
+The normal subgroup of finite index in the approximating diagonal
+groups can be taken of derived length at most three.
+We separate this approximation from the remaining question of
+exact interpolation by central quotients.
+\end{abstract}
+\maketitle
+
+\section{Keeping a supply of central elements}
+
+Write $F=\langle a,t\mid a^3=t^2=1\rangle$ and $s_i=a^ita^{-i}$
+for $i=0,1,2$. The colors $s_i$ generate the kernel of
+$F\to C_3$ killing $t$, a free product of three involutions.
+All our groups retain this $C_3$ quotient. Their graph on cosets of
+$\langle a\rangle$ is the Cayley graph of the image of the color
+subgroup. Write $P_X$ for the simple walk operator and $\tau$ for
+its root state. Put
+\[
+    \cost(G)=\tau\sqrt{2I+2P_X},\qquad
+    T=\cost(F)=1.33800991813542141722\ldots .
+\]
+On amenable groups with simple cubic graph this is the translation
+Schur norm for the six shifts $\langle a\rangle\sqcup\langle a\rangle t$
+by the balanced formula \cite[\S3]{U}.
+
+\begin{theorem}\label{t:main}
+There is a fixed virtually solvable quotient $\Gamma$ of $F$ with a
+central elementary abelian two-group $C$ having the following property.
+For any sufficiently large $g$ there are two words $h_*,o_*$ such
+that the costs of the diagonal images
+\[
+           \Pi_Q=\im(F\to\Gamma\times Q)
+\]
+are dense throughout $[T-2^{-g},T+2^{-g}]$ as $Q$ ranges over
+finite marked quotients killing both words and having girth at least
+$g$. One may approximate each point from either side. The word $o_*$
+is an odd color word trivial in $\Gamma$. The word $h_*$ supplies
+uniformly in all these $Q$ a sequence of independent involutions in
+$C_Q=\Pi_Q\cap(C\times1)$. For each large $R$, at least $c_gR^6$ of
+them have color length at most $C_gR$. They admit separating binary
+linear functionals on $C_Q$ such that the ones supplied at scale
+$R$ vanish on every central endpoint of length less than $c_gR$.
+\end{theorem}
+
+The same construction permits independent approximation in any
+fixed finite dimension.
+
+\begin{theorem}\label{t:cube}
+For each positive integer $r$, put $m=2^r-1$. For all sufficiently
+large $g$, the closure of the tuples
+\[
+     \big(\cost(\Pi_Q/V),\ \cost(\Pi_Q/V_1),\ldots,
+                                      \cost(\Pi_Q/V_m)\big)
+\]
+contains $[T-2^{-g},T+2^{-g}]^{m+1}$. Here $Q$ satisfies the
+requirements of Theorem~\ref{t:main}, $V\le C_Q$ is a fixed
+binary space of rank $r$ and $V_j$ run through \emph{all} its hyperplanes.
+The mandatory words can depend on $r$. Each of the last $m$ graphs
+is a central double cover of the first, with their common cover
+given by $\Pi_Q$. The same cube lies in the closure for tuples on
+finite groups with these covering relations. On countable groups
+the entire cube occurs as actual tuples of Fourier--Stieltjes
+norms, with the same covers.
+\end{theorem}
+
+In particular a central double cover can move the cost in either
+direction near $T$, even with all the other double covers held
+fixed in the simultaneous prescription. For every $K\le V$ the
+remaining costs are then determined. Writing $s_0$ for the base
+cost, $s_\psi$ for the double cover indexed by a nontrivial
+character of $V$, and $F_1=s_0$, $F_\psi=2s_\psi-s_0$, the
+quotient by $K$ has cost
+\[
+                  \frac{1}{|K^\perp|}
+                         \sum_{\psi\in K^\perp} F_\psi .
+\]
+This follows by averaging characters over the annihilator $K^\perp$
+in the walk expansion, as in Lemma~\ref{l:directions}.
+
+Every $\Pi_Q$ and every quotient by a subgroup of $C_Q$ has a normal
+subgroup of finite index of derived length at most three.
+All are limits of finite marked groups retaining $Q$.
+They have a common spectral gap at $-1$ for $P_X$ depending only on
+$o_*$. The approximation statement alone does not give an amenable
+group of cost $T$. Section~\ref{s:tail} states the remaining
+interpolation step in terms of individual signed coefficients.
+
+\section{A signed estimate with a second factor}\label{s:signed}
+
+Use the small cancellation presentations of \cite[\S2]{A}. Recall
+the conditions on a collection of choices. A choice of length $n$
+consists of the $6n$ distinct readings of one cyclically reduced
+color word, by cyclic shifts, reversal and cyclic color rotations.
+All words close in the action of the colors as the nonzero translations
+of $\F_2^2$. Common prefixes of distinct readings have length strictly
+less than one hundredth of the shorter length. All lengths are at
+least $g$. Write $D$ for the group of the three involutions with
+the chosen relations. Adjoin the rotation $a$ of order three to
+obtain a quotient $P$ of $F$.
+
+\begin{lemma}\label{l:signed}
+Let $\Gamma$ be any quotient retaining the rotation quotient of
+order three. Suppose that all old choices have images in a normal
+elementary abelian two-group $N$ of $\Gamma$. Add a new choice
+of length $n$ trivial in $\Gamma$. Then for any small fixed
+$\epsilon>0$ and all large enough $g$ the change in cost of the
+diagonal image in $\Gamma\times P$ satisfies
+\[
+ 2^{-n-\epsilon n}
+    \ \le\ (-1)^{n+1}\Delta\cost\ \le\ 2^{-n+\epsilon n}.
+\]
+For an arbitrary new choice the absolute upper bound still holds.
+The bounds are independent of $\Gamma$ and $N$.
+\end{lemma}
+
+\begin{proof}
+A newly closing walk in the diagonal is a newly closing walk in $D$.
+Thus \cite[\S3]{A} gives the upper bound and bounds the absolute
+contribution of the exceptional diagrams of \cite[(2), \S6]{A}
+by $O(2^{-3n/2})$. We give the details for the signed main term.
+
+Let $\rho$ be the map into $\Gamma$. Fix one of the six representatives
+$r$ of the conjugacy classes of the new relation in the old $D$.
+On its line $(v_i)$ write $p_i$ for the color word from $v_0$ to
+$v_i$ along the line. Thus $p_{i+n}=rp_i$ in the free product.
+For an excursion $w$ from $v_i$ to $v_j$ with no intermediate
+visit to the line, decorate it with
+\[
+             d(w)=\rho(p_i w p_j^{-1})\in N .
+\]
+Indeed the enclosed word dies in the old $D$. The decorations
+multiply in order under concatenation. They are unchanged under
+periodic translation, since $\rho(r)=1$.
+
+Use any character $\chi:N\to\{1,-1\}$, inserting the sign
+$\chi(d(w))$ in each first return matrix entry of
+\cite[\S5]{A}. These matrices are still real and symmetric.
+A direct step on the line or a diagonal excursion with empty free
+reduction has trivial decoration. All the errors estimated by
+absolute values in \cite[Lemma~5.1]{A} therefore obey the identical
+bounds. In particular, after conjugation by alternating signs the
+matrix $M^\chi$ is a perturbation of
+\[
+       J_{ij}=u\mathbf1_{|i-j|=1}+u b\mathbf1_{i=j},
+       \qquad b=u(1+2b^2),\quad 0\le b\le1/2,\quad 0<u\le1/3.
+\]
+The diagonal error is $O(e^{-cg})$ and the off-diagonal error is
+$O(e^{-cg} b^{20|i-j|})$. The proof of \cite[Lemma~5.2]{A}
+uses just these estimates, the absolute excursion bounds and the
+real entries. Hence with $Z^\chi=\sum_{k\ge1}(M^\chi)^k/k$,
+uniformly over $\chi$,
+\[
+   \int_0^1 Z^\chi_{i,i+n}(s/3)
+             \frac{ds}{s^{3/2}\sqrt{1-s}}
+               \ \ge\ 2^{-n-\epsilon n/2}.
+\]
+Here the absolute row bound below one gives convergence.
+
+For clarity about the restriction to the diagonal, use the counting
+identity of \cite[\S6]{A} before inserting the character.
+Walks from $x$ to $rx$ meeting the line, modulo translation by $r$,
+are counted without duplication. The additional test $\rho(w)=1$
+is invariant under cyclic changes of the starting point, since the
+word changes by conjugation. Thus the visit-count argument replacing
+the reciprocal walk length by the reciprocal number of visits
+applies to just the retained walks. For a start on the line, say
+$v_i$, the decoration of the entire walk is
+$\rho(p_i w p_{i+n}^{-1})$. This is the identity precisely when
+$\rho(w)=1$. Consequently the signed sum with the test inserted is
+\[
+                  (-1)^n \sum_{i=0}^{n-1}
+                         \int_{\widehat N} Z^\chi_{i,i+n}(s/3)\,d\chi .
+\]
+The integral uses Haar probability, or one can average first on
+the finite-dimensional span of the decorations at bounded length.
+The absolutely integrable binomial series justifies this averaging.
+The cost difference carries the additional factor $-\sqrt2/(2\pi)$
+and the displayed beta weight by \cite[\S6]{A}. Summing over the six
+representatives and absorbing the exceptional contribution proves
+the lower bound.
+\end{proof}
+
+\begin{lemma}\label{l:directions}
+Under the old-choice hypotheses of Lemma~\ref{l:signed}, suppose
+$V\le N$ is a finite subgroup central in $\Gamma$, contained in
+the diagonal with trivial $P$ coordinate. For a character $\psi$
+of $V$ put
+\[
+    F_\psi=2\cost(\Pi_P/\ker\psi)-\cost(\Pi_P/V),
+            \qquad \Pi_P=\im(F\to\Gamma\times P).
+\]
+In particular $F_1=\cost(\Pi_P/V)$. If the new choice has image
+$u\in V$, then simultaneously for all $\psi$,
+\[
+         2^{-n-\epsilon n}
+         \le (-1)^{n+1}\psi(u)\Delta F_\psi
+         \le 2^{-n+\epsilon n}.
+\]
+\end{lemma}
+\begin{proof}
+In the binomial sum for $F_\psi$ keep the walks $w$ closing in
+$D$ with $\rho(w)\in V$, weighted by $\psi(\rho(w))$. Both
+the test and the weight are invariant under cyclic shifts by
+centrality. In the line calculation $\rho(r)=u$ now, for every
+representative, since $u$ is a central involution or the identity.
+Decorations remain periodic. For a walk from $v_i$ to $v_{i+n}$
+the test is exactly $d(w)\in V$, and the weight there is
+$\psi(u)\psi(d(w))$. Average over characters of $N$ extending
+$\psi$ in place of all characters. They exist by binary linear
+algebra, and the average at $d$ is $\psi(d)$ on $V$ and zero
+elsewhere. Thus every inverse estimate in Lemma~\ref{l:signed}
+applies unchanged, with the common factor $\psi(u)$ outside.
+The exceptional diagrams are still bounded in absolute value.
+\end{proof}
+
+\subsection*{Changing a bounded suffix}
+We need a relative comparison between alternatives at one step.
+They need only satisfy the overlap requirements individually with
+the old choices. We will select just one of them.
+
+\begin{lemma}\label{l:alternatives}
+In Lemma~\ref{l:directions}, suppose all alternatives have a common
+initial word of length $n$ and have suffixes of lengths $d\le D_0$
+for a fixed $D_0$. For any $\eta>0$ and all sufficiently large $g$
+there are positive $A_\psi$ independent of the alternative, such
+that the alternative with suffix length $d$ and image $u$ satisfies
+\[
+    \Delta F_\psi=(-1)^{n+d+1}\psi(u) 2^{-d} A_\psi(1+\theta),
+       \qquad |\theta|\le\eta .
+\]
+The numbers $A_\psi$ lie between $2^{-n-\epsilon n}$ and
+$2^{-n+\epsilon n}$ for any fixed small $\epsilon>0$ once $g$
+is large enough.
+\end{lemma}
+\begin{proof}
+Consider one of the six oriented readings and one fixed extending
+character $\chi$. Start the line at the beginning of the common
+segment, using the reversed segment for the reverse reading.
+Write $l=n+d$. Set $G=(I-tM^\chi)^{-1}$, $u_0=s/3$ for the walk
+parameter (distinct from the group element $u$), and first take
+$1/2\le s,t\le1$. All estimates below are uniform on this square.
+They hold also on principal intervals and for convex interpolations
+of two of the matrices including $J$. The inverse has positive
+entries with adjacent ratios between $a_0=u_0/4$ and $1/a_0$ by
+\cite[Lemma~5.2]{A}, and
+$|G_{ij}|\le C e^{-c|i-j|}$ by the row bound with a small
+exponential weight. We use $O(e^{-cg})$ with possibly decreasing
+positive $c$.
+
+For $i<k\le j$, solve the equations on the half-line left of $k$,
+writing $G^-$ for the inverse there. Then
+\[
+ G_{ij}=\sum_{p<k,\ q\ge k}G^-_{ip}\,t M^\chi_{pq}G_{qj}
+    = G^-_{i,k-1}\,t u_0 G_{kj}\big(1+O(e^{-cg})\big).
+\]
+Indeed divide by the second main expression and bound the
+off-diagonal errors by a geometric sum using the adjacent ratios
+and $b^{20}<a_0$ from Lemma~\ref{l:signed}.
+The same equation with $j=k$ yields
+\[
+            G_{ij}=\frac{G_{ik}G_{kj}}{G_{kk}}
+                                    \big(1+O(e^{-cg})\big).
+\]
+The formula also holds at either endpoint. In particular, for
+$0\le i<l$, split $G_{i,i+l}$ at $l$ and $G_{0,l}$ at $i$.
+Periodicity, and $G_{ii}=((I-tJ)^{-1})_{00}+O(e^{-cg})$ by the
+resolvent identity, give
+$G_{i,i+l}=G_{0,l}(1+O(e^{-cg}))$. Splitting at $n$ instead gives
+\[
+             G_{0,l}=G_{0,n}\,\beta(s,t)^d(1+O_{D_0}(e^{-cg})),
+\]
+where $\beta$ is the adjacent ratio to the right of the source in
+the constant tridiagonal inverse $(I-tJ)^{-1}$. Here we used the
+same absolute resolvent estimate for a bounded displacement.
+
+We claim that $G_{0,n}$ itself has relative error $O(e^{-cg})$
+between alternatives. Let $E$ be the difference of the two
+excursion matrices, and interpolate them linearly. For $p,q$ on
+the common segment the difference can only come from a walk
+meeting a part of one of the two lines outside the segment.
+Such a walk has length at least $\min(p,n-p)$ by the line
+geodesic property in \cite[Lemma~4.1]{A}. Its total weight is
+$O(e^{-c\min(p,n-p)})$. To justify the uniform exponential tail,
+the walk estimates of \cite[\S3]{A} still give a bounded diagonal
+Green sum at $u_0=(1+\delta)/3$ for a small absolute $\delta>0$.
+Indeed the tree parameter $b$ remains below $.55$, so the
+geometric sums in the diagram counts, including the cyclic tails,
+still converge. The same off-diagonal bound at that parameter follows
+by Cauchy--Schwarz on even powers, and division of an odd power
+into two consecutive half-lengths. Equivalently one may first
+use a slightly larger $\delta$ for the diagonal sums.
+Combining the tail estimate with Lemma~\ref{l:signed} gives
+\[
+ \sum_q |E_{pq}|a_0^{-|p-q|}
+   \le C e^{-cg}
+   \begin{cases}
+    e^{-c\min(p,n-p)},&0\le p\le n,\\
+    1,&\text{otherwise}.
+   \end{cases}
+\]
+For $q$ outside the common segment use $|q-p|\ge\min(p,n-p)$.
+For both indices inside, the geometric mean of the two bounds
+suffices, since $b^{10}<a_0$.
+
+For the interpolated inverse the splitting formula gives
+\[
+      G_{0p}G_{pn}/G_{0n}
+          \le C e^{-c\,\operatorname{dist}(p,[0,n])}.
+\]
+Outside the interval apply splitting to the longer of the two
+numerator factors. Differentiate $\log G_{0n}$ along the
+interpolation using $G'=tGEG$ and
+$G_{qn}\le a_0^{-|p-q|}G_{pn}$. The last two estimates bound
+the derivative by $O(e^{-cg})$ and prove the claim.
+
+Finally the integrals in Lemma~\ref{l:signed} concentrate
+arbitrarily near $s=t=1$ as $g$ increases. More precisely, outside
+any fixed neighborhood of that corner, the directional row norm
+$\sup_i\sum_j |t M^\chi_{ij}|w^{j-i}$ for some $w>2$ is
+bounded strictly below one, by Lemma~\ref{l:signed}. These weights
+multiply exactly along walks from $i$ to $i+l$, so bounding the
+series in this norm gives the factor $w^{-l}$. Indeed at
+$w=2$ the comparison norm is
+$t(u_0 b+u_0(2+1/2))$, strictly below one off the corner.
+The weighted norm is also $O(tu_0)$ by positive length and the
+absolute bounds. Hence the entire contribution there per reading
+is $O(l w^{-l})$ after integration, exponentially smaller than
+the uniform lower bound with a sufficiently small exponent.
+At the corner $\beta(1,1)=1/2$. In a sufficiently small
+neighborhood $\beta^d$ differs relatively from $2^{-d}$ as
+little as desired, uniformly for $0\le d\le D_0$.
+Take $A_\psi$ from the main integrals there, substituting
+$nG_{0,n}$ of a fixed reference alternative for the sum of the
+$l$ inverse entries, with the common positive prefactor and the
+average over extending characters. The comparisons above,
+$l/n=1+O_{D_0}(1/n)$, and the negligible exceptional diagrams
+give the assertion. Its exponential bounds follow also from
+Lemma~\ref{l:directions} applied with a smaller exponent.
+\end{proof}
+
+\section{A group with two kinds of binary records}\label{s:group}
+
+\subsection*{An infinite periodic graph with odd faces}
+Let $J=\operatorname{PSL}_2(\F_7)$ and map $F$ onto $J$ by
+\[
+       a\longmapsto\begin{pmatrix}0&-1\\1&1\end{pmatrix},
+       \qquad t\longmapsto\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+\]
+The displayed elements have orders three and two in $J$.
+The product $at$ has order seven, and the two opposite elementary
+subgroups obtained by conjugating its powers by $t$ generate $J$.
+Put $q=(at)^7$ and let $L$ be the kernel of $F\to J$.
+In the abelianization of $L$ kill all the conjugates of $q$ and
+then the torsion. Call the result $B$ and let $H$ be the extension
+of $J$ by $B$ obtained as this quotient of $F$.
+
+Here $B$ is free abelian of rank $d\ge6$, and $J$ acts faithfully
+on it. Indeed the coset graph for $J$ has $168/3$ vertices and
+$168/2$ edges. Its fundamental group is $L$ by the tree cover,
+so its integral first homology has rank $29$. The relations from
+$q$ are the $168/7$ oriented heptagonal boundaries. Their sum is
+zero since their successive arcs use every arc once. This proves
+the rank bound. Over the rationals there is no invariant in the
+oriented edge chains, since each edge has an element reversing it
+and the action is transitive. Averaging over $J$ gives the same
+absence of invariants in the subquotient $B\otimes\mathbb Q$.
+The simplicity of $J$ now gives faithfulness.
+
+\subsection*{A change of coefficients}
+Let $k=\F_4$, with multiplicative generator $\omega$. Write
+$\Lambda=H\times\langle\omega\rangle$ and map $F$ onto it by
+$a\mapsto(a,\omega)$ and $t\mapsto(t,1)$. This is onto since
+$q$ maps to $(1,\omega)$. Use the group algebra $D=k[H]$,
+with $\Lambda$ acting by $\alpha(h,\omega^j)v=\omega^j h v$.
+The crossed homomorphism
+\[
+       v(a)=0,\qquad v(t)=1+t,\qquad
+       v(xy)=v(x)+\alpha(x)v(y)
+\]
+is defined on $F$ by the two defining relations. Put
+$W=\ker(F\to\Lambda)$.
+
+\begin{lemma}\label{l:rank}
+There is a conjugate $M$ of $\langle at\rangle$ in $H$ such
+that, writing $P=\sum_{m\in M}m\in D$, one can find $h,k_0\in W$
+with
+\[
+         v(h)\ne0,\qquad v(h)P=0,\qquad v(k_0)P\ne0.
+\]
+One may require $h$ to close also on the four-vertex graph.
+\end{lemma}
+\begin{proof}
+The image $v(W)$ is a $k[B]$-module. It is additive, and
+conjugation by $F$ gives the action of $\Lambda$, including scalar
+multiplication by $\omega$. Its rank is at least $168/6$.
+To see this, use the graph with vertices $\Lambda/\langle(a,\omega)\rangle$
+and edges $\Lambda/\langle(t,1)\rangle$. Over $k$ its finite cycles are
+spanned by the edge counts of closed paths from the root, by the
+usual decomposition of cycles in characteristic two. These paths
+are given by elements of $W$, choosing the final power of $a$ to
+give the identity representative. Pass to the eigenspace where the
+central $(1,\omega)$ acts by $\omega$. The projection is
+$\sum_{j=0}^2\omega^{-j}(1,\omega)^j$ since $3=1$ in $k$.
+On edges this amounts to mapping an edge represented by
+$(x,\omega^j)$ to $\omega^j x(1+t)$, an identification of the
+eigenspace with $D(1+t)$. Thus the projected cycle space identifies
+with $v(W)$. Over $k[B]$ the projected edge and vertex spaces are
+free of ranks $168/2$ and $168/3$, respectively, by choosing one
+lift per edge or vertex of the graph for $J$. The asserted rank
+bound follows by taking the kernel of the boundary map.
+
+For every such $M$, right multiplication by $P$ has image of
+rank $168/7$, since $DP$ has a basis of sums on the cosets of
+$M$. Thus a nonzero element of $v(W)$ maps to zero. To ensure the
+map is also nonzero on $v(W)$, take any nonzero $v(k_0)$ there
+and conjugate $\langle at\rangle$ by a suitable $b\in B$.
+No two elements of $\supp v(k_0)$ lie in the same coset of the
+resulting $M$ for generic $b$. Indeed each coincidence would give
+a prescribed value for $b(at)^j b^{-1}$, $1\le j\le6$.
+By faithfulness each such equation cuts out at most a translate
+of a proper lower-rank subgroup in $B$. This gives the choice.
+
+Finally $h$ is a color word because $W$ lies in the kernel of the
+rotation quotient. Replace it if necessary by its product with a
+conjugate by a word mapping to $(b,1)$, with $b$ large in $B$.
+Use the cube of a lift of a translation if necessary to remove
+its rotation on the four vertices. The two images on four vertices
+are then the same translation of order dividing two. The two
+supports in $D$ can be made disjoint, preserving nonvanishing and
+the zero after multiplication by $P$.
+\end{proof}
+
+\subsection*{The two-step group}
+Use the anti-involution on $D$ given by $x^*=x^{-1}$ for $x\in H$
+and $\lambda^*=\lambda^2$ for $\lambda\in k$.
+On $DP\oplus D\oplus D$ put the group law
+\[
+           (u,v,z)(u',v',z')
+           =(u+u',v+v',z+z'+u^*v').
+\]
+The first two coordinates carry $\alpha$ and the last is fixed by
+$\Lambda$. This preserves the group law since
+$(\omega^j x u)^*(\omega^j x v')=u^*v'$.
+In the semidirect product lift $a$ with zero coordinates and $t$
+with coordinates $((1+t)P,1+t,0)$. The latter still has square
+one since $(1+t)^2=0$. Thus for words of $F$ the first two
+coordinates are $v(w)P,v(w)$. Since $q$ acts by $\omega$, the
+element $q^3$ has only a last coordinate $z_0$. Factor the last
+group by the binary span of $z_0$, and take $\Gamma$ to be
+the image of $F$. Let $C$ be its intersection with this last
+group. The odd word $q^3$ is now trivial. It is a color word of
+length $21$ and closes on four vertices, since $at$ has order
+three in the four-vertex action. The subgroup of $\Gamma$ above
+$B\times1$ has derived length at most three. In particular these
+groups and the diagonal groups with finite factors are amenable.
+
+The image of $h$ belongs to the normal elementary abelian subgroup
+with only second and last coordinates. This feature will allow the
+use of Lemma~\ref{l:signed}. For a lift $\tilde b$ of $(b,1)$,
+$b\in B$, the commutator of $k_0$ and $\tilde b h\tilde b^{-1}$
+lies in $C$ with record
+\begin{equation}\label{e:record}
+                     (v(k_0)P)^*\, b\,v(h).
+\end{equation}
+The same formula holds for the commutator of $k_0$ with any
+conjugated word having that same record as $\tilde b h\tilde b^{-1}$
+in the first two coordinates and mapping trivially to $\Lambda$.
+
+\begin{lemma}\label{l:supply}
+One can choose $b$ at dyadic scales $R\le |b|<2R$ so that the
+records \eqref{e:record} are nonzero and have pairwise disjoint
+supports avoiding $\supp z_0$, with $\gg R^d$ choices per scale.
+Here $|\cdot|$ is a fixed lattice norm on $B$. Each corresponding
+commutator has color length $O(R)$, and its separating binary
+coordinate is zero on every last-coordinate record of length
+less than $cR$.
+\end{lemma}
+\begin{proof}
+Write $u=(v(k_0)P)^*$ and $v=v(h)$. Group the terms in $u b v$
+by the coset of $B$ containing the term from $u$. Each nonempty
+group has nonzero sum. Indeed each nonzero coset part of $u$, up to a group
+element, is a nonzero Laurent polynomial in $k[B]$ and left
+multiplication by it is injective on $D$. A coincidence of
+terms from different groups would require
+$x b y=x'b y'$ for fixed elements of the two supports with
+$xB\ne x'B$. By faithfulness this excludes only a translate
+of a subgroup of rank at most $d-1$. Thus all but $O(R^{d-1})$
+of the $b$ in the shell give a nonzero record. Their possible
+supports $\{x b y\}$ have bounded size, escape every fixed ball,
+and any one intersects those for only boundedly many other $b$
+over all shells, by solving for the other translation.
+Going in order of increasing dyadic shells, ask for exactly
+$\lfloor\eta R^d\rfloor$ translations at scale $R$. The earlier
+selections forbid at most $O(\eta R^d)$ translations there, and each
+current selection forbids only boundedly many more. A sufficiently
+small fixed $\eta$ works. Discard initial scales so the supports
+avoid $\supp z_0$.
+
+Use a nonzero binary component at one point of each support.
+For the length bounds, a lift of $b$ is obtained with $O(1+|b|)$
+letters by fixed lifts of a lattice basis. Rewriting a word in
+the color subgroup as a color word costs at most one letter per
+$t$. Conversely the records of a word with $l$ occurrences of
+$t$ have supports in a ball of radius $O(l+1)$ in $H$, since
+each term uses at most two translated input records and their
+product with inversion on the first. Every point $x b y$ above
+has length $\gg R$ in $H$, using finite index of $B$ and the
+fixed finite supports. This proves the separation.
+\end{proof}
+
+\section{Separated choices and the diagonal}\label{s:approx}
+
+We give the details permitting odd words while fixing the two
+mandatory choices for each $g$. Use an even nonempty cyclically
+reduced color word $U$ trivial in both $\Gamma$ and the four-vertex
+action, for example a cyclic reduction of $q^6$. Use also the
+odd kernel word $O=q^3$, and the color word $h$ of
+Lemma~\ref{l:rank}. Cyclically reduce these, then use reversal
+and cyclic rotation of the alphabet separately on each so that
+each starts with 0 and ends with 1. Conjugating or inverting $h$
+preserves its normal closure. Thus the supplies obtained by its
+normal closure are unchanged. Choose $p$ much larger than all
+three word lengths, and encode a bit by
+\[
+              (01)^p\,2\,U\,2\,(10)^p\,2\,U^{\pm2}\,2 .
+\]
+These are the equal-length kernel blocks of
+\cite[Lemma~3.1]{L}, of some even length $l$. Use cyclic
+concatenations of $m$ blocks, with optionally one prefix $O$ or
+$h$. The words are cyclically reduced and close on four vertices.
+The lengths are $ml$, $ml+|O|$ and $ml+|h|$. All except the
+last kind vanish in $\Gamma$.
+
+For large $g$ one can simultaneously prepare
+$\lfloor2^{m/4000}\rfloor$ choices of each kind for each $ml\ge g$
+with the overlap requirements of Section~\ref{s:signed}.
+Here are details for the bounded extra prefixes. In an alleged
+match of length one hundredth of the shorter total length, cut
+away the intersections with the two exceptional prefixes. This
+leaves a common ordinary segment of length at least $ml/300-O(1)$,
+where $m$ is the smaller block count. In the ordinary blocks,
+two-color runs of length $2p$ identify the two long displayed
+runs, and the intervening gaps of two different sizes identify
+the block positions. A match in opposite directions fails through
+the short gap containing $U$, since there it would read $U^{-1}$.
+Thus the color rotation is fixed and agreement of at least
+$d_m=\lfloor m/500\rfloor-4$ consecutive bits is required.
+In a self-match at different starts these ordinary blocks have
+different cyclic indices, since every block occurs just once
+at its particular position in the cyclic word.
+
+Choose the cyclic bit strings in increasing order of block count.
+On a fresh string forbid every length-$d_j$ match with an old
+$j$-string, and every self-match of length $d_m$ at distinct
+starts. The old-string probabilities are $2^{-d_j}$, the self
+probabilities at most $2^{-d_m/2}$ by the degree-two graph of
+equalities. With local lemma weights $2^{-d_j/4}$ the sum of
+weights at any bit is bounded by
+$\sum_{jl\ge g} C j^2 2^{j/4000} 2^{-d_j/4}=o(1)$.
+Each event uses at most $2d_j$ bits. As in
+\cite[Lemma~3.1]{L}, the product of one minus the neighboring
+weights is at least $\exp(-o(1)d_j)$, so the local lemma gives
+avoidance at every finite step. This also excludes coincident
+readings in a single choice.
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Reserve one word $h_*$ with prefix $h$ and one $o_*$ with prefix
+$O$ at block counts with $ml\ge3g$. Impose both first. The image
+of $h_*$ in $\Gamma$ is the indicated conjugate or inverse of
+$h$, so every finite $Q$ killing $h_*$ gives all the elements
+of Lemma~\ref{l:supply} in $C_Q$. Indeed a word with the original
+image of $h$ can be obtained by conjugating or inverting $h_*$.
+All resulting length constants are independent of $Q$.
+The two initial cost changes together have absolute value
+less than $2^{-2g}$ by Lemma~\ref{l:signed}, starting with the
+tree diagonal. For a desired cost in the slightly larger interval
+$[T-2^{1-g},T+2^{1-g}]$, use the even unprefixed words to go
+down or the odd words prefixed by $O$ to go up. In either case
+the old images lie in the indicated elementary abelian subgroup.
+
+There is a constant $\rho>0$ such that we have at least $2^{\rho n}$
+choices at each successive available length $n$ in the selected
+progression, after the reservation. Use $\epsilon<\rho/4$.
+Add choices greedily without passing the target, in increasing
+lengths. A whole length gives a gain at least
+$2^{-n+(\rho-\epsilon)n}$, exceeding the initial distance at
+the first length $g+O(1)$ and the previous possible skip size
+$2^{-(n-l)+\epsilon(n-l)}$ thereafter. Hence finite collections
+approximate the desired cost arbitrarily closely.
+
+For each finite collection the group $P$ has finite quotients
+separating arbitrarily large balls and retaining the rotation
+and four-vertex actions by \cite[\S2]{A}. The diagonal with
+$\Gamma$ then has the same fixed word tests as the diagonal
+with $P$ eventually, so costs converge by polynomial approximation.
+The finite factors retain the two mandatory relations and girth
+at least $g$. Using the slightly larger interval gives approximation
+from each side on the interval stated in the theorem.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:cube}]
+Fix $r$ of the commutators in Lemma~\ref{l:supply} before choosing
+the block length. They span $V$ in the last group. Each has a
+representative closing on four vertices since $h$ already does,
+and that representative has even color length. Thus for each
+$u\in V$ we have a prefix with image $u$ of either parity, using
+a product of these representatives and, for the odd parity, $O$.
+For the zero element in even parity use $U$. Cyclic reduction,
+inversion and color rotation preserve the image by centrality
+and exponent two. As before arrange first color 0 and last color 1.
+Enlarge $p$ first to accommodate this finite list of prefixes.
+Prepare the cyclic bit strings as before, allowing \emph{all}
+prefix alternatives per string. Distinct strings never conflict
+for any of these alternatives by the same ordinary-segment argument.
+We use at most one alternative per string. By cyclic shifting,
+present it as the common sequence of blocks followed by the
+chosen suffix. Reserve $h_*,o_*$ as before. From then on $V$
+is in the diagonal with second coordinate trivial.
+
+List all the characters $\psi_0=1,\psi_1,\dots,\psi_m$ of $V$,
+and write $V_j=\ker\psi_j$ for $j>0$. We approximate the $m+1$
+numbers $F_{\psi_j}$ of Lemma~\ref{l:directions}. Initially they
+differ from $T$ by less than $2^{-2g}$ by the absolute estimate
+of \cite[\S3]{A} for the two mandatory choices. Indeed their walk
+weights have modulus at most one and all old free returns retain
+weight one. For target costs $y_0,\dots,y_m$ in the cube the
+transformed targets are $y_0$ and $2y_j-y_0$ for $1\le j\le m$,
+all within $3\cdot2^{-g}$ of $T$.
+
+At a block count $j$ put $n=jl$. Use $\lfloor2^{\rho n}\rfloor$
+fresh strings for some fixed $\rho>0$ sufficiently small, making
+one addition at each string. Write $d_\psi$ for the transformed
+target minus current value, $d=(d_\psi)$, and use Euclidean norms.
+Take $\eta<1/(2\sqrt{m+1})$ and $\epsilon<\rho/10$ in
+Lemma~\ref{l:alternatives}. By character orthogonality some
+$u\in V$ satisfies
+\[
+ \left|\sum_\psi d_\psi A_\psi\psi(u)\right|
+                  \ge \|(d_\psi A_\psi)_\psi\|.
+\]
+Choose that suffix image and the parity to get a positive scalar
+product. By Cauchy--Schwarz the relative errors in the lemma
+cost at most half the norm on the right. Thus the increment $v$
+satisfies, with fixed positive constants,
+\[
+        d\cdot v\ge c a_n\|d\|,\qquad
+        \|v\|\le C b_n,\qquad
+        a_n=2^{-n-\epsilon n},\quad b_n=2^{-n+\epsilon n}.
+\]
+If $d=0$ either parity is allowed. By expanding $\|d-v\|^2$,
+while $\|d\|\ge C' b_n^2/a_n$ for $C'$ large, each step reduces
+the norm by at least $c a_n/2$. Once below that threshold the
+norm stays within $C' b_n^2/a_n+C b_n$. The available total
+decrease exceeds the initial distance at the first length $g+O(1)$,
+and the previous bound at each subsequent length, since
+$\rho>4\epsilon$. Hence all errors tend to zero.
+
+Taking finite approximations of each finite presentation preserves
+these finitely many costs to arbitrary accuracy. This follows as
+before by stabilizing word tests, now including tests against each
+element of $V$. The hyperplanes leave exactly a group of order two
+over the first quotient, and the actions on vertices are free on
+these kernels because the rotation quotient is retained.
+For the countable models use the union presentation, still taking
+its diagonal with $\Gamma$. Every fixed word test stabilizes
+because a proof of triviality uses only finitely many relations.
+The common copies of $V$ persist by their $\Gamma$ coordinate.
+Thus the costs of all the quotients converge to their prescribed
+values, and the balanced formula for the Fourier--Stieltjes norm
+applies as in \cite[\S1]{A}.
+\end{proof}
+
+\subsection*{Finite models of the central quotients}
+For $K\le C_Q$ finitely generated, replace $H$ by $H/m B$ and
+$D$ by the finite group algebra over this quotient. All operations,
+including $*$ and multiplication by $P$, descend. Keep $Q$,
+kill the image of $z_0$, then the images of the finitely many
+generators of $K$. For any fixed word the supports of its record,
+of $z_0$ and of the generators of $K$ fold injectively on their
+union for large $m$. Thus there is no new relation on the first
+two coordinates, nor any new membership in the binary span on the
+last. The motions and $Q$ are also detected. This proves convergence
+for finitely generated $K$. For arbitrary $K$ exhaust it by
+finitely generated subgroups and take a diagonal sequence.
+For the finite tuple of Theorem~\ref{t:cube} the same folding
+preserves the entire space $V$ injectively, so we can take
+all the indicated quotients of one finite model.
+
+\section{What remains after approximation}\label{s:tail}
+For $K\le C_Q$ write $P_K$ for simple walk on the graph of
+$\Pi_Q/K$. Every such graph has a common odd relation $o_*$
+of length $m_*$ from Theorem~\ref{t:main}. In the regular
+representation of its color subgroup, telescoping the product
+of the negatives of the $m_*$ color involutions gives
+\[
+           2\|f\|\le m_*\sqrt{6\langle f,(I+P_K)f\rangle}.
+\]
+Indeed each $\|(I+s_i)f\|^2$ is bounded by the sum over the
+three colors, which equals the expression under the radical.
+Thus $P_K\ge -1+2/(3m_*^2)$.
+
+For $x\in C_Q/K$ nonzero let
+\[
+        A_K(x)= -\langle\delta_{xo},\sqrt{2I+2P_K}\,\delta_o\rangle .
+\]
+Each $x$ has order two. Unique lifting of walks gives exactly
+\[
+          \cost(\Pi_Q/K)-\cost(\Pi_Q/\langle K,x\rangle)=A_K(x),
+\]
+where any representative of $x$ can be used. In the binomial
+series this is the even return mass at $x$ minus the odd return
+mass there. For any unused supplied index of scale $R$, after
+imposing any other supplied indices, its functional still separates
+it and its distance is at least $c_gR$. Polynomial approximation on
+the common spectral interval therefore gives
+\[
+                         |A_K(x)|\le C_g e^{-c'_gR}
+\]
+uniformly. For example expand the square root in powers of
+$(I-P_K)/2$, of norm bounded strictly below one, and discard the
+polynomial of degree less than the distance.
+
+In particular a uniform interpolation statement for the signed
+coefficients at these central quotients would suffice. If for each
+of the finite factors in the approximation the drops from the
+initial cost by central subgroups contain $[0,\eta_g]$ for a common
+$\eta_g>0$, then approximation from above realizes the whole
+interval of Theorem~\ref{t:main} on actual amenable groups.
+A common interval in the other direction works as well. The
+positive-mass argument of \cite[\S2]{L} uses that a single
+exhibited path gives a lower bound and that appending a fixed
+path preserves a fraction of the mass. Neither inference follows
+for $A_K$ from the exhibited words or the spectral gap. This is
+the remaining gap for the endpoint and the right interval.
+
+\begin{thebibliography}{A}
+\bibitem{A}\href{https://github.com/Jason1649/Math/blob/7f960a9fd/research/schur-idempotent-norms/axis.tex}{The balanced cubic tree is an interior point of the closure of finite-group indicator norms}.
+\bibitem{L}\href{https://github.com/Jason1649/Math/blob/14898912f/research/schur-idempotent-norms/amenable-left.tex}{An amenable left interval at the balanced cubic tree}.
+\bibitem{U}\href{https://github.com/Jason1649/Math/blob/3639345ed/research/schur-idempotent-norms/universal.tex}{The least indicator norm requiring an infinite group and its two finite neighbors}.
+\end{thebibliography}
+\end{document}

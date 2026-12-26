@@ -1,0 +1,208 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.94in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\title[Observation boxes for a tree interval]{Observation boxes for the trace at a vertex\\
+and a tree interval of Schur norms}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+We realize every Schur norm from $1.40175$ to two
+on a connected tree with the least possible maximum
+degree among forests. We give a linear-time evaluation
+in the number of observations for the sharp pointwise
+bounds on the response of an exterior, even when each
+of the successive parameters ranges over an interval.
+\end{abstract}
+\maketitle
+
+\section{The interval}
+Write $s$ for the Schur multiplier norm of the
+biadjacency mask. An optimizer is a vertex probability
+maximizing the trace norm of the adjacency weighted
+on both sides by the square roots of the masses.
+
+\begin{theorem}\label{t:interval}
+Every $t\in[1.40175,1.408]$ occurs on a connected
+reduced tree of maximum degree three, with a unique
+optimizer positive everywhere, exponential tail and
+convergence of every maximizing sequence in $\ell^1$.
+Alternatively one may use stationary ergodic rules
+such that almost surely every tree at a rule boundary
+has norm $t$, no optimizer exists and every probability
+on the ends occurs as a weak limit of maximizing
+sequences.
+
+Consequently every $t\in[1.40175,2]$ is the norm
+of a single locally finite tree with least possible
+maximum degree among forests.
+\end{theorem}
+
+Use \cite[\S1]{T} with the alphabet in increasing order
+\[
+\begin{array}{c|rrrrrr}
+ &T&A&B&V&R&C\\\hline
+ & (2,2,0)&(-3,2,0)&(-3,-3,0)&(2,4,0)&(-3,4,0)&(2,0).
+\end{array}
+\]
+At a current vertex $x$ attach the path $xab$
+for $2$, the path $xabc$ for $-3$, and $xabc$
+with edge $ae$ for $4$, then move one edge to
+a new vertex. At zero split to two new roots of
+the next letter. Use the same continuation at
+all current roots. This gives reduced trees.
+
+Bound each suffix of a word lexicographically by
+$W^\infty$ in the corresponding row of the table:
+\[
+\begin{array}{c|ccc|rr}
+ W&\ell&h&u&D&\text{boxes}\\\hline
+ CRR&1.40726495&1.40800005&1.407260242&9&409\\
+ R  &1.40474995&1.40726505&1.404434055&10&6654\\
+ V  &1.40349995&1.40475005&1.403335975&9&2103\\
+ VB &1.40174995&1.40350005&1.401716055&11&5318
+\end{array}
+\]
+The periodic bound itself is legal and has infinitely
+many nonminimal letters. We will verify that the norm
+of every legal word is at most $u$, and that for
+each prefix $P$, consecutive letters $U<S$ and
+$r\in[\ell,h]$,
+\begin{equation}\label{eq:change}
+              s(P S T^\infty)>r\quad\Longrightarrow\quad
+                                s(P U W^\infty)>r .
+\end{equation}
+Also $s(C^\infty)\ge1.410882787$ by the same
+amplitudes as in \cite[\S2]{T}. Thus
+\cite[Lemma 2.1]{F} gives the first assertion since
+the price interiors overlap and cover the required
+closed interval. The second follows by
+\cite[Theorem 1.1]{T} and the bound $4/\pi$ for paths.
+
+\section{Any number of observations}\label{s:residual}
+For an exterior at a vertex, use the response
+$p(z)=1/(1+U(z))$ at squared frequency $z>0$,
+where $U$ is a finite sum of $d_i/(z+\lambda_i)$
+with $d_i,\lambda_i\ge0$. Include also the
+nonnegative constant term and the identically
+infinite function for the pointwise bounds.
+Recall the exact step of \cite[\S6, residual function]{S}:
+after querying $U(B)$ one can write
+\[
+       U(z)=U(B)\frac{1+B V(z)}{1+z V(z)}
+\]
+with $V$ free in the same enlarged class. An extreme
+observation zero or infinity determines that function
+identically, and later parameters have no effect
+on it.
+
+Use distinct positive nodes $B,A,C_1,\ldots,C_l$,
+$l\ge1$. Set $U(B)=(1-q^2)/q^2$ and
+$V(A)=r/(A(1-r))$. Write $U_1$ for the residual after $V(A)$. At step $j$ put $C_0=A$ and
+\[
+   t_j=\frac{C_{j-1}U_j(C_j)}{1+C_{j-1}U_j(C_j)},\qquad
+   y_j=\frac{C_{j-1}U_j(z)}{1+C_{j-1}U_j(z)},
+\]
+and pass to the free residual $U_{j+1}$. Then
+\begin{align}
+ y_j&=\frac{C_j t_j}
+             {C_j t_j+(1-t_j)(C_j(1-y_{j+1})+z y_{j+1})},
+                                                     \label{eq:tail}\\
+ p(z)&=\frac{q^2(rz+(1-r)M)}
+             {r(q^2 z+(1-q^2)B)+(1-r)M},
+              \qquad M=A(1-y_1)+zy_1 .              \label{eq:head}
+\end{align}
+These are obtained by substitution, and the parameters
+$q,r,t_1,\ldots,t_l$ range independently over $[0,1]$
+with the endpoint conventions above.
+
+\begin{lemma}\label{l:box}
+For a box in these parameters the sharp bounds at
+a given $z$ take $O(l+1)$ arithmetic operations.
+\end{lemma}
+\begin{proof}
+Start $y_{l+1}$ at $[0,1]$. Apply \eqref{eq:tail}
+backwards to both endpoints, taking $t_j$ at the
+corresponding endpoint since the map increases in it.
+Use the same order of the two $y_{j+1}$ endpoints
+for $z\le C_j$ and the reverse for $z>C_j$.
+At \eqref{eq:head} the response increases in $q$.
+For $z\le B$ use increasing $M$ and decreasing $r$,
+reversing these choices for $z>B$. The order of $M$
+is reversed from $y_1$ for $z\le A$ and the same
+otherwise. All assertions follow by cross multiplication.
+At each step the selected endpoints are simultaneously
+attainable, since the next parameter is free and
+the last residual can be zero or infinity. This gives
+the two bounds. The lemma concerns one frequency
+at a time.
+\end{proof}
+
+\section{The checks}\label{s:checks}
+For the first upper bound a letter $C$ followed by
+$R$ must have a third letter at most $R$, so raise
+the triple to $CRR$. Otherwise the second letter
+is at most $V$ and can be raised to $V$ or $B$
+by inclusion, since $T,A$ both embed in $B$. All
+unpaired letters other than $C$ can be raised to
+$R$. The second row excludes $C$ and the constant
+$R$ dominates. The third row excludes $C,R$
+and $T,A$ both embed in $B$. The fourth row also
+requires the letter after $V$ to be at most $B$,
+so it can be raised to $B$. Thus use tiles
+\[
+                    \{CRR,CV,CB,R\},\qquad \{R\},\qquad \{V,B\},\qquad\{VB,B\}.
+\]
+At depth $D$ in \cite[Proposition 3.1]{X} there
+are respectively $4152$, $1$, $1024$ and $377$ contexts of length
+$D+1$, including starts inside a tile. The maximum
+bills are bounded by the displayed $u$.
+
+For \eqref{eq:change} use the comparison of
+\cite[\S5]{M} with the root mass increase of
+\cite[\S4]{M}. In the first two rows the new trial uses $U$ followed
+by $28$ letters of $W^\infty$. The old strip has
+depth eight and starts through eleven. Use initial
+groups of four letters, except in the second row
+for $S=A,V,R$ where they have five.
+The box bounds for $p$ are those of
+Lemma~\ref{l:box}. The nodes are the squares of
+the entries of
+\[
+     (1.48,.24,.57),\quad(1.45,.26,.56),\quad
+                           (1.45,.26,.56,1.04)
+\]
+respectively for groups of four, groups of five
+with $S=V,R$, and groups of five with $S=A$.
+The last of those comparisons uses $3626$ boxes.
+For the last two rows use $32$ letters after $U$,
+depth nine with starts through twelve, and initial
+groups of six. Use the squares from $(1.42,.27,.59)$,
+appending $1.03$ before squaring for $S=A,V$ in
+the third row and $S=A,B,V$ in the fourth.
+The two
+endpoint tests on each box cover the entire
+price range by affinity with the mass increase
+gain estimated at the higher price, as in \cite{M}.
+Some certificates use wider price ranges.
+
+With NumPy and \texttt{python-flint} installed, run
+\texttt{python3 observations.py} in the directory containing
+the data file \texttt{observations.json.xz}. Each box partition
+is verified by recursive splits with integer
+endpoints. The checker compares $z=2^{2j/3}$ to
+the rational nodes by cubing. It uses the same
+outward-rounded quadrature bounds and integer
+Gram tests as \cite{M}. The code calls $A,B,R$
+by the names \texttt{AA, BB, CC}.
+
+\begin{thebibliography}{T}
+\bibitem{F} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/followers.pdf}{Compulsory followers of a split and a subcubic interval of Schur norms}.
+\bibitem{M} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/mobile.pdf}{Moving the mass at the join in Schur comparisons on trees}.
+\bibitem{S} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/sampling.pdf}{How many frequencies determine the trace gained by attaching a branch?}.
+\bibitem{T} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/tiers.pdf}{Two distances between splits in a subcubic tree interval of Schur norms}.
+\bibitem{X} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/crossing.pdf}{Crossing the three-regular Schur norm with a branch at a split}.
+\end{thebibliography}
+\end{document}

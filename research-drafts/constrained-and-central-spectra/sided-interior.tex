@@ -1,0 +1,452 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Int}{\operatorname{int}}
+\newcommand{\Perf}{\operatorname{Perf}}
+\title[Density of the interior]{Density of the interior in constrained spectra\\
+of Schur idempotent norms}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+Between the tripod norm and $\sqrt2$, every accumulation point
+of a Schur idempotent spectrum with two degree bounds and a
+girth bound belongs to the closure of its interior. This holds
+also for forests and with row bound two. With both degrees
+at least three the closure of the interior and the perfect
+kernel agree through $\sqrt2$. We use periodic masks with a
+ray carrying widely separated teeth of lengths one and two
+alternately. A polar identity controls neighboring masses
+at these teeth, including teeth whose last vertex carries
+zero mass. The two lengths keep all branch vertices on
+the same side of the mask.
+\end{abstract}
+\maketitle
+
+\section{The statement}
+For a bipartite graph $G$ let $s(G)$ be the Schur multiplier
+norm of its biadjacency mask on operators. Write $D$ for the
+set of finite norms with row bound $a$, column bound $b$ and
+girth at least $g$. By transposing suppose
+$2\le a\le b$, $b\ge3$. Each bound can be infinite, with
+$g=\infty$ meaning forests. Let $\tau=1.29024274856\ldots$
+be the norm of three infinite rays starting at a common vertex.
+Use $D'$ for the derived set and $\Perf(D)$ for the perfect
+kernel. Interiors are taken in $\mathbb R$.
+
+\begin{theorem}\label{th:main}
+For every such class,
+\[
+    D'\cap[\tau,\sqrt2]
+      =\overline{\Int D}\cap[\tau,\sqrt2].
+\]
+In fact the points in $D'\cap[\tau,\sqrt2)$ are limits of
+norms of periodic connected masks, each with an open
+neighborhood realized by connected masks in the class.
+All modifications outside a prescribed finite part of each
+period need degrees at most two and three on the respective
+sides and add no cycles.
+\end{theorem}
+
+\begin{cor}\label{cor:regular}
+For $a\ge3$ one has
+\[
+   \overline{\Int D}\cap[0,\sqrt2]
+    =\Perf(D)\cap[0,\sqrt2]=D''\cap[0,\sqrt2].
+\]
+For forests with equal degree bounds these three closed
+sets agree everywhere.
+\end{cor}
+\begin{proof}
+The set $D$ is closed by disjoint sums and finite
+restriction, so $\overline{\Int D}$ is perfect and contained
+in $D$. Below $\sqrt2$ the last two sets agree and consist
+of the accumulation points at least $\sigma$, the norm
+of a double ray with one additional leaf
+\cite[Theorem 1.2]{K}. Trees of maximum degree three
+supply $[\sigma,1.290464]$ by \cite[Theorem 1.3]{S},
+covering $\tau$. They also give an interval containing
+$\sqrt2$ in its interior. In fact \cite[Theorem 1.1]{O}
+gives the entire interval from $1.40175$ up to the forest
+maximum for each equal bound at least three, including
+infinite bounds. Apply Theorem~\ref{th:main}.
+\end{proof}
+
+Thus any missing open intervals in this part of the spectrum
+leave no separate closed set of accumulation points away
+from the closures of the intervals present. The result does
+not decide whether there are missing intervals.
+
+\section{The periodic construction}\label{sec:build}
+We use two elementary estimates. Put $c=4/\pi$, the
+double ray norm, and let $u$ be the norm of the double ray
+with one path of length three attached at the origin.
+Then $c\le u<\tau<\sqrt2$. For the strict inequality,
+if the tripod and this restriction had the same norm,
+\cite[Corollary 2.2]{A} would allow deletion of any
+finite set in the restriction without loss, since there
+are tripod vertices at distance at least two from it.
+Deleting the origin gives at most $c<\tau$.
+
+When disjoint chains of length at least $d$ connect pieces
+of norm at most $v$ after cutting each chain once, the norm
+is at most $v+2/d$, provided this component bound holds
+for every choice of cuts. Indeed in the trace formula
+$E(x)=\Tr|D_x A D_x|$, with $A$ symmetric adjacency and
+$D_x=\diag(\sqrt x)$ for vertex masses $x$, a cut at $ij$
+costs at most $x_i+x_j$. Choose cuts uniformly and
+independently and use that the chains have disjoint edges
+and at most two chain edges per vertex. Equivalently use a
+common lower bound $d$ for the numbers of available edges
+on the chains. We only apply this estimate to such chains.
+
+Choose a large even $d$ with
+\begin{equation}\label{eq:cheap}
+                            u+2/d<\tau.
+\end{equation}
+On a ray starting at a column vertex of the spine put
+one tooth at each distance $kd$, $k=1,2,\ldots$, from
+the spine. These sites are all columns. Use one edge for
+$k$ odd and two edges for $k$ even. The leaf of tooth $k$
+is denoted $l_k$, its neighbor $v_k$. Thus $v_k$ is on the
+ray for $k$ odd, one step off it otherwise. The $v_k$ have
+alternating colors. Detached from the spine this decorated
+ray costs at most $u+2/d$, even after extending one of
+its one-edge teeth to length three. Cut the chains between
+successive teeth and use the definition of $u$.
+
+Let the spine be a double ray with an even period, carrying
+one such decorated ray per period. At another column site
+in each period allow an optional finite connected bipartite
+graph $P$ attached by a single edge from its root to that
+spine site. There are no other decorations. Let $G$ be this
+graph and suppose that $G$ lies in the prescribed class.
+If there is no $P$, set $s(P)=0$.
+
+\begin{prop}\label{prop:period}
+If $\max(s(P),\tau)<T=s(G)<\sqrt2$, an open neighborhood
+of $T$ is realized on connected masks in the same class.
+\end{prop}
+
+\begin{proof}[Proof of Theorem~\ref{th:main} from the proposition]
+First let $\tau<t<\sqrt2$ belong to $D'$. By
+\cite[Theorem 1.2]{R} and \cite[\S5]{K}, it is the norm
+of an infinite connected reduced locally finite graph in
+the class. The second reference explains the reduction to
+finite degree bounds for forests with unbounded parameters,
+using the uniform bound on reduced degrees strictly below
+$\sqrt2$. Keep a geodesic ray and successively larger balls
+about its start. The restrictions are finite connected
+parts continued by a bare ray. Their norms tend to $t$.
+Fix one such graph $H$ of norm $h>\tau$.
+
+At a spine column site attach the finite part of $H$
+using a long initial portion of its ray as a stem, choosing
+the parity so that all original colors agree. This is the
+piece $P$ above, with the last edge on the stem as its
+attachment. Place the decorated ray at a second column
+site. Take both spine gaps between attachments as well as
+the stem length at least $d$. The periodic graph contains
+$H$ by continuing the stem along the spine. Also $s(P)<h$
+by \cite[Theorem 1.1]{A}, since $P$ is a finite restriction
+of $H$. Cutting the long gaps, stems and the ray segments
+up to and between teeth gives components of norm at most
+$h$. Indeed one has only restrictions of $H$, the tripod,
+or the double ray with an arm of length at most three.
+Thus
+\[
+                        h\le s(G)\le h+2/d.
+\]
+For arbitrarily large $d$ the proposition applies. Let $h$
+approach $t$ to obtain the asserted approximation.
+
+At $t=\tau$ omit $P$. The resulting graph contains a tripod,
+and by cutting has norm at most $\tau+2/d$. Its norm is
+strictly larger than $\tau$ by \cite[Corollary 2.2]{A},
+using a vertex at distance two from this tripod and deleting
+its center as before. These examples also give the claim
+at $\tau$.
+
+At $\sqrt2$ the case $a\ge3$ was noted in
+Corollary~\ref{cor:regular}. For $a=2$ and finite $b$
+the maximum is strictly smaller by \cite[Theorem 1.1]{D}.
+For $a=2$, $b=\infty$, take the matrix
+$[\,\mathbf1\ I_m\,]$ and continue one leaf by a bare ray.
+This is an infinite tree of row bound two and column bound
+$m$ for $m\ge3$, of norm below $\sqrt2$. Its norm tends to
+$\sqrt2$ by testing the finite matrix on uniform row
+probability and column masses $1/2,1/(2m),\ldots,1/(2m)$.
+The weighted trace norm is
+\[
+           \frac{m-1}{m\sqrt2}+\sqrt{\frac12+\frac1{2m^2}}.
+\]
+The tree norms are accumulation points by
+\cite[Theorem 1.1]{A}, so one can pass to the limit in the
+preceding result. Finally $\overline{\Int D}\subset D'$.
+\end{proof}
+
+\section{Pairing sparse teeth}\label{sec:polar}
+We prove the proposition by extending the two-factorization
+argument of \cite[\S\S2--7]{F}. We give the changes for the
+sparse and asymmetric teeth, the even period and the attached
+graphs, including why all constants are uniform in the
+depth of the changes. Use $F$ for the matrix of both
+within-color Grams of a Schur factorization, zero across
+colors. Recall the residual inequality of \cite[\S2]{F}.
+At price $r$ and on any summable trial $x$ put
+$\Delta_r(x)=r\sum x_p-E(x)$. There are errors $e_p\ge0$
+with $\sum e_p^2\le2\Delta_r(x)$ such that for any leaves
+$l,l'$ of opposite colors with neighbors $v,v'$,
+\begin{equation}\label{eq:leaf}
+ |x_v F_{v,l'}-x_{v'}F_{l,v'}|
+   \le\sqrt r\big(\sqrt{x_v}e_v+\sqrt{x_{v'}}e_{v'}\big).
+\end{equation}
+The formula holds for arbitrary bipartite graphs since its
+proof uses only the Gram factorization, the spectral sign
+and the fact that the two rows of adjacency are singletons.
+
+As in \cite[\S3]{F} let $y$ be stationary masses of total
+one per cell for the periodic graph $G$, and $H=D_y A D_y$.
+Thus $\sum_{p\text{ in a cell}}|H|_{pp}=T$. The periodic
+trace formula applies unchanged to finite cells with
+cycles, by the proof in \cite[Lemma 4.1]{V}. Cut the
+infinite rays first at finite depths and take a limit of
+the maximizing cell masses. On any ray a cut beyond distance
+$j$ gives a detached part of cost at most $u+2/d<T$.
+Consequently its mass is bounded by $C$ times that of the
+last retained ray vertex, by the one-edge trace bound
+$2\sqrt{x_p x_q}$ and absorption. This holds uniformly
+for the finite problems once their norms are close to $T$,
+and yields geometric decay of tail sums and compactness.
+
+Multiplying $y$ in cell $i$ by $w_i=\phi_i^2$ for a finitely
+supported nonnegative taper $\phi$ gives
+\begin{equation}\label{eq:taper}
+                   \Delta_T(wy)\le C\sum_i(\phi_{i+1}-\phi_i)^2
+\end{equation}
+by testing with $\sgn H$. Cuts at the edge attaching $P$
+give the same mass bound for $P$ as for a ray tail since
+$s(P)<T$. On the spine, the ray and the two-edge teeth,
+adjacent nonterminal masses are comparable and positive.
+Indeed deleting a nonterminal site there separates its
+neighbors. The projection in \cite[\S2]{F} saves at least
+$(2/T-T)^2/T$ at a chosen neighbor, regardless of the
+attached $P$. Use sufficiently spaced copies of the deletion
+on the flat part of a growing taper in \eqref{eq:taper}.
+This bounds the sum of the neighboring masses by a constant
+times the deleted mass, and positivity follows since the
+mass cannot all lie in $P$. This comparison uses no assertion
+about deletion inside $P$.
+
+For every factorization at $T$, the absolute value identity
+of \cite[\S3]{F} gives
+\begin{equation}\label{eq:abs}
+                         D_y F D_y=|H|.
+\end{equation}
+It follows by taking tapers equal to one on a growing
+interval with right side of \eqref{eq:taper} tending to
+zero. In particular if $l$ is a leaf with positive-mass
+neighbor $v$ and $a$ is a positive-mass vertex of the same
+color as $l$, then
+\begin{equation}\label{eq:polar}
+                 \sqrt{y_a} F_{l,a}
+                    =\sqrt{y_v}\,(\sgn H)_{v,a}.
+\end{equation}
+To prove it, let $U,W$ have as columns the factor vectors
+on the two sides multiplied by the square roots of their
+masses, using the side of $l$ first. Their combined Gram
+is $|H|+H$, a bounded operator by \eqref{eq:abs}. Thus
+$[U\ W] \sgn H=[U\ W]$, since $|H|+H$ annihilates the
+nonpositive spectral space. Take column $a$ and pair with
+the original unscaled vector of $l$. This proves
+\eqref{eq:polar} even when $y_l=0$.
+
+For consecutive teeth the two coefficients in
+\eqref{eq:leaf} are bounded away from zero uniformly
+over all heights. In \eqref{eq:polar} the vertices $v,a$
+are joined by a path of fixed odd length $d+1$, with all
+intermediate masses positive. Every path weight in $H$ is
+comparable to $y_v$ and all other incident weights are at
+most $C y_v$. For clarity, use
+\[
+         \sgn H=\frac2\pi\int_0^\infty H(s^2+H^2)^{-1}\,ds
+\]
+in the strong sense. The integrand entry has a fixed strict
+sign. In $sI+\mathrm iH$, eliminate the components off this
+path. Each attaches at only one path vertex. This includes
+the parts containing copies of $P$. The diagonal correction
+is real and nonnegative by bipartiteness, using the real
+diagonal of $(sI+\mathrm iH_{\rm off})^{-1}$ at an attachment.
+The corresponding pivot, also when eliminating down the
+path, lies between $s$ and $s+C y_v^2/s$ by the resolvent
+bound. Tridiagonal inversion gives the end-to-end inverse
+entry as $(-\mathrm i)^{d+1}$ times the product of path
+weights divided by the product of pivots. Its negative
+imaginary part is the stated integrand. Integrating just
+over $[y_v,2y_v]$ proves the uniform bound. The same argument
+works for a fixed pair at different heights in consecutive
+cells whenever their colors are opposite. Only a fixed
+nonzero bound is needed there.
+
+\section{The interpolation estimates}\label{sec:apply}
+Here are details applying \cite[\S\S4--7]{F} with these
+coefficients. Add a cell index $i$ and use $x_{ik},y_k$
+for the masses at the neighbors $v_{i,k}$ of the tooth
+leaves. Set $c_i=x_{i1}$ and
+\[
+      D_i(x)=\sum_{k\ge1}(\sqrt{x_{ik}}-\sqrt{c_i y_k/y_1})^2 .
+\]
+The uniform comparisons and geometric tail bounds give
+$y_{k+j}\le C\rho^j y_k$ for $0<\rho<1$, and consecutive
+$y_k$ are comparable. The constants may depend on $d$
+and the finite cell. In \eqref{eq:leaf} for consecutive
+teeth the coefficient ratio is determined by $y$, by
+\eqref{eq:taper}. Divide by the sum of square roots and
+iterate the resulting difference of square roots as in
+\cite[\S4]{F}. The coefficients over $j$ steps are bounded
+by $C\rho^{j/2}$. For a horizontal comparison pair tooth
+$1$ in cell $i$ with tooth $2$ in cell $i+1$, then tooth
+$2$ with tooth $1$ within the latter cell. Both pairs have
+opposite colors because the period is even. This proves
+\begin{equation}\label{eq:control}
+  \sum_i D_i(x)+\sum_i(\sqrt{c_i}-\sqrt{c_{i+1}})^2
+                                            \le C\Delta_T(x).
+\end{equation}
+
+At a large odd $n$ set $\delta=y_n$ and $m_i=x_{in}$.
+In the plus family a high cell extends tooth $n$ to length
+three and a low one keeps the original ray. In the minus
+family a high cell keeps the original ray and a low one
+stops it at tooth $n$, retaining its leaf. In either case
+the changes add no cycles and do not change the side of
+any branch vertex.
+
+For these graphs we use maximizing probabilities $x$ at prices
+$t'$ close to $T$, including restrictions to finite intervals
+of complete cells. For the plus family the whole graph has
+norm at most $T+O(1/n)$ by one cut per altered ray between
+tooth $1$ and tooth $n$, using \eqref{eq:cheap}. For the
+minus family the norm of the all-low graph is at least
+$T-C\delta$ by truncating \eqref{eq:taper}. Finite
+restrictions of smaller price need not be used for upper
+bounds. Maximizers on finite intervals of cells exist by
+cutting the finitely many tails of cost at most $u+2/d$.
+At prices strictly above the all-low norm, any finite set
+of high cells also gives a maximizer on the full spine
+by first cutting the two low ends. These are the tightness
+arguments of \cite[\S\S5--6]{F}.
+
+The cell mass is at most $C c_i$ by the cut estimates
+for $P$ and the ray and the adjacent comparisons on the
+finite connecting paths. These estimates are uniform since
+$\max(s(P),u+2/d)<T$. They apply also at a terminal spine
+site of a finite interval by the upper bound for a leaf
+mass. Along the ray $x_{i,k+j}\le C\rho^j x_{ik}$ up to
+$n$ and consecutive masses at the $v_{i,k}$ are comparable.
+Let $\bar x$ be the restriction to the original graph, using
+zeros at missing sites. For every $\epsilon>0$,
+\begin{equation}\label{eq:two}
+ m_i\le\epsilon D_i(\bar x)+C_\epsilon\delta c_i,\qquad
+ \delta c_i\le\epsilon D_i(\bar x)+C_\epsilon m_i .
+\end{equation}
+Compare at tooth $n-j$ for a fixed sufficiently large
+$j$ as in \cite[\S4]{F}. Geometric decay gives the
+$\epsilon$ factors, and moving forward $j$ teeth costs
+a fixed multiple. The projection saving from low to high
+is at least $b_0m_i$ as a trace inequality for every low
+trial at a feasible high price, exactly as in
+\cite[\S5]{F}. Indeed all projected vertices here lie
+on the changed ray or tooth.
+
+For clarity, write $s_n^\pm(S)$ for the norm with high cells
+$S$. Equations \eqref{eq:control} and \eqref{eq:two}
+now give, for fixed large spacing $L$ and large odd $n$,
+\begin{align*}
+ T+b_0'\delta&\le s_n^+(\Z)\le T+C\delta,&
+ s_n^+(S)&\le T+C\delta/L,\\
+ T-C\delta&\le s_n^-(\varnothing),&
+ s_n^-(S)&\le T-b_0'\delta
+\end{align*}
+when $S$ on the right has spacing at least $L$, with
+$b_0'>0$ independent of $L$. The proof of \cite[\S5]{F}
+uses only the projection saving, the cell estimates and
+these two equations. In particular in the plus case, for
+$t'>T$ one absorbs the $D_i$ terms in the cost of removing
+the added paths to get
+$\Delta_T(\bar x)+(t'-T)\le C\delta\sum_{i\in S}c_i$.
+In the minus case the loss dominates
+$b_0\sum_{i\notin S}m_i$. The mass on spaced positions
+is at most $2/L$ plus $2L$ times the square difference
+sum in \eqref{eq:control}.
+
+In the comparison of \cite[\S6]{F}, the only further
+change is that the horizontal transfer uses the two
+pairs of teeth specified above. More explicitly, let $a_0$
+be the last high cell in a finite choice of price $t'$
+strictly above the all-low price. Write
+$R=\lfloor\delta^{-1/2}\rfloor$. Test the new factorization
+against the old stationary masses with a taper equal to
+one for $|i-a_0|\le2R+1$ and decreasing to zero over
+$R$ more cells. The deficit is $O(1/R+\delta R)$, allowing
+for the price difference and trimming stopped rays.
+The finitely many types of transfer coefficients at teeth
+$1,2$ are uniformly nonzero, since every translated local
+limit gives a factorization of $G$ at $T$ and
+\eqref{eq:polar} applies to every such factorization.
+For either comparison of vertices $v,v'$ at those teeth,
+\eqref{eq:leaf} at the new optimizer is exact. The squared
+differences between the logarithms of $x_v/x_{v'}$ and
+$y_v/y_{v'}$ therefore sum to $O(\sqrt\delta)$ on this
+window by \eqref{eq:leaf} for the tapered trial. The two
+stationary ratios multiply to one. Cauchy--Schwarz gives
+$c_i\asymp c_{a_0}$ on the window.
+
+Conversely taper the new optimizer against a price-$T$
+factorization of $G$, now flat up to $R$ and zero from
+$2R$ onwards. As in \cite[\S6]{F} the spine joins contribute
+$O(c_{a_0}/R)$ by the preceding comparison, and the price
+difference costs $O(c_{a_0}\delta R)$. Absorb the costs of
+any added paths by \eqref{eq:control} and \eqref{eq:two}.
+This gives
+\[
+             \sum_{|i-a_0|\le R}D_i(\bar x)
+                              \le C c_{a_0}\sqrt\delta.
+\]
+Hence $m_{a_0}=o(c_{a_0}\sqrt\delta)$, whereas the sum
+of $m_i$ at $a_0+L,a_0+2L,\ldots$ up to $a_0+R$ is
+at least $c(L)c_{a_0}\sqrt\delta$ by \eqref{eq:two}.
+The projection saving permits replacement of the last high
+cell by these later spaced cells without lowering the price.
+
+Finally use \cite[\S7]{F}. Consecutive odd-indexed $y_n$
+are comparable, so the last odd $n$ with $b_0'\delta>|t-T|$
+gives $\delta\asymp|t-T|$. Take $L$ large so all spaced
+choices cost less than the target $t$ on the desired side.
+The all-high choice costs more. At the first rejection in
+a run of high cells, offer further high cells at spacing $L$,
+retaining them when the low completion costs at most $t$.
+The comparison ensures that accepting all remaining offers
+after each rejection would exceed $t$. Finite exhaustion
+and a cut at one of arbitrarily many common spine joins
+therefore give limiting norm $t$. This proves
+Proposition~\ref{prop:period}.
+
+\begin{thebibliography}{V}
+\bibitem{A}\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/accumulation.pdf}{Two more edges and the second accumulation point of Schur idempotent norms}.
+\bibitem{D}\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/designs.pdf}{Two degree bounds for Schur idempotents. Extremal designs and the gap at the top}.
+\bibitem{F}\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/sided-fans.pdf}{Open intervals of subcubic tree Schur norms from periodic trees with infinite combs}.
+\bibitem{K}\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/kernel.pdf}{The second derivative of the Schur idempotent norm spectrum is perfect}.
+\bibitem{O}\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/observations.pdf}{Observation boxes for the trace at a vertex and a tree interval of Schur norms}.
+\bibitem{R}\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/realization.pdf}{Connected realization of the entire Schur idempotent spectrum and its accumulation points}.
+\bibitem{S}\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/spectrum.pdf}{The exact half-line and the order of the Schur idempotent norm spectrum}.
+\bibitem{V}\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/reflection.pdf}{A local variational formula for Schur norms on trees and a sharp spacing theorem for pendant vertices}.
+\end{thebibliography}
+\end{document}
