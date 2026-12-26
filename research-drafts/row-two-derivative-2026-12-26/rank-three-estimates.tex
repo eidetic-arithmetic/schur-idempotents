@@ -1,0 +1,1925 @@
+% Technical appendices to rank-three.tex
+% fork-continuation.md
+\section[Continuation of a fork]{A simultaneous test for arbitrary continuation of a
+fork}\label{ap:A}\label{ap:A-a-simultaneous-test-for-arbitrary-continuation-of-a-fork}
+
+\subsection{Using the lower bound on the prefix
+price}\label{ap:A-using-the-lower-bound-on-the-prefix-price}
+
+Take the \schurdoc{fork-boxes.md\#a-sharp-finite-cutoff}{two short arms and one ray}
+with no marked tips. Specify a nonempty finite set of marks through ray column
+\(m\), and let \(S\) be \textbf{any} subset of the later ray columns. Write
+\(t_0\) for a certified lower bound on the norm of the fork with just the
+specified marks. The same \(t_0\) works on every descendant of the prefix tree.
+For example one may use \(1.275074125585776\) throughout the
+\schurdoc{fork-prices.tex\#L40-L75}{366 lower cylinders}, by the strict rational lower
+tests there.
+
+Let \(p\) denote the column masses, \(w\) the edge masses and \(z\) the singleton
+masses. Set \(p_0=1\) at the root, \(z=0\) on unspecified sites through \(m\) and
+on the short arms. Use the symmetric choice of masses on the two arms. The
+variables \(x\) consist of
+
+\begin{itemize}
+\tightlist
+\item
+  a price \(t\), the logarithms of the column and edge masses on one arm, and the
+  pairs \[
+  \log d_i-\tfrac12\log q_i,\quad \log q_i,\qquad
+  d_i=w_i/p_i,\quad q_i=p_{i+1}/p_i,\quad i\ge0.
+  \]
+\item
+  the \(e_j=z_j/p_j\) on the specified marks and at \textbf{all} \(j>m\).
+\end{itemize}
+
+Call the coordinates \(j>m\) of \(e\) the optional coordinates \(o\), and write
+\(s\) for the remaining coordinates, including the specified marks. Write
+\(\Phi_s\) for the column and edge prices and the specified singleton prices, each
+minus \(t\). Each of the equal tip prices is used just once. In \(\Phi_o\) use
+every remaining singleton price \(b_j\) minus \(t\), including prices on
+unavailable sites. All prices use the
+\schurdoc{fork-boxes.md\#testing-an-infinite-word-by-prices}{electrical integrals}.
+
+\textbf{Theorem 1.} Take any bounded reference \(x^*\) and finite-row bounded
+operators on bounded sequences \[
+ T=\begin{pmatrix}T_s&G\\0&I\end{pmatrix},\qquad
+ W=\begin{pmatrix}V&0\\Q&I\end{pmatrix},
+\] with \(V\) injective. Here finite-row means each output uses finitely many
+input coordinates. Set \(x=x^*+Ty\) and \(f=W\Phi(x)\). On the closed product \[
+    |y_{s,i}|\le R_i,\qquad 0\le e_j=e_j^*+y_{o,j}\le E_j
+\] suppose both sequences of caps \(R,E\) are nonnegative and uniformly bounded,
+the specified masses stay positive and on the late ray \(q_i\le\rho<1\) uniformly.
+Assume also that for nonnegative numbers \(\beta_j\), \[
+\begin{aligned}
+ |y_{s,i}-f_{s,i}|&< R_i &&\text{on the whole box},\\
+ f_{o,j}-\beta_j(t_0-t)_+ &<0 &&\text{on the face }e_j=E_j .
+\end{aligned} \tag{1}
+\] Then \textbf{every} \(S\) has an optimizer in the box with the price coordinate
+equal to its norm. It suffices in the second line to use the stronger test \[
+                    f_{o,j}+\beta_j(t-t_0)<0. \tag{2}
+\] The \(\beta_j\) can be arbitrarily large. In (2) the linear \textbf{change of
+price}, inclusive of the entire first row of \(T\), may be combined with the other
+linear terms before taking any absolute bounds.
+
+\textbf{Proof.} Keep \(e_j=0\) off \(S\) on the optional sites. Map \(y_s\) to
+\(y_s-f_s\) and at \(j\in S\) map \(e_j\) to \[
+       \operatorname{proj}_{[0,E_j]}
+               \big(e_j+f_{o,j}-\beta_j(t_0-t)_+\big).
+\] Each coordinate is continuous in the product topology. At a fixed site this
+follows by cutting the right end, whose returned conductance at any frequency is
+bounded by the mass of the cut edge. This bound tends uniformly to zero since
+\(d_i\) is uniformly bounded by the log-coordinate bounds and \(p_i\) decreases at
+least geometrically on the tail. A series step has derivative at most one in the
+transmitted load. For domination in the integrals use the path to a fixed positive
+shunt at low frequency and the frequency shunts at high frequency. These estimates
+are uniform at the fixed site since every bounded initial segment depends
+continuously on finitely many coordinates in compact intervals. Thus one can apply
+Brouwer on finite boxes with the other coordinates held fixed in their intervals,
+and then take a coordinatewise converging subsequence.
+
+At a fixed point \(\Phi_s=0\) by injectivity. Write \(P=\operatorname{diag}p\) and
+\(L\) for the Laplacian plus the true shunts. The
+\schurdoc{lambert.tex\#L114-L151}{Gram identity} gives positive bounded inverse
+matrices \(X,Y\) with \(XPX=L\). Indeed the ground, bounded local ratios and
+geometric forward bound give the two form comparisons by the path estimate there.
+The column vectors with Gram \(X\) have squared lengths \(t\). Use their
+biorthogonal vectors with Gram \(Y\) for specified singletons, and differences of
+these vectors for edges, working in the incidence sign convention. All have
+squared lengths \(t\). This alone factors the fork with just the specified marks,
+regardless of the optional prices. Therefore \(t\ge t_0\).
+
+The discount is now zero. At a positive upper face the inequality in (1) precludes
+a fixed point. At a zero cap it already forces strict slack. Since \(f_o=\Phi_o\),
+the fixed point satisfies \[
+        e_j\ge0,\quad b_j\le t,\quad e_j(b_j-t)=0\qquad(j\in S).
+\] The same Gram factors the whole mask with squared lengths at most \(t\). The
+masses are summable. Taking the trace of \(PX\) and \(LY\) gives \(t\) times the
+two total masses, which must therefore agree. The trace norm of the incidence
+matrix weighted on both sides by the square roots of the masses is \[
+        \operatorname{Tr}(P^{1/2}LP^{1/2})^{1/2}=\operatorname{Tr}(PX).
+\] Normalizing gives the matching lower bound and the claimed optimizer. Finally
+\(-(t_0-t)_+\le t-t_0\) proves the sufficiency of (2). \(\square\)
+
+\textbf{How to choose the rows.} The trial itself need not optimize for any set
+\(S\). A useful choice puts small positive \(e^*\) on some optional sites. For a
+finite derivative \(J\) of the price residuals at that trial, take \(V_0\)
+approximating \(J_{ss}^{-1}\), \(G=-V_0 J_{so}\) and, initially, \(Q=-J_{os}V_0\).
+The singleton block after this elimination is \(J_{oo}-J_{os}V_0J_{so}\). In
+estimating its upper face, a negative off-diagonal times \(e_j\) is nonpositive,
+even when \(e_j^*>0\). The constant term from \(-e_j^*\) must still be included.
+One can also subtract \(\beta_j\) times the price row of \(V_0\) from row \(j\) of
+\(Q\). This removes much of the effect of the old prices on the new singleton
+equation. The term in (2) restores the linear price dependence using the
+\textbf{known lower bound} instead of accumulating the errors of the old prices
+again.
+
+For a group of specified marks one can make a further triangular change \(T_s\)
+adding their response to all other variables, and replace \(V_0\) by
+\(T_s^{-1}V_0\) in the spine tests. All choices here are suggestions for
+constructing the matrices. The theorem needs only the stated hypotheses. In
+particular neither an exact finite inverse nor a claim of convergence of numerical
+iteration is required.
+
+\subsection{Entry into the neighborhood of the bare
+profile}\label{ap:A-entry-into-the-neighborhood-of-the-bare-profile}
+
+Suppose the prefix extends any of the 366 lower words. At a fixed point the true
+price exceeds \(t_*\) and is at most \(M\) by
+\schurdoc{fork-boxes.md\#effect-on-the-rank-question}{the threshold and shape bounds}.
+In the notation of \schurdoc{ray-tube.md\#the-translated-problem}{the translated
+theorem}, suppose the box guarantees eventually \[
+ |\log(q_i/q_t)|\le .005,\qquad
+ |\log(d_i/d_t)-\tfrac12\log(q_i/q_t)|\le .001,\qquad
+ e_i\le .0008 \tag{3}
+\] whenever \(t\) is in this range. The theorem gives convergence to the bare
+ratios and strict slack at all sufficiently late sites of the actual optimizer. In
+particular it excludes both persistent oscillation and persistent singleton mass
+on every continuation in the box. No inference of ratio convergence from the
+geometric upper bound was used.
+
+Once the boxes cover all lower cylinders, the grounded alternative of
+\schurdoc{sided-middle.tex\#L74-L97}{Corollary 1.2} disappears and the
+\schurdoc{rank.tex\#L92-L113}{rank reduction} applies, with its lower-side hypothesis
+supplied by \schurdoc{sided-rays.tex}{the lower-side theorem}. Coverage is a separate
+requirement. The criterion alone gives no estimate on how many boxes are needed.
+
+\subsection{Coupling consecutive upper
+bounds}\label{ap:A-coupling-consecutive-upper-bounds}
+
+\textbf{Proposition 2.} In Theorem 1 one may use a product with the optional
+intervals replaced by \[
+   e_i\ge0,\qquad u_i=e_i+\alpha_i u_{i+1}\le E_i,
+       \qquad i>m,
+\] where \(\alpha_i\) are nonnegative with finite support and
+\(E_i\ge\alpha_i E_{i+1}\). Now use \(u_i=E_i\) for the upper face in (1) or (2),
+and retain \(e_i=0\) for unavailable rows. All other hypotheses including the
+spine bounds apply on this set.
+
+\textbf{Proof.} Work in the closed convex set described in \(u\) coordinates,
+recovering \(e_i=u_i-\alpha_i u_{i+1}\), and leave the spine step unchanged. Put
+\(g_i=f_{o,i}-\beta_i(t_0-t)_+\). Update in reverse order, \[
+ u'_i=
+ \begin{cases}
+ \operatorname{proj}_{[\alpha_i u'_{i+1},E_i]}(u_i+g_i),&i\in S,\\
+ \alpha_i u'_{i+1},&i\notin S.
+ \end{cases}
+\] Only finitely many updates depend on another update, and no intervals are
+empty. At a fixed point, \(e_i>0\) means \(u_i\) is strictly above the lower
+endpoint. At an upper endpoint the strict inequality still applies, including when
+the two endpoints agree. Use finite sections ending beyond the support of the
+\(\alpha_i\). They are nonempty compact convex sets since they include the choice
+of all \(e_i=0\) with \(y_s=0\). This gives the same existence and complementarity
+argument as before. \(\square\)
+
+The two coordinate systems serve different purposes. For a linear singleton
+residual containing \(-\sum_j K_{ij}e_j\), let \(A\) be the triangular matrix
+sending \(e\) to \(u\). On \(u_i=E_i\), for every real \(k\), \[
+ -\sum_j K_{ij}e_j
+  =-k E_i+\sum_j(k A_{ij}-K_{ij}) e_j
+  \le -kE_i+\sum_j(k A_{ij}-K_{ij})_+ E_j .
+\] This exploits nonnegativity of the \textbf{original} shunts. In a quadratic
+expression it is often advantageous to substitute \(e_i=u_i-\alpha_i u_{i+1}\)
+first and only then bound the coefficients, using \[
+  |u_i-u_i^*|\le\max(|u_i^*|,|E_i-u_i^*|),\qquad u^*=A e^*.
+\] In particular a coordinate with positive mass in the trial is still allowed to
+be absent in the optimizer.
+
+\subsection{Second derivatives using three ordered
+tests}\label{ap:A-second-derivatives-using-three-ordered-tests}
+
+Here is a useful finite calculation for (1). It applies to any grounded path with
+positive \(p_i,w_i\) and nonnegative \(z_i\). For a fork with identical tip
+columns of mass \(p\) and identical arms of mass \(w\), collapse the two tips to
+one extra endpoint with column parameter \(p/2\) and edge parameter \(2w\). At
+this endpoint the original prices are \[
+    c_{\rm tip}=\tfrac14 c_{\rm end}+\tfrac12\sqrt{w/p},\qquad
+    a_{\rm tip}=a_{\rm end}+\tfrac12\sqrt{p/w}. \tag{4}
+\] In the symmetric subspace the two frequency shunts add, as do the two arms. A
+unit charge at one tip has a symmetric part giving half a unit at each, and the
+antisymmetric part contributes \(1/(2(w+s^2/p))\) to its inverse diagonal and edge
+response. In the column integrand this leaves the term \(w/(2p(w+s^2/p))\).
+Integration gives (4). All other prices are unchanged.
+
+In what follows \(s>0\) denotes frequency. Put \(U_i=s^2/p_i\) and
+\(G=(L+s^2P^{-1})^{-1}\). A test \(a\) has vector \(v_a\), multiplier \(D_a\) and
+divisor \(m_a\) as follows.
+
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+test & \(v_a\) & \(D_a\) & \(m_a\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+column at \(i\) & \(\delta_i\) & \(-U_i\) & \(p_i\) \\
+singleton at \(i\) & \(\delta_i\) & \(p_i\) & \(p_i\) \\
+edge from \(i\) to \(i+1\) & \(\delta_i-\delta_{i+1}\) & \(w_i\) & \(w_i\) \\
+\end{longtable}
+
+Order the tests in this order within each site, with sites in increasing order.
+Put \(B_{ab}=v_a^TGv_b\).
+
+\textbf{Lemma 3.} For \(a\le b\le c\), \[
+ B_{ab}B_{bc}B_{ac}
+   =B_{ac}^2\left(B_{bb}-
+   \frac{\mathbf 1_{\{a<b<c,\ b\ {\rm edge}\}}}{w_b}\right), \tag{5}
+\] where the fraction is zero unless the indicated condition holds.
+
+\textbf{Proof.} Coincident tests give the identity directly. At a middle site the
+Green matrix across the site factors through it, \(G_{ij}=G_{ik}G_{kj}/G_{kk}\)
+for \(i\le k\le j\), by eliminating the two open sides independently. Apply this
+to the two outside tests. For a middle edge with endpoints \(k,k+1\), eliminate
+the two outside paths into loads \(F,H\) respectively, excluding the edge. Charges
+from the left and right reduce to multiples of the two corresponding unit charges.
+Their coefficients are the same for all pairings with the opposite side or with
+the middle edge, by the Schur complement formula. On the two endpoints the inverse
+is \[
+ \frac1{\Delta}\begin{pmatrix}H+w&w\\w&F+w\end{pmatrix},
+ \qquad \Delta=FH+w(F+H).
+\] The cross entry is \(w/\Delta\), and the pairings with the difference vector
+are \(H/\Delta,-F/\Delta\). Their product equals \((w/\Delta)((F+H)/\Delta-1/w)\),
+as required. \(\square\)
+
+Use independent perturbations \(p_i\exp(\ell_i)\), \(w_i\exp(h_i)\),
+\(z_i+p_i r_i\) for the moment. Write \(y_a=\ell_i,r_i,h_i\) respectively. The
+linear price coefficient at one frequency, before the quadrature weight, is \[
+ J_{ab}=-D_aD_b B_{ab}^2/m_a ,
+ \qquad J_{aa}=-(1-U_iG_{ii})^2/p_i\quad(a\text{ a column}), \tag{6}
+\] using the second expression instead of the first for this diagonal.
+
+For the quadratic price coefficient \(\sum_{b,c}H_{abc}y_by_c\), start with \[
+       H_{abc}=\frac{D_aD_bD_c}{m_a} B_{ab}B_{bc}B_{ca}.
+\] Apply the following rules.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  For a column output \(a\) subtract \(J_{ac}\) if \(a=b\) and \(J_{ab}\) if
+  \(a=c\).
+\item
+  If \(b=c\) is an edge add \(\tfrac12 J_{ab}\). If \(b=c\) is a column subtract
+  \(\tfrac12 J_{ab}\).
+\item
+  For \(a=b=c\) a column, \textbf{replace} the answer by \[
+             H_{aaa}=\frac{(1-2U_iG_{ii})(1-U_iG_{ii})^2}{2p_i}.
+  \]
+\end{enumerate}
+
+Indeed the linear matrix perturbation before inversion is
+\(\sum D_b y_b v_bv_b^T\). The second Neumann term yields the product above. The
+factor \(-U_i/p_i\) for a column output has log derivative \(-2\) in \(\ell_i\),
+explaining rule 1 in the mixed terms. The second-order input perturbations have
+half the linear multiplier on an edge and its negative half on a column. For the
+pure column term one differentiates \(C_i/(p_i C_i+s^2)\) twice in \(\log p_i\),
+with \(C_i=G_{ii}^{-1}-U_i\) independent of \(p_i\) when \(z_i\) is fixed. This
+also gives the exception in (6).
+
+To use the \(e\) variables, make the substitution to order two \[
+      r_i=e_i\ell_i+\Delta e_i+\tfrac12 e_i\ell_i^2+\ell_i\Delta e_i .
+\] All other input changes from the log ratios are linear in the log variables.
+Thus (5) allows the full quadratic calculation by integrating the outer-pair
+coefficients against the vector of possible middle factors, and then doing matrix
+products with the chosen input and output changes. The products with \(T\) and
+\(W\) precede the sum of absolute values. In the rule for the middle edge one may
+use \[
+ w(B_{bb}-1/w)=-\frac{FH/(F+H)}{w+FH/(F+H)}
+\] to avoid subtracting two near-equal quantities. When the edge is an endpoint of
+the ordered triple, add back the outer-pair term.
+
+\clearpage
+% fork-coverage.md
+\section[Verification of the continuation boxes]{Verifying boxes on the lower fork
+cylinders}\label{ap:B}\label{ap:B-verifying-boxes-on-the-lower-fork-cylinders}
+
+\subsection{The certificate for the continuation
+test}\label{ap:B-the-certificate-for-the-continuation-test}
+
+References to Theorem 1, Proposition 2 and Lemma 3 in this appendix refer to
+Appendix A.
+
+Use \schurdoc{fork-continuation.md\#discounting-the-unknown-marks}{the simultaneous
+continuation theorem and its coupled variant}. A certificate record is an index
+into the lower cylinders, a binary word extending that cylinder and an integer
+\(L\) specifying how much of a quadratic calculation to retain. A record refers to
+\textbf{all} continuations, including infinite ones. The integer has no effect on
+the graph. The \schurdoc{fork-cover.py}{checker} builds its trial and preconditioners
+anew. We can accept them as dyadic constants whenever the tests pass. Newton, the
+two finite inverses and the trials from the threshold test are used to find such
+constants. Only the \schurdoc{fork-prices.tex\#L40-L75}{earlier lower bounds} are used
+as inequalities about the norm.
+
+To check a single word with length parameter 36, for example, run in this
+directory
+
+{\small\begin{verbatim}
+
+leancap-run env OPENBLAS_NUM_THREADS=1 python3 -B fork-cover.py \
+  --word 00000000000001111110111101011001 --length 36
+\end{verbatim}
+}
+
+The executable uses Python with NumPy and builds \schurdoc{fork-kernel.cpp}{the moment
+calculation} and \schurdoc{fork-major.cpp}{the remainder calculation} with a C++17
+compiler. The generated binary is local to a temporary directory. The controls for
+interval selection are zero-based, with the right endpoint excluded. The lower
+words are sorted by length and then lexicographically. In each tree, after
+checking prefix-freeness, an integer count of the extensions to length 70 proves
+coverage. There is no need to trust a search policy for which words were
+subdivided.
+
+\subsection{The arrays and the trial}\label{ap:B-the-arrays-and-the-trial}
+
+Let \(m\) be the word length. The initial coordinate list is the price, the two
+arm variables in (4) of
+\schurdoc{fork-continuation.md\#second-derivatives-using-three-ordered-tests}{the path
+calculation}, the \(m\) pairs of log variables starting with edge 0, and the
+shunts \(e\) on the ones of the word. Its length is \(h=3+2m+\#\{\text{ones}\}\).
+Number the following triples by \(k=0,1,\ldots\). Triple \(k\) consists of the two
+variables on edge \(m+k\) and \(e_{m+k+1}\). The matching output order before
+subtraction of \(t\) is root column, tip column and edge, pairs of forward edge
+and next column, specified singleton prices, then triples of forward edge, next
+column and next singleton. Use \[
+ K=48,\quad N=K+140,\quad B=N+135,\quad D=23,\quad H=28.
+\] Counts \(K,N,B\) here and below are \textbf{additional} to \(m\). For the
+reference \(x^*\) the last pair among the first \(K\) triples continues
+constantly, and all optional shunts from triple \(K\) on are zero. Masses, ratios
+and the price at the trial are binary64 constants. Logarithmic variables use their
+exact logarithms.
+
+Use the coupled caps of Proposition 2 in Appendix A with \(\alpha_i\) the stored
+number for \(.265\) in triples \(0,\ldots,15\) and zero elsewhere. Use
+\(\beta_i=85\) from triple 6 onward if the trial price is at most the binary64
+number for \(1.27507418\), zero in every other case. We use (2) of Theorem 1 in
+Appendix A. We take \(t_0\) to be the stored number for \(1.275074125585776\),
+still strictly below the common lower bound.
+
+\subsubsection{Two finite models}\label{ap:B-two-finite-models}
+
+In the first model fix the physical frequencies and use the full fork cut freely
+at column \(m+B\). Use all initial outputs and the first \(N\) triples. In the
+second model, kept for every subsequent triple, copy the last triple of outputs,
+translating the inputs from triple \(K\) onwards by the same offset. Freeze all
+earlier inputs at the trial except the price. In particular there is always a
+physical past in this auxiliary computation. The cutoff and the input conventions
+concern the approximation to the price map. The equations at a fixed point will be
+those of the \textbf{uncut} fork.
+
+Both computations use the same grid. Write \(a=\log(5/4)\), \(s_j=(5/4)^j\),
+\(\mu_j=2a s_j/\pi\). Keep indices through 174, starting at an index with
+\(s_j<1.01\cdot10^{-17}p^*_{m+N}\). The implementation uses the square of the
+frequency to locate this index. A star denotes a trial parameter. We allow a shift
+\(\delta\) of the grid, multiplying both \(s_j\) and \(\mu_j\) by \(\exp\delta\).
+The zero shift is used for the value and the first derivative. Two other shifts
+are used to bound the second and higher terms.
+
+Here and in the estimates below, for the tip use the collapsed endpoint at array
+position zero, followed by the root at position one. Its mass parameters are those
+of (4). The antisymmetric contribution in (4) is kept separately and has no
+quadrature error.
+
+\subsection{Geometric checks}\label{ap:B-geometric-checks}
+
+The method \texttt{conditions} checks the following bounds. Throughout, any bound
+extracted from a numerical check is rounded outwards in the text.
+
+\begin{itemize}
+\tightlist
+\item
+  The trial tip column and edge parameters before collapse are in \((.159,.601)\).
+  All adjacent ratios on the ray stay between \(.60\) and \(1.35\) and all \(d_i\)
+  between \(.62\) and \(1.36\). From edge \(m+K\) onward \[
+  .749<q_i<.7721,\qquad .849<d_i<.901.
+  \]
+\item
+  All specified singleton masses are strictly positive throughout. The shunts
+  \(e_i\) at the trial are less than \(.501\) with absolute changes less than
+  \(.016\). For the zero-frequency Green diagonal on the finite trial path put
+  \(r_i=p_i^* G_{ii}(0)\). The checker computes these by two series sweeps. They
+  are less than 21. At \(m+K\) the normalized resistance to ground on the left is
+  less than \(5.01\).
+\item
+  In either finite model assign radii to the log column and edge changes and to
+  the changes in \(e_i\). Let \(\ell\) bound all absolute log changes, also after
+  subtracting the log change at \textbf{any} one column, and let \(Z_i\) bound
+  \(|\Delta e_i|\). The two tests are \[
+   \ell<.151,\qquad \gamma=\ell+\sum_i r_i Z_i<.281. \tag{1}
+  \] To get \(\ell\) add the bounds on both log arm displacements, all log ratio
+  changes and the largest log \(d\) change. For a translated computation use
+  suffix maxima for each component from triple \(K\) onwards. These suffice since
+  the radii are constant after the stencils and the caps have both become
+  constant. The checks on the actual ratios use
+  \(1-u\le\exp(-u)\le\exp u\le1/(1-u)\) for \(0\le u<1\).
+\end{itemize}
+
+In particular for any real vector \(v\), \[
+ \sum_i p_i^* Z_i |v_i|^2\le\left(\sum_i r_i Z_i\right)v^T L^* v,
+\] by the inverse diagonal inequality at each site. Thus the perturbed \(L\) is at
+least \((e^{-\ell}-e^\ell\sum r_i Z_i)L^*>.53 L^*\). The normalized resistances at
+the perturbed sites are less than 47. At the cut \(m+K\) one can restrict this
+comparison to the left portion \textbf{before} adding the local shunts, by
+extending test vectors constantly to the right in the trial inequality. The trial
+has no shunts from the cut onward. Consequently the normalized left resistance
+there is below 12. It stays below 12 in the actual infinite path by the recurrence
+below.
+
+\subsubsection{Error from the two exteriors}\label{ap:B-error-from-the-two-exteriors}
+
+Changing the incoming right load at a site by \(\eta\) changes its value passed to
+the preceding site by at most \(|\eta|\). Indeed the series map
+\(P(w,a)=wa/(w+a)\) has derivative at most one in the second argument. At the free
+cutoff the omitted load is at most the first omitted edge mass. In units of the
+output site, or the nearer endpoint of a test edge, this costs at most
+\((.7721)^{135}\). For sites no earlier than \(m+K\) use the ratio bound directly.
+For earlier ray sites use also \(1.35^{118}(.7721)^{140}<1\) since \(m\le70\). For
+the extra tip use \(p_{m+K}^*<6\) and the tip bounds.
+
+For a translated output first match all masses in the common segment by rescaling.
+The price integrals are invariant under this change of units. The normalized
+resistance \(R_i=p_i/J_i\) of the input from the left, \textbf{before} adding the
+local shunts, obeys \[
+ R_{i+1}=q_i\left(\frac1{d_i}+\frac{R_i}{1+(e_i+(s/p_i)^2)R_i}\right).
+\] At the start both the actual and artificial left resistances belong to
+\([0,12]\) at every frequency. The step contracts by at most \(.7721\) and the new
+resistance is at least \(.749/.901\). By the time of the first tested endpoint the
+difference in incoming \textbf{conductances}, in local mass units, is bounded by
+\(18(.7721)^{139}\). The cut on the right costs as before.
+
+Normalize the site of a load change to mass one. Changing the load by at most
+\(\epsilon\) at each frequency costs at most \[
+ \epsilon\,\frac2\pi\int_0^\infty (1+s^2)\min(47,s^{-2})^2\,ds
+ <300\epsilon
+\] in any one price. This is the rank one resolvent identity. For an edge, the
+difference between the two entries of the response to injection at that endpoint
+is bounded by the diagonal there by the maximum principle. The diagonal is bounded
+by the grounding resistance and by the frequency shunt. The intermediate networks
+obey the same bounds, since adding the right load only decreases the inverse
+diagonal, and either left input alone gives the resistance bound on the common
+terminal segment. This proves an exterior allowance of \(3\cdot10^{-12}\) per
+price.
+
+\subsection{Shifting the quadrature grid}\label{ap:B-shifting-the-quadrature-grid}
+
+We give details to distinguish a change of scale in the integrals from one in a
+\textbf{finite sum}. For one price on a finite grounded path let \(f(s)\) be the
+integrand before the measure. In addition to \(f\) consider \(\dot f\), its first
+derivative along any one of the log and shunt perturbations in (1), evaluated at
+the trial.
+
+\textbf{Sector estimate.} For \(\zeta=s e^{i\theta}\), \(|\theta|<\pi/2\), \[
+ |f(\zeta)|\le\sec\theta\, f(s),\qquad
+ |\dot f(\zeta)|\le 2\gamma \sec^2\theta\,f(s). \tag{2}
+\] For the first assertion, \(f\) is a positive sum of multiples of
+\(1/(\lambda+s^2)\) by the spectral theorem on \(P^{1/2}LP^{1/2}\). For
+\(A_s=L+s^2 P^{-1}\), \(\|A_s^{1/2}G_\zeta A_s^{1/2}\|\le\sec\theta\) and
+\(\|A_s^{-1/2}\dot A_\zeta A_s^{-1/2}\|\le\gamma\) by (1). Here \(P\) denotes the
+column mass diagonal. This proves the second assertion for the inverse prices by
+differentiating the resolvent.
+
+For a column at \(i\) put \(U=\zeta^2/p_i\), \(g=G_\zeta\delta_i\),
+\(C(\zeta)=1-Ug_i\). With a dot for the directional derivative one has \[
+ p_i\dot f(\zeta)
+  =-\dot{\log p_i}\, C(\zeta)^2+
+       U g^T(\dot A_\zeta+\dot{\log p_i}\,U\delta_i\delta_i^T)g.
+\] The form between parentheses is bounded by \(\gamma\) relative to
+\(A_s-|U|\delta_i\delta_i^T\), by the same argument with this frequency shunt
+omitted. Also \[
+ |U|g^*(A_s-|U|\delta_i\delta_i^T)g\le\sec^2\theta\, C(s).
+\] Indeed, writing \(\mathbb E\) for integration over the spectral measure at
+\(\delta_i\), the left side equals \[
+ \mathbb E\,\frac{\lambda s^2}{|\lambda+\zeta^2|^2}
+      +\operatorname{Var}\left(\frac{\zeta^2}{\lambda+\zeta^2}\right).
+\] Bound the variance by the mean squared distance to 1, and use
+\(|\lambda+\zeta^2|\ge(\lambda+s^2)\cos\theta\). The result follows since
+\(C(s)=\mathbb E[\lambda/(\lambda+s^2)]\). The first column term is controlled as
+well since \(0<C(s)\le1\). This proves (2).
+
+\textbf{Numerical consequences.} Write \(Q(x,\delta)\) for the retained log sum at
+shift \(\delta\), including its weights. For the infinite grid the Fourier
+coefficients at nonzero harmonics \(k\) in the shift variable, with frequency
+\(\omega=2\pi/a\), have bounds \[
+       36\, e^{-1.4\omega |k|}\int f(s)\,\frac{2\,ds}{\pi}.
+\] This holds for the price and for its first mass derivative. To see this
+integrate the periodized function over one period and move the log contour by
+\(1.4\) toward exponential decrease, using (2). The elementary decay at both ends
+justifies the move. At the trial the resulting error for the price, and the bounds
+on its first two shift derivatives and the mixed mass-shift derivative, are each
+at most \(10^{-12}\) times the integral, by summing the bound with \(1\),
+\(\omega |k|\) or \(\omega^2 k^2\). The unshifted integral is constant in the
+shift. For the perturbed value alone use the first inequality of (2) at the
+perturbed masses.
+
+Here are explicit bounds for truncating the sums. At a test at \(i\) (left
+endpoint for an edge) put \(p=p_i\). At both trial and perturbed values \[
+             f(s)\le100\min(1/p,p/s^2).
+\] For an edge use \(1/w_i\) and \((p_i+p_{i+1})/s^2\), for a singleton the
+resistance bound and \(p_i/s^2\), and for a column use \(1/p_i\) and
+\(L_{ii}/s^2\). The bounds on the arm include the factors from collapsing. Thus
+each integral is below 130. At the trial it is below 8, since the sum for a tested
+price after the tip corrections is checked below 1.8 and the errors below are less
+than \(.001\) even with the crude bound of 130.
+
+The contributions of the missing grid terms together are below \(2\cdot10^{-14}\),
+using the geometric sum factor 4 beyond each retained endpoint. Here \(p\le 8\),
+\(s_{174}>7\cdot10^{16}\) and \(p^*_{m+N}\) is no larger than any tested trial
+column mass by the same comparison as for the right cut. Allow \(e^{.151}\) once
+each for the mass and grid perturbations. For derivatives at the trial apply
+Cauchy's estimate on the circle of radius \(1/4\) in the complex log shift. There
+the modulus of a summand for either function in (2) is bounded by twice the
+unperturbed positive summand, by (2) and the spectral expansion. Thus even a
+factor 64 for the differentiated tails suffices. The sum of the Fourier bounds
+without differentiation costs less than \(10^{-15}\) times the integral. In
+particular \[
+ |Q(x,\delta)-\text{integral at }x|<10^{-12},\qquad
+ |Q_\delta|,\ |Q_{\delta\delta}|,\ |Q_{x\delta}[\Delta x]|< 2\cdot10^{-11} \tag{3}
+\] for \(|\delta|\le.151\) in the first estimate and at the unshifted trial in the
+others. In the mixed estimate the direction may also be restricted as below.
+
+\textbf{Three evaluations of the same sum.} Use the value and linear term of
+\(Q(x,0)\). For the remainder bound use the Taylor expansion of \(Q(x,\delta)\) in
+the given direction with the linear shift \(\delta=\Delta\log p_i\). This makes
+the frequency shunt at the test site constant in its own mass units. For certain
+outputs we keep a quadratic term explicitly, restricting to a subset of directions
+by zeroing coordinates twice, before and after a linear change of variables. All
+restricted directions still satisfy (1), since the bounds are sums of absolute
+values. In the kept quadratic term use the shift \(\delta'=\Delta\log p_{m+L}\) of
+the restricted direction instead. A simultaneous change of units for all masses
+and grid frequencies cancels \textbf{exactly} with the change in quadrature
+weights. Hence for this term we can use an unshifted grid and subtract \(\delta'\)
+from the log displacement of every column and edge mass. No changes then remain
+beyond the retained sites.
+
+The linear term omitted in this procedure is \((\partial_\delta Q)\delta\)
+(derivative times shift). The difference of quadratic terms on the restricted
+direction \(v\) is \[
+ Q_{x\delta}[v](\delta_v-\delta')+
+                  \tfrac12 Q_{\delta\delta}(\delta_v^2-(\delta')^2),
+\] where \(\delta_v\) is the test shift on that direction. The exterior,
+quadrature and change-of-shift errors combined are below \(3\cdot10^{-11}\) per
+price. This argument requires no smallness estimate on a third derivative of the
+true infinite-path integrals.
+
+\subsection{Finite verification of infinitely many
+rows}\label{ap:B-finite-verification-of-infinitely-many-rows}
+
+Write \(c=h+3(K-D)\). Use zero-based array offsets, so the fixed columns are
+\([0,c)\), including the first \(K-D\) triples. The two matrices \(T,W\) in
+Theorem 1 are made by the procedure \texttt{repeat}. They begin with dense arrays
+on the initial segment and \(K+H\) triples. Use the rows up to and including
+triple \(K-1\), extended by zeros to the right. For each \(r>0\) repeat that last
+triple, keeping the fixed columns and moving the remaining columns right by \(r\)
+triples. This rule preserves the two block forms of Theorem 1, including the
+identity on the optional shunts. The price row of \(T\) has zero entries outside
+the fixed columns.
+
+The matrices are generated by the construction after Theorem 1. In the extra
+triangular change use the set \(I=[a,h)\) of specified shunts in the last nine
+\textbf{sites} of the word. In these columns \(T_{s,I}\) is the block of identity
+columns with a response added outside \(I\). All maps have uniformly bounded
+absolute row sums. The code tests bounds of 12 for \(T\), 5000 for \(W\) and 60
+for the stored price derivative \(J\), including the \(-1\) column.
+
+\subsubsection{Injectivity}\label{ap:B-injectivity}
+
+In the spine, deleting optional coordinates, denote \(W_{ss}\) by \(V\). Define
+\(X=T_{s,I}\). Form \(A\) by adding \(XV_{I,:}\) to \(V\), then dividing rows
+\(I\) by 2. Thus \(A_{I,:}=V_{I,:}\) and \(\ker V\subseteq\ker A\). We show
+\(\|jA-1\|_{\infty\to\infty}<1\) for a certain bounded operator \(j\). Here we can
+use the \textbf{stored} derivative as dyadic data, with no accuracy requirement.
+
+Use the spine submatrix of \(J\) for \(j\), with the extension described for the
+second finite model. For the first \(N\) triples and the initial rows the finite
+matrix product is complete, using \(B\) triples in the intermediate dimension and
+\(B+H\) in the final one. Also test two extra rows, namely the last spine pair
+with columns before triple \(K\) zeroed except for the price column. Subtract the
+identity at the position of that last pair. The desired later defects would be
+obtained by moving the columns from triple \(K-D\) onward, \textbf{except} that
+the following contribution to those columns stays fixed: \[
+   (j_{\rm extra,\ne 0} X_{\ne 0,:}) A_{I,\rm late}
+                          - A_{0,\rm late}.
+\] Here late denotes columns from triple \(K-D\) on, the index 0 is the price, and
+its coefficient is exactly \(-1\). Indeed the extra rows sample only repeated rows
+of \(V\) apart from row zero. In those rows the added \(X\) coefficients are
+constant. Thus adding twice the maximum absolute row sum of this displayed matrix
+to the largest tested defect suffices, by paying separately for its original and
+displaced positions. The checker requires the total below \(.5\). This proves
+injectivity, with room for arithmetic error.
+
+\subsubsection{Linear terms in the box test}\label{ap:B-linear-terms-in-the-box-test}
+
+Here \(J\) denotes the unshifted derivative of the finite model. The constant term
+is \(W\) applied to the trial residuals, with the last triple of residuals
+repeated. To form \(WJT\) through \(N+D\) triples we need \(N+D+H\) triples of
+\(JT\). Compute \(JT\) through the first \(N\) triples, then use the last output
+triple of \(J\) with inputs before triple \(K\) zeroed except for the price.
+Multiply this by \(T\) and shift the result as in \texttt{repeat}. This time the
+price row of \(T\) contributes \textbf{only} in fixed columns. We need \(B+D+H\)
+triples of rows of \(T\), hence \(B+D+2H\) triples of input columns. In the
+optional output rows add \(\beta_i\) times row zero of \(T\), as in (2) of Theorem
+1, together with the constant \(\beta_i(t^*-t_0)\).
+
+At triple \(N+D-1\) of \(W\) the moving part first starts at triple \(N\). From
+this row on the moving part therefore samples only the second model for \(JT\).
+Its contribution in fixed columns is constant and the others translate. The fixed
+part of \(W\) always samples the first \(c\) rows of \(JT\). Its contribution
+beyond the fixed columns is the matrix \texttt{tail}. Subtract this matrix before
+translating and pay for it separately by absolute values, at its \textbf{actual}
+locations. This also bounds any contribution of the fixed rows to a moving
+diagonal.
+
+Subtract the identity on spine rows. For an optional row take minus its own
+coefficient as \(k_i\) and remove that diagonal, requiring \(.15<k_i<.4\) in the
+calculation. Write \(u^*\) for the trial coupled coordinates of Proposition 2. Use
+the radii \[
+      r_i=R_i\quad(i\in s),\qquad
+      r_i=\max(u_i^*, E_i-u_i^*)+10^{-14}\quad(i\in o).
+\] The extra term covers rounding of \(u^*\). Thus \(r_i+\alpha_i r_{i+1}\) bounds
+the original optional displacement. On the upper face the diagonal in original
+coordinates is exchanged for \(-k_i E_i+k_i u_i^*\), adding
+\(k_i\alpha_i\cdots\alpha_{j-1}\) to each later optional coefficient \(j\). For a
+resulting coefficient \(b\) use \(b_+ E_j-b e_j^*\). Use absolute values on all
+other displacements, and on the entire spine residual after it is formed. On the
+last triple and all its copies one may instead use \(b_+ E_j+(-b)_+ e_j^*\) and
+take the two suffix maxima separately. Use suffix maxima also for all moving
+radii. These maxima suffice for the infinite tail, since the caps repeat starting
+at triple \(K-1\), the shunt trials vanish after that triple, and the couplings
+have already ended. The same bounds apply to the preconditioned remainders, using
+the bound for a translated output on every copy of that output.
+
+\subsubsection{The retained quadratic terms}\label{ap:B-the-retained-quadratic-terms}
+
+Put \(m_0=h+3L\). Before applying \(W\) keep the first \(m_0\) outputs. Keep the
+first \(m_0\) components after applying \(T\), setting all other displacements to
+zero. Before applying \(T\) use \(u-u^*\) in the optional columns, substituting
+\(\Delta e_i=\Delta u_i-\alpha_i\Delta u_{i+1}\). Retain as independent directions
+
+\begin{itemize}
+\tightlist
+\item
+  the last ten spine pairs in the word and all specified shunts,
+\item
+  all entries of the first ten triples,
+\item
+  the optional coordinate only in triples \(10,\ldots,L+2\).
+\end{itemize}
+
+These selections are the arrays \texttt{sub} (physical test order) and
+\texttt{sel} (input direction order). All omissions will be covered by the
+remainder computation. In forming the quadratic term use the common shift
+\(\delta'\) in (3). Thus no derivative from masses after \(m+L\) is needed, even
+though the price uses the entire finite path.
+
+Use (4)--(6) and the quadratic rules of
+\schurdoc{fork-continuation.md\#second-derivatives-using-three-ordered-tests}{the
+ordered tests lemma}. The routine \texttt{chain} uses two sweeps returning
+admittances from the left and right. If \(F_i\) is the admittance on site \(i\)
+including the right input and both local shunts but excluding the left input, put
+\(\tau_i=w_{i-1}/(w_{i-1}+F_i)\). Beyond the support of a test the potentials
+propagate to the right by factors \(\tau_i\). Pairing at an edge uses the
+difference, hence \(1-\tau_i=F_i/(w_{i-1}+F_i)\) multiplying the left endpoint
+potential. For injection across that same edge use the two-by-two inverse in Lemma
+3. The absolute potential on its right endpoint is \[
+ \frac{y}{F_i+w_{i-1}y},\qquad y=\frac{F_{\rm left}}{w_{i-1}+F_{\rm left}},
+\] where \(F_{\rm left}\) is the analogous left load on the other endpoint. This
+gives the three sequences \texttt{v0,v1,v2} for calculating squared pairings with
+all later tests.
+
+Before division by the output mass the first coefficient matrix is symmetric. Save
+its negative \textbf{at each frequency} on the retained upper triangle, with the
+special column diagonal instead storing the pure column quadratic coefficient
+times its mass. Multiply this array transposed by the middle factors \[
+             -U_iG_{ii},\qquad p_i G_{ii},\qquad w_i B_{aa}-1
+\] in column, singleton and edge order. For the last factor use the negative ratio
+at the end of Lemma 3. This supplies all ordered triples. The routine
+\texttt{unfold} restores the endpoint edge correction, uses the separate pure
+column sum and applies the chain rules. For example the \(\ell_i\Delta e_i\)
+contribution is implemented by adding half the singleton linear coefficient in
+each of two symmetric locations before the change of inputs, then correcting the
+pure log-column term by \(-e_i/2\) times that same linear coefficient. This yields
+\(e_i\ell_i^2/2+\ell_i\Delta e_i\) after substitution. The routine \texttt{tensor}
+forms both input products, including the subtraction of the common shift, and adds
+the arm terms of (4).
+
+Apply \(W\) before taking absolute values, then multiply each resulting
+coefficient by the two input radii. Rows through \(\max(K,L+D)\) triples suffice.
+In the last triple the moving columns of \(W\) have passed the retained outputs so
+the same bound applies to all later triples.
+
+\subsection{Nonlinear error bounds}\label{ap:B-nonlinear-error-bounds}
+
+\subsubsection{Local units}\label{ap:B-local-units}
+
+We describe \schurdoc{fork-major.cpp}{the remainder program}. For each test let \(k\)
+be its site, taking the left endpoint of a test edge. Use
+\(s\exp(\Delta\log p_k)\) as physical frequency. In a step from \(j\) into a
+neighbor \(i\) put \[
+ b=\Delta\log(p_j/p_i),\quad
+ \theta_i=2(\Delta\log p_k-\Delta\log p_i),\quad
+ D_{ji}=p_j^*/p_i^*.
+\] If \(Y_j\) is the incoming admittance in units of the local column mass at
+\(j\), the load and connecting edge in units at \(i\) are \[
+ F=D_{ji}e^b(Y_j+e_j^*+\Delta e_j)+
+       \frac{s^2}{p_i^*p_j^*}e^{\theta_i-b},
+ \qquad W=\frac{w_{\min(i,j)}^*}{p_i^*}
+                    \exp\big(\Delta\log(w_{\min(i,j)}/p_i)\big).
+\] The new incoming admittance is \(P(W,F)=WF/(W+F)\). Start with zero on the two
+ends. At \(i=k\) write \(Z\) for the input from the left plus
+\(e_k^*+\Delta e_k+\xi\), \(\xi=s^2/(p_k^*)^2\), and use \(F,W\) from the right.
+Compute \[
+            g=1/(Z+P(W,F)),\qquad a=1/(W+P(Z,F)).
+\] The three price summands are \((1-\xi g,g,a)\) times \(\mu/p_k^*\). All these
+formulas apply also at the extra endpoint after collapse. The test edge
+immediately after the last tested column is computed and discarded.
+
+For each input to this recursion the linear form is split into retained and lost
+parts by the two restrictions above. In particular losing a raw coordinate after
+\(T\) loses all its contributions. The computation tracks fourteen retained
+directions with their signs, namely the first eleven coupled shunts and the last
+three initial coordinates. All linear forms include their input radii. The
+absolute sum of other retained directions goes into a scalar bound \texttt{u}, and
+the sum for the lost ones into \texttt{r}. Adding or subtracting forms adds both
+bounds. The computed total uses the sum of absolute values in the fourteen
+directions plus these bounds.
+
+\subsubsection{Remainder rules}\label{ap:B-remainder-rules}
+
+For a scalar expression \(x=x_0+x_1+x_2+\cdots\) track its constant, the linear
+form just described and three nonnegative bounds \[
+ C_x\ge |x_2|,\qquad H_x\ge |x-x_0-x_1-x_2|,\qquad
+ L_x\ge |x_2-(x_2)_{\rm retained}|.
+\] Subscripts denote homogeneous degrees. For \(L\) retain both input factors or
+neither, discarding any product with at least one lost factor. We also bound the
+fully retained linear and quadratic terms by the same bounds as for the full
+terms. These rules follow by taking absolute sums, with cancellation allowed in
+the fourteen retained linear channels. Write \(B_x\) for the total linear bound
+and \(R_x\) for its lost part.
+
+For addition add bounds. For \(a e^y\), \(y\) linear and \(a\ge0\), use \(t=B_y\)
+and \[
+        C=at^2/2,\qquad H=Ct/(3-t),\qquad L=at R_y.
+\] For \(x e^y\) use \(m=t/(1-t/2)\) and \[
+\begin{aligned}
+ C&=C_x+B_x t+x_0t^2/2,\\
+ H&=H_x+(H_x+C_x)m+B_x mt/2+x_0t^3/(6-2t),\\
+ L&=L_x+R_x t+(B_x+x_0 t)R_y .
+\end{aligned}
+\] These bounds use the exponential series, with the tail after each displayed
+order dominated by a geometric series. All exponential arguments in these
+estimates have bounds below 1 by (1), also with the cumulative shift bounds below.
+Scaling by positive constants acts on all terms.
+
+For series put \(a=x_0+y_0\), \(u=x_0/a\), \(v=y_0/a\). With \(X=x-x_0\),
+\(Y=y-y_0\), \[
+ P(x,y)=P(x_0,y_0)+v^2 X+u^2Y-
+                  \frac{(vX-uY)^2}{a+X+Y}. \tag{4}
+\] Keep the linear terms with signs. Beyond the terms propagated with \(v^2,u^2\),
+take \[
+\begin{aligned}
+ b&=B_{vx-uy},\qquad z=v(C_x+H_x)+u(C_y+H_y),\\
+ k&=B_{x+y}+C_x+H_x+C_y+H_y,\\
+ C_{\rm add}&=b^2/a,\qquad
+ H_{\rm add}=\frac{(2b+z)z+k C_{\rm add}}{a-k_{\max}},\qquad
+ L_{\rm add}=2b R_{vx-uy}/a .
+\end{aligned}
+\] Here \(k_{\max}\) bounds \(k\) and the program checks \(k_{\max}/a<.65\) up to
+rounding. Subtract the homogeneous quadratic term in (4), changing the numerator
+and then the denominator, to obtain the \(H\) estimate. The \(L\) estimate uses
+the difference of squares. For \(1/x\) use \(1/x=1/x_0-X/x_0^2+X^2/(x_0^2 x)\)
+with the same three additions for \(b=B_x\), \(z=C_x+H_x\), \(k=b+z\), \(a=x_0\),
+lost part \(R_x\), and divide all three final bounds by \(x_0^2\).
+
+\subsubsection{Sharing the sweeps}\label{ap:B-sharing-the-sweeps}
+
+A sweep with \(\theta_i\) left as an additional linear variable serves all the
+central sites beyond it. The extra linear term is \(g\theta_i\). Carry \(C,H\) as
+polynomials with nonnegative coefficients in \(r\), an upper bound on the size of
+\(\theta_i\). Carry \(L\) as \(L_0(r)+r_{\rm lost}L_1(r)\) where \(r_{\rm lost}\)
+bounds its lost part. Thus the magnitude polynomial for the first variation is
+\(B+|g|r\), and its lost magnitude is \(R+|g|r_{\rm lost}\). Substitution in the
+displayed rules gives the routines \texttt{e0,mul0,ser0}. Products above degree
+three are bounded using \(r^j\le r^3\rho^{j-3}\) for \(j>3\) on \([0,\rho]\). In
+particular use \(k(\rho)\) in the denominator of (4).
+
+In passing from \(j\) to \(i\) substitute \(\theta_j=\theta_i-2b\). Add the signed
+form \(-2gb\) in the first variation. Translate all bound polynomials by \(2B_b\)
+and add \(2R_b\) times the translated \(L_1\) to \(L_0\). An upper radius \(\rho\)
+at each step is twice the sum of bounds on the log ratios on the way to the
+furthest possible test site, leftwards for the right input and rightwards for the
+left input. Thus translation stays within the preceding radius. At a central site
+evaluate at zero. For the right input to the \textbf{neighbor} of the central
+site, first translate once more, by the intervening ratio. This explains the extra
+\texttt{step} when saving \texttt{R{[}j{]}}.
+
+For the second finite model, \texttt{remote} uses only absolute scalar input
+bounds, with suffix maxima after freezing the early coordinates. At a final tested
+site \(t\), the edge price uses site \(t-1\) as its center. On the left of this
+edge sum the frequency displacements from the more distant center \(t\), and on
+the right from \(t-1\). In particular the shifts on the right include twice the
+bound on the ratio across the tested edge. This single pair of sweeps suffices for
+both centers.
+
+Finally include \(H+L\) in the error for a retained price, \(H+C\) for any other.
+In (4) of the arm calculation also allow the entire quadratic and higher terms of
+each antisymmetric exponential, by multiplying its constant by \(t^2\), where
+\(t\) bounds half the change of log edge-to-column ratio on the tip. This covers
+the omitted terms even though part of its quadratic has already been used. Sum
+these errors over the quadrature, then apply \(|W|\).
+
+\subsection{Arithmetic}\label{ap:B-arithmetic}
+
+Here are error details for the checker. Use IEEE round-to-nearest binary64, with
+\(u=2^{-53}\), conventional dot products (any order, with or without fused
+multiply-add) and extended precision of at least 64 significand bits for the one
+cumulative product. No fast-math assumptions are needed. The program uses double
+square roots for the arm ratios raised to the power \(.5\) (error at most \(4u\)
+including the division suffices). In the trial generator arbitrary errors are
+harmless subject to the final tests. In the verification only the \textbf{last}
+\texttt{one} call with \texttt{coarse=False} and the preconditions in
+\texttt{conditions} matter. The choice of \(R\) is dyadic input, as are the
+nonzero entries of the two initial matrices. The fixed-coordinate zeros and the
+two triangular forms are exact by construction.
+
+All counts below are per coefficient path, with errors of signed sums charged to
+the corresponding \textbf{sum of absolute contributions}. We use \(n u/(1-nu)\)
+for \(n\) roundings, by expansion of a product of factors in \([1-u,1+u]\). Thus
+up to 1650 terms in a dot product cost less than \(2\cdot10^{-13}\) times the sum
+of magnitudes, since each product is formed once and has at most 1649 subsequent
+additions. There are fewer than 410 mass positions, 810 frequencies and 340 tests
+in the quadratic tensor. Where a large array is flattened, count its actual
+reduction length. In particular the last quadratic reduction is nonnegative and
+costs less than \(2\cdot10^{-11}\) relatively even at \(340^2\) terms.
+
+\subsubsection{Positive sweeps and transmission
+factors}\label{ap:B-positive-sweeps-and-transmission-factors}
+
+The column masses have relative errors below \(2u\) by the extended product and
+conversion, and the edge and ground masses below \(4u\). The squared frequencies
+and weights have relative errors below \(2u\). The 55-digit calculation uses
+powers of \(5/4\) with integer exponents up to 630 in modulus, its logarithm, and
+a value of \(\pi\) correct to 52 decimal places. Even \(10^4\) roundings at
+relative error \(10^{-52}\) suffice before conversion. The endpoint test on the
+squared frequencies has the slack used above.
+
+In the physical computation of \texttt{chain}, the relative error of each positive
+input or effective conductance in a sweep is below \(7\cdot10^{-13}\). For
+details, write \(F_i=z_i+U_i+P(w_i,F_{i+1})\) as above and let
+\(d_i=|\log(\widehat F_i/F_i)|\) for the computed value. At each step, given
+\(\widehat F_{i+1}\), allow \(14u\) log error including all input errors
+\textbf{except} that of \(\widehat F_{i+1}\). Indeed \(U_i\) uses a division, the
+two shunts a sum, the series term a sum, reciprocal and two products, and there is
+a final addition. Positive sums and series propagate the larger of the two input
+log errors by monotonicity and homogeneity. This already gives
+\(d_i\le 410\cdot14u\). The same works in the other direction and at zero
+frequency for the geometry tests, with exact zero branches until the first shunt.
+
+For a product of transmission factors we need a more precise argument. Put \(a_i\)
+equal to the mean log derivative of \(P(w_{i-1},F_i)\) in \(F_i\) along the log
+interval joining \(F_i\) to \(\widehat F_i\), keeping \(w_{i-1}\) exact. Thus
+\(0\le a_i\le1\) and \[
+ d_i\le14u+a_{i+1}d_{i+1},\qquad
+ \left|\log\frac{\tau_i(\widehat F_i)}{\tau_i(F_i)}\right|
+       =(1-a_i)d_i .
+\] The equality uses \(P(w,F)=F\tau(F)\). Summing gives
+\(\sum_{i\ge1}(1-a_i)d_i\le410\cdot14u\). Including the edge input and the
+operations computing \(\tau_i\) costs another \(8u\) per site. Hence \textbf{any}
+product along a path has log error below \(1.1\cdot10^{-12}\), before squaring and
+accumulation of the products.
+
+The endpoint factors \(G_{ii},1-\tau_i\), the effective resistance across one edge
+and the left counterparts have relative error below \(8\cdot10^{-13}\). For the
+absolute potential with numerator \(y\), the product \((1-U_iG_{ii})\) computed by
+positive terms and the three middle factors, \(2\cdot10^{-12}\) suffices. For
+example the quotient with numerator \(y\) propagates at most the sum of the log
+errors of \(y\), the opposite load and the edge. Thus a moment path including the
+middle factor costs below \(1.1\cdot10^{-11}\) relatively. It has at most one
+squared starting response, one squared transmission product, one squared terminal
+factor, one middle factor and the scalar mass and weight factors. The starting
+response may require the larger endpoint error above, but the terminal factor only
+the smaller one. This count includes at most 410 squarings and multiplications of
+the transmission factors along the path, a reduction over frequencies and fewer
+than 50 other rounded operations. For the special pure column factor involving
+\(1-2U_iG_{ii}\) count its two summands separately.
+
+A cutoff of propagation in \texttt{chain} loses less than \(10^{-40}\) per first
+coefficient or ordered moment after division by a tested mass. Indeed the
+propagated numbers are below \(10^{-82}\) before a discarded step. In that step
+\(U_j\tau_j^2\le w_{j-1}/4\), and the other multipliers
+\(p_j,w_j(1-\tau_{j+1})^2\) are below 7. Further transmissions are at most one.
+Allow 810 terms, a middle factor below 22, and tested masses above
+\(5\cdot10^{-36}\) by the terminal and early mass checks. This also covers
+reflection, since the comparison holds before division. These losses remain below
+\(10^{-26}\) on a full row after the changes of coordinates.
+
+\subsubsection{Roundoff before taking absolute
+values}\label{ap:B-roundoff-before-taking-absolute-values}
+
+We first control the price coefficients and their evaluation on directions in the
+box. Use the exact substitution \(T\) on the coupled coordinates. For each
+physical test let \(v_b,D_b,m_b,B_{ab}\) have the meanings in Lemma 3. Bound the
+absolute changes in log masses and in \(\Delta z_i/p_i\) to first order by
+\(\nu_b\). These are obtained by taking absolute values after substituting the
+coupled coordinates in \(T\), then summing the contributions of the raw input
+coordinates without exploiting any cancellation between those coordinates. In the
+quadratic calculation use log changes after subtracting the common column
+displacement. A difference of two cumulative log-column sums uses only the
+intervening ratios. In particular \[
+ \nu_{p_i},\nu_{w_i}\le\ell,\qquad
+ \nu_{z_i}=e_i^*\nu_{p_i}+Z_i
+\] can be used. This convention also bounds sums before cancellation in the two
+dense input products in \texttt{tensor}, since the coefficient matrix prior to
+multiplying by the restricted \(T\) is formed with exact \(0,\pm 1,\pm1/2\)
+entries for the logs.
+
+At a single frequency set \(d_b=|D_b|\nu_b\) and \(A=L+s^2P^{-1}\). Then \[
+                  \sum_b d_b v_b v_b^T\le\gamma A.
+\] If output \(a\) is a column, exclude its own log input \(a\) on the left and
+remove the corresponding frequency shunt from \(A\) on the right. This still
+holds. Thus for the first coefficients \[
+        \sum_b |J_{ab}|\nu_b\le 2\gamma f_a .
+\] Indeed for inverse prices the factor \(\gamma\) suffices, by testing on
+\(Gv_a\). For column prices use \(U_i(G_{ii}-U_iG_{ii}^2)\le 1-U_iG_{ii}\) and
+allow \(\ell f_a\) for the diagonal.
+
+For the primary triple term, with the same exclusion from both input indices at a
+column output, take \[
+ M_{bc}=\sqrt{d_bd_c}\,B_{bc},\qquad
+       h_b=\sqrt{d_b}\,|B_{ab}|.
+\] Now \(0\le M\le\gamma I\) since its nonzero spectrum is that of the
+corresponding congruence by \(A^{-1/2}\). Thus the matrix of absolute values has
+operator norm at most the Frobenius norm \(\sqrt{340}\,\gamma\). Consequently the
+absolute sum of primary terms weighted by \(\nu_b\nu_c\) is bounded by \[
+      \frac{|D_a|}{m_a}h^T |M| h
+                     \le \sqrt{340}\,\gamma^2 f_a .
+\] In this display \(|M|\) is entrywise. The estimate uses the value with the
+correct middle factor of Lemma 3, which has constant sign at each frequency. In
+particular an intervening edge does not require subtracting two large numbers to
+evaluate its factor.
+
+Here are explicit additional allowances before cancellation. Measure the first
+four in units of \(\ell\sum_b |J_{ab}|\nu_b\). * A repeated output column in a
+mixed primary term costs at most 2, using \(U_iG_{ii}\le1\). * Replacing an
+endpoint edge factor by the corrected middle factor and restoring it costs at most
+6 extra, bounding the cases \(a=b\), \(a=c\) and \(b=c\) separately and paying
+twice. * The repeated-column subtractions and half-diagonal input corrections cost
+at most 4 in total, excluding the pure column diagonal. * The two mixed terms from
+\(z=pe\) and the pure log correction cost at most 2 since
+\(e_i^*\nu_{p_i}\le\nu_{z_i}\).
+
+For the pure column diagonal count \(3\ell^2 f_a\), including the two parts of its
+special factor and the two half corrections. Thus \(40\gamma^2 f_a\) suffices for
+all quadratic coefficient paths, by \(\ell\le.151,\ \gamma\le.281\) \textbf{with
+the upper bounds} \(.151,.281\) substituted on both sides of this numerical
+comparison. The tip coefficient \(1/4\) scales these bounds as well. The checked
+price after the tip corrections is below \(1.801\). The explicit antisymmetric
+term has weighted first and second coefficients bounded by its constant times
+\(\ell\) and \(\ell^2/2\). In particular the integrated pre-cancellation sums per
+output are below \(1.1\) for first coefficients and \(6\) for quadratic ones.
+
+For the physical coefficients, the ratio-coordinate sums, moment matrix, endpoint
+corrections, the two dense input products and their permutations, allow
+\(2\cdot10^{-11}\) times those pre-cancellation bounds. Besides the positive sweep
+estimates this allows more than 20 dot products or reductions of length 1650 along
+any path. For the coupled substitution the difference
+\(T_{ij}-\alpha_{j-1}T_{i,j-1}\) is formed with error at most
+\(3u(|T_{ij}|+\alpha_{j-1}|T_{i,j-1}|)\). Its total effect on a single raw
+direction radius is below \(10^{-15}\) using \(\|T\|_\infty<13\) and radii below
+\(.013\). The optional block of this substitution is exact. Thus only the log
+variables need this extra allowance when evaluating the retained quadratic. To
+bound the resulting difference, put \(\epsilon=2\cdot10^{-12}\) and enlarge each
+raw log radius by \(10^{-15}/\epsilon\). This increases \(\ell\) by less than
+\(.21\) and does not change \(Z\). The absolute pre-cancellation sum on the
+enlarged radii is below \(52(.50)^2(1.801)\), by the preceding computation using
+\(\ell\le\gamma\). Multiplying it by \(\epsilon\) bounds the change in the
+quadratic term on the original radii, by expanding in powers of the errors and
+noting that each changed product contains at least one. This is less than
+\(5\cdot10^{-11}\) per output.
+
+\subsubsection{Matrix products and final
+tests}\label{ap:B-matrix-products-and-final-tests}
+
+For injectivity \(j\) is fixed data and \(\|A\|_\infty<7\cdot10^4\), so the
+absolute row error of the test on \(jA\) including the spill correction is below
+\(.001\). Indeed the two products and a row sum, also in the correction with its
+extra factor two, cost less than \(10^{-11}\cdot61\cdot7\cdot10^4\) in total. The
+checks of 12, 5000 and 60 on the dyadic data allow bounds 13, 5001 and 61
+respectively, throughout.
+
+Write \(P_i=\sum_j |W_{ij}|\), so \(P_i\ge1\) in the optional rows. There are
+three kinds of costs after computing the physical coefficients.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  For the multiplication of \(J\) by \(T\) and \(W\) allow \(2\cdot10^{-11} P_i\).
+  Indeed the two products and the two corresponding products for the fixed part,
+  including separate use of the latter in the last three rows, cost at most
+  \(6\cdot2\cdot10^{-13}\cdot61\cdot13\cdot .016 P_i\), evaluating their errors on
+  the actual displacement (\(.013\) before the optional substitution, \(.016\)
+  after it, using \(R,E,u^*<.012\)). In the fixed part the first product can be
+  shared. The \(\beta\) term, subtraction of the fixed part, subtraction of
+  identity and rounding to stored coefficients together require less than
+  \(10^{-12}(1+P_i)\) since \(\beta\le85\). The removed diagonal \(-k_i\) can now
+  be taken as the stored dyadic coefficient. Use the absolute errors of the price
+  derivatives estimated above on the actual displacement \textbf{before} any of
+  these multiplications. This avoids requiring any cancellation between distinct
+  box faces.
+\item
+  For the quadratic, after including the product with \(W\) and the final
+  reduction, allow a further \(2.5\cdot10^{-11}P_i\). The number of independent
+  directions retained is at most \(20+59+30+35=144\) since the first eleven bits
+  are zero. Thus even the final reduction costs less than \(3\cdot10^{-12}\) times
+  the absolute sum, which is below \(6.1P_i\). For the value at the trial
+  including the price column and the constant discount term allow
+  \(2.3\cdot10^{-11}P_i+10^{-13}\), by the positive sweep bound, the row product
+  and \(|t^*-t_0|<.00011\).
+\item
+  In evaluating the stored linear bounds, allow \(3\cdot10^{-11}P_i+10^{-11}\).
+  Here is a count including the last moving row. With diagonal removed, the sum of
+  magnitudes of the coefficients including the separately estimated fixed part is
+  bounded by \[
+     1+\left(3\cdot61\cdot13+85\cdot13+2\right)P_i .
+  \] The extra unit terms cover the diagonal corrections and rounding. For any one
+  coefficient use \(.026\) for the sum of radii or of cap and trial displacement
+  charged in signed products. Thus the reductions at \(2\cdot10^{-13}\) cost less
+  than \(1.9\cdot10^{-11}(1+P_i)\), with the term independent of \(P_i\) in fact
+  less than \(10^{-14}\). The coupled trial and the upper-face corrections require
+  at most 16 successive steps with \(\alpha<.266\). Even \(10^{-12}\) relative
+  error in the small integer powers costs less than \(10^{-13}\) on a row by
+  summing the geometric series. The other additions, multiplications, extrema and
+  one division by \(k_i\) use fewer than 100 scalar operations per path, for an
+  additional cost below \(4\cdot10^{-12}(1+P_i)\) \textbf{in residual units},
+  including addition of the positive error bounds. For this last assertion the
+  remainder bound after applying \(|W|\) can be taken below \(120(1+P_i)\) on a
+  successful test. Indeed all its terms are positive and the sum of magnitudes of
+  possible negative offsets in the test is bounded by the preceding coefficient
+  estimate times \(.026\), plus the trial, discount and diagonal terms. Use this
+  bound first on the stored positive sum, then the relative summation error to
+  transfer it to exact arithmetic.
+\end{enumerate}
+
+Combining the allowances, in units of \(10^{-11}P_i\), gives at most \[
+   3+2.2+12+5+2+2.5+2.3+3+.5<40.
+\] The first term covers both exteriors and all quadrature errors. The second and
+third cover the two derivative orders, and the fourth the coupling in the
+quadratic calculation. The last \(.5\) includes rounding in positive reductions
+outside the remainder program and the extra \(10^{-12}P_i\) in item 1. The errors
+independent of \(P_i\) are below \(10^{-10}\). Thus the program uses \[
+       \sum_j |W_{ij}|(r^{\rm rem}_j+4\cdot10^{-10})+10^{-9}
+\] for the nonlinear errors and the combined allowances. Here \(r^{\rm rem}\)
+includes the inflations below. Requiring the returned bounds plus
+\(2\cdot10^{-10}\) below all caps gives strict inequalities, including in the case
+of a nonpositive optional bound clipped to zero after division.
+
+\subsubsection{Arithmetic in the remainder
+sweeps}\label{ap:B-arithmetic-in-the-remainder-sweeps}
+
+The input radii here include the coupling substitution. The two bounds on the
+untracked linear inputs each receive \(10^{-12}\) in addition to relative padding.
+This covers the rounding of all tracked coefficients in that input, the absolute
+sum over the rest, subtraction in the retained untracked bound and conversion to
+local units. Indeed the raw bounds use dot products on nonnegative data of row sum
+below 16 and radii below \(.013\). Even six such dot product errors and 100
+further scalar roundings at this scale cost less than \(4\cdot10^{-13}\)
+altogether. The same argument justifies adding \(10^{-12}\) to the raw bounds for
+the geometry checks. The reverse computation of \(u^*\) costs less than
+\(10^{-15}\) since \(\alpha<.266\), each value is below \(.013\) and there are at
+most sixteen steps. The other geometry and band checks allow more than
+\(10^{-10}\) slack on the comparisons used here, by the indicated outward
+relaxations and the extra \(10^{-12}\) in the inputs to the sums. For positivity
+of a specified mark use its separate \(10^{-9}\) test.
+
+In the normalized sweeps the constant terms are positive sums and series
+operations, using only the ratios of neighboring masses and the two-site frequency
+factors. A local step adds less than \(40u\) to their log error. Indeed each such
+factor introduces at most \(10u\), the additions and products of the load at most
+\(5u\) beyond the input errors, and the series at most \(5u\) more. Thus the local
+constants and their reciprocals and complementary fractions have relative error
+below \(2.5\cdot10^{-12}\). The extra shift derivative \(g\) is nonnegative. It
+propagates by a positive sum, a mass ratio and the square of the series fraction
+\(u\) at each step, starting anew also at each frequency term. Its relative error
+is below \(3\cdot10^{-9}\) by multiplying at most 410 such factors, including any
+additions. In the differenced derivative the edge has shift derivative zero, so
+this comparison also applies to the magnitude of the shift coefficient there.
+
+Use the following induction in \texttt{fork-major.cpp}.
+
+\begin{itemize}
+\tightlist
+\item
+  The tracked linear coefficients have a combined absolute error covered by the
+  scalar retained radius, which also includes any untracked retained terms. The
+  lost radius bounds all lost terms. The procedure \texttt{protect} charges
+  \(10^{-8}\) times the sum of the weighted operand magnitudes and then rounds the
+  two scalar bounds up by a factor \(1+2\cdot10^{-7}\) and an absolute addition.
+  This covers the local scalar and coefficient errors, since every such
+  combination uses at most one shift derivative, four constant factors, and 100
+  roundings per path. A local reduction of 16 coordinates uses the factor
+  \(1+10^{-9}\). The initial change of the edge multiplier from left to right mass
+  units also uses the charge on both inputs. The cumulative shift ranges use
+  \(2.000001\) instead of 2 when accumulating, and in the remote computation the
+  initial radii and the shifts use additional factors of \(1+10^{-6}\) and
+  \(1+10^{-8}\) respectively.
+\item
+  The nonnegative bounds can be verified at \textbf{every} radius in the indicated
+  range. Given already valid inputs, treat the stored positive bounds as exact
+  upper inputs. Each new sum, product with an exponential, translation, connection
+  or reciprocal pads the result by \(1+2\cdot10^{-7}\) and adds \(10^{-240}\).
+  Within one such operation no positive path uses more than four occurrences of a
+  shift derivative, twenty other constant factors or 300 elementary operations.
+  For instance the cubic in the connection uses \(k\) times a square, or \(z\)
+  times \(2b+z\), with the common positive denominator. By the preceding linear
+  estimate it suffices to cover the local errors in aggregating the magnitudes,
+  the shift coefficients, and the constants. For the denominator, \(k_{\max}\)
+  uses at most one shift coefficient per path so its local relative allowance is
+  below \(5\cdot10^{-9}\). The ratio check at \(.65\) leaves \(a-k_{\max}>.349a\),
+  giving relative error below \(2\cdot10^{-8}\) for the reciprocal computed from
+  the bound. The geometric tail denominators for the small exponentials have still
+  more room. Thus \(10^{-7}\) suffices for each of these operations before
+  padding. The induction compares against the same stored upper inputs, so there
+  is no accumulation of downward errors in the bounds.
+\item
+  The final quadrature sums and their combinations with the antisymmetric estimate
+  use a further factor \(1+10^{-6}\). They use positive contributions only, with
+  fewer than 2000 terms per sum and constant errors covered above. The row
+  reductions with \(|W|\) preserve the upper estimates with this padding.
+\end{itemize}
+
+For clarity, tiny products in these estimates can also be treated with absolute
+error. Use \(10^{-306}\) in addition to relative error for a basic arithmetic
+operation. The squared frequencies are between \(10^{-106}\) and \(10^{34}\) by
+the bracket on the first node and the last mass test. Site and edge masses are
+between \(10^{-55}\) and 7, and positive ground ratios exceed \(10^{-10}\) (the
+trial optional ones are at least \(10^{-6}\) until the imposed zeros). In the
+physical sweeps each shunt from frequency lies between \(10^{-108}\) and
+\(10^{89}\), so even the sums and products forming the two-site load and the
+squared propagation factors stay within normal range. In particular every squared
+transmission is above \(10^{-292}\). The exterior-pair accumulation can underflow
+in a long path. A propagated absolute error is multiplied by at most \(10^{90}\)
+on the terminal pairing, then by at most \(10^{36}\) on division by the output
+mass, with the middle factor at most 22. Even allowing \(10^{25}\) further for
+counts and matrix factors leaves less than \(10^{-140}\). In the tensor products
+the division by an output mass is done once from a mass-weighted moment, and the
+row bounds above apply thereafter.
+
+In local units the two-site frequency term is between \(10^{-109}\) and
+\(10^{144}\), edge and adjacent mass ratios between \(.01\) and 30. Every sweep
+fraction is computed with its own numerator. The derivative \(g\) has a direct
+positive contribution at any nonempty series step, namely the two-site frequency
+term times the square of the edge fraction. This exceeds \(10^{-155}\) by
+splitting the term at 1000, since the other load from that neighbor before
+connection is at most \(30(30+1)\). Thus summing any propagated subnormal errors
+in \(g\) is harmless. The local reciprocal or series denominator at zero
+displacement exceeds \(.01\) by the incident edge or the resistance estimate
+(\(Z+F\ge Z+P(W,F)\)). Underflow in the remaining bounds is local to one padding
+operation. In (4), at the radius under consideration \(k/a<.651\), and
+\(b/a<10^5\) suffices. Indeed at a branch the edge linear bound is at most the
+edge constant and the other linear bound is at most this bound plus \(k\) by the
+triangle inequality. The outgoing linear bound is then below three times the edge
+constant. At the central edge connection the first load has this last bound plus
+the local shunt radius, and one can again use the sum bound \(k\) for the other
+load. These arguments apply also to the separate absolute channels of the computed
+bounds. In particular, errors in \(b,z\) when forming the numerator in (4) are
+multiplied by less than \(10^6\) after division, and an error in \(b^2/a\) has
+multiplier at most \(k/(a-k_{\max})<2\). This argument on evaluated polynomials
+applies to folded products as well, with the bound at the upper radius for the
+terms folded to degree three. The remaining factors in a local operation are at
+most 100, or are explicit constant terms multiplying input data directly. Thus a
+local underflow contribution below \(10^{-260}\) is covered by the absolute
+padding. For the final unpadded positive summations, including the column factor
+\(\xi\), even the crude multiplier \(10^{144}\cdot10^{56}\cdot10^{18}\) on an
+elementary underflow error leaves less than \(10^{-80}\). Infinite or
+indeterminate results are excluded by the pole, finiteness and final inclusion
+tests.
+
+\subsection{From the geometry checks to translated
+rigidity}\label{ap:B-from-the-geometry-checks-to-translated-rigidity}
+
+The fixed point will have \(t_*<t\le M\) by the
+\schurdoc{fork-boxes.md\#effect-on-the-rank-question}{fork bounds}, and
+\(|t-t^*|<.0000021\) by the price radius. In the equation \(T(\sqrt{q_t})=t\) use
+the decreasing branch of \schurdoc{lambert.tex}{the Lambert price}. At
+\(x=.763,.765,.766,.7681\) respectively, \[
+ T(\sqrt x)=1.27516656,\quad 1.27512970,\quad
+             1.27511144,\quad 1.27507345
+\] within \(10^{-8}\). These short bounds follow by using
+\(T(\sqrt x)^2=2(1+x)/(1-x)^2/\sum_{j\ge0}\sigma_1(2j+1)x^j\) through \(j=220\)
+and bounding the remaining summands by \((2j+1)^2x^j\) with successive majorant
+ratio below \(.78\). Thus if \(t^*<1.27512\) one may use \(q_t\in[.765,.7681]\)
+and otherwise \(q_t\in[.763,.766]\).
+
+For each band test both endpoints \(x\) for \[
+   .995<q_i/x<1.005,\qquad
+   .99805<\frac{d_i^2(1+x)^2}{4x q_i}<1.00195
+\] from edge \(m+K\) on. Both expressions decrease in \(x\) in these bands. The
+second has log variation twice the variation in the first log variable of the
+pair. More precisely the first interval tested in the program is
+\((.9951,1.0049)\), so the absolute log is below \(.005\) even at its lower end.
+Half the absolute log of the second expression is below \(.001\). Check also that
+the final optional cap is below \(.00079\). This gives all three hypotheses in (3)
+of the \schurdoc{fork-continuation.md\#from-a-box-to-a-conclusion-about-rank}{rank
+application}.
+
+\clearpage
+% ray-tube.md
+\section[Two-sided rigidity]{An explicit neighborhood of the unmarked
+law}\label{ap:C}\label{ap:C-an-explicit-neighborhood-of-the-unmarked-law}
+
+\subsection{The translated price equations}\label{ap:C-the-translated-price-equations}
+
+Use \schurdoc{ray-linear.md\#the-transition-on-the-whole-line}{the two-sided
+translated price equations} with \[
+ q_i=p_{i+1}/p_i,\quad d_i=w_i/p_i,\quad e_i=z_i/p_i\ge0,\qquad
+ c_i=a_i=t,\quad e_i(t-b_i)=0. \tag{1}
+\] The three prices are the column Gram diagonal, the inverse Gram cost of the
+forward difference, and the inverse Gram diagonal. No condition on \(b_i\) is
+needed at \(e_i=0\). Write \(q_t\) for the \schurdoc{lambert.tex\#L65-L101}{bare
+ratio} at price \(t\), \[
+ T(\sqrt{q_t})=t,\qquad d_t=2q_t/(1+q_t),\qquad
+ q=q_{t_*}=.76806244862598\ldots,\qquad d=2q/(1+q).
+\] Put \(\sigma=\log(q/q_t)\) and \(g=t(1-F(\sqrt{q_t}))\). We use the range
+\(0\le\sigma\le .0065\). It includes \(t\in[t_*,1.275164]\), in particular the
+whole \schurdoc{fork-boxes.md\#effect-on-the-rank-question}{remaining fork range}.
+
+\textbf{Theorem 1.} If a solution of (1) on \(\mathbb Z\) satisfies, at every
+site, \[
+ \left|\log(q_i/q_t)\right|\le .005,\qquad
+ \left|\log(d_i/d_t)-\tfrac12\log(q_i/q_t)\right|\le .001,\qquad
+ 0\le e_i\le .0008, \tag{2}
+\] then \(q_i=q_t\), \(d_i=d_t\) and \(e_i=0\) everywhere. In particular
+\(b_i=t-g\), with \(g\ge1.14\sigma\).
+
+This gives an effective test on a grounded optimizing ray for \(t>t_*\). If all
+sufficiently late sites satisfy (2), then every limit of translates is the bare
+law by the \schurdoc{ray-current.tex\#L109-L166}{finite window estimates} and the
+theorem. Hence the ratios converge and \(b_i\to t-g<t\). No late singleton has
+positive mass. The same conclusion holds with just the corresponding bounds on
+limsups. Entry into the neighborhood requires a separate argument.
+
+The proof uses \schurdoc{ray-tube.py}{a numerical certificate}. We first solve the two
+spine equations to first order in the singleton masses. We then substitute that
+response in the \textbf{quadratic} part of the singleton equation before
+estimating its size. Bounding the three price errors separately at the outset
+loses a large cancellation.
+
+\subsection{Variables and the two
+estimates}\label{ap:C-variables-and-the-two-estimates}
+
+Measure displacements from the critical bare law by \[
+ x_i=(D_i,V_i,e_i)
+   =\left(\log(q_i/q),\ \log(d_i/d)-\tfrac12D_i,\ e_i\right),\qquad
+ x^0=(-\sigma,\log(d_t/d)+\tfrac12\sigma,0).
+\] Thus \(|x^0_2|\le .068\sigma\) by \(d\log d_t/d\log q_t=1/(1+q_t)\). Write \[
+ x-x^0=(D',V',e),\qquad \Phi(x)=(c,-a,-b).
+\] All operators in this section act by finite convolutions, with shift \(k\)
+meaning a term from site \(i+k\) in the output at \(i\). We use real polynomials
+of the forms \[
+ W=\begin{pmatrix}U&0\\ Q&1\end{pmatrix},\qquad
+ S=\begin{pmatrix}I&-G\\0&1\end{pmatrix},\qquad
+ x-x^0=S y,\qquad y=(u,v,e).
+\] Here \(U\) has size two. The two absolute coefficient sums in \(G\) are at most
+\(5.84,.69\). In particular \(u=D'+G_1 e,\ v=V'+G_2 e\). Define \[
+               f=W(\Phi(x)-\Phi(x^0)).
+\] For a solution of (1), \(f_1=f_2=0\), and \(f_3=t-b-g\). The subscripts on
+\(f\) refer to the three components at an arbitrary site.
+
+The following estimates are checked below. Take \(0\le\lambda\le1\) and
+\(\sigma\le h\lambda\). Assume (2) with its three bounds multiplied by
+\(\lambda\).
+
+\begin{longtable}[]{@{}rrrr@{}}
+\toprule\noalign{}
+\(h\) & \(r_1\) & \(r_2\) & \(s_3\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+.0002 & .00055 & .000065 & .00012 \\
+.001 & .00070 & .00008 & .00021 \\
+.003 & .0012 & .00013 & .00085 \\
+.0065 & .0027 & .00025 & .0033 \\
+\end{longtable}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  At each site \(|f_1-u|\le r_1\lambda\) and \(|f_2-v|\le r_2\lambda\).
+\item
+  If also \(\|u\|_\infty\le r_1\lambda\) and \(\|v\|_\infty\le r_2\lambda\), then
+  \[
+                        f_3\ge .228 e-s_3\lambda. \tag{3}
+  \]
+\end{enumerate}
+
+\textbf{Proof of Theorem 1 from the estimates.} If \(\sigma>.0002\), take the
+first applicable row with \(\lambda=1\). In rows two through four, \(1.14\) times
+the preceding \(h\) is greater than \(s_3\). Hence \(t-b>0\) everywhere by (3).
+
+For \(\sigma\le .0002\), take \[
+ \lambda=\max\{\sigma/.0002,\ \|D'\|_\infty/.005,\
+                  \|V'\|_\infty/.001,\ \|e\|_\infty/.0008\}.
+\] If any \(e_i>0\), (3) at the positive sites gives \[
+ 1.14\sigma+.228\|e\|_\infty\le .00012\lambda.
+\] Thus \(\sigma<.000106\lambda\) and \(\|e\|_\infty<.000527\lambda\). It follows
+that \[
+ \|D'\|_\infty\le(.00055+5.84\cdot.000527)\lambda,\qquad
+ \|V'\|_\infty\le(.000065+.69\cdot.000527)\lambda.
+\] All four terms defining \(\lambda>0\) are strictly smaller than \(\lambda\), a
+contradiction. We have proved \(e=0\) in all cases.
+
+At \(\sigma=0\) the first estimate now gives \(\lambda=0\). For \(\sigma>0\) we
+recall why a wholly bare solution in this tube is geometric. At any cut, the left
+conductance at zero frequency is at least \(.24p_i\) by the recursion below. This
+is more than \(.193 w_{i-1}\) since \(q_{i-1}\ge .758\) and \(d_{i-1}\le .89\).
+Thus \schurdoc{sided-middle.tex\#L191-L252}{the uniform bare continuation lemma}
+applies, with \(.873<\sqrt{q_t}<.877\). Its input requirement is a probability
+mixture of \(s^2/(s^2+l)\) after normalization by the entering edge, with the
+stated lower bound on the atom at \(l=0\). Indeed on finite left windows the
+normalized input is one minus the entering edge mass times the last diagonal of
+the grounded resolvent. The spectral theorem gives this mixture, the constant term
+being the input at zero. Pass to a weak limit on \([0,\infty]\). There is no mass
+at infinity since the resolvent diagonal is bounded by \(p_{i-1}/s^2\), and the
+lower bound on the atom at zero persists.
+
+Replace the positive half with the continuation supplied by that lemma. Its prices
+agree at all changed variables, and the two profiles have finite distance in the
+\schurdoc{ray-rigidity.md\#the-trace-deficit}{trace comparison} because both lists are
+summable on the right. Indeed the original ratios are below \(.778\) and the new
+ones tend to \(q_t<1\). Hence the profiles coincide. The continuation has
+geometric asymptotics uniform in the cut. Moving the cut to \(-\infty\) gives the
+bare ratios at every fixed site. \(\square\)
+
+\subsection{A finite analytic model for the
+prices}\label{ap:C-a-finite-analytic-model-for-the-prices}
+
+In units \(p_0=1\) write \(\xi_i=s^2/p_i^2\) and use \(P(a,b)=ab/(a+b)\). The two
+incoming admittances in units of \(p_i\) satisfy \[
+ l_{i+1}=q_i^{-1}P(d_i,l_i+e_i+\xi_i),\qquad
+ r_i=P(d_i,q_i(r_{i+1}+e_{i+1}+\xi_{i+1})).
+\] Set \(L=l_0+e_0+s^2\), \(R=q_0(r_1+e_1+\xi_1)\) and \(w=d_0\). Put \[
+ z=(L+P(w,R))^{-1},\qquad a_s=(w+P(L,R))^{-1}.
+\] Then \(c,a,b\) are the integrals of \(1-s^2z,a_s,z\), respectively, against
+\(2\,ds/\pi\) by \schurdoc{fork-prices-tail.tex\#L28-L45}{the network formulas}. In
+particular, the edge test uses the direct edge in parallel with the path via
+ground.
+
+All estimates in this section apply for \(\delta=\|x\|_\infty\le .012\) and
+\(e\ge0\). They apply to the actual \(x\) and the reference \(x^0\) separately. We
+have \(.758\le q_i\le .778\), \(.85\le d_i\le .89\). The recursions preserve \[
+                    .24\le l_i\le 1.2,\qquad 0\le r_i\le .89. \tag{4}
+\] For the lower bound use \(.85\cdot.24/(1.09\cdot.778)>.24\). The bounds follow
+by exhaustion, starting the left branch with a grounded edge. The maps contract
+their incoming arguments by at most \(.82\), using \((.89/(.89+.24))^2/.758\) on
+the left.
+
+Freeze \(l_{-N},r_N\) to their values as functions of \(s\) on the critical bare
+line, \(N=118\). Approximate the integrals by \(s=\exp(j/8)\), \(|j|\le352\), with
+weights \(s/(4\pi)\). For the difference from \(x=0\) the total error is at most
+\(10^{-6}\delta\) \textbf{in each price}.
+
+\textbf{Window error.} Change ratios from \(0\) to \(x\) along the straight
+segment in the variables \((D,V,e)\). At either branch step propagating from site
+\(i\), the derivative with respect to the segment parameter keeping the incoming
+value fixed is at most \((4+|i|)\delta\) in modulus. Indeed \(\xi_i\) has
+logarithmic derivative bounded by \(2|i|\delta\), and in a series connection
+\(P(a,b)\) the derivative in \(\log b\) is \(a^2 b/(a+b)^2\le a/4\). For the other
+terms use homogeneity, \(|\partial\log d_j|\le1.5\delta\),
+\(|\partial\log q_j|\le\delta\), and the input contraction for \(e_i\). Hence each
+frozen endpoint incurs error at most \(60(1+N)\delta\) by summing the geometric
+series. On the left the product of derivatives through \(N\) steps is at most
+\(25(.778)^N\). Each factor is at most \(q_i(l_{i+1}/l_i)^2\) by the recursion. On
+the right the product through the last step to \(R\) is at most \((.778)^N\). The
+sum of errors in \(L,R\) is therefore at most \(26\cdot60(1+N)(.778)^N\delta\).
+The denominators before inversion are at least \(.24+s^2\) for \(z\) and
+\(.55(1+s^2)\) for \(a_s\). Since \(P\) is 1-Lipschitz in each argument,
+integrating with the squared reciprocal bounds and the applicable factor \(s^2\)
+costs less than a factor 5. The window error is below \(2\cdot10^{-7}\delta\).
+
+\textbf{Quadrature.} For the frozen problem, a finite exterior realizing the
+critical inputs can be used first. On each exterior multiply all its Laplacian
+weights and all inverse column masses by \(p_{\pm N}/q^{\pm N}\) at the
+corresponding endpoint, including the edge entering the window. This fixes the
+\textbf{normalized} input. Use \(\mathcal L\) for the Laplacian with shunts,
+\(\mathcal P\) for the column mass matrix. Along the segment,
+\(|\dot{\mathcal P}|\le N\delta\mathcal P\) and
+\(|\dot{\mathcal L}|\le 300\delta\mathcal L\) as quadratic form estimates. Indeed
+all relative weight changes except for the additive singleton terms are bounded by
+\((N+2)\delta\). The additive terms are at most \(\delta\) times the column mass
+form on the window. That form is at most \(150\mathcal L\). To see this, keep the
+ground of strength \(.24p_{-N}\) at the left endpoint and the internal edges.
+Write each coordinate as the first coordinate plus a sum of differences and use
+the geometric convolution with ratio \(\sqrt{.778}\) on the differences weighted
+by \(\sqrt{p_i}\). By Cauchy--Schwarz on the two separate inputs, the squared
+operator norm from the energy to the weighted coordinates is at most \[
+ \frac1{.24(1-.778)}+\frac{.778}{.85(1-\sqrt{.778})^2}<150.
+\]
+
+For \(|\arg s|\le\pi/4\), \(\rho=|s|\), the segment derivatives of the integrands
+have absolute value at most \(2\cdot10^4\delta\min(1,\rho^{-2})\). In detail, put
+\(v=\delta_0\) or \(\delta_0-\delta_1\),
+\(u=(\mathcal L+s^2\mathcal P^{-1})^{-1}v\), \(b=\mathcal P^{1/2}v\) and
+\(A=\mathcal P^{1/2}\mathcal L\mathcal P^{1/2}\). We have
+\(v^*\mathcal L^{-1}v\le10\), \(\|b\|^2\le2\) and \(b^*A b\le 10\) by (4) and
+adjacency. On each eigenvalue \(|\nu+s^2|\ge(\nu+\rho^2)/\sqrt2\). Consequently \[
+ \begin{aligned}
+ \|\mathcal L^{1/2}u\|^2&\le2\min(10,2/\rho^2,10/\rho^4),\\
+ \rho^2\|\mathcal P^{-1/2}u\|^2&\le2\min(10,2/\rho^2),\\
+ \|s^2\mathcal P^{-1/2}u-b\|^2&\le 20/\rho^2 .
+ \end{aligned}
+\] Insert the derivative between two resolvents. For the column at high
+frequencies use the last inequality since the derivative of the column mass at
+zero vanishes. The claimed bound follows. Integrate in the segment parameter, then
+use \schurdoc{two-prices.md\#common-quadrature-for-the-two-profiles}{the strip
+estimate in log frequency}. The quadrature and tail errors together are at most \[
+ \frac{16\cdot10^4\delta}{\pi(\exp(4\pi^2)-1)}
+ +\frac{8\cdot10^4\delta\, e^{-44}}{8\pi(\exp(1/8)-1)}
+ <10^{-10}\delta.
+\] The estimates are independent of the finite exterior and pass to its limit by
+real-frequency domination. This proves the total error assertion.
+
+\subsection{Computing the two estimates}\label{ap:C-computing-the-two-estimates}
+
+Let \(\Psi\) be the frozen, quadrature-based price map just defined, with signs as
+for \(\Phi\). Write \[
+ \Psi(x)-\Psi(0)=Jx+H[x,x]+\mathcal R(x)
+\] where \(H\) includes the factor \(1/2\) from Taylor's formula. The kernels use
+the same shifts at every center because we take the frequency unit of the central
+column. We give the calculation in detail for reproducibility.
+
+\subsubsection{Linear and quadratic parts}\label{ap:C-linear-and-quadratic-parts}
+
+The function \texttt{stepforms} gives four linear forms \(A,B,C,E\) for each step.
+In a step from site \(k\ne0\) toward zero, let \(\epsilon=\operatorname{sgn}(k)\),
+\(i=\min(k,k-\epsilon)\), and \(P_k=\log(p_k/q^k)\). The forms are \[
+ A=V_i+\tfrac12\epsilon D_i,\quad B=\epsilon D_i,\quad
+ C=B-2P_k,\quad E=e_k .
+\] Writing \(F\) for the previous incoming value, the next is \(P(a,b)\) with \[
+ a=a_0 e^A,\qquad b=c e^B (F+E)+r e^C,\qquad
+ (a_0,c,r)=
+ \begin{cases}
+ (d/q,1/q,s^2 q^{-2k-1})&k<0,\\
+ (d,q,s^2 q^{1-2k})&k>0.
+ \end{cases} \tag{5}
+\] At \(k=1\) these same \(a,b\) give \(w,R\). The incoming values at both
+starting points are frozen. Subscripts \(0,1,2\) below denote homogeneous degrees.
+
+Set \(h_0=a_0+b_0,\ u_0=a_0/h_0,\ v_0=b_0/h_0\). For either series connection and
+the reciprocal operation the rules are \[
+ \begin{aligned}
+ P_1&=v_0^2 a_1+u_0^2 b_1,\\
+ P_2&=v_0^2 a_2+u_0^2 b_2-(v_0 a_1-u_0 b_1)^2/h_0,\\
+ (-1/F)_1&=F_1/F_0^2,\qquad
+ (-1/F)_2=F_2/F_0^2-F_1^2/F_0^3,\\
+ b_1&=c(F_1+E+F_0 B)+r C,\qquad
+ b_2=c(F_2+B(F_1+E)+F_0B^2/2)+r C^2/2.
+ \end{aligned} \tag{6}
+\] These give the routine \texttt{Hessian.run}. To avoid transporting large
+matrices through every step, the routine first passes backward the three scalar
+sensitivities of the output to \(F_2\). It then transports just the first
+derivatives inward, accumulating the new quadratic terms with those sensitivities.
+The central site terms are the ones from \(P(w,R)\) for the column and singleton
+and \(P(L,R)\) for the edge. The three final squared reciprocal factors have
+weights \(s^2z^2,a_s^2,z^2\) times the quadrature measure.
+
+Only the part of \(H\) with both shifts in \([-52,52]\) is needed. For rank terms
+proportional to \(-A A^*\) this restriction costs exactly the multiplier in
+absolute value times \(\|A\|_1^2-\|A_{\rm kept}\|_1^2\) in absolute coefficient
+sum. Add the omitted absolute sums of the remaining terms after they have been
+combined. Both losses and the roundoff below are charged in the vector returned by
+\texttt{hquadratic}.
+
+\subsubsection{Combining the price equations}\label{ap:C-combining-the-price-equations}
+
+Use \texttt{precondition} to generate dyadic polynomials \(W,S\) supported on
+\([-60,60]\) and \([-28,28]\). This uses a numerical inverse of the top left block
+of \(J\) in Fourier coordinates. Only the residuals of the resulting finite
+polynomials are used in the proof. The linear error is bounded using the ordinary
+convolution product \(WJS\). Take absolute coefficient sums after subtracting the
+identity for rows 1 and 2. For row 3, keep the diagonal singleton coefficient,
+checked greater than \(.228\), and discard all \textbf{positive} off-center
+singleton coefficients since \(e\ge0\) and we need a lower bound. The rest go into
+the absolute sum. In the first estimate bound \(|y|\) componentwise by \[
+ \lambda\big(.005+5.84\cdot.0008,\ .001+.69\cdot.0008,\ .0008\big).
+\] In the second use \(\lambda(r_1,r_2,.0008)\).
+
+For the quadratic part, apply \(W\) to \(H\) by shifting both kernel indices
+together before summation. In the first estimate substitute
+\(x=x^0+I(D',V',e)^*\), and in the second \(x=x^0+Sy\). Append two columns to the
+substitution matrix for the common first two coordinates of \(x^0\). The block
+with both indices among these last two columns cancels on subtracting the bare
+comparison. For each row, sum absolute values of the remaining matrix entries in
+the resulting five groups on each side. This gives \texttt{qbound}. Use the
+displayed bounds (2) or \((r_1,r_2,.0008)\), respectively, and \((h,.068h)\) for
+the common shifts. Each bound has the extra factor \(\lambda\).
+
+The errors in truncation and in the Taylor coefficients are charged before
+applying \(|W|\). For \(x\) use the bound on \(\|x\|_\infty\) obtained from the
+actual substitution. This bound is allowed to exceed \(.012\) in the second
+estimate, since the independent hypothesis (2) already gives
+\(\|x\|_\infty\le .0115\) as required for the window and quadrature estimates. For
+\(x^0\) use \(h\). For remainders of order two or higher we can always replace
+\(\lambda^j\) by \(\lambda\).
+
+\subsubsection{Controlling the terms of degree three and
+higher}\label{ap:C-controlling-the-terms-of-degree-three-and-higher}
+
+For every positive scalar response \(F\) the state maintained in the code is \[
+ (F_0,\ F_1,\ \text{radius of }F_1,\ F_-,F_+,\ T_F,C_F,R_F).
+\] Here \(F_-\le F\le F_+\) and \[
+ |F-F_0|\le\lambda T_F,\quad
+ |F-F_0-\lambda F_1|\le\lambda^2 C_F,\quad
+ |F-F_0-\lambda F_1-\lambda^2 F_2|\le\lambda^3 R_F.
+\] The homogeneous terms are evaluated on the unit box after the indicated radii
+have been incorporated in its linear forms. We need only bounds on \(F_2\) and the
+higher terms. Write \([Y]\) for an upper bound on the absolute value of a linear
+form including its error radius. For a coefficient vector \(v\) on the box, let
+\(J_e\) index the singleton coordinates, which vary in \([0,1]\). The remaining
+variables vary in \([-1,1]\). Before adding the error radius the exact bound is \[
+ \sum |v_j|-\frac12\left(\sum_{j\in J_e}|v_j|
+                          -\left|\sum_{j\in J_e}v_j\right|\right).
+\] At distances exceeding 18, we can replace a linear form by its scalar bound as
+error radius. This choice affects only the remainder calculation.
+
+For \(a\) in (5), write \(A_*=[A]\). Use endpoints \(a_0\exp(\pm A_*)\) and
+\(a_0\exp(A_*) A_*^j/j!\) for \(j=1,2,3\). For \(b\) put \(B_*=[B]\), \(C_*=[C]\),
+\(E_*=[E]\), \(M=[F_1+E]\). Use the endpoint bounds obtained by monotonicity in
+(5), with \(E\ge0\). The following bounds follow by multiplying the Taylor
+expansions, or by taking the indicated remainder from the exponential series. \[
+ \begin{aligned}
+ T_b&=c e^{B_*}(F_0B_*+T_F+E_*)+r e^{C_*} C_*,\\
+ C_b&=c e^{B_*}(C_F+B_* M+F_0 B_*^2/2)+r e^{C_*} C_*^2/2,\\
+ R_b&=c\{R_F+e^{B_*}B_*(C_F+B_* M/2+F_0 B_*^2/6)\}
+                      +r e^{C_*} C_*^3/6 .
+ \end{aligned} \tag{7}
+\] In the implementation of \(T_b\) one can replace \(e^{B_*}\) multiplying
+\(T_F+E_*\) by \(1+B_*e^{B_*}\), also an upper bound. Endpoints for \(P\) follow
+by monotonicity. Its first bound is \[
+ T_P=v_0\frac{b_+}{a_-+b_+}T_a+u_0\frac{a_+}{a_++b_-}T_b.
+\] Indeed, for \(\Delta a=a-a_0,\ \Delta b=b-b_0\) we have the two identities \[
+ \begin{aligned}
+ P-P_0&=v_0\frac b{a+b}\Delta a+u_0\frac a{a+b}\Delta b\\
+      &=v_0^2\Delta a+u_0^2\Delta b
+                        -\frac{(v_0\Delta a-u_0\Delta b)^2}{a+b}.
+ \end{aligned}
+\] Set \(Y=[v_0a_1-u_0b_1]\), \(Z=v_0C_a+u_0 C_b\), \(D=\min(v_0T_a+u_0T_b,Y+Z)\)
+and \(m=a_-+b_-\). The second identity gives \[
+ \begin{aligned}
+ C_P&=v_0^2 C_a+u_0^2 C_b+D^2/m,\\
+ R_P&=v_0^2 R_a+u_0^2 R_b+
+                 ((D+Y)Z+Y^2(T_a+T_b)/h_0)/m .
+ \end{aligned} \tag{8}
+\] For the third bound subtract the quadratic term in (6), first changing the
+numerator and then the denominator. The same computation applied to \(1/F\) gives
+\[
+ R_{1/F}=\left(R_F+\frac{(D+Y)C_F+Y^2 T_F/F_0}{F_-}\right)/F_0^2,
+ \qquad Y=[F_1],\quad D=\min(T_F,Y+C_F).
+\] This is \texttt{inv3}. Sum these bounds with the price weights, both for \(x\)
+and for \(x^0\), and apply \(|W|\). For the bound on \(\mathcal R(x^0)\) use just
+the two common shifts. These rules give the routine \texttt{evaluate}.
+
+\subsection{Arithmetic and replay}\label{ap:C-arithmetic-and-replay}
+
+Run the following command from this folder with Python 3 and NumPy, on an IEEE
+binary64 build using ordinary matrix products. The dense matrix products and
+reductions can use FMA and arbitrary summation order.
+
+{\small\begin{verbatim}
+
+leancap-run env OPENBLAS_NUM_THREADS=1 python3 ray-tube.py
+\end{verbatim}
+}
+
+The numerical checks below specify the allowances used by the script.
+
+\begin{itemize}
+\item
+  The decimal constants in \texttt{transition} are checked with 64 significant
+  digits. The bracket on \(q\) has radius \(10^{-24}\), using the first 300 terms
+  of \(F(\sqrt x)=(1-x)\sum_{j\ge0}x^j/(1-x^{2j+1})/2\) with tail below
+  \(10^{-33}\). The two values straddle 1 with margins greater than \(10^{-25}\).
+  In the series for \(T(\sqrt x)^2=2(1+x)/(1-x)^2/\sum_{j\ge0}\sigma_1(2j+1)x^j\)
+  at \(x=.7631\), bound the tail from \(j=150\) by
+  \((301)^2 x^{150}/(1-.8)<10^{-10}\). This gives \(T(\sqrt{.7631})>1.275164\) and
+  \(q e^{-.0065}<.7631\). On \([.763,.769]\), subdivide into intervals of length
+  \(.0001\). In each \([l,u]\) put \(m=2j+1\), \(f_j(x)=x^j/(1-x^m)\). A lower
+  bound on twice the derivative of \(F(\sqrt{x})\) in \(\log x\) is \[
+   \sum_{j=1}^{60}\left((1-u)f_j(l)(j+m l^m/(1-l^m))-u f_j(u)\right).
+  \] The \(j=0\) derivative is zero and the omitted derivatives are positive.
+  Multiplication by \(1.275/2\) gives more than \(1.14\) on every interval. This
+  proves \(g\ge1.14\sigma\). All these decimal sum errors are below \(10^{-50}\),
+  even counting \(10^6\) operations with relative error \(10^{-60}\) on quantities
+  bounded by \(10^3\) and allowing a loss of one digit at subtraction of the
+  denominators from 1. The displayed lower bounds other than the critical bracket
+  have more than \(10^{-9}\) slack in the comparisons with \(1.275164\) and
+  \(1.14\).
+\item
+  For the remaining operations use relative error at most \(2^{-52}\) for
+  arithmetic and the standard absolute product-of-magnitudes estimate for dot
+  products. Explicitly, a length \(n\) dot product with \(n\le4000\) costs at most
+  \(2\cdot10^{-12}\sum|a_j b_j|\) by expanding at most \(2n\) roundings. The grid,
+  weights, \(q,d\) and powers of \(q\) are converted from the decimal values.
+  Their relative errors are below \(10^{-14}\), including uncertainty in the
+  critical point. The values of the frozen inputs at the nodes are computed by
+  continuing 192 extra steps. For the bare left iteration \(l\ge d(1-q)/q\), so
+  the contraction is at most \(q\). On the right the first extra step from the far
+  end has frequency term \(s^2 q^{1-2(N+192)}>10^{30}\) even at the smallest node,
+  making the relative error there below \(10^{-29}\). A series connection of
+  positive inputs propagates at most the larger multiplicative error of its two
+  inputs by monotonicity and homogeneity. This holds also for sums. Thus the
+  computed bare scalar inputs and the ratios \(u_0,v_0\) in (5)--(8) have relative
+  errors below \(5\cdot10^{-11}\). In fact each of at most 310 steps adds at most
+  \(3\cdot10^{-14}\) by direct operation counting, allowing a new grid term and
+  ten scalar operations. The code evaluates both ratios by division, avoiding loss
+  in a small complementary ratio.
+\item
+  In \texttt{Hessian} the arrays \texttt{Jabs,Habs} accumulate the sums of
+  absolute contributions \textbf{before cancellation}, including the paths
+  producing the linear forms in (6). For example, if \(T\) bounds the sum entering
+  the \(b_1\) formula after adding \(E\), its new bound is \(c(T+F_0)+r\|C\|_1\).
+  A path through a first derivative uses at most four bare scalar factors per step
+  and twenty further factors at the center. A quadratic contribution uses at most
+  two such paths and one path of sensitivities, with at most twenty additional
+  factors at the joining operation. Thus the relative errors on the paths,
+  including the accumulations, are below \(4\cdot10^{-8}\) and \(1.5\cdot10^{-7}\)
+  respectively. The sums are over at most 705 frequencies and at most
+  \(4(2N+1)+10\) terms per output. Equivalently, charge the roundoff on a signed
+  sum to the sum of absolute contributions at each node. The script allows
+  \(5\cdot10^{-8}\) times \texttt{Jabs} and \(3\cdot10^{-7}\) times \texttt{Habs}.
+  This also covers the computed absolute sums themselves and the differences of
+  norms for omitted terms. A further \(10^{-9}\) is added to the quadratic error.
+\item
+  Treat \(W,S\) as exact dyadic inputs. The linear kernel norm error in forming
+  and summing \(WJS\) is at most \(10^{-6}\) and the diagonal error is below
+  \(10^{-7}\). The five-group quadratic error, summed in absolute value, is at
+  most \(.001\) per output row. To see the margins, the checked absolute row sums
+  of \(W,S,J,H\) are bounded by \(86,7,11,300\) respectively, with \(J,H\) here
+  the computed kernels. The largest row sum of the substitution with the two
+  common shifts included is at most 8. In addition to the convolution in the
+  output there are two ordinary matrix products for the quadratic substitution,
+  followed by two group sums. Charging \(4\cdot10^{-11}\) times the products of
+  the respective row norms bounds all these roundings, including the final sums.
+  For the linear diagonal use its actual last column, whose substitution has row
+  norm at most 6. More directly, the two products of three-by-three polynomials,
+  subtraction and summation have fewer than \(4000\) scalar operations along any
+  one path, so \(4\cdot10^{-12}\cdot86\cdot11\cdot7<10^{-7}\) suffices even for
+  the entire linear row. The routine adds \(10^{-6}\max|y|\) and \(.001\) times
+  the square of the largest of the five input bounds.
+\item
+  In (7)--(8) arithmetic on nonnegative bounds is inflated at each step by
+  \(1+2\cdot10^{-9}\), and lower endpoints use \(1-2\cdot10^{-9}\). The
+  exponential upper bound for \(0\le k\le 8\) uses \((1-k/2^{18})^{-2^{18}}\) with
+  repeated squaring, costing less than \(4\cdot10^{-10}\) relatively before
+  inflation. The linear forms are stored with an absolute error radius in the box
+  norm. A signed vector of box norm \(B\) has absolute sum at most \(2B\). For
+  each state the true linear norm is at most \(T_F+C_F\) by taking \(\lambda=1\)
+  in the two bounds. Here the algebraic recursions are valid on the whole
+  substitution box, even if the independent window error estimate uses the smaller
+  actual range. Thus the stored absolute sum is at most twice \(T_F+C_F\) plus
+  twice its radius. For example, in forming \(v_0a_1-u_0b_1\) the new radius is
+  bounded by \[
+   v_0\epsilon_a+u_0\epsilon_b+
+   2\cdot10^{-9}\big(v_0(T_a+C_a)+u_0(T_b+C_b)\big)
+  \] with the same last inflation, where \(\epsilon_a,\epsilon_b\) are the stored
+  radii. Indeed each local operation uses at most six bare factors, at most 50
+  scalar operations and sums of at most 1000 coordinates. The \(5\cdot10^{-11}\)
+  bare relative allowance and the dot product estimate above cover these with room
+  to spare inside the inflation. The term from the two radii themselves is covered
+  by the last inflation. The formula for \(b_1\) uses the same rule, charging the
+  sum \(F_1+E\) first. At initialization, cumulative sums in \(C\) cost less than
+  \(10^{-12}\) times the sum of the contributing magnitudes. The code accumulates
+  \(2\cdot10^{-9}\) times the input absolute sums as radius before these
+  operations. All large scalar powers enter through positive series connections or
+  ratios. The largest frequency terms in the retained model are below \(10^{66}\),
+  and a vanishing product due to underflow in a propagated coefficient is
+  negligible. Even bounding individual underflow errors by \(10^{-300}\), their
+  contributions are below \(10^{-100}\) after the weighted sums. In (6) a
+  derivative propagated from an earlier step has multiplier at most \(.82\), and
+  the factor at a square or a reciprocal has denominator bounded below by \(.24\)
+  or by an incident edge weight. The same attenuation holds for the bare linear
+  coefficients in (7)--(8). For the upper bounds on remainders any loss at
+  underflow is also covered by the final absolute error allowances.
+\end{itemize}
+
+The final bounds from the run for the two spine errors were below
+\((.000491,.000056)\), \((.000607,.000065)\), \((.001011,.000095)\) and
+\((.002314,.000190)\) in order. The third errors were below
+\(.000102,.000182,.000594,.002968\). The standalone check ends with \textbf{PASS}.
+
+\clearpage
+% ray-depth.md
+\section[An explicit depth bound]{How far can an active singleton
+occur?}\label{ap:D}\label{ap:D-how-far-can-an-active-singleton-occur}
+
+\subsection{An explicit bound on the last active
+site}\label{ap:D-an-explicit-bound-on-the-last-active-site}
+
+Use the \schurdoc{ray-tube.md\#variables-and-the-two-estimates}{log variables of the
+translated estimates}. Write \(q_t,d_t\) for the bare ratios at price \(t\),
+\(\sigma=\log(q_{t_*}/q_t)\), \(g=t(1-F(\sqrt{q_t}))\ge1.14\sigma\). Here \(t_*\)
+denotes the free-singleton threshold, \(0<\sigma\le.0065\). On a physical ray let
+\[
+   q_i=p_{i+1}/p_i,\quad d_i=w_i/p_i,\quad
+   D'_i=\log(q_i/q_t),\quad V'_i=\log(d_i/d_t)-D'_i/2,\quad e_i=z_i/p_i.
+\]
+
+\textbf{Theorem 1.} Suppose at all \(i\ge n\) that the column and forward edge
+prices equal \(t\), \(e_i\ge0\) and \(e_i(b_i-t)=0\), with no further condition on
+the singleton price \(b_i\). Suppose also \[
+   |D'_i|\le.005,\qquad |V'_i|\le.001,\qquad e_i\le.0008,\qquad
+   p_n/J_n(0)\le12, \tag{1}
+\] where \(J_n\) is the input from the left excluding both local shunts. Require
+that the prices use the electrical formulas with this input, \(J_n(s)\ge J_n(0)\).
+
+\begin{itemize}
+\tightlist
+\item
+  If \(\sigma>.0002\) then \(b_i<t\) from \(i=n+366\) onwards.
+\item
+  For \(0<\sigma\le.0002\) put \(r_0=1\), \(r_{j+1}=.60r_j^2+.004r_j\). As soon as
+  \(\sigma>.0002r_j\) one has \(b_i<t\) from \(i=n+120+148j\) onwards.
+\end{itemize}
+
+In particular \textbf{no singleton at column 1570 or later can be active} for any
+solution furnished by the
+\schurdoc{fork-coverage.md\#from-the-geometry-checks-to-translated-rigidity}{fork
+continuation boxes} in the lower cylinders. The same factorization permits
+simultaneous insertion of all those singleton rows. The optimizing probability is
+unique by \schurdoc{ray-rigidity.md\#realization-on-a-finite-core}{the finite-core
+theorem}.
+
+Indeed \(n=m+48\le118\) works in those boxes. The
+\schurdoc{fork-prices.tex\#L12-L21}{threshold separation} gives
+\(t-t_*>2.73\cdot10^{-20}\). Throughout \(q_t\le x\le q_{t_*}\) the absolute
+derivative of \(T(\sqrt x)\) in \(\log x\) is less than \(.02\cdot1.28\), as
+checked below. Thus \(\sigma>10^{-18}\). We have \(.0002r_9<2\cdot10^{-19}\). This
+cutoff is an upper bound, with no sharpness assertion.
+
+\subsection{Errors from changing the past}\label{ap:D-errors-from-changing-the-past}
+
+Use the normalized resistance \(R_i(s)=p_i/J_i(p_i s)\). Then \[
+ R_{i+1}(s)=q_i\left(1/d_i+
+    \frac{R_i(q_i s)}{1+(e_i+(q_i s)^2)R_i(q_i s)}\right).
+\] All profiles used below have \(.758\le q_i\le.778\), \(.85\le d_i\le.89\) in
+their compared portions by
+\schurdoc{ray-tube.md\#a-finite-analytic-model-for-the-prices}{the branch estimates}.
+The upper bound of 12 persists, and after one step \(R_i>.85\). For identical
+local ratios and shunts the sup norm distance of the two functions contracts by a
+factor \(.778\) or better.
+
+At the first common site let that distance be \(E\). For any site \(k\) steps
+later with \(k\ge1\), the change in any of its three prices is bounded by
+\(1.2 E(.778)^k\). Indeed in units of the tested site this is a change of input
+with the rest of the right side fixed. The difference of diagonal responses is
+bounded by \[
+ \frac{E(.778)^k}{(1+.85s^2)^2}.
+\] This follows by writing the response as \(R/(1+R\cdot\text{load})\). For the
+edge one can use the same bound by the rank-one resolvent identity and the maximum
+principle at the two endpoints. For the column multiply by \(s^2\). Integrating
+with the factor \(1+s^2\) costs \((1+.85)/(2\cdot.85^{3/2})<1.2\).
+
+We also use a comparison with the bare input \(R^\circ\) at the same price. If \[
+  |D'_i|\le .00523 r,\qquad |V'_i|\le.00062 r,\qquad 0\le e_i\le.0008r,
+                       \qquad 0<r\le1,
+\] then, writing \(E_i=\|R_i-R^\circ\|_\infty\), \[
+                 E_{i+1}\le.778 E_i+.08r . \tag{2}
+\] First replace \(R_i\) by \(R^\circ\). In this last function
+\(R^\circ\le1/.24<4.2\) and the absolute log derivative in frequency is at most
+two by the \schurdoc{ray-tube.md\#variables-and-the-two-estimates}{positive mixture
+representation}. The quotient inside the recurrence has the same derivative bound
+as a function of \(q_i s\), by adding the parallel shunts in conductance form.
+Thus the change from bare parameters on this input is bounded by \[
+ .778(1/.85+3\cdot4.2)\,|D'_i|
+ +(.778/.85)(|V'_i|+|D'_i|/2)+.778(4.2)^2 e_i < .08r.
+\] One can integrate along the segment of log ratios and ordinary shunt
+parameters. For a whole-line profile with these bounds the input distance is at
+most \(.08r/(1-.778)<.37r\) everywhere, by iteration from the left.
+
+\subsection{A local form of the three price
+estimates}\label{ap:D-a-local-form-of-the-three-price-estimates}
+
+Use the finite convolutions of
+\schurdoc{ray-tube.md\#combining-the-price-equations}{the translated proof}, \[
+ (D',V',e)=S y,\quad y=(u,v,e),\quad
+ f=W(\Phi(x)-\Phi(x^0)),\qquad \Phi=(c,-a,-b).
+\] Thus \(S\) adds two convolutions of the shunts to the spine variables, with
+coefficient sums below \(5.84\) and \(.69\) in absolute value. The inverse
+subtracts the same convolutions. Here \(c,a\) are column and edge prices. The
+radii of \(W,S\) are 60 and 28. For a solution, wherever all the sampled spine
+prices agree, \(f=(0,0,t-b-g)\) by the exact last column of \(W\).
+
+First extend \((D',V',e)\) in (1) to the left of \(n\) by zeros. The whole-line
+estimates apply to this list. At sites \(i\ge n+160\) the difference between \(f\)
+and the same expression on the actual ray is less than \(2\cdot10^{-8}\), since \[
+ 1.2\cdot12\cdot86\cdot(.778)^{100}<2\cdot10^{-8}.
+\] Let \((h,r_1',r_2',s_3)\) denote the first applicable row of
+\schurdoc{ray-tube.md\#variables-and-the-two-estimates}{the four ranges}, with
+\(\lambda=1\). The first two estimates have margin \(10^{-7}\) by the tests in
+\texttt{certify}. Thus \(|u_i|\le r_1'\), \(|v_i|\le r_2'\) at these sites.
+
+At \(i\ge n+366\) the second estimate there, \(f_{3,i}\ge .228e_i-s_3\), now
+applies. To explain the locality precisely, the frozen model for all sampled
+outputs uses only \(x\) within radius \(60+118\) of \(i\). Its substitution by
+\(S y\) therefore requires the improved bounds on \(y\) only within radius
+\(206\). For the window and quadrature error the original global bounds on the
+zero extension of \((D',V',e)\) still apply. The same proof gives the second
+estimate on this restricted set of sites. For \(\sigma>.0002\) in each of the
+three ranges, \(1.14\sigma>s_3+2\cdot10^{-8}\). This proves the first assertion.
+
+For the rest take \(0<\sigma\le.0002\). Use the following more precise bounds,
+with \(P=(.00055,.000065,.0008)\). For each \(0<r\le1\) and \(\sigma\le.0002r\),
+take an arbitrary whole-line \(y\) satisfying \(|y|\le rP\) and \(e\ge0\). Set
+\((D',V',e)=S y\). Then \[
+ \begin{pmatrix}|f_1-u|\\ |f_2-v|\\ .228e-f_3\end{pmatrix}
+ \le
+ r^2\begin{pmatrix}.00013\\.000011\\.000105\end{pmatrix}
+ +r\begin{pmatrix}5\cdot10^{-7}\\4\cdot10^{-8}\\6\cdot10^{-7}\end{pmatrix},
+ \qquad
+ \max_a\sum_{k,b}|W_{ab}(k)|(.778)^{\min(k,0)}<600. \tag{3}
+\] These are bounds on trial configurations. No equations or availability
+restrictions are needed. The sup norm displacement from the \textbf{critical} bare
+state is below \(.0054r\), so all error estimates apply.
+
+For (3), use the second calculation of the first range of the translated proof but
+keep all three errors. Exploit the scaling already used there. The linear error,
+including the window and quadrature error and roundoff in that part, scales by
+\(r\). Every other term scales by \(r^2\) or better. This follows by using
+\(\lambda=r\) in the homogeneous remainder estimates. For the quadratic allowance
+in (3) we can even include all linear allowances a second time, using the
+\textbf{total} error from the unit calculation. The weights for \(W\) use the
+convention that a negative shift samples a site to the left. As a result the same
+extension argument already gives \(|y_i|\le P\) at \(i\ge n+120\), since
+\(1.2\cdot12\cdot600\cdot(.778)^{120}<10^{-8}\). Use the matrices and the initial
+estimate checked together with (3).
+
+\subsection{Iteration on the physical ray}\label{ap:D-iteration-on-the-physical-ray}
+
+Write \(N_j=n+120+148j\). Fix \(y\) defined by the first zero extension and
+\(S^{-1}\). Until the asserted stopping time we show \[
+      |y_i|\le r_j P\quad(i\ge N_j),\qquad E_{N_j+28}\le100r_j.
+\] This holds at \(j=0\) by the preceding bounds and \(R_i\le12\). Suppose
+\(r=r_j\) and \(\sigma\le.0002r\). To apply (3) set \(y\) to zero strictly before
+\(N_j\), leaving it unchanged thereafter. After applying \(S\) this gives the
+actual parameters from \(N_j+28\) on. The whole-line parameters satisfy (2)'s
+hypotheses by \[
+       .00055+5.84\cdot.0008<.00523,\qquad
+       .000065+.69\cdot.0008<.00062.
+\] Hence the two input resistances at \(N_j+28\) differ by at most \(101r\) in sup
+norm, comparing each to bare. For \(i\ge N_{j+1}\) a term at shift \(k\) in \(W\)
+samples a price at distance at least \(120+k\) from the common site. This is at
+least 60 even at the earliest sample. Hence the resulting error in component \(a\)
+of \(f\) compared to the actual ray is bounded by \[
+\begin{aligned}
+ &1.2\cdot101r\sum_{k=-60}^{60}\sum_b |W_{ab}(k)|(.778)^{120+k}\\
+ &\qquad \le 1.2\cdot101r\cdot(.778)^{120}
+            \sum_{k=-60}^{60}\sum_b |W_{ab}(k)|(.778)^{\min(k,0)}
+ < 10^{-8}r ,
+\end{aligned}
+\] using the \textbf{weighted} row bound 600 of (3). In particular (3) yields, for
+\(r'=.60r^2+.004r\), \[
+   |u_i|<.00055r',\qquad |v_i|<.000065r',\qquad
+   t-b_i>g+.228(e_i-.0008r').
+\] If \(\sigma>.0002r'\) this last inequality gives strict slack everywhere from
+\(N_{j+1}\) on. Otherwise complementarity gives \(e_i\le .0008r'\) there. By (2)
+on the actual parameters, \[
+ E_{N_{j+1}+28}\le (.778)^{148}\cdot100r+.37r<100r'.
+\] This proves the induction and Theorem 1. In particular, if the threshold itself
+is included with \(\sigma=0\), the iteration gives convergence to the bare ratios
+at an explicit exponential rate, without a strict-slack conclusion. The same proof
+works anywhere on a two-sided profile with (1).
+
+\subsection{Checking the depth estimates}\label{ap:D-checking-the-depth-estimates}
+
+Run \schurdoc{ray-depth.py}{the extra calculation} with \url{ray-tube.py} in this
+folder.
+
+{\small\begin{verbatim}
+
+leancap-run env OPENBLAS_NUM_THREADS=1 python3 -B ray-depth.py
+\end{verbatim}
+}
+
+The bounds on \(r_9\) use 64-digit arithmetic rounded upwards by adding
+\(10^{-58}\) after each quadratic step. For the price slope use
+\(A=\sum_{j\ge0}\sigma_1(2j+1)x^j\) as in
+\schurdoc{fork-coverage.md\#from-the-geometry-checks-to-translated-rigidity}{the price
+bands}. Then \[
+     -2\frac{d\log T(\sqrt x)}{d\log x}
+            =\frac{x A'}{A}-\frac{x}{1+x}-\frac{2x}{1-x}.
+\] On each interval of length \(.0001\) in \([.763,.769]\), take \(x A'\) at the
+right and all other quantities at the left. The exact integer test gives less than
+\(.04\). For the numerator series from 441 on, use \(j(2j+1)^2 x^j\) with
+successive ratio below \(.8\). The slope has the other sign bound by monotonicity.
+
+The program reproduces the initial and transformed calculations with
+\schurdoc{ray-tube.md\#arithmetic-and-replay}{the same arithmetic allowances}. The
+separate linear error consists of the linear residual bound on \(P\), its
+\(10^{-6}\max P\) arithmetic charge, and the absolute row product with
+\((.0054+.0002)(10^{-6}+5\cdot10^{-8}\,J_{\rm abs})\). The returned total and
+linear bounds are below \[
+       (.000122,.0000091,.000102),\qquad
+       (4.48\cdot10^{-7},3.05\cdot10^{-8},5.31\cdot10^{-7})
+\] respectively. In the additional positive dot products, powers and reductions
+for the weight and separate linear tests, \(10^{-10}\) relative error suffices (up
+to 400 terms, exponents at most 60 in absolute value). The maximum weighted row
+sum was below 543.

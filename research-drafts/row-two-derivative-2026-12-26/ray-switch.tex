@@ -1,0 +1,701 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The first distant mark at every unmarked bipartite end}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\s}{\mathsf s}
+\newcommand{\U}{\mathcal U}
+\newcommand{\D}{\mathcal D}
+\newcommand{\dm}{\,d\mu}
+\newcommand{\eps}{\varepsilon}
+\title[The first distant mark]{The first distant mark at every unmarked bipartite end\\
+in the row-two window}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+Around the norm of each unmarked bipartite end
+between the free-singleton threshold and the double ray with one
+extra two-edge arm, the other row-two accumulation points form a single
+geometrically spaced sequence from above. Its members are indexed
+by the location of one new row. Every later singleton can be
+inserted at once at strictly smaller vector cost. The proof uses
+a change of orientation across the first singleton. A stability
+estimate places an actual optimizer in the required regime well
+before the change. One polynomial family then treats a whole
+interval of prices, including the end with a cycle.
+\end{abstract}
+\maketitle
+
+\section{One new row}
+Let $G$ be the unsigned edge-by-vertex incidence matrix of a
+connected simple bipartite column graph consisting of a finite
+part and one infinite ray. Write $G(S)$ for the addition of
+one singleton row at each ray column in $S$, numbered
+consecutively outwards. Consider the Schur multiplier norms
+\[
+ t=\s(G),\qquad t_n=\s(G(\{n\})),\qquad t_*<t<\lambda ,
+\]
+with $t_*=1.27507412558577\ldots$ the free-singleton threshold
+and $\lambda$ the norm of the double ray with one extra arm
+of length two in the graph of entries. Use
+\[
+ t^2=T(\sqrt q)^2=
+ \frac{2(1+q)}{(1-q)^2}
+ \left(\sum_{j\ge0}
+ \frac{q^j(1+q^{2j+1})}{(1-q^{2j+1})^2}\right)^{-1}.
+\]
+This determines $0<q<1$ by \cite[Theorem 1.1]{L}.
+
+\begin{theorem}\label{t:first}
+For every nonempty $S$ with $n=\min S$ sufficiently large,
+\[
+       \s(G(S))=t_n=t+C_G q^n(1+O(\rho^n)),\qquad
+            C_G>0,\quad 0<\rho<1 .
+\]
+In any optimal factorization of $G(\{n\})$ all later singletons
+can be represented simultaneously at squared lengths at most
+$t_n-.001$. Every maximizing probability on $G(S)$ gives zero
+mass to all those later rows.
+\end{theorem}
+
+\begin{cor}\label{c:local}
+Write $\D$ for the spectrum of zero--one masks with at most
+two ones per row, a column bound at least three and any lower
+bound on girth, allowing infinite bounds. Let $\U$ consist of
+the incidence norms of column tripods with arms $1,j,\infty$,
+$j\ge2$, together with the price of a square with one infinite
+ray if girth eight is allowed. For each $t\in\U$ take the
+corresponding $G$. In a neighborhood of $t$, $\D'$ is exactly
+\[
+                       \{t\}\ \cup\ \{t_n:n\ge n_0\}.
+\]
+The points $t_n$ there decrease strictly to $t$, and
+\[
+       \frac{t_{n+1}-t}{t_n-t}\longrightarrow q,\qquad
+       \frac{t_{n+1}-t_{n+2}}{t_n-t_{n+1}}\longrightarrow q .
+\]
+In particular, for some $\delta>0$,
+\[
+ \#\big(\D'\cap[t+\eps,t+\delta]\big)
+       =\frac{\log(1/\eps)}{|\log q|}+O_G(1)
+                  \qquad(\eps\downarrow0).
+\]
+\end{cor}
+
+\begin{proof}[Proof of Corollary~\ref{c:local} from the theorem]
+Each $G(\{n\})$ for $n$ large is allowed and yields a point
+of $\D'$ by \cite[Theorem 1.1]{R}. The unmarked list, its
+ordering and the uniqueness of its graphs are
+\cite[Theorem 1.1]{U}. In particular each $t$ exceeds $1.276829$.
+If other distinct values of $\D'$ tend to $t$, pass to one
+fixed end and a converging sequence of binary mark patterns,
+using the finite list and cylinder continuity of
+\cite[Theorem 1.1 and Sections 4--5]{R}. The limiting end has
+price $t$. If it has a mark or an odd cycle in the column graph,
+its norm is constant on a cylinder about its marking. Indeed
+use \cite[Theorem 1.1]{H} for $t\ge1.278215$ and the shape
+theorem \cite[Theorem 1.1]{A} and
+\cite[Theorem 1.2]{D} otherwise. In the latter case the grounded
+forms have a first ray mark and keeping it suffices.
+This contradicts distinctness. Thus the limit must be $G$
+up to isomorphism. The other patterns now have nonempty marks
+whose first locations go to infinity, so Theorem~\ref{t:first}
+accounts for all of them. Its expansion gives strict decrease,
+the ratios and the count, taking the neighborhood small enough.
+\end{proof}
+
+The corollary applies also at the first member of this list,
+where the one-mark rule already holds from $n=8$ by \cite{D}.
+Here we prove the rule near every member by the same local
+calculation. Domains in the column graph and the bipartite
+graph of entries have different length units throughout.
+
+\section{Starting with an optimizing past}\label{s:actual}
+Write $E(y)=\Tr|D_y A D_y|$ with $A$ the symmetric adjacency
+of the support and $D_y=\diag\sqrt y$, using unnormalized
+nonnegative summable vertex masses. The maximum over probabilities
+equals the Schur norm. For a positive site the Gram price
+is $g_i=|D_y A D_y|_{ii}/y_i$. Work for now with only the
+single new row at $n$. All original columns are active in
+every optimizer of either mask by \cite[Corollary 3.1]{B}.
+The same holds for all bridge rows and the unique singleton
+when present.
+
+\begin{lemma}\label{l:input}
+We have $t_n=t+C_G q^n(1+O(\rho^n))$ as in the theorem.
+Let $y$ maximize on the one-mark mask. Put the new mark at
+spine site $0$ in the bipartite graph of entries, so the
+original columns have even indices. At an even site $-2m$
+with $m=\lfloor n/2\rfloor$, in every fixed window about it
+the ratios $y_i/y_{i-1}$ converge to
+\[
+     a=(1+q)/2\quad(i\ {\rm odd}),\qquad
+     b=2q/(1+q)\quad(i\ {\rm even}).
+\]
+At each even site $i$ of this window, detach the path on its
+right. For its outgoing spectral message
+\[
+ l_i(u)=y_i\langle e_i,u(u^2+H_-^2)^{-1}e_i\rangle,\quad u>0,
+\]
+where $H_-$ denotes the weighted dilation on the left through $i$,
+we have $1\le y_i/(u l_i)\le10$ for all sufficiently large $n$.
+\end{lemma}
+\begin{proof}
+In the transpose the orientation of the bare ray is grounded
+from the left by the alternating sum of the original columns.
+Use \cite[Theorem 1.1 and Lemma 2.2]{T}. The attachment at the
+preceding working column, an original edge row, consists of
+that column and the ray onwards with the one extra leaf.
+Joined to a bare left ray it has price at most the fully marked
+path price $T_2<t$. The attachment expansion applies, with a
+fixed shift of the column index absorbed in the coefficient.
+By \cite[Theorem 1.1]{B} the gain is at least a positive
+constant times the old optimizing mass at the marked column,
+itself asymptotic to a positive constant times $q^n$ by \cite{T}.
+This gives the claimed positive coefficient.
+
+For clarity, in applying the stability estimate of \cite{T}
+restrict $y$ to the part before that attachment and extend
+by zero on the old graph. Its deficit $t\sum y_i-E(y)$
+on the old graph after this operation is $O(q^n)$ by the
+size estimate in \cite[Section 2]{P}, which is part of the
+transfer in \cite[Lemma 2.2]{T}. For infinite attachments
+this also follows directly. If $W_i$ is the mass at a working
+row before the attachment, $R_i$ the total mass strictly after
+it, removing the bridge gives
+\[
+       (t_n-T_2) R_i\le 2\sqrt{W_i R_i}.
+\]
+Thus $R_i\le C W_i\le C(R_{i-1}-R_i)$ from a fixed late
+working row on. The deficit of the restriction at the last
+such row $k$ is at most $2\sqrt{W_k R_k}$ since $t_n\ge t$.
+Write this deficit as $\Delta$. For each fixed $l$ and
+sufficiently large $n$, the stability estimate against a fixed
+old optimizer $x$ gives $W_{k-l}\le C'(q^{n-l}+\Delta)$
+with $C'$ independent of $l$. Hence
+$\Delta\le C''\theta^l(q^{n-l}+\Delta)$ with $\theta<1$.
+Choose $l$ large enough to absorb.
+
+It follows that each square root of a mass from a fixed late
+site through $k$ differs by $O(q^{n/2})$ from the corresponding
+square root for $x$ times a common scale factor. This factor
+stays bounded above and below by positive constants. Indeed it
+is determined by a fixed bridge mass, and limits of the
+restricted probabilities optimize on $G$, using the tail bound
+just proved, the vanishing deficit and positivity of every such
+bridge mass. The error is relatively $O(q^{n/4})$ throughout
+the prefix up to any fixed number of sites beyond $-2m$.
+The mass asymptotic of \cite{T} now proves the ratio assertion.
+
+Finally at a fixed even site sufficiently far from the core the
+quantity $Q_i=y_i/(u l_i)$ is bounded uniformly for all large
+$n$. On its left every original column has mass bounded below
+by compactness. Their alternating sum gives a relation on all
+detached edge coordinates involving the last original column.
+Dividing the coefficients by the square roots of the masses
+gives a kernel vector with last coordinate bounded away from zero
+after normalization, hence the bound by the spectral formula.
+Advancing two sites gives
+\[
+        1\le Q_{i+2}\le1+(y_{i+2}/y_i)Q_i .
+\]
+The ratio is at most $.8$ throughout the remaining segment
+after a fixed sufficiently late start, since $q\le.675$
+as checked below. This proves the lemma.
+\end{proof}
+
+\section{A test on the free part}\label{s:test}
+Retain the actual maximizing masses through $-2m$, including
+the entire finite part. Prescribe their continuation by ratios
+$r_i=y_i/y_{i-1}$ on the free spine and
+$r_\bullet=y_\bullet/y_0$ on the new leaf. Here and below
+reuse $y$ for trials with this same past. Let $T_i$ denote the
+subtree beginning at a free vertex $i$ and put
+\[
+ f_i=y_i^{-1}\sum_{j\in T_i} y_j(g_j-t_n),\qquad
+ d_\bullet=12/5,\quad d_i=1\ \text{on the spine}.
+\]
+On the middle of the free part we will use a polynomial trial
+in $q$, extended in both directions by geometric pieces.
+
+Use the cut matrix $K$ of \cite[Sections 3--4]{D}, on the
+edges leading to the free vertices. We recall its test here.
+At frequency $u>0$ on either side of a cut let $a,b$ now denote
+the two incoming messages. The recursion for a directed message
+and the price formulas are
+\[
+ m=(u/y+\textstyle\sum_l m_l)^{-1},\qquad
+ g_i=\int_0^\infty Z_i m_i\,\frac{d\mu}{y_i},\qquad
+ C_i=\int_0^\infty m_i\,\frac{d\mu}{u},\qquad d\mu=2\,du/\pi,
+\]
+where $Z_i$ is the sum of all incoming messages at a vertex
+and $m_i=(u/y_i+Z_i)^{-1}$. On the left start at $l_{-2m}$
+as in Lemma~\ref{l:input}. The last price is the squared length
+needed for a singleton at an original column against the column
+Gram from the absolute value, on the positive support.
+This follows from the inverse quadratic form as in \cite[Section 2]{D}.
+In particular the leaf and subsequent two-entry rows supply
+representing vectors by finite alternating sums. These formulas
+do not require the detached left part to be a tree.
+
+For the edge leading to $i$ set $V(m)=-d\log m/d\log u$ and
+$D=ab/(1+ab)^2$. Then $|V|\le1$ by spectral representation.
+Use $W(m)=d_e|V(m)|+L(m)$ for a message over edge $e$, where
+$L(m)=\sum_l m m_l W(m_l)$. In this notation $d_e$ is the
+weight of the child at that edge. Only the free coordinates
+vary, so at the incoming side of the first cut the sum in $L$
+is zero. For finitely supported velocities $v_i$ of the log
+ratios,
+\begin{align}
+ y_i\dot f_i&=-\sum_j K_{ij}v_j+
+       \sum_{j\in T_i\setminus\{i\}}y_j f_j v_j,\label{e:der}\\
+ K_{ii}&=\int_0^\infty D V(a)V(b)\dm,\qquad |K_{ii}|\le3 y_i,\\
+ \sum_{j\ne i}d_j |K_{ij}|&\le\int_0^\infty
+           D\big(|V(a)|L(b)+|V(b)|L(a)\big)\dm.\label{e:off}
+\end{align}
+In fact differentiation in a subtree velocity scales all its
+masses. For two disjoint components at the ends of a path of
+cuts the mixed derivative of energy comes from the coupling
+$\log(1+ab)$ in the determinant integral. The log derivative
+of a message under scaling on the full component is $V$,
+and across each additional vertex it gains a multiplier
+$-m m_l$. For nested subtrees use homogeneity to differentiate
+in the complementary component with a minus sign. This gives
+the stated equations by \cite[Sections 3--4]{D}, now with
+$t_n$ fixed and no derivative of the target price.
+The boundary case uses just scale covariance of the incoming
+message under scaling of the whole retained part. The bound
+on the diagonal follows from $D\le\min(1/4,y_i y_{i^-}/u^2)$
+where $i^-$ is the parent and $y_{i^-}\le8y_i$.
+
+\begin{lemma}\label{l:box}
+Use the closed box of log ratios at radii $d_i\delta$ around a
+reference trial, $\delta=10^{-6}$. Assume summable tails
+uniform on the box, $1/8\le r_i\le2$ and
+$\sum_{j\in T_i} y_j\le50 y_i$. Suppose
+\begin{align}
+ |g_i-t_n|&<10^{-10}\quad\text{at the reference for every free site},
+                                                      \label{e:g}\\
+ K_{ii}d_i-\sum_{j\ne i}|K_{ij}|d_j&>.009 y_i
+                         \quad\text{throughout the box}. \label{e:dom}
+\end{align}
+Then there is a trial in the box with all free prices equal to
+$t_n$, optimal after normalization.
+\end{lemma}
+\begin{proof}
+At the center $|f_i|\le5\cdot10^{-9}$. On a segment of unit
+duration changing finitely many coordinates from the center
+to a point of the box set $L_0=\sup|f_i|$ over all sites and
+times. It is finite by the neighbor bounds and the integrals.
+By \eqref{e:der}--\eqref{e:off} and \eqref{e:dom},
+\[
+   L_0\le 5\cdot10^{-9}+15\delta+120\delta L_0<16\delta ,
+\]
+where the last bound uses the solved inequality. On the
+positive face for coordinate $i$, the first sum on the right
+of \eqref{e:der} contributes less than $-.009\delta$ after
+division by $y_i$. Thus $f_i$ there is negative, since
+$5\cdot10^{-9}+120\delta\cdot16\delta<.009\delta$.
+The opposite face gives positive sign. Add $f_i$ to each
+varying coordinate and clip to the intervals. Brouwer's theorem
+gives a solution of the finite set of equations. Exhausting
+the coordinates and passing to a coordinatewise limit gives
+all equations. The uniform mass tails give convergence of the
+weighted adjacency in trace norm by bounded degree and
+convergence of the square roots in $\ell^2$. Continuity of
+individual prices and the uniform price bound justify the
+subtree sums. Subtracting the child equations gives $g_i=t_n$
+on every free site.
+
+For optimality compare the resulting trial $z$ with the
+original optimizer $y$. They have identical positive support,
+since the singleton is unique and the free spine active. The
+within-side Grams $D_z^{-1}|D_z A D_z|D_z^{-1}$ on that
+support dominate both signs of the adjacency. Testing with
+$y$ and using agreement on the entire retained part gives
+\[
+    t_n\sum y_i=E(y)\le E(z)+t_n\sum(y_i-z_i)
+                         \le t_n\sum y_i .
+\]
+This proves optimality, and the Gram on the positive support
+is the one in every optimal factorization by equality in the
+trace test.
+\end{proof}
+
+\section{The common transition}\label{s:transition}
+The range $ .54\le q\le .675$ suffices. Indeed
+$1.2773392094<t<1.282407$ by \cite{U,H}, and
+$T(\sqrt{.54})>1.282407$, $T(\sqrt{.675})<1.27733$
+by $100$ terms and a tail at most $2q^{100}/(1-q)^3$.
+We verify a single family with ordinary columns at the even
+sites and the new singleton attached at $0$. On pieces
+$j=0,\ldots,4$ use
+\[
+        q=(1107+54j+27v)/2000,\qquad -1\le v\le1 .
+\]
+Let $N=140$. For $-N<i\le N$ and for the leaf use the
+polynomials in \texttt{ray-switch.dat} in that order within
+each piece. Each line gives $12$ Chebyshev coefficients,
+starting at degree zero, scaled by $10^{14}$, with no extra
+factor on the constant term. On the remaining spine take
+\[
+  r_i=\begin{cases}
+     (1+q)/2 & (i\le-N\ \text{odd or }i>N\ \text{even}),\\
+     2q/(1+q)&\text{otherwise}.
+   \end{cases}
+\]
+The approximations were found by iterating the subtree
+equations at sampled prices. Only the stated tests are used.
+
+For local checks we use intervals of spine sites $[A,B]$
+with $A$ even strictly to the left of zero or odd strictly
+to the right. If the leaf is attached strictly inside, include
+it. For every tested frequency allow the outgoing message
+from $A$ to vary in $[y_A/(2048u),y_A/u]$, and that from
+$B$ in $[0,y_B/u]$. All outputs lie in the interior.
+The following assertions are verified in Sections~\ref{s:prices}
+and~\ref{s:cuts}.
+\begin{enumerate}
+\item For the prescribed ratios, at every site, including
+the leaf,
+\begin{equation}\label{e:center}
+      |g_i-t|<9\cdot10^{-11},\qquad
+      C_i<t-.0026\quad(i>0\text{ even}),
+\end{equation}
+where the second assertion concerns only the indicated sites.
+The local tests use at most $1065$ spine edges.
+\item Allow each ratio in a test interval to change by a
+factor in $[(1+3\delta)^{-1},1+3\delta]$. Then
+\eqref{e:dom} holds with the message bounds and histories
+specified below.
+\end{enumerate}
+
+We explain how to apply the checks on an actual graph.
+On any $64$ consecutive spine edges, every prefix and suffix
+product is below $3$, each sum of such products of lengths
+zero through $63$ is below $21$ and the full product is below
+$1/128$. These are verified in \texttt{geometry} even with
+every ratio multiplied by $1.008$. The spine ratios at the
+center are in $(.68,1.12)$ and the leaf ratio in $(.16,.22)$.
+These conditions give the mass bounds of Lemma~\ref{l:box}
+by summing the geometric series of blocks, also allowing the leaf.
+As in \cite[Section 5]{D}, the sum of ratios $y_i/y_j$ over
+earlier spine indices $j\le i$ is bounded by $200$. The
+quantity $Q_i$ of Lemma~\ref{l:input} in the actual box is
+at most $2048$ for all sites of the stated left boundary
+parity. Indeed apply the two-step recursion up to the mark,
+then restart it at $1$ with $Q_1\le1+y_1/y_\bullet$ by
+the shunt from the leaf. Within a fixed distance to the left
+of the free segment use Lemma~\ref{l:input}.
+
+Take the reference ratios on the free part. Within every
+fixed distance to its left the actual ratios have vanishing
+relative error by the same lemma. Only a bounded number of
+output positions can have a test using those fixed masses.
+The center price bounds at these positions therefore persist
+with $t_n$ in place of $t$ and the tolerance in \eqref{e:g}.
+Indeed the boundary ranges scale with their vertex masses, and
+changing all masses in a finite interval by factors between
+$1/\chi$ and $\chi$ changes every message by at most the same
+factors, by the recursion. This comparison also follows for
+the extreme incoming values separately, including zero.
+The positive integrands for $g_i$ change by factors tending to
+one as $\chi\to1$. Elsewhere only $t_n-t\to0$ is needed.
+For \eqref{e:dom} the allowed factor $1+3\delta$ includes the
+whole box and these small errors.
+
+\begin{proof}[Conclusion of Theorem~\ref{t:first} given the checks]
+Apply Lemma~\ref{l:box}. For the second inequality of
+\eqref{e:center} a common rescaling of an interval's masses
+does not change its prices. Match the first mass with its
+reference, so the factors on the interval including the leaf
+are within $\chi=\exp(1067\cdot3\delta)$, or within the sharper
+bound $\exp(1067\delta+3\delta)$ using the actual log radii
+on the spine and at most $\delta$ on fixed ratios. The latter
+bound is below $1.0011$, so every indicated $C_i$ at the
+solution is less than $t_n-.001$. All original columns are
+active. Thus in every optimal factorization one can represent
+all the later singletons by vectors with this strict slack.
+Insert them together. By the resulting trace bound, any
+optimizer with additional marks has zero mass at each of them.
+Lemma~\ref{l:input} proves the expansion.
+\end{proof}
+
+\section{Price tests over a continuum}\label{s:prices}
+For the local price tests use $R=196$ and the following three
+intervals, with outputs as indicated. The middle interval
+includes the leaf as an additional output.
+\[
+\begin{array}{c|c}
+ [A,B]&\text{spine outputs}\\\hline
+ {}[-N-2R-2,-N]&-N-R-2,-N-R-1\\
+ {}[-N-2R,N+2R+1]&[-N-R,N+R]\\
+ {}[N+1,N+2R+2]&N+R+1,N+R+2
+\end{array}
+\]
+Translate the first interval to the left and the third to the
+right by even numbers of sites to cover the infinite series
+of outputs. All the ratios used are unchanged by these
+translations. All boundary choices are covered by the four
+pairs of extreme messages. Indeed the recursion is monotone
+with alternating signs along each incoming path, and each
+integrand is monotone in its incoming sum. The signs are
+independent of the frequency. An extreme choice is an ordinary
+finite tree with first mass $y_A$ or $y_A/2048$ and last mass
+$y_B$ or zero.
+
+\subsection{Interpolation with certified error}
+Split each piece into $40$ equal cells of length $w=.000675$
+in $q$. In each cell use the $16$ roots of the rescaled
+Chebyshev polynomial of degree $16$. Interpolate $g_i-t$ and,
+on the required sites, $t-C_i$, separately for each pair
+of extreme messages. In every disk of radius $\eta=.0012$
+about a real point of the cell, with the polynomial formula
+of that piece continued, these differences are holomorphic
+and bounded respectively by $100$ and $2000$. We give the
+bounds below. The real interpolation remainder is therefore
+at most the respective bound times
+\begin{equation}\label{e:err}
+        2\big(w/(4\eta)\big)^{16}<4.68\cdot10^{-14}.
+\end{equation}
+Indeed use Cauchy's estimate on the real sixteenth derivative
+and the maximum of the monic node polynomial on the cell.
+The interpolation operator from node sup norm to uniform norm
+has norm at most $\sqrt{31}<5.6$. The functions $1$ and
+$\sqrt2 T_j$, $1\le j\le15$, of the scaled cell coordinate
+are orthonormal for the equally weighted nodes. Apply
+Cauchy--Schwarz to their expansion, using $|T_j|\le1$.
+
+Here are the complex bounds. Write the ratios as polynomials
+in $v$ in the power basis. On $|v|\le1.1$ the derivative bounds
+are $.022$ on the spine and $.004$ at the leaf, checked by the
+sum of absolute coefficients in \texttt{tables}. The disks
+in question have $v$-radius $2000\eta/27<.089$. Compared to
+the real center, each of the polynomial ratios changes by
+a relative complex error below $.0029$, and the exterior
+ratios by less than $.00146$ from their explicit formulas.
+Normalize the middle spine mass of each interval to one,
+as in the code. All masses except a deleted endpoint have
+argument in $(-1.02,1.02)$. In the middle interval one uses
+at most $140$ polynomial and $393$ exterior ratios, so
+$140\arcsin(.0029)+393\arcsin(.00146)<1.02$. The leaf and
+the two other intervals use fewer factors. The moduli retain
+the block bounds, by the factor $1.008$ in the checks.
+
+The absolute value of a message for these complex masses
+is between half and twice its real value for the mass moduli.
+Indeed both a message and its reciprocal have real part at
+least half the corresponding positive value. This property
+persists under inversion and under addition. For the reciprocal
+of a sum use
+\[
+      \left|\sum z_i\right|^2\le
+      \left(\sum a_i\right)\sum |z_i|^2/a_i
+         \le 2\left(\sum a_i\right)\Re\sum z_i
+\]
+when $\Re(1/z_i)\ge1/(2a_i)$. This also shows holomorphy
+at every positive frequency by the recursion.
+Using $x=u/|y_i|$ and the measure $2\,dx/(\pi x)$, the
+absolute integrand for $g_i$ is bounded by
+$4\min(x,24/x)$ from the neighbor ratios.
+For $C_i$ it is bounded by $2\min(10^5 x,1/x)$.
+For the latter use the two-step bound for $Q$ on the positive
+comparison with mass moduli, starting at most at $2048$ on
+the right-only interval and restarting at $1$ after a mark.
+The factor $10^5$ allows the initial multiplier $3$, the
+sum $200$ and the next neighboring ratio. Thus the integrals
+are holomorphic with the required bounds. In the definition
+of $t$ the denominator series is coefficientwise bounded
+by $(1+q)/(1-q)^3$, by expanding each fraction, or by
+writing it as $\sum_{j\ge0}(2j+1)q^j/(1-q^{2j+1})$
+after interchange. Its variation in each disk is less
+than one by differentiating this majorant at $.68$. Its
+value at the real center exceeds seven, so the positive
+square root continues holomorphically with modulus below four.
+
+\subsection{Checking the nodes}
+For each node the routine \texttt{Prices} checks that the
+computed interval for $g_i-t$ lies within $4\cdot10^{-12}$
+of zero. For each dual output it collects the smallest lower
+and largest upper endpoints $l,h$ for $t-C_i$ in the cell
+and checks
+\[
+               (h+l)/2-2.8(h-l)>.00275 .
+\]
+This latter test is important since the interpolation weights
+need not be positive. Subtract the midpoint before using the
+norm bound $5.6$. Allowing $9\cdot10^{-12}$ per node for
+quadrature and rounding in both tests gives
+\[
+ \begin{aligned}
+ |g_i-t|&\le 5.6\cdot13\cdot10^{-12}
+                   +100\cdot4.68\cdot10^{-14}<9\cdot10^{-11},\\
+ t-C_i&>.00275-5.6\cdot9\cdot10^{-12}
+                   -2000\cdot4.68\cdot10^{-14}>.0026 .
+ \end{aligned}
+\]
+
+We detail the error allowance. At $\xi=u/y_i$ with total
+incoming message $Z$ the summands for the two prices in log
+frequency are $\xi Z/(\xi+Z)$ and $1/(\xi+Z)$, respectively.
+Use $u=(5/4)^k$, $|k|\le820$, with multiplier
+$2\log(5/4)/\pi$. The spectral trapezoid estimate of
+\cite[Section 6]{D} gives relative error below $3\cdot10^{-19}$
+before truncation. It applies to the four finite choices
+above, with no zero atom in the dual tests by the small
+frequency bound. The tested masses lie between $10^{-55}$
+and $10^{55}$ in the given normalization up to rounding,
+and $(5/4)^{820}>2\cdot10^{79}$. The geometric tails using
+the preceding integrand bounds contribute less than $10^{-17}$.
+
+The data and polynomial preparation use extended precision
+with at least $64$ significant bits. Conversion to powers
+uses the integer recurrence $T_{j+1}=2vT_j-T_{j-1}$.
+The input bounds in \texttt{tables} and the twelve degrees
+keep all integer sums within signed 64-bit range. Each signed
+interval operation in \texttt{Real} expands by one representable
+value at each end. The eight distinct positive node intervals
+have opposite signs at their endpoints under $T_{16}$, computed
+by four doublings. Reflection completes the set. The positive
+interval operations of \texttt{Box} are those of
+\cite[Section 6]{D}, enlarging by $2^{-61}$ and $10^{-1000}$
+in extended precision. The target price uses $160$ terms
+with remainder at most $2q^{160}/(1-q)^3<10^{-23}$ in the
+series. Its interval width is checked below $10^{-14}$.
+Every normalized mass interval has relative width below
+$5\cdot10^{-14}$, and the program uses its lower endpoint
+rounded to binary64 in the summations.
+
+For the plain binary64 operations use a log error unit
+$\epsilon_0=1.12\cdot10^{-16}$. All nonzero operands and
+results in the message calculation are normal. For example
+all masses are between $10^{-92}$ and $10^{92}$, the frequencies
+between $10^{-80}$ and $10^{80}$, and the messages and
+denominators between $10^{-180}$ and $10^{180}$ when nonzero.
+For a tested site $\xi$ lies between $10^{-136}$ and
+$10^{136}$, and each nonzero neighboring message lies between
+$10^{-142}$ and $10^{142}$ using the neighbor bounds twice.
+Thus even the intermediate product $\xi Z$ at such a site
+is safe. For the final term use the harmonic-mean formula to
+bound its size. A boundary zero is exact.
+
+Each input $\xi$ has log error at most $3000\epsilon_0$,
+including at most $2460$ grid operations and the mass width.
+A positive sum propagates the largest log error of its
+summands, plus one unit. Reciprocation adds at most one
+unit. In a directed sweep a message therefore has log error
+below $5400\epsilon_0$, allowing the whole length $1065$ and
+the single extra leaf. This argument applies separately to
+both extremes. To compute the price summand use the fact
+that $\xi Z/(\xi+Z)$ is increasing and homogeneous of degree one
+in its two positive inputs. Their errors thus cost only the
+maximum, with at most five further units for local arithmetic.
+Including the positive summation and the multiplier, whose
+binary64 value is within two units by \cite[Section 6]{D},
+the total log error is below $7400\epsilon_0$.
+The computed prices are bounded by two by the tests. The
+absolute error, including endpoint comparisons, quadrature
+and the target price, is less than the allowed
+$9\cdot10^{-12}$.
+
+\section{The cut inequalities and replay}\label{s:cuts}
+For \eqref{e:dom} we use \texttt{Margin} directly from
+\texttt{dormant.cpp}. We specify the intervals and external
+bounds to justify this reuse. On each of the same $200$ cells
+enclose the power polynomials by interval Horner evaluation
+and the geometric ratios by their rational formulas. Enlarge
+the ratios by the factors in Section~\ref{s:transition}.
+Use $r=122$ additional sites to either side of an output block.
+Begin consecutive blocks of $40$ sites at $-N-r$, stopping when
+a new block would start beyond $N+r$. For each block $[a,b]$
+take $[a-r,b+r]$, reducing the first index as little as
+necessary to attain the specified left parity, never using zero
+as the left endpoint. Include a leaf test in the block
+containing zero. The two additional output pairs starting at
+$-N-r-2$ and $N+r+2$ have their whole ratio intervals in the
+pure regions. Their even translates away from zero cover
+the rest, since the last ordinary block ends at $297$.
+Normalize at the middle spine index of each interval to
+the common positive scale chosen in \texttt{local}, and
+propagate the mass intervals in both directions. The further
+common enlargement $1.00004$ in \texttt{Margin} is harmless.
+
+On either boundary allow $|V|\le1$ and $W\le20000$ on the
+integration grid. To check this bound, on the left a pair
+of steps away from the singleton transmits at most
+$1-1/2048$ because at a site of the controlled parity
+$\sum_l m m_l=1-1/Q_i$. Each step adds at most $12/5$.
+The initial edge has no history on the fixed side. At the
+mark allow two uncontracted steps and take the maximum of
+the incoming branches. The left $W$ is below $15000$.
+On the right the block attenuation gives the bound
+$1000+300\log_+(y_i/u)$ of \cite[Section 5]{D}. Indeed after
+$64(1+\lceil\log_2^+(y_i/u)\rceil)$ steps the masses are
+below $3u/128$, so transmission there is below $1/2$.
+Here $\log_+(x)=\max(0,\log x)$. At the right endpoint the
+mass is at most $10^5$ times the smallest lower output mass
+by block attenuation and the short leaf, also allowing the
+mass enclosure. For this last comparison one can take all
+ratios at their enlarged upper endpoints from the output
+to the right, using the common normalization. If the
+output is to the right of the normalization, the additional
+width through the output is less than $2$ in ratio. Indeed
+at most $21$ ratios are involved, each with relative width
+less than $.01$ by the derivative bounds in the power basis
+and the cell width. The lower grid frequency is $10^{-11}$
+times that smallest lower mass. This proves the right
+boundary bound on the grid.
+
+At each frequency interval the recursions in \texttt{Margin}
+use
+\[
+    1+V(m)=2-\sum_l m m_l(1+V(m_l)).
+\]
+For $m m_l=m_l/(m_l+b)$ with the other denominator terms
+denoted by $b$, use monotonicity in the two positive variables.
+Enclose $D$ by the endpoint values of $x/(1+x)^2$ and the
+maximum $1/4$ if the interval contains one. Accumulate a
+lower sum for the weighted diagonal minus the off-diagonal
+bound in \eqref{e:off}, with step ratio $1+1/55$. The upper
+grid endpoint is at least $10^{12}$, with the masses of
+the outputs below $100$. In normalized frequency $v=u/y_i$
+the cost of both omitted tails is less than $.0004$, by
+integrating
+\[
+     (40010+2000\log_+(1/v))\min(1/4,8/v^2)
+\]
+for $v<2\cdot10^{-11}$ or $v>9\cdot10^9$ as in
+\cite[Section 6]{D}. The interval check requires a margin
+greater than $.0095$ in units of $y_i$. All binary64 positive
+interval operations there use the same inflation as in that
+proof, with $2^{-50}$ and $10^{-290}$.
+
+Run from the folder containing the code and the data on
+x86-64 Linux with extended precision.
+\begin{verbatim}
+g++ -O3 -std=c++17 -fno-fast-math -ffp-contract=off \
+    ray-switch.cpp -o /tmp/ray-switch
+/tmp/ray-switch
+\end{verbatim}
+The verifier checks the floating point format and rounding
+mode and rejects overflow, invalid operations or division by
+zero. The final line is
+\texttt{verified 3200 nodes and 200 cells}.
+
+\begin{thebibliography}{R}
+\bibitem{A}\href{gates.tex}{A window of the row-two accumulation set with a single branching vertex}.
+\bibitem{B}\href{balance.tex}{Balance on an infinite incidence graph and second accumulation of Schur norms}.
+\bibitem{D}\href{dormant.tex}{An isolated second accumulation point of Schur idempotent norms at row degree two}.
+\bibitem{H}\href{sided-high.tex}{Eventual inactivity of arbitrary singleton rows on incidence rays at high prices}.
+\bibitem{L}\href{lambert.tex}{When is a distant singleton free? Two geometric profiles and an odd divisor sum}.
+\bibitem{P}\href{ray-tangent.tex}{The leading price of an arbitrary remote attachment on a grounded incidence ray}.
+\bibitem{R}\href{rank.tex}{Finite ends, the second derivative and the remaining row-two window for Schur idempotent norms}.
+\bibitem{T}\href{ray-terminal.tex}{Two finite approximations to a row-two Schur norm at its geometric scale}.
+\bibitem{U}\href{bare-ends.tex}{The unmarked ends in the row-two Schur spectrum and a comparison uniform in the surrounding matrix}.
+\end{thebibliography}
+\end{document}

@@ -45,3 +45,7 @@ Cited companion notes are included as draft LaTeX sources, along with the [incid
 ## Incidence-ray rigidity and short-period exclusions (December 26, 2026 UTC — continuation)
 
 [The updated sharp-fork collection](sharp-fork-cutoff-2026-12-26/#december-26-2026-utc--incidence-ray-rigidity-and-short-period-exclusions) includes two additional original notes: recovery of comparable exponentially decaying incidence-ray profiles from the full Gram, uniform trace-deficit curvature, uniqueness on finite grounded bipartite cores with an exterior gap, and exclusion of positive singleton profiles of periods one through three throughout the stated lower row-two window. Period four outer coverage and unrestricted persistent-profile exclusion remain open. See the separate verification boundaries and original checker.
+
+## Row-two derivative and probability stability (December 26, 2026, late UTC)
+
+[The row-two synthesis and optimizing-probability stability](row-two-derivative-2026-12-26/) collects the finite-cutoff theorem, geometric bare-end approximants, pointwise ratio and mean-slope bounds, the new many-ray deficit theorem, and the latest explicit partition: 348 of 366 lower cylinders covered (16,944 leaves). The full rank-three conclusion remains conditional on the remaining 18 cylinders. See the fresh limited finite checks and provenance in the collection.

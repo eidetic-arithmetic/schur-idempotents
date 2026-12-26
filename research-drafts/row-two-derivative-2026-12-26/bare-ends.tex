@@ -1,0 +1,471 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\U}{\mathcal U}
+\hypersetup{pdftitle={The unmarked ends in the row-two Schur spectrum}}
+\title[The unmarked ends]{The unmarked ends in the row-two Schur spectrum\\
+and a comparison uniform in the surrounding matrix}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+We list the unmarked bipartite ends above the free-singleton
+threshold and below the value of a double ray with one extra
+two-edge arm. They give one strictly increasing sequence, with
+one additional value when girth eight is allowed. To exclude
+arbitrarily distant pairs of forks we prove a substitution rule.
+At prices near $1.282406$, two arms of length two can be replaced
+by a bare infinite ray across one attachment, in every surrounding
+matrix. A six-point quadrature for the endpoint of the path makes
+the comparison finite.
+\end{abstract}
+\maketitle
+
+\section{The list}
+Write $s$ for the Schur multiplier norm on operators between
+coordinate Hilbert spaces. For a simple column graph use its
+unsigned edge-by-vertex incidence matrix. Write $Y_j$ for the
+column tree with arms $1,j,\infty$, $Q$ for a square with an
+infinite ray from one vertex, and
+\[
+ y_j=s(Y_j),\qquad u=s(Q),\qquad
+ \lambda=s(Y_\infty),\qquad t_*=1.27507412558577\ldots
+\]
+with the last threshold as in \cite{F}. Arm lengths here are
+in the \emph{column graph}. All girth conditions are on the
+bipartite graph of entries, obtained by subdividing every edge of the column graph once.
+
+\begin{theorem}\label{th:list}
+Among unmarked connected bipartite column graphs consisting
+of a finite core and one bare ray, the only graphs with price
+in $(t_*,\lambda)$ are
+\[
+               Y_j\quad(j\ge2),\qquad Q .
+\]
+They satisfy
+\[
+ y_2<u<y_3<y_4<\cdots\ \longrightarrow\ \lambda,\qquad
+ 1.2782597767<u<1.2782597768 .
+\]
+Thus for any column degree bound at least three and girth lower
+bound $g$, including forests, the set $\U$ of \cite[Theorem 1.1]{R}
+in this interval consists of the $y_j$ for $j\ge2$ and also $u$
+exactly when $g\le8$.
+\end{theorem}
+
+We first give the comparison that excludes two branch points at
+arbitrary separation. From here through Section~\ref{sec:cover},
+edges and lengths are in the bipartite graph of entries. For a
+rooted matrix $V$ and a surrounding matrix $E$ with a specified
+vertex on the opposite side, write $E+V$ for the block union
+with one unit entry joining these vertices. Take $B$ to be
+the path of length four rooted in the middle, $A$ the infinite
+path rooted at its endpoint. Put
+\[
+                       l=1.282400,\qquad h=1.282407 .
+\]
+For a real matrix $M$, let $J_M$ be its symmetric dilation.
+For nonnegative masses $p$ on its vertices put
+$D_p=\diag(\sqrt{p_i})$.
+
+\begin{theorem}\label{th:replace}
+For any real $E$ with $s(E+B)\le t\le h$ and any finitely
+supported $p$ on $E+A$,
+\[
+       \Tr|D_p J_{E+A}D_p|\ \le\ t\,p(E)+l\,p(A).
+\]
+In particular $s(E+A)\le\max(t,l)$. If $s(E+A)>l$ is attained
+in the trace formula with positive total mass on $A$, then
+$s(E+B)>s(E+A)$ whenever $s(E+A)\le h$.
+\end{theorem}
+
+For the last assertion, a summable attaining probability can be
+approximated by its finite restrictions in the displayed inequality.
+Indeed any bounded factorization gives products of Hilbert--Schmidt
+operators continuous in $\sqrt p$. Use $t=s(E+A)$ if
+$s(E+B)\le s(E+A)$. Recall that $s$ is the supremum of the trace
+over vertex probabilities \cite[Section 2]{R}.
+
+\begin{cor}\label{cor:fork}
+In the column tree $Y_j$, give the far tip of the $j$-arm two more
+one-edge arms, $j\ge1$. The norm is strictly greater than $\lambda$.
+\end{cor}
+\begin{proof}
+Separate off that tip and its new arms as $B$. Substituting $A$
+gives $Y_\infty$. Here $l<\lambda<h$ by Section~\ref{sec:finite}
+and \cite[Section 5]{H}. An optimizer exists and has positive
+mass on the late part of each ray by \cite[Lemma 2.1]{B}, since
+the exterior has price at most $4/\pi$. Apply Theorem~\ref{th:replace}.
+\end{proof}
+
+\section{Extending ordered responses}\label{sec:edge}
+For a rooted finite matrix $M$ consider real Grams
+\[
+ G=\begin{pmatrix}X&M\\M^\top&Y\end{pmatrix}\succeq0,\qquad
+ F_G(z)=\inf_{e^\top a=1,\,b}
+ \{a^\top X a+b^\top Y b-2\sqrt z\, a^\top M b\},\qquad 0\le z\le1 .
+\]
+Take the root in the first block and $e$ its coordinate vector,
+or more generally a nonzero vector in that block. Write
+\emph{cost} for the largest diagonal entry.
+By minimizing first in $b$, $F_G$ is nonnegative, nonincreasing
+and concave in $z$. This works also for singular $Y$ because
+$M$ kills its kernel. The response is concave and upper
+semicontinuous in $G$. A path extension adds a vector in
+the second block with pairings $e$ against the first, then
+interchanges sides and takes the new vector as root.
+
+\begin{lemma}\label{lem:extend}
+Fix two Grams with responses $F_1\ge F_2$ on $[0,1]$. If the second
+has a path extension with new diagonal at most $l$, so does the
+first, with extended response at least that of the given extension
+pointwise. The old diagonals are unrestricted.
+\end{lemma}
+
+\begin{proof}
+We give the fixed-Gram form of the argument of \cite{S}.
+Work on the ranges of $X,Y$ and put
+\[
+ K=Y^{-1/2}M^\top X^{-1/2},\qquad v=X^{-1/2}e .
+\]
+An extension requires $e$ in the range of $X$ and
+$\|v\|^2\le l$. These conditions suffice by taking the vector
+in the span of the first block with pairings $e$.
+They hold for the first Gram because $F_G(0)=1/\|v\|^2$
+on the range and is zero otherwise.
+Increase the \emph{new} diagonal to $l$. Let $c$ denote its
+pairings with the second block multiplied by $Y^{-1/2}$.
+Eliminating the first block gives the new response $l-D(z)$,
+\[
+ D(z)=z\|v\|^2+(c-zKv)^\top(I-zKK^\top)^{-1}(c-zKv).
+\]
+Feasibility is exactly $D(1)\le l$, taking the limit at $1$,
+possibly infinite. The old response satisfies
+\[
+ \frac1{F_G(z)}=\int\frac{d\eta(s)}{1-zs},\qquad z<1 ,
+\]
+where $\eta$ is the spectral measure of $K^\top K$ at $v$.
+
+For a finite positive discrete measure $\mu$ on $[0,1]$,
+minimize $\int D\,d\mu$ subject to feasibility. For
+$\alpha>0$ set $\nu=\mu+\alpha\delta_1$, $L=\nu([0,1])$,
+$J(s)=\int(1-sz)^{-1}d\nu(z)$. The minimum is
+\[
+ \sup_{\alpha>0}\left\{\int
+   \frac Ls\left(1-\frac L{J(s)}\right)d\eta(s)-\alpha l\right\}.
+\]
+Indeed the penalized minimum separates into singular directions.
+Per unit squared component of $v$ it minimizes
+$\int[z+s(a-z)^2/(1-sz)]d\nu(z)$ over scalar $a$.
+The minimizing weighted average gives the stated function of
+$s$, with limits at $0,1$. At $s=1$ the component forces $a=1$.
+This is quadratic convex duality on the remaining components
+when $\|v\|^2<l$. At equality take $\alpha\to\infty$, since
+$D(1)-\|v\|^2\ge\|c-Kv\|^2$.
+
+The function of $s$ is a nonnegative linear combination of
+$(1-us)^{-1}$ for $0\le u<1$. Indeed split multiplication by
+$z$ on $L^2(\nu/L)$ along constants and their orthogonal
+complement, with blocks $\beta,b^\top,b,C$. Schur
+complementation gives the function divided by $L$ as
+\[
+ \beta-b^\top C^\dagger b+b^\top C^\dagger(I-sC)^{-1}b.
+\]
+Here $\beta\ge b^\top C^\dagger b$, and $b$ is perpendicular
+to the kernels of $C,I-C$ by positivity of the multiplication
+operator and its complement. The reciprocal response order
+therefore gives no larger minimum for the first Gram.
+This proves the required order of optimized integrals.
+
+For any finite list of frequencies, the downward closure of
+the attainable response vectors is closed and convex by compactness
+of the extension set and upper semicontinuity and concavity.
+Separation by a nonnegative linear functional now shows that
+the given extension of the second can be dominated on this list
+by a single extension of the first. Compactness gives an extension
+dominating on every frequency.
+\end{proof}
+
+\section{A finite starting response for the path}\label{sec:start}
+Use any finite path rooted at its first site. Take the Gram of
+its successive sites to be the compression of the Toeplitz form
+with symbol $|2\cos\theta|+2\cos\theta$. Its diagonal is
+$4/\pi<l$. Its entries between opposite sides are exactly the
+adjacencies, since $|2\cos\theta|$ has period $\pi$. Its
+response is at least $\sqrt{1-z}$. Indeed changing the sign and
+scale of opposite-side entries gives the symbol
+$f_z=|2\cos\theta|-2\sqrt z\cos\theta$. The test polynomial
+$P$ in the Toeplitz form has constant term one. With normalized
+integration, for $z<1$,
+\[
+ \int f_z|P|^2\ \ge\ \exp\int\log(f_z|P|^2)
+ \ \ge\ \exp\int\log f_z=\sqrt{1-z}.
+\]
+Use Jensen's formula and $\int\log|2\cos\theta|=0$.
+At $z=1$ positivity suffices.
+
+Take instead the following auxiliary starting Gram, with
+$e=(1,1,1,1)^\top$.
+\begin{align*}
+ X_0&=\diag(6,3,3,6),\qquad Y_0=\diag(6,9/4,3/4),\\
+ M_0&=\begin{pmatrix}Y_0\\0\end{pmatrix}.
+\end{align*}
+It is positive semidefinite. The reciprocal response for $z<1$
+is
+\[
+ \frac16\sum_{j=0}^5\frac1{1-z\cos^2(\pi j/6)}
+ \ \ge\ \frac1\pi\int_0^\pi\frac{d\theta}{1-z\cos^2\theta}
+ \ =\ \frac1{\sqrt{1-z}}.
+\]
+Expand in powers of $z$. Each $\cos^{2k}\theta$ has nonnegative
+Fourier coefficients, and the six-point rule adds to the constant
+term all coefficients at frequencies divisible by twelve.
+At $1$ the auxiliary response is zero. Thus any sequence of
+extensions of this small Gram with new costs at most $l$ can be
+matched, with at least its response, by extensions of the actual
+path Gram by Lemma~\ref{lem:extend}. The argument works for
+\emph{every} length of starting path.
+
+\subsection*{Twenty extensions}
+Prepend twenty sites, numbered $0,\ldots,19$ from the final root.
+Even sites are in the first block. The new cross entries are
+the path edges, ones from site $19$ to the four original
+first-block vectors, and zeros elsewhere. All new diagonals are
+$l$. The old pair of squared lengths $6$ consists of identical
+vectors. Choose its inner products with the new sites to be zero
+except for $1$ at site $19$. It can be eliminated for every $z$
+by subtracting $1/6$ from the diagonal at site $19$. Indeed
+the cross column there in the scaled form is
+$(-\sqrt z,1)^\top$, proportional to the second column of
+the old pair's block. This also applies at $z=1$.
+
+There are twenty choices of the remaining within-side entries
+in \texttt{bare-port.json.xz}. Put the ten new sites first on
+each side, in increasing order. The two lists per choice are
+the strictly upper triangle in the first ten rows on each side,
+in row order and units $10^{-8}$. Write $X,Y,M$ for the two
+diagonal blocks and cross block after elimination. All these
+Grams are positive semidefinite, and the remaining block is
+positive definite at $1$. For $K=64$ use nodes $z=i/K$,
+$i=0,\ldots,K$, with lower bounds for the response obtained
+by eliminating all but coordinate zero from
+$X-zMY^{-1}M^\top$ and rounding down in units $10^{-8}$.
+
+The function \texttt{rootcost} of \texttt{bare-port.py}
+performs both checks. It scales the blocks by $6\cdot10^8$
+and uses the integer array
+\[
+              \begin{pmatrix}X&iM\\ M^\top&K Y\end{pmatrix}.
+\]
+Fraction-free elimination from the last index checks positive
+pivots in $K Y$ and its Schur complement. The ratio of the last
+two successive minors gives the response in the scaled units.
+Every division before this ratio is exact by the bordered
+minor identity. The lower bounds are positive and nonincreasing.
+
+Interpolate the nodal bounds linearly. We use these twenty
+functions and also their pairwise averages, rounding the averaged
+nodal values down again. Each is bounded above pointwise by
+the response of a \emph{single} cost-$l$ Gram for any rooted
+path with at least twenty edges. To see this, use the extension
+argument and concavity in $z$, then average the actual Grams
+and use concavity in the Gram.
+
+\section{Covering the two tips}\label{sec:cover}
+Take any Gram of $B$ of cost at most $h$ and raise all diagonals
+to $h$. Average over the swap of the two arms. These operations
+can only increase the response at every $z$. Denote the eigenvalue
+of the tip block on the symmetric line by $a$ and that of the
+two intermediate sites on their symmetric line by $b$.
+Let $x$ be either root-tip inner product. On the symmetric space
+the matrix of the scaled test form is
+\[
+ \begin{pmatrix}
+ h&\sqrt2 x&-\sqrt{2z}\\
+ \sqrt2 x&a&-\sqrt z\\
+ -\sqrt{2z}&-\sqrt z&b
+ \end{pmatrix}.
+\]
+On the antisymmetric space the diagonals are $2h-a,2h-b$
+and the off-diagonal is $-\sqrt z$. Positivity at $1$ gives
+\[
+ hb\ge2,\qquad ab\ge1,\qquad
+ b\le 2h-\frac1{2h-a}.
+\]
+In particular $0\le a<2$ and $|x|\le h<2$.
+
+Cover $[0,2]\times[-2,2]$ by rectangle subdivision in $a,x$.
+For a box $[p,r]\times[c,d]$ take
+$\beta=2h-1/(2h-p)$ rounded up in units $10^{-8}$. Discard
+if $h\beta<2$ or $r\beta<1$. Then increase $\beta$ by one more
+unit. On the box, replacing $a,b$ by $r,\beta$ increases the
+form, and $r\beta>1$. Eliminate the last two coordinates with
+the first fixed at one. Maximizing the resulting expression
+over $x\in[c,d]$ gives the response upper bound
+\begin{equation}\label{e:cap}
+ h-\frac{2z}{\beta}
+   -\frac{2\dist(z,\beta[c,d])^2}{\beta(r\beta-z)} .
+\end{equation}
+Discard if this is negative at one. This test uses only positivity
+of the original Gram, including when $ab=1$.
+
+For an interpolated lower bound $v$ from Section~\ref{sec:start},
+strict domination of \eqref{e:cap} follows from positivity of
+\[
+ P(z)=\{\beta(v(z)-h)+2z\}(r\beta-z)
+                           +2\dist(z,\beta[c,d])^2 .
+\]
+Apart from $\beta v(z)(r\beta-z)$ this is concave, with continuous
+derivative and second derivative $-4$ inside the interval and
+zero outside. On $[i/K,(i+1)/K]$ the remaining term dips below
+its chord by at most $\beta(v_i-v_{i+1})/(4K)$, where $v_i$
+is its underlying nodal bound for the response. Thus it suffices
+at every node to have
+\[
+       4P(i/K)>\beta(v_{\max(i-1,0)}-v_{\min(i+1,K)})/K .
+\]
+The routine \texttt{cover} checks this in units $10^{-32}$.
+If no choice works it bisects a longest side, rounding the split
+point down. The two children share the split point.
+
+Run \texttt{python3 -B bare-port.py}. There are 725 nodes,
+with 101 infeasible boxes and 262 boxes certified by domination,
+using 61 of the responses. All tests use integers.
+Consequently each cost-$h$ Gram of $B$ admits pointwise
+domination by a cost-$l$ Gram on any sufficiently long finite
+restriction of $A$ starting at its root.
+
+\begin{proof}[Proof of Theorem~\ref{th:replace}]
+Here we retain the two prices in the proof of \cite[Theorem 1.1]{P}.
+Use finite restrictions containing the test support, including
+a long enough initial path in $A$. For a real rectangular
+contraction $W$ on $E+A$ test
+$2\sum_{ij} W_{ij}(E+A)_{ij}\sqrt{p_i p_j}$.
+Write $U$ for the part on $A$ and $V$ for all other entries.
+Let $K_0$ be the block of $W$ on $A$ and $\mu$ the spectral
+measure of $K_0 K_0^\top$ at the root row, transposing both
+matrices first if needed.
+
+Choose a cost-$t$ Gram for $E+B$ by Schur factorization and
+call its restriction $G_B$. Use the dominating Gram $G_A$
+just proved. Then
+\[
+ U+p_0\int F_{G_A}\,d\mu\le l\,p(A),\qquad
+ V\le t\,p(E)+p_0\int F_{G_B}\,d\mu ,
+\]
+where $p_0$ is the mass of the path root. To recall the argument,
+take linear combinations $r_i,c_j$ of the corresponding Gram
+vectors on their respective sides, indexed by the sites of $A$.
+Require the root coefficients in the first family to be
+$\sqrt{p_0}$ at the root and zero elsewhere. The infimum of
+\[
+ \sum_i\|r_i\|^2+\sum_j\|c_j\|^2
+                  -2\sum_{ij}(K_0)_{ij}\langle r_i,c_j\rangle
+\]
+is $p_0\int F_G\,d\mu$ by singular value decomposition, with
+uncoupled row directions using $z=0$. For $G_A$ test the
+original vectors times the square root masses. For $G_B$
+combine the varying vectors with the fixed weighted vectors
+of $E$ in the contraction inequality for $W$. All required
+cross terms through the attachment are preserved by the root
+condition, giving the second bound upon taking the infimum.
+Adding and using domination gives the claim by trace duality.
+\end{proof}
+
+\section{Finite comparisons and the list}\label{sec:finite}
+Return to column distances. Let $P(a,b,c,\ldots)$ be the tree
+with one central vertex and the indicated arm lengths.
+Write $Q_n$ for $Q$ cut after $n$ edges of the ray and $Q_n^+$
+for the same graph with one extra edge to a new leaf at the
+vertex of the square opposite the attachment. We use
+\[
+ \begin{array}{ll}
+ s(P(1,15,15))>l,& s(P(1,3,14))>1.2798,\\
+ s(P(2,2,14))>h,& s(P(1,1,1,14))>h,\qquad s(Q_{14}^+)>h,\\
+ \multicolumn{2}{l}{
+ 1.2782597767<s(Q_{74})\le1.27825977674.}
+ \end{array}
+\]
+Run \texttt{python3 -B bare-ends.py} with
+\texttt{bare-ends.json.xz}. Only integers are needed.
+The first six records, in displayed order, give an array $U$
+and vectors $x,y$, all in units $10^{-14}$. For incidence matrix
+$M$ and stated lower endpoint $a$, check $x,y\ge0$,
+$I-UU^\top$ positive definite and
+\[
+        2\sum U_{ij} M_{ij}x_i y_j>a(\|x\|^2+\|y\|^2).
+\]
+For the upper test read the lower triangle in row order in the
+same units to give the symmetric row Gram $X$. At the stated
+upper endpoint $b$ check $X_{ii}\le b$ and positive definiteness of
+\[
+              \begin{pmatrix}X&M_j\\M_j^\top&b\end{pmatrix}
+\]
+for each column $M_j$. This gives representations against the
+same row vectors, of squared lengths at most $b$. The routine
+\texttt{elim} performs fraction-free symmetric elimination, keeping
+only the individual extra diagonals in the simultaneous test.
+The witnesses were found by alternating the weighted polar
+contraction with leading singular vectors of the masked contraction.
+The inequalities suffice regardless of how they were found.
+
+For the infinite ray in $Q$ apply \cite[Theorem 2.1]{R} with
+the ray after its attachment as exterior, price at most
+$4/\pi<1.27324$, and cutoff $148$ in the subdivided graph.
+The full mask has price at most $\sqrt2$ by the row bound.
+Clipping at $1.27825$ does not change either value, so
+\[
+       s(Q)-s(Q_{74})
+ \ \le\ \frac{2.69}{\sinh^2(148\operatorname{arcosh}(1.27825/1.27324))}
+ \ <\ 6\cdot10^{-11}.
+\]
+The code uses the integer recurrence for the numerator of the
+Chebyshev polynomial at the indicated rational argument.
+
+\begin{proof}[Proof of Theorem~\ref{th:list}]
+If there is no branching vertex the price is at most $4/\pi$.
+Otherwise take the first branch vertex $v$ encountered from
+the infinite end. Beyond it the infinite path is bare with
+no further edges to the rest, by the choice of $v$.
+The degree at $v$ is three since $P(1,1,1,14)$ is excluded.
+Let the other two neighbors be $a,b$. Bipartiteness precludes
+an edge between them.
+
+Suppose first that both $a,b$ have neighbors other than $v$.
+If these can be chosen distinct there is a copy of $P(2,2,14)$.
+Otherwise the two sets of further neighbors are the same singleton.
+At that common neighbor no further edge is possible by the test
+of $Q_{14}^+$. This gives $Q$. In the other case one of $a,b$
+is a leaf. Follow the remaining arm. If it branches after $j$
+edges, its first branch supplies two more one-edge arms, which
+is excluded by Corollary~\ref{cor:fork}. Indeed neither can end
+at an earlier site, by the degrees there. In all these subgraph
+comparisons extra rows may be deleted. We are left with $Y_j$.
+
+The unmarked $Y_1$ is below $t_*$ by the upper comparison
+with all marks from column $15$ onward in \cite{F}. We have
+$1.277339209463<y_2<1.277339209465$ by \cite[Theorem 1.1]{D}.
+For $j\ge2$ the graphs exhaust $Y_\infty$, so $y_j\to\lambda$
+by finite restrictions. Each price is strictly raised by the
+next edge, since on the old columns that edge restricts to a
+singleton and \cite[Theorem 1.1]{B} applies at prices between
+$4/\pi$ and $\sqrt2$. Finally $u<1.2782597768<1.2798<y_3$.
+The only cycle in the list has length eight after subdivision.
+\end{proof}
+
+\begin{thebibliography}{S}
+\bibitem{B}\href{balance.tex}{Balance on an infinite incidence graph and second accumulation of Schur norms}.
+\bibitem{D}\href{dormant.tex}{An isolated second accumulation point of Schur idempotent norms at row degree two}.
+\bibitem{F}\href{fork-prices.tex}{A gap at the free-singleton threshold for row-two Schur norms}.
+\bibitem{H}\href{sided-high.tex}{Eventual inactivity of arbitrary singleton rows on incidence rays at high prices}.
+\bibitem{P}\href{ports.tex}{Rooted comparison for Schur multipliers by a finite convex containment test}.
+\bibitem{R}\href{rank.tex}{Finite ends, the second derivative and the remaining row-two window for Schur idempotent norms}.
+\bibitem{S}\href{subcubic-low-ports.tex}{Passing a rooted Schur comparison across a common edge}.
+\end{thebibliography}
+\end{document}

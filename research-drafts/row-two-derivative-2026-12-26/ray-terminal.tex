@@ -1,0 +1,424 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.94in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\s}{\mathsf s}
+\newcommand{\dm}{\,d\mu}
+\hypersetup{pdftitle={Two finite approximations to a row-two Schur norm at its geometric scale}}
+\title[Two finite approximations]{Two finite approximations to a row-two Schur norm\\
+at its geometric scale}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+One short terminal tree works at either polarity of the optimizing
+ray. Two new arms of length two give an approximation strictly
+from above throughout the upper scattered window, with a positive
+explicit lower bound for the normalized leading coefficient.
+Stopping gives an approximation strictly from below at the same
+scale. We also extend the arbitrary-attachment asymptotic to
+unmarked bipartite ends by using the transpose and factoring
+out the finite cycle space.
+\end{abstract}
+\maketitle
+
+\section{Two approximations}
+Write $\s$ for Schur multiplier norm and consider an end $G$,
+the unsigned edge-by-vertex incidence matrix of a connected simple
+column graph with an arbitrary finite core followed by a single
+bare ray. Finitely many singleton rows are allowed, at most one per column. Suppose
+\[
+           t_*<t=\s(G)<\lambda ,
+\]
+where $t_*=1.27507412558577\ldots$ is the free-singleton threshold
+and $\lambda<1.282407$ is the double ray price with an extra arm
+of length two in the bipartite graph of entries. Write
+\[
+ d=\frac{2q}{1+q},\qquad
+ t^2=T(\sqrt q)^2=
+ \frac{2(1+q)}{(1-q)^2}
+ \left(\sum_{j\ge0}
+ \frac{q^j(1+q^{2j+1})}{(1-q^{2j+1})^2}\right)^{-1}.
+\]
+There is a unique $0<q<1$ by \cite[Theorem 1.1]{L}.
+The end is grounded if there is a singleton or the column graph
+has an odd cycle. For ungrounded ends use the \emph{transpose}
+as the working matrix. Otherwise keep the original orientation.
+Start far enough out that the remaining vertices alternate
+between working columns $i$ and working rows joining $i,i+1$,
+$i\ge0$.
+
+For $G_n^-$ stop immediately before working column $n$, keeping
+the preceding row. For $G_n^+$ continue through the first
+\emph{original} column at or after that cut. At this last vertex
+put two arms of length two in the graph of entries.
+Thus both finite masks in original orientation still have row
+degree at most two. They respect every column degree bound
+of at least three and every girth lower bound the original mask
+satisfies.
+
+\begin{theorem}\label{t:main}
+For some $\rho<1$ the following hold.
+\begin{enumerate}
+\item For each optimizing probability $x$ in the symmetric trace
+formula the masses on the working columns and forward rows satisfy
+\[
+          p_i=c(x)q^i(1+O(\rho^i)),\qquad
+          w_i=c(x)d q^i(1+O(\rho^i)).
+\]
+Write $c_-=\min c(x)$ and $c_+=\max c(x)$. Both exist and are positive.
+\item There are constants $A(q)>0$, $C_0(q)>.03$, $C_1(q)>.01$
+such that, writing $\epsilon=0$ for grounded ends and $1$ otherwise,
+\[
+ \begin{aligned}
+         t-\s(G_n^-)&=q^n(c_- A(q)+O(\rho^n)),\\
+         \s(G_n^+)-t&=q^n(c_+ C_\epsilon(q)+O(\rho^n)).
+ \end{aligned}
+\]
+In particular the successive errors on either side have ratio
+tending to $q$.
+\end{enumerate}
+\end{theorem}
+
+These estimates allow the core and its price to be fixed arbitrarily
+in the stated class. The implicit constants can depend on the end.
+The choice of cut and the factors $c_\pm$ refer to the same indexing
+of the working columns.
+
+\section{The orientation of the ray}\label{s:transpose}
+We give the details of the transfer to the ungrounded case.
+The original columns are all active in every optimizer, as are
+the rows of all bridges. This follows from \cite[Lemma 2.1 and
+Corollary 3.1]{B}, since the exterior price is $4/\pi<t$.
+The working orientation has a crucial property at a cut before
+a late working column. In the detached left part there is a
+linear relation on \emph{all} its columns between active rows
+involving the final row with nonzero coefficient. In the grounded
+case use the active ground of \cite[Lemma 2.1]{L}. In the other
+case sum the original columns on the left, with signs from the
+bipartition of the original column graph. Each internal edge
+cancels, including every edge of a cycle, and the last vertex
+has coefficient of absolute value one.
+
+\begin{lemma}\label{l:decay}
+The asymptotic for the masses in Theorem~\ref{t:main} holds.
+\end{lemma}
+\begin{proof}
+For $t\le1.276829$ only the grounded case occurs, by
+\cite[Theorem 1.1]{U}. Apply \cite[Theorem 1.1]{M} on the bare
+tail. In $(1.276829,1.278215)$ the shapes are those of
+\cite[Theorem 1.1]{G}. Additional marks after the first and
+allowed tip marks in the two-short-arm case have strict slack
+by \cite[Theorem 1.2]{D}. Every optimizing probability gives
+them zero mass, by equality in the trace bound. The reduced
+bases in the working orientation have an optimizer with the
+claimed estimate by \cite[Theorem 2.1]{V}. To see proportionality
+for any other optimizer, one can use the stability argument in
+the next lemma with this single reference optimizer.
+
+For $t\ge1.278215$ the grounded assertion is
+\cite[Theorem 1.1]{H}. In the other case we spell out why
+the same proof works in the transpose. At a late cut the
+entering function is
+\[
+ J_i(s)=w_{i-1}\big\langle e,s^2(s^2+H_-^2)^{-1}e\big\rangle,
+\]
+where $H_-$ is the symmetric adjacency on the left, weighted
+on both sides by square roots of the masses, and $e$ is the
+last row coordinate. The relation above divided by square roots
+of the active row masses shows $J_i(0+)>0$. The pair recurrence
+of \cite[Section 2]{H} and its cut lemma now apply verbatim
+with zero shunts. In fact the Chebyshev estimate there can
+use $4/\pi$ as exterior price, giving
+\[
+     \limsup (p_i+w_i)^{1/i}\le
+        \exp(-4\operatorname{arcosh}(t\pi/4))<.71.
+\]
+For the first five columns of the cut table one has the original
+stronger comparisons with $1-c$ at the corresponding prices.
+For the remaining three, $.71<1-.275$. Thus the conductance
+recursion by itself gives the required arbitrarily late cuts.
+The bare solver \cite[Lemma 3.1]{H} uses only the normalized
+resolvent mixture with this mass at zero. Replacing the bare
+tail with its output is optimal by trace comparison on the
+common active support. The induction in \cite[Section 3]{H}
+uses the two plain preceding sites and yields equality of all
+new masses with the original ones. This proves the claim.
+\end{proof}
+
+\begin{lemma}\label{l:attach}
+The full attachment theorem of \cite[Theorem 1.1]{T} applies in
+the working orientation. Thus one can attach an arbitrary rooted
+mask $B$ at the cut by a single entry to the preceding row, provided
+the same attachment to a left-infinite bare ray has norm at most
+a fixed $h<t$, $h\ge T_2$ with $T_2$ the fully marked path price.
+The resulting change is
+\[
+ q^n\big(c_+\Phi_q(B)_+-c_-\Phi_q(B)_-+O(\rho^n)\big)
+\]
+uniformly over these attachments, with the universal response
+of that theorem. Here $a_\pm=\max(\pm a,0)$.
+\end{lemma}
+\begin{proof}
+We detail the stability input even if only one optimizer is
+known to have the asymptotic of Lemma~\ref{l:decay}.
+For a grounded end this is already the general case of
+\cite[Theorem 1.1]{T}, using \cite[Theorem 1.2]{S}.
+
+In the other case take a spanning tree of the original column
+graph among the active edges, using connectedness of the active
+support. Use its edges as independent working columns. All
+remaining edges are in the finite core and are signed sums of
+tree edges, by taking the alternating sum along the tree path.
+The same identities hold for their vectors after projection into
+the span of the working row vectors. That projection is allowed
+also for inactive columns and fixes all active column vectors.
+Indeed the two active spans agree, and all working rows are
+active. Denote the column vectors of the tree by $f_i$, their
+Gram by $X$, the coefficient vector of the full working column
+$j$ in the selected columns by $v_j$, and the rectangular matrix
+on the selected columns by $M$. Use signs giving differences
+along the ray. Set
+\[
+           P=\sum_j p_j v_j v_j^*,\qquad
+           L=M^* \diag(w)M ,
+\]
+where $w$ lists all working row masses and $p$ all working column
+masses. The matrix $P$ is diagonal on the late ray and has a
+positive definite finite block. Equality of the two weighted
+vector covariances gives $XPX=L$ in matrix entries. In fact
+testing the two covariances on $f_i,f_k$ gives exactly these two
+entries. The covariance equality follows from the polar equality
+in the trace bound as in \cite[Section 2]{V}.
+
+On the tree the incidence matrix of a finite initial tree has
+independent edge columns. Thus its vertex rows control the initial
+coordinates, with positive weights. More explicitly include the
+first outgoing edge as a coordinate and all vertices through its
+left endpoint as rows. The finite matrix is square and nonsingular
+by leaf elimination or the alternating relation above. The
+weighted successive-difference estimate of \cite[Lemma 2.1]{L}
+then gives $cP\le L\le CP$ on the whole space. Since
+$P^{1/2}XP^{1/2}$ is positive of finite trace and its square is
+$P^{1/2}LP^{1/2}$, the same square-root argument gives $c'I\le
+X\le C'I$. In particular the selected columns admit a bounded
+dual family in their span in the sense of bounded synthesis.
+Its late members are dual against \emph{all} working columns,
+since omitted edges involve only the finite tree. The late
+working rows are the successive differences of those dual vectors.
+The translated resolvent argument of \cite[Lemma 2.2]{L} gives
+the same Laurent limits of $X,X^{-1}$. The comparison with
+$P^2$ is unchanged, and every fixed window in the recentered
+coordinates eventually misses the finite block.
+
+These are all the Gram inputs to the backward equation in
+\cite[Sections 2--3]{S}. In the local covariance tests at
+$(i,i)$ or $(i,i+1)$ the non-tree columns make no contribution
+against the late dual vector, for \emph{every} trial. In particular
+the two norms on the right in its Lemma~2.1 still use precisely
+the two adjacent row masses and the single tested column mass.
+The same scalar equation therefore bounds
+\[
+ \sum_{i>I}\Big((\sqrt{P'_i}-b\sqrt{p_i})^2+
+                  (\sqrt{W'_i}-b\sqrt{w_i})^2\Big)
+ \le C\big(t\|y\|_1-\Tr|D_y A D_y|\big)
+\]
+for all nonnegative summable trials $y$ with tail masses
+$P'_i,W'_i$, where $b=\sqrt{W'_I/w_I}$, $D_y=\diag\sqrt y$
+and $A$ is the symmetric adjacency. This yields proportional
+tails at every optimizer and completes the argument in
+Lemma~\ref{l:decay}. Compactness of the optimizing probabilities
+and positivity on the late ray give $0<c_-\le c_+<\infty$ as
+in \cite[Section 2]{T}.
+
+The normalization, pressure and exchange estimates of \cite{T}
+now go through. In addition to stability, the conditional input
+estimate and the cross estimate there need the left relation
+given at the start of this section. It persists on approaching
+any maximizing probability since it uses only active rows and
+holds even on inactive columns. This last point allows columns
+of zero mass on a cycle to become positive in the approaching
+trials. All other estimates use only a finite left part,
+ordinary path recursions, the asymptotic masses and the exterior
+gap. Strict negativity for the empty attachment follows from the
+same stability bound and stopping argument of \cite[Section 4]{S}.
+\end{proof}
+
+\section{A test with fixed masses}\label{s:gain}
+Let $B_0$ be a path of length four rooted at the middle vertex.
+Obtain $B_1$ by prefixing one vertex, the new root, joined by
+one edge to the middle. When discussing shapes, lengths refer
+to edges in the graph of entries. Each attachment to a left
+bare ray gives, up to orientation, a column tripod with lengths
+$1,1,\infty$ in the column graph. Its norm is strictly below
+$t_*$ by the upper test with all columns from $15$ marked
+in \cite[proof of Theorem 1]{F}. Thus Lemma~\ref{l:attach}
+applies, and it remains to show
+\[
+                \Phi_q(B_0)>.03,\qquad \Phi_q(B_1)>.01.
+\]
+
+In units $c_+q^n$ take a fixed optimizer attaining $c_+$ on
+the left. For the limiting input at the cut write $R=1/J$,
+so
+\begin{equation}\label{eq:rec}
+ R(s)=\frac{1+q}{2}
+        +\frac{q}{1/R(qs)+(qs)^2},\qquad
+ \frac{1+q}{2}\le R(s)\le\frac{1+q}{2(1-q)} .
+\end{equation}
+Indeed adding column $p$ and forward row $w$ changes $J^{-1}$
+to $1/w+1/(J+s^2/p)$. Use $p_i=q^i,w_i=d q^i$ on $i<0$
+and start with a single row at the far left. Summability of
+the reciprocal row masses gives the indicated limit, as in
+\cite[Section 3]{T}. The actual inputs in the chosen units
+converge to this one by the same argument. A discrepancy in
+the initial reciprocal never increases in passing a pair, and
+the late log mass errors are summable. In particular the initial
+reciprocal is finite at frequency zero by the active relation.
+
+Use pressure equal to energy $\Tr|D_y A D_y|$ minus $t$ times
+total mass. Adjoining a finite part adds to the energy the
+integral of the logarithm of the determinant ratio for
+$I+\mathrm i D_y A D_y/s$, with $d\mu=2\,ds/\pi$,
+$0<s<\infty$. This follows by pairing the opposite eigenvalues
+and integrating $\log(1+x^2/s^2)$. On the bare tail the addition
+of column zero with forward row therefore gives the energy
+\[
+       E=\int\log D(s)\dm,\qquad
+       D(s)=1+(J(s)+d)/s^2.
+\]
+The subsequent additions give $q^i E$ by rescaling both the
+masses and the frequency. Hence the limiting conditional pressure
+of the old tail is
+\[
+               \frac{E-t(1+d)}{1-q}.
+\]
+For clarity, the scaled actual right masses converge termwise
+to the same geometric list and are bounded by a fixed multiple
+of that list by Lemma~\ref{l:decay}. Each pair contributes at
+most $2\sqrt{p_i(w_{i-1}+w_i)}$ to energy in these units, using
+$J_i\le w_{i-1}$. Thus the limit commutes with the sum. Each
+fixed integral converges by the same bound on the argument of
+the logarithm.
+
+On $B_\epsilon$ use these trial masses, with $p$ at the middle,
+$a$ on each neighbor along an arm and $b$ at each tip.
+\[
+\begin{array}{c|cccc|c}
+\epsilon&\text{prefix vertex}&p&a&b&M_\epsilon\\\hline
+0&\text{absent}&4/3&5/8&1/4&37/12\\
+1&1&9/10&1/3&1/10&83/30
+\end{array}
+\]
+Here $M_\epsilon$ is the total mass. With $v=1/s^2$ and
+$F=1+abv$ the energy increment is $E_\epsilon=\int\log
+D_\epsilon(s)\dm$ where
+\[
+\begin{aligned}
+  D_0&=F\big((1+pJv)F+2pav\big),\\
+  D_1&=F\big((1+(J+p)v)F+2pav(1+Jv)\big).
+\end{aligned}
+\]
+These are the successive Schur complements. Each arm contributes
+a factor $F$ and adds $pav/F$ at the middle. In the second case
+the prefix vertex contributes $1+Jv$ and adds $pv/(1+Jv)$ there.
+As above the integrals are limits for the actual input.
+
+With $b_0=.03,b_1=.01$, our scalar check is
+\begin{equation}\label{eq:test}
+ (1-q)(E_\epsilon-b_\epsilon)-E+
+       t\big(1+d-(1-q)M_\epsilon\big)>0 .
+\end{equation}
+The trial replacing the old tail has total mass $1+O(q^n)$
+in the original units. Its pressure divided by $c_+q^n$ tends
+to the difference between the two limiting conditional pressures,
+which exceeds $b_\epsilon$ by \eqref{eq:test}. The trace lower
+bound and Lemma~\ref{l:attach} imply $\Phi_q(B_\epsilon)>b_\epsilon$.
+Together with $A(q)=-\Phi_q(\varnothing)$ and
+$C_\epsilon(q)=\Phi_q(B_\epsilon)$ this gives Theorem~\ref{t:main}.
+
+\section{Certificate for the strict inequalities}\label{s:certificate}
+Run \texttt{python3 -B ray-terminal.py}. The check uses standard
+Python integers and rational arithmetic. It takes $788$ accepted
+subintervals of $.54\le q\le.769$ with maximum bisection depth
+$12$. The series for $T^2$ at the two endpoints is bounded using
+$40$ terms and $2q^{40}/(1-q)^3$ for the discarded denominator
+sum. Thus the interval contains all the required $q$, using
+$t_*>1.27507$ from \cite{F}. The coefficient of $t$ in
+\eqref{eq:test} is positive, so $1.275$ is used there.
+
+Here are details of the quadrature guarantee. For each of the
+three integrals replace $\int f(s)\dm$ by
+\[
+     \frac{2h}{\pi}\sum_{j\in\mathbb Z}s_j f(s_j),\qquad
+            s_j=(3/2)^j,\quad h=\log(3/2).
+\]
+The relative error is at most
+\[
+        \frac4{\exp(\pi^2/h)-1}<10^{-8}.
+\]
+Indeed first take a finite left path. Adding vertices one at a
+time gives a sum of nonnegative integrals of $1/(s^2+x)$ in $x$.
+To see this, the logarithm for each added vertex is a sum of
+$\log((s^2+a)/(s^2+b))$ with $a\ge b\ge0$ by interlacing the
+positive eigenvalues of the symmetric dilation and then squaring
+them, using zero padding. Each term is the integral over $[b,a]$.
+For $x>0$ the kernel after the change $s=e^v$ is a translate
+of $\operatorname{sech}(v)/(2\sqrt x)$. Its periodization
+has relative Fourier coefficients of absolute values
+$\operatorname{sech}(\pi^2 k/h)$, by the Fourier integral for
+$\operatorname{sech}$, also obtained by shifting the contour
+by $\mathrm i\pi$. The sum at $k\ne0$ is bounded as stated.
+Nonnegative integration preserves the estimate. Passing to the
+infinite input is justified both in the integral and the sum
+by the displayed determinant formulas and the upper bound on
+$J$. For the numerical inequality $\pi^2/h>24$, and the script
+checks $e^{24}>1+4\cdot10^8$ by partial summation of its series.
+
+Keep $|j|\le40$. For the lower bounds on $E_\epsilon$ discard
+the tails. For the upper bound on $E$, use $J+d<3$ and
+$\log D\le 2+2|\log s|$ below one, $\log D\le3/s^2$ above.
+The combined omitted sum including its prefactor is less than
+$4\cdot10^{-6}(1-10^{-8})$ by the geometric series and its
+first moment. The check uses $h<.41$ and $2/\pi<2/3$.
+Use $3.14159<\pi<3.14160$ for the finite sums.
+
+The scale for integer enclosures is $D_*=3\cdot10^{34}$.
+For each interval unroll \eqref{eq:rec} through $36$ steps
+using the elementary bounds there at the last argument. The
+squared frequency factors use lower and upper powers of the
+two endpoints rounded outwards. Each positive division uses
+the indicated floor or ceiling. The determinant ratios are
+increasing in $J$, and the pivot ratio also in $d$.
+For the logarithm of a rational at least one, remove a power
+of two to get $1\le y\le2$, then use
+\[
+        2\sum_{i=0}^{19}\frac{x^{2i+1}}{2i+1},\qquad
+                  x=(y-1)/(y+1).
+\]
+The same rule gives $\log 2$ and $h$. Each reduced logarithm
+is rounded down with error less than $10^{-19}$, since the
+tail is at most $2(1/3)^{41}/(41(1-1/9))$ and the floors
+cost at most $10^4/D_*$. For the latter bound, each successive
+power incurs at most four additional units in this scale,
+using $x\le1/3$. The bit length difference bounds the removed
+exponent. These bounds prove every comparison of the test.
+
+\begin{thebibliography}{R}
+\bibitem{B}\href{balance.tex}{Balance on an infinite incidence graph and second accumulation of Schur norms}.
+\bibitem{D}\href{dormant.tex}{An isolated second accumulation point of Schur idempotent norms at row degree two}.
+\bibitem{F}\href{fork-prices.tex}{A gap at the free-singleton threshold for row-two Schur norms}.
+\bibitem{G}\href{gates.tex}{A window of the row-two accumulation set with a single branching vertex}.
+\bibitem{H}\href{sided-high.tex}{Eventual inactivity of arbitrary singleton rows on incidence rays at high prices}.
+\bibitem{L}\href{lambert.tex}{When is a distant singleton free? Two geometric profiles and an odd divisor sum}.
+\bibitem{M}\href{sided-middle.tex}{One block of small singleton masses forces a free continuation of an incidence ray}.
+\bibitem{S}\href{ray-stability.tex}{A backward equation for Schur optimizers and the scale of a remote change}.
+\bibitem{T}\href{ray-tangent.tex}{The leading price of an arbitrary remote attachment on a grounded incidence ray}.
+\bibitem{U}\href{bare-ends.tex}{The unmarked ends in the row-two Schur spectrum and a comparison uniform in the surrounding matrix}.
+\bibitem{V}\href{velocity.tex}{Reflection at a row-two norm and a positive sum of local errors}.
+\end{thebibliography}
+\end{document}

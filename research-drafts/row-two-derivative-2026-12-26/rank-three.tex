@@ -1,0 +1,789 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,left=.97in,right=.97in,top=1in,bottom=.96in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools}
+\usepackage{array,longtable,booktabs}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{link}{RGB}{8,75,102}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\U}{\mathcal U}
+\newcommand{\K}{\mathcal K}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\newcommand{\schurdoc}[2]{\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/#1}{#2}}
+\newcommand{\file}[1]{\schurdoc{#1}{\texttt{#1}}}
+\emergencystretch=2em
+\hypersetup{pdftitle={The third derivative of the row-two Schur spectrum}}
+\title[The third derivative of the row-two spectrum]{The third derivative of the row-two Schur spectrum}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+For Schur multiplication by zero--one matrices with at most two
+ones per row, we reduce the stabilization of the derived sets to
+an explicit finite certificate. The calculation constructs an
+optimizer on each actual infinite mask in a cylinder of binary
+sequences. It allows all possible choices of the still unspecified
+rows. We prove rigidity of the two-sided electrical equations in
+a quantitative neighborhood, and give a bound of 1569 on the
+last active ray singleton for every certified cylinder. We describe
+the resulting rank-three conclusion, including the exact second
+derivative outside the perfect kernel, conditionally on completing
+the finite partition. The last section of the main text specifies
+the verified part.
+\end{abstract}
+\maketitle
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section{The spectrum and the reduction}\label{s:spectrum}
+
+For a zero--one matrix $A$ let $s(A)$ be the norm of the map
+$B\mapsto A\circ B$, acting on bounded operators between the two
+complex coordinate Hilbert spaces. Fix a column bound $b\ge3$ and a
+girth lower bound $g$. Either may be infinite. Write
+\[
+ \D=\{s(A): A\text{ has row degrees at most }2,\ \text{column degrees at most }b,\
+                      \text{girth at least }g\}.
+\]
+We allow infinite matrices. Girth refers to the bipartite graph
+of entries, with an edge for each one. A girth lower bound of
+infinity means a forest. Write $D'$ for the set of accumulation
+points of a set $D\subset\R$, and $\K(D)$ for the largest perfect
+subset of a closed set $D$. The rank is the first index at which
+successive derivatives agree, starting with $D$ at index zero.
+The set $\D$ is compact. For closedness use stability under
+restrictions and countable disjoint sums as in \cite[\S3]{real}.
+For the upper bound $\sqrt2$, take orthonormal column vectors and
+use the rows themselves.
+
+After removing empty and repeated rows and columns, form the simple
+\emph{column graph}. Its edges are the rows with two entries.
+A singleton row is a \emph{mark} on its column. Reduction preserves
+the norm and the bounds. In this terminology a path with every
+vertex marked is still a path in the column graph. The bound $b$
+counts a mark in addition to incident edges. An \emph{end} has a
+finite connected core continued by one infinite ray, with an arbitrary
+set of marks. We call it \emph{grounded} if it has at least one mark
+or its column graph has an odd cycle. A bare ray has no marks.
+
+Let $\sigma_0$ be the price (Schur norm) of a double ray with a single
+leaf in the graph of entries, and $T_2$ the price with a leaf on
+every second vertex. Thus $T_2$ uses a fully marked double ray in the
+column graph. Let $Y_j$ be the unmarked column tripod with arms of
+lengths $1,j,\infty$, where the lengths count \emph{column edges}.
+Put $\lambda=s(Y_\infty)$. One extra column edge adds an arm of
+length two in the graph of entries. With $t_*$ defined below, the
+thresholds satisfy
+\[
+ \frac4\pi < \sigma_0 < T_2=1.2749984877\ldots
+       < t_*=1.2750741255\ldots <\lambda<1.282407<\sqrt2.
+\]
+Write $Q$ for an unmarked column square with a bare infinite ray
+attached at one vertex. Define
+\[
+ y_j=s(Y_j),\qquad u=s(Q),\qquad
+ \U=\{y_j:j\ge2\}\ \cup\
+ \begin{cases}
+  \{u\},& g\le8,\\
+  \varnothing,&g>8 .
+ \end{cases}
+\]
+By \cite[Theorem 1.1]{bare},
+$1.2773392094<y_2<u<y_3<y_4<\cdots\to\lambda$.
+The set $\U$ gives exactly the ungrounded end prices in $(t_*,\lambda)$.
+
+\begin{theorem}[Reduction to a finite certificate]\label{t:main}
+Assume the continuation test in Section~\ref{s:certificate}
+covers all 366 lower cylinders of Table~\ref{tab:words}. Then
+\[
+ \boxed{\begin{aligned}
+    \D'''&=\K(\D)=\D'\cap\big([\sigma_0,t_*]\cup[\lambda,\sqrt2]\big),\\
+    \D''&=\K(\D)\ \dot\cup\ \U .
+ \end{aligned}}
+\]
+The rank is exactly three, for every $b,g$ above. The conclusions
+also hold with the two sides interchanged.
+\end{theorem}
+
+\begin{theorem}[The scattered interval]\label{t:shape}
+Under the same hypothesis the following statements hold.
+\begin{enumerate}
+\item Every grounded end of price $t\in(t_*,\lambda)$ has a finite
+prefix beyond which all choices of marks have exactly the same
+price. All later singletons fit simultaneously at squared lengths
+strictly less than $t$, with a uniform positive margin on that end.
+Every optimizer gives them zero mass.
+\item $\D'\cap(t_*,y_2)$ is finite. In the gap between any two
+successive elements of $\U$, the entire set of accumulation points
+of $\D$ is a single strictly decreasing sequence tending to the
+lower endpoint. Near that endpoint it is indexed by the first
+added mark, and its successive distances from the endpoint have a
+limiting ratio strictly between zero and one.
+\item Every $t\in\D'\cap(t_*,\lambda)$ is a limit of isolated finite
+mask prices from both sides. The compact sets
+$\D\cap[y_2,\lambda]$ and $\D'\cap[y_2,\lambda]$ are homeomorphic
+to the ordinal spaces $\omega^3+1$ and $\omega^2+1$, respectively.
+\end{enumerate}
+\end{theorem}
+
+The analytic issue is that a bound $p_{i+k}\le C\rho^k p_i$
+on column masses permits oscillation of successive ratios. We
+construct the masses, including the finite core, before applying
+a local uniqueness theorem to their translates. The quantitative
+bounds in this article are independent of $b,g$. In particular, the
+only trees we need to test have column degrees at most three.
+
+\subsection{Earlier reductions}\label{s:previous}
+We record the precise inputs to the proof.
+Outside $(T_2,\lambda)$ and below $\sqrt2$, \cite[Theorem 1.2]{kernel}
+gives $\D''=\K(\D)=\D'\cap[\sigma_0,\sqrt2)$ on the indicated
+set. Throughout $(T_2,t_*)$ we have $\D''=\K(\D)=\D'$ by
+\cite[Corollary 1.2]{low}. The threshold $t_*$ itself has a
+neighborhood disjoint from $\D'$ by \cite[Theorem 1]{threshold}.
+The remaining interval is
+\[
+                         I_+=(t_*,\lambda).
+\]
+The price of the fully marked path is strictly below every
+price considered there. By \cite[Theorem 1.1]{rank}, on compact
+subintervals $\D'$ is exactly the set of end prices there, with
+only finitely many cores needed. A change in the marks arbitrarily
+far out has uniformly small effect on the price
+\cite[Theorem 2.1]{rank}.
+
+The second derivative in $I_+$ consists of the ungrounded end
+prices and the prices of two kinds of grounded ends
+\cite[Theorem 1.1]{rank}. One possibility is a finitely marked
+end for which a single new mark arbitrarily far out can increase
+the price. The other is an end for which every optimizing probability
+gives positive mass to infinitely many singletons.
+The first possibility is excluded by \cite[Corollary 1.2]{middle}.
+The second requires $t\le1.276829$ and a positive relative
+singleton mass somewhere in every sufficiently late block of a
+fixed length. The block length and the relative lower bound can
+be chosen uniformly here, using the gap about $t_*$. We will
+exclude the second possibility by producing even one optimizer
+with finite singleton support for each such end.
+
+\subsection{The lower cylinders}
+By the shape argument of \cite[proof of Theorem 1]{threshold},
+every candidate in $(t_*,1.276829]$ has an unmarked initial
+column 0 with two short arms of one column edge apiece and a ray
+with successive columns $1,2,\ldots$. Call this tree a fork.
+Marks on either short tip or through ray column 11 already imply
+that all marks beyond column 23 are free simultaneously with
+strict slack \cite[Theorem 1]{early}. With unmarked tips and no
+ray mark through 11, comparison with every ray column from 12 on
+marked gives the upper bound
+\[
+             t\le M,\qquad 1.2751590667<M<1.2751590669 .
+\]
+That comparison fork has the same price with just marks 12
+through 22. At equality the same factorization supplies strict
+slack from 23 on. This leaves unmarked tips and a first mark at
+12, 13 or 14, since even all marks from 15 on give a price below
+$t_*$.
+
+\begin{table}[ht]
+\caption{The threshold partition of \cite{threshold}. Each word starts
+at ray column 1. A lower test bounds the price from below.}
+\label{tab:words}
+\begin{tabular}{rrrr}
+\toprule
+First mark&Lower tests&Upper tests&Maximum word length\\
+\midrule
+12&13&7&31\\
+13&209&145&57\\
+14&144&92&61\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A cylinder consists of all infinite binary mark sequences beginning
+with a specified finite word. The labels in Table~\ref{tab:words}
+refer to the direction of a price bound. An upper test, with all
+subsequent marks present, puts the whole cylinder strictly below
+$t_*$. A lower test, using only prescribed marks, puts the whole
+cylinder strictly above $t_*$. In fact on each of those 366
+\emph{lower cylinders} there is the quantitative separation
+\begin{equation}\label{eq:separation}
+ t>1.27507412558577642586,\qquad
+ t_*<1.27507412558577642583264935 .
+\end{equation}
+These are consequences of rational inequalities about finite
+witnesses. The trials used later will never be asked to decide on
+which side of this threshold their exact prices lie.
+
+\section{The actual and translated price equations}\label{s:prices}
+
+\subsection{Positive masses and the Gram identity}
+For the fork put positive masses $p_i$ on columns, $w_{ij}$ on
+edge rows, and $z_i\ge0$ on singletons, with zero at missing
+singletons. The units are common to the two sides. Take
+$\sum_i p_i+\sum_{ij}w_{ij}+\sum_i z_i<\infty$. By signs on the rows
+and columns we may represent edge rows by $v_{ij}=\delta_i-\delta_j$.
+Write
+\[
+ P=\diag p,\qquad L=\sum_{ij}w_{ij}v_{ij}v_{ij}^*+\diag z,\qquad
+ H=P^{1/2}LP^{1/2}.
+\]
+For a candidate solution assume a positive singleton somewhere,
+$w_i=w_{i,i+1}\asymp p_i\asymp p_{i+1}$ on the ray,
+$0\le z_i\lesssim p_i$, and
+$p_{i+k}\le C\rho^k p_i$ for all $i,k\ge0$ with $\rho<1$.
+Then $L\asymp P$ in quadratic forms. Indeed start at the positive
+ground and bound each coordinate on the core by the energy on a
+fixed finite path. On the ray telescope from the root. After
+weighting coordinates and differences by $\sqrt{p_i}$ and
+$\sqrt{w_i}$, respectively, the kernel for recovering coordinates
+is bounded by a constant times $\rho^{(i-j)/2}$ for $j\le i$.
+The reverse estimate follows by bounding each squared difference
+by twice the sum of squared endpoint values.
+
+Define $X$ by $P^{1/2}XP^{1/2}=H^{1/2}$. Operator monotonicity of
+square root gives $X\asymp I$. Write $Y=X^{-1}$. Then
+\[
+ XPX=L,\qquad c_i=X_{ii},\quad a_{ij}=v_{ij}^*Yv_{ij},
+             \quad b_i=Y_{ii}.
+\]
+Here $c,a,b_i$ are squared costs, respectively of the columns,
+the edges and the possible singletons. For columns use vectors
+of Gram $X$. Their biorthogonal vectors have Gram $Y$ and
+represent the corresponding singleton rows. Taking differences
+represents all edges. In particular \emph{all} costs are computed
+against the same columns.
+
+\begin{lemma}\label{l:price}
+If $c_i=a_{ij}=t$ and at every available singleton
+\[
+                  b_i\le t,\qquad z_i(t-b_i)=0 ,
+\]
+then the fork has norm $t$ and the masses, normalized to total
+one, form a maximizing probability. At any further sites where
+$b_i\le t$ one may insert all the corresponding singletons
+simultaneously. Every optimizer gives zero mass to a singleton with
+strict slack in this factorization.
+\end{lemma}
+\begin{proof}
+The factorization gives the upper bound. By the trace identity
+\[
+  t\sum p_i=\Tr(PX)=\Tr(LY)
+                 =t\left(\sum w_{ij}+\sum z_i\right),
+\]
+the two total masses agree. Weighting the signed matrix on the two
+sides by square roots of the corresponding masses gives trace norm
+$\Tr H^{1/2}=\Tr(PX)$. Dividing by the common total gives the
+matching trace lower bound. Equivalently, in the symmetric dilation
+one divides twice this trace norm by the sum of both totals.
+Equality forces all vectors with positive mass in any maximizing
+test to have squared length $t$ in the displayed factorization,
+by the Hilbert--Schmidt product bound. The same comparison works
+with the new rows present and zero test mass on them. For the
+symmetric trace formula and the use of countably many masses
+see \cite[proof of Theorem 2.1]{rank}.
+\end{proof}
+
+\subsection{A response at each frequency}
+For $s>0$ put
+\[
+  G(s)=P^{1/2}(H+s^2 I)^{-1}P^{1/2}
+       =(L+s^2 P^{-1})^{-1},\qquad d\mu(s)=2\,ds/\pi .
+\]
+The second formula is the Green function with an extra shunt
+$s^2/p_i$ at each vertex. Spectral calculus gives, on finite
+vectors,
+\begin{equation}\label{eq:green}
+    Y=\int_0^\infty G(s)\,d\mu(s),\qquad
+    c_i=\int_0^\infty \frac1{p_i}
+            \left(1-\frac{s^2G_{ii}(s)}{p_i}\right)d\mu(s).
+\end{equation}
+For the second equality use the scalar integral for
+$H(H+s^2 I)^{-1}$. For the first, by $H^{1/2}\asymp P$,
+$H^{-1/4}P^{1/2}$ is bounded with bounded inverse on its range,
+which is dense by the same comparison.
+The input $J_i(s)$ is the conductance from the left into $i$,
+excluding both shunts at $i$. It satisfies
+\[
+ \frac1{J_{i+1}(s)}=\frac1{w_i}+
+             \frac1{J_i(s)+z_i+s^2/p_i}.
+\]
+The analogous recursion from the right and parallel addition give
+$1/G_{ii}$. Keeping the two central vertices for an edge gives
+its full $2$ by $2$ Green matrix. In particular, a finite core
+enters through a \emph{function} of $s$. The resistance at zero
+alone supplies a bound for some estimates but does not give the
+integrals in \eqref{eq:green}.
+
+\subsection{Two-sided equations}
+Use the ratios
+\[
+      q_i=p_{i+1}/p_i,\qquad d_i=w_i/p_i,\qquad e_i=z_i/p_i .
+\]
+On the whole line $\Z$ take positive $p_i,w_i$ and nonnegative
+$z_i$ with the same comparison and forward decay bounds as on
+the ray. Compute the three prices by limits on principal windows,
+keeping outgoing edges to ground. At every site require
+\begin{equation}\label{eq:two}
+                 c_i=a_{i,i+1}=t,\qquad e_i(b_i-t)=0 .
+\end{equation}
+In this equation a zero $e_i$ leaves $b_i$ unrestricted.
+The masses need not be summable on the left. A common scaling has
+no effect on the prices, by a change of frequency.
+
+These equations arise at a grounded end by translating arbitrarily
+far along the ray, dividing by the central column mass, and
+passing to a subsequence. Bounds on adjacent ratios give compactness
+on every finite window. The passage to prices is justified by
+\cite[\S2]{current} and \cite{windows}. In the application here the
+bounds will be obtained directly. For clarity, the normalized
+left conductance $J_i(p_i s)/p_i$ is bounded above by the
+entering edge in the same units. The bound on its zero-frequency
+reciprocal in Appendix~\ref{ap:B} gives a uniform positive lower
+bound. Two inputs sent through an edge with series map $ab/(a+b)$
+have their difference multiplied by the product of the two
+voltage fractions. On the left the product of these multipliers
+in normalized units through $k$ steps is at most a fixed constant
+times $p_i/p_{i-k}$, by telescoping the conductance ratios. On
+the right the factor is at most $p_{i+k}/p_i$ by the ordinary
+Lipschitz bound. Thus remote input errors vanish geometrically.
+At a fixed central site with $p_i=1$ the bounds at low frequency
+and the extra frequency shunts at high frequency give a dominating
+multiple of $(1+s^2)^{-1}$ in all three integrals. For the
+column price at high frequency use the bound on the incident
+conductances and the singleton shunt. This proves continuity
+in the range used here.
+
+Write $\tau(m)$ for the number of positive divisors and
+$\sigma_1(m)$ for their sum. For $0<r<1$ put
+\[
+ F(r)=\frac{1-r^2}{2r}\sum_{m\ {\rm odd}}\tau(m)r^m,\qquad
+ T(r)^2=\frac{2r(1+r^2)}{(1-r^2)^2}
+                  \left(\sum_{m\ {\rm odd}}\sigma_1(m)r^m\right)^{-1}.
+\]
+By \cite[Theorem 1.1]{lambert}, $F$ increases from $1/2$ to
+infinity and $T$ decreases from $\sqrt2$ to $4/\pi$. Define
+\[
+ F(r_*)=1,\qquad t_*=T(r_*),\qquad
+ T(\sqrt{q_t})=t,\qquad d_t=2q_t/(1+q_t).
+\]
+The bare solution $p_i=q_t^i,\ w_i=d_tq_t^i,\ z_i=0$ of
+\eqref{eq:two} has $b_i=tF(\sqrt{q_t})$. For $t>t_*$ this is
+strictly less than $t$. We need to deduce the bare solution
+without assuming convergence of any ratio.
+
+\begin{theorem}[Local rigidity on $\Z$]\label{t:local}
+For $t_*\le t\le 1.275164$ every solution of \eqref{eq:two}
+satisfying
+\begin{equation}\label{eq:tube}
+ \left|\log\frac{q_i}{q_t}\right|\le .005,\qquad
+ \left|\log\frac{d_i}{d_t}-\frac12\log\frac{q_i}{q_t}\right|\le .001,
+       \qquad 0\le e_i\le .0008
+\end{equation}
+at every site is the bare solution up to scaling.
+\end{theorem}
+
+The proof, including the numerical estimates, is in
+Appendix~\ref{ap:C}. The two equations on the path are solved
+to first order in the singleton masses. Substituting this
+response in the quadratic terms of the last equation gives a
+strict inequality at a site of near-maximal positive singleton
+ratio. The estimate retains its force as $t$ decreases to $t_*$.
+Consequently if an actual optimizer satisfies \eqref{eq:tube}
+eventually at $t>t_*$ in this range, every translated limit
+has the same ratios. Compactness then implies convergence of the
+three ratios, and of $b_i$ to a value strictly below $t$. The
+last implication would be unjustified from summability or even
+uniform geometric decay by itself.
+
+\subsection{What the short periods test}
+We record two results not needed for the finite reduction.
+They are useful for distinguishing restrictions on abstract
+price solutions from restrictions coming from the finite core.
+On $[t_*,1.2751590669]$ a constant column ratio, or a constant
+ratio $w_{i+1}/w_i$, suffices for the bare solution, with no
+smallness assumption \cite[Theorems 1 and 2]{edge}. If
+\[
+           (p_i,w_i,z_i)=q^i(P_i,W_i,Z_i),\qquad 0<q<1,
+\]
+with the last triple periodic of period at most four, all $z_i$
+vanish in this same range \cite{periods}. Indeed for $t>t_*$
+no nonempty set of singleton equality classes is possible, even
+if all its shunts are allowed to be zero. At the threshold
+equality in one class forces the bare solution. The checks of
+periods $2,3,4$ respectively visit $2815$, $86913$ and $4526480$
+boxes, using every nonempty subset of a period. It is the
+\emph{ratios} that are periodic in this test. A periodic string
+of available marks on a ray need not give periodic optimizing
+ratios. Nor would solving \eqref{eq:two} alone exhibit any
+unweighted finite core producing such a solution.
+
+\section{From a finite prefix to every continuation}\label{s:certificate}
+
+A test record $(j,v,L_0)$ consists of a lower cylinder index $j$,
+a binary word $v$ extending its defining word, and an integer
+specifying how many coordinates to retain in one quadratic
+calculation. Use the ordering and numerical tests in
+Appendix~\ref{ap:B}. Throughout the appendices the numbering of
+displayed equations and of results starts afresh in each appendix.
+Their local variables, in particular the matrix $T$, the small
+parameter $\sigma$, the contraction parameter $\lambda$ and the
+gap $g$, are independent of the names for spectral thresholds
+and the girth bound in Section~\ref{s:spectrum}.
+
+\begin{theorem}[Continuation of a verified word]\label{t:leaf}
+Suppose one record passes the test of Appendix~\ref{ap:B} and
+$m=|v|\le70$. For \emph{every} assignment of marks after $v$
+the resulting fork has an optimizing probability whose ratios
+satisfy \eqref{eq:tube} for $i\ge m+48$. Its singleton prices
+are strictly below its norm at every $i\ge1570$. In particular
+any two assignments agreeing through column $1569$ give
+the same norm. Every optimizing probability has zero singleton
+mass from column $1570$ on. The ratios of every optimizing
+probability converge to $(q_t,d_t,0)$.
+\end{theorem}
+
+\begin{proof}
+We detail the implications of a pass. Write $S$ for the prescribed
+set of marks strictly beyond $m$. Fix the root mass equal to one.
+Use reflection symmetry on the short arms, with two variables for
+their column and edge masses. On the ray use the variables
+\[
+           \log d_i-\tfrac12\log q_i,\quad\log q_i,\quad e_i .
+\]
+Through $m$ vary only the singleton masses at the ones of $v$.
+Beyond $m$ allow a variable at \emph{every} column, including
+those outside $S$. Thus the tests are independent of $S$.
+Price $t$ is an additional unknown. The equations are all column
+and edge equalities and the singleton equalities through $m$ on
+the ones of $v$. For optional singletons one must enforce
+\[
+ \begin{cases}
+    e_i=0 & i\notin S,\\
+    e_i\ge0,\quad b_i\le t,\quad e_i(b_i-t)=0 & i\in S .
+ \end{cases}
+\]
+
+Appendix~\ref{ap:A}, Theorem 1 and Proposition 2, proves a
+box criterion for this mixed system. Two details are important.
+First one tests the equations on the path and on the prescribed
+marks after applying an injective linear map. This permits
+subtracting the responses of those equations before testing the
+new singleton inequalities. In controlling nearby optional
+singletons one may give a cap to $u_i=e_i+\alpha_i u_{i+1}$
+and still project to the face $e_i=0$ when $i\notin S$.
+Second one may subtract $\beta_i(t_0-t)_+$ in the optional
+update, with $\beta_i\ge0$ and any price lower bound $t_0$ on
+the fork with just the prescribed marks. At a fixed point of
+the equations tested for equality the column vectors and their
+biorthogonal vectors already factor that smaller fork, even if
+the later prices are unknown. Thus $t\ge t_0$ and the auxiliary
+term vanishes. This permits using the linear term
+$\beta_i(t-t_0)$ in the upper-face bounds, cancelling a large
+response to variations of the early variables with no change in
+the final equations.
+
+The test of Appendix~\ref{ap:B} verifies precisely these hypotheses
+for the infinite system. The finite verification uses the
+following three features.
+\begin{enumerate}
+\item A fixed initial part and a translated finite calculation
+model every output, with two errors for changing the two exteriors.
+Both are \emph{value} errors. The finite linearization is taken
+only after replacing the exteriors.
+\item At each frequency, a product of three Green responses in
+path order reduces to two outside responses and a middle
+factor (Appendix~\ref{ap:A}, Lemma 3). This retains the signs in
+the important part of the second variation. The two series
+recursions give uniform bounds on the discarded and higher terms,
+including the changes of frequency scale in the remote part.
+\item Beyond the finite part the rows of the linear maps are
+shifted copies with some fixed input columns. The injectivity
+test and the estimates of the linear part keep those fixed
+columns. An upper bound for a finite block alone would not imply
+the assertion on bounded sequences.
+\end{enumerate}
+These checks are inclusions and inequalities at the supplied
+real constants. There is no convergence hypothesis on the
+iteration used to find the constants.
+
+The fixed point now exists on the full fork and gives its price
+by Lemma~\ref{l:price}. Its price belongs to $(t_*,M]$ by the
+word and the comparison fork. The last bounds of
+Appendix~\ref{ap:B} place the ratios in \eqref{eq:tube} from
+$n=m+48$ on. Theorem~\ref{t:local} gives convergence, hence strict
+slack eventually. To bound the last possible equality we use
+the quantitative version on the physical ray, Appendix~\ref{ap:D},
+Theorem 1. The incoming resistance bound there is verified
+in Appendix~\ref{ap:B}. By \eqref{eq:separation} and the
+slope test of Appendix~\ref{ap:D},
+$\log(q_{t_*}/q_t)>10^{-18}$. Nine iterations suffice, and
+\[
+              n+120+9\cdot148\le118+120+1332=1570 .
+\]
+The other case of that theorem requires just $n+366$.
+Lemma~\ref{l:price} gives simultaneous free insertions, and
+deleting zero-mass rows preserves the trace witness. The same
+strict slack excludes positive mass there in any optimizer.
+Uniqueness of the optimizing probability also follows from
+\cite[Theorem 5]{recover}, since the exterior price is at most
+$T_2<t$ and there is a prescribed mark. Alternatively every
+optimizer is an optimizer on the same finitely marked mask,
+so the asymptotic formula in \cite[Theorem 1.1]{middle} suffices.
+\end{proof}
+
+\subsection{The finite partition condition}
+Let $v_j$ be the lower word with index $j$. Take the certified
+records with this index, and check that their words are distinct
+and prefix-free, start with $v_j$, have length at most $70$, and
+satisfy
+\begin{equation}\label{eq:kraft}
+                \sum_v 2^{70-|v|}=2^{70-|v_j|}.
+\end{equation}
+The summands count disjoint sets of length-70 extensions. Thus
+these checks cover all infinite sequences in that cylinder.
+The hypothesis of Theorem~\ref{t:main} is that this holds on all
+$366$ indices with all records passing. Each test concerns a
+single finite string. In particular the enumeration never has to
+guess the positive singleton set of the actual optimizer.
+
+\section{The derivatives and the local order}\label{s:consequences}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Assume the partition checks of Section~\ref{s:certificate}.
+All remaining candidates for grounded persistence are covered by
+Theorem~\ref{t:leaf}, a contradiction. Together with the earlier
+reductions this proves $\D''\cap I_+=\U$. The set $\U$ is locally
+finite in $I_+$ and has limit $\lambda$. Hence no point of $I_+$
+belongs to $\D'''$, and in particular none belongs to $\K(\D)$.
+At all other points below $\sqrt2$ the asserted formulas follow
+from Section~\ref{s:previous}. We used here that any perfect
+subset survives every derivative.
+
+We check the top endpoint also for the assertion about $\D''$.
+For finite $b$ let $A$ be the column graph adjacency and set
+$\epsilon=1/(4b^2)$. Use the positive Gram $X=I+\epsilon A$
+on the columns in the original unsigned convention. Since
+$\|A\|\le b$,
+\[
+       X^{-1}\le I-\epsilon A+
+            \frac{\epsilon^2 b^2}{1-\epsilon b}I .
+\]
+Thus representing an edge by a sum of biorthogonal vectors costs
+at most $2-2\epsilon+2\epsilon^2 b^2/(1-\epsilon b)<2$ in
+squared length. The corresponding singleton bound is
+$1+\epsilon^2 b^2/(1-\epsilon b)<2$. The column lengths are
+one. This gives a uniform bound strictly below $\sqrt2$.
+
+For $b=\infty$ take a column star with $m$ leaves and attach one
+infinite bare ray at the center. Its price $x_m$ is strictly
+below $\sqrt2$ by the preceding argument for the individual
+degree bound $m+1$. It belongs to $\D'$ by
+\cite[Theorem 1.2]{real}, applied first at that finite bound,
+also for forests. On the finite star, use uniform edge masses
+and put column mass $1/2$ at the center and $1/(2m)$ at each
+leaf. The rectangular trace test gives
+\[
+ x_m\ge\frac{\sqrt{1+1/m^2}+1-1/m}{\sqrt2}\ \longrightarrow\ \sqrt2 .
+\]
+Eventually $x_m>\lambda$, so $x_m\in\K(\D)$ by
+\cite[Theorem 1.2]{kernel}. Closedness gives $\sqrt2\in\K(\D)$.
+This finishes both equalities. The strict drop from $\D''$ to
+$\D'''$ follows already from $y_2$. Transposing preserves norms
+and the graph of entries up to exchange of the colors.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:shape}]
+For a grounded end of price $t\in I_+$ we now have an optimizer
+using only finitely many singletons. Keep a finite prefix including
+all of these and at least one mark if there are any. Retain the
+whole ray. The resulting finitely marked end is still grounded
+and has the same price, by the trace lower bound. Theorem 1.1
+of \cite{terminal} on that end gives for every optimizer
+\[
+        p_i=Aq_t^i(1+O(\rho^i)),\qquad
+        w_i=Ad_tq_t^i(1+O(\rho^i)),\qquad A>0,\quad0<\rho<1 .
+\]
+Thus \cite[Theorem 1.1]{lambert} gives $b_i\to tF(\sqrt{q_t})<t$
+on the finitely marked end. Take a later cut so this is strict
+with a uniform margin beyond the cut. To preserve any intervening
+marks use an optimal factorization of the original end restricted
+to the finitely marked one. The columns are all active there and
+have the same Gram in every optimal factorization
+\cite[\S2]{lambert}. Therefore all singletons beyond the cut
+can be represented at those same smaller costs against the
+original columns. Equality in the trace bound excludes positive
+mass there for every optimizer. This proves the first assertion.
+In particular every price in $\D'\cap I_+$ has a representative
+consisting of a finite part followed by a bare ray.
+
+Fix $t\in\U$ and its unmarked end $G$. Let $t_n$ denote the price
+on adding just the singleton at column $n$ of the ray. By
+\cite[Theorem 1.1 and Corollary 1.2]{switch}, in some neighborhood
+of $t$ the entire set $\D'$ is
+\[
+           \{t\}\cup\{t_n:n\ge n_0\},\qquad
+           t_n-t=C_G q_t^n(1+O(\rho^n)),\quad C_G>0,\quad \rho<1 .
+\]
+Every further mark is free simultaneously once $n$ is large.
+This is the first mark in the original ungrounded orientation.
+In particular $t_n$ decreases strictly for large $n$ and the
+successive errors have ratio tending to $q_t$. There is no
+approach to $t$ from below in $\D'$. By the gap at $t_*$ and
+Theorem~\ref{t:main} this proves finiteness of $\D'\cap(t_*,y_2)$.
+Between consecutive $t<t'$ of $\U$ the same facts show that
+$\D'$ is infinite and has just finitely many points above
+$t+\eta$ in the open gap, for each $\eta>0$. Hence it is
+enumerated by a single decreasing sequence there.
+
+For any $t\in\D'\cap I_+$ use a representative with a bare
+continuation. In \cite[Theorem 1.1]{terminal}, stopping at the
+appropriate parity and adding a terminal pair of two-edge arms
+in the graph of entries give finite approximations from below
+and above, respectively. More precisely their prices satisfy
+\[
+           t-t_n^-=C_-q_t^n(1+O(\rho^n)),\qquad
+           t_n^+-t=C_+q_t^n(1+O(\rho^n)),\qquad C_\pm>0 .
+\]
+They obey the original degree and girth bounds, including when
+the transpose was used to calculate the asymptotic. For
+$t\notin\U$ both sequences eventually consist of isolated points
+of $\D$, since $t$ is isolated in $\D'$. At $t\in\U$ this holds
+for the lower sequence, and for the upper one we may take isolated
+points just above the $t_n$ of the preceding paragraph. In fact
+we can choose the latter within $o(q_t^n)$ of $t_n$, retaining
+the limiting ratio $q_t$.
+
+Finally put $E=\D\cap[y_2,\lambda]$. It is countable. Its isolated
+points form a countable set, and $\D'\cap[y_2,\lambda]$ is
+countable by the sequence description. Its successive derivatives
+are
+\[
+ E'=\D'\cap[y_2,\lambda],\qquad E''=\U\cup\{\lambda\},\qquad
+ E'''=\{\lambda\}.
+\]
+The endpoint $y_2$ is approached in $\D'$ from the right and
+$\lambda$ is approached by $\U$ from the left, as required for
+these relative assertions.
+
+For completeness, a compact countable subset of the line with
+$k$th derivative a singleton, $k\ge1$, is homeomorphic to
+$\omega^k+1$. For $k=1$ enumerate the isolated points and
+append their limit. For $k>1$ take a decreasing clopen basis
+at the last point, using endpoints in the complement. The
+successive differences are compact clopen sets, each with
+finite $(k-1)$st derivative. Pass to a subsequence of the basis
+so that every difference contains at least one such point,
+starting with the entire space. Split each difference by
+clopen cuts into finitely many pieces with one such point apiece.
+Induction identifies each with $\omega^{k-1}+1$. The ordered
+sum of these pieces followed by the last point has the required
+topology and ordinal type. Apply this first to $E$ and then to
+$E'$.
+\end{proof}
+
+\section{Certificate and replay}\label{s:replay}
+The part of the manifest, \file{fork-cover.txt.xz}, used here contains
+$11\,961$ records. These certify all continuations of 324 lower
+words. The numerical tests and the integer partition check have
+passed on the following ranges, with zero-based indices in
+length then lexicographic order, right endpoint excluded.
+\[
+\begin{array}{lrrr}
+\toprule
+\text{Indices} &[0,7)&[28,59)&[80,366)\\
+\text{Records}&5010&6406&545\\
+\bottomrule
+\end{array}
+\]
+For this version the ranges $[7,28)$ and $[59,80)$ are the unverified
+part of the partition hypothesis. Theorem~\ref{t:leaf} and
+Theorem~\ref{t:local} are independent of the size of this manifest.
+
+Run in the directory of this paper on x86-64 Linux with Python,
+NumPy and a C++17 compiler. The calculations used Python 3.12,
+NumPy 2.3.5 and GCC 14.2, with the arithmetic assumptions of
+Appendices~\ref{ap:B} and \ref{ap:C}. The launcher
+\texttt{leancap-run} shares compute resources in this repository.
+{\small\begin{verbatim}
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+leancap-run python3 -B ray-tube.py
+leancap-run python3 -B ray-depth.py
+leancap-run python3 -B fork-cover.py --stop 7
+leancap-run python3 -B fork-cover.py --start 28 --stop 59
+leancap-run python3 -B fork-cover.py --start 80
+\end{verbatim}
+}
+The switch \texttt{--coverage-only} on \file{fork-cover.py}
+checks just the combinatorial partition. The full command builds
+\file{fork-kernel.cpp} and \file{fork-major.cpp} in a temporary
+directory. Its starting words and initial guesses come from
+\file{fork-prices.json.xz}. For the separate rational threshold
+and early-mark calculations see the replay sections of
+\cite{threshold,early}. For the local and quantitative estimates
+the scripts are \file{ray-tube.py} and \file{ray-depth.py}.
+The independent period tests in \cite{periods} use
+\file{ray-periods.cpp}. They are unnecessary for the rank
+deduction.
+
+\clearpage
+\appendix
+\input{rank-three-estimates}
+\begin{thebibliography}{99}
+\bibitem{real}
+\schurdoc{realization.tex}{Connected realization of the entire Schur
+idempotent spectrum and its accumulation points}.
+\bibitem{kernel}
+\schurdoc{kernel.tex}{The second derivative of the Schur idempotent norm
+spectrum is perfect}.
+\bibitem{rank}
+\schurdoc{rank.tex}{Finite ends, the second derivative and the remaining
+row-two window for Schur idempotent norms}.
+\bibitem{lambert}
+\schurdoc{lambert.tex}{When is a distant singleton free? Two geometric
+profiles and an odd divisor sum}.
+\bibitem{low}
+\schurdoc{sided-rays.tex}{Exponential convergence of the optimal mass
+ratios on a grounded incidence ray}.
+\bibitem{middle}
+\schurdoc{sided-middle.tex}{One block of small singleton masses forces a
+free continuation of an incidence ray}.
+\bibitem{threshold}
+\schurdoc{fork-prices.tex}{A gap at the free-singleton threshold for
+row-two Schur norms}.
+\bibitem{windows}
+\schurdoc{fork-prices-tail.tex}{Finite tests for singleton inactivity
+on incidence rays}.
+\bibitem{current}
+\schurdoc{ray-current.tex}{A signed average forced by persistent
+singleton masses on Schur incidence rays}.
+\bibitem{early}
+\schurdoc{fork-boxes.md}{How far a singleton can matter on a fork}.
+\bibitem{edge}
+\schurdoc{ray-edge.md}{One limiting ratio suffices on an incidence ray}.
+\bibitem{periods}
+\schurdoc{ray-periods.md}{Eliminating short periods in the translated ray equations}.
+\bibitem{recover}
+\schurdoc{ray-rigidity.md}{Recovering an incidence ray from its column Gram}.
+\bibitem{bare}
+\schurdoc{bare-ends.tex}{The unmarked ends in the row-two Schur spectrum
+and a comparison uniform in the surrounding matrix}.
+\bibitem{terminal}
+\schurdoc{ray-terminal.tex}{Two finite approximations to a row-two Schur
+norm at its geometric scale}.
+\bibitem{switch}
+\schurdoc{ray-switch.tex}{The first distant mark at every unmarked
+bipartite end in the row-two window}.
+\end{thebibliography}
+\end{document}

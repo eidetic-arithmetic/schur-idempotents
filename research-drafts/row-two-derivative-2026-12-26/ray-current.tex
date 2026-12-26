@@ -1,0 +1,276 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.95in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\av}[1]{\langle #1\rangle_I}
+\title[Signed averages on incidence rays]{A signed average forced by persistent singleton masses\\ on Schur incidence rays}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+At prices just above the free-singleton transition we give a test
+for eventual inactivity on a grounded incidence ray. It uses long
+intervals on which the ratios of successive column masses change
+little in mean square. The edge masses can oscillate. For persistence
+their normalized increments must correlate positively with the excess
+singleton prices, uniformly on all such late intervals. This forces
+a positive proportion of zero singleton masses on those intervals.
+The proof averages conductances and shunts together and identifies
+the missing normalization by a diagonal identity.
+\end{abstract}
+\maketitle
+
+\section{A test on long intervals}
+Take a finite connected graph on the columns followed by a single
+infinite ray. Each edge gives a row with ones at its endpoints.
+A mark adds a singleton row at its column, with at most one mark
+per column. Assume the presence of a mark or an odd cycle.
+Write $t$ for the Schur multiplier norm and fix a compact interval
+\[
+ K\subset(t_*,1.276829],\qquad t\in K,
+ \qquad t_*=1.27507412558577\ldots
+\]
+where $t_*$ is the singleton transition of \cite[Theorem 1.1]{L}.
+
+Fix any maximizing probability in the symmetric trace formula.
+On the ray let $p_i,w_i,z_i$ denote the masses of column $i$,
+the row joining it to $i+1$, and its singleton, respectively.
+Put $z_i=0$ at an absent singleton. Columns and edge rows are active.
+Write $b_i$ for the inverse column Gram diagonal, i.e.\ the singleton
+price even when no singleton is present. Set
+\[
+ q_i=p_{i+1}/p_i,\qquad d_i=w_i/p_i,\qquad e_i=z_i/p_i,\qquad
+ Q_i=(q_{i+1}-q_i)^2,\qquad J_i=d_i(b_i-b_{i+1}).
+\]
+We call the masses persistent if $z_i>0$ infinitely often. Write
+$\av{f}=|I|^{-1}\sum_{i\in I} f_i$ for a finite interval of indices.
+
+\begin{theorem}\label{t:main}
+There are $A,\eta>0$ and $N\in\mathbb N$ depending only on $K$
+such that for persistent masses every sufficiently late interval
+$I$ of length at least $N$ satisfies
+\begin{equation}\label{eq:current}
+ A\av Q+\av J\ \ge\ \eta .
+\end{equation}
+The initial depth may depend on the end and the probability.
+The same assertion holds, after decreasing $\eta$ and increasing
+$N$ if needed, with $J_i$ replaced by
+\[
+                 H_i=(d_i-d_{i-1})(b_i-t).
+\]
+In particular there is $\delta>0$ depending only on $K$ such that
+if $\av Q\le\delta$ on such an interval, at least $\delta|I|$ sites
+in it satisfy
+\[
+ z_i=0,\qquad |d_i-d_{i-1}|\ge\delta,\qquad |b_i-t|\ge\delta,
+ \qquad (d_i-d_{i-1})(b_i-t)>0 .
+\]
+\end{theorem}
+
+\begin{cor}\label{c:test}
+Suppose for one maximizing probability there are intervals whose
+left endpoints and lengths both tend to infinity with
+\[
+             \av Q\longrightarrow0,\qquad \limsup\av J\le0 .
+\]
+Then all sufficiently late marks can be added or deleted together
+at no cost. All maximizing probabilities have eventually zero singleton
+masses and the bare asymptotics of \cite[Theorem 1.1]{M}.
+The second hypothesis may equally be imposed on $H$. It follows,
+for example, if any one of the following tends to zero on the intervals:
+\[
+ \av{|d_i-d_{i-1}|},\qquad
+ \av{|b_i-b_{i+1}|},\qquad
+ \frac{\#\{i\in I:z_i=0\}}{|I|}.
+\]
+\end{cor}
+\begin{proof}
+The theorem excludes persistence. Apply \cite[Theorem 1.1]{M}
+on a late block of zeros. For the examples use the uniform bounds
+below and $e_i(b_i-t)=0$.
+\end{proof}
+
+Thus it would suffice for rank three at row degree two to find such
+intervals for one optimizer of each remaining grounded end. Indeed
+\cite[Corollary 1.2]{S} settles the lower window, and
+\cite[Corollary 1.2]{M} leaves only persistent masses in the indicated
+upper range in the reduction of \cite[Theorem 1.2]{R}. The gap
+about $t_*$ of \cite[Theorem 1]{F} allows a single compact $K$
+for these ends. The test does not establish that such intervals
+always exist.
+
+\section{The law seen from a late column}
+We record the compactness argument to keep the uniformity over ends
+explicit. By \cite[Section 1]{W}, with constants depending only on $K$,
+eventually
+\begin{equation}\label{eq:bounds}
+ \begin{gathered}
+ W^{-1}p_i\le w_i,w_{i-1}\le Wp_i,\quad 0\le z_i\le Wp_i,\quad
+ W^{-2}\le q_i\le W^2,\\
+ p_{i+k}\le C\rho^k p_i\quad(k\ge0),\qquad 0<\rho<1 .
+ \end{gathered}
+\end{equation}
+The norm outside the core is bounded by the fully marked double
+ray price $T_2<t_*$. By \cite[Theorem 1.1]{M}, in the persistent
+case every sufficiently late block of $D_0$ columns contains some
+$e_i>\eps$, where $D_0,\eps$ depend only on $K$.
+
+Choose a starting index for each persistent optimizer past which
+these facts and the finite enclosures of \cite[Theorem 1.1]{W}
+hold. This gives a uniform bound on $b_i$ a fixed distance farther
+in, by taking a window of fixed size, normalizing the central mass
+to one and using \eqref{eq:bounds}. Move the starting index that
+distance. Let $\mathcal X$ consist of all limits of translates of
+$(q_i,d_i,e_i,b_i)_{i}$, together with $t$, as the center tends
+infinitely far past the chosen start. Allow ends and persistent optimizers
+to vary. Use coordinatewise convergence on $\mathbb Z$. This is a
+compact shift-invariant set by diagonal selection, with $t$ unchanged
+under the shift. In every limit recover $p$ from the ratios and
+$p_0=1$, then recover $w,z$. All bounds in \eqref{eq:bounds} hold.
+Every block of $D_0$ sites contains $e_i\ge\eps$.
+
+Here are the price equations on these limits. Change signs so that
+edge rows are differences. Let $P=\diag(p_i)$ and $L$ be the path
+Laplacian of $w$ with diagonal shunts $z$. On a finite interval
+take principal submatrices, retaining the two exterior conductances
+as connections to ground. Define the positive definite matrices
+\[
+ X=P^{-1/2}(P^{1/2}LP^{1/2})^{1/2}P^{-1/2},
+ \qquad Y=X^{-1}.
+\]
+At fixed interior sites, as both ends recede,
+\begin{equation}\label{eq:prices}
+ X_{ii}\to t,\qquad Y_{ii}\to b_i,\qquad
+ Y_{ii}+Y_{i+1,i+1}-2Y_{i,i+1}\to t,\qquad e_i(b_i-t)=0 .
+\end{equation}
+Indeed these finite matrices use the grounded endpoints just
+outside the interval in \cite[Theorem 1.1]{W}. Rescaling all
+masses leaves $X,Y$ unchanged. On any fixed window their entries
+are continuous in the local data. The errors for the three prices
+tend to zero exponentially in the distance to the endpoints,
+uniformly by \eqref{eq:bounds}. First pass to the translated limit
+at fixed window size, using activity of columns and edges and
+complementarity for the singleton, then enlarge the window.
+
+The identity $LY=XP$ holds on each finite interval. Taking its
+diagonal and using \eqref{eq:prices} gives on $\mathcal X$
+\begin{equation}\label{eq:diag}
+ t=e_it+\frac{d_i}{2}(t+b_i-b_{i+1})
+          +\frac{d_{i-1}}{2q_{i-1}}(t+b_i-b_{i-1}).
+\end{equation}
+Only three entries of a column of $Y$ are needed for this passage.
+
+\section{Averaging with variable edge weights}
+\begin{lemma}\label{l:sign}
+For any shift-invariant probability on $\mathcal X$ with
+$\E Q_0=0$ one has $\E J_0>0$.
+\end{lemma}
+\begin{proof}
+Almost surely all $q_i$ are equal by stationarity. Condition on
+their common value $q$ and on $t$. These are invariant variables,
+so almost every conditional law is stationary. In the rest of the
+proof use expectation under such a law. We have $p_i=q^i$ and
+$W^{-2}\le q\le\rho<1$ since $q^k\le C\rho^k$ for every $k$.
+Write $\bar d=\E d_0>0$, $\bar e=\E e_0\ge\eps/D_0$.
+The last bound follows by summing over one block.
+Define
+\[
+ M=\bar e+\tfrac12(1+q^{-1})\bar d .
+\]
+In \eqref{eq:diag} the expected backward difference term
+$\E[d_{i-1}(b_i-b_{i-1})]$ equals $-\E J_0$. Hence
+\begin{equation}\label{eq:sign}
+             M=1+\frac{q^{-1}-1}{2t}\E J_0 .
+\end{equation}
+
+Average both $d_i$ and $e_i$ at fixed $P$. On each finite window
+the Laplacian depends linearly on these coefficients. The column
+price is concave and the edge price convex in them jointly.
+Indeed the positive square root is operator concave and the
+inverse square root is operator convex. The latter assertion also
+follows by integrating the convex quadratic forms of
+$(P^{1/2}LP^{1/2}+u^2)^{-1}$ over $u>0$. Thus on the averaged
+profile the column price is at least $t$ and the edge price at
+most $t$. For this inference apply Jensen on finite windows and
+pass to the limit. The random prices converge uniformly by
+\eqref{eq:prices}. The averaged matrices are the grounded
+restrictions of the constant profile $w_i=q^i\bar d$,
+$z_i=q^i\bar e$. Their prices converge to the geometric ones
+of \cite[Sections 2--3]{L}. Equivalently, the window bounds
+apply directly to these restrictions on nested intervals, since
+the resistance to the left ground is bounded by the sum of the
+reciprocal edge weights on that side.
+
+Normalize by putting $E=\bar e/M\in(0,1)$. Then
+\[
+                 \bar d/M=2q(1-E)/(1+q).
+\]
+Write $c(E),a(E),b(E)$ for the column, edge and singleton
+prices at these normalized constant coefficients, as in
+\cite[Section 3]{W}. Multiplying $L$ alone by $M$ multiplies
+$X$ by $\sqrt M$ and $Y$ by its reciprocal. Thus
+\[
+              a(E)\le t\sqrt M,\qquad c(E)\ge t/\sqrt M .
+\]
+If $M\le1$, this gives $a(E)\le t\le c(E)$. Recall why this
+is impossible for positive $E$. The constant diagonal identity
+$c(E)=(1-E)a(E)+Eb(E)$ gives $b(E)\ge a(E)$. By the symbol
+comparison in \cite[Section 3]{W}, using \cite[Lemma 5.1]{L},
+this requires $\sqrt q>r_*$ and there is $E^\sharp\ge E$ with
+$b(E^\sharp)=a(E^\sharp)$ and $b\ge c$ throughout $[E,E^\sharp]$.
+The strict inequality $2(1-E)c'(E)>b(E)-c(E)$ of
+\cite[Lemma 3.2]{W} now gives
+\[
+                  t\le c(E)\le c(E^\sharp)<t_*
+\]
+by the marked branch of \cite[Theorem 1.1]{L}. This contradiction
+proves $M>1$. Equation \eqref{eq:sign} gives the strict sign, which
+persists on integrating the conditional laws.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+The compact set of invariant probabilities on $\mathcal X$ admits
+$A,\eta>0$ with
+\[
+                     \E(AQ_0+J_0)\ge 2\eta
+\]
+for all its members. Otherwise take laws with $\E(nQ_0+J_0)<1/n$.
+Boundedness of $J_0$ gives $\E Q_0\to0$. A weak limit contradicts
+Lemma~\ref{l:sign} since $Q_0,J_0$ are continuous. The assertion
+is vacuous if there is no such law.
+
+If \eqref{eq:current} failed with these constants for every $N$,
+for each $n$ we could choose an optimizer and a failing interval of
+length at least $n$ starting at least $n$ sites past its chosen
+start. Average point masses at its successive translates, padding
+the unavailable left coordinates by arbitrary bounded data.
+A subsequential weak limit is supported on $\mathcal X$ by the
+definition of that set and compactness of the ambient product.
+It is invariant since the shift changes the average of a bounded
+test function by at most twice its supremum divided by the length.
+Its integral of $AQ_0+J_0$ is at most $\eta$, a contradiction.
+
+Finally $J_i-H_i=d_{i-1}(b_i-t)-d_i(b_{i+1}-t)$ telescopes with
+uniformly bounded endpoint terms. This gives the assertion for $H$.
+For sufficiently small $\av Q$ the mean of $H$ is bounded below
+by some $h>0$. If both factors of $H$ are bounded in modulus by
+$B\ge1$, at least $h/(2B^2)$ of the sites have $H_i\ge h/2$.
+There both factors have modulus at least $h/(2B)$, and
+complementarity gives $z_i=0$. Taking $\delta$ small enough gives
+all the conclusions.
+\end{proof}
+
+\begin{thebibliography}{M}
+\bibitem{F}\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/fork-prices.tex}{A gap at the free-singleton threshold for row-two Schur norms}.
+\bibitem{L}\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/lambert.tex}{When is a distant singleton free? Two geometric profiles and an odd divisor sum}.
+\bibitem{M}\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/sided-middle.tex}{One block of small singleton masses forces a free continuation of an incidence ray}.
+\bibitem{R}\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/rank.tex}{Finite ends, the second derivative and the remaining row-two window for Schur idempotent norms}.
+\bibitem{S}\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/sided-rays.tex}{Exponential convergence of the optimal mass ratios on a grounded incidence ray}.
+\bibitem{W}\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/fork-prices-tail.tex}{Finite tests for singleton inactivity on incidence rays}.
+\end{thebibliography}
+\end{document}
