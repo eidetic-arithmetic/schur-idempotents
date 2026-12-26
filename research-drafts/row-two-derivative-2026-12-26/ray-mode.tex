@@ -1,0 +1,652 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.94in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dm}{\,d\mu}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ev}[1]{\mathcal{#1}}
+\newcommand{\bo}{b^0}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\kb}{\mathcal B}
+\newcommand{\laa}{\mathcal A}
+\newcommand{\Ca}{\mathcal C}
+\hypersetup{pdftitle={The leading response at the free-singleton threshold}}
+\title[The leading response]{The leading response at the free-singleton threshold}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+On a tail approaching the geometric row-two Schur optimizer,
+the leading response to the past is one real amplitude.
+It travels at the mass ratio $q$. An arbitrary set of optional
+singletons acts on this term through a uniformly contractive
+obstacle problem. We get an error of order $.74^i$ even at the
+transition, where the individual constraints can have zero slack.
+On the whole line a reflected trace identity expresses the
+amplitude as a sum of squares. At the transition a nongeometric
+whole-line solution entering the geometric regime on the right
+must use \emph{every} sufficiently late available singleton.
+\end{abstract}
+\maketitle
+
+\section{The result}
+Let $t_*=1.2750741255857764\ldots$ be the free-singleton price
+of \cite{L}. Take $t_*\le t\le t_*+\epsilon$ with $\epsilon>0$
+sufficiently small. Write
+\[
+ q=q(t),\qquad d=\frac{2q}{1+q},\qquad R=\frac{q}{d(1-q)},
+ \qquad b^0=tF(\sqrt q),\qquad g=t-b^0,
+\]
+where $T(\sqrt q)=t$ in the notation of \cite{L}. Thus
+$q(t_*)=.76806244862598497\ldots$, $g\ge0$, and $g=0$
+only at $t_*$. These are the parameters of the bare solution
+on $\Z$, with column, edge and singleton masses $q^i,dq^i,0$.
+
+Take a forward tail with masses $p_i,w_i,z_i$ at $i\ge0$,
+where row $i$ of edge type joins columns $i,i+1$. Put
+\[
+ q_i=p_{i+1}/p_i,\qquad d_i=w_i/p_i,\qquad e_i=z_i/p_i,
+ \qquad D_i=\log(q_i/q).
+\]
+Require $p_i,w_i>0$, $z_i\ge0$. We use the path Laplacian $L$
+with conductances $w_i$ and shunts $z_i$, $P=\diag(p_i)$ and
+$v_i=\delta_i-\delta_{i+1}$. In the electrical formula for
+the prices, take $G(u)=(L+u^2P^{-1})^{-1}$, with the input
+from the past included at column zero. Write $J_i(u)$ for the
+conductance looking left, excluding the local shunts, and set
+\[
+ R_i(s)=p_i/J_i(p_i s),\qquad r_i=R_i(0)-R.
+\]
+Assume the initial normalized resistance is bounded and nonnegative
+with $R_0(s)=R_0(0)+O(s^2)$ at zero. This holds for a finite
+grounded past by the finite resolvent formula. It also holds on
+the line under the bounds below, by the gap of the principal
+left Jacobi operator \cite{U}.
+
+With $d\mu(u)=2\,du/\pi$ on $u>0$, the column, edge and singleton
+prices are
+\begin{align*}
+ c_i &= \int (1-u^2G_{ii}(u)/p_i)\,d\mu(u)/p_i,\\
+ a_i &= v_i^*Yv_i,\qquad b_i=Y_{ii},\qquad
+ Y_{ij}=\int G_{ij}(u)\,d\mu(u).
+\end{align*}
+An arbitrary set $S$ of sites offers a singleton. Impose
+\begin{equation}\label{eq:prices}
+ c_i=a_i=t,\quad e_i=0\ \ (i\notin S),\qquad
+ b_i\le t,\quad e_i(t-b_i)=0\ \ (i\in S).
+\end{equation}
+In particular we allow the choice $S=\{i:e_i>0\}$.
+
+\begin{theorem}\label{thm:main}
+Suppose
+\begin{equation}\label{eq:admit}
+                (q_i,d_i,e_i)\longrightarrow(q,d,0).
+\end{equation}
+Put $x_i=(D_i,r_i,e_i)$ and $\Delta_i=b_i-b^0$. Then
+$|x_i|+|\Delta_i|=O(q^i)$. There is an amplitude $\laa\in\mathbb R$,
+independent of how $S$ is extended to the left, with the following
+properties.
+\begin{enumerate}
+\item If $g>0$, all sufficiently late $e_i$ vanish and
+\begin{equation}\label{eq:free}
+ \Delta_i=\frac{\laa}{h(q)}q^i+O(.74^i),\qquad
+ D_i=\gamma\laa q^i+O(.74^i),
+ \qquad 1.42<h(q)<9.27,\quad .006<\gamma<.008.
+\end{equation}
+Here $h,\gamma$ depend only on the bare law. The same conclusion
+holds if $g=0$ and $\laa<0$.
+\item If $g=0$ and $\laa>0$, then for all sufficiently late $i$,
+\[
+       e_i\ge .9\laa q^i\quad(i\in S),\qquad
+       \Delta_i\ge .17\laa q^i\quad(i\notin S).
+\]
+If $\laa=0$, then $|x_i|+|\Delta_i|=O(.74^i)$.
+\item The expansion for arbitrary $g,S$, given by
+\eqref{eq:leading} below, has error $O(.74^i)$ uniformly even
+as $g\downarrow0$, for families with uniform convergence in
+\eqref{eq:admit}, common bounds on the initial resistance including
+the $O(s^2)$ error, and common compact bounds on finite prefixes
+of $(q_i,d_i,e_i)$ with $q_i,d_i$ bounded away from zero.
+\end{enumerate}
+\end{theorem}
+In all cases $d_i$ can be read from $x$ by \eqref{eq:static} below.
+
+\begin{theorem}\label{thm:sign}
+Suppose the tail comes from a solution of \eqref{eq:prices}
+on $\Z$ with
+\begin{equation}\label{eq:global}
+ w_i\asymp p_i\asymp p_{i+1},\qquad
+ z_i\lesssim p_i,\qquad p_{i+k}\le C\theta^k p_i
+ \quad(k\ge0),\qquad \theta<1.
+\end{equation}
+Use the grounded realization to the left. If \eqref{eq:admit}
+holds at the right end, then either the entire solution is
+bare up to scale or $\laa>0$.
+\end{theorem}
+
+In particular a nonbare such solution at $t>t_*$ has
+$q_i>q$ eventually, with strict decrease to the limit.
+At $t=t_*$ equality of all the late singleton prices at available
+sites is forced for a nonbare solution. The theorem imposes no
+admission hypothesis at the left end. By \cite{J} smallness at
+the left end would suffice by itself for a bare solution.
+We do not deduce \eqref{eq:admit} from geometric mass decay.
+Nor does a solution with an arbitrary input yield a finite core.
+For instance prices arbitrarily close to $t_*$ are excluded from
+the derived set of the unweighted row-two spectrum by \cite{P}.
+
+\section{Remembering only the static resistance}
+Use
+\[
+ \pr(u,v)=\frac{u}{1+vu},\qquad m(s)=\min(1,s^2),
+ \qquad \rho=.84,\quad \beta=.74.
+\]
+Direct series and parallel reduction gives
+\[
+ R_{i+1}(s)=q_i\big(1/d_i+\pr(R_i(q_i s),e_i+(q_i s)^2)\big).
+\]
+In particular $r_i\to0$ in \eqref{eq:admit}, by contraction at
+zero after a fixed prefix. Instead of keeping the edge mass as an
+independent variable, set
+\begin{equation}\label{eq:static}
+       1/d_i=(R+r_{i+1})/q_i-\pr(R+r_i,e_i).
+\end{equation}
+All dependence on the static input now occurs in the new variables.
+
+Fix a sufficiently late $N$. Extend $x$ by zero at $i<N$ and
+construct the auxiliary whole-line profile with these variables,
+including \eqref{eq:static} at $N-1$. Its static resistance at
+$N$ is exact. We can make $\|x\|_\infty\le\eta$ for any fixed
+sufficiently small $\eta>0$. Along the variation $\lambda x$,
+$0\le\lambda\le1$, we may assume
+\begin{equation}\label{eq:range}
+ .758<q_i<.769,\qquad .85<d_i<.89,\qquad
+ 0\le e_i<.0008,\qquad .85<R_i(s)<5 .
+\end{equation}
+Indeed $q_i/d_i>.85$, and the resistance is at most its static
+value. We use these bounds by decreasing $\epsilon,\eta$ as needed.
+
+Write $W_i(s)=R_i(s)-R_i(0)$. With $u=q_i s$,
+\begin{equation}\label{eq:W}
+ W_{i+1}(s)=q_i\big(\pr(R+r_i+W_i(u),e_i+u^2)-\pr(R+r_i,e_i)\big).
+\end{equation}
+At fixed parameters this map contracts differences in the norm
+$\sup_{s>0}|W(s)|/m(s)$ by the estimate
+\begin{equation}\label{eq:q3}
+ \frac{q_i m(q_i s)}{m(s)(1+.8(q_i s)^2)^2}\le q_i^3.
+\end{equation}
+For $s\le1$ use the ratio of the weights. For $s>1$ use
+$u^2/(1+.8u^2)^2\le1/3.2<q_i^2$. In particular $W_i=O(m)$
+uniformly, by the same estimate applied to the $W$ dependence
+and the $O(m)$ forcing in \eqref{eq:W}. The original tail has
+this bound from $N$ on, by the assumption on the input and a
+finite number of recursions. Since the static values agree and
+the last edge before $N$ is in range on both sides of the comparison,
+the full resistance discrepancy at $i\ge N$ is
+$O(.769^{3(i-N)}m(s))$.
+
+Let $K_i(s)$ denote the conductance looking right in the same
+units of frequency and mass. Then
+\[
+ F_i(s)=q_i(e_{i+1}+K_{i+1}(s/q_i)+(s/q_i)^2),\qquad
+ K_i(s)=\frac{d_i F_i(s)}{d_i+F_i(s)},\qquad
+ H_i(s)=1/R_i(s)+e_i+s^2 .
+\]
+Put $g_i(s)=1/(H_i(s)+K_i(s))$. The three price integrands in
+local units $u=p_i s$, in the order $c,a,b$, are
+\begin{equation}\label{eq:int}
+ 1-s^2g_i(s),\qquad
+ \left(d_i+\frac{H_i(s)F_i(s)}{H_i(s)+F_i(s)}\right)^{-1},
+ \qquad g_i(s).
+\end{equation}
+These follow by eliminating both half-lines. Changing $R_i$ by
+at most $E$ changes any of the three integrals by at most $1.2E$
+as in \cite{D}. Indeed for $g_i$ the pointwise change is bounded
+by $E/(1+.85s^2)^2$, and for the edge use the same bound by
+the maximum principle and the rank-one resolvent identity.
+Integrating also with the factor $1+s^2$ costs less than $1.2$.
+For $j\ge i$ we also have
+\begin{equation}\label{eq:Y}
+ Y_{ij}=\int g_i(s)\prod_{\ell=i}^{j-1}
+     \frac{d_\ell}{d_\ell+F_\ell(s p_i/p_\ell)}\,d\mu(s).
+\end{equation}
+Hence the input discrepancy has the same order, uniformly in $j\ge i$.
+
+\subsection{An estimate for arbitrary small displacements}
+Write $\Phi=(c,-a,-b)$ on the auxiliary line and let $J$ be its
+derivative in $x$ at zero. Use the sequence
+\[
+ M_i=\sup_j \rho^{(i-j)_+}|x_j|,\qquad
+             M_{i+k}\le \rho^{\min(k,0)}M_i .
+\]
+Here and below $|\cdot|$ on triples is the maximum norm.
+
+\begin{lemma}\label{lem:taylor}
+Uniformly over the allowed displacements,
+\begin{align}
+ |\Phi_i(x)-\Phi_i(0)-(Jx)_i|&\le C M_i^2,\label{eq:tay}\\
+ |Y_{ij}(x)-Y_{ij}(0)-\dot Y[x]_{ij}|&\le
+ C(1+j-i)^4 M_i^2\qquad(j\ge i).\label{eq:tayY}
+\end{align}
+The dot means differentiation at zero along $\lambda x$.
+\end{lemma}
+
+\begin{proof}
+For the auxiliary functions take all derivatives of positive
+order at most two in $\lambda,\log s$. If $k$ of the derivatives
+are in $\lambda$, the bounds are
+\[
+             O(M_i^k m(s))\quad\text{for }W_i,\qquad
+             O(M_i^k)\quad\text{for }K_i .
+\]
+Here are details of the induction. In \eqref{eq:W} the coefficient
+of the highest derivative at the previous site is controlled by
+\eqref{eq:q3} in the $m$ norm, and $M_i^k/M_{i+1}^k\le\rho^{-k}$
+when the denominator is positive. The other terms have the asserted
+bound at $i$. To see the extra $m$ for these terms, at $s\le1$
+subtract the value at $s=0$. The parameter derivatives of the
+two copies of $\pr$ differ by $O(m(s))$ when their arguments
+differ by $O(m(s))$. Terms differentiating $u^2$ or $W_i(u)$
+also have this factor. At $s\ge1$ all required derivatives of
+the rational map with respect to the resistance, the additive
+shunt and $\log u$ are bounded by \eqref{eq:range}.
+A $\lambda$ derivative striking the change of frequency brings
+$D_i$ times a log-frequency derivative. Thus within each total
+order we start with $k=0$ and increase $k$. The induction closes
+since $.769^3<\rho^2$. For $K_i$, work backwards with coefficient
+$q_i d_i^2/(d_i+F_i)^2\le.769$, using $M_{i+1}\le M_i$.
+The same rational function bounds apply, now without subtraction.
+One can first stop the recursions with a bare left input and a
+free right endpoint. The functions and these derivatives converge
+at each fixed site by contraction, first for the functions and
+then successively for the inhomogeneous derivative recursions.
+For example, truncate the propagated derivative sources at a
+fixed distance, pass to the limit in that finite sum and use the
+geometric majorant on the rest.
+
+For \eqref{eq:int}, all derivatives in $\lambda$ of order
+$k=1,2$ are bounded by $C M_i^k/(1+s^2)$. At large frequency
+use $1-s^2g_i=(1/R_i+e_i+K_i)g_i$, and divide $H_i,F_i$ in
+the middle expression by $s^2$ before differentiating. This
+gives \eqref{eq:tay}. Each transmission factor in \eqref{eq:Y}
+has absolute value at most one, and its derivatives cost
+$C(1+j-i)^k M_i^k$ since
+$|\partial_\lambda\log(p_i/p_\ell)|\le(j-i) M_i$.
+The product rule gives \eqref{eq:tayY}. It gives the analogous
+bound $C(1+j-i)^2M_i$ on the first variation.
+\end{proof}
+
+\section{Reflection and a zero of the price derivative}
+For a kernel $C$ take the convention
+$(Cx)_i=\sum C_k x_{i+k}$ and $C(z)=\sum C_k z^k$.
+For matrices use the maximum row sum of the norms
+\[
+                      \sum_k |C_k|\beta^{\min(k,0)} .
+\]
+This is a Banach algebra norm, since the weight is submultiplicative.
+Evaluation is continuous for $\beta\le|z|\le1$. In this notation
+the three rows of $J$ are $J_1,J_2,J_3$, and we put
+\[
+                     F=J_1-(d/q)J_2 .
+\]
+The derivative is a convolution by the translated formula of
+\cite{J} and the finite change of coordinates \eqref{eq:static}.
+It has exponential decay to the right. In fact the $K$ recursion
+above gives $O(.769^k)$ at large positive shift $k$ since a
+unit variation remote to the right only changes the incoming
+$K$ near the tested site. At shift $-k$, $k\ge2$, it is $O(q^{3k})$.
+After the one local change of $W$ due to an impulse, use
+\eqref{eq:q3} at the bare profile. The same left-tail bound
+holds for the variation of $Y_{ij}$, uniformly in $j\ge i$, for
+an impulse at $i-k$.
+
+Write $A=X^0$ and $B=Y^0=A^{-1}$ for the bare inverse Grams.
+They are symmetric Toeplitz matrices with
+$|A_{ij}|\lesssim q^{2|i-j|}$, $|B_{ij}|\lesssim q^{|i-j|}$
+by \cite{L,C}. Reflecting $A\diag(q^i) A=L^0$ about zero gives
+\begin{equation}\label{eq:reflect}
+              A\diag(q^{-i}) A=(d/q)\sum_i q^{-i}v_i v_i^* .
+\end{equation}
+Consequently any symmetric matrix $Z$ satisfying
+\[
+ |Z_{i,i+n}|\le C(1+n)^4 f_i\quad(n\ge0),\qquad
+                  \sum_i q^{-i}f_i<\infty,\quad f_i\ge0
+\]
+obeys
+\begin{equation}\label{eq:trace}
+       \sum_i q^{-i}\big((A Z A)_{ii}-(d/q)v_i^*Z v_i\big)=0 .
+\end{equation}
+Indeed $\sum_\ell q^{-\ell}|A_{\ell i} A_{\ell,i+n}|
+\lesssim q^{-i}q^n$ by splitting at $i,i+n$, giving absolute
+convergence.
+
+\begin{lemma}\label{lem:factor}
+One has $F(q)=0$. The matrix of kernels
+\[
+             \kb=\begin{pmatrix}F/(1-q/z)\\J_2\\J_3\end{pmatrix}
+\]
+belongs to the stated algebra, with exponential room in both tails.
+\end{lemma}
+\begin{proof}
+Take a coordinate impulse at zero. Its first variation $\dot Y$
+satisfies the hypothesis of \eqref{eq:trace} with $f_i=1$
+on the left and $q^{3i}$ on the right. By differentiation,
+$\dot X=-A\dot Y A$. To justify this entrywise, use
+$X-A=-X(Y-B)A$ and the first variation bound from
+Lemma~\ref{lem:taylor}. The matrices $X,Y$ of this perturbation
+are bounded mutual inverses with uniformly exponentially decaying
+entries, by \cite{C}. For $X$ this follows also from $LY=XP$
+using the row with smaller $p$ and then symmetry. These estimates
+justify the limit through the sums. Hence \eqref{eq:trace} gives
+$\sum q^{-i}(\dot c_i+(d/q)\dot a_i)=0$.
+Since shift $-i$ is sampled at output $i$, this is exactly the
+vanishing of $F(q)$ in the tested component.
+
+The first row of $\kb$ has entries
+\begin{equation}\label{eq:div}
+        (\kb_1)_k=\sum_{j\ge k}q^{j-k}F_j
+                    =-\sum_{j< k}q^{j-k}F_j .
+\end{equation}
+The two formulas preserve the two tail bounds separately.
+\end{proof}
+
+\begin{lemma}\label{lem:inv}
+The matrix $\kb$ is invertible in this algebra. Put $U=\kb^{-1}$,
+$h=U_{33}$ and $\kappa=-U_{31}(q)$. Then
+\begin{gather}
+ 10.47<\kappa<10.50,\quad 5.34<h_0<5.35,\quad
+ .006<\gamma=-\frac{U_{11}(q)}{\kappa}
+              -\frac{U_{13}(q)}{h(q)}<.008,\label{eq:coeff}\\
+ \sum_{k\ne0}\beta^{\min(k,0)}|h_k|<3.92,\qquad
+ \sum_{k\ne0}\beta^{\min(k,0)}[h_k]_+<.001 .\label{eq:margin}
+\end{gather}
+\end{lemma}
+The interval proof is in Section~\ref{sec:check}. These are
+strict inequalities at the crossing. They persist for sufficiently
+small $\epsilon$ since $\kb$ depends continuously on $q$ in this
+algebra by \eqref{eq:div}, the uniform tail bounds and continuity
+at each shift.
+
+\section{One scalar obstacle problem}
+Given scalar forcing $a$, the equations
+\begin{equation}\label{eq:lcp}
+ e+h\Delta=a,\quad
+ e_i=0\ (i\notin S),\qquad
+ 0\le e_i,\quad \Delta_i\le g,\quad e_i(g-\Delta_i)=0\ (i\in S)
+\end{equation}
+reduce to iterating the following formula on $\Z$,
+\begin{equation}\label{eq:iterate}
+ \Delta_i=P_i\left((a_i-\sum_{k\ne0} h_k\Delta_{i+k})/h_0\right),
+ \qquad
+ P_i(y)=\begin{cases}
+            y & i\notin S,\\
+            \min(g,y)& i\in S .
+        \end{cases}
+\end{equation}
+If $m_i'>0$ satisfies $m_{i+k}'\le\beta^{\min(k,0)}m_i'$,
+the iteration contracts in the supremum norm divided by $m_i'$,
+by \eqref{eq:margin}. The fixed point exists and is unique in
+that space when the forcing belongs to it, since $P_i(0)=0$.
+For two such iterations started at zero, differences are
+controlled in \emph{any} such weight dominating the difference of
+forcings. Indeed apply the contraction inequality at each step
+before passing to the pointwise limits. The same estimate allows
+a pointwise additive discrepancy in the projection step, for
+example at a boundary. All constants here are uniform in $S,g$.
+
+\subsection{Obtaining a rate}
+Extend $\Delta$ by zero before $N$, and use any extension of $S$.
+The last conditions in \eqref{eq:lcp} hold even at these earlier
+sites. We will use $a=e+h\Delta$ for now. At $i\ge N$, the
+equations, Lemma~\ref{lem:taylor} and the matching of inputs give
+\begin{equation}\label{eq:fx}
+ |(F x)_i|+|(J_2x)_i|+|(J_3x)_i+\Delta_i|
+                 \le C(M_i^2+.769^{3(i-N)}).
+\end{equation}
+On earlier sites the left side is bounded. Since
+\[
+                  (\kb_1 x)_i=\sum_{j\le i}q^{i-j}(Fx)_j ,
+\]
+we have
+\[
+ |(\kb x)_i+(0,0,\Delta_i)|\le C(\eta M_i+\rho^{i-N}).
+\]
+Indeed $M_j^2\le\eta M_j$ and $q<\rho$.
+Apply $U$. The same right side with a different constant bounds
+$|x_i+(U_{\cdot3}\Delta)_i|$, in particular $|a_i|$.
+
+Use \eqref{eq:iterate} in the bounded norm, estimating also
+with weight $\eta M_i+\rho^{i-N}$ from zero. It follows that
+\[
+                  |\Delta_i|+|x_i|\le C\eta M_i+C_N\rho^{i-N}.
+\]
+If the input bound depends on $N$, only the transient term
+requires $C_N$, as follows by using the weight with that term
+increased before applying the contraction estimate. Taking the
+supremum with the weights defining $M_i$ gives the same inequality
+for $M_i$ on the left. Choose $\eta$ so $C\eta<1/2$. This proves
+$M_i+|\Delta_i|=O(\rho^i)$, with uniform constants for the
+families in the theorem.
+
+\subsection{Extracting the amplitude}
+Now $\rho^2<\beta<q$, so \eqref{eq:fx} proves absolute convergence
+in
+\[
+                 \ell=\sum_{j\in\Z} q^{-j}(Fx)_j,\qquad
+                 \laa=-\kappa\ell .
+\]
+In the first row of $\kb x$ the partial sum through $i$ gives
+$\ell q^i+O(\beta^i)$, since on the right the omitted terms cost
+$O(\rho^{2i})$ after multiplication by $q^i$. The estimate is
+also valid on the left as $q^i\le\beta^i$ there. Thus
+\begin{equation}\label{eq:actual}
+ x_i=-\frac{U_{\cdot1}(q)}{\kappa}\laa q^i
+              -(U_{\cdot3}\Delta)_i+O(\beta^i),\qquad
+ a_i=\laa q^i+O(\beta^i).
+\end{equation}
+In particular $\laa=\lim q^{-i}a_i$ is intrinsic for the given
+indexing. Changing $\Delta$ on a finite prefix changes $a_i$ by
+$O(\beta^i)$, so either cut gives the same answer.
+
+Let $\widehat\Delta,\widehat e$ solve \eqref{eq:lcp} with forcing
+$\laa q^i$ on $\Z$, in the norm divided by $q^i$. This need only
+be a weighted solution, since the forcing can grow to the left.
+Compare from zero in \eqref{eq:iterate}, using \eqref{eq:actual}
+and weight $\beta^i$ for the difference. We obtain
+\begin{align}
+ \Delta_i&=\widehat\Delta_i+O(\beta^i),\nonumber\\
+ x_i&=-\frac{U_{\cdot1}(q)}{\kappa}\laa q^i
+              -(U_{\cdot3}\widehat\Delta)_i+O(\beta^i).
+                                                        \label{eq:leading}
+\end{align}
+This is the asserted uniform expansion. The third coordinate
+is $\widehat e_i+O(\beta^i)$. In particular $x_i,\Delta_i=O(q^i)$.
+
+If $\laa\le0$, the solution of the model has
+$\widehat\Delta_i=\laa q^i/h(q)$ and $\widehat e_i=0$.
+Here $1.42<h(q)<9.27$ by Lemma~\ref{lem:inv}.
+
+For $g>0$ and $\laa>0$, \eqref{eq:actual} gives $e_i=0$
+eventually, by the bound on $\Delta_i$ and \eqref{eq:prices}.
+Compare the model at this $g$ to the model without projections,
+whose solution is again $\laa q^i/h(q)$. The change in a
+projection step evaluated at this free solution is bounded by
+$[\laa q^i/h(q)-g]_+$, supported on a left half-line, and hence
+$O(\beta^i)$. Apply the contraction with that weight to the
+difference, starting both iterations at the free solution.
+We get \eqref{eq:free} by substitution, with the coefficient
+in \eqref{eq:coeff}. The bound on this last error may depend on
+the positive slack.
+
+Suppose $g=0$, $\laa>0$. In units of $\laa q^i$ the iteration
+preserves the interval $[0,1/1.42]$. Indeed by \eqref{eq:margin}
+the input to $P_i$, in those units, lies between
+\[
+           \frac{1-.001/1.42}{5.35}>.18
+      \qquad\text{and}\qquad \frac{1+3.92/1.42}{5.34}=\frac1{1.42}.
+\]
+Thus the normalized value of $\widehat\Delta_i$ exceeds $.18$
+off $S$, and the normalized $\widehat e_i$ exceeds $.99$ on $S$.
+Equation \eqref{eq:leading} completes the proof of
+Theorem~\ref{thm:main}.
+
+\begin{cor}\label{cor:transition}
+In the uniform setting of Theorem~\ref{thm:main}, suppose
+$\laa$ is bounded below by a positive constant and $g>0$.
+Write $n_g=\log(\laa/g)/|\log q|$. There exist fixed $n_0,C$
+such that every mark between $n_0$ and $n_g-C$ is active,
+and there is strict singleton slack at every site beyond
+$\max(n_0,n_g+C)$.
+\end{cor}
+\begin{proof}
+At each $q$ compare the models with obstacles $g$ and $0$,
+keeping the same kernels and amplitude. The discrepancy per
+projection step is at most $g$, so the difference in $\widehat e$
+is $O(g)$ by unweighted comparison from zero. Apply
+\eqref{eq:leading} and the positive lower bound at zero obstacle.
+For the last assertion use $|\Delta_i|\le C'\laa q^i+O(\beta^i)$.
+\end{proof}
+
+\section{The sign on the whole line}
+Here $X,Y$ denote the actual bounded mutually inverse positive
+Grams on the whole line under \eqref{eq:global}, as in \cite{C}.
+In particular $XPX=L$, $c_i=X_{ii}$.
+Keep the same $x$ extended by zero to the left of $N$, and put
+\[
+             V=Y-B,\qquad Z=V-\dot Y[x].
+\]
+Then $Z$ satisfies the hypothesis of \eqref{eq:trace}.
+For $j\ge i\ge N$ use \eqref{eq:tayY} and \eqref{eq:Y}
+including the input discrepancy, to take
+$f_i=\rho^{2i}$. For $i<N$ take $f_i=1$, using boundedness
+of the Grams and the first derivative estimate.
+
+The exact identity
+\[
+                   X-A=-A V A+A V X V A
+\]
+and the two prices at each site give
+\[
+ 0=(Fx)_i-(A Z A)_{ii}+(d/q)v_i^*Z v_i+
+                         \|X^{1/2} V A\delta_i\|_2^2 .
+\]
+Indeed the derivative of the column Gram here is
+$-A\dot Y[x]A$, by the same differentiation as for an impulse.
+Multiply by $q^{-i}$ and sum. The two terms in $Z$ cancel
+by \eqref{eq:trace}, and the term in $F$ is absolutely summable.
+Thus the nonnegative series converges and
+\begin{equation}\label{eq:square}
+             \boxed{\displaystyle
+       \laa=\kappa\sum_{i\in\Z}q^{-i}
+                        \|X^{1/2}(Y-B)A\delta_i\|_2^2 .}
+\end{equation}
+If it vanishes, $Y=B$, so $X=A$. The recovery argument of
+\cite{C} gives the bare masses. For clarity, setting
+$u=q/(1+q+q^2)$, the three central entries of $LY=XP$ give
+\begin{align*}
+ p_i&=z_i+(w_i+w_{i-1})/2,\\
+ 2u p_{i+1}&=w_i-u w_{i-1}-z_i,\qquad
+ 2u p_{i-1}=w_{i-1}-u w_i-z_i.
+\end{align*}
+Use $z_i b_i=t z_i$ in these equations. Eliminating $p$ gives
+\[
+ (1-u)w_i-u(w_{i-1}+w_{i+1})
+                   =z_i+2u z_{i+1}=z_{i+1}+2u z_i .
+\]
+Hence $z$ is constant and vanishes by decay. The recurrence for
+$w$ has roots $q,q^{-1}$, leaving only the decaying solution.
+This proves Theorem~\ref{thm:sign}. The use of prices at every
+site in \eqref{eq:square} is essential to the sign argument.
+
+\section{Checking Lemma~\ref{lem:inv}}\label{sec:check}
+Run \href{ray-mode.py}{\texttt{ray-mode.py}} in this folder with
+NumPy and python-flint. It uses the quadrature from
+\href{ray-linear.py}{\texttt{ray-linear.py}}.
+\begin{verbatim}
+leancap-run env OPENBLAS_NUM_THREADS=1 python3 -B ray-mode.py
+\end{verbatim}
+Only the choice of a trial inverse uses floating point transforms.
+We specify the other error bounds in detail.
+
+At $q=q(t_*)$ take the three old derivative entries in each
+row as in \cite[formula (2)]{J}, calling them $a_k,u_k,v_k$
+here. These are coefficients for the log column ratio, the
+\emph{additive} variation of $d$, and $e$. Differentiating
+\eqref{eq:static} gives the entries of $J$ as
+\[
+ a_k+(R+1/2)d u_k,\qquad d^2(u_k-u_{k-1}/q),\qquad
+ v_k-d^2R^2u_k.
+\]
+Compute through $|k|\le236$, with inputs bracketed at $\pm420$
+and error $10^{-28}$ per integral before partial summation as
+in \cite{J}. The sector proof there is independent of index.
+For the old first entries charge the missing scale terms by
+$13q^{237}/(1-q)$ at negative shifts using \cite{E}, and by
+$10^7q^{474}/(1-q^2)$ at nonnegative shifts using \cite{J}.
+Only $|k|\le94$ of $J$ is needed. In \eqref{eq:div} use the
+first formula, working back from $95$ with starting interval
+$[-10^{-11},10^{-11}]$.
+
+To check this interval and the discarded coefficients, for
+$k\ge95$ each row sum of absolute values of $J_k$ is at most
+$50\cdot10^7 q^{2k}$. Indeed \cite{J} bounds the sum of the
+absolute edge, site and scale integrals at $k$ and $k-1$ by
+$10^7 q^{2k}$ and $10^7 q^{2k-2}$ respectively. Apply the
+three formulas above and the geometric series for $a_k$.
+For $\kb_k$ replace $50$ by $300$ by \eqref{eq:div}.
+
+Here is a separate negative-shift estimate retaining the
+cancellation in \eqref{eq:W}. At the bare law
+$|W(s)|\le14m(s)$ by iterating
+$|W(s)|\le q(|W(qs)|+R^2q^2s^2)$ and using $R<4$.
+Also $|\partial_{\log s}W|\le 2|W|$. Indeed on finite windows
+the difference of a driving-point resistance from its static
+value, in absolute value, is a positive mixture of
+$s^2/(s^2+\nu)$ by the spectral formula, and the inequality
+passes to the limit by integration on log-frequency intervals.
+A unit impulse in any coordinate at site $j$ leaves $W_j$
+unchanged and changes $W_{j+1}$ to first order by at most
+$1000m(s)$. For $D_j$ use $W+s W'$, for $r_j$ use
+$q((1+(q s)^2 R_j(q s))^{-2}-1)$, and for $e_j$ use
+$q(R^2-\pr(R_j(qs),(q s)^2)^2)$, bounded by $2R|W(s)|$.
+Then \eqref{eq:q3} and the input price bound after \eqref{eq:int}
+give $10^4 q^{3k}$ per entry of $J_{-k}$ for $k\ge95$.
+By the second formula of \eqref{eq:div} each row sum for
+$\kb_{-k}$ is at most $10^6 q^{3k}$. Thus the discarded
+tails together cost less than $10^{-10}$, using
+\[
+          \frac{300\cdot10^7 q^{190}}{1-q^2}
+              +\frac{10^6(q^3/\beta)^{95}}{1-q^3/\beta}.
+\]
+
+Let $V$ now denote the trial inverse supported on $[-104,104]$.
+Use ball polynomial multiplication to bound
+$\delta=\|V\kb-I\|$, charging $\|V\|10^{-10}$ for the tails.
+The test requires $\delta<10^{-5}$. This gives a left inverse
+and hence an inverse by determinants over the commutative
+scalar algebra. In column $j$ charge
+\[
+                    \frac{\delta}{1-\delta}
+                     \max_i\|V_{ij}\|
+\]
+for the change from $V$ to $U$, valid also for values at $q$.
+The script checks \eqref{eq:coeff} and \eqref{eq:margin}
+after these charges, including the subtraction in $\gamma$.
+The last line is \texttt{PASS}.
+
+\begin{thebibliography}{R}
+\bibitem{C}\href{ray-cuts.md}{Two sharp cut inequalities for incidence Grams}.
+\bibitem{D}\href{ray-depth.md}{A uniform cutoff after entry}.
+\bibitem{E}\href{ray-fade.md}{A uniform exponential rate for the ratio errors}.
+\bibitem{J}\href{ray-linear.md}{A local solution for every pattern of singletons}.
+\bibitem{L}\href{lambert.tex}{When is a distant singleton free? Two geometric profiles and an odd divisor sum}.
+\bibitem{P}\href{fork-prices.tex}{A gap at the free-singleton threshold for row-two Schur norms}.
+\bibitem{U}\href{ray-unique.md}{Determining a ray from either half of its Jacobi matrix}.
+\end{thebibliography}
+\end{document}

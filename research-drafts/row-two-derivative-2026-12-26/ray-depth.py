@@ -64,9 +64,16 @@ def bounds():
     wt = (0.778 ** np.minimum(k, 0))[:, None, None]
     g = (abs(W) * wt).sum((0, 2))
     check(g < 600)
+    # Componentwise constants for the moving cuts in ray-envelope.md.
+    den = np.array([0.00055, 0.000065, 0.0001824])
+    check(initial[:2] < np.array([0.000491, 0.000056]) - 1e-11)
+    check(f < 0.5563 * den - 1e-11)
+    check(c < 0.00291 * den - 1e-11)
+    check(g < np.array([80., 28., 542.5]) - 1e-6)
     print("full transformed bounds", f)
     print("linear allowances", c)
     print("weights", g)
+    return W, T
 
 
 if __name__ == "__main__":

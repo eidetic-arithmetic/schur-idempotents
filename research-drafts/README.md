@@ -49,3 +49,7 @@ Cited companion notes are included as draft LaTeX sources, along with the [incid
 ## Row-two derivative and probability stability (December 26, 2026, late UTC)
 
 [The row-two synthesis and optimizing-probability stability](row-two-derivative-2026-12-26/) collects the finite-cutoff theorem, geometric bare-end approximants, pointwise ratio and mean-slope bounds, the new many-ray deficit theorem, and the latest explicit partition: 348 of 366 lower cylinders covered (16,944 leaves). The full rank-three conclusion remains conditional on the remaining 18 cylinders. See the fresh limited finite checks and provenance in the collection.
+
+## Row-two sharp transport and localized rigidity (December 26, 2026, further UTC checkpoint)
+
+[Updated row-two collection](row-two-derivative-2026-12-26/#26-december-2026-2354-utc--further-research-checkpoint): localized rigidity and finite switching with strict tail slack, a one-amplitude expansion assuming convergence, and the refined $m+939$ cutoff for passing fork records. The partition now comprises 362/366 lower cylinders (31,578 leaves), with four left. Source-reported certificates, exact bytes and verification scope are supplied; rank-three classification remains conditional.

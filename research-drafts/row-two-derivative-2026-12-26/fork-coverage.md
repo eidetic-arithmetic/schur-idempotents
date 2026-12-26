@@ -384,11 +384,10 @@ from edge $m+K$ on. Both expressions decrease in $x$ in these bands. The second 
 
 ## Replay status
 
-The manifest currently supplies **16,944 leaves on 348 cylinders**. The checked ranges have 8,667, 534 and 7,743 leaves respectively. Run the following from this folder.
+The manifest supplies **31,578 leaves on 362 cylinders**. The checked ranges have 23,835 and 7,743 leaves respectively. Run the following from this folder.
 ~~~sh
 export OPENBLAS_NUM_THREADS=1
-leancap-run python3 -B fork-cover.py --stop 9
-leancap-run python3 -B fork-cover.py --start 14 --stop 15
+leancap-run python3 -B fork-cover.py --stop 24
 leancap-run python3 -B fork-cover.py --start 28
 ~~~
 The switch <code>--coverage-only</code> checks only the finite partition, without any real-variable assertions.
