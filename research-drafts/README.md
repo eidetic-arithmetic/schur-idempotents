@@ -33,3 +33,7 @@ Cited companion notes are included as draft LaTeX sources, along with the [incid
 ## Critical groups, binary covers and constrained tree/row spectra (December 26, 2026 UTC — further research checkpoint)
 
 [Ten additional manuscripts](critical-group-and-constrained-spectra-2026-12-26/) propose an octagonal separation excluding derived-length-three minimizers at the first perfect group price, the exact first two critical honeycomb face minima, a simultaneous actual amenable binary central-cover cube, a connected subcubic interval extension through 1.291204, and two new necessary tests for persistent singleton masses. The general first perfect group price, remaining subcubic interval and full row-two classification remain open. See the dated source provenance, citation crosswalk and verification boundaries. Earlier releases remain historical checkpoints.
+
+## Persistent column ratios (December 26, 2026 UTC — later research checkpoint)
+
+[Two additional original notes](persistent-column-ratios-2026-12-26/) propose a weighted Green matrix inequality for grounded incidence rays and a two-price comparison eliminating constant-ratio persistent singleton profiles on compact subintervals of the lower row-two window. The remaining rank-three obstruction requires persistent variation of column ratios themselves. See dated source identities, direct dependencies and the original numerical certificate scope; the interval replay and full analytic proof have not been rerun here.

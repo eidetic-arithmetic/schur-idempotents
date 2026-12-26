@@ -1,0 +1,10 @@
+source_snapshot	original_path	original_git_blob	source_checkpoint_UTC	public_file
+191b2824f37144f0df3b63ff707944ffa0c1eb50	research/schur-idempotent-norms/green-pair.md	6e33d2509cff786cd9170968974e4303572a1b63	2026-12-26T05:21:51Z (56f10128fd)	green-pair.md
+191b2824f37144f0df3b63ff707944ffa0c1eb50	research/schur-idempotent-norms/green_pair.py	de2fdee2028072fa158e85c9b1c5bc363e288e04	2026-12-26T05:21:51Z (56f10128fd)	green_pair.py
+191b2824f37144f0df3b63ff707944ffa0c1eb50	research/schur-idempotent-norms/two-prices.md	3d2ad292a875d4fef5c2114276832620f815860f	2026-12-26T05:55:01Z (e0a41d06b9)	two-prices.md
+191b2824f37144f0df3b63ff707944ffa0c1eb50	research/schur-idempotent-norms/two-prices.cpp	27b3fbce2976867efa2b6cc7c6c49f85719a54cd	2026-12-26T05:55:01Z (e0a41d06b9)	two-prices.cpp
+191b2824f37144f0df3b63ff707944ffa0c1eb50	research/schur-idempotent-norms/ray-current.tex	60723619a8191ef678fa95431f219250bb6c38b3	prior public dependency; unchanged at snapshot	ray-current.tex
+191b2824f37144f0df3b63ff707944ffa0c1eb50	research/schur-idempotent-norms/lambert.tex	7a3f5381542c7f91310755bb2e41e79017c3a5c8	prior public dependency; unchanged at snapshot	lambert.tex
+191b2824f37144f0df3b63ff707944ffa0c1eb50	research/schur-idempotent-norms/sided-middle.tex	f26ff9a53c6dd5741e0f7127da89d56e35cf653f	prior public dependency; unchanged at snapshot	sided-middle.tex
+191b2824f37144f0df3b63ff707944ffa0c1eb50	research/schur-idempotent-norms/fork-prices-tail.tex	9230a8dd901870c8f38cd94614244bdb937a4049	prior public dependency; unchanged at snapshot	fork-prices-tail.tex
+191b2824f37144f0df3b63ff707944ffa0c1eb50	research/schur-idempotent-norms/sided-high.tex	dd0534e1e2f0a25a3bdb391ae03e3e87e2569a56	prior public dependency; unchanged at snapshot	sided-high.tex
