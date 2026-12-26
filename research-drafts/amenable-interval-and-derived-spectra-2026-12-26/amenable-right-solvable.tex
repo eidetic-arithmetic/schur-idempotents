@@ -1,0 +1,408 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.81in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cost}{\mathsf s}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\dl}{\operatorname{dl}}
+\title[Solvable groups around the tree]{Solvable groups around the balanced cubic tree\\
+with logarithmic derived length}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+On solvable groups of derived length $O(\log g)$ the
+six-shift translation Schur norms include a neighborhood of
+the balanced cubic tree value, with cubic graph girth at least
+$g$. The order of the derived length is optimal. A finite-index
+subgroup has derived length bounded by an absolute constant.
+We use solvable congruence quotients of triangle groups and
+local nilpotent tests. A single monomial in a truncated Magnus
+expansion detects a reduced closed walk unless it is long or
+periodic. Contracting bridges before this test pays for the
+number of ways to place the walk.
+\end{abstract}
+\maketitle
+
+\section{The interval}
+
+Let $F=\langle a,t\mid a^3=t^2=1\rangle$ and use the shifts
+$\langle a\rangle\sqcup\langle a\rangle t$ on marked quotients.
+Write $\cost$ for their ordinary translation Schur norm.
+Write $T$ for the root value of $\sqrt{2I+2P}$ on the cubic
+tree with walk operator $P$.
+
+\begin{theorem}\label{t:main}
+There is an absolute $C$ such that for every sufficiently
+large $g$ the interval
+\[
+                   [T-2^{-Cg},T+2^{-Cg}]
+\]
+consists of costs on countable solvable quotients of $F$ with
+simple cubic coset graph of girth at least $g$. Their derived
+length is at most $C\log g$. They have normal subgroups of
+finite index of derived length at most $C$.
+
+One can take quotients of a single such group by elementary
+abelian subgroups of its finite residual. All the groups have
+the same marked maps to compact groups, and each value occurs
+on continuum many pairwise nonisomorphic groups. They are
+marked limits of finite solvable groups of derived length at
+most $C\log g$, with simultaneous approximation of the norms.
+\end{theorem}
+
+Here is a lower bound. For any solvable quotient of derived
+length $d$ with simple cubic graph of girth $g$,
+\[
+                            g\le 2\cdot6^d .
+\]
+Indeed use colors $s_i=a^ita^{-i}$ in the free product of three
+involutions inside $F$. The two words $s_0s_1,s_0s_2$ freely
+generate the even subgroup, for example by the transversal
+$1,s_0$. Given a free pair $x,y$ replace it by
+$[x,y],x[x,y]x^{-1}$ with $[x,y]=xyx^{-1}y^{-1}$. This is
+another free pair. In the free basis $y_j=x^jyx^{-j}$ of the
+kernel of the retraction killing $y$, the words are $y_1y_0^{-1},y_2y_1^{-1}$,
+part of a basis. Each iteration advances one derived step and
+multiplies the maximum length by at most six. At step $d$ a
+nonempty reduced color word closes in the graph, giving the
+bound.
+
+There is also a lower bound for the virtual derived length
+on all but countably many values. In fact every six-shift
+norm on a virtually metabelian group is computable by
+\cite[Corollary~4.2]{Tr}, since that group is amenable.
+Thus the least virtual derived length permitting an interval
+is at least three.
+
+The proof of the upper statement modifies the construction of
+\cite{E} in two places. We keep its signed estimate. First we
+make the group acting on the initial graph solvable. Then we
+replace the local finite groups by nilpotent ones and prove
+the starting estimate for the new tests.
+
+\section{A solvable supply of tessellations}\label{s:sol}
+For $m=3\cdot 7^k$, $k\ge1$, use the oriented triangle group
+\[
+          \Delta_m=\langle a,t\mid a^3=t^2=(at)^m=1\rangle.
+\]
+Its graph is the regular plane tessellation by $m$-gons,
+three at a vertex. Put $D=m^5$.
+
+\begin{lemma}\label{l:sol}
+There is a finite solvable quotient retaining the orders and
+separating the ball of radius $100D$ in this coset graph.
+Its derived length is $O(\log m)$.
+\end{lemma}
+\begin{proof}
+Take $\zeta=\exp(\pi i/m)$, $c=\zeta+\zeta^{-1}$. Over
+$R=\Z[i,\zeta]$ use the determinant-one matrices
+\[
+        A=\begin{pmatrix}0&-1\\1&1\end{pmatrix},\qquad
+        B=\begin{pmatrix}i&c+i\\0&-i\end{pmatrix}
+\]
+for $a,t$ modulo $\{\pm I\}$. Their traces and that of the
+product are $1,0,c$. This is the faithful triangle representation.
+Indeed the geometric generators lift to matrices with these
+traces, choosing signs since the product rotates through
+$2\pi/m$ up to orientation. Diagonalize the second matrix with
+diagonal $i,-i$. The two diagonal entries of the first matrix
+are determined by the traces, with product $(1+c^2)/4\ne1$.
+Its off-diagonal product is thus prescribed and nonzero.
+Diagonal conjugation fixes the remaining freedom, proving the
+identification.
+
+Reduce modulo $7^h R$ with $h=10000D$, and again factor out
+$\{\pm I\}$. A word of length at most $1000D$ in $A,B$ and
+their inverses whose image over $\mathbb C$ is not $\pm I$
+remains nontrivial projectively. For either sign choose a
+nonzero entry of its difference from that sign of the identity.
+Every conjugate of this algebraic integer has absolute value
+at most $2\cdot 5^{1000D}$ by the row bounds on the matrices.
+If it were in $7^hR$ its absolute field norm would be at least
+$7^{h[\mathbb Q(i,\zeta):\mathbb Q]}$, impossible. This word
+length covers the tests for equality of any two vertices or
+arcs of the stated ball. Indeed a step consists of at most
+two rotations at a vertex and one half-turn, and comparison
+allows a final rotation.
+
+In every residue field over seven, $\zeta^3=-1$ since
+$(\zeta^3)^{7^k}=-1$. The image of $\zeta$ is not $-1$ since
+$\zeta^{7^k}$ satisfies $X^2-X+1=0$. Thus $c=1$ there.
+The projective image in the product of the residue fields is
+a quotient of the tetrahedral group $\Delta_3\simeq A_4$.
+Allowing independent central signs adds at most one derived step.
+The radical $\mathfrak r$ of $R/7^h R$ has nilpotency index
+at most $h\operatorname{rank}_{\Z}R$, writing $\operatorname{rank}_{\Z}R$ for
+the additive rank. Indeed the radical modulo seven is nilpotent
+of index at most the dimension of that finite dimensional
+algebra, and then take the $h$th power. This rank is at most
+$4m$. The kernel of reduction modulo $\mathfrak r$ lies in
+$I+M_2(\mathfrak r)$, whose $j$th derived subgroup lies in
+$I+M_2(\mathfrak r^{2^j})$ by multiplication modulo the next
+power. The bound follows.
+\end{proof}
+
+For a fixed infinite virtually abelian projection take the
+quotient of $\Delta_{21}$ obtained by abelianizing the kernel
+over a fixed finite quotient $J$ as in Lemma~\ref{l:sol} and
+then killing torsion in that abelianization. Its free abelian
+normal subgroup has positive rank. In the free product $F$
+the kernel over $J$ is free of rank $1+|J|/6$ by the coset
+graph, and the conjugates of $(at)^{21}$ impose at most
+$|J|/21$ generators in homology, one per orbit under $at$.
+This projection is solvable. Use it in place of the fixed
+projection in \cite[\S2]{E}, taking the diagonal with the
+finite quotient in the lemma and the rotation quotient $C_3$.
+All three are quotients of $\Delta_m$. Thus the resulting
+graph $H$ has an arc-regular solvable group of derived length
+$O(\log m)$ and this group is virtually abelian.
+
+In particular the marked-path argument of \cite[Lemma~2.1]{E}
+applies. It uses a nonzero translation in the fixed projection
+and a fixed even kernel word, for which $(at)^{42}$ still
+works. Use its constants $l,L,\beta$ and sufficiently large
+fixed odd prime $p$. Put
+\[
+     N=3pm,\quad n_0=\min\{n\in l\Z:4n+12m\ge N-m/20\}.
+\]
+Use $\lfloor2^{\rho n}\rfloor$ choices of each length
+$n=n_0,n_0+l,\ldots$ for a sufficiently small fixed $\rho>0$
+as there. Let $Y$ be the edge-count cover of $H$ modulo three.
+The marked paths lifted to $Y$ specify pairs of cycles of
+length $3m$, the triple lifts of the corresponding end faces.
+Opposite edges in these pairs are called conflicting.
+
+\section{A local nilpotent test}\label{s:mag}
+For a finite set $E$ of unoriented edges with reference
+orientations use the noncommutative polynomial algebra over
+$\F_p$ on $X_e$, $e\in E$, with all monomials of degree
+at least $p$ set to zero. Write $J_E$ for its augmentation
+ideal. Read the edge $e$ by $1+X_e$, the reverse by the
+inverse unit. The ambient group $1+J_E$ has exponent $p$,
+nilpotency class at most $p-1$ and derived length at most
+$\lceil\log_2 p\rceil$, since
+\[
+             [1+J_E^a,1+J_E^b]\subseteq1+J_E^{a+b}.
+\]
+Deleting letters gives retractions, by setting the corresponding
+variables to zero. Relabeling with orientation reversals acts by
+isomorphisms, substituting $(1+X_e)^{-1}-1$ for $X_e$ at a
+reversal. Counts and two-edge ordered cross terms are respectively
+the coefficients of $X_e$ and of $X_eX_f$ for $e\ne f$.
+
+\begin{lemma}\label{l:sample}
+Suppose a nonempty cyclically reduced closed walk of length $r$
+in a graph of girth at least $b$ has trivial test in all its
+edge letters. Fix an integer $a$ with $1\le a<b-4$. If
+\[
+                         r<p(b-1)+a ,
+\]
+the walk repeats a closed walk of length less than $b+a$.
+More precisely it is periodic with a period in $[b,b+a)$,
+possibly its full length.
+\end{lemma}
+\begin{proof}
+Read the walk periodically on the integers, ignoring orientations
+when comparing single edges. Two consecutive occurrences of the
+same edge are at distance at least $b$. In the same orientation
+this is a reduced closed subwalk. In the opposite orientation
+the intervening walk is nonempty, reduced and closed.
+
+Suppose there is a gap of at least $b+a$ between consecutive
+occurrences of some edge. Rotate the word so the second occurrence
+is at position $b+a$, numbering from one. It has no earlier
+occurrence in this reading. Select this position and every
+$(b-1)$st position thereafter up to $r$. The number selected
+is at most $p-1$ by the length assumption. The selected
+sequence of edge names occurs as a subsequence in exactly one
+way. Indeed an earlier choice is impossible at the first
+discrepancy, by the initial gap and then the separation $b$.
+Any later choice displaces that position by at least $b$,
+forcing a later choice at every subsequent position, impossible
+at the last by its distance from the end. Consecutive selected
+edge names differ. The monomial with those names thus has
+coefficient $1$ or $-1$, as one factor in the product cannot
+supply consecutive different variables. This contradicts the
+trivial test, preserved under rotation.
+
+Otherwise map each position to the next occurrence of the same
+edge. This is a bijection of the integers. The images of two
+neighbors have distance at most $a+1$. They are positions of
+two different incident edges and must again be neighbors.
+Indeed the shorter intervening segment including both edges
+has length less than $b$, hence is simple. A bijection sending
+neighbors to neighbors and strictly increasing every position
+is a translation. Consequently the sequence of edge names has
+the asserted period. Successive different incident edges also
+fix the directions, proving the assertion for the walk.
+\end{proof}
+
+Apply this test to every conflict-free subset in every component
+over a ball of radius $D$, in place of the local tables of
+\cite[\S3]{E}. Keep all the pair groups and their possible
+releases unchanged. In particular a full lifted face repeated
+$p$ times still closes, by the exponent condition.
+The next lemma treats walks that pass the nilpotent test even
+on the \emph{entire} support, without deleting conflicts.
+
+\begin{lemma}\label{l:core}
+Let a nonempty cyclically reduced closed walk in $Y$ of length
+$r\le4N$ pass the test on all its edge letters. Let $B$ count
+the distinct bridges of its support projected to $H$. Either
+the walk is exactly the $p$th power of a lifted face, up to
+rotation and direction, or
+\[
+                            r-2B\ge N+m/5.
+\]
+\end{lemma}
+\begin{proof}
+Contract the bridges of the projected support. The graph is
+in a plane tessellation patch by the radius bound. Contracting
+bridges identifies pieces at cut vertices and preserves the
+simple circuits. Delete these same steps in the walk, leaving
+length $r'\le r-2B$. The remaining projection is nonempty and
+cyclically reduced. Indeed a path in the bridge forest cannot
+join an edge to its reverse without a backtrack. A walk using
+only bridges was impossible.
+
+Record counts modulo three on the remaining edges, so the
+shortened walk is in the mod-three cover of the contracted
+support. Its full nilpotent test is still trivial. In fact
+each surviving $Y$ letter maps to the corresponding lifted
+edge after contraction, using the remaining counts relative
+to the start. This is a well-defined substitution on the
+letters met, and the deleted ones are set to identity.
+
+The contracted count cover has girth at least $3m$.
+Every nonempty cyclically reduced closed walk of length below
+$7m/2$ in it is a single triple lift of a tessellation face.
+To see this, each projected edge used occurs at least twice
+by the vanishing counts. If the projected support has rank at
+least two it contains at least $2m-O_p(1)$ distinct edges
+on circuits. Indeed take two independent simple circuits.
+They were circuits before contraction and between them
+bound a union of at least two and $O_p(1)$ tessellation
+faces, by Euler's formula. Distinct faces share at most one
+edge, and the external boundary edges are in the circuits.
+This gives the claimed lower bound and is impossible here.
+In rank one the projected walk winds a nonzero multiple of
+three times around a simple circuit. Every such circuit other
+than a face has length at least $2m-6$, proving the assertion.
+
+If $r-2B<N+m/5$, use Lemma~\ref{l:sample} with $b=3m$,
+$a=\lfloor m/3\rfloor$, valid since $p$ is fixed and $m$
+sufficiently large. Thus the shortened walk repeats a lifted
+face. Between consecutive face steps upstairs no bridge path
+could have been deleted, since the corresponding edges already
+meet at the required vertex before contraction. Hence the
+original walk is a power of a lifted face. Its exponent is a
+multiple of $p$ by the linear term of the test, and the
+length bound forces exactly $p$ turns up to orientation.
+\end{proof}
+
+\section{Returns and interpolation}\label{s:finish}
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+We check the starting estimate with no releases. As in
+\cite[Lemma~4.1]{E}, the common odd relation of length $N$
+gives the lower spectral bound $P\ge-1+N^{-2}$. Truncate
+$2\sqrt{1-(I-P)/2}$ at degree $D$. The error is
+$O(\exp(-D/(2N^2)))$. After reduction the empty words agree
+with the tree, and a nonempty reduced word of length $r$
+carries weight of sign $(-1)^{r+1}$ and absolute value at
+most $C2^{-r}$. A prescribed word of length $N$ contributes
+at least $2^{-N-o(m)}$ in absolute value. Conjugating tails
+cost a bounded factor in upper bounds and preserve signs.
+Cyclically reduced cores of lengths $4N<r\le D$ are negligible
+by the tessellation diagram estimate there, which depends
+only on $H$ through the agreement to radius $D$.
+
+For $r\le4N$ use Lemma~\ref{l:core} if the full nilpotent
+test is trivial. The pure powers in its first alternative
+give positive weight, and there is at least one through the
+root. In its second alternative there are at most
+$m^{O_p(1)}2^B$ words with given $r,B$. Here one uses the
+support count of \cite[\S4]{E} with no prescribed stem.
+The plane support has bounded rank by girth and length,
+with no leaves. Grow it from the starting vertex by adding
+simple circuits through known vertices and chains of bridges.
+There are boundedly many of both kinds of additions. A circuit
+through a known vertex is given by boundedly many contiguous
+tessellation faces, costing only a polynomial in $m$. A chain
+of bridges of length $b$ costs $O(2^b)$ choices. Attachment data and
+the final walk cost polynomially many choices, since there
+are boundedly many branching vertices and each is visited
+$O_p(1)$ times by reduction and girth. Thus the total absolute
+weight in the second alternative is at most $2^{-N-m/6}$ for
+large $m$.
+
+If the full test is nontrivial, use the conflict argument of
+\cite[Lemma~4.1]{E}. For clarity, it needs only the following
+properties of the local groups. A minimal detecting subset
+exists by deletion retractions and contains two conflicting
+edges, since the whole walk lies over a ball of radius $D$.
+These edges must alternate at least four times. Otherwise a
+cyclic split separates their occurrences, and the three
+deletions of one, the other or both imply triviality before
+deletion. Every individual edge count and every two-edge
+ordered cross term vanishes, by the singleton and two-letter
+tests above and by the unreleased pair labels for conflicts.
+Thus the same four trips and the same area contradiction at
+a middle cut apply. They give $r-B'\ge4n+13m-O_p(1)$, where
+$B'$ counts bridges off the implicated path of length $n$.
+The support count with prescribed path is unchanged. With
+$3p\rho<1/100$ this gives total absolute weight at most
+$2^{-N-.8m}$ as there. We conclude that the initial excess
+over $T$ is $2^{-N+o(m)}>0$.
+
+The signed change estimate of \cite[Theorem~5.1 and \S9]{E}
+now applies verbatim. In particular it uses the odd power
+relation for the gap, the support in components over $D$-balls
+to split local tests at clean cuts, the absence of conflicts
+within each local letter set, and the singleton counts.
+All hold here. The two-sided bounds on the decrease for one
+path choice of length $n$ are
+\[
+  C_1^{-1} R_n^{-1/2}2^{-R_n} e^{-\epsilon n},
+  \qquad C_1 R_n^{-1/2}2^{-R_n} e^{\epsilon n},\qquad
+  R_n=4n+12m,\quad \epsilon=e^{-c_1m}.
+\]
+Consequently the full family and level-set argument of
+\cite[\S4]{R} gives an interval extending by at least half
+the initial excess on both sides of $T$, with continuum
+many marked and abstract groups on every interior level.
+Choose the least $m=3\cdot 7^k\ge g$. Then $m<7g$ and
+the smaller interval in the statement lies strictly inside
+for a fixed sufficiently large $C$.
+
+The structural and finite-model arguments of \cite[\S\S2--3]{R}
+use that the local patterns have finite support and bounded
+finite groups, singletons detect counts, and the two-edge
+test detects the commutator of two letters. These conditions
+hold by the linear and quadratic coefficients. The free
+module of changed lines thus lies in the finite residual
+and the marked maps to compact groups coincide. The finite
+approximations there can use solvable groups throughout.
+Indeed the arc group of $H$ is solvable of derived length
+$O(\log m)$ by Section~\ref{s:sol}, and its finite quotients
+have the same bound. The mod-three cover adds an abelian
+kernel, and the final layer lies in a product of groups of
+derived length at most $\lceil\log_2 p\rceil$. This proves
+the bound for all constructions, finite and infinite. Over
+the abelian normal subgroup of finite index in the initial
+arc group the total derived length is at most
+$2+\lceil\log_2 p\rceil$, independent of $g$.
+The balanced formula identifies the costs with the ordinary
+translation Schur norms since all these groups are amenable.
+\end{proof}
+
+\begin{thebibliography}{E}
+\bibitem{E}\href{amenable-right-exact.tex}{Amenable attainment around the balanced cubic tree by changing commutations between two lifts}.
+\bibitem{R}\href{amenable-residual.tex}{An interval of Schur norms with one marked profinite completion}.
+\bibitem{Tr}\href{tracial.tex}{Two finite traces for a coset norm}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,301 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.86in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\s}{\mathsf s}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Del}{\Delta}
+\title[Stability on an incidence ray]{A backward equation for Schur optimizers\\
+and the scale of a remote change}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+The first modified column controls the price of a remote
+set of singleton rows on a grounded incidence ray below the
+free-singleton transition. The price increase is comparable
+to the original optimizing mass there, uniformly in all the
+later choices. Cutting the ray short costs the same order.
+We prove a Hellinger estimate for arbitrary trials by eliminating
+the column masses from a covariance identity. The equation
+for the remaining differences contracts towards the core.
+\end{abstract}
+\maketitle
+
+\section{The scale of the first change}
+Let $G$ be the unsigned incidence mask of a connected graph on
+the columns, with optional singleton rows. Assume it consists
+of a finite core followed by a bare ray and is grounded, meaning
+that it has a singleton or that the column graph has an odd
+cycle. As usual $\s$ denotes Schur multiplier norm. Take a
+maximizing probability $x$ in the symmetric trace formula,
+and write $p_i,w_i$ for its masses at successive columns on
+the ray and their forward edge rows. Put
+\[
+        t=\s(G),\quad T_2=1.2749984877167\ldots,\qquad
+                 t_*=1.27507412558577\ldots
+\]
+with $T_2$ the fully marked path price and $t_*$ the threshold
+of \cite{L}. Let $G+S$ add a singleton at each column in $S$,
+and let $G_{<n}$ stop just before column $n$, including the
+incoming row restricted to the preceding column.
+
+\begin{theorem}\label{t:scale}
+Suppose $T_2<t<t_*$. Uniformly for every nonempty set $S$
+of ray columns with $n=\min S$ sufficiently large,
+\[
+       \s(G+S)-t\ \asymp_G\ p_n\ \asymp_G\ q^n
+                    \ \asymp_G\ t-\s(G_{<n}).
+\]
+Here $0<q<1$ is the unique solution of
+\[
+     t^2=\frac{2(1+q)}{(1-q)^2}
+       \left(\sum_{k\ge0}\frac{q^k(1+q^{2k+1})}
+                            {(1-q^{2k+1})^2}\right)^{-1}.
+\]
+The cutting estimate holds also for $t_*\le t\le T(.876)$,
+where $T$ is the decreasing price function of \cite{L}.
+\end{theorem}
+
+We give a more general estimate. For the moment suppose only
+\begin{equation}\label{e:limits}
+ T_2<t<\sqrt2,\qquad p_{i+1}/p_i\to q,\qquad w_i/p_i\to d .
+\end{equation}
+Then $t=T(\sqrt q)$, $d=2q/(1+q)$ and $0<q<1$ by \cite{L}.
+For an arbitrary summable list $y$ of nonnegative masses
+write $P_i,W_i$ for the corresponding masses on the ray.
+Use the energy and deficit
+\[
+    E(y)=\Tr|D_y A D_y|,\qquad
+    D_y=\diag\sqrt y,\qquad \Del(y)=t\sum y_v-E(y)
+\]
+where $A$ is the symmetric adjacency of the bipartite mask.
+
+\begin{theorem}\label{t:stable}
+Under \eqref{e:limits} there are $I,C$ such that every trial
+$y$ as above satisfies, for $b=\sqrt{W_I/w_I}$,
+\[
+ \sum_{i>I}\left(
+   (\sqrt{P_i}-b\sqrt{p_i})^2+(\sqrt{W_i}-b\sqrt{w_i})^2
+                  \right)\le C\Del(y).
+\]
+In particular every optimizer is exactly proportional to $x$
+on the late ray, including both colors.
+\end{theorem}
+
+The argument uses no rate of convergence in \eqref{e:limits}.
+The constants in the proof may depend on the fixed optimizer.
+Theorem~\ref{t:scale} follows by using
+\cite[Theorem 1.1]{S}, which gives \eqref{e:limits} and
+$p_i\asymp q^i$ throughout the required range.
+
+\section{Local tests against the inverse Gram}\label{s:local}
+Use signs on the ray giving the row $e_i-e_{i+1}$, where
+$e_i$ denotes a coordinate vector. Write $X$ for the column
+Gram in an optimal factorization, $C=X^{-1}$. Both are bounded
+by \cite[Lemma 2.1]{L}. We use real factors $f_i$ on columns
+and $h_j$ on rows, with $f^i$ the vectors dual to the $f_i$
+in their closed span. Take all row factors in this span by
+projection. In particular a ray edge row has vector
+$f^i-f^{i+1}$. The squared norms of $f_i$ and of all late edge
+vectors are $t$ by optimality and positivity of the ray masses.
+For a trial $y$ use $P_y$ for the diagonal of its column masses,
+$L_y$ for the sum of the outer products of its signed row
+prescriptions weighted by its row masses.
+
+\begin{lemma}\label{l:local}
+There are numbers $\delta_i\ge0$ on the late ray with
+$\sum_i\delta_i^2\le C_1\Del(y)$ for which
+\[
+ |(L_y C-X P_y)_{ij}|
+    \le(\sqrt{W_{i-1}}+\sqrt{W_i}+\sqrt{P_j})\delta_i
+                                 \quad(j=i,i+1).
+\]
+\end{lemma}
+\begin{proof}
+Let $R,B$ be the synthesis operators with columns the row and
+column vectors, respectively, multiplied by the square roots
+of their trial masses. Pad both with infinitely many zero
+columns. Choose a unitary $U$ by polar decomposition so that
+$Z=R-BU$ satisfies
+\[
+ \|Z\|_{\mathrm{HS}}^2
+   =\|R\|_{\mathrm{HS}}^2+\|B\|_{\mathrm{HS}}^2
+                         -2\|R^*B\|_1\le\Del(y).
+\]
+This is the polar deficit argument of \cite[Section 2]{F}.
+Here $\|\cdot\|_1$ is trace norm. We have
+\[
+      RR^*-BB^*=R Z^*+ ZU^* B^* .
+\]
+Test between $f_i$ on the left and $f^j$ on the right.
+The left side is the stated matrix entry, since the test
+against the dual vector uses the inverse Gram. On the right
+$\|R^*f_i\|^2=W_{i-1}+W_i$ and $\|B^*f^j\|^2=P_j$.
+Use $\delta_i=\|Z^* f_i\|+\|Z^* f^i\|+\|Z^* f^{i+1}\|$.
+The two unweighted families have bounded synthesis operators
+because their Grams $X,C$ are bounded. This gives the sum
+bound by the Hilbert--Schmidt inequality.
+\end{proof}
+
+\section{A backward scalar equation}\label{s:back}
+Put
+\[
+ \begin{aligned}
+ u_i&=C_{ii}-C_{i+1,i},&
+ v_i&=C_{i+1,i+1}-C_{i,i+1},\\
+ a_i&=-X_{i,i+1}/t,&
+ g_i&=C_{i,i+1}-C_{i-1,i+1}.
+ \end{aligned}
+\]
+The Laurent computation of \cite[Sections 3--4]{L} gives
+\begin{equation}\label{e:coeff}
+ u_i,v_i\to t/2,\quad
+ a_i\to a=\frac q{1+q+q^2},\qquad
+ g_i\to ta/2 .
+\end{equation}
+Indeed the first two successive differences in the inverse
+symbol are $t/2$ and $(t/2)(1-q)q/(1-q^3)$, and the first
+off-diagonal Fourier coefficient of the direct symbol divided
+by its constant term is $-(1-q)^2q/((1-q)(1-q^3))$.
+In particular the four sequences are uniformly positive
+sufficiently late.
+
+Write the two entries in Lemma~\ref{l:local} as
+\[
+ \begin{split}
+   e_i'&=v_{i-1}W_{i-1}+u_i W_i-tP_i,\\
+   f_i'&=g_i W_{i-1}-v_i W_i+t a_i P_{i+1}.
+ \end{split}
+\]
+Each is zero at the optimizer $x$. Put
+\[
+  \ell_i=w_i/w_{i-1},\qquad D_i=W_i-\ell_i W_{i-1}.
+\]
+Eliminate $P_{i+1}$ by adding $a_i e_{i+1}'$ to $f_i'$.
+Subtract the same combination for $x$ multiplied by $W_i/w_i$.
+The middle mass disappears and we get
+\begin{equation}\label{e:back}
+ D_i=\frac{\ell_i a_i u_{i+1}}{g_i}\,D_{i+1}
+                -\frac{\ell_i}{g_i}(f_i'+a_i e_{i+1}').
+\end{equation}
+The first coefficient tends to $q$ by \eqref{e:coeff}.
+Choose $I$ large enough that for $i>I$ this coefficient and
+$\ell_i$ are positive and at most $\theta<1$, and $g_i$ is
+bounded below by a positive constant.
+
+\begin{proof}[Proof of Theorem~\ref{t:stable}]
+Using $e_i'$ first and dividing by a sum of square roots gives
+\begin{equation}\label{e:column}
+  \left|\sqrt{P_i}-
+     \sqrt{(v_{i-1}W_{i-1}+u_i W_i)/t}\right|\le C_2\delta_i .
+\end{equation}
+If the denominator is zero the conclusion is immediate.
+Write $b_i=\sqrt{W_i}$, $h_i=|b_i-\sqrt{\ell_i}b_{i-1}|$,
+$M_i=b_i+\sqrt{\ell_i}b_{i-1}$ and $\sigma_i=\delta_i+\delta_{i+1}$.
+Iterating \eqref{e:back} toward infinity, using summability of
+the trial, Lemma~\ref{l:local} and \eqref{e:column}, gives
+\[
+ h_i M_i=|D_i|
+ \le C_3\sum_{k\ge0}\theta^k\sigma_{i+k}
+ \left(b_{i+k-1}+b_{i+k}+b_{i+k+1}+\sigma_{i+k}\right).
+\]
+The three $b$ terms in parentheses are bounded by a constant
+times $M_i+\sum_{j=1}^{k+1}h_{i+j}$ since $\sqrt{\ell_i}\le1$
+and $\ell_i$ is bounded below. Multiply by $h_i/M_i$, taken
+as zero for $M_i=0$. Retain the ratio on $M_i$ and use its
+upper bound one elsewhere. Thus
+\[
+ h_i^2\le C_4\sum_{k\ge0}\theta^k\sigma_{i+k}
+                \left(\sum_{j=0}^{k+1}h_{i+j}+\sigma_{i+k}\right).
+\]
+Summation and Cauchy--Schwarz give
+$\|h\|_2^2\le C_5\|\sigma\|_2(\|h\|_2+\|\sigma\|_2)$, since
+$\sum(k+2)\theta^k<\infty$. All sequences here are square summable.
+Consequently $\|h\|_2^2\le C_6\Del(y)$.
+Forward iteration of $b_i=\sqrt{\ell_i}b_{i-1}+O(h_i)$
+has summable convolution bound $\theta^{k/2}$. Its homogeneous
+solution with initial value $b_I$ is $b\sqrt{w_i}$.
+This proves the row assertion. Apply \eqref{e:column} and the
+reverse triangle inequality on the two weighted coordinates,
+using the exact identity for $x$, to prove the column assertion.
+\end{proof}
+
+\section{Uniformity over distant completions}\label{s:remote}
+\begin{proof}[Proof of Theorem~\ref{t:scale}]
+Take the optimizer $x$ and $I$ from Theorem~\ref{t:stable}.
+In the addition problem take an optimizer on $G+S$ of total
+mass one and restrict it to $G_{<n}$, extending by zero to
+a trial $y$ on $G$. Existence follows from the tail gap
+\cite[Lemma 2.1]{B}. Write $m$ for the mass discarded and
+$W_{n-1}$ for the last retained row mass. Cutting one entry
+in the weighted adjacency and using $T_2$ on the far side gives
+\begin{equation}\label{e:gap}
+  0\le\s(G+S)-t
+    \le -\Del(y)+2\sqrt{W_{n-1}m}-(t-T_2)m
+    \le -\Del(y)+\frac{W_{n-1}}{t-T_2}.
+\end{equation}
+
+For the uncut optimizer let $R_i$ be its mass strictly past
+the forward row at $i$. The same cut at that row, using the
+full norm on the retained side, gives
+\[
+ (t-T_2)R_i\le2\sqrt{W_i R_i},\qquad W_i\le R_{i-1}-R_i
+                                   \quad(I\le i<n).
+\]
+Consequently $W_{n-1}\le C_7\lambda^k W_{n-1-k}$ for fixed
+$0<\lambda<1$ and every $1\le k<n-1-I$.
+By Theorem~\ref{t:stable} and $b^2\le 1/w_I$,
+\[
+     W_{n-1}\le C_8\lambda^k (w_{n-1-k}+\Del(y)).
+\]
+Choose $k$ so large that $C_8\lambda^k<(t-T_2)/2$.
+Since $w_{n-1-k}=O_k(p_n)$, \eqref{e:gap} yields
+\[
+        W_{n-1}+\Del(y)+m+\s(G+S)-t=O(p_n).
+\]
+The reverse price bound follows from \cite[Proposition 6.1]{R}
+using just the new row at $n$. Indeed $C_{nn}$ tends to
+$t F(\sqrt q)>t$ by \cite[Theorem 1.1]{L}.
+
+For a cut alone, using the original probability on the
+retained part loses at most $O(p_n)$ by geometric decay, the
+detached norm bound and the one cut entry. Thus
+$\s(G_{<n})\to t$ with that error. For the reverse inequality
+use a maximizing probability on $G_{<n}$ extended by zero.
+Its value $b$ in Theorem~\ref{t:stable} stays bounded away
+from zero. Indeed these probabilities are uniformly tight
+as $n\to\infty$ by the same estimates on $R_i$, with the
+gap decreased by a factor of two. Every subsequential limit
+is an optimizer of $G$ by continuity in $\ell^1$, and hence
+is positive on the fixed late row $I$ by
+\cite[Lemma 2.1]{B}. Now the term at column $n$ in the
+stability estimate is $b^2p_n$, as required.
+\end{proof}
+
+Here is a useful extra conclusion for either change. Normalize
+an optimizer of the modified graph to total mass one. Its mass
+on the fixed row $I$ is bounded below uniformly for large $n$,
+by the same tightness argument. For additions the extra
+singleton masses tend to zero in total, so the limits are
+optimizers of $G$ as well. Rescale to agree with $x$ on row
+$I$. On the common prefix past $I$, Theorem~\ref{t:stable}
+now bounds the sum of the squared differences of square roots
+from $x$ by $O(p_n)$. The total mass from $n$ on is $O(p_n)$.
+For $I<i<n$ this gives relative errors $O(q^{(n-i)/2})$ on
+both colors. In particular the bounds are local on the scale
+of the first change.
+
+\begin{thebibliography}{R}
+\bibitem{B}\href{balance.tex}{Balance on an infinite incidence graph and second accumulation of Schur norms}.
+\bibitem{F}\href{sided-fans.tex}{Open intervals of subcubic tree Schur norms from periodic trees with infinite combs}.
+\bibitem{L}\href{lambert.tex}{When is a distant singleton free? Two geometric profiles and an odd divisor sum}.
+\bibitem{R}\href{rank.tex}{Finite ends, the second derivative and the remaining row-two window for Schur idempotent norms}.
+\bibitem{S}\href{sided-rays.tex}{Exponential convergence of the optimal mass ratios on a grounded incidence ray}.
+\end{thebibliography}
+\end{document}

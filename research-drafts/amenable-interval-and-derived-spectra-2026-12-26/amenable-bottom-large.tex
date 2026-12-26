@@ -1,0 +1,777 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.80in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cost}{\mathsf s}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Int}{\operatorname{int}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\ncl}[1]{\langle\!\langle #1\rangle\!\rangle}
+\title[Intervals from large presentations]{Intervals of cubic prices from large presentations\\
+and the first perfect group cost}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+A finite list of even relations which leaves a large group
+already gives intervals of balanced cubic prices. Every
+finite model of the list can be covered by the actions
+in an interval, with residually finite groups of virtual
+derived length three. In the locally embeddable spectrum,
+the compact locus on which every finite list leaves a
+large group has price image equal to the closure of
+these interiors. Its minimum is also the infimum on
+the corresponding residually finite torsion actions.
+Thus any gap between the first perfect cost and the
+first intervals forces a finite obstruction to largeness.
+We construct the intervals by inducing two families
+of lamps from a subgroup of finite index. An average
+over the finite action retains independent central
+commutators. A divisibility condition in the interpolation
+keeps even the infinite central quotients residually finite.
+\end{abstract}
+\maketitle
+
+\section{A closed family and its intervals}
+
+Use one or more of the seven cubic tables of
+\cite[\S2]{F}. Write $W=B*_K J$ for a table,
+$\epsilon:W\to C_2$ for the sign character killing $B$
+and nontrivial on $J$. A marking is a kernel
+$N\triangleleft W$ giving the simple cubic action of
+the table, with graph $X(W/N)$ on vertex cosets of $B$.
+Throughout use bipartite actions, so $N\subseteq\ker\epsilon$.
+Every infinite quotient of $W$ preserves the table
+\cite[Lemma~3.2]{B}. Markings have the topology of
+agreement on finite lists of words. The cost is
+\[
+          \cost(W/N)=\tau\sqrt{2I+2P_{X(W/N)}}
+\]
+for simple walk $P$ with the root state $\tau$. It is
+continuous on the compact marking space, and strictly
+increases under proper marked covers. On amenable groups
+these costs are actual translation Schur norms. We use
+the conventions of \cite[\S2]{B} including residual
+finiteness (RF) and local embeddability in finite groups
+(LEF) for the marked action.
+
+Call a group \emph{large} if a subgroup of finite index
+maps onto a free group of rank two. Consider the condition
+\begin{equation}\label{e:large}
+       W/\ncl{E}_W\ \text{is large for every finite }E\subseteq N .
+\end{equation}
+No finiteness, approximability, or largeness of the
+group $W/N$ is assumed in this test.
+
+\begin{theorem}\label{t:closed}
+Let $\LL$ be the set of LEF markings satisfying
+\eqref{e:large}. Let $\V$ consist of the RF markings of
+virtual derived length at most three having a subgroup
+of finite index which maps onto the restricted wreath
+product $\Z\wr\Z$. Then
+\[
+                 \LL=\cl \V,\qquad
+             \cost(\LL)=\cl\,\Int\big(\cost(\V)\big).
+\]
+In fact every neighborhood of every marking in $\LL$
+contains markings in $\V$ giving a nondegenerate closed
+interval. If the LEF marking also has the finite relation
+property
+of \cite[(1)]{B}, these intervals can be required to
+lie strictly above its price.
+
+For any amenable marking satisfying \eqref{e:large},
+every neighborhood contains an interval strictly above
+its price on amenable markings satisfying \eqref{e:large}.
+This statement needs no LEF hypothesis. The new groups
+map onto the original one with a kernel of virtual derived
+length at most three, and can be taken RF if the original
+one is RF.
+\end{theorem}
+
+\begin{theorem}\label{t:min}
+The following numbers agree.
+\begin{enumerate}
+\item The minimum $b_L$ of the cost on \emph{all} markings
+satisfying \eqref{e:large}.
+\item The minimum on $\LL$.
+\item The infimum on finitely presented large markings.
+\item The infimum on torsion RF markings satisfying
+\eqref{e:large}.
+\item The first perfect price on $\cost(\LL)$ and the
+infimum of the interior of $\cost(\V)$.
+\end{enumerate}
+Every minimizer is LEF, fails to be large and satisfies
+the finite relation property of \cite[(1)]{B}. No proper
+bipartite quotient of a minimizer satisfies \eqref{e:large}.
+For each minimizer, as the finite lists $E$ exhaust its
+relations, \emph{all} bipartite large marked quotients
+satisfying $E$ converge to that minimizer. Torsion RF
+markings as in item four are dense in $\LL$.
+\end{theorem}
+
+Here the infimum of the interior in item five uses
+\emph{actual} amenable prices. In the first table these
+are six-shift prices. In particular, in the notation of
+\cite{B} with all tables, if $i_{\rm rf}$ is the infimum
+of the interior of the actual RF amenable spectrum, then
+\[
+                b_{\rm fin}\le b_{\rm rf}\le i_{\rm rf}
+                         \le b_L < T ,
+\]
+where $T$ is the balanced tree price. If
+$b_{\rm fin}<i_{\rm rf}$, each minimizer in
+\cite[Theorem~1.1]{B} has a finite list $E$ for which
+$W/\ncl{E}$ is \emph{not} large. In fact finitely many
+such lists suffice to cover all near-minimizing markings
+of that theorem. If $b_{\rm am}<i_{\rm rf}$, every
+amenable cubic action in a sufficiently small
+neighborhood of $b_{\rm am}$ also has this obstruction.
+This rules out in particular any virtual quotient onto
+$\Z\wr\Z$ in that range. We do not infer that a
+nonlarge presentation precludes intervals.
+
+\section{A finite list which leaves a large group}\label{s:list}
+
+The construction behind both results is the following.
+In a large finitely generated group $P$, let $A$ be any
+amenable quotient with a specified quotient map.
+We will also use $A=1$.
+\begin{theorem}\label{t:one}
+Let $P$ be a large quotient of a table $W$, with the sign
+character factoring through $P$. There are quotients
+$D$ of $P$ mapping onto $A$ and retaining the sign, whose
+costs fill a nondegenerate closed interval. Each $D$
+is infinite and amenable and has a subgroup of finite
+index mapping onto $\Z\wr\Z$. If $A$ is RF then every
+$D$ can be taken RF. The kernel over $A$ has virtual
+derived length at most three. For finite $A$ the groups
+$D$ have virtual derived length exactly three.
+If $A$ is itself a marking then all
+the costs are strictly above $\cost(A)$.
+\end{theorem}
+
+We prove this in Sections~\ref{s:lamps}--\ref{s:RF}.
+The conclusions concerning finite lists
+will follow because a finitely presented group virtually
+mapping onto $\Z\wr\Z$ is large.
+
+\section{Two families of lamps}\label{s:lamps}
+
+We record the finite index reduction in detail. Write
+$L=\ker(P\to A)$. There is a normal subgroup $U$ of
+finite index in $P$, contained in the sign kernel, with
+an epimorphism
+\[
+                        \pi:U\longrightarrow F_r,\qquad r\ge6,
+\]
+to a free group such that some $u\in L\cap U$ has
+nonzero image in the abelianization of $F_r$.
+
+Indeed, start with a subgroup of finite index mapping
+onto $F_2$. The image of its intersection with $L$
+is nontrivial, since otherwise an amenable group would
+map onto $F_2$. Some word in this nontrivial normal
+image is cyclically reduced and nonempty. There is a
+finite cover of the two-loop bouquet in which this word
+reads a simple oriented circuit. Draw the lettered
+circuit with all its vertices distinct except for the
+closure. This is already a partial permutation for each
+letter by cyclic reduction, and the partial permutations
+can be completed on the same vertices. The signed count
+of one chosen edge detects the word in abelianization.
+Pass to the preimage of this finite index subgroup and
+then to smaller subgroups of finite index, taking the
+normal core in $P$ and imposing the sign kernel. The
+image in the free group can be made of rank at least
+six by the finite index rank formula. A positive power
+of the original lift is still detected by the chosen
+edge count. Taking this image for $F_r$ proves the claim.
+
+Put $d=4$, $Q=P/U$ and fix representatives $r_q\in P$
+for $q\in Q$, with $r_1=1$. On $V=\operatorname{Hom}(U,\Q)$,
+conjugations induce a finite group of linear maps. Write
+$V_0\subset V$ for the subspace pulled back from $F_r$.
+Choose a rational $d$-plane $H$ in $V_0$ on which
+evaluation at $u$ does not vanish identically, so that
+\begin{equation}\label{e:plane}
+    qH=H\quad\Longrightarrow\quad
+        q\big|_{V_0}=\sigma_q I,\qquad \sigma_q=1\text{ or }-1.
+\end{equation}
+Indeed if a map leaves every $d$-plane in $V_0$
+invariant then it preserves each line by intersection,
+so acts by a rational scalar of finite order. All other
+maps impose proper algebraic exceptional conditions on
+a tuple spanning such a plane. Finitely many such
+conditions can be avoided over $\Q$ by nonvanishing of
+a product of nonzero polynomials. Take a basis of the
+integral characters of $F_r$ in $H$ and extend it to
+an integral basis, possible by saturation. After a
+change of free generators, possible by elementary Nielsen
+operations, the first $d$ coordinates are now the height
+map $h:U\to\Z^d$. The next two generators are lamp
+generators. Use lifts $s_i,\alpha,\beta$ of these height
+and lamp generators, respectively.
+
+Let $R=\Z[\Z^d]$ with monomials $X^v$ and involution
+$X^v\mapsto X^{-v}$ denoted by $*$. On $R^3$ put
+\[
+       (a,b,c)(a',b',c')=(a+a',b+b',c+c'+a^* b').
+\]
+The group has class two with central last coordinate.
+The lattice acts by multiplying the first two coordinates
+by $X^v$ and fixing the third. Let $M$ be the semidirect
+product with this action, and let $\psi:U\to M$ factor
+through the chosen free basis, sending the $s_i$ to
+pure shifts, $\alpha,\beta$ to the two unit lamps at
+zero, and the remaining basis elements to one. It surjects,
+since the commutators of translates of the two lamps
+give the full last coordinate. The height-zero subgroup
+modulo the center records two Laurent polynomials, the
+\emph{lamp vector}. A commutator of elements of height
+zero with lamp vectors $(a,b),(a',b')$ has central
+coordinate
+\[
+                              a^* b'-(a')^* b .
+\]
+
+Form the quotient $\Pi$ of $P$ by the subgroup of $U$
+killed by $A$ and all maps
+$\psi_q(x)=\psi(r_q x r_q^{-1})$. This is normal since
+changing the representative changes the map by an inner
+automorphism. The image of $U$ lies in $A\times M^Q$,
+and it maps onto $M$. In $\Pi$ let $C$ consist of the
+elements in this image with trivial $A$ component and
+a common central polynomial in every $M$ component.
+These are central even in $\Pi$, by permutation of the
+components and invariance under inner automorphisms.
+Identify $C$ with its subgroup of $R$.
+
+\begin{lemma}\label{l:comm}
+There are fixed polynomials $D_+,D_-\in R$ with
+$D_+\ne0$ such that for every $v\in\Z^d$ and $k\ge1$
+the element
+\[
+              k^2 e_v,\qquad
+              e_v=X^v D_+ + X^{-v}D_-
+\]
+belongs to $C$ and has a representing word in the fixed
+generators of $W$ of length $O(k+1+\|v\|_\infty)$.
+\end{lemma}
+\begin{proof}
+Call $q$ good if it preserves $H$. For each other $q$
+choose $u_q\in U$ with $h(u_q)\ne0$ but
+$h(r_q u_q r_q^{-1})=0$. This is possible by inequality
+of the rational planes, clearing denominators in
+abelianization. Begin with
+\[
+        V_1=[u,\alpha],\qquad V_2=[u,\beta],
+                  \qquad [x,y]=xyx^{-1}y^{-1},
+\]
+then replace each $V_j$ successively by $[u_q,V_j]$
+for all the bad $q$. Both final words lie in $L$ and
+have zero height in every component. Their lamp vectors
+vanish at each bad component since one of the further
+commutators is there with an element of height zero.
+
+In a good component $q$, let $(a_q,b_q)$ and $(a'_q,b'_q)$
+be the lamp vectors of $\psi_q(\alpha),\psi_q(\beta)$.
+Both heights vanish by \eqref{e:plane}. Evaluation of the
+vectors at $X=1$ gives $(\sigma_q,0),(0,\sigma_q)$,
+respectively, by the same equation applied to the lamp
+characters. The vectors of $V_1,V_2$ in this component
+are these two vectors multiplied by
+\[
+     f_\sigma=(X^{\sigma h(u)}-1)
+                  \prod_{q'\ {\rm bad}}(X^{\sigma h(u_{q'})}-1),
+                   \qquad \sigma=\sigma_q .
+\]
+Here we used that commutation with a height $w$ element
+on the left multiplies a zero-height lamp vector by
+$X^w-1$. These products are nonzero.
+
+Put $s_v=\prod_i s_i^{v_i}$ and take the word
+\[
+         c=[V_1^k,s_v V_2^k s_v^{-1}] .
+\]
+Its $A$ component is trivial, and it has central
+components only, with the $q$th one zero for bad $q$
+and otherwise
+\[
+       k^2 f_\sigma^* f_\sigma
+           (X^{\sigma v}a_q^* b'_q-X^{-\sigma v}(a'_q)^* b_q).
+\]
+Take the product of all $r_q c r_q^{-1}$. This gives the
+common sum of these polynomials in each component.
+The common factor $f_\sigma^* f_\sigma$ is independent
+of the sign. After removing it and $k^2$, the coefficient
+polynomial of $X^v$ in the indicated decomposition
+evaluates at $X=1$ to the number of good components of
+positive sign, at least one. This proves $D_+\ne0$.
+The word length follows directly from the construction.
+\end{proof}
+
+\section{Countably many coordinates and an interval}\label{s:mass}
+
+Choose a fixed integer $D$ much larger than the support
+radii of $D_\pm$. We will use indices $v$ in the positive
+orthant of $D\Z^d$, with each coordinate at least $D$.
+All their $e_v$ have disjoint supports, and a designated
+coordinate $\lambda_v$ of each is a nonzero integer on
+$e_v$ and zero on all other chosen vectors. We also
+need the following separation for reduction modulo
+periods.
+\begin{lemma}\label{l:period}
+One can choose the indices so that there are $\gg R_0^d$
+through $\|v\|_\infty\le R_0$ for large $R_0$, and for
+each finite $F\subset\Z^d$ some period $m$ has the
+following property. Reduction modulo $m$ is injective on
+$F$, and no point of any chosen support outside $F$
+reduces to the image of a point in $F$.
+\end{lemma}
+\begin{proof}
+For the first coordinate $n$ of $v/D$, exclude
+$n\ge m_j$ with distance at most $j$ from $m_j\Z$,
+for $j\ge1$ and $m_j=2^{j+c}$ with $c$ a sufficiently
+large constant. Up to $T_0$ at most
+$2T_0\sum_j(2j+1)/m_j<T_0/2$ are removed.
+For the period $D m_j$, once $j$ exceeds the radius
+of $F$ plus the support radii, neither sign of the
+first coordinate can cause an alias when $n\ge m_j$.
+Impose the same exclusions independently on all
+coordinates. Only finitely many indices remain that
+can meet the image of $F$. A large multiple of the
+period separates the remaining finite list.
+\end{proof}
+
+Reserve one of these elements as $z$, excluding its
+index from the remaining family. In $\Pi$ assign to
+each positive length path of length $n$ from the root
+to $x o$ with $x\in C$ mass
+\[
+                 \sqrt2\,3^{-n}\left|\binom{1/2}{n}\right|.
+\]
+Here $o=B$, the parity is even and $x$ is unique. Indeed
+$\Pi/C$ still maps virtually onto $\Z\wr\Z$ and hence
+is infinite, so the table embeds on this quotient.
+Write $\mu$ for the resulting finite positive measure
+on $C$. As in \cite[\S6]{F4}, every subgroup $K_0\le C$
+gives
+\begin{equation}\label{e:mass}
+                      \cost(\Pi/K_0)=\sqrt2-\mu(K_0)
+\end{equation}
+by lifting the returning paths.
+
+\begin{lemma}\label{l:tail}
+There are constants $b,c,M,B_0>0$, with $b<1$, such that
+\begin{enumerate}
+\item $\mu(x\pm z)\ge b\mu(x)$ for every $x\in C$.
+\item The coordinate of any endpoint of a path of
+length $n$ has absolute value at most $M(n+1)^2$.
+The total mass assigned at lengths above $n$ is at most
+$M\exp(-c\sqrt n)$.
+\item For $\|v\|_\infty\le R_0$ and large integral $R_0$,
+$\mu(R_0^2 e_v)\ge\exp(-B_0 R_0)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Append fixed paths for $\pm z$ using translation, which
+is injective on the paths to $x o$ with a uniform
+positive weight ratio. A lifted word for a path to
+$x o$ can be taken of length $O(n+1)$ by correcting
+its final $B$ component. Rewrite the word in $U$ by
+a fixed finite transversal and apply $\psi$. Each step
+adds a lamp vector of bounded coefficient sum, translated
+by a shift. Each central change is a bounded summand plus
+a product with the current lamp vector, giving the quadratic
+bound. The last assertion follows from Lemma~\ref{l:comm}
+and the individual path weights.
+
+For the return bound, pass to the quotient of $\Pi$
+forgetting $A$ and all central coordinates. More
+precisely take the quotient of $P$ by the common kernel
+in $U$ of all the $\psi_q$ modulo their centers.
+This includes the image of $C$ in the kernel of the
+projection from $\Pi$. In the new group the translates
+of $[s_1,\alpha]$ by $s_v$ with $\|v\|_\infty\le R_0$
+are independent commuting elements. They have zero
+height in every component and first lamp coordinate
+$X^v(X^{e_1^{\rm lat}}-1)$ in the identity component,
+where $e_1^{\rm lat}$ is the first lattice unit.
+They are reached in $O(R_0+1)$ steps. Thus we have
+$\gg R_0^2$ independent commuting elements for the entropy
+argument of \cite[Lemma~5.1]{F4}. It applies to every
+table. For a finite vertex set take its union of full
+cosets of $B$ in the group. Right multiplication by $B$
+does not change the set and the number of points exiting
+under $t\in J\setminus K$ is $|B|/3$ times the edge
+boundary by equal multiplicity of neighbors. Therefore
+the same telescoping, conditional entropy and level set
+estimates give return probability $O(\exp(-c\sqrt n))$
+on this quotient. All paths assigned mass return there.
+Decrease $c$ if needed for the stated tail.
+\end{proof}
+
+We give the divisibility modification of \cite{L} needed
+here. Choose integers $h_j\ge1$ eventually divisible by
+each fixed integer, with $b^{h_j}\ge j^{-1}$ for large
+$j$, for instance increasingly large factorials with
+sufficiently late transitions.
+\begin{lemma}\label{l:tune}
+There is $\eta>0$ such that every value of
+$[\mu(0),\mu(0)+\eta]$ is $\mu(K_0)$ for a subgroup
+generated by vectors
+\begin{equation}\label{e:generators}
+                   u_v e_v+w_v z,\qquad u_v>0,\quad w_v\ge0
+\end{equation}
+with integral coefficients, at most one per index.
+For each integer $m>0$ all but finitely many of the
+$w_v$ are divisible by $m$.
+\end{lemma}
+\begin{proof}
+Suppose we have chosen finitely many generators and
+let $\delta$ be the small positive remaining distance
+to the desired mass. Put
+$R_0=\lfloor\log(1/\delta)/(2B_0)\rfloor$ and take
+any unused index with $\|v\|_\infty\le R_0$. Work
+modulo the current subgroup and let $\nu$ be the
+pushforward of $\mu$. In this quotient $e_v,z$ span
+a free abelian group of rank two by the
+separating coordinates, including the ones for all
+used indices. Consider
+\[
+       g=m R_0^2 e_v+k h_{R_0}z,\quad m\ge1,\quad k\ge0,\qquad
+                   L(g)=\sum_{j\ne0}\nu(jg) .
+\]
+The increase $L(g)$ exceeds $\delta$ at $m=1,k=0$ by
+Lemma~\ref{l:tail}. This happens for only finitely many
+pairs since any finite set carrying all but mass $\delta$
+meets only finitely many of their sets of nonzero
+multiples. Among these pairs maximize $m$ and then $k$.
+We have $L(g+h_{R_0}z)\le\delta$ and $L(jg)\le\delta$
+for all $j\ge2$.
+
+If $\nu(g)+\nu(-g)\ge\delta/2$, use $g+h_{R_0}z$ for an
+increase at least $\delta/(2R_0)$ by the translation
+inequality, which passes to $\nu$. Otherwise a mass
+above $\delta/2$ occurs on multiples with $|j|\ge2$.
+The tail above length $C_0R_0^2$ is at most $\delta/4$
+for $C_0$ sufficiently large. On shorter paths the
+coordinate $\lambda_v$ is $O(R_0^4)$, while on $jg$
+it has absolute value at least $|j| R_0^2$, also after
+passage to the quotient. Hence some $j\ge2$ gives
+$L(jg)\gg\delta/R_0^2$. Use $jg$ in this case.
+In both cases the new $z$ coefficient is divisible by
+$h_{R_0}$.
+
+Each step increases $\log(1/\delta)$ by at least a
+constant times $R_0^{-2}$ or finishes. There are only
+$O(R_0^3)$ steps through scale $R_0$ since each scale has
+bounded logarithmic width. This is less than the available
+$\gg R_0^4$ once the initial scale is sufficiently large.
+In an infinite run $R_0$ tends to infinity, giving the
+divisibility and the desired mass by continuity on
+increasing unions.
+\end{proof}
+
+\section{Separating the infinite quotients}\label{s:RF}
+\begin{lemma}\label{l:RF}
+If $A$ is RF, so is $\Pi/K_0$ for every subgroup of
+Lemma~\ref{l:tune}.
+\end{lemma}
+\begin{proof}
+It suffices to prove this for the image of $U$, by the
+finite index core argument. Before dividing by $K_0$
+this image lies in $A\times M^Q$. Any element nontrivial
+in $A$, the shifts, or the lamp vectors is separated by
+finite quotients after forgetting the center. For the
+latter two use reduction of heights and lamp positions
+modulo a common period and reduction of coefficients
+modulo a sufficiently large integer.
+
+It remains to separate a central tuple
+$x\in R^Q$ outside $K_0$, where each $e_v$ and $z$ in
+\eqref{e:generators} is embedded diagonally. There is a
+character of $R^Q$ to $\Q/\Z$ given by only finitely many
+coordinates, killing $K_0$ but nonzero on $x$. To see
+this take the finite set of coordinates supporting
+$x,z$ and the complete supports of all the diagonal
+$e_v$ meeting this set. Only finitely many are involved
+by disjointness. On these coordinates use the structure
+theorem for finitely generated abelian groups to separate
+$x$ modulo the generators using these $e_v$, by a
+character of finite order. It remains to kill the
+other generators. All but finitely many $w_v$ kill the
+character value of $z$ by the divisibility in
+Lemma~\ref{l:tune}. For each remaining index assign
+a value on one nonzero coordinate of its $e_v$ to solve
+\[
+                  u_v\chi(e_v)=-w_v\chi(z)
+\]
+by divisibility of $\Q/\Z$. The supports are disjoint,
+so this gives the asserted character.
+
+Use Lemma~\ref{l:period} on the positions used in this
+character and in the supports of $x,z$. Reduce all
+positions and heights modulo the resulting period and
+all coefficients modulo a common denominator of the
+character. This is a homomorphism on $M^Q$ because both
+multiplication and involution descend on the group rings.
+The same character on the folded central tuple still
+separates $x$ from the images of \emph{all} generators,
+since no unwanted coordinates fold into its support.
+Dividing by the image of $K_0$, central in this finite
+group, therefore retains $x$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:one}]
+Use $D=\Pi/K_0$. Equations \eqref{e:mass} and
+\eqref{e:generators} give the interval and
+Lemma~\ref{l:RF} gives residual finiteness when required.
+The embedding of the image of $U$ in $A\times M^Q$
+before taking central quotients gives amenability and
+the virtual derived length bound on the kernel over $A$.
+The projection from that image onto $M$ modulo the
+central coordinate survives. This in turn maps onto
+$\Z\wr\Z$ by taking one family of lamps and projecting
+heights and positions onto the first coordinate.
+Finally $z$ stays nontrivial by the separating coordinates
+in \eqref{e:generators}, so the covers of $A$ are proper
+whenever $A$ is a marking.
+
+In fact the center retains a free abelian group of infinite
+rank. Take the $e_v$ with $v$ in the positive orthant of
+$D\Z^d$ excluded by the period construction. Their supports
+are disjoint from one another and from all those used in
+\eqref{e:generators}, including that of $z$. Such a center
+is impossible in a finitely generated virtually metabelian
+group. Indeed a finitely generated metabelian group has
+finitely generated center, since the commutator subgroup
+is finitely generated as a module over the Noetherian
+group ring of its abelianization, and its central submodule
+has trivial action. Passing to finite index retains the
+infinite rank obstruction. This proves exactness for
+finite $A$.
+\end{proof}
+
+\section{Large finite presentations and local intervals}
+\label{s:applications}
+
+\begin{lemma}\label{l:fp}
+A finitely presented group with a subgroup of finite
+index mapping onto $\Z\wr\Z$ or $C_p\wr\Z$ for any prime
+$p$ is large.
+\end{lemma}
+\begin{proof}
+The subgroup is finitely presented. Lift the images of
+a finite generating set to words in the shift $t$ and
+the unit lamp $a$. All relations of a finite presentation
+hold for the lifted words already in
+\[
+          G_m=\langle t,a\mid [a,t^i a t^{-i}]=1,
+                                      \quad 1\le i\le m\rangle
+\]
+for large $m$, with the extra relation $a^p=1$ for a
+lamp of order $p$, since the union of these relations
+presents the wreath product. The same applies to the
+two equalities expressing $t,a$ in the images, so the
+map onto $G_m$ is surjective. Impose $t^{3m+3}=1$.
+The resulting group maps onto the semidirect product
+of a group on $3m+3$ cyclically indexed lamps, commuting
+at cyclic distances through $m$, by their cyclic shift.
+The lamp subgroup maps onto the free product of the
+three cyclic groups at positions $0,m+1,2m+2$ by killing
+the others. This group is large. For lamps of order $p$
+the kernel of the map to $C_p^3$ is free of rank
+$1+2p^3-3p^2\ge2$ by the finite covering of the graph
+of groups. For infinite cyclic lamps the free product
+is already free.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:closed}]
+By Lemma~\ref{l:fp}, all markings in $\V$ satisfy
+\eqref{e:large}, since one can pull back the finite
+index subgroup to any presentation in that condition.
+The condition is closed by its finite failures.
+The LEF condition is also closed. Thus $\cl\V\subseteq\LL$.
+
+Given $N\in\LL$ and a neighborhood, take a sufficiently
+large ball of agreement to stay in the neighborhood.
+Let $E$ list its relations in $N$, and take a finite
+model $A$ agreeing on the ball, also satisfying the
+table tests. It can be required bipartite by taking
+the diagonal with the sign. Theorem~\ref{t:one} on
+$P=W/\ncl{E}$ gives an interval on markings in $\V$
+agreeing on the whole ball. Indeed the relations hold
+already in $P$ and the nonrelations remain witnessed
+by $A$. This proves density and, by continuity and
+compactness, the price image assertion.
+
+If $N$ has the finite relation property, meaning that
+every finite list in $N$ has a finite model missing
+another relation of $N$, the model $A$ can also have
+price strictly higher than $\cost(W/N)$. Take first a
+finite model of $E$ missing one relation. The diagonal
+with $W/N$ gives a proper LEF cover, still agreeing on
+the prescribed ball. Its cost is strictly higher, so
+choose a sufficiently close finite approximation to
+this cover, again using the sign. This proves the
+one-sided assertion.
+
+For amenable $W/N$ with \eqref{e:large}, apply
+Theorem~\ref{t:one} directly with $A=W/N$, retaining
+any prescribed ball as before. Lemma~\ref{l:fp} ensures
+\eqref{e:large} on the new groups. This proves the
+theorem.
+\end{proof}
+
+\section{High powers and the minimum}\label{s:minimum}
+We give the large group arguments used to pass to torsion
+and to exclude large minimizers.
+
+\begin{lemma}\label{l:powers}
+If $G$ is a finitely generated large group and $x\in G$,
+then $G/\ncl{x^m}$ is large for all multiples of some
+positive integer.
+\end{lemma}
+\begin{proof}
+We give the usual high powers argument, including the
+deficiency criterion. A finite presentation with $r$
+generators and $k\le r-2$ relators gives a large group.
+Indeed take an epimorphism onto $\Z$ and choose generators
+by Nielsen operations with one $t$ of height one and
+the others of height zero. Each relator becomes a word in
+the translated zero-height generators $t^j a t^{-j}$
+with $j$ in a bounded interval. Impose $t^m=1$ with $m$
+large. This maps onto a group of cyclic shifts acting
+on $m$ copies of the other generators with just the
+cyclic translates of those word relations, by mapping
+$t$ to the shift and each $a$ to its copy at zero.
+In the subgroup generated by those copies kill all
+indices except two intervals of length $l$ separated
+on both sides by gaps longer than the fixed relation
+spans. This leaves a free product of two groups, each
+given by $(r-1)l$ generators and at most $k(l+O(1))$
+relations. Choose $l$ large and then $m$ large. Both
+factors map onto $\Z$, proving largeness.
+
+Take now a normal subgroup $U$ of finite index in $G$
+mapping onto a free group $F$ of finite rank at least
+two, and a positive power $x^a\in U$. In $F$ take the
+finite list $y_1,\ldots,y_s$ of nontrivial images of the
+conjugates of $x^a$ by coset representatives. By residual
+finiteness and torsion freeness of $F$ choose a finite
+quotient of order $D$ in which their respective orders
+$d_i$ all exceed $2s$. Its kernel has free rank
+$1+D(\operatorname{rank} F-1)$. When $b$ is a multiple
+of all $d_i$, imposing $y_i^b=1$ on $F$ adds at most
+$\sum_i D/d_i$ relators on this kernel. Indeed it suffices
+to conjugate by representatives modulo the kernel and
+the cyclic group of $y_i$, since $y_i$ commutes with its
+own powers. The resulting kernel has deficiency at least
+two. Consequently $F/\ncl{y_i^b:1\le i\le s}$ is large,
+also clear for an empty list. The image of $U$ in
+$G/\ncl{x^{ab}}$ maps onto this large group, as required.
+\end{proof}
+
+Every finitely generated large group has an RF large
+quotient. Take the normal core of the kernel of an
+epimorphism from a subgroup of finite index to $F_2$.
+The image of the core of the domain embeds into a finite
+product of free groups and maps onto a subgroup of finite
+index in $F_2$. Taking the diagonal with any prescribed
+finite quotient keeps the assertion true.
+
+\begin{lemma}\label{l:torsion}
+Torsion RF markings satisfying \eqref{e:large} are dense
+in $\LL$.
+\end{lemma}
+\begin{proof}
+For $N\in\LL$ and a prescribed ball, start with the
+presentation $P$ and a finite model $A$ as in the proof
+of Theorem~\ref{t:closed}. Take an RF large quotient
+of $P$ retaining $A$ and the sign. Successively take
+RF large quotients as follows. At step $j$ choose a
+finite quotient preserving the $j$th word ball in
+the current group and retaining the previous finite
+quotients and sign. Impose a positive power of the
+$j$th word in an enumeration of $W$, keeping largeness
+by Lemma~\ref{l:powers} and taking an exponent divisible
+by the order in the chosen finite quotient. Take an
+RF large quotient retaining this finite quotient again.
+
+The increasing union of the kernels gives a torsion
+quotient which agrees with the original prescribed ball.
+Every surviving word is separated by one of the retained
+finite quotients, so the limit is RF. Any finite list
+of true relations holds at some stage, proving
+\eqref{e:large}. A finite group cannot satisfy that
+condition by finite presentability. Thus the limit
+preserves the table.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:min}]
+Condition \eqref{e:large} defines a closed subset of
+the marking space. It is nonempty since the table amalgams
+are virtually free of rank at least two on a subgroup
+of finite index. For example take a finite permutation
+quotient embedding both factors by matching disjoint
+copies of their regular actions on the common subgroup.
+Its kernel acts freely on the amalgam tree, with finite
+cubic quotient and hence free rank at least two.
+
+Take a minimizer $N$ by compactness. Every proper
+bipartite marked quotient strictly lowers the price,
+so no such quotient can have \eqref{e:large}. As finite
+lists $E$ exhaust $N$, any limit of bipartite large
+quotients satisfying $E$ still satisfies
+\eqref{e:large} and is a quotient of $W/N$. Thus every
+such sequence converges to $N$. Taking $W/\ncl{E}$
+itself proves the finitely presented infimum. Taking
+RF large quotients retaining the sign proves $N$ is
+LEF. If $W/N$ were large, impose a sufficiently divisible
+power of an element of infinite order, preserving the
+sign. Such an element exists by largeness.
+Lemma~\ref{l:powers} would give a proper large quotient,
+a contradiction.
+
+For any finite $E\subseteq N$ take a bipartite RF large
+quotient of $W/\ncl{E}$. It cannot satisfy all of $N$
+since $W/N$ is not large. A finite quotient therefore
+misses some further relation, proving the finite relation
+property. Lemma~\ref{l:torsion} and
+Theorem~\ref{t:closed} now give the remaining assertions,
+since the closure of an open set of real numbers is
+perfect if nonempty. The inequality $b_L<T$ follows
+also by imposing a power on a table amalgam as above,
+strictly decreasing the tree cost.
+\end{proof}
+
+Finally, if $b_{\rm fin}<i_{\rm rf}$, choose any cutoff
+strictly between them. The entire compact set of
+bipartite markings of cost at most this cutoff is
+disjoint from \eqref{e:large}, by the inequality
+$i_{\rm rf}\le b_L$. Finitely many cylinders witnessed
+by nonlarge presentations already cover this compact
+set. The same argument applies with $b_{\rm am}$.
+Even for an action which is not bipartite, take its
+bipartite double. Its cost is smaller, and the relations
+of the double are also relations of the original action.
+This is a finite obstruction throughout the indicated
+range, independent of the LEF and amenability tests.
+
+\begin{thebibliography}{F4}
+\bibitem{B}\href{amenable-bottom.tex}{Finite relations at the first perfect group cost and the obstruction in the finite residual}.
+\bibitem{F}\href{foster.tex}{Small cubic incidence costs from local symmetry and return bounds}.
+\bibitem{F4}\href{fourth.tex}{Six shifts and four derived steps for intervals below the balanced cubic tree}.
+\bibitem{L}\href{tuning.tex}{An interval of subgroup masses from many independent displacements}.
+\end{thebibliography}
+\end{document}

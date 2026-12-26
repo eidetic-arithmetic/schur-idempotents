@@ -1,0 +1,484 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.92in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\qb}{\overline{\mathbb Q}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\K}{\mathcal K}
+\newcommand{\dd}{\,d}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Sym}{\mathfrak S}
+\newcommand{\W}{\mathcal W}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GSp}{\operatorname{GSp}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\ei}{\epsilon}
+\newcommand{\Ff}{\mathbb F_2}
+
+\newcommand{\one}{\mathbf1}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\fr}{\mathfrak}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\CB}{\operatorname{CB}}
+\title[Transfinite accumulation with two cosets]{Transfinite accumulation of Schur norms\\
+from two cosets in metabelian groups}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+Four shifts suffice for a norm to survive every finite
+derivative of a countable compact spectrum, even starting
+with finite metabelian two-groups. In the family $H\cup Ht$
+with $H$ fixed finite abelian and an even-cycle condition,
+the order type is $\omega^{\omega c(H)}+1$, where $c(H)$
+counts nontrivial cyclic subgroups of $H$. We compute every
+derivative by module lengths. The key is that the norm
+strictly decreases under every proper marked quotient. For
+varying $H$ with trivial intersection with its first translate
+under conjugation, only $\sqrt2$ survives at depth $\omega^2$.
+The order type and last derivatives hold also using just
+two-groups with elementary abelian $H$.
+\end{abstract}
+\maketitle
+
+\section{Two cosets}\label{s:main}
+For a nontrivial finite abelian group $H$ mark groups of
+the form
+\begin{equation}\label{e:class}
+ G=\langle H,t\rangle\text{ metabelian},\qquad
+       G\longrightarrow\Z/2,\quad H\mapsto0,\ t\mapsto1 .
+\end{equation}
+Here the marking embeds $H$, and the indicated homomorphism
+is required to exist. Put $S=H\cup Ht$, so $|S|=2|H|$.
+Use the norm
+\[
+             s(G)=\|(\one_S(x^{-1}y))_{x,y\in G}\|_{\rm Schur}.
+\]
+Let $X_H$ be the closure of these norms from finite groups
+in \eqref{e:class}. A superscript $*$ imposes
+\begin{equation}\label{e:star}
+                       H\cap tHt^{-1}=1 .
+\end{equation}
+For $H$ a two-group use $X_{H,2}$ and $X_{H,2}^*$ for
+the closures starting only with finite two-groups.
+Write
+\[
+      c(H)=\#\{\text{nontrivial cyclic subgroups of }H\},
+                  \qquad \alpha_H=\omega\cdot c(H)
+\]
+with ordinal multiplication. Derived sets take limits of
+distinct points at successors, and intersections at limits.
+
+\begin{theorem}\label{t:fixed}
+For $X=X_H,X_H^*$ and also $X_{H,2},X_{H,2}^*$ when
+defined, $X$ is compact and well ordered in increasing
+order with
+\[
+ \boxed{\quad \text{order type }\omega^{\alpha_H}+1,
+         \qquad X^{(\alpha_H)}=\{\lambda_H\},\quad
+                  X^{(\alpha_H+1)}=\varnothing .\quad}
+\]
+Here $\lambda_H$ is the norm on the free metabelian product
+of $H$ with an infinite cyclic group. It is the unique
+maximum, realized only by this marked group. All elements
+of $X$ are actual norms on countable metabelian groups.
+In particular for $H=\Z/2$ these are four shifts, and
+the order type is $\omega^\omega+1$.
+\end{theorem}
+
+\begin{theorem}\label{t:all}
+Take the closure $X$ of the union of $X_H^*$ over all
+nontrivial finite abelian $H$, or just of $X_{H,2}^*$ for
+elementary abelian two-groups. Then $X$ is well ordered
+of order type $\omega^{\omega^2}+1$ and
+\[
+                X^{(\omega^2)}=\{\sqrt2\}.
+\]
+In particular $\sqrt2$ survives to this depth even in
+the countable closed spectrum of all metabelian indicators.
+\end{theorem}
+
+The last spectrum is countable by \cite[Theorem 1.1]{I}.
+On abelian groups the entire integer spectrum has empty
+$\omega$th derivative \cite[Theorem 1.1]{C}. Even a
+bounded part of the metabelian spectrum can therefore have
+much greater height. All finite masks here reduce to at
+most two ones per column on identifying equal rows,
+since each column is supported on two translates of $H$.
+
+\section{A strict quotient inequality}\label{s:trace}
+For any group in \eqref{e:class} let $\tau$ denote the
+group trace and $P=|H|^{-1}\sum_{h\in H}h$. In the corner
+with identity $P$ write $\tau_P=|H|\tau$ and set
+\[
+                         A=P(t+t^{-1})P/2 .
+\]
+Use the trace formula \cite[\S2]{L}, valid by amenability.
+For $Y=|H|P(1+t)$ we have
+$YY^*=2|H|^2(P+A)$, so
+\begin{equation}\label{e:trace}
+       s(G)=\tau|Y|=\sqrt2\,\tau_P\sqrt{P+A}
+        =\sqrt2\left(1-\sum_{j\ge1}
+                   \left|\binom{1/2}{2j}\right|\tau_P A^{2j}\right).
+\end{equation}
+Odd trace moments vanish by the homomorphism in
+\eqref{e:class}. The series is absolutely convergent on
+the whole spectral interval $[-1,1]$ in the corner.
+
+\begin{lemma}\label{l:strict}
+Every proper marked quotient within \eqref{e:class}
+strictly decreases $s$. Under \eqref{e:star},
+\[
+        \frac{\sqrt2}{16|H|}\le\sqrt2-s(G)
+                                  \le\frac{\sqrt2-1}{|H|}.
+\]
+\end{lemma}
+\begin{proof}
+Each even moment counts identity words with positive
+weights. A nonidentity kernel element can be written
+$h_0 t^{\pm1}h_1\cdots t^{\pm1}h_n$ with $n$ even by
+parity and positive since $H$ stays embedded. It gives
+a strict increase of the $n$th moment. For the estimates
+the two backtracking terms in $\tau_P A^2$ contribute
+$1/(2|H|)$ under \eqref{e:star}: in each the middle
+$H$-letter must be the identity. Each of the other two
+terms contributes at most $1/(4|H|)$ since at most one
+$h\in H$ can have $t h t\in H$, and likewise for $t^{-1}$.
+Use $\tau_P A^{2j}\le\tau_P A^2$, the first coefficient
+$1/8$ and the sum $1-1/\sqrt2$ in \eqref{e:trace}.
+\end{proof}
+
+\section{The marked space}\label{s:marked}
+Let $\Gamma=(H*\Z)/(H*\Z)''$ with the natural marks.
+Its abelianization is $H\times\Z$. Use the commutative
+ring $B=\Z[H][T,T^{-1}]$, where $T$ acts on the derived
+group by conjugation by $t$. Then
+\begin{equation}\label{e:module}
+              \Gamma'\simeq
+               \ker\big(B\longrightarrow\Z[T,T^{-1}]\big),
+\end{equation}
+the augmentation ideal in the $H$ variable. Indeed
+$c_h=[h,t]$ generate the derived group as a module,
+and $c_{h k}=c_h+h c_k$. Mapping $h-1$ to $c_h$ therefore
+defines a surjective module map from this ideal, which
+has the $h-1$, $h\ne1$, as a basis over $\Z[T,T^{-1}]$.
+In $B\rtimes(H\times\Z)$ with the regular module action,
+map $h$ to $(0,h)$ and $t$ to $(1,T)$. The image of
+$c_h$ is $h-1$, proving injectivity. This also shows
+\eqref{e:star} holds on $\Gamma$.
+
+Take the closed subspace $\mathcal X$ of normal subgroups
+$N\le\Gamma$ satisfying \eqref{e:class} on the quotient,
+with topology of membership on finite lists of words.
+It is compact metrizable, and \eqref{e:star} is clopen.
+The space is countable: every normal subgroup is finitely
+normally generated, since its intersection with $\Gamma'$
+is a submodule of a Noetherian module, and its image in
+the abelianization is finitely generated. In particular
+a neighborhood of $N$ consists only of subgroups containing
+$N$. Thus nearby marked groups are quotients.
+Every marked group here is a limit of finite ones: finitely
+generated metabelian groups are residually finite, as recalled
+in \cite[Theorem 4.1, proof]{E}. Intersect the finite-index
+kernels with the kernel of the parity homomorphism to retain
+it as well.
+
+The norm map is continuous by \eqref{e:trace} and strictly
+smaller at all other nearby points by Lemma~\ref{l:strict}.
+It follows that on \emph{every closed subspace} it has
+finite fibers, a compact well ordered image, and carries
+every transfinite derivative onto the corresponding
+derivative of its image. Indeed fibers are discrete compact,
+and a strictly decreasing sequence of image values would
+lift along a subsequence to points converging to a local
+maximum from above. For the successor derivative, lift a
+convergent sequence of distinct values by compactness and
+use finite fibers for the converse. For limit ordinals
+use nested compact intersections within each fiber.
+
+\section{The height of an individual quotient}\label{s:height}
+The group computation here is the relative rank calculation
+of Cornulier \cite[Theorem 1.5]{Y} in a ring of dimension
+two. We give the argument to keep track of the restricted
+quotients needed in \S\ref{s:two}. For a finitely generated
+$B$-module $M$ put
+\[
+ M_{\rm tor}=\ker\big(M\to\bigoplus_{\fr p\ {\rm minimal}}M_{\fr p}\big),
+\quad
+ r(M)=\sum_{\fr p\ {\rm minimal}}\len_{B_{\fr p}} M_{\fr p},
+\quad
+ l(M)=\sum_{\dim B/\fr p=1}
+                   \len_{B_{\fr p}} (M_{\rm tor})_{\fr p}.
+\]
+The minimal primes are the kernels of substitutions of the
+letters of $H$ by a character, one for each Galois orbit.
+Indeed over $\Q$ the finite group algebra is a product of
+cyclotomic fields by Fourier inversion, and $B$ embeds into
+the corresponding product of Laurent rings. The kernels are
+incomparable and their intersection is zero. The quotients
+are $\Z[\zeta][T,T^{-1}]$ for roots of unity $\zeta$, of
+dimension two. The generic local rings are fields.
+The first sum counts ranks there. The torsion module has
+support of dimension at most one. The second sum is finite:
+the contributing primes are minimal in that support and
+the localizations have finite length. A finitely generated
+module with both counts zero is finite, by dimension zero
+and finiteness of the residue fields. These claims also
+follow by taking a finite prime filtration. In particular
+a quotient with the same $r$ has torsion kernel and its
+torsion part is the quotient of the old torsion part.
+The loss of $l$ is the corresponding sum of lengths for
+the kernel.
+
+For $G=\Gamma/N$ let $M=G'$ with the induced module structure,
+and let $e$ be the free rank of $G_{\rm ab}$, either zero
+or one. Define
+\begin{equation}\label{e:depth}
+          d(G)=\omega\cdot r(M)+l(M)+
+                          \begin{cases}
+                              e&r(M)=0,\\
+                              0&r(M)>0 .
+                          \end{cases}
+\end{equation}
+A positive rank $r(M)$ implies $e=1$: if a power of $t$
+times an element of $H$ lies in $M$, a positive power of
+$T$ acts trivially, killing all generic ranks.
+
+\begin{theorem}\label{t:d}
+The point $N$ in $\mathcal X$ belongs to precisely the
+derivatives of orders $\beta\le d(G)$. Hence $X_H^{(\beta)}$
+consists exactly of the norms with at least one such
+presentation satisfying $d(G)\ge\beta$. For $X_H^*$ impose
+\eqref{e:star} on the presentations.
+\end{theorem}
+\begin{proof}
+For the upper bound, every infinite normal kernel of a
+further quotient strictly lowers $d$. Indeed if generic
+rank does not drop, the intersection of the kernel with
+$M$ is torsion. If its length count vanishes too, this
+intersection is finite. An infinite kernel would then
+have infinite image in the abelianization, lowering $e$
+to zero and forcing zero generic rank in the quotient.
+The group $G$ has a largest finite normal subgroup, since
+products of finite normal subgroups are finite and the
+ascending chain condition holds. Prescribe that all its
+nonidentity elements survive. Thus all other sufficiently
+nearby points have strictly smaller $d$, giving the upper
+bound by transfinite induction.
+
+For the converse use induction on $d$. We will take
+quotients by nonzero submodules converging to zero in
+$M$, which preserve the conditions on the marks eventually.
+If $l(M)>0$, choose a prime $\fr p$ of dimension one
+minimal in the support of $M_{\rm tor}$. There is a
+submodule $D\simeq B/\fr p$ there, since minimal support
+primes are associated. Take a sequence of finite-index
+submodules of $D$ decreasing to zero, using separation by
+finite module images \cite[Lemma 4.1, proof]{R}. These
+are nonzero since $D$ is infinite. Each has length count
+one, so the quotients have depth parameter exactly the
+predecessor of $d(G)$.
+
+If $r(M)>0$ and $l(M)=0$, take a submodule
+$D\simeq B/\fr p$ for a minimal prime where $M$ has
+positive rank. The submodules $2^nD$ decrease to zero
+by the Laurent description. Quotienting by one of them
+drops the rank by one, while the new torsion part contains
+$D/2^n D$, with length count at least $n$. Indeed every
+successive layer is $D/2D$, infinite of dimension one.
+The parameters are therefore cofinal in $d(G)$.
+If both counts vanish and $e=1$, the group is infinite
+and limits of finite marked quotients give depth at least
+one. The remaining case has $d=0$.
+These approximations give the successor and limit steps
+of the induction. Use the image and clopen observations
+of \S\ref{s:marked} to conclude.
+\end{proof}
+
+For $\Gamma$ the module in \eqref{e:module} has torsion
+part zero and rank one at every nontrivial character orbit,
+zero at the trivial one. Two characters are conjugate over
+$\Q$ exactly when they generate the same cyclic subgroup
+of the dual of $H$, which is isomorphic to $H$. This gives
+$d(\Gamma)=\alpha_H$. Every nontrivial normal subgroup
+intersects $\Gamma'$ nontrivially. Indeed an element
+centralizing $\Gamma'$ acts on it by some $hT^j$,
+which can act identically only for $j=0,h=1$ by
+\eqref{e:module}. If the intersection were trivial every
+element of the normal subgroup would centralize $\Gamma'$
+and thus belong to it. Hence every proper marked quotient
+has smaller generic rank than $\Gamma$, proving uniqueness
+at the last derivative. Strict maximality also follows
+directly from Lemma~\ref{l:strict}.
+
+
+\section{Keeping the finite quotients two-groups}\label{s:two}
+Assume $H$ a two-group. The closed subspace $\mathcal X_2$
+of limits of the finite two-groups in $\mathcal X$ consists
+precisely of the residually finite two-group models, meaning
+those $G$ for which finite two-group quotients separate points.
+Indeed all sufficiently close marked groups are quotients,
+and in the other direction one takes finite products of the
+separating maps, including the parity map.
+
+\begin{theorem}\label{t:two}
+The formula of Theorem~\ref{t:d} holds unchanged in
+$\mathcal X_2$, using only presentations in $\mathcal X_2$.
+This space contains the free model $\Gamma$.
+\end{theorem}
+\begin{proof}
+Only the lower bounds require proof. First suppose $e=1$.
+Write $\fr m=(2,T-1,h-1\ (h\in H))$ in $B$. We claim
+\begin{equation}\label{e:res}
+            G\text{ belongs to }\mathcal X_2
+              \quad\Longleftrightarrow\quad
+            M\longrightarrow M_{\fr m}\text{ is injective}.
+\end{equation}
+Necessity follows since elements of $B$ outside $\fr m$
+act invertibly on the image of $M$ in any finite two-group
+quotient. There the action factors through a finite abelian
+two-group on an abelian group of exponent dividing $2^j$.
+Modulo two the differences of the acting generators from
+one are nilpotent by taking powers of two, so an element
+of odd augmentation is invertible modulo two and then
+invertible.
+
+Conversely the modules $M/\fr m^j M$ are finite two-groups
+separating $M$ by Krull intersection in $M_{\fr m}$.
+The abelianization is a finite abelian two-group times
+$\Z$, generated by the images of $H$ and $t$, and already
+separated by two-groups. After killing $\fr m^j M$, the
+action of $T$ has order a power of two by nilpotence of
+$T-1$ and the exponent bound. Some power $t^{2^n}$ is
+central: first centralize the remaining derived group,
+then raise to its exponent since commutators with the
+generators now lie in this finite group and commute with
+the power being raised. Killing this central power leaves
+the derived group embedded by infinite height, and gives
+a finite two-group. This proves \eqref{e:res}. The free
+model satisfies it since its derived group has zero
+torsion part and every minimal prime lies in $\fr m$.
+Indeed all characters of $H$ reduce to one in characteristic
+two.
+
+Run the induction in Theorem~\ref{t:d} at $e=1$ as follows.
+When $l(M)>0$ use for kernels the contractions to $M$ of
+$\fr m^n D_{\fr m}\subseteq M_{\fr m}$ for the submodule
+$D$ used there. When $l(M)=0$ and $r(M)>0$ use contractions
+of $2^n D_{\fr m}$. The resulting module quotients inject
+into their localizations, so \eqref{e:res} applies. The
+kernels tend to zero by Krull intersection and injectivity.
+Here and in this argument we discard finitely many terms
+if needed to preserve $H$.
+
+For clarity, all associated primes of $M$ lie inside
+$\fr m$, since an element with prime annihilator outside
+this condition would die under localization. This holds
+also for submodules and the new separated quotients.
+All primes contributing to $r,l$ are therefore inside
+$\fr m$: for $l$ use the minimal support primes of the
+torsion part. Thus the counts can be made after localization
+there, with the original primes. In the first construction
+$D_{\fr m}$ is infinite of dimension one, and
+$\fr m^n D_{\fr m}$ still has length count one. In the
+second, the generic rank drops by one and each of the $n$
+layers modulo two contributes at least one to $l$. Indeed
+the prime given by reducing the cyclotomic coefficients
+modulo a prime over two and keeping $T$ indeterminate is
+inside $\fr m$ and has dimension-one quotient. Hence the
+same successor and limit arguments apply.
+
+Suppose now $e=0$. Then $G_{\rm ab}$ is finite, $M$ is a
+finitely generated abelian group and $r(M)=0$. Let $C$
+be the preimage of the odd part of $G_{\rm ab}$. In every
+finite two-group quotient it maps into the image of $M$.
+Thus $C$ is abelian with no odd torsion by residuality,
+and it has two-power index. Conversely such a normal
+subgroup suffices for residuality by taking quotients
+by $2^j C$.
+
+If $l(M)>0$ take $D$ as in the successor step and let
+$D_0\le C$ be the inverse image in $C$ of the rational
+span of $D$ in $C\otimes\Q$. It is normal in $G$ and
+$D_0/D$ is finite. Take kernels $2^nD_0$, decreasing to
+zero in $C$. The quotients retain the required property:
+$C/2^nD_0$ has no odd torsion since $C/D_0$ is torsion-free.
+The intersection of each kernel with $M$ has length count
+one, by commensurability with $D$ and vanishing of the
+count on finite modules. Parity persists for $n\ge1$.
+This proves the successor step. For either value of $e$
+the remaining cases with $M$ finite follow directly from
+the definition of the space.
+\end{proof}
+
+\section{Reading the order}\label{s:order}
+\begin{proof}[Proof of Theorems~\ref{t:fixed} and~\ref{t:all}]
+By the preceding arguments the compact well ordered
+image in each fixed-$H$ case has a unique point left
+at $\alpha_H$, its largest. This gives order type
+$\omega^{\alpha_H}+1$. Here we use the elementary ordinal
+rule that in a compact well ordered subset of the real
+line with order type $\theta+1$, for $\beta>0$ the
+$\beta$th derivative consists of the points with indices
+nonzero multiples $\omega^\beta\cdot\xi\le\theta$. Indeed
+the order topology agrees with the given topology by
+compactness, and taking limit points of these indices
+proves the rule by induction, using intersection at limit
+stages.
+
+For the varying-$H$ assertion, Lemma~\ref{l:strict}
+shows that below any fixed bound less than $\sqrt2$
+only finitely many isomorphism types of $H$ contribute.
+Thus below $\sqrt2$ we have locally a finite union of
+the fixed spectra. Such a union is well ordered and its
+derivatives are the unions of the corresponding derivatives,
+also at limit stages by finiteness. No point there survives
+to depth $\omega^2$. But already on elementary abelian
+two-groups $c(H)=|H|-1$ is unbounded. The corresponding
+maxima tend to $\sqrt2$ and their depths are cofinal in
+$\omega^2$, putting $\sqrt2$ in every preceding derivative
+and hence in their intersection. Apply the ordinal rule
+once more.
+\end{proof}
+
+\begin{thebibliography}{T}
+\bibitem{I} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/internal.pdf}{Closed countable spectra for all metabelian groups and the sharp derived length for an interval}.
+\bibitem{C} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/cosets.pdf}{All abelian idempotent Schur norms without an exponent or degree bound}.
+\bibitem{L} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/lamps.pdf}{An interval in the closure of the Fourier norms of indicators on finite two-groups}.
+\bibitem{E} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/effective.pdf}{Effective finite tests, rounding and signed coset bounds for Fourier--Stieltjes norms}.
+\bibitem{R} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/tracial.pdf}{Two finite traces for a coset norm and computability on metabelian groups}.
+\bibitem{Y} Y.~Cornulier, \href{https://arxiv.org/abs/0904.4230}{On the Cantor--Bendixson rank of metabelian groups}, arXiv:0904.4230.
+\end{thebibliography}
+\end{document}

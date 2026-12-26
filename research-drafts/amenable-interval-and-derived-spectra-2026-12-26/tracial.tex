@@ -1,0 +1,373 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.92in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\qb}{\overline{\mathbb Q}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\K}{\mathcal K}
+\newcommand{\dd}{\,d}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Sym}{\mathfrak S}
+\newcommand{\W}{\mathcal W}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GSp}{\operatorname{GSp}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\ei}{\epsilon}
+\newcommand{\Ff}{\mathbb F_2}
+
+\newcommand{\M}{\mathcal M}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\one}{\mathbf1}
+\newcommand{\op}{\mathrm{op}}
+\title[Finite traces and computable coset norms]{Two finite traces for a coset norm\\
+and computability on metabelian groups}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+Each finite integer Schur multiplier norm under translation
+symmetry by a discrete metabelian group is a computable
+real, including limit values from finite groups. We impose no
+computability assumptions on the group, the subgroups or the
+function. For arbitrary groups we bound a Fourier--Stieltjes
+coset norm on both sides by trace norms using the same
+finitely many levels of positive rational numbers. The
+error is controlled explicitly by translation of a probability
+on the levels. This gives an effective reduction to counts of
+colored walks even for nontracial root states.
+\end{abstract}
+\maketitle
+
+\section{Statements}\label{s:main}
+Write $b_G(f)$ for the Fourier--Stieltjes norm on a discrete
+group $G$. The Schur norm of the translation mask is
+$s_G(f)=\|(f(x^{-1}y))_{x,y\in G}\|_{\rm Schur}$.
+They agree for amenable groups \cite[\S3]{I}.
+Computability of a particular number means that an algorithm
+returns rational intervals of any prescribed positive
+rational accuracy containing that number.
+
+\begin{theorem}\label{t:compute}
+Let $G$ be any discrete metabelian group.
+\begin{enumerate}
+\item For every fixed list of cosets the seminorm
+\[
+                c\longmapsto b_G\Big(\sum_{i=1}^m
+                                      c_i\one_{g_iH_i}\Big)
+\]
+is a computable function of $c\in\C^m$.
+\item For every integer function $f$ with $s_G(f)<\infty$,
+this norm is a computable real. The same holds for a finite
+alphabet of computable complex numbers, and for every
+finite limit of these norms with the alphabet fixed or
+with integer functions.
+\end{enumerate}
+\end{theorem}
+
+The algorithm for a given list may have finite data about the
+list built in. We make no assertion about extracting such data
+uniformly from presentations. No infinite oracle is needed.
+In particular the closed metabelian spectrum of \cite{I} sits
+inside the computable reals. In derived length three already
+the limits of three-shift norms from finite two-groups include
+noncomputable reals, by \cite[Theorem 1.1]{A}.
+
+\begin{theorem}\label{t:trace}
+For any discrete group, given the finite combinatorial recipe
+and access to the rooted return tables in
+\cite[\S3]{O}, one can compute the coset seminorm. For any
+positive integer $n$ there are lower and upper trace formulas
+with difference at most $4\|c\|_1/n$. Each uses a finite
+trace on a matrix algebra of graded operators. Evaluating
+either to any desired accuracy uses only finitely many
+entries from the tables, with a computable cutoff.
+\end{theorem}
+
+\section{Grading the commutant}\label{s:grade}
+We recall the reduction in \cite[\S\S2--3]{O}. Take the
+permutation representation on separate copies of $G/H_i$.
+Mark $x_i=H_i$, $y_i=g_iH_i$ in each. Write
+$x=\sum_i c_i e_{x_i}$, $y=\sum_i e_{y_i}$.
+Partition the $x_i$ by commensurability of their point
+stabilizers, and separately partition the $y_i$. For each
+class add its own transitive set $G/L$ with $L$ the
+intersection of the class stabilizers. Let $E_i$ denote
+the orbit matrix sending $e_{gL}$ to $e_{g x_i}$ from
+the relevant added set, zero on other summands. Let $F_i$
+be the corresponding map for $y_i$. The enlarged permutation
+space is $\HH$, the commutant $\M$. By the variational formula
+\cite[(2)]{O}, writing $f=\sum_i c_i\one_{g_iH_i}$,
+\begin{equation}\label{e:var}
+ b_G(f)=\inf_{T\in\M,\ T>0}
+              \tfrac12(\langle Tx,x\rangle+\langle T^{-1}y,y\rangle),
+\end{equation}
+where $T>0$ means positive with bounded inverse.
+
+Let $\varphi$ sum one diagonal entry per transitive set,
+at the root (identity coset on each added set). A pair
+$(u,v)$ supporting a nonzero commutant entry necessarily
+has commensurable stabilizers $G_u,G_v$. Give it degree
+\[
+       d(u,v)=\frac{[G_u:G_u\cap G_v]}{[G_v:G_u\cap G_v]}
+                   \in\Q_{>0}.
+\]
+This is the ratio of row to column counts of the pair
+orbit. Degrees multiply along chains, by using a common
+intersection. Write $\M_r$ for matrices in $\M$ supported
+on pairs of degree $r$. Then $\M_r^*=\M_{1/r}$,
+$\M_r\M_s\subset\M_{rs}$, and
+\[
+           \varphi(D T)=r\varphi(T D)
+                          \qquad(D\in\M_r,\ T\in\M).
+\]
+Indeed sum according to pair orbits as in \cite[(5)]{O},
+using absolute convergence by Cauchy--Schwarz. Write $r_i,s_i$
+for the respective degrees of $E_i,F_i$. Their column counts
+are one, so $\varphi(E_i^*E_i)=\varphi(F_i^*F_i)=1$.
+
+On any finite set $U\subset\Q_{>0}$ of levels use the von
+Neumann algebra and faithful finite trace
+\begin{equation}\label{e:graded}
+ \M[U]=\{T=(T_{ab})_{a,b\in U}:T_{ab}\in\M_{a/b}\},\qquad
+      \tau(T)=\sum_{a\in U}a^{-1}\varphi(T_{aa}).
+\end{equation}
+The trace identity follows by matching the two orders of
+each pair of blocks, and faithfulness from constancy on
+orbits. We may also use all positive rational levels for
+bounded operators with this block condition. Every $T\in\M$
+has a lift $\widetilde T$ there: the entry $T_{uv}$ sends
+the $v$-coordinate at level $b$ to the $u$-coordinate
+at level $d(u,v)b$. This is a unital $*$-representation.
+In each commensurability class choose one base point $o$.
+Conjugate the constant amplification by the permutation
+which multiplies the level at $u$ by $d(u,o)$. This gives
+exactly the indicated lift, whose blocks are invariant
+because degrees are invariant under simultaneous translation.
+
+\section{Lower and upper trace formulas}\label{s:two}
+Take a probability $p$ of finite support on $\Q_{>0}$,
+extended by zero. Use a finite $U$ containing its support
+and all translates of this support by $r_i^{\pm1},s_i^{\pm1}$.
+With $e_{ab}$ now denoting a matrix unit on the levels, set
+\begin{align*}
+ B_0&=\sum_{i,b} c_i\sqrt{b\,p_b}\ E_i\otimes e_{r_i b,b},
+ & B_1&=\sum_{i,b} c_i\sqrt{b\,p_{r_i b}}\ E_i\otimes e_{r_i b,b},\\
+ C_0&=\sum_{i,b} \sqrt{b\,p_b}\ F_i\otimes e_{s_i b,b},
+ & C_1&=\sum_{i,b} \sqrt{b\,p_{s_i b}}\ F_i\otimes e_{s_i b,b}.
+\end{align*}
+Only nonzero terms are included. All four matrices lie in
+$\M[U]$. We claim
+\begin{equation}\label{e:two}
+             \boxed{\quad \tau|C_0^* B_0|\le b_G(f)
+                                   \le\tau|C_1^* B_1| .\quad}
+\end{equation}
+
+For $B,C$ in a finite tracial von Neumann algebra,
+\begin{equation}\label{e:trinf}
+ \tau|C^*B|=\inf_{T>0}\tfrac12
+              \tau(B^*T B+C^*T^{-1}C).
+\end{equation}
+The inequality $\le$ is trace Cauchy--Schwarz applied to
+$T^{1/2}B,T^{-1/2}C$. For the reverse direction write
+$P=BB^*+\eta$, $Q=CC^*+\eta$ with $\eta>0$, and take
+$T=P^{-1/2}(P^{1/2}QP^{1/2})^{1/2}P^{-1/2}$, so $TPT=Q$.
+The cost is at most $\tau((P^{1/2}QP^{1/2})^{1/2})$, tending
+to $\tau|C^*B|$ by polar decomposition and norm continuity.
+
+For the lower bound take any $T>0$ in \eqref{e:var} and
+compress $\widetilde T$ to the levels $U$, giving $D$.
+Then $\tau(B_0^*D B_0)=\langle Tx,x\rangle$. Indeed for
+each $b$ the root in an added set for a source class maps
+to $\sqrt{b p_b}$ times the class vector, each of its
+$x_i$ placed at level $r_i b$. These are exactly the
+levels paired by the lift. The trace cancels $b$, the
+weights sum to one and distinct classes have zero cross
+terms. The same calculation with $C_0$ and the compression
+of $\widetilde{T^{-1}}$ gives $\langle T^{-1}y,y\rangle$.
+The compression dominates $D^{-1}$ by the inverse
+compression inequality. Apply \eqref{e:trinf}.
+
+For the upper bound start with arbitrary $D>0$ in $\M[U]$
+and the isometry $Jv=\sum_{a\in U}\sqrt{p_a}\, v\otimes e_a$.
+Then $T=J^*D J$ is in $\M$, positive and invertible. Now
+\[
+     \tau(B_1^*D B_1)=\langle D Jx,Jx\rangle,\qquad
+     \tau(C_1^*D^{-1} C_1)=\langle D^{-1} Jy,Jy\rangle .
+\]
+For example two source points $x_i,x_j$ in a common class
+have degree $r_i/r_j$, so a matrix entry pairing their
+levels $a,a'$ can contribute only when $a/r_i=a'/r_j=b$.
+In the trace exactly this term occurs at $b$, with weights
+$\sqrt{p_a p_{a'}}$. This time $J^*D^{-1}J\ge T^{-1}$,
+so \eqref{e:var} and \eqref{e:trinf} give the upper bound.
+
+\begin{proof}[Proof of Theorem~\ref{t:trace}]
+Only matching $i$ occur in the product $C_j^* B_j$ since
+the different original summands are orthogonal. For levels
+$a,b$ with $s_i a=r_i b$ the term is
+\[
+       c_i\sqrt{ab}\,F_i^*E_i\otimes e_{ab}
+                         \quad\text{times}\quad
+       \begin{cases}
+             \sqrt{p_a p_b}& j=0,\\
+             p_{r_i b}& j=1.
+       \end{cases}
+\]
+The trace norm of the unweighted factor is at most $|c_i|$
+by trace Cauchy--Schwarz through the middle level $s_i a=r_i b$,
+using $\varphi(E_i^* E_i)=\varphi(F_i^* F_i)=1$. Since the
+geometric mean is between its arguments, the difference
+in \eqref{e:two} is at most
+\[
+    \sum_i |c_i|\left(
+       \sum_b |p_{r_i b}-p_b|+\sum_a|p_{s_i a}-p_a|\right).
+\]
+Take the pushforward of uniform probability on
+$\{0,\ldots,n-1\}^{2m}$ under the homomorphism from
+$\Z^{2m}$ sending the basis to the $r_i,s_i$. Each sum
+is at most $2/n$, proving the claim.
+
+To compute either bound put $Z=C_j^* B_j$. A norm bound
+for $Z$ is immediate by the triangle inequality and
+$\|E_i\|\le\sqrt{r_i}, \|F_i\|\le\sqrt{s_i}$.
+On the resulting compact interval for $Z^*Z$ approximate
+the square root by a polynomial to the desired precision
+divided by $\tau(1)$, computable from \eqref{e:graded}.
+For instance on $[0,L]$ degree $k$ Bernstein approximation
+has uniform error at most $\sqrt L(4k)^{-1/4}$ by the
+binomial variance bound. Terms of the polynomial trace
+use just the return counts for words in $E_i,F_i$ and
+their adjoints of lengths at most $4k$. One may first
+reduce to rational complex coefficients using the
+$\ell^1$ Lipschitz bound for the original seminorm.
+\end{proof}
+
+
+\section{From countability to computability}\label{s:data}
+\begin{lemma}\label{l:effect}
+Each whole rooted return table in \cite[Theorem 1.1]{T}
+is a computable function of the color word.
+\end{lemma}
+\begin{proof}
+We detail why the finite choices in \cite{T} give actual
+algorithms. A finitely generated module over a finitely
+generated commutative $\Z$-algebra is finitely presented.
+In such a presentation one can decide membership in any
+fixed finitely generated submodule. Indeed pass to the
+quotient by that submodule. Vanishing can be certified by
+enumerating consequences of the relations. Nonvanishing
+can be certified by enumerating finite module images. To
+see the latter, localize at a maximal ideal containing the
+annihilator of the nonzero element. It survives localization,
+so by Krull intersection it survives modulo some power of
+this ideal. This gives a finite quotient since residue fields
+of finitely generated $\Z$-algebras are finite by the
+Nullstellensatz and the successive layers are finite
+dimensional over the residue field. Finite images can be
+enumerated using the finite abelian group, the actions
+of the ring generators and images of the module generators,
+checking the relations. This applies in particular to the
+Laurent and half-space rings in \cite[\S2]{T}.
+
+Use the notation of that section. Take finite presentations
+for $M$ over $\Z[A]$ and $M_-$ over $R_-$, and lists of
+generators for $M_*$ and the submodule testing the $j$th
+component, in the respective presentations. Products of
+height zero can be evaluated in $M$ using only finite data.
+Choose basis lifts, record their pairwise commutators and
+the discrepancies of marked letters from the chosen words
+in these lifts, as elements of $M$. Collect a word by
+swapping letters and transporting module elements by the
+given action. To express a product known to belong to $M_-$
+in its generators, also record their images in $M$ and
+enumerate $R_-$ combinations until equality in $M$. The
+half-space lemma ensures termination on the inputs where
+this is used. Thus all membership tests in that section
+are decidable. Inserting the representatives for larger
+compact open subgroups is a finite enumeration.
+
+In \cite[\S3]{T} the exceptional families are determined by
+finite lists of cosets of subgroups in $\Z^r$. Checking
+all prefixes and computing the rewritten word are effective
+integer operations. The finite recursive list of subproblems
+has strictly smaller ranks. In the other case the quotient
+table is of the form just treated, with the fixed finite
+index corrections. Finally \cite[\S4]{T} uses only finitely
+many types and marked transitions. For each color word
+sum over compatible sequences and use the computed indices
+and inclusion tests. These instructions use finite data
+throughout, including when the stabilizers themselves have
+no effective description.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:compute}]
+The finitely many rooted components used for the cosets in
+\cite[Theorem 1.1]{O} have metabelian symmetry and finitely
+many vertex orbits. Apply Lemma~\ref{l:effect} and
+Theorem~\ref{t:trace}. For the second assertion use the
+finite coset description from \cite[\S2]{I} and closedness
+from \cite[Theorem 1.1]{I}. The coefficients can be taken
+in the additive group generated by the finite range.
+\end{proof}
+
+\begin{cor}\label{c:local}
+The individual computability statements also hold for every
+group in which each finitely generated subgroup is virtually
+metabelian. The assertion for limits holds over any family
+with a common bound $B(k)$ on the required index for
+$k$-generator subgroups.
+\end{cor}
+\begin{proof}
+These groups are amenable by the finite F{\o}lner criterion.
+In each rooted graph component the finitely many elements
+transporting representatives to their neighbors generate a
+subgroup with the same vertex orbits, as in \cite[\S4]{T}.
+Lift those elements to the original group. A metabelian
+subgroup of finite index in the generated subgroup still has
+finitely many orbits on the component. This gives the same
+proof for individual norms.
+
+The common bounds are preserved by ultraproducts. For each
+$k$ there are only finitely many subgroups of index at most
+$B(k)$ in the free group on $k$ letters. For each marked
+tuple the image of one such subgroup must be metabelian.
+On a set in the ultrafilter we can fix the subgroup, and all
+its metabelian identities pass to the limit. Now apply
+\cite[Theorem 1.3]{I}.
+\end{proof}
+
+\begin{thebibliography}{T}
+\bibitem{I} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/internal.pdf}{Closed countable spectra for all metabelian groups and the sharp derived length for an interval}.
+\bibitem{A} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/trio.pdf}{Three shifts are necessary and sufficient for an interval of Fourier norms in the closure from finite two-groups}.
+\bibitem{T} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/tidy.pdf}{Countably many return laws for locally finite graphs with metabelian symmetry}.
+\bibitem{O} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/orbit.pdf}{Fourier--Stieltjes norms of linear combinations of cosets from finitely many return laws}.
+\end{thebibliography}
+\end{document}

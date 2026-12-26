@@ -1,0 +1,280 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.88in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\s}{\mathsf s}
+\newcommand{\Gam}{\Gamma}
+\title[Lines in the face equations]{Virtual wreath quotients of honeycomb covers\\
+and nearby intervals at derived length six}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+A honeycomb face module gives a virtual lamplighter
+quotient exactly when the simultaneous face equations
+contain a torsion translate of a one-dimensional torus
+over the lamp field. In each such case actual six-shift
+prices fill intervals arbitrarily close above the original
+price, on residually finite solvable groups of derived
+length at most six and virtual derived length three.
+There are examples of this phenomenon at marking rank
+two and at every rank $\omega k$ for finite positive $k$.
+Curves without torus translates separate this mechanism
+from the existence of Cantor sets.
+\end{abstract}
+\maketitle
+
+\section{A line in the equations}
+Use the notation of \cite{R}. For the free product
+$F=C_3*C_2$ write $\Gam=F/F'''$ and
+$R=\Z[X^{\pm1},Y^{\pm1}]=F''/F'''$ in the oriented
+face coordinates of the honeycomb. For a rotation-invariant
+ideal $I$ let $G=\Gam/I$ and let $A=R/I$ denote its
+additive face group. The six shifts are
+$\langle a\rangle\sqcup\langle a\rangle t$ where $a,t$
+generate the cyclic factors. Their indicator has Schur
+norm $s_I$ on this amenable group.
+
+Let $k=\Q$ or $k=\F_p$ and write $B=\Z$ or $B=C_p$,
+respectively. Use the restricted wreath product
+$B\wr\Z=(\bigoplus_{\Z}B)\rtimes\Z$ with the shift action.
+Consider the condition
+\begin{equation}\label{e:line}
+      f(X,\lambda)=0\text{ in }\bar k[X^{\pm1}]
+              \qquad(f\in I)
+\end{equation}
+in some integral basis for the translation lattice, with
+$\lambda\in\bar k$ a root of unity. Changing basis means
+a unimodular monomial substitution applied to the whole
+ideal, with coefficients reduced in the indicated field.
+
+\begin{theorem}\label{t:main}
+There is a subgroup of finite index in $G$ mapping onto
+$B\wr\Z$ if and only if \eqref{e:line} holds.
+If this happens in any one characteristic, every marked
+neighborhood of $G$ contains proper marked covers of $G$
+whose six-shift prices fill a nondegenerate closed interval
+strictly above $s_I$. They may all be taken residually
+finite of derived length at most six, virtually of derived
+length three. The prices are also limits from finite groups
+of derived length at most six. In the virtual assertion
+three is exact, even for each individual group constructed.
+\end{theorem}
+
+These are bipartite cubic actions. The intervals can be
+confined to any prescribed right neighborhood of the price
+by continuity. This assertion gives no uniform width and
+does not assert that an interval starts at $s_I$.
+
+\begin{proof}[Proof of the quotient criterion, necessity]
+Suppose we have the indicated virtual quotient. Intersect
+the domain with $G'$, still obtaining an image of finite
+index in the wreath product. Write $H$ for the new domain.
+Then $G'/A\cong\Z^2$ and $H\cap A$ is abelian and normal
+in $H$. In any finite-index subgroup of the wreath product
+an abelian normal subgroup lies in the lamps. Indeed a
+nonzero shift $r$ would give a nonzero commutator with a
+lamp of finite support and then a second nonzero commutator
+with the same shift, by injectivity of multiplication
+by $T^r-1$ on $B[T^{\pm1}]$. This contradicts commutation
+inside the abelian normal subgroup. Here $C_p$ is identified
+additively with $\F_p$.
+
+Thus the height of the image factors through the finite-index
+translation lattice under $H$. The lamp image of $H\cap A$
+is infinite, since it contains the commutator image of $H$
+and the finite-index wreath subgroup contains both nonzero
+lamps and a nonzero shift. Choose a basis $X,Y$ with $Y$ in
+the kernel of the rationally extended height. For some $m>0$
+there are lifts in $H$ of $X^m,Y^m$ with heights $r\ne0,0$.
+Write $S=k[X^{\pm1},Y^{\pm1}]$, $S_0=k[X^{\pm m},Y^{\pm m}]$.
+We claim
+\[
+                 IS\cap S_0\ \subseteq\ (Y^m-1)S_0 .
+\]
+
+For $f$ on the left in characteristic zero, clear
+denominators so the resulting integral polynomial lies
+in $I$. Apply it to any element of $H\cap A$ with nonzero
+lamp image. In characteristic $p$, an integral lift with
+exponents divisible by $m$ equals an element of $I$ plus
+$p u$ for some Laurent polynomial $u\in R$. Choose the
+element of $H\cap A$ with nonzero lamp image also to have
+all its translates by the monomials of $u$ in $H\cap A$.
+This is possible since it imposes only a finite-index
+restriction and the lamp image is infinite. In either
+case we get $f(T^r,1)=0$, writing $f$ in $X^m,Y^m$,
+because the image lamps form a subgroup of a Laurent
+domain. This proves the claim.
+
+The extension $S/IS$ over $S_0/(IS\cap S_0)$ is finite
+integral. Lift the prime $(Y^m-1)S_0$ by lying over.
+In the resulting domain $Y$ is a root of unity and $X$
+is transcendental. Embed the coefficient field generated
+by $Y$ into $\bar k$ to get \eqref{e:line}.
+\end{proof}
+
+\begin{proof}[Proof of the quotient criterion, sufficiency]
+Let $x,y$ be free generators of $F'$ inducing $X,Y$.
+Write $b=[x,y]$ for $xyx^{-1}y^{-1}$. As in \cite[\S2]{P}
+its face class generates $R$ as a module, hence differs
+from the chosen face by a unit. Put $D=\Z[\lambda]$
+or $D=\F_p[\lambda]$, as appropriate. Use the additive
+lamps $D[T^{\pm1}]$ with shifts and scalar rotations,
+and send
+\[
+                 x\longmapsto (0;T),\qquad
+                 y\longmapsto (1;\lambda).
+\]
+Multiplication is $(v,u)(w,r)=(v+uw,ur)$.
+The commutator $b$ gives the lamp $T-1$. Therefore
+\eqref{e:line} ensures that the map factors through
+$G'$. Restrict to the kernel of the scalar rotation.
+If $\lambda=1$ the resulting map already surjects onto
+$B\wr\Z$, using $x,y$ as shift and lamp. Otherwise all
+lamp polynomials in this subgroup vanish at $T=1$.
+Indeed on evaluation there the whole image is generated
+by $(1;\lambda)$ of order the order of $\lambda$.
+Divide lamp polynomials by $T-1$ and project coefficients
+additively from $D$ to $B$ taking $1$ to $1$. Such a
+projection exists by a field basis or the integral power
+basis of a cyclotomic ring. Now $x,b$ map onto the shift
+and lamp. In both cases the height on this subgroup is
+the $X$-coordinate of the translation, a fact needed
+below.
+\end{proof}
+
+\section{Controlling the finite action in the interval construction}
+By reduction of the infinite cyclic lamps to prime order,
+we can work throughout with a quotient onto $C_p\wr\Z$.
+For any finite list $E$ of true relations in $G$ write
+\[
+                    P=F/\langle\!\langle E\rangle\!\rangle .
+\]
+It is large by \cite[Lemma 6.1]{L}. To bound the derived
+length after applying the interval construction there,
+we specify a subgroup of finite index with additional
+control. Write $K=\ker(P\to G)$.
+
+\begin{lemma}\label{l:free}
+There is a finite-index normal subgroup $U$ of $P$ with
+$P'''\subseteq U\subseteq P'$ and an epimorphism $U\to F_r$
+onto a free group of rank $r\ge6$ detecting some element
+of $K\cap U$ in its abelianization.
+\end{lemma}
+\begin{proof}
+Pull the scalar kernel of the preceding proof back to
+$H\le P'$, including all of $P''$. The group $H$ has
+finite index in $P$, so it is finitely presented.
+Use the epimorphism onto $C_p\wr\Z$ just constructed,
+with shift $x$ and unit lamp $u=y$ or $b$.
+For a sufficiently large $m\ge1$ this lifts to an
+epimorphism onto
+\[
+       \langle t,a\mid a^p=1,\ [a,t^i a t^{-i}]=1
+                                      \ (1\le i\le m)\rangle
+\]
+with $x,u$ going exactly to $t,a$. Indeed lifts of the
+generator images satisfy the finitely many relations and
+the two required equalities by some finite stage of the
+wreath presentation. The letters $t,a$ in this presentation
+are local to the proof.
+
+Take a period $l=5(m+1)$. Project further to the
+semidirect product by the cyclic shift of $l$ lamps
+of order $p$, with only the commutations at cyclic
+distance at most $m$. Let $U_0$ be the kernel in $H$
+on abelianizing the lamp subgroup in this finite-period
+model. This is a finite-index subgroup. Since the
+height on $P''$ vanishes, the image of $P''$ in
+the abelianized model lies in the abelian lamps, so
+$P'''\subseteq U_0$. The same holds for the normal
+core $U$ of $U_0$ in $P$.
+
+The image of $U_0$ in the model before abelianizing
+lamps is exactly the lamp commutator subgroup. Retain
+just the five lamps at indices $j(m+1)$, $0\le j<5$,
+by killing the others. There are no imposed commutations
+between these lamps. Thus $U_0$ maps onto the commutator
+subgroup $D$ of the free product of five groups $C_p$.
+It is free of rank $1+4p^5-5p^4\ge6$ by the covering graph
+over the abelianization. The image of $U$ has finite index
+in $D$ and is our $F_r$.
+
+Now the word
+\[
+                  [b,x^{m+1} b x^{-m-1}]
+\]
+belongs to $P'''\subseteq K\cap U$. In the five-lamp
+projection it maps to the commutator of the first two
+retained lamps or of their inverses. Indeed for $u=y$
+we have $b=(xyx^{-1})y^{-1}$ and only the second factor
+survives, with the same rule at the shifted position.
+This commutator is nonzero in the abelianization of $D$.
+Send the first two lamps to the elementary upper
+unitriangular matrices in positions $(1,2),(2,3)$ over
+$\F_p$ in dimension three, and the other lamps to the
+identity. The commutator survives in the center and
+$D'$ dies. Thus the word is detected also in the
+abelianization of the free image of $U$.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{t:main}]
+Use \cite[Theorem 2.1 and \S\S3--5]{L} with the prescribed
+amenable quotient $G$ and exactly the subgroup and free
+map of Lemma~\ref{l:free}. The sign condition holds since
+$U\subseteq P'$. The image of $U$ before the central
+quotient embeds in a product of $G$ and finitely many
+copies of the group of two shift lamps with a central
+bilinear coordinate there. Each factor has derived length
+at most three. Since $P/U$ also has derived length at
+most three, the resulting groups have derived length
+at most six. They are residually finite by the divisibility
+and separation argument there. The unused independent
+central coordinates give an infinite-rank free abelian
+group in the center. This excludes virtual derived length
+two by the finitely generated center argument in that
+proof, which uses only these coordinates. Every group
+obtained maps onto $G$ with nontrivial kernel, so every
+price in the interval is strictly larger than $s_I$.
+Requiring all the relations on a prescribed finite ball
+in $E$ preserves that ball since the nonrelations survive
+in $G$. Finite quotients separating balls and preserving
+the sign give the last approximation assertion.
+\end{proof}
+
+\section{Some consequences}
+At $I=0$ and at $I=(p^k)$ with $k$ a positive integer,
+the condition holds modulo $p$ identically. Their
+marking ranks at derived length three are $\omega^2$
+and $\omega k$ respectively by \cite[Theorem 1.2]{R}.
+For examples of rank two take the reduction modulo $p$
+of the union of the rotated subtori $Y=1$, i.e. the
+ideal generated by $p$ and the product of the distinct
+rotations of $Y-1$ up to associates. The finite-rank
+calculation is as in \cite[\S3]{P}.
+
+For comparison take the corresponding orbit product
+for $1+X+Y$ over $\F_p$. This factor is irreducible,
+and cannot vanish identically on a translated subtorus.
+Substitution gives three nonzero monomials in one
+variable, with at least two distinct exponents, so some
+exponent occurs just once. The same holds for every
+rotation. No other characteristic can work because the
+ideal contains $p$. This gives a rank-two marking with
+the Cantor families of \cite{P} but no virtual wreath
+quotient of the indicated types. The line criterion alone
+therefore leaves open a genuine part of the interval
+question.
+
+\begin{thebibliography}{P}
+\bibitem{L}\href{amenable-bottom-large.tex}{Intervals of cubic prices from large presentations and the first perfect group cost}.
+\bibitem{P}\href{face-tests.tex}{From every transfinite group price at length three to a Cantor family at length four}.
+\bibitem{R}\href{three-ranks.tex}{Honeycomb divisors and the exact height of the low spectrum at derived length three}.
+\end{thebibliography}
+\end{document}

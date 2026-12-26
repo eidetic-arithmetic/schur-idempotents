@@ -1,0 +1,236 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Gam}{\Gamma}
+\title[Finite tests on face modules]{From every transfinite group price at length three\\
+to a Cantor family at length four}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+At derived length four every low indicator norm surviving
+all finite derived steps at length three lies in a Cantor
+set of actual six-shift prices. We give residually finite
+covers for every point. The only additional kernel needed
+over each given marking is an elementary abelian group
+centralized by a subgroup of index six. The construction
+detects a long commutator in a finite class-two extension
+of a translation module, with all prescribed relations
+killed. It applies in arbitrary characteristic to any
+infinite finite-field reduction of the face module.
+\end{abstract}
+\maketitle
+
+\section{An extra derived step}\label{s:intro}
+Use $F=C_3*C_2$ on $a,t$, $\Gam=F/F'''$, and
+$R=\Z[X^{\pm1},Y^{\pm1}]$ as in \cite{R}.
+Thus $F'$ is free of rank two, its abelianization is
+the translation lattice and $F''/F'''$ is the additive
+group of $R$ on the oriented faces of the honeycomb.
+The action of $F$ is by translations and rotations
+of order six. Use the Schur norm of the indicator of
+$\langle a\rangle\sqcup\langle a\rangle t$ on these
+groups and their marked covers. It is the balanced
+price of the associated cubic graph. In particular
+proper covers here raise price strictly, since the
+graphs are bipartite.
+
+\begin{theorem}\label{t:main}
+Let $I$ be a rotation-invariant ideal of $R$ with
+\begin{equation}\label{e:p}
+                 |R/(I,p)|=\infty
+                  \qquad\text{for some prime }p .
+\end{equation}
+In any marked neighborhood of $G=\Gam/I$ there is
+one residually finite marked cover $\widehat G$ of
+derived length at most four and a family of its quotients
+$G_U$, $U\subseteq\N$, still covering $G$, such that
+\begin{enumerate}
+\item $G_\varnothing=G$ and $G_\N=\widehat G$.
+All $G_U$ are residually finite and stay in the neighborhood.
+They depend continuously on $U$. If $U\subsetneq V$
+then $G_V\to G_U$ is a proper cover and the price
+increases strictly from $U$ to $V$.
+\item The kernel of $\widehat G\to G$ is an elementary
+abelian $p$-group centralized by $\widehat G'$.
+In particular all the new groups are virtually of
+derived length at most three.
+\item Every nonempty $U$ gives derived length exactly
+four. All prices are limits from finite groups of derived
+length at most four using the same six shifts.
+\end{enumerate}
+\end{theorem}
+
+\begin{cor}\label{c:main}
+Below $3/\sqrt5$, every point of the $\omega$th derivative
+of the spectrum at derived length at most three, actual or
+in the closure from finite groups, is the minimum of a
+Cantor set of actual prices at derived length at most four.
+One can impose any prescribed right neighborhood on the
+higher prices. The same holds in the closure from finite
+groups, with all six shifts and graph restrictions of
+Theorem~\ref{t:main}. In particular all such points lie
+in the perfect kernel at length four.
+\end{cor}
+\begin{proof}
+By \cite[Theorem 1.2]{R} we have $I=0$ or $\gcd(I)$
+a nonunit. If it has an integer prime factor, use that
+prime. Otherwise choose a prime preserving at least two
+terms in a nonconstant factor. Reduction gives a quotient
+by one nonzero nonunit in a two-variable Laurent ring
+over a finite field, of dimension one. This proves
+\eqref{e:p}. The zero ideal allows any prime.
+Take a Cantor chain through the empty set in the construction
+of Theorem~\ref{t:main}, using cuts of a dense sequence in
+the complement of a Cantor subset of $[0,1]$ containing
+zero, as in \cite[Theorem 2.1]{G}. The price map is
+continuous by polynomial approximation to the rooted
+spectral mean. Its restriction to this chain is injective.
+\end{proof}
+
+\section{An alternating test on a curve}\label{s:alternating}
+Write $L=F'$, choose free generators $x,y$ lifting the
+translation basis $X,Y$, and put $b=[x,y]=xyx^{-1}y^{-1}$.
+Such a basis exists by elementary Nielsen transformations.
+The class of $b$ generates $F''/F'''$ as an $R$-module,
+since killing $b$ normally in $L$ makes it abelian.
+Thus it is a unit multiple of the chosen face generator,
+and testing membership in $I$ in either basis is identical.
+Write $N=\ker(F\to G)$, contained in $L'=F''$.
+
+Put $S=R/(I,p)$ with involution $*$ sending each translation
+to its inverse. It descends by invariance under the half-turn.
+Since $S$ is an infinite algebra of finite type over
+$\F_p$, there is a prime quotient in which one of $X,Y$
+is transcendental. Indeed a zero-dimensional algebra here
+would be finite, and if both generators were algebraic
+in a domain quotient that quotient would be finite.
+Interchange the basis elements if necessary to make
+$X$ transcendental in the chosen quotient.
+
+On $S\times S$ use the product
+\[
+          (v,z)(w,u)=(v+w,z+u+v^*w).
+\]
+This is associative by bilinearity. The translations act
+by multiplying just $v$ by the corresponding monomial.
+Take the semidirect product with $\Z^2$ and map $L$ into
+it by
+\[
+              x\longmapsto (0,0;X),\qquad
+              y\longmapsto (1,0;Y).
+\]
+Modulo the second coordinate the commutator $b$ maps
+to $X-1$ at height zero. Thus every $w\in N$ maps to a
+central element with second coordinate denoted $z(w)$.
+Indeed for $w\in L'$ the first coordinate is its face
+class in the basis $b$ multiplied by $X-1$ and reduced
+in $S$. For $i\ge1$ we have
+\begin{equation}\label{e:ind}
+ z([b,x^i b x^{-i}])=(X^{-1}-1)(X-1)(X^i-X^{-i}) .
+\end{equation}
+These are linearly independent over $\F_p$ by projection
+to the chosen domain, including when $p=2$.
+The use of an ordered bilinear product before taking the
+commutator avoids any division by two.
+
+\begin{lemma}\label{l:test}
+For every finite $E\subseteq N$ and every finite-index
+normal subgroup $D$ of $F$, there is a finite quotient
+$\phi$ of $F$ killing $E$ such that some word of $F'''\cap D$
+survives. In this quotient $\phi(N)$ is elementary abelian
+of exponent dividing $p$ and is centralized by $\phi(L)$.
+\end{lemma}
+\begin{proof}
+Enlarge $E$ by the conjugates under six representatives
+of $F/L$. The span of the central coordinates of the
+result is finite dimensional. The image of $F'''\cap D$
+under $z$ still has infinite dimension by \eqref{e:ind},
+since passage to finite index loses only finite codimension.
+Choose $w\in F'''\cap D$ whose image lies outside that span.
+
+This finite separation holds in a finite periodic quotient
+of $S$. Here are details even for nonreduced $S$.
+Each nonzero element survives in some localization at a
+maximal ideal containing its annihilator, hence modulo a
+power of that ideal by Krull intersection. The residue
+field and all these quotients are finite. Separate the
+finitely many nonzero vectors in the span including $z(w)$
+at once by a product, imposing also the reflected ideals
+so the involution survives. Equivalently, for $m$ a common
+multiple of the orders of the two units there, one can use
+\[
+                 S_m=S/(X^m-1,Y^m-1).
+\]
+This quotient is finite, with the required separation.
+
+Take the same product and action over $S_m$ using
+$(\Z/m)^2$ for translations. Apply a linear functional
+on the central second coordinate vanishing on the enlarged
+list and nonzero on $z(w)$. Quotienting that coordinate
+by its kernel is allowed since it is central. This gives
+a finite image of $L$. Intersect the kernel with its six
+conjugates to obtain a normal subgroup of finite index in
+$F$. The resulting map $\phi$ kills $E$ and retains $w$.
+On $L$ its image embeds in a product of the six finite
+images. In every factor $N$ is central of exponent dividing
+$p$, which proves the additional assertions.
+\end{proof}
+
+\section{All selections at once}\label{s:proof}
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Apply Lemma~\ref{l:test} repeatedly with $D$ the intersection
+of the preceding finite kernels. In $E$ include the relations
+needed for the prescribed neighborhood, the first $i$ elements
+of an enumeration of $N$, and the earlier surviving words.
+We obtain maps $\phi_i$ and words $w_i\in F'''$ with
+\[
+      \phi_j(w_i)\ne1\quad\Longleftrightarrow\quad i=j,
+       \qquad
+       \phi_i(v)=1\text{ eventually for each }v\in N .
+\]
+Use the diagonal image
+\[
+         G_U=F\Big/\Big(N\cap\bigcap_{i\in U}\ker\phi_i\Big).
+\]
+The original group $G$ is residually finite by \cite[\S2]{R}.
+The diagonal images are therefore residually finite too.
+They are continuous in $U$ by eventual vanishing. The words
+$w_i$ separate the choices, and the finite neighborhood
+conditions persist. The kernel over $G$ lies in the direct
+sum of the elementary abelian groups $\phi_i(N)$ and
+commutes with the image of $L$. The quotient by that
+kernel has derived length at most three, and a selected
+$w_i$ survives in the third derived subgroup. The image
+of $L$ has index six and derived length at most three.
+All coset graphs cover the original graph and all marked
+comparisons are strict for proper covers by even returns.
+Finite approximations can preserve the table and the
+bipartition by separating balls and including the sign
+quotient. Convergence of prices follows by continuity.
+\end{proof}
+
+Condition \eqref{e:p} applies also to finite-rank markings.
+For example take $I=(p,f)$ with $f$ a nonzero nonunit
+modulo $p$ whose ideal there is invariant under rotation.
+The greatest common divisor in $R$ is one. When $f$ is
+the product of one orbit of distinct irreducibles up to
+associates, the marking has rank two at length three.
+Indeed any nonzero invariant submodule in the reduced
+curve ring localizes nontrivially on all components,
+hence has finite quotient. Apply \cite[Theorem 1.2]{R}.
+The finite test above does not require a binomial curve
+or a parametrization. An interval would require more
+than the independence in \eqref{e:ind}.
+
+\begin{thebibliography}{G}
+\bibitem{G}\href{group-derivatives.tex}{Every derived set of the bipartite cubic group prices and the minima without bipartiteness}.
+\bibitem{R}\href{three-ranks.tex}{Honeycomb divisors and the exact height of the low spectrum at derived length three}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,412 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\C}{\mathcal C}
+\newcommand{\K}{\mathcal K}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\s}{\mathsf s}
+\newcommand{\Perf}{\operatorname{Perf}}
+\title[Derived sets of group prices]{Every derived set of the bipartite cubic group prices\\
+and the minima without bipartiteness}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+For the closure from finite groups the first price of
+each derived set from the second on is a minimum over
+bipartite cubic graphs. The constraint is the ordinal
+length of a partially ordered set of quotients. The same
+test gives the entire derived set within the bipartite
+cubic family. The perfect kernel is characterized by
+failure of finite determination at some quotient. This
+works for any class of finite groups closed under subgroups,
+quotients and products. A separate calculation for virtually
+abelian actions gives unbounded finite ranks using rational
+homology of finite graphs.
+\end{abstract}
+\maketitle
+
+\section{Rank from a family of finite groups}\label{s:rank}
+Use a countable group $W$ and a nonempty class $\C$ of finite
+groups closed under subgroups, quotients and finite direct
+products. Give normal subgroups the topology of agreement on
+finite sets of elements. Write
+\[
+ \K=\overline{\{N\triangleleft W:W/N\in\C\}},\qquad
+ D(E)=\bigcap_{W/L\in\C,\ E\subseteq L} L .
+\]
+The intersection is over normal subgroups of $W$. For finitely
+presented $W$ and $\C$ all finite groups, $\K$ is the space of
+marked quotients locally embeddable in finite groups. Call
+$M\in\K$ determined if $M=D(E)$ for some finite $E\subseteq M$.
+A quotient $W/M$ is residually $\C$ exactly when $M=D(M)$.
+In particular such $M$ belong to $\K$, by finite products.
+For $M\in\K$ and finite $E\subseteq M$ we always have
+$D(E)\subseteq M$ by approximation.
+
+Write $X^{(\alpha)}$ for successive derived sets of a compact
+metrizable space $X$, starting at $X$ and intersecting at limits.
+The rank of a point is the last ordinal for which it belongs to
+that derived set, with $\infty$ for a point of the perfect
+kernel. The following computation uses the reduced length recursion
+as in \cite{C,O}. It needs no chain condition on the initial
+group and allows limits which are not residually finite.
+
+\begin{theorem}\label{t:rank}
+For $N\in\K$ use the following rules to define $\ell(N)$.
+\begin{enumerate}
+\item If some $M\in\K$ with $M\supseteq N$ is undetermined,
+put $\ell(N)=\infty$. Equivalently, either $N$ is undetermined
+or $W/N$ has an infinite strictly increasing sequence of
+normal subgroups with residually $\C$ quotients.
+\item Otherwise every member of the upper cone is determined.
+The cone is countable and satisfies the ascending chain condition.
+On it use
+\begin{equation}\label{e:length}
+             \ell(N)=\sup_{\substack{M\supseteq N,\ M\in\K\\
+                                    [M:N]=\infty}}
+                                 (\ell(M)+1),
+ \qquad \sup\varnothing=0 .
+\end{equation}
+\end{enumerate}
+Then $\ell(N)$ is exactly the rank of $N$ in $\K$. For any
+$D$ with $W/D\in\C$, intersection with $D$ cannot decrease
+rank. In particular at $N\subseteq D$ the same rank holds
+in $\{M\in\K:M\subseteq D\}$.
+\end{theorem}
+
+\begin{proof}
+First, if $M$ is undetermined, every finite list in $M$
+is killed by a map to a member of $\C$ missing some other
+element of $M$. We recall the independent-test construction
+of \cite[Lemma 3.1]{B} in this generality. Build maps $\phi_i$
+to finite groups in $\C$ and elements $w_i\in M$ satisfying
+\[
+      \phi_i(w_i)\ne1,\quad \phi_j(w_i)=1\quad(j\ne i),
+          \qquad \phi_i(w)=1\text{ eventually for every }w\in M .
+\]
+At stage $i$ require $\phi_i$ to kill the preceding $w_j$,
+an increasing finite exhaustion through stage $i$ of $M$,
+and a transversal in $M$ modulo its intersection with the
+earlier kernels. A missed relation can be divided by a
+transversal element to obtain $w_i$ in those kernels.
+For each $U\subseteq\N$ take
+\[
+                         M_U=M\cap\bigcap_{i\in U}\ker\phi_i .
+\]
+Finite intersections here are in $\K$ by finite products and
+approximation of $M$. The others follow by closedness.
+The map is continuous by eventual vanishing, and injective
+by the $w_i$. This gives a Cantor set containing $M$.
+
+Now suppose $M\supseteq N$ is undetermined and $N=D(E)$ with
+$E$ finite. Take a decreasing sequence $D_i$ of kernels with
+$W/D_i\in\C$ and intersection $N$. Put $L_i=M\cap D_i$,
+which tends to $N$. Each $L_i$ is undetermined. Indeed if
+$L_i=D(A)$ for finite $A$, adjoin to $A$ finitely many lifts
+of $M/L_i$. Every finite test killing that list kills all
+of $M$, and $M\in\K$ gives the reverse inclusion. This would
+determine $M$. Thus $N$ belongs to the perfect kernel by
+closedness. Conversely if the entire upper cone of $N$ is
+determined, it is countable, since $W$ is countable. The
+neighborhood requiring $E$ to vanish lies in that cone,
+so $N$ is outside the perfect kernel.
+
+An infinite strictly increasing sequence in the upper cone
+has union $M\in\K$. If $M=D(A)$ for finite $A$, some term
+would contain $A$ and therefore $M$, a contradiction. In
+the other direction if $M$ is undetermined and contains
+$N=D(E)$, the groups $D(E\cup A_i)$, with $A_i$ exhausting
+$M$ by finite sets increasingly, are residually $\C$ kernels
+in the upper cone. They have union $M$ without reaching it.
+This proves the equivalence and well-foundedness needed
+for the recursion.
+
+Suppose now the upper cone is entirely determined.
+In $G=W/N$ there are only finitely many finite normal
+subgroups. Indeed each has residually $\C$ quotient, since
+$G$ is residually $\C$ and we can separate a point from
+the whole finite subgroup in one finite image, then divide
+by the image of the subgroup. Infinitely many finite normal
+subgroups would give a strictly increasing sequence of their
+finite products. Thus after shrinking the neighborhood
+specified by $E$ all its other points $M$ have $[M:N]$
+infinite. Inducting down the cone, this gives the upper
+bound \eqref{e:length} for the rank of $N$.
+
+For the reverse bound let $M$ occur on the right of
+\eqref{e:length}. The kernels $L_i=M\cap D_i$ again tend
+to $N$ and strictly contain it, by the infinite index.
+Their lengths are at least that of $M$, since any term
+in the supremum at $M$ is available also at $L_i$.
+By induction their ranks are at least $\ell(M)$.
+This proves the lower bound for every term. It also
+shows directly that length cannot decrease on passing
+to a smaller kernel in $\K$, including the perfect case
+by the first rule. In particular intersection
+with $D$ cannot decrease rank in $\K$.
+
+For ranks in the indicated subspace, the upper bound follows
+from inclusion. If $N\subseteq D$ is undetermined, the
+Cantor family constructed at $N$ stays in the subspace.
+If $N$ is determined, choose all $D_i\subseteq D$ by
+intersection with $D$. Both the perfect case using
+undetermined $L_i$ and the inductive lower bound using
+$L_i$ of large length now apply inside the subspace.
+\end{proof}
+
+\section{Passing from relations to numbers}\label{s:strict}
+The following version of \cite[\S3]{O} includes perfect
+kernels. Let $Y$ consist of any clopen part of $\K$, optionally
+with the further constraint $N\subseteq D$ as above.
+Use a continuous $f:Y\to\mathbb R$ with
+\begin{equation}\label{e:order}
+          N\subsetneq M \quad\Longrightarrow\quad f(N)>f(M).
+\end{equation}
+
+\begin{theorem}\label{t:strict}
+At every countable ordinal $\alpha$,
+\[
+        f(Y)^{(\alpha)}
+             =\{f(N):N\in Y,\ \ell(N)\ge\alpha\},
+      \quad
+        \Perf(f(Y))=\{f(N):N\in Y,\ \ell(N)=\infty\}.
+\]
+These formulas allow a finite union of such spaces, using
+the corresponding functions on the summands.
+On the complement of the perfect kernel every price fiber
+is finite, and each price has a right-hand gap. Every
+compact subinterval missing the perfect kernel meets the
+spectrum in a well ordered set.
+\end{theorem}
+
+\begin{proof}
+For undetermined $N$ take the Cantor family of the
+preceding proof, imposing any extra finite tests needed
+to stay in the clopen part. In particular all the new maps
+can be required to preserve the finitely many prescribed
+relations. There is a Cantor chain in this family through
+$N$. Take the middle-thirds Cantor set in $[0,1]$
+and choose a dense sequence $d_i$ of $(0,1)$ in its
+complement. For points $x$ of the Cantor set take
+$U_x=\{i:d_i<x\}$. These are strictly nested and depend
+continuously on $x$. Thus their prices give an embedded
+Cantor set by \eqref{e:order}.
+For determined $N$ of rank $\infty$ approximate by the
+undetermined $L_i$ above in $Y$. This proves that all
+points of rank $\infty$ map into the perfect kernel.
+
+A finite or countable ordinal rank point has a neighborhood
+consisting of itself and strict overgroups. Hence its price
+is strictly higher than those of all other points there.
+Induct on $\alpha$. For continuous maps on compact metrizable
+spaces the derived set of the image is always contained in
+the image of the derived set, by lifting sequences and
+taking subsequences. At a successor the opposite inclusion
+here follows from the strict local maximum property and
+the perfect case, since a sequence converging from strictly
+below its limit takes infinitely many values. At limits
+use nested compact intersections in each fiber. This proves
+the assertions on derivatives and the perfect kernel by
+stabilization in second countable compact spaces.
+Outside that kernel the fibers are compact discrete, and
+lifting a sequence from the right would contradict the
+same strict local maximum property. This also excludes any
+strictly decreasing sequence in a compact interval avoiding
+the kernel.
+\end{proof}
+
+For comparison, absence of finite determination at the point
+itself is precisely the condition for arbitrarily nearby
+\emph{marked} prices strictly above its own. A determined
+point can lie in the perfect kernel because of an undetermined
+quotient. Its own nearby prices then approach only from
+below.
+
+\section{Applications to cubic indicators}\label{s:groups}
+Assume $C_2\in\C$. Use the seven tables of \cite[\S2]{F},
+each a group $W=B*_K J$ of finite stabilizers with indices
+$[B:K]=3$ and $[J:K]=2$. Use the clopen table tests and
+coset graph $X_N$ of \cite[\S2]{B}. In particular $B,J$
+embed in $W/N$ and $B\cap tBt^{-1}=K$ for $t\in J\setminus K$.
+Write $\epsilon:W\to C_2$ for the sign killing $B$ and
+taking $t$ to the nonidentity. The graph is bipartite just
+when $N\subseteq\ker\epsilon$. Put
+\[
+    f(N)=\tau\sqrt{2I+2P_{X_N}}
+\]
+for the rooted value with $P$ simple random walk.
+All ranks below are computed in the $\K$ appropriate to
+the table and class, with no table restrictions needed
+in computing $\ell$.
+
+Let $\mathcal B$ be the closure of the values on bipartite
+cubic actions in $\C$, and $\mathcal X$ that on all the
+cubic actions. Let $\mathcal F$ be the closure of all
+indicator Fourier norms on members of $\C$. We use the
+bipartite adjective for the cubic graph before subdivision.
+
+\begin{theorem}\label{t:min}
+For every countable ordinal $\alpha$,
+\begin{align*}
+ \mathcal B^{(\alpha)}
+       &=\{ f(N): N\text{ passes the table tests},
+                \ N\subseteq\ker\epsilon,\ \ell(N)\ge\alpha\},\\
+ \min\mathcal X^{(\alpha)}
+       &=\min\mathcal B^{(\alpha)} .
+\end{align*}
+Here $N\in\K$ is implicit. Use $\min\varnothing=+\infty$.
+Every cubic marking of rank at least $\alpha$ attaining
+this minimum is bipartite. For $\alpha\ge2$,
+\begin{equation}\label{e:all}
+ \min\mathcal F^{(\alpha)}
+       =\min\mathcal B^{(\alpha)}
+        \quad\text{if either side is below }3/\sqrt5.
+\end{equation}
+The same conclusions hold for the perfect kernels, and
+the first two formulas hold for any fixed sublist of the
+seven tables.
+\end{theorem}
+
+\begin{proof}
+The two cubic closures are the corresponding compact
+images by approximation, intersecting finite kernels with
+$\ker\epsilon$ when bipartiteness is required. The table
+tests persist in the limit. The formula for $f$ gives
+the finite norm and is continuous by polynomial approximation.
+More precisely each term except the constant in the even
+part of $\sqrt{2+2x}$ has negative coefficient. On a proper
+marked bipartite quotient all old returns persist, with
+at least one new even return, by the covering argument of
+\cite[\S2]{B}. This gives \eqref{e:order} by absolute
+convergence. Theorem~\ref{t:strict} proves the first equality.
+
+Now $N^+=N\cap\ker\epsilon$ gives the bipartite double in
+the nonbipartite case. All even returns agree and the odd
+returns of positive coefficient disappear, including at
+least one strictly positive term. Thus
+\[
+         f(N^+)\le f(N),\qquad \ell(N^+)\ge\ell(N),
+\]
+strictly for the prices unless already bipartite. The rank
+comparison is Theorem~\ref{t:rank}. Every point of
+$\mathcal X^{(\alpha)}$ has a lift of rank at least $\alpha$
+by compactness. So it is bounded below by a point of
+$\mathcal B^{(\alpha)}$. The inclusion in the other
+direction proves the second equality and strictness
+assertion.
+
+By \cite[\S2]{S} the remaining finite indicators below
+$3/\sqrt5$ give only finitely many possibilities apart
+from cycle values, with only $4/\pi$ as possible limit.
+The reduction takes a component stabilizer and a quotient
+acting faithfully, preserving membership in $\C$. Conversely
+each allowed finite cubic action gives the indicator on
+$B\sqcup Bt$ or its inverse in the group of that action.
+Thus on this open range the second derivative comes
+entirely from $\mathcal X$, and likewise all later
+derivatives. This proves \eqref{e:all}.
+\end{proof}
+
+For all finite groups, $\mathcal B$ has a perfect point
+strictly below the balanced tree value by \cite{S}.
+Thus \eqref{e:all} applies simultaneously at \emph{every}
+countable ordinal $\alpha\ge2$. The first derivative begins
+at $4/\pi$ by \cite{D}. In particular for $k\ge2$ finite
+the minimum at step $k$ can be characterized by requiring
+either an undetermined quotient or a chain of $k$ successive
+quotients with infinite kernels in $\K$. The last quotient
+can be finite. This follows immediately by finite induction
+in \eqref{e:length}. This characterization does not require
+deciding whether a prescribed real number equals a given
+finite norm.
+
+\begin{cor}\label{c:stair}
+For all finite groups, let $m_\alpha=\min\mathcal F^{(\alpha)}$
+for $\alpha\ge2$ and $b=\min\Perf(\mathcal F)$. Until they
+reach $b$ the $m_\alpha$ increase strictly. At each countable
+limit they are continuous from below. Whenever $m_\alpha<b$,
+each rank-at-least-$\alpha$ cubic lift of it has rank exactly
+$\alpha$. The same statements hold for any of the indicated
+classes with a bipartite perfect price below $3/\sqrt5$.
+\end{cor}
+\begin{proof}
+If the lift had rank at least $\alpha+1$, its bipartite
+price would be a limit of distinct bipartite prices of
+rank at least $\alpha$. A limit from below contradicts
+minimality, while one from above contradicts the right gap
+in Theorem~\ref{t:strict}. Thus equality of consecutive minima
+below $b$ is impossible. Continuity at limits follows by
+closedness and nesting of the derived sets. They stabilize
+at a countable stage.
+\end{proof}
+
+\section{Finite ranks from rational homology}\label{s:hom}
+Take all finite groups. If $G=W/N$ is finitely generated
+virtually abelian, $N$ is determined. Indeed for the table
+groups $W$ it suffices that $G$ is finitely presented and
+residually finite, and the same holds for every quotient
+of $G$. Here finite presentation follows by taking a finite
+presentation of a normal finite-index lattice, adjoining
+coset representatives, and recording their action and
+multiplication. Reduction modulo multiples of the lattice
+gives residual finiteness.
+
+\begin{lemma}\label{l:hom}
+Let $A$ be a normal torsion-free abelian subgroup of finite
+index in $G=W/N$ as above. Then $\ell(N)$ is the number of
+irreducible constituents with multiplicity of
+$A\otimes\Q$ as a $\Q[G/A]$-module.
+\end{lemma}
+\begin{proof}
+Every infinite normal subgroup cuts $A$ in a positive-rank
+sublattice. The rational module of the quotient is obtained
+by dividing by its span. Indeed the image of $A$ has finite
+index and a characteristic multiple of that image removes
+its finite torsion. The action on this quotient factors
+through the new finite point group. Thus the count decreases.
+Conversely the lattice intersection of any irreducible
+constituent with $A$ is a normal subgroup removing exactly
+one constituent. Apply \eqref{e:length}.
+\end{proof}
+
+For instance let $F=C_3*C_2$ and take a finite-index kernel
+$L$ in the bipartite first table with quotient $Q=F/L$ and
+coset graph $X_L$. The abelian cover with group $F/[L,L]$
+has rank
+\[
+            \operatorname{length}_{\Q Q} H_1(X_L,\Q).
+\]
+Indeed $L$ acts freely on the coset tree and is the fundamental
+group of $X_L$. These ranks are unbounded even at arbitrarily
+large girth. The graph has $|Q|/3$ vertices and $|Q|/2$
+edges, so the dimension is $1+|Q|/6$. We can arrange arbitrarily many distinct quotients
+of $Q$ in a tower. Take nested normal subgroups $L_i$ of
+strictly increasing finite indices and girths tending to
+infinity, possible by residual finiteness of the virtually
+free $F$ and intersection with the sign kernel. Pullback in
+rational cohomology for finite coverings is injective by
+transfer. The earlier modules therefore give a strictly
+increasing filtration of $H^1(X_{L_i},\Q)$ invariant under
+$F/L_i$, proving unboundedness by duality.
+
+This computes marking ranks in the full finite approximation
+space. Numeric ranks can be higher because of a second lift
+of the same price. Every displayed marking rank gives an
+unconditional lower bound on the numeric rank by
+Theorem~\ref{t:strict}.
+
+\begin{thebibliography}{C}
+\bibitem{B}\href{amenable-bottom.tex}{Finite relations at the first perfect group cost and the obstruction in the finite residual}.
+\bibitem{C}Y. Cornulier, \href{https://arxiv.org/abs/0904.4230}{On the Cantor--Bendixson rank of metabelian groups}.
+\bibitem{D}\href{decagon.tex}{The third accumulation point of indicator norms on finite groups}.
+\bibitem{F}\href{foster.tex}{Small cubic incidence costs from local symmetry and return bounds}.
+\bibitem{O}\href{ordinal.tex}{Transfinite accumulation with two cosets}.
+\bibitem{S}\href{fourth.tex}{Six shifts and four derived steps for intervals below the balanced cubic tree}.
+\end{thebibliography}
+\end{document}

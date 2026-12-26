@@ -1,0 +1,938 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.77in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cost}{\mathsf s}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\id}{\mathbf1}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\z}{\zeta}
+\title[Central covers around the tree]{Simultaneous Schur norms on central covers\\
+of amenable groups around the balanced cubic tree}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+We prescribe the six-shift Schur norms of an amenable group
+and all its intermediate central covers of prime degree
+inside a common elementary abelian cover of arbitrary fixed
+rank. The tuples contain a cube around the balanced cubic
+tree value. The odd prime may be any sufficiently large
+prime depending on the rank. We also obtain a single solvable
+group whose central quotients fill an interval around that
+value. We keep characters in a signed return expansion.
+Odd powers of short circuits separate the initial character
+costs, and commutators between distant lifts correct them
+simultaneously.
+\end{abstract}
+\maketitle
+
+\section{The two central constructions}
+Use marked quotients of $F=\langle a,t\mid a^3=t^2=1\rangle$.
+Let $\cost(G)$ denote the ordinary translation Schur norm of
+the indicator of $\langle a\rangle\sqcup\langle a\rangle t$.
+Put $T=1.3380099181354214\ldots$, the root value of
+$\sqrt{2I+2P}$ for simple walk on the cubic tree.
+
+\begin{theorem}\label{t:cube}
+For every $r\ge1$, every sufficiently large prime $p$ depending
+on $r$, and every prescribed lower girth bound, there is
+$\delta>0$ with the following property. Put $V=\F_p^r$.
+The tuples
+\[
+                    \big(\cost(G/V),(\cost(G/H))_{H<V,\ [V:H]=p}\big)
+\]
+contain the full cube
+\[
+                  [T-\delta,T+\delta]^{1+(p^r-1)/(p-1)} .
+\]
+Here $G$ is a countable amenable marked quotient of $F$ and
+$V$ is central in $G$. All the cubic coset graphs are simple
+and satisfy the girth bound. In fact $V$ lies in the finite
+residual, and the marked maps to compact groups are the same
+throughout the construction.
+\end{theorem}
+
+In particular the cost on each prime-degree cover can be moved
+to either side of the cost on the base while holding all the
+other displayed values fixed. We use odd primes. The result for
+central double covers in \cite[Theorem~1.2]{A} concerns finite
+approximation and Fourier--Stieltjes norms.
+
+\begin{theorem}\label{t:central}
+For all sufficiently large $g$ there is a single countable
+solvable marked group $G$ with independent central elements
+$(z_i)$ of a fixed odd prime order $p$ for which
+\[
+              \left\{\cost\big(G/\langle z_i:i\in U\rangle\big):
+                                     U\subseteq\mathbb N\right\}
+\]
+contains $[T-2^{-Cg},T+2^{-Cg}]$ for an absolute $C$.
+The girth is at least $g$, the derived length at most
+$C\log g$, and the virtual derived length bounded by $C$.
+Every point in this smaller interval is attained on continuum
+many pairwise nonisomorphic groups. The central elements lie
+in the finite residual.
+\end{theorem}
+
+Here virtual derived length means a bound on the derived
+length of a normal subgroup of finite index. We first prove
+the character estimate common to the theorems. Then we prove
+Theorem~\ref{t:central}. The extra construction for
+Theorem~\ref{t:cube} starts in Section~\ref{s:odd}.
+
+\section{Labels and phases}\label{s:labels}
+We recall the geometry of \cite[\S\S2--3]{E}. Take an odd
+multiple $m$ of $21$ tending to infinity, and set
+\[
+     N=3pm,\qquad D=m^5,\qquad
+     n_0=\min\{n\in l\Z:4n+12m\ge N-m/20\}.
+\]
+The initial graph $H_0$ agrees with the cubic $m$-gonal
+tessellation to radius $50D$. Its arc group is virtually
+abelian. We write $Y$ for its mod-three edge-count cover and
+$\Gamma$ for the lifted arc group. It retains the rotation
+quotient $C_3$. The constants $l,L,\beta$ are fixed before
+choosing $p$. There are $\lfloor2^{\rho n}\rfloor$ choices
+of marked paths at each $n=n_0,n_0+l,\ldots$, for sufficiently
+small fixed $\rho>0$ with $3p\rho<1/100$. They have distance
+at least the parameter difference divided by $L$. Two
+distinct placed paths, allowing all translates, share fewer
+than $1-\beta$ times the smaller length in edges.
+
+Each lift of a placed path $I$ gives a pair $A,B$ of simple
+cycles in $Y$ of length $3m$. These are the triple lifts of
+the faces at its ends avoiding the incident path edges.
+Each choice is a free transitive orbit of actual pairs under
+$\Gamma$. Fix orientations equivariantly on each orbit, with
+signed edge vectors $x_A,x_B$. A walk in $Y$ joining these
+cycles projects onto every edge of $I$. Opposite edges, one
+in $A$ and one in $B$, are in conflict. Each conflict belongs
+to just one pair.
+
+Use equivariant finite labels as in \cite{E}. The local labels
+are supported on conflict-free sets in components over $D$-balls
+of $H_0$ and include the individual edge counts modulo $p$.
+We also use the pair labels
+\[
+           (a,b,z)(a',b',z')=(a+a',b+b',z+z'+a\otimes b'),
+\]
+where $a,b$ record the counts on $A,B$.
+An unreleased pair tests the full tensor. A released pair
+permits $z=\alpha x_A\otimes x_B$ for any $\alpha\in\F_p$.
+Call $\alpha$ its charge. We allow local labels also to have
+a central coordinate, measured when their ordinary test passes.
+All label groups have bounded finite order for fixed $m$,
+and all labels, including every central coordinate, are
+trivial on the $p$th power of any lifted face. Thus the walk
+operator in all the models used below satisfies
+$P\ge -1+\kappa$, $\kappa=N^{-2}$, by the alternating
+telescoping argument in \cite[\S3]{E}. The graph obtained by
+recording products along paths is the connected component
+through the marked root. The group argument in that section
+applies to all invariant selections of tests and equivariant
+central quotients.
+
+Write $\z=\exp(2\pi i/p)$. On walks in $Y$ passing all the
+ordinary return tests, give each released pair a weight
+$\z^{b\alpha}$, with $b\in\F_p$ assigned to the pair.
+We may similarly measure any linear combination of the local
+central coordinates. Use the product of the weights. Only
+finitely many charges on a walk are nonzero. This follows
+for pairs by conflict uniqueness, and for local coordinates
+we use finitely many finite support patterns up to translation.
+The weights are unchanged by cyclic rotation since all the
+surviving coordinates are central in the label groups.
+For invariant assignments write $f$ for the weighted cost
+given by the binomial series of $\sqrt{2I+2P}$ at the root.
+It is real by reversing walks. Equivalently it is the sum
+of entries of the square root to the vertical translates of
+the root, weighted by their character, on the cover recording
+the total exponent modulo $p$. This cover has degree at most
+$p$ over the model with the ordinary tests. Indeed in the
+group of label products of loops at a fixed $Y$ vertex the
+kernel of the ordinary tests consists of central coordinates,
+and we quotient that kernel by the kernel of the total
+exponent. This last description also gives a cover over $Y$
+for assignments without invariance. No action of $\Gamma$
+is needed on these intermediate covers.
+
+\section{The change in one Fourier component}\label{s:change}
+In the next lemma the number $f_{\rm old}$ uses all the
+current assignments with one path choice still unreleased.
+Write $f_b$ for the result of releasing that whole choice
+and assigning the same $b$ on its pairs. All other assignments
+are fixed and invariant, with other choices either unreleased
+or released with arbitrary phases.
+
+\begin{lemma}\label{l:phase}
+For $R_n=4n+12m$ and $\eps=e^{-cm}$ put
+\[
+     a_n=C^{-1} R_n^{-1/2}2^{-R_n}e^{-\eps n},\qquad
+     b_n=C R_n^{-1/2}2^{-R_n}e^{\eps n}.
+\]
+There are fixed $C,c>0$ such that for a number $A$ independent
+of $b$ and satisfying $a_n\le A\le b_n$ one has
+\[
+               f_{\rm old}-f_b
+                    = A\big(\cos(2\pi b/p)+O(e^{-cm})\big).
+\]
+The constants are uniform over all the other assignments
+and all sufficiently large $m$, with $p$ fixed.
+\end{lemma}
+
+\begin{proof}
+We give the changes to the signed expansion of
+\cite[\S\S5--9]{E}. At first release just one actual pair.
+At $0<s<1$ sum the resulting new walks over all starts in
+$Y$, with the weights just described and with
+$(-s/3)^j/j$ in length $j$. Denote the sum by $Z_b(s)$.
+Each such walk uses a fixed edge of $A$, so the unsigned
+number in length $j$ is at most $2j\,3^j$. Put $u=s/3$,
+$h=u(1+2h^2)$ with $0<h<1/2$. We show that for this pair
+\begin{equation}\label{e:phase}
+ Z_b(s)=Q(s)\big(\cos(2\pi b/p)+O(e^{-cm})\big),
+ \quad
+ C^{-1}h^{R_n}e^{-\eps n}\le Q(s)\le C h^{R_n}e^{\eps n}.
+\end{equation}
+Here $Q$ uses the other pairs of its own orbit unreleased.
+We will check uniformity also upon arbitrary prior releases
+of some of those pairs.
+
+\subsection*{Norms and the four crossings}
+Use exactly the skeleton of \cite[\S5]{E}, the path together
+with its two end faces in $H_0$. In both covers, before and
+after release, use first return to the whole fibers over
+this skeleton, with signed weight $-u$ per step.
+The difference of traces is now the difference of weighted
+vertical sums, at most $p$ entries per start in each model.
+Cyclic counting is unchanged by the weight rule.
+The direct runs have weight $-h$ per step after removing
+immediate reversals and summing diagonal tree excursions.
+The intervening error blocks, including their Green factors,
+have propagation at most $\ell$ outside the skeleton with
+norm bounds
+\[
+                      C\exp(-c_0m-c_0\kappa\ell).
+\]
+These are the same estimates as in \cite[\S5]{E} on the
+finite vertical covers. All expansions there use common
+walk coefficients. In particular all absolute block bounds
+still hold with a factor at most $p$ for the vertical endpoint
+sum. As there, mark the first occurrence of a specified edge
+of the selected $A$, rotate to fix the starting $Y$ vertex
+and use projections to require or exclude that edge at direct
+steps. This gives at most $2p r'$ times the product of the
+block norms when there are $r'$ direct steps. The estimate
+keeps cancellation within each error.
+
+The changed return still requires a nonzero tensor on the
+selected line. Thus it needs at least four direct crossings
+of each stem edge and at least two direct uses of every
+edge of the two lifted faces. Hence $r'\ge R_n$.
+For $n\le m^{12}$ the run estimate of \cite[\S6]{E}
+bounds all terms with errors and all excess lengths together
+by $O(e^{-cm}h^{R_n})$. At equality without errors the four
+stem trips join successive turns around the two faces. Every
+trip must reach the selected lifted cycles, since four
+alternating visits require all four trips. Each turn has
+winding a multiple of three, by the mod-three counts at the
+next trip. To see this directly, each of the four crossings
+at a middle edge is on the prescribed lift by the separation
+of the two supports. The two turns at either end thus have
+opposite unit winding on its lifted face. The walk is the
+commutator of the two lifted cycles up to rotation and
+directions. Every local label, including its extra coordinates,
+sees at most one turn type and gives identity. All other
+pairs give zero by conflict uniqueness. Its weight is
+$\z^{\pm b}$ and reversal pairs the two signs. The unweighted
+main factor is between constant multiples of $h^{R_n}$
+by the cyclic count there.
+
+\subsection*{Real strip sums at long lengths}
+For $n>m^{12}$ use the clean cuts of \cite[\S7]{E}, with one
+symmetric modification. Put the load $K(D+m+\ell)$ at
+\emph{both} endpoints of every error, retaining the dummy
+loads $M_*=K(D+m)$ at both ends of the stem. This only
+doubles the error load in the counting bounds of \cite[\S8]{E}.
+The conditions become stronger, so the separation and guard
+arguments there apply. In particular a clean edge has exactly
+four crossings, all at the prescribed $Y$ edge, and no
+other pair can have opposite cycles visited across the cut.
+Local labels meeting the cut or both sides see only identical
+direct passages with alternating orientations. They give
+identity even in their central coordinates. Thus on cutting
+into strips, all phases other than that at the selected
+pair multiply strip by strip. Each strip sum with these
+tests is a weighted vertical endpoint sum of at most $p$
+entries, with projections onto the intervening $Y$ vertices.
+In an end strip one may also prescribe the first turn count
+to be $\lambda x_A$ or $\lambda x_B$, $\lambda\ne0$, by a
+projection using the ordinary singleton counts.
+
+The interior strip sums are real. In the four passages,
+reverse the whole sequence and each passage, so the first
+is again forward. This conjugates the phase and preserves
+the tests and all run coefficients. The error kernels at a
+fixed $\ell$ are symmetric, since the inverse expansion
+uses polynomials in the same compressed walk operator
+between adjoint incidence blocks. Equivalently one may
+average a block walk expansion with its reversal before use.
+The symmetric loads preserve every cut test. End strips
+with fixed $\lambda$ are real in the same way, since reversal
+makes the negative of the second count the new first count.
+
+Here are the quantitative consequences of \cite[\S8]{E}
+with these endpoint sums. Normalize the interior kernel
+between cuts $i<j$ by $h^{4(j-i-1)}$ and the end kernel with
+$k$ stem edges by $h^{4k+6m}$. The interior kernel is
+\[
+          \id_{j=i+1}+O\big(e^{-c_1m-c_2(j-i)/D}\big).
+\]
+The end kernels vanish for $k<M_*$ and otherwise are
+\[
+     \id_{k=M_*}\id_{\lambda\in\{1,-1\}}
+                          +O\big(e^{-c_1m-c_2 k/D}\big).
+\]
+Indeed in an end strip the minimal two turns are opposite
+turns around a full lifted face and their phase there is one.
+Fixing the first direction specifies both turns. Excess turns
+cost $O(h^m)$ and are possible without errors only at $k=M_*$.
+The no-cut bound is $O(h^{R_n}e^{-c_2n/D})$. In these estimates
+the costs per error in the run count remain an exponential
+in $-m$ times a polynomial in $m$, as the vertical sum costs
+only a fixed factor per strip. No phase estimate by individual
+walks inside an error is used.
+
+The real interior kernels therefore have positive renewal
+sum $F(i,j)$, with ratios to $F(i+1,j)$ and $F(i,j-1)$
+in $[1-\eta,1+\eta]$ for $\eta=e^{-c_3m}$ by the first and
+last step induction there. Root at a rightward crossing of
+the first clean edge, giving divisor two. For first turns
+$\lambda,\mu$ the selected phase is $\z^{\pm b\lambda\mu}$
+with fixed sign convention. Thus the main end contributions
+sum to $4\cos(2\pi b/p)$ times the same interior entry
+$F(M_*+1,n-M_*)$. The remaining end contributions are
+$O(e^{-cm})$ relative to this entry by the ratio bound and
+the exponential decay in $k/D$. This proves \eqref{e:phase}
+for fixed other assignments, since the no-cut bound is
+negligible relative to the main factor even when the cosine
+is omitted.
+
+\subsection*{Other pairs of the same orbit}
+We show that the error in \eqref{e:phase} absorbs the effect
+of any prior releases within the same orbit. Compare the single
+change with those other pairs still unreleased to the single
+change with the given prior releases. In their difference a
+contributing walk needs a nonzero charge on the selected pair
+and on another pair of the same orbit. The first-occurrence
+bound now costs $4p r'$ by using four weighted traces. The
+length and propagation restrictions below are necessary for
+a contributing sequence of blocks, before taking their norms.
+For $n\le m^{12}$ the only main terms just found have no
+such second charge.
+
+For larger $n$ a second lift of the same placed path is
+impossible in a term having a clean cut. This is the
+same-lift conclusion in \cite[Lemma~7.1]{E}, since the two
+cycles of such a pair lie over the opposite end faces.
+The no-cut bounds already suffice. For a different placed
+path of the same length the separation of marked paths
+requires at least $\beta n-2m\ge\beta n/2$ of its edges off
+the skeleton. Thus $\sum\ell\ge\beta n/2$. Reserve half the
+propagation decay for a factor $e^{-c_4\kappa n}$. To check
+summability directly, put $t=r'-R_n\ge0$. As in
+\cite[\S6]{E}, for $q$ errors and fixed run lengths the
+branching choices cost $C^{q+1}e^{Ct/m}$. Including direct
+weights after extracting $h^{R_n}$ leaves
+$h^t e^{Ct/m}\le e^{-t/2}$. This together with the reserved
+factor is bounded by $C e^{-c_5\kappa(n+r')}$, since
+$r'=4n+12m+t$. Summing lengths at half this rate costs
+$O(\kappa^{-1})$ per run. Each error with its destinations
+still costs $O(e^{-c_0m}(m+\kappa^{-1})^2)$, so the sum is
+geometric. The extra factors $O((n+m)r')$ for starts and
+rooting can be absorbed at polynomial cost by halving the
+rate again. This proves an error $O(h^{R_n}e^{-c_6\kappa n})$.
+Together with the no-cut error it is exponentially small in
+$m$ relative to the lower bound for $Q(s)$. This proves the
+claimed uniformity of \eqref{e:phase}.
+
+Finally give this orbit independent continuous uniform
+priorities and telescope at each actual pair as in
+\cite[\S9]{E}. At fixed length this is exact since a walk
+meets only finitely many conflicts. The new signed logarithm
+at one root for the whole orbit is three times the expected
+one-pair sum, by the free transitive orbit and the vertex
+stabilizer of order three. The phase assignments are invariant
+in law. Integrate against
+$\sqrt2\,ds/(2\pi s^{3/2}\sqrt{1-s})$ to obtain the decrease
+of the cost, using the beta integral for the binomial
+coefficients. The simultaneous series at the root can be
+integrated absolutely termwise since the absolute weights
+are bounded by the walk probabilities. As $h\le s/2$ and
+$h\ge1/2-C(1-s)$ near one, the resulting bounds are those
+claimed.
+\end{proof}
+
+\section{A whole interval of central quotients}\label{s:central}
+\begin{proof}[Proof of Theorem~\ref{t:central}]
+Use the solvable version \cite{S} of the basic construction,
+without the extra local central coordinates. In the group
+before releases, the kernel over the fully released group
+is the free module
+\[
+                    \bigoplus_i\F_p[\Gamma]
+\]
+on the path choices, in the finite residual by
+\cite[Lemma~2.1]{R}. Its standard generators are the
+individual commutators of the two lifted faces, with
+orientation transported equivariantly. Quotient each summand
+by the kernel of augmentation. The resulting group $G$ has
+one independent central generator $z_i$ of order $p$ per
+choice. A return now requires just that the sum of the
+charges on each orbit vanish.
+
+Before killing any $z_i$, the starting excess over $T$ is
+still $2^{-N+o(m)}$. We justify this since aggregation could
+in principle introduce new short returns. Use the degree $D$
+truncation, reduced word weights, tail removal and the
+tessellation bound beyond $4N$ of \cite[\S4]{S}. For a newly
+closing cyclic core of length $r'\le4N$ there are two distinct
+nonzero charges in some orbit of length $n$, so each of the
+two associated paths requires four uses per edge. If
+$r'-4n\le40m$, a different placement is impossible by
+$4\beta n>40m$ for large fixed $p$. For the same placement
+use the middle cut of \cite[Lemma~4.1]{E}. There are four
+crossings and all excursions off the path have total length
+at most $40m$, so a cut away from their footprints exists.
+Its common $Y$ edge determines the lift uniquely for both
+charges, again impossible. Otherwise, for $B$ support bridges
+off the path we have $r'-B>4n+20m$, since each such bridge
+is used at least twice. The support count per path choice is
+$m^{O_p(1)}2^B$ as there. The weights $O(2^{-r'})$ and
+$O(N)2^{\rho N}$ choices make the total $O(2^{-N-m})$.
+This proves the starting assertion.
+
+Killing the generators on $U$ gives the average weighted cost
+with phase zero on $U$ and independent uniform phases on the
+other orbits. This follows by character orthogonality, first
+on each finite walk. For fixed other phases, changing the
+phase on one orbit from uniform to zero decreases the cost
+by $A(1+O(e^{-cm}))$ by Lemma~\ref{l:phase}, using the same
+unreleased reference for all $b$. Averaging gives the bounds
+$a_n/2,2b_n$ uniformly over the other quotient choices. Every
+finite walk still has stable tests when successive bits are
+fixed. Thus the interval and level-set proof of \cite[\S4]{R}
+applies. A single drop at $n_0$ exceeds twice the initial
+excess for large $m$. The interval therefore contains the
+stated smaller interval strictly in its interior for
+$m=3\cdot7^k$ the least such number at least $g$. The
+central generators are distinguished by the individual
+commutators, so the continuum of choices on an interior
+level gives continuum many isomorphism types. All group
+bounds follow from \cite{S}.
+\end{proof}
+
+\section{An odd law for each direction}\label{s:odd}
+We turn to the finite-dimensional cube. Use the local
+power-law tests of \cite[\S3]{E} with the additions below.
+Here $V=\F_p^r$ and $d=|V|$. We construct one extra orbit of
+oriented cycles in $Y$ for each nonzero $v\in V$. All these
+cycles have the same odd length
+\[
+                  w=5m+4b,\qquad M=pw ,
+\]
+where $b=O(1+r\log p)$ is fixed as $m$ grows. Choose $p$
+large enough depending on $r$ for $p>10b+100$ and all earlier
+requirements. The choices in \cite[\S2]{E} have $l,L,\beta$
+independent of $p$.
+
+Take $d-1$ inequivalent directed paths $J$ in $H_0$ of length
+$b$ which do not follow a face throughout. Such paths exist
+by the $2^{b-1}$ nonbacktracking choices with initial arc fixed,
+discarding the at most two face readings. Let $U_0,V_0$ be
+the two $m$-gons at the far and near ends avoiding the incident
+path edge. They are disjoint and meet $J$ only at the indicated
+endpoints. Indeed an off-face subpath of $J$ joining the face
+to itself contradicts girth on adding the shorter face arc.
+If the two faces met, the path together with arcs to an
+intersection would give a simple circuit of length at most
+$m+b$ (take shortest arcs and truncate at their first meeting).
+Such a circuit is a single face, by the disk estimate
+$6+(m-6)f$ for $f$ enclosed faces, impossible since $J$ is
+not a face reading. Write $u$ for the turn around $U_0$
+transported back by $J$, and $v_0$ for the turn around $V_0$,
+using consistent orientations in the tessellation. Lift
+\begin{equation}\label{e:W}
+                         W=u\,v_0\,u^{-1}\,v_0^2
+\end{equation}
+to $Y$ from each starting point over the near end.
+It closes by the mod-three counts.
+
+Here are details about its support. Over the two faces and
+connector, record the face counts as a pair $(i,j)\in\F_3^2$,
+respectively at the ends of the lifted connectors, relative
+to the initial point. A turn on the far face increases $i$,
+a turn on the near face increases $j$. The four connector
+copies used have indices
+\[
+                         (0,0),(1,0),(1,1),(0,1).
+\]
+The near junction also visits $(0,2)$ and the far one only
+the four indicated states. Thus $W$ is simple, with no
+additional connector joining two of its vertices. The path
+$J$ is recovered from the projected support by its bridges,
+and its orientation by which face is used three times.
+A deck translation preserving the four lifts of a connector
+edge is trivial, as four is prime to three. Hence each orbit
+is free under $\Gamma$, with the chosen orientation transported
+equivariantly. Distinct choices yield disjoint orbits.
+
+We will use two further consequences.
+\begin{enumerate}
+\item An excursion in $Y$ off the edges of $W$ between
+distinct vertices of $W$ has length at least $m/10$ for
+large $m$. First, in $H_0$ a path of length below $m/10$
+off the two faces and connector with distinct ends on them
+is impossible. For ends on the same face or connector this
+is girth, and for an end on the connector and an end on a
+face add at most $b+m/2$ steps. Between opposite faces add
+the connector and the shorter arcs to it. The resulting
+circuit has length at most $m+b+m/10$, so would be one face,
+again impossible. A reduced off-support portion returning
+to the same projected point also costs at least $m$.
+Within the projected support itself the unused face passages
+between junctions cost $m$, and the four connector indices
+above rule out a shortcut by an unused connector alone.
+\item Fewer than $p$ specified edges on $W$ determine its
+unoriented support among all these lifted cycles and lifted
+faces. On each face choose $b+3$ distinct projected edges
+and include every copy used in $W$, and on one connector
+edge include all four copies. A different projected face
+shares at most one edge with a given face. Thus a competing
+support using the samples must have both of the same faces,
+since its connector supplies at most $b$ further edges.
+Multiplicity distinguishes the two ends. The edge of the
+connector in the sample has to lie on the new connector.
+This forces the same connector. Indeed the union of the two
+length-$b$ paths has no cycle, and each face can meet this
+tree in at most one vertex, by the shorter-arc argument
+above since neither path uses a face edge. The four lifts
+then force the same translation.
+\end{enumerate}
+
+\subsection*{Additional local groups}
+Use as periods the simple lifted faces and all the new
+cycles \eqref{e:W}. In the groups $T(E)$ for the ordinary
+local tests include the $p$th powers of arbitrary nonempty
+ordered subwords of every such period, as in \cite[\S3]{E}.
+Also, on the exact edge support $E$ of each $W$ take another
+test with presentation $T^\sharp(E)$ using only the $p$th
+powers of the nonempty full restrictions of the periods to
+$E$, in circular order. Here no further deletion of letters
+is allowed. This support is conflict-free since $w<n_0$
+and lies in a component over a $D$-ball. The two kinds of
+tests use finite quotients separating all nontrivial words
+through length $D$. The proof of existence in \cite[\S3]{E}
+applies to both presentations. All periods after restriction
+or deletion have distinct underlying letters. Distinct
+symmetrized readings overlap in at most the shorter period,
+giving $C'(2/p)$, and the finite elementary abelian $p$-cover
+on the letters removes the proper powers. Use the common
+index intersection there for equivariance.
+
+We include a further finite group at this same $E$. In the
+noncommutative polynomial algebra over $\F_p$ on variables
+$X_e$ discard terms of degree \emph{above} $p$. Use the units
+$1+X_e$ with inverses on reverse traversal. Degree $p$ terms
+form a central additive layer of the group of units with
+constant term one. On this layer keep just the coefficient
+of a fixed monomial of degree $p$ using every specified edge
+in item (2), repeating an edge to fill the degree. Transport
+the reference orientations and coefficient along the free
+orbit. For any period restriction with linear term $L$, its
+$p$th power reads $1+L^p$. Thus this coefficient vanishes
+for every defining law of $T^\sharp(E)$ except the one on
+$W$ itself, up to cyclic shifts and inversions. For that
+oriented law it is nonzero, and we scale the coefficient
+to give one.
+
+Use the test modulo this last coordinate as an ordinary
+local test. Keep the last coordinate as a local charge.
+Thus the $p$th power of $W$ passes all ordinary tests and has
+charge one exactly at its own support. The ordinary tests
+of other types respect this power by construction or exponent
+$p$. The $p$th power of every lifted face has all charges
+zero. Give the last coordinate at the orbit indexed by
+$v\ne0$ the value $v$ in $V$ and add these values with their
+multiplicities. Call this the local $V$-charge.
+
+\subsection*{Groups and characters}
+The full model records all local coordinates and all pair
+tensors. Each local direction is realized independently by
+the indicated $p$th power. The pair lines are realized by
+their individual commutators, unchanged since no local
+support sees both cycles. On any subset of the path choices
+we may release the pairs, adding their charges times an
+assigned vector $v_i\in V$ to the local $V$-charge. Retain
+only this sum of central coordinates and all the ordinary
+tests. This yields the group $G$ in Theorem~\ref{t:cube}.
+More explicitly the kernel over the ordinary model consists
+of finitely supported lists of central coordinates in the
+label group. The map of this kernel to $V$ just given is
+surjective and invariant under conjugation, by transport
+of the orientations. Quotient by its kernel. The new kernel
+over the ordinary model is central and isomorphic to $V$.
+The groups are amenable, by the bounded orders of the finite
+label groups and the amenability of $\Gamma$.
+
+We will arrange that the assigned vectors on at least one
+finite block of released choices span $V$. Then $V$ in the
+resulting $G$ is generated by images of pair commutators.
+These lie in the finite residual by the argument of
+\cite[Lemma~2.1]{R}, which uses only the finite support
+property of the local tests and the geometry of the pairs.
+After killing $V$ the remaining variable kernels are subsums
+of the pair lines as there. Thus all the models have the
+same marked maps to finite groups and to compact groups,
+using the finitely generated linear image argument in
+\cite[\S2]{R}.
+
+For $\chi\in V^*$ use the phase $\z^{\chi(v)}$ per charge
+in direction $v$, and let $f_\chi$ be the corresponding
+weighted cost. We have $f_{-\chi}=f_\chi$, by reversing
+walks. By character orthogonality and the balanced formula,
+for every subgroup $H\le V$,
+\begin{equation}\label{e:average}
+             \cost(G/H)=\frac{1}{|H^\perp|}
+                              \sum_{\chi\in H^\perp} f_\chi.
+\end{equation}
+
+\section{The initial separation of the characters}\label{s:start}
+
+\begin{lemma}\label{l:start}
+Before releasing any path choices,
+\[
+                          f_0-T=2^{-N+o(m)}>0.
+\]
+There is a number $B_m=2^{-M+o(m)}>0$ independent of all
+release decisions such that, whenever the released choices
+so far have all been assigned vector zero, for every
+$\chi\ne0$,
+\begin{equation}\label{e:bias}
+                    f_0-f_\chi=B_m+O(2^{-M-cm})
+\end{equation}
+with fixed $c>0$.
+\end{lemma}
+\begin{proof}
+The first assertion is \cite[Lemma~4.1]{E} with the following
+minor changes. For a null word in the full-support $T(E)$
+the Greendlinger reductions use only whole periods as there,
+since a repeated subword of a simple cycle which itself reads
+a closed path must be the full cycle. The resulting graph
+presentation has laws of lengths $N$ and $M$. In a reduced
+diagram with sum of perimeters $S$, internal length $I$
+and $B$ edges exterior on both sides, one has
+\[
+                  I\le(3/p)(S-P_*),
+       \qquad r'=S-2I+2B
+\]
+for any marked perimeter $P_*$. Indeed an internal arc has
+length at most $1/p$ of the smaller perimeter. The simple
+planar dual bound after thresholding the perimeters gives
+the inequality by integration, as in \cite[\S3]{Ax}.
+These statements also apply to the presentations
+$T^\sharp(E)$ below, with shortest perimeter at least $p$.
+All symmetrized presentations here have classical small
+cancellation with parameter less than $1/100$. For the
+graph presentation at lengths $r'\le4N$ there are boundedly
+many faces and polynomially many label choices through
+a vertex, by freeness of the finitely many extra orbits.
+Thus the diagram count with $B$ exterior-only edges still
+costs $m^{O_p(1)}2^B$, with $r$ fixed. Two or more defining
+faces contribute negligible weight compared with $2^{-N}$.
+A single one has odd length and the $N$ laws occur. The
+other parts of the proof there are unchanged, since deletion
+retractions persist for $T(E)$, the singleton and two-edge
+tests persist, and all added ordinary tests only restrict
+the returns.
+
+For \eqref{e:bias} truncate $2\sqrt{1-(I-P)/2}$ at $D$ on
+the finite vertical covers, with error $O(p e^{-\kappa D/2})$
+by the common odd relation. As in \cite[\S4]{E}, after
+reduction a word of length $j>0$ has sign $(-1)^{j+1}$ in
+the unsigned walk expansion and absolute weight at most
+$C2^{-j}$. The weight at $M$ is at least $2^{-M-o(m)}$.
+The tessellation diagram count for cyclic cores longer than
+$4M$ gives at most $2^{.55j}$ at length $j\le D$. Removing
+conjugating tails preserves charges and signs and costs a
+bounded factor for estimates. Thus consider a cyclically
+reduced core of length $j\le4M$ with nonzero local charge
+at a specified support $E$ of a cycle $W$.
+
+Project its word to $E$. This is null in $T^\sharp(E)$
+since the finite group distinguishes words through length
+$D$. Freely and cyclically reduce the projected word.
+Its charge is preserved since the degree-$p$ value is central.
+Every diagram has a marked face with law $W^p$ or its
+inverse. Indeed evaluate the diagram in the degree-$p$
+test. Only this law can contribute the nonzero central
+coordinate. In a reduced diagram put $s'=S-M$. The preceding
+overlap bound gives
+\begin{equation}\label{e:mark}
+      j\ge M+(1-6/p)s',\qquad
+      \text{at least } M-6s'/p
+      \text{ steps of the original walk are edges of }W .
+\end{equation}
+For the second assertion count the exterior edges of the
+marked face. Both inequalities allow free reductions of the
+projected word.
+
+Adjoin the whole projected support of $W$ to the projected
+support of the walk in $H_0$. Let $B$ now count the bridges
+of this union outside the added support. Each is used at
+least twice in the walk. Thus
+\[
+                   2B\le j-M+6s'/p.
+\]
+The count of such walks, with the orbit of $W$ prescribed,
+is at most $m^{O_{p,r}(1)}2^B$. Rotate to a visit on $W$
+and translate to fix the placed $W$, costing only polynomially
+many choices for positions and rotations. Grow the union
+from its known support as in \cite[\S4]{E}. It has no
+leaves, bounded cycle rank by planar girth, polynomially
+many choices for each circuit through a known vertex by
+the bounded number of enclosed tessellation faces, and
+only boundedly many bridge chains. These cost at most
+$2^B$ times a polynomial. Each branching vertex is visited
+boundedly often by the reduced walk. All of this takes
+place in a tessellation patch of radius $O_{p,r}(m)$.
+
+Consequently, unless $j-B<M+m/100$, the total absolute
+weight is $O(2^{-M-cm})$ after summing the polynomially
+many parameters. In the exceptional range,
+\[
+          j-M\le 2(j-B-M)+6s'/p
+                     <m/50+6(j-M)/(p-6).
+\]
+Thus fewer than $m/10$ steps are off $W$, by
+\eqref{e:mark}. The excursion bound in Section~\ref{s:odd}
+and girth show that there are none. The core is a power
+of $W$ and the singleton tests make its exponent divisible
+by $p$. Its length forces just $W^p$ up to orientation.
+This argument uses no conditions on which pairs have been
+released.
+
+For each nonzero $v$ these leading cores have exactly the
+same total positive weight $c_m=2^{-M+o(m)}$, including
+conjugating tails. Indeed freeness on the cycle orbit gives
+$3w$ cycles through the root, in both directions, with the
+same weight per word. For each tail length $b'>0$ there are
+$3\cdot2^{b'-1}$ candidate tails and at their endpoint
+exactly a third of the cores allow a reduced join, by the
+vertex rotation. The weights depend only on the total
+length and all signs are positive. The two directions have
+opposite charges $v,-v$. Therefore
+\[
+        B_m=c_m\sum_{v\ne0}
+              (1-\cos(2\pi\chi(v)/p))=d\,c_m
+                        \qquad(\chi\ne0).
+\]
+This proves the lemma.
+\end{proof}
+
+\section{Correcting all character values}\label{s:steer}
+\begin{proof}[Proof of Theorem~\ref{t:cube}]
+We prescribe real target values $y_\chi=y_{-\chi}$ with
+$|y_\chi-T|\le 3\cdot 2^{-M-m}$. Use one representative
+of each pair $\chi,-\chi$ among nonzero characters, forming
+a set $\mathcal C$. For the trivial character every release
+decreases $f_0$ by an amount independent of its assigned
+vector, between $a_n/2$ and $2b_n$ by
+Lemma~\ref{l:phase}. For the other representatives define
+the current residuals
+\[
+                   x_\chi=f_\chi-y_\chi,\qquad
+                   U=\left(\sum_{\chi\in\mathcal C}x_\chi^2
+                    \right)^{1/2}.
+\]
+
+At a chosen release of length $n$ one can assign a vector
+so as to decrease $U$ by at least $c_7a_n$ whenever
+$U\ge C_7 b_n^2/a_n$. Indeed consider a random vector
+$v\in V$ with probabilities
+\[
+      \frac1d\left(1+\lambda\sum_{\chi\in\mathcal C}
+                   \operatorname{sgn}(x_\chi)
+                                \cos(2\pi\chi(v)/p)\right),
+           \qquad \lambda=\frac1{2|\mathcal C|}.
+\]
+The cosines are orthogonal for the uniform probability,
+with squared norm $1/2$. By Lemma~\ref{l:phase} the expected
+decrease of each cost at a nonzero residual, multiplied by
+its sign, is at least $\lambda a_n/4$ for large $m$.
+Here the error is relative to that character's own main
+factor, which is independent of $v$. Every change has
+magnitude at most $2b_n$. The expected new squared norm
+is at most
+\[
+                   U^2-\lambda a_n U/2+4|\mathcal C|b_n^2 .
+\]
+Take a choice no worse than this average. This proves the
+claim with fixed constants. Once below the threshold, the
+norm remains at most $C_8 b_n^2/a_n$ within that level by
+using this rule when above it, since a step costs
+$O_r(\sqrt d\, b_n)$ in norm.
+
+For precision we give the scale selection. Fix a small
+$\gamma>0$, with $\gamma<\rho\log 2/4$. Put
+\[
+         L_n=2^{-R_n}e^{\gamma n},\qquad
+         J_n=2^{-R_n}e^{\gamma n/2}.
+\]
+Take $n_*$ the first available length with $L_{n_*}\le B_m/4$.
+It exceeds $n_0$ for large $m$ and is $O_p(m)$, since
+$M=5pm+O_{p,r}(1)$ and $N=3pm$. We have
+$L_{n_*}\asymp B_m$ by the fixed spacing. Take $\gamma$
+small enough, depending on $p,r$ and the exponent in
+\eqref{e:bias}, that
+\[
+        2^{-M-cm}+2^{-M-m}=o(J_{n_*})
+\]
+as $m$ grows. This is possible since
+$J_{n_*}=L_{n_*}e^{-\gamma n_*/2}$ and the constant in
+$n_*=O_p(m)$ is bounded as $\gamma\downarrow0$.
+
+At all lengths below $n_*$ release with vector zero, skipping
+each choice whose drop would take $f_0$ below $y_0+B_m$.
+By Lemma~\ref{l:start} this starts above the target. As in
+\cite[\S9]{E} there is a skip at every length. The first
+lower bound exceeds twice the initial excess and the next
+whole level has total lower bound exceeding the preceding
+single upper bound. Thus on arriving at $n_*$,
+\[
+      f_0-y_0=B_m+O(b_{n_*-l}),\qquad U=o(J_{n_*})
+\]
+by \eqref{e:bias}, since $b_{n_*-l}=o(J_{n_*})$.
+
+At each level $n\ge n_*$ take releases in fixed order until
+the next would put $f_0-y_0$ below $L_n$, then leave the
+remaining choices unreleased. The number $k_n$ taken obeys
+\[
+             c_8 L_n/b_n\le k_n\le C_9 L_n/a_n .
+\]
+Indeed the initial residual at $n_*$ is between fixed
+multiples of $L_{n_*}$ and exceeds $3L_{n_*}$. At later
+levels it lies between $L_{n-l}$ and $L_{n-l}+2b_{n-l}$,
+again between fixed multiples and greater than $3L_n$.
+The entire supply suffices since
+$2^{\rho n} a_n/L_n\to\infty$ uniformly for $n\ge n_*$
+as $m$ grows. The final error in this scalar adjustment
+is at most $2b_n$ above $L_n$.
+
+Assign a basis of $V$ to the first $r$ releases at the
+first such level, to ensure the finite residual property.
+Their cost in $U$ is $O_{p,r}(b_{n_*})$. Elsewhere use the
+choice rule just proved. Uniformly at all these lengths,
+\[
+                  k_n a_n\gg J_{n-l},\qquad
+                       b_n^2/a_n=o(J_n),
+\]
+where the ratio in the first inequality tends to infinity.
+This follows immediately from the exponential margins
+$\gamma/2-2\eps$ and $\gamma/2-3\eps$ for large $m$.
+Thus if $U\le J_{n-l}$ at entry it reaches the threshold
+within the level and ends below $J_n$. At the initial level
+the same holds by the stronger entry estimate. Induction gives
+$U\to0$, and $f_0-y_0\to0$ by the scalar bounds.
+
+Each finite walk depends on only finitely many choices.
+The binomial series has summable absolute coefficients, so
+the limiting assignments give all the required $f_\chi$
+exactly. For prescribed costs $s_0,s_H$ in the cube of radius
+$\delta=2^{-M-m}$ take
+\[
+        y_0=s_0,\qquad
+        y_\chi=\frac{p\,s_{\ker\chi}-s_0}{p-1}\quad(\chi\ne0).
+\]
+They meet the size and symmetry requirements. Formula
+\eqref{e:average} gives the prescribed tuple, and $m$ may
+be arbitrarily large.
+\end{proof}
+
+\section{All intermediate quotients and all central entries}
+\label{s:all}
+There is an exact local classification even when one asks for
+every intermediate quotient at once.
+
+\begin{cor}\label{c:all}
+Use the primes and ranks of Theorem~\ref{t:cube}. For the
+whole list $s_K=\cost(G/K)$, $K\le V$, the attainable tuples
+in a neighborhood of the constant tuple $T$ are exactly the
+tuples satisfying
+\[
+ |V/K|s_K=s_V+\sum_{\substack{H\ge K\\ [V:H]=p}}(p s_H-s_V)
+                         \qquad(K\le V).
+\]
+The dimension is $1+(p^r-1)/(p-1)$.
+Moreover write $o$ for the root of the top cubic graph. The
+tuples of real entries
+\[
+                \left(\sqrt{2I+2P}(o,vo)\right)_{v\in V}
+\]
+in a neighborhood of $T\id_{v=0}$ are exactly the even tuples,
+of dimension $(p^r+1)/2$.
+\end{cor}
+\begin{proof}
+For any such central cover the columns over the root in the
+quotient by $K$ are indexed upstairs by $K$, since $p>3$.
+For any polynomial in the walk operator one obtains the root
+entry in the quotient by adding the entries upstairs at these
+columns. The same holds for the square root by uniform
+approximation. Thus $s_K=\sum_{v\in K}a_v$ where $a_v$ are
+the displayed entries, using the balanced formula on amenable
+groups. Taking the finite Fourier transform $f$ of $a$ gives
+\eqref{e:average}. Partition $K^\perp$ into zero and its
+punctured lines to obtain the identities. Each punctured line
+has sum $p s_H-s_V$, and the base and hyperplane coordinates
+are independent by Theorem~\ref{t:cube}.
+
+Symmetry gives $a_v=a_{-v}$. The construction in
+Section~\ref{s:steer} prescribed every real even $f$ sufficiently
+close to the constant $T$ before passing to the averages.
+These were precisely the transforms of the entries, since a
+return with vertical displacement $v$ was counted with its
+character. Fourier inversion proves the second assertion.
+\end{proof}
+
+The linear part generalizes. For a finitely supported function
+on a discrete amenable group write $A=\sum_g c_g\lambda_g$
+in its regular representation. On quotienting by a finite
+normal subgroup $K$, add coefficients over each coset.
+The translation Schur norm downstairs equals
+\[
+                \sum_{v\in K}\langle |A|\delta_1,\delta_v\rangle.
+\]
+Indeed for finite support the translation norm on an amenable
+group is the Fourier algebra norm, the canonical trace of the
+absolute value of the group algebra element, by Fourier
+duality. For polynomials in $A^*A$ the quotient trace formula
+is immediate. Approximate the square root uniformly on
+$[0,(\sum_g|c_g|)^2]$. In particular any linear dependence
+among subgroup indicators gives the same dependence among
+these norms. The corollary shows local sufficiency of all
+those linear constraints for the six shifts on the indicated
+elementary abelian covers.
+
+\begin{thebibliography}{Ax}
+\bibitem{A}\href{amenable-right.tex}{Independent approximation for central double covers near the balanced cubic tree}.
+\bibitem{Ax}\href{axis.tex}{The balanced cubic tree is an interior point of the closure of finite-group indicator norms}.
+\bibitem{E}\href{amenable-right-exact.tex}{Amenable attainment around the balanced cubic tree by changing commutations between two lifts}.
+\bibitem{R}\href{amenable-residual.tex}{An interval of Schur norms with one marked profinite completion}.
+\bibitem{S}\href{amenable-right-solvable.tex}{Solvable groups around the balanced cubic tree with logarithmic derived length}.
+\end{thebibliography}
+\end{document}

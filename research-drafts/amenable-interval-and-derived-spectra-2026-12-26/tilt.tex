@@ -1,0 +1,267 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.94in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\pa}{\partial}
+\title[Quadratic bounds for Schur factorizations]{Quadratic bounds for Schur factorizations\\
+with simultaneous changes of the prices}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+Given any Hilbert factorization, one linear operator equation
+estimates the loss in its trace norm bound within a factor two.
+The factor improves to one as the two covariance operators
+approach one another in relative order. The same equation gives
+the Hessian at every positive finite trial. We give a robust
+version of the bound for simultaneous changes in all the vertex
+prices. In particular a box with 301 parameters can be handled
+at once, without enumerating any of its vertices.
+\end{abstract}
+\maketitle
+
+\section{One equation for the loss}
+Let $M$ be any finite or countable complex matrix factored
+as $M_{ij}=f_i^* f_j$ on its disjoint row and column index
+sets. Assume $\sup\|f_i\|<\infty$. Give the two sets signs
+$\epsilon_i=1,-1$ respectively. For a nonnegative summable
+mass $p$ write $A,B$ for the sums of $p_i f_i f_i^*$ on the
+two sides, and put $S=A+B$, $D=A-B$. Define
+\[
+  \EE(p)=2\|(\sqrt{p_i}M_{ij}\sqrt{p_j})_{ij}\|_1,\qquad
+  \ell(p)=\Tr S-\EE(p).
+\]
+The subscript denotes trace norm. The supremum of $\EE$ over
+probabilities is the Schur multiplier norm $s(M)$, and there
+is a factorization with all $\|f_i\|^2\le s(M)$ \cite{E}.
+Set
+\[
+ \RR(S,D)=\sum_{a,b:\lambda_a+\lambda_b>0}
+          \frac{|D_{ab}|^2}{\lambda_a+\lambda_b}
+\]
+in an eigenbasis of $S$ with eigenvalues $\lambda_a$.
+Restrict to the separable space spanned by the vectors.
+\begin{theorem}\label{t:main}
+If $-cS\le D\le cS$ with $0\le c\le1$, then
+\[
+  \boxed{\displaystyle
+   \RR(S,D)\le\ell(p)\le\frac{2}{1+\sqrt{1-c^2}}\,\RR(S,D).}
+\]
+Both constants are sharp for every $c>0$. One can always take
+$c=1$. Equivalently $\RR(S,D)=\Tr(DK)/2$ with
+$SK+KS=2D$, where $K$ can be chosen self-adjoint of norm
+at most $c$.
+\end{theorem}
+
+These quantities are the squared Bures distance and a quadratic
+form from the symmetric logarithmic derivative. We give the
+short arguments in the normalization used here, including at
+singular covariances. The price test in \S\ref{sec:box} only
+uses the lower estimate and requires no diagonalization for
+its validity.
+
+\begin{lemma}\label{l:price}
+For every bounded self-adjoint $K$ the following charges give
+an upper bound $\EE(p)\le\sum p_i g_i$ valid for every $p$,
+\[
+    g_i=\|f_i\|^2-\epsilon_i f_i^*K f_i+\tfrac12\|K f_i\|^2.
+\]
+Moreover
+\[
+ \ell(p)=\sup_{K=K^*}
+   \big\{\Tr DK-\Tr S(\sqrt{I+K^2}-I)\big\},
+\]
+where the supremum uses bounded operators.
+\end{lemma}
+\begin{proof}
+One may multiply row factors by $Y^{1/2}$ and column factors
+by $Y^{-1/2}$ for any bounded positive $Y$ with bounded inverse.
+The trace norm bound by products of Hilbert--Schmidt norms
+gives $\EE(p)\le\Tr(AY+BY^{-1})$.
+Use $Y=\sqrt{I+K^2}-K$, whose inverse is $\sqrt{I+K^2}+K$,
+and $\sqrt{I+K^2}\le I+K^2/2$ for the first claim.
+
+The infimum of these bounds before the quadratic relaxation is
+$\EE(p)=2\|\sqrt A\sqrt B\|_1$, the equality by polar
+decomposition of the two matrices of weighted vectors.
+Indeed in finite dimension for invertible covariances choose
+$Y=A^{-1/2}(A^{1/2}BA^{1/2})^{1/2}A^{-1/2}$.
+Adding a small multiple of the identity on both sides and
+passing to the limit covers singular covariances. In infinite
+dimension compress to increasing finite-dimensional subspaces
+with dense union and use $Y=I$ on the complement. The tail
+trace tends to zero, and the compressed cross product tends
+in trace norm to the original one by Hilbert--Schmidt
+convergence of the two projected lists. Finally every such
+$Y$ is obtained with $K=(Y^{-1}-Y)/2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+The quadratic gain
+$\Tr DK-\tfrac12\Tr S K^2$ is maximized by the solution
+$K_{ab}=2D_{ab}/(\lambda_a+\lambda_b)$, taken zero at zero
+denominator. Indeed on finite compressions to eigenvectors,
+\[
+                  K=2\int_0^\infty e^{-uS}D e^{-uS}\,du
+\]
+there gives this solution and bounds it between $-cI,cI$
+by comparison with $S$. Thus the entries define a bounded
+operator on the full space. Completing the square shows that
+the maximum is $\Tr DK/2=\RR(S,D)$. This proves the lower bound.
+
+For the upper bound in Lemma~\ref{l:price} approximate the
+test operator in norm by one with finite spectrum.
+For each spectral projection $P$ put $a=\Tr PA$, $b=\Tr PB$,
+$s=a+b$, $d=a-b$. Its scalar contribution is at most
+\[
+   (\sqrt a-\sqrt b)^2
+        =\frac{d^2}{s+\sqrt{s^2-d^2}}
+          \le \frac{2}{1+\sqrt{1-c^2}}\,\frac{d^2}{2s}
+\]
+with zero at $s=0$. The sum of $d^2/(2s)$ is at most
+$\RR(S,D)$ by taking the operator with eigenvalues $d/s$
+in the quadratic test. This proves the upper bound. Scalars
+with $|d|/s=c$ and with $|d|/s$ tending to zero prove sharpness.
+\end{proof}
+
+\begin{cor}\label{c:balance}
+Take a factorization with $\|f_i\|^2\le s(M)$.
+A sequence of probabilities maximizes $\EE$ precisely when
+\[
+        \sum p_i(s(M)-\|f_i\|^2)\longrightarrow0
+                \quad\text{and}\quad \|A-B\|_1\longrightarrow0 .
+\]
+For a single optimizer these two linear conditions on masses
+are exact, with both expressions zero.
+\end{cor}
+\begin{proof}
+Add $\ell$ to the first expression to obtain the deficit.
+For nonzero $S$ we have
+$\|D\|_1^2/(2\Tr S)\le\ell\le\|D\|_1$.
+For the lower bound test a multiple of the sign of $D$.
+For the upper bound use $(\sqrt a-\sqrt b)^2\le|d|$
+on the same spectral projections as above.
+\end{proof}
+
+\section{The curvature at a positive trial}\label{sec:hess}
+For a finite $M$ and $p_i>0$ take the compact singular value
+decomposition of the weighted matrix as $U\Lambda V^*$,
+omitting zero singular values. Use as $f_i^*$ the corresponding
+rows of $U\sqrt\Lambda$ and $V\sqrt\Lambda$, divided by
+$\sqrt{p_i}$. Then $A=B=\Lambda$. For a signed change $h$
+let $D_h=\sum_i\epsilon_i h_i f_i f_i^*$. If
+$\alpha=\max|h_i/p_i|<1$, Theorem~\ref{t:main} gives
+\begin{equation}\label{eq:curv}
+   \sum_i(p_i+h_i)\|f_i\|^2-\EE(p+h)
+           =(1+O(\alpha))\RR(2\Lambda,D_h)
+                        \qquad(\alpha\to0).
+\end{equation}
+Indeed $S$ at the new trial lies between
+$(1\pm\alpha)2\Lambda$, in the sense of the corresponding
+lower and upper bounds. The new relative imbalance is at most
+$\alpha/(1-\alpha)$, and the quadratic supremum is decreasing
+in $S$ and scales inversely in it. The energy is real analytic
+locally by constant rank, or by the positive definite covariance
+formula on the singular space. Thus \eqref{eq:curv} gives
+the gradient and the full Hessian. In particular a zero of
+the negative Hessian is an exact affine direction for as long
+as the masses stay nonnegative, since $D_h=0$.
+
+The linear equation used here also suggests how to perturb
+the factors. For $h_i=2p_i v_i$ take
+\[
+        K_{ab}=\frac{2(D_h)_{ab}}{2\lambda_a+2\lambda_b},
+        \qquad \Lambda=\diag(\lambda_a).
+\]
+By polarization the infinitesimal change of the gradient
+is $-\epsilon_i f_i^*K f_i$. The quadratic cost of using
+this linear choice of $K$ in Lemma~\ref{l:price}, summed with
+weights $p_i$, agrees with the second order loss.
+For a sum of energies, possibly sharing variables, add the
+Hessians before solving for the required $v$.
+
+\section{Simultaneous upper bounds}\label{sec:box}
+
+Take finitely many independent parameters $|z_j|\le1$,
+and suppose the linear costs to add to an energy are
+$c_i+\sum_j V_{ij}z_j$. For arbitrary self-adjoint $K_j$
+use $K=-\sum_j z_j K_j$. By Lemma~\ref{l:price} all prices
+are bounded at once by
+\begin{equation}\label{eq:box}
+ \|f_i\|^2+c_i+\sum_j|V_{ij}+\epsilon_i f_i^*K_j f_i|
+       +\frac12\sum_a\left(\sum_j|(K_j f_i)_a|\right)^2 .
+\end{equation}
+For a sum of factorizations with nonnegative coefficients,
+add the linear contributions with their coefficients
+\emph{before} taking absolute values. Add the constant and
+quadratic terms separately with the same coefficients.
+Thus each factorization can handle the whole box even
+when the perturbations of the prices are strongly correlated.
+The cost of this test grows linearly in the number of
+parameters. There is no smallness assumption on any $K_j$.
+The choice suggested by \S\ref{sec:hess} solves the linear
+gradient equations at all sites except a designated root,
+using the negative of the matrices there for this sign
+convention. The signed changes at the root combine with
+the constant term from the tangent being subtracted.
+
+This calculation also works for a convergent countable
+sum by finite exhaustion when bounding finite trials,
+provided the summed charges are finite. The implementation
+in \texttt{tilt.py} uses a repeating final group with no
+perturbation. We record its integer conventions for use
+in comparison certificates.
+
+\subsection*{Arithmetic}
+The routine \texttt{bill} uses factors in units $2^{-40}$.
+It charges for every cross inner product error on both
+endpoints as in \cite[\S5]{S}. One can leave these extra
+factors in separate coordinates with no perturbation.
+The symmetric matrices are in units $2^{-32}$, one per
+active parameter. Inactive coefficients are set to zero
+in the matrices and kept in $V$. If $F$ denotes a factor
+and $T$ a matrix in integer units, the two terms from
+splitting $F$ at bit 14 are multiplied separately. Shifting
+the high product right by 22 and the low by 36 gives
+the coordinates of $K_j f_i$ rounded down in units $2^{-36}$
+with error at most two units. Call this list $Y$.
+On the linear terms split $F$ at bit 20 and take dot
+products with $Y$. The shifts 18 and 38 give units $2^{-38}$.
+Charge two units for the two shifts and $8\|f_i\|_1$ units
+for the earlier error, rounded upwards, per parameter.
+Take absolute values of $Y$, add two units per coordinate
+and parameter, sum over parameters and round upwards in
+units $2^{-26}$ before squaring and halving. The integer
+Gram charges use exact large integers. The bounds checked
+before the signed 64-bit products and shifts keep their
+absolute sums below $2^{63}$, as detailed in the script.
+Neither the singular vectors nor the linear solves need
+accuracy assumptions.
+
+The routine \texttt{verify} uses the joined tangent and the
+new trial from \cite[\S\S4--5]{S}. At the reference masses
+$m_i$ off the root the tangent prices are
+$c_i+\sum_j V_{ij}z_j$ plus errors bounded by $\varepsilon/m_i$.
+Here $\varepsilon=10^{-11}$ and the parameters include
+one per quadrature node. Thus at the normalized root add
+$-\sum m_i c_i$ to the constant term and $-\sum m_i V_{ij}$
+to each linear term. Pay $n\varepsilon$ for the constant
+uncertainty on $n$ nonroot sites in addition to
+$(n+2)\varepsilon$ for the determinant integrals. The old
+terms charged by \eqref{eq:box} are exactly the free half,
+the later groups and any difference term of the first
+letter. Use the same weights and tail check as in \cite{S}.
+All remaining tests use outward bounds as there. Checking
+both price endpoints using the same new trial suffices by
+affine interpolation for each old trial.
+\begin{thebibliography}{T}
+\bibitem{E} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/escape.pdf}{Escape to the ends in the variational formula for the Schur multiplier norm}.
+\bibitem{S} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/subcubic.pdf}{An interval ending at the Schur norm of the three-regular tree}.
+\end{thebibliography}
+\end{document}

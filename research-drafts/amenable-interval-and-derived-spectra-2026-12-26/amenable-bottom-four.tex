@@ -1,0 +1,453 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.80in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cost}{\mathsf s}
+\title[Four virtual derived steps]{Four virtual derived steps suffice\\
+on both sides of the balanced cubic tree}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+We obtain a neighborhood of the balanced cubic tree value
+on residually finite solvable groups with a normal subgroup
+of finite index of derived length at most four. One group
+and its central quotients suffice for each prescribed lower
+girth bound. The edge tests are metabelian of exponent eleven.
+Up to the first odd law, moments of degree nine distinguish
+the positions of the occurrences of an edge. The exceptional
+case of eleven occurrences forces the law itself.
+\end{abstract}
+\maketitle
+
+\section{The parameters}
+Use $\cost$ for the ordinary translation Schur norm of the
+indicator of $\langle a\rangle\sqcup\langle a\rangle t$ on
+a marked quotient of $F=\langle a,t\mid a^3=t^2=1\rangle$.
+Let $T$ be the root value of $\sqrt{2I+2P}$ on the cubic
+tree, with simple walk $P$.
+
+\begin{theorem}\label{t:main}
+For every sufficiently large $g$ there is one residually
+finite solvable marked group $G$ with independent central
+elements $z_i$ of order eleven such that all the groups
+\[
+                     G/\langle z_i:i\in U\rangle,
+                         \qquad U\subseteq\mathbb N ,
+\]
+are residually finite, their coset graphs are simple cubic
+of girth at least $g$, and their costs include
+$[T-2^{-Cg},T+2^{-Cg}]$ for an absolute $C$.
+There is a normal subgroup of finite index of derived
+length at most four. The whole group's derived length is
+at most $C\log g$. Every value in this interval occurs
+on continuum many isomorphism types.
+\end{theorem}
+
+The bound of four here is on the subgroup of finite index.
+The lower bound for the whole group below $3/\sqrt5$ in
+\cite[Theorem~1.2]{F} and the logarithmic lower bound with
+girth in \cite[\S1]{S} concern the actual derived length.
+We refine \cite{R}, replacing its truncated noncommutative
+algebras by metabelian groups. For this refinement we
+must work with a specified small prime.
+
+Use $m=3\cdot7^k$ the first such integer at least $g$ and
+the graph $H$ of \cite[\S2]{S}. It has a virtually abelian
+arc group of derived length $O(\log m)$ and agrees with
+the cubic $m$-gonal tessellation through radius $50D$ for
+$D=m^5$. Write $Y$ for its cover recording signed edge
+counts modulo three, and $\Gamma$ for the lifted arc group.
+Take
+\[
+                        p=11,\qquad N=3pm=33m .
+\]
+The first layer $Y$ adds one abelian kernel. We will add
+a metabelian kernel over $\Gamma$.
+
+\section{The metabelian test}\label{s:test}
+For a finite set $E$ of edge letters with fixed orientations
+let $R_E$ be the commutative polynomial algebra over
+$\F_p$ in variables $T_e$ with all monomials of degree
+at least ten set to zero. Write
+\[
+         X^a=\prod_{e\in E}(1+T_e)^{a_e},\quad
+         a\in\F_p^E,\qquad M_E=\bigoplus_{e\in E}R_E u_e.
+\]
+As in \cite[\S3]{F} use the group
+\[
+            (a,v)(b,w)=(a+b,v+X^a w)
+                             \quad(v,w\in M_E)
+\]
+with each letter read by $(e,u_e)$, reversal by the inverse.
+Its exponent is $p$ since
+$\sum_{j=0}^{p-1}(X^a)^j=(X^a-1)^{p-1}=0$. The constant
+term of the second coordinate records $a$, the vector of
+edge counts. The coefficient of $T_f u_e$ for $f\ne e$
+is the ordered cross term for $f$ before $e$. Deletion
+of letters acts by setting their $T_e,u_e$ to zero and
+forgetting their counts. Folding with orientation signs
+is also allowed. At a negative identification $e\mapsto-f$
+substitute $1+T_e\mapsto(1+T_f)^{-1}$ and
+$u_e\mapsto-(1+T_f)^{-1}u_f$.
+
+For a graph $P$ let $P[q]$ denote its mod-$q$ edge-count
+cover. We need a short-walk estimate for the test on all
+letters.
+
+\begin{lemma}\label{l:abelian}
+Let $H'$ be obtained by contracting the bridges of a
+connected subgraph of $H$ with at most $4N$ edges.
+Put $Y'=H'[3]$. Then
+\[
+        \operatorname{girth}(Y')\ge3m,\qquad
+        \operatorname{girth}(Y'[11])\ge12m-O(1),\qquad
+        \operatorname{girth}(Y'[11][11])\ge36m-O(1).
+\]
+\end{lemma}
+\begin{proof}
+Contracting bridges preserves the simple circuits. Indeed
+each contracted edge separated its two sides, which meet
+only at the resulting cut vertex. Thus circuits lift as
+circuits with unchanged edge sets. The original subgraph
+lies in a tessellation patch. In a support of cycle rank
+at least two, two independent circuits contain at least
+$2m-O(1)$ distinct edges in their union. The disks of
+these circuits in the patch contain between them at least
+two faces and only $O(1)$ faces, by the disk estimate
+$6+(m-6)f$ for $f$ faces, and distinct faces share at
+most one edge. Count the exterior edges of the union.
+Also a circuit other than a face has length at least
+$2m-6$.
+
+A reduced cyclic return in $Y'$ projects to a walk
+using each of its edges at least twice. If its projected
+support has rank at least two it has length at least
+$4m-O(1)$. In rank one it goes at least three times
+around its circuit. Thus the only shorter cycles are
+triple face lifts of length $3m$.
+
+We claim that a subgraph of $Y'$ of rank at least two
+has at least $6m-O(1)$ distinct edges on circuits. It
+contains two edge-disjoint circuits or a theta graph
+of three internally disjoint paths with common endpoints.
+The former case suffices immediately. In the latter write
+the lengths of the three circuits as $d_1\le d_2\le d_3$,
+so the union has $(d_1+d_2+d_3)/2$ edges. This suffices
+unless $d_1=3m$ and $d_2<5m$. If also $d_2=3m$, two
+different lifted faces have bounded overlap since each
+projected edge of either face occurs just three times,
+and through each lifted edge the lift of a particular
+face is unique. Otherwise the second circuit has projected
+rank at least two.
+
+Let $h$ be the length of the arc common to the first and
+second circuits in the theta graph. Along this arc the
+projection follows a single $m$-gon. If $h>m$, at least
+$\min(m,h-m)$ distinct projected edges occur twice with
+the same orientation. Each must occur at least three
+times in the whole second circuit by the mod-three counts.
+The projected support has at least $2m-O(1)$ edges, each
+used at least twice. Consequently
+\[
+                 d_2\ge4m-O(1)+\min(m,(h-m)_+).
+\]
+If $h\ge2m$ use this in the half-sum above. Otherwise
+$3m+d_2-h\ge6m-O(1)$, proving the claim.
+
+A reduced cyclic return in $Y'[11]$ either projects to
+at least eleven turns around a simple circuit, or uses
+at least $6m-O(1)$ distinct edges at least twice.
+This proves the middle bound. Finally for any graph of
+girth $b$ a support of rank at least two uses at least
+$3b/2$ circuit edges, by the same two cases without the
+refinement. Thus the mod-eleven cover multiplies girth
+by at least three, proving the last bound.
+\end{proof}
+
+\begin{lemma}\label{l:short}
+Suppose a nonempty cyclically reduced return in $Y$ of
+length $j\le4N$ has trivial test of Section~\ref{s:test}
+on its full support. Let $B$ count the distinct bridges
+of the projected support in $H$. Either it is the eleventh
+power of a triple lifted face up to direction and rotation,
+or
+\[
+                            j-2B\ge N+m/5 .
+\]
+\end{lemma}
+\begin{proof}
+Contract the projected support bridges as in
+\cite[Lemma~3.2]{S}. Deleting those steps leaves a nonempty
+cyclically reduced walk on $Y'$ of length $j'\le j-2B$.
+Indeed a reduced segment of the bridge forest cannot join
+an edge to its reverse. The surviving letters map to the
+lifted letters using just the remaining mod-three counts.
+The test remains trivial by deletion and folding.
+
+Suppose $j'<N+m/5$. Occurrences of the same unoriented edge
+are separated by at least $3m$ by girth and reduction,
+including across the cyclic join. Thus each occurs at most
+eleven times. If some edge occurs eleven times, all uses
+have the same direction by the counts modulo eleven.
+Each intervening period from one use to just before the
+next is a cyclically reduced return, of length at most
+$3m+m/5$. By Lemma~\ref{l:abelian} and its proof it is
+one triple face lift. There are at most two such lifts
+through the given edge. Each has edges exclusive to it
+and the orientation of a turn is fixed by that edge.
+If both occurred, an edge exclusive to one would have
+nonzero count modulo eleven. Hence we have exactly the
+eleven repetitions. No bridges could have been deleted
+between consecutive steps of this face, which already
+meet at their common vertex before contraction.
+
+Otherwise each letter occurs at most ten times. Lift the
+walk to $Y'[11]$ by its counts, starting at zero. For each
+letter $e$ the coefficient of $u_e$ in the test is
+\[
+                    \sum_{\text{uses of }e}\pm X^a ,
+\]
+where $a$ is the count vector at the positive origin of
+the traversed lifted edge, just before a forward traversal
+or just after a reverse traversal. Vanishing of the test
+gives vanishing signed sums of all polynomials in $a$ of
+total degree at most nine. Indeed the expansion gives the
+binomial basis and the factorials up to degree nine are
+units. There are at most ten points to distinguish for
+this letter. To select one, multiply at most nine affine
+linear polynomials, each one at the chosen point and
+zero at one other distinct point, using a coordinate
+where they differ. Thus the signed count on every lifted
+edge vanishes modulo eleven. The walk closes in
+$Y'[11][11]$, impossible by Lemma~\ref{l:abelian}.
+\end{proof}
+
+\section{Shorter stems and support bridges}\label{s:bridges}
+Use the separated paths of \cite[Lemma~2.1]{E} with
+constants $l,L,\beta$. Retain the lengths $n=jl$ of
+\cite[\S2]{R}, avoiding the short residue classes there.
+Their gaps are $O(\log n)$, and we require
+\[
+                 R_n=4n+12m\ge N-\delta m ,
+\]
+for fixed $0<\delta<\min(\beta,1/100)$.
+The first such $n_0$ gives $R_{n_0}=N-\delta m+O(\log m)$.
+In particular $n_0>5m$. Take $\lfloor2^{\rho n}\rfloor$
+choices at each length, with $0<\rho$ sufficiently small
+also to have $33\rho<\delta/10$.
+
+We record how the geometry works with just $n>5m$ instead
+of a large multiple depending on $L,\beta$. A path meets
+each face in a single bounded interval if at all, and any
+circuit of length $O(m)$ shares only $O(1)$ edges with
+the path, by \cite[\S2]{E}. The faces avoiding the incident
+path edges at the two ends meet the path only at its ends.
+If the faces met each other, the lower distance bound
+would give $n=O_L(m)$. The whole path could then be closed
+into a circuit of length $O_L(m)$ via the faces, a
+contradiction. The same argument applies if an off-skeleton
+excursion of length less than $m$ joins opposite faces.
+The other cases of the excursion bound there are unchanged.
+
+A lift of a path $I$ to $Y$ gives a pair $A,A'$ of triple
+lifted end faces. Opposite edges of the pair are in
+conflict. As in \cite[\S3]{E}, a path between the cycles
+must use all projected stem edges. Uniqueness of a conflict
+uses that if two different placed paths gave it, one would
+be covered by the other and its two end faces. Those faces
+can supply only $O(1)$ missing edges, whereas at least
+$\beta n_0$ are required. Similarly in the separation
+and same-orbit arguments of \cite[\S7]{E} and \cite[\S3]{C},
+a different placed path of length $n'$ needs at least
+$\beta n'-O(1)\ge\beta n'/2$ edges outside the given
+skeleton. These observations replace all the large-prime
+requirements in the path comparisons.
+
+Use the test of Section~\ref{s:test} on \emph{all} finite
+conflict-free letter sets. Also use the pair groups of
+\cite[\S3]{R}, recording counts on each cycle and the
+ordered cross tensor between them. The unreleased group
+tests that tensor in full. Releasing one pair allows a
+multiple of the tensor product of the two signed cycles.
+We can also identify these scalar coordinates on each
+orbit by augmentation, retaining one central element
+of order eleven per path choice. As in \cite[\S3]{R},
+the commutator of a lifted face and the other transported
+back along the path gives exactly its generator. Each
+conflict-free test sees at most one of these two cycles.
+All the groups are solvable by construction, and the
+common odd relation has length $N$ by exponent eleven.
+
+\begin{lemma}\label{l:initial}
+Before any release, and also after augmentation alone,
+the excess over $T$ is $2^{-N+o(m)}>0$.
+\end{lemma}
+\begin{proof}
+Use the reduction in \cite[\S4]{S}: the polynomial
+truncation at degree $D$ has error $O(e^{-D/(2N^2)})$
+by the common odd relation, reduced words of length $j$
+have absolute weight at most $C2^{-j}$ with positive
+sign at odd lengths, conjugating tails cost a bounded
+factor, and cyclic cores longer than $4N$ are negligible
+by the plane diagram bound. For the remaining cyclic
+cores with trivial test on their entire support,
+Lemma~\ref{l:short} replaces the full-test estimate there.
+The powers in its first alternative have positive
+contribution $2^{-N+o(m)}$ and occur. The second
+alternative gives $O(2^{-N-m/6})$ by the support count
+$m^{O(1)}2^B$ of \cite[\S4]{S}.
+
+For a returning core with nontrivial full test choose
+a minimal detecting subset of letters, by deletion. It
+contains a conflict. Its two edges $e,f$ must alternate
+at least four times in the cyclic word by the three
+deletions argument of \cite[Lemma~4.1]{E}. Thus each
+edge of its stem $I$ is used at least four times. Adjoin
+the two projected end faces to the projected support,
+and count its distinct bridges $B_0$ outside the stem.
+For a fixed path choice the support count is still
+$m^{O(1)}2^{B_0}$. Indeed both added faces are prescribed.
+This union has bounded cycle rank by planar girth and
+length $O(m)$ and no leaves. Grow from the fixed skeleton
+as there, using polynomially many choices for each circuit
+through a known vertex and two choices per bridge step
+after the first. There are boundedly many branching
+vertices and each is used boundedly often by reduction.
+
+All but $O(1)$ stem edges are bridges in the union.
+In fact its nonbridge edges are covered by a bounded
+number of simple circuits, and these share only $O(1)$
+edges each with $I$. If none of the stem bridges is used
+exactly four times, they are all used at least six times
+by parity. At any one of them the at least six intervening
+excursions are nonempty reduced closed walks on their
+respective sides. Each includes a simple circuit, hence
+at least $m-O(1)$ off-stem nonbridge steps. This gives
+\[
+                     j-B_0\ge6n+6m-O(1)\ge4n+13m
+\]
+for large $m$.
+
+Otherwise take a stem bridge used four times. Its two
+sides have disjoint supports and it separates the two
+end faces by construction. Thus each alternating trip
+crosses it once and on the same prescribed $Y$ lift by
+the mod-three count argument of \cite[Lemma~4.1]{E}.
+This bridge replaces the middle cut there. In the
+unreleased model the four-loop argument there gives
+$j-B_0\ge4n+13m-O(1)$. To recall the inputs, each loop
+based at the cut visits its required marker edge and
+returns in $Y$. After subtracting twice its side of the
+stem and its own off-stem support bridges, the cost in
+length is at least $3m-O(1)$ and at least $4m-O(1)$
+unless the loop is conjugate to a triple face lift.
+Each counted bridge of the union remains a bridge in
+a loop using it. If all four loops have the exceptional
+form, the two opposite count vectors on either side
+force a nonzero two-edge cross term across the cut,
+impossible by the unreleased tests. All nonconflicting
+cross terms are detected by Section~\ref{s:test}.
+
+For a further return introduced by augmentation alone,
+start instead with a pair having nonzero charge. Its
+tensor forces four alternating visits and thus the same
+stem requirements. There must be another nonzero charge
+in the same orbit. In the case of a four-use bridge, a
+second lift of the same placed path is impossible since
+the $Y$ crossing already fixes the lift. For another
+placement at least $\beta n-O(1)$ of its stem edges lie
+off the first skeleton. Each requires four uses in addition
+to the $4n+12m$ steps on the first skeleton. Thus
+\[
+                         j-B_0\ge4n+12m+2\beta n-O(1)
+\]
+even after paying the off-stem bridges, each used at
+least twice. This last case could also be counted directly
+without a bridge cut.
+
+In all cases with $j\le4N$ we have $n\le N$, so at most
+$O(N)2^{\rho N}$ path choices. Our choices of $\rho,\delta$
+absorb this factor with an exponential saving in $m$
+over $2^{-N}$ in the remaining terms. This proves the lemma.
+\end{proof}
+
+\section{Propagation and interpolation}
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+It remains to check the finite quotients and the long
+changes. The finite quotients of \cite[\S4]{R} apply.
+The length condition and displacement proof in that paper
+give finite images preserving the chosen conflicts and
+separating the desired ball. The metabelian tests fold
+by the substitutions in Section~\ref{s:test}. One uses
+the same separate degree-two test on the entire edge
+set modulo the permitted cross tensors, since singleton
+and nonconflicting two-letter coefficients are recorded.
+This detects all failed ordinary and augmented pair tests
+by exactly the same tensor projection. Thus every
+coordinate quotient remains residually finite.
+
+For the clean cuts in \cite[\S5]{R}, replace the high
+subgroup of each test by
+\[
+             Z_E=\{(0,v):v\text{ is homogeneous of degree nine}\}.
+\]
+It is central. If a reading on $E$ commutes in the test
+on $E\cup\{f\}$ with a reading on one new letter $f$ of
+nonzero count $b$, then the first reading belongs to $Z_E$.
+Indeed in the $u_e$ coordinates for $e\in E$, commutation
+says
+\[
+                        ((1+T_f)^b-1)v=0.
+\]
+Any nonzero leading term of $v$ below degree nine gives
+a nonzero product since the variable $T_f$ is new. The
+constant term records the edge counts, proving the claim.
+This is the only implication from the algebra needed to
+force the high tests. The converse and gluing argument of
+\cite[Lemma~5.1]{R} use just centrality, deletion, and
+the test after passage two together with equality of
+states modulo $Z_E$ after passages one and three. Those
+projections have the same norm bounds by orthogonality.
+
+Consequently the estimates of \cite[\S6]{R} apply with
+the same form of upper and lower bounds
+\[
+                 C_1^{\pm1}R_n^{-1/2}2^{-R_n}
+                                 \exp(\pm e^{-c m}n)
+\]
+for the decrease when removing a single central generator.
+For clarity, the block estimates use only the lower
+spectral gap $N^{-2}$ and the excursion bound in
+Section~\ref{s:bridges}. The compulsory steps, separation
+from other placed paths and occurrence of the minimal
+commutator still hold. No large-prime estimate remains
+in the signed argument after the bounded face intersections
+in that section. The real character estimates of
+\cite[\S3]{C} sum at most eleven vertical endpoint entries.
+The first single drop exceeds twice the initial excess by
+Lemma~\ref{l:initial} and $R_{n_0}=N-\delta m+O(\log m)$.
+At the next retained length the total of even
+$\lceil2^{\rho n/2}\rceil$ lower bounds exceeds one
+preceding upper bound since the gaps are logarithmic.
+The interval and continuum-level-set proof of
+\cite[\S6]{R} now applies without change.
+
+The new edge groups and the pair groups are metabelian.
+Over the abelian subgroup of finite index in the arc
+group of $H$, the whole derived length is therefore
+at most $1+1+2=4$. The total bound follows from that
+on $H$ since $m<7g$.
+\end{proof}
+
+\begin{thebibliography}{C}
+\bibitem{C}\href{amenable-right-central.tex}{Simultaneous Schur norms on central covers of amenable groups around the balanced cubic tree}.
+\bibitem{E}\href{amenable-right-exact.tex}{Amenable attainment around the balanced cubic tree by changing commutations between two lifts}.
+\bibitem{F}\href{fourth.tex}{Six shifts and four derived steps for intervals below the balanced cubic tree}.
+\bibitem{R}\href{amenable-right-rf.tex}{An interval about the balanced cubic tree on residually finite solvable groups}.
+\bibitem{S}\href{amenable-right-solvable.tex}{Solvable groups around the balanced cubic tree with logarithmic derived length}.
+\end{thebibliography}
+\end{document}

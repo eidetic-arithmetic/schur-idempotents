@@ -1,0 +1,332 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\s}{\mathsf s}
+\newcommand{\E}{\mathcal E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,d\nu}
+\newcommand{\eps}{\varepsilon}
+\title[Interior prices]{Correcting Schur prices on one side of a cut}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+We compare two attachments to an arbitrary unknown graph. A
+certificate for the old attachment uses the entrywise square
+of a principal Gram matrix and a second matrix of the same size.
+It controls the cost of optimizing all the interior masses by
+a quantity quadratic in the price error, including changes that
+drop vertices. The exterior need not admit any unused slack.
+For trees both matrices can be enclosed by one scalar observation
+per frequency. A separate Chebyshev estimate truncates an infinite
+branch by raising only the entries across the cut.
+\end{abstract}
+\maketitle
+
+\section{An interior price correction}\label{s:correction}
+Let $M$ be a finite complex matrix, $A$ its Hermitian dilation
+and $m$ strictly positive masses on the disjoint row and column
+sets. Use the energy
+\[
+     \E(m)=\Tr |D A D|,\qquad D=\diag\sqrt m .
+\]
+Its supremum over probabilities is the Schur multiplier norm
+$\s(M)$ by trace duality. Use a compact singular value
+decomposition of the weighted matrix, keeping positive singular
+values only. Write $f_i^*$ for the rows of $U\sqrt\Lambda$ and
+$V\sqrt\Lambda$ divided by $\sqrt{m_i}$ on the respective
+sides. The factors satisfy
+\[
+  f_i^*f_j=M_{ij}\quad(i\text{ row},j\text{ column}),\qquad
+  \sum_{\rm rows}m_i f_if_i^*=\sum_{\rm columns}m_i f_if_i^*
+  =\Lambda .
+\]
+The within-side Grams are the diagonal blocks of
+$D^{-1}|DAD|D^{-1}$. Thus $\sum m_i\|f_i\|^2=\E(m)$.
+
+Fix a set $I$ of interior vertices and leave all other masses
+fixed. Let $\epsilon_i=1$ on rows and $-1$ on columns,
+$S=\diag(\epsilon_i)_{i\in I}$, and put
+\[
+ G_{ij}=f_i^*f_j,\quad K_{ij}=|G_{ij}|^2,\qquad
+ B_{ij}=\Re(\overline{G_{ij}}\, f_i^*\Lambda f_j)
+                                     \quad(i,j\in I).
+\]
+All three matrices are positive semidefinite. The prices $t_i$
+may vary by vertex. For $y\in[0,\infty)^I$ write
+$\F(y)=\E(y,m_{I^c})-\sum_{i\in I}t_i y_i$.
+
+\begin{theorem}\label{t:correction}
+Suppose $K$ is positive definite. Let $d_i=\epsilon_i(G_{ii}-t_i)$.
+Take bounds
+\[
+ d^\top K^{-1}d\le e^2,\qquad SKS\preceq k^2 K,\qquad
+ B\preceq cK,\qquad e,c\ge0,\quad k>0 .
+\]
+If $2ke\le1$, set $r=2e/(1+\sqrt{1-2ke})$. Then
+\[
+                0\le \max_y\F(y)-\F(m_I)\le c r^2
+\]
+with supremum allowed in place of maximum. In particular there
+is no smallness assumption on the relative changes of mass.
+\end{theorem}
+\begin{proof}
+Use the real Hilbert space of Hermitian matrices with the
+Hilbert--Schmidt norm. Write $JH=(f_i^*Hf_i)_{i\in I}$.
+Then $JJ^*=K$ and $P=J^*K^{-1}$ is a right inverse. For
+$H=J^*v$ one has
+\[
+             \|H\|_{\HS}^2=v^\top K v,\qquad
+             \Tr \Lambda H^2=v^\top Bv .
+\]
+In particular $\|Pd\|_{\HS}\le e$. Also
+$\|PSJ\|\le k$ since $K^{-1/2}J$ has orthonormal rows and
+$\|K^{-1/2} S K^{1/2}\|\le k$. On the closed ball of radius
+$r$ in $\operatorname{ran} P$, the map
+\[
+                     H\mapsto Pd+\tfrac12 PSJ(H^2)
+\]
+has norm bounded by $e+kr^2/2=r$. Take a fixed point by
+Brouwer. Now the charges
+\[
+         \|f_i\|^2-\epsilon_i f_i^*Hf_i+\tfrac12 f_i^*H^2 f_i
+\]
+bound the energy linearly at all masses by \cite[Lemma 1.2]{T}.
+Indeed use $\sqrt{1+H^2}-H$ as the squared change of metric
+on the row side and its inverse on the column side.
+The fixed point gives charge $t_i$ throughout $I$. At the
+reference masses the linear changes sum to zero by balance,
+and the quadratic terms to $\Tr\Lambda H^2\le c r^2$.
+All changes outside $I$ are now fixed. This proves the bound.
+\end{proof}
+
+\subsection*{Uniform verification}
+For real data suppose $G$ belongs to an interval in Loewner order
+\[
+         -E\preceq G-G_0\preceq E
+\]
+after separating the two diagonal blocks. The cross block of
+$G$ is fixed. Use $E$ block diagonal and assume the diagonal
+blocks of $G_0$ are positive semidefinite. With $\circ$ for
+entrywise multiplication,
+\[
+   K_\pm=G_0\circ G_0\ \pm (2G_0\circ E+E\circ E)
+       \quad\Longrightarrow\quad K_-\preceq K\preceq K_+ .
+\]
+Indeed for $\Delta=G-G_0$, the tensor square of $\Delta$ lies
+between the two signed tensor squares of $E$, by diagonalizing
+after normalization on the range of $E$. Restrict to diagonal
+indices and use the Schur product theorem for the linear term.
+The same bounds hold with an added scalar error times the
+identity accounting for numerical enclosures. In applying the
+linear bound one can also use any positive upper bound for
+the two diagonal blocks in place of the linear coefficient $G_0$.
+
+Suppose $K_-\succ0$, $d=d_0+Vw+\eta$,
+$\|w\|_\infty\le1$, $|\eta|\le\delta$ entrywise. Choose any
+square real $P_0$ with $P_0 K_- P_0^\top\succeq I$. Valid
+bounds are
+\[
+ e=\big\||P_0 d_0|+|P_0 V|\mathbf1+|P_0|\delta\big\|_2,\qquad
+ S K_+ S\preceq k^2 K_-,\qquad B\preceq c K_- .
+\]
+The absolute values in the formula for $e$ are entrywise.
+This keeps the price errors correlated across all vertices.
+For a price interval one may interpolate two upper bounds
+from different reference masses at its endpoints, since the
+supremum of $\F$ is convex in prices. A single trial on the
+new side gives an affine lower bound throughout.
+
+\section{A tree beyond one vertex}\label{s:root}
+Take a real weighted rooted tree at $0$, with all vertices
+except $0$ in $I$. The root belongs to an otherwise arbitrary
+exterior bipartite graph with no edges between $I$ and its vertices
+except at the root. Take $m_0=1$ by homogeneity. Write $s>0$,
+$z=s^2$ and $d\nu=2\,ds/\pi$. Let $C$ denote the weighted
+dilation $DAD$, and $C_{\rm ext}$ that of the exterior including
+$0$ but excluding $I$. Put
+\[
+ p(z)=[(1+\mathrm i C_{\rm ext}/s)^{-1}]_{00}
+           =\int\frac{z}{z+x^2}\,d\mu(x)
+\]
+for the root spectral probability of $|C_{\rm ext}|$. The
+identity with the integral follows by bipartiteness. In the
+opposite direction every finite such probability is possible
+with a real weighted exterior. Put the vector of square roots
+of the probabilities on the root side in a singular basis with
+singular values $x$, completing that unit vector to an orthonormal
+basis. This also gives a model for any of the modified
+probabilities below.
+
+For $i\ne0$ let $i'$ be the parent, $w_i$ the unscaled edge
+entry and $a_i=w_i\sqrt{m_{i'}m_i}$. Use the recursion
+\[
+ H_i=\sum_{j:\,j'=i}\frac{a_j^2}{z(1+H_j)},\qquad
+ R=H_0,\qquad D_0=\sum_{i\ne0}\log(1+H_i),\qquad
+ u_0=1,\quad u_j=\frac{-\mathrm i a_j u_{j'}}{s(1+H_j)} .
+\]
+The energy added by the tree is
+\begin{equation}\label{e:energy}
+    \E(m)-\E(m_{\rm ext})=
+                   \int\big(D_0+\log(1+pR)\big)\dd .
+\end{equation}
+This is determinant elimination from the leaves inward,
+using $\int\log(1+x^2/s^2)\dd=2|x|$ on each pair of opposite
+eigenvalues. Here and below integrate logarithms of positive
+real numbers.
+
+\begin{lemma}\label{l:gram}
+Write $G^{\rm det}$ for the Gram from the weighted forest
+with the root deleted. On either side of $I$ we have
+\begin{equation}\label{e:gram}
+ G_{ij}=G^{\rm det}_{ij}
+      -\int \frac{u_i u_j}{\sqrt{m_i m_j}}\,
+                                  \frac{p}{1+pR}\dd .
+\end{equation}
+The two correction matrices are of opposite signs in Loewner
+order. Moreover $B$ of Theorem~\ref{t:correction} needs only
+$G$ on $I$ and the local weighted edges, with no exterior Gram
+entries.
+\end{lemma}
+\begin{proof}
+Set $L=(1+\mathrm i C/s)^{-1}$. Its within-side blocks equal
+those of $z(z+C^2)^{-1}$. Solving with input at $0$ gives
+$L_{i0}=u_i L_{00}$ and $L_{00}=p/(1+pR)$. By the Schur
+complement the inverse restricted to the interior indices is
+the detached inverse plus $u_i u_j L_{00}$. Integrate
+$1-L$ on each side to obtain $|C|$ there, and divide by the
+amplitudes. The $u_i$ are all real at even depths and all purely
+imaginary at odd depths. This proves the signs.
+
+For $i,j$ on the same side,
+$f_i^*\Lambda f_j=\sum_k m_k A_{ik}A_{kj}$ by using the
+opposite covariance. At an interior edge with $i$ the child
+of $j$, we instead have
+\[
+                   f_i^*\Lambda f_j
+                    =\sum_{k\sim i} m_k A_{ik}G_{kj}.
+\]
+Every neighbor of $i$ is in $I$. There are no other nonzero
+cross entries of $B$.
+\end{proof}
+
+Suppose we know bounds for $p$ at each frequency. Use in
+\eqref{e:gram} the center and radius of the corresponding
+interval for $p/(1+pR)$. This gives $G_0$ and $E$ of Section~1,
+taking the positive sign of the rank-one matrix on each
+diagonal block for the radius. The center blocks are positive
+semidefinite by comparison with $p=0,1$, the detached and
+free Grams. A finite quadrature with certified additive errors
+gives the columns of $V$ from the signed diagonals at individual
+nodes and includes the errors in $\delta$. In forming the
+Gram enclosure an entrywise error $\eta$ can be covered by
+$|I|\eta$ times the identity.
+
+\subsection*{Which exteriors need to be checked?}
+Assume a finite trial of maximal norm $t'$ with positive root
+mass. Ignore zero masses in the exterior. By variation at
+the root, $|C|_{00}=t'$ with our normalization. Thus
+\begin{equation}\label{e:physical}
+ \int (1-p)\dd=\int x\,d\mu(x)\le t',
+ \qquad
+ p(s^2)\ge
+ \begin{cases}
+ s^2/(s^2+T^2)&s\le T,\\
+ 1-T/(2s)&s>T
+ \end{cases}
+ \qquad(T\ge t').
+\end{equation}
+The first inequality uses $p/(1+pR)\le p$. For the second,
+the decreasing convex minorant of $s^2/(s^2+x^2)$ which is
+linear from $0$ to $s$ and exact thereafter gives the claim.
+The normalizing derivative holds also with zero masses on
+some interior vertices by restricting to the support.
+When comparing a price $t$ below the old norm, one may first
+decrease exterior edges to take $t'$ arbitrarily close to
+$t$ if the right tree including the root costs at most $t$.
+The root is then necessary whenever both pieces without it
+cost at most $t$. Uniform scaling of exterior edges can only
+decrease either whole norm, by convexity and the restriction
+to the complementary tree at scale zero.
+
+One can also work with
+\[
+                  q(z)=d+(1-d)p(z+h^2),
+                  \qquad 0\le d\le1,\quad h\ge0 .
+\]
+This is a probability response since
+$(z+h^2)/(z+h^2+x^2)$ is the mixture of the constant one
+and $z/(z+h^2+x^2)$ with weights $h^2/(h^2+x^2)$ and
+$x^2/(h^2+x^2)$. For $h=x=0$ use just the constant.
+For every interior mass list its gain in \eqref{e:energy}
+dominates the old gain by monotonicity. When comparing to
+a fixed trial on the new tree of load $R'$, retain the
+correlation by
+\[
+   q\le \min\{q_{\max},d+(1-d)(1+h^2/z)p\}.
+\]
+A lower bound on $(1+pR')/(1+qR)$ over any interval of $p$
+therefore uses only its endpoints and the possible breakpoint
+of this minimum. The ratio is fractional linear on either
+piece. This modification permits a positive lower bound at
+frequency zero without changing the new trial.
+
+\section{An overlap at the cut alone}\label{s:cut}
+The following truncation applies to general supports with
+arbitrary signs. Use bipartite graph distance.
+
+\begin{theorem}\label{t:cut}
+Consider a mask with a part $V$ such that $\s(M[V])\le h<t$.
+Keep the complement and the vertices of $V$ at distance at
+most $n$ from it, for $n\ge1$. Multiply only the entries
+joining $V$ to its complement by
+\[
+              b\ge\coth(n\operatorname{arcosh}(t/h)).
+\]
+Use $b\ge1$ if $h=0$. If the truncated mask has Schur norm
+at most $t$, so does the original.
+\end{theorem}
+\begin{proof}
+It suffices to treat a finite restriction since distances only
+increase on deletion. Test a contraction on the rectangular
+matrix and denote the Hermitian dilation of its entrywise
+product with $M$ by $W$. Put $B=W[V]$, so $\|B\|\le h$.
+For a fixed vector on $V^c$ let $v$ be its image across the
+cut. The additional maximum of the form of $W-tI$ over the
+vector $y$ on $V$ is
+\[
+    \max_y(2\Re\langle v,y\rangle-\langle y,(tI-B)y\rangle)
+            =\langle v,(tI-B)^{-1}v\rangle .
+\]
+Take $h>0$, and let $P$ be the degree $n$ Chebyshev polynomial
+of the first kind at $x/h$, divided by its value at $t/h$.
+Then $P(t)=1$ and on the spectrum of $B$ its modulus is
+bounded by $\alpha=\operatorname{sech}(n\operatorname{arcosh}(t/h))$.
+The trial $(1-P(B))(tI-B)^{-1}v$ is a polynomial of degree
+at most $n-1$ on $v$, hence supported in the retained part.
+By completing the square its value is at least $1-\alpha^2$
+times the maximum. On the amplified cut take $b$ times this
+trial, giving at least the original maximum. Restricting the
+test contraction preserves contractivity, proving the theorem.
+If $h=0$, $B=0$ and the maximizing vector is already supported
+at distance one.
+\end{proof}
+
+The polynomial argument is related to the mass estimate of
+\cite[Theorem 2.1]{K}. Here the gain is relative to a prescribed
+boundary vector. In particular, when $V$ is a spine with
+arbitrary attached trees one may keep the first $n$ full sites
+and only boost the entering edge.
+
+\begin{thebibliography}{K}
+\bibitem{K}\href{rank.tex}{Finite ends, the second derivative and the remaining row-two window for Schur idempotent norms}.
+\bibitem{T}\href{tilt.tex}{Quadratic bounds for Schur factorizations with simultaneous changes of the prices}.
+\end{thebibliography}
+\end{document}

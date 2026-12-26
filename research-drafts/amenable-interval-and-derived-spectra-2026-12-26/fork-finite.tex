@@ -1,0 +1,298 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\D}{\mathcal D}
+\title{Finite row-two masks at the free-singleton threshold}
+\date{Research note}
+\begin{document}
+\maketitle
+
+Let $\D$ be the Schur norm spectrum of zero--one masks with at most two
+ones per row, with the conventions of \cite{F}. Its derived set misses
+\[
+  I_*=[1.27507412558577642580,\ 1.27507412558577642586].
+\]
+Call the left and right endpoints $\ell_*,u_*$. For a reduced connected
+row-two mask, the column graph has one edge for each two-entry row and
+one mark at each column with a singleton row. Write $T_2$ for the norm of
+the fully marked double ray, which is less than $1.27499848771672$ by
+\cite[Section~3]{G}.
+
+\begin{theorem}\label{t:finite}
+Every value in $\D\cap I_*$ is attained by a finite connected reduced
+mask. In every such mask the column graph is a tree consisting of a
+path and one additional leaf at one or both penultimate vertices,
+with unmarked forks and unmarked tips. Its diameter $D$ satisfies
+$24\le D\le465$. A one-fork mask has $D\le168$. More precisely, a
+two-fork mask with $D\ge170$ must use two upper cylinders from
+\cite{F}. If
+$B_L,B_R$ are the starting columns of their boosted tails, then
+\[
+                       D < B_L+B_R+114.
+\]
+\end{theorem}
+
+\section{The short forbidden arms}
+The finite reduction and the column degree bound of four are from
+\cite[Corollary~1]{F}. The following comparisons are certified by the
+integer polar test of \cite[Section on certificates]{F}. Arm lengths count edges in
+the bipartite graph of the mask. The last edge of an odd arm represents
+a mark at the tip of the corresponding column arm.
+\[
+\begin{array}{cc}
+\toprule
+\text{arm lengths}&\text{strict lower bound}\\
+\midrule
+(2,4,10)&1.27547628\\
+(2,3,30)&1.27509638\\
+(1,2,2,8)&1.27621331\\
+(2,2,2,4)&1.28038068\\
+\bottomrule
+\end{array}
+\]
+
+\begin{lemma}\label{l:geometry}
+A connected column graph of diameter $D\ge9$ with norm in $I_*$
+is either a cycle or a path with extra leaves only at its
+penultimate vertices, allowing marked tips for $9\le D<16$.
+\end{lemma}
+\begin{proof}
+On a diameter geodesic $v_0,\ldots,v_D$, every $v_i$ with
+$2\le i\le D-2$ has degree two. Indeed, a third neighbor lies off the
+geodesic and produces column arms of lengths $1,2,5$ using a short and a
+long direction of the geodesic. These give the first forbidden mask.
+Every cycle of length at least $11$ forces the graph to be just that
+cycle. An external neighbor of a cycle vertex produces the same arms.
+For a chord, take its endpoints and the two arcs of lengths $a\le b$,
+where $a\ge2$ and $b\ge6$. If $a\ge3$, one endpoint has arms of lengths
+$2$ and $5$ inside the two arcs, and the other chord endpoint gives the
+third arm of length $1$. If $a=2$, use the shorter arc's first vertex as
+an arm of length $1$, take the chord followed by one step of the longer
+arc as an arm of length $2$, and start the $5$-step arm in the longer
+arc, at the first endpoint. In this case $b\ge9$, so the arms are
+disjoint away from the center. The tests allow the deletion of edge
+rows, so extra edges among their columns are harmless.
+
+A bypass of the internal part of the geodesic gives a cycle containing
+$v_1,\ldots,v_{D-1}$, of length at least $2(D-2)\ge14$ by geodesicity.
+In the absence of such a cycle, the first and last internal edges cut
+off the two ends. Every vertex on the $v_1$ side lies within one step of
+$v_1$: its distance to $v_D$ is at most $D$ and every path there goes
+through $v_1$. The same holds at the right. Triangles are excluded by
+the bare three-column cycle, whose uniform trace trial gives $4/3$.
+The fourth arm test excludes two extra leaves at an end. The
+third arm test excludes a mark at the junction and the second test
+excludes a marked tip whenever $D-1\ge15$. If there are no forks, the
+masked path is a restriction of the fully marked double ray.
+\end{proof}
+
+Once pure cycles are excluded, Lemma~\ref{l:geometry} leaves two tree
+shapes at each diameter from $9$ through $23$. Use the spine with one
+fork and $D-1$ spine edges, or the spine with two forks and $D-2$ spine
+edges. Marks are allowed at plain endpoints and at interior spine
+columns. A fork center is always unmarked, and its two tips can be
+marked only for $D<16$. The finite tests on these mark sets use
+restriction monotonicity in the same way as for cycles. For the
+unmarked tree use the thin singular value factorization as a proposal,
+with the same exact residual correction. The checker verifies the
+entire Boolean set of choices by branching on a mark only when the
+known marks do not contain a lower witness and the possible marks
+are not contained in any upper witness.
+
+\section{All pure cycles}
+For a cycle with $n$ columns, let the fully marked matrix have its
+edge rows first and its singleton rows second. Its norm is
+\begin{equation}\label{e:cycle}
+ \max_{0\le\beta\le1}\frac1n\sum_{j=0}^{n-1}
+ \sqrt{\beta+(1-\beta)(2+2\cos(2\pi j/n))}.
+\end{equation}
+Indeed the weighted trace energy is concave in all vertex masses
+\cite[Section~4]{R}. Average over rotations, using the fact that row
+and column masses each sum to one half at an optimum. The column
+masses are then uniform, and the row masses are uniform separately
+on each type, with the proportion on singleton rows denoted $\beta$.
+The weighted Gram is circulant, proving \eqref{e:cycle}.
+
+For even $n$ every value of the sum in \eqref{e:cycle} is at most its
+circle integral. In fact for $\beta>0$ expand the square root as
+$\sqrt{a}\sum_{k\ge0}\binom{1/2}{k}(b/a)^k\cos^k(u)$, where
+$a=2-\beta$ and $b=2(1-\beta)$, so $0\le b/a<1$. At every nonzero
+even Fourier index its coefficient is nonpositive, since only even
+$k\ge2$ contribute there and each $\cos^k u$ has nonnegative
+coefficients. The error of the $n$-point rule is the sum of the
+coefficients at nonzero multiples of $n$. Continuity includes $\beta=0$.
+The maximum of the circle integrals is $T_2$, by the periodic
+trace test with these masses in \cite[Section~3]{G}. Thus every even
+column cycle, with any marks, costs less than $\ell_*$.
+
+For odd $n\le15$ the bare cycle has norm at least
+$2/(n\sin(\pi/(2n)))>u_*$. This is the uniform Fourier trace trial,
+with the sum of the absolute cosines evaluated by the geometric sum.
+For odd $25\le n<212$, put $x_j=2+2\cos(2\pi j/n)$,
+$z_j=\sqrt{\beta+(1-\beta)x_j}$. Use the circulant column Gram with
+symbol $z_j$ and obtain the three costs
+\[
+        \frac1n\sum_j z_j,\qquad
+        \frac1n\sum_j z_j^{-1},\qquad
+        \frac1n\sum_j x_j z_j^{-1}.
+\]
+All are below $\ell_*$ with the rational $\beta$ from the checker.
+For $n\ge212$ the strip estimate in \cite[Section~3]{G} gives the
+same conclusion with their fixed $\beta$.
+
+The four remaining sizes $17,19,21,23$ use a subset test on mark
+sets modulo rotation and reflection. Each stored upper test covers
+all subsets of its set of marks, and each lower test covers all
+supersets. The checker propagates the labels in order of cardinality,
+upwards for lower tests and downwards for upper tests, and checks
+coverage of every orbit. The numbers of upper and lower tests are
+$(1,1)$, $(1,9)$, $(47,143)$ and $(11228,13656)$, respectively.
+These tests exclude the wider interval
+$[1.27507412549,1.27507412561]$ for all pure column cycles.
+The inequalities use the exact factor and contraction tests of
+\cite{F}. Run \texttt{python3 fork-finite.py} with NumPy, SciPy and
+python-flint, and NetworkX for the short graph enumeration below.
+The orbit labels and two-sided comparisons determine
+the matrices from \texttt{fork-finite.json.xz}. Newton iteration
+proposes masses for the exact tests. The scalar Fourier comparisons
+use Arb.
+
+\section{Diameter at most eight}
+The two additional forbidden bipartite tripods $(4,4,6)$ and
+$(2,6,6)$ have certified norms above $1.27911069$ and $1.27510420$,
+respectively. A bare four-column cycle with a tail of four column
+edges has norm above $1.27551402$. These are checked by the same
+integer contraction test. A degree-four column in an admissible
+graph forces the whole graph to be the five-column star. An edge
+between two of its neighbors would give a triangle and a further
+neighbor outside the star would give the forbidden arms $(2,2,2,4)$.
+
+For trees of maximum degree three, choose a center and root the tree
+there. Its depth is at most four. Generate the unordered rooted
+branches of depth at most three with at most two children per
+vertex, and choose up to three at the center. Discard trees of
+diameter above eight and trees with column arms $(1,2,5)$,
+$(2,2,3)$ or $(1,3,3)$. The remaining list, with the star included,
+contains $43$ unmarked topologies up to isomorphism.
+
+For a graph containing a cycle, take one of shortest length $n$.
+For odd $n\le15$ the bare cycle lower test already applies. For
+$n\ge11$ the graph is just the cycle by the argument of
+Lemma~\ref{l:geometry}. For $8\le n\le10$, an outside neighbor gives
+arms $(1,2,5)$ using the two directions of the cycle. A shortest
+cycle has no chord. Thus a graph that is more than a cycle has
+a shortest cycle of length four or six and maximum degree three.
+
+For a shortest six-column cycle every outside vertex reached by
+one step from the cycle has a unique neighbor on that cycle, since
+two such neighbors would give a cycle of length at most five.
+A path of length two leaving the cycle gives forbidden arms
+$(2,2,3)$, taking the last two lengths in the cycle. Thus the cycle
+has only extra leaves. For the four-column cycle, its complement
+is a forest. A cycle in the complement would allow a path of at
+least four steps leaving the square, by first going to that cycle
+and then following three of its edges. Each tree component of
+the complement attaches to the square. Root it at any one of these
+attachments on the outside. Its depth is at most two by the same
+forbidden tail test. Each square column has at most one edge to the
+outside, so there are at most four components. Generate the rooted
+trees of depth at most two with at most two children at each vertex,
+assign one distinct square vertex to each root, then add any other
+attachments at the remaining square vertices subject to degree three.
+
+The generator in \texttt{fork-finite-small.py} discards graphs of
+diameter above eight and graphs containing the certified forbidden
+submasks. It keeps one of each isomorphism type and checks the
+resulting $34$ cyclic topologies against the stored certificates.
+For the small trees and the small cyclic graphs the checker tests
+all sets of singleton rows by upper and lower comparisons under
+restriction. The connected one-column graph has norm at most one.
+
+\section{Angular interpolation of the fork certificates}
+Use $a=1.000025$ and $L=112$. Two factorized masks can share an
+interval of $L$ column edges on which every bipartite spine edge has
+weight $a$ in both. In the two factor spaces, independently multiply
+the vectors at successive bipartite positions $j=0,\ldots,2L$ by
+$\cos(j\pi/(4L))$ and $\sin(j\pi/(4L))$, respectively. Before the
+interval use just the first factor, and after it just the second.
+On each pendant use the angle of its attachment. Squared lengths are
+convex combinations of the original bounds. A spine entry in the
+interval is $a\cos(\pi/(4L))>1$, and every required pendant entry is
+one. All other prescribed entries are intact. Independent sign
+averaging on the tree reduces the spine entries to one, as in
+\cite[Section~4]{G}. The fully marked path can also serve as a factor,
+with spine entries $a$ and singleton entries one, at cost at most
+$aT_2<\ell_*$. Obtain this factor by scaling and the same sign averaging.
+
+All lower cylinder trials of \cite{F}, and the comparisons for a
+marked tip and the first eleven marks, can be restricted to their first
+$168$ forward columns. For each trial use the radius given in the data,
+delete the masses of the removed rows and columns and reapply the
+exact contraction test. The largest radius is $168$.
+For a single fork, $D\ge169$ would give at least $168$ forward columns.
+The shortened lower tests exclude every lower cylinder. An upper
+cylinder gives an infinite continuation of smaller norm by \cite{F},
+which bounds the finite mask from above. Thus $D\le168$ for one fork.
+
+For two forks with $D\ge170$, write $d=D-2$ for the distance between
+their centers. At each end every shortened lower test fits in
+$d\ge168$ forward columns. Thus each end uses an upper cylinder from \cite{F},
+including the late-marks certificate when applicable. Its boosted
+part starts at column $B\le176$ from the fork and extends for $268$
+columns. These certificates allow every subsequent mark. Restrict
+their marks to the required ones at all sites where their factors are
+used.
+
+If $B_L+B_R+L\le d\le B_L+B_R+2L$, the interval from column $B_L$
+to $B_L+L$, measured from the left, belongs to both boosted parts.
+Rotate directly between the two end factorizations there. If
+$d\ge B_L+B_R+2L$, rotate from each fork factor to a single common
+path factor in the first $L$ columns of its boosted part. The two
+rotations have disjoint interiors. All squared lengths are strictly
+below $\ell_*$ in both constructions. Necessarily
+$d<B_L+B_R+112\le464$, so $D\le465$. Together with the preceding
+sections and the finite reduction this completes the proof of
+Theorem~\ref{t:finite}.
+
+\section{Isolated norms on both sides of the threshold}
+The interval $I_*$ contains at least five distinct points of $\D$.
+The following witnesses each consist of one fork with two unmarked
+tips, followed by a finite ray. The integer $r$ counts the columns
+after the fork center. All marks lie in the stated set $S$, with
+positions measured in columns from the center. Put
+\begin{align*}
+A={}&\{13,17,18,19,20,22,26,27,28,29,31,32,35,36,40,42,44,45,46,47,48\},\\
+B={}&\{14,15,16,17,18,19,20,21,24,26,27,29,30,34,35,36,38,39,41,42,\notag\\
+   &\hspace{12mm}48,49,52,54,57\}.
+\end{align*}
+For the resulting norm $s$ the last column encloses $10^{20}(s-\ell_*)$.
+\[
+\begin{array}{rll}
+\toprule
+r&S&\text{enclosure}\\
+\midrule
+149&A\cup\{50,51,52,53,54,55,56\}&[0.403448,0.403461]\\
+159&B\cup\{61\}&[1.706187,1.706200]\\
+150&B\cup\{59\}&[1.751440,1.751453]\\
+153&B\cup\{60\}&[5.263629,5.263648]\\
+149&A\cup\{49,52,55\}&[5.417711,5.417723]\\
+\bottomrule
+\end{array}
+\]
+For each witness the checker verifies the lower polar test and the
+upper positive Gram test with rational correction, as in \cite{F}.
+Each enclosure is strictly inside $I_*$ and they are pairwise
+disjoint. All five points are isolated because $I_*$ misses $\D'$.
+The threshold $t_*$ has scaled offset between $3.264934$ and
+$3.264936$ by \cite{F}. Hence three displayed norms lie below it and
+two above. Membership of $t_*$ itself in $\D$ remains open.
+
+\begin{thebibliography}{F}
+\bibitem{F} \href{fork-prices.tex}{A gap at the free-singleton threshold for row-two Schur norms}.
+\bibitem{G} \href{gates.tex}{A window of the row-two accumulation set with a single branching vertex}.
+\bibitem{R} \href{reflection.tex}{A local variational formula for Schur norms on trees and a sharp spacing theorem for pendant vertices}.
+\end{thebibliography}
+\end{document}

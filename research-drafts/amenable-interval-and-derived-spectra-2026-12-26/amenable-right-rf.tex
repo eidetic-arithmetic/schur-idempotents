@@ -1,0 +1,565 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.79in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cost}{\mathsf s}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\id}{\mathbf1}
+\title[Residually finite groups around the tree]{An interval about the balanced cubic tree\\
+on residually finite solvable groups}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+We realize a neighborhood of the balanced cubic tree value by
+six-shift Schur norms on residually finite solvable groups.
+Even the central quotients of one such group suffice, with
+residual finiteness on every quotient in the family. We test
+words on all finite sets of mutually compatible edge letters.
+This permits folding to finite quotients. At a cut of a
+contributing walk, commutation with one edge at the opposite
+end forces a high degree of vanishing in a truncated Magnus
+expansion. The resulting tests on the four passages through a
+strip admit norm bounds by orthogonal projections.
+\end{abstract}
+\maketitle
+
+\section{The theorem}
+
+Use marked quotients of $F=\langle a,t\mid a^3=t^2=1\rangle$,
+with six shifts $\langle a\rangle\sqcup\langle a\rangle t$.
+Write $\cost$ for the ordinary translation Schur norm of their
+indicator, and $T=1.3380099181354214\ldots$ for the vertex
+value of $\sqrt{2I+2P}$ on the cubic tree with walk operator $P$.
+
+\begin{theorem}\label{t:main}
+There are an absolute constant $C$ and an odd prime $p$ such
+that for every sufficiently large $g$ one can choose a
+finitely generated residually finite solvable quotient $G$
+of $F$ with independent central elements $(z_i)_{i\in\mathbb N}$
+of order $p$ as follows. Every
+\[
+                       G_U=G/\langle z_i:i\in U\rangle
+                  \qquad (U\subseteq\mathbb N)
+\]
+is residually finite. Their coset graphs are simple cubic
+of girth at least $g$, and
+\[
+                   \{\cost(G_U):U\subseteq\mathbb N\}
+                          \supset [T-2^{-Cg},T+2^{-Cg}].
+\]
+Each value in the displayed interval is attained by continuum
+many pairwise nonisomorphic groups. The derived length is at
+most $C\log g$ and there is a normal subgroup of finite index
+of derived length at most $C$.
+\end{theorem}
+
+The construction also works without identifying translates of
+each generator, giving the same conclusions for quotients by
+sums of free modules instead of central lines. In both versions
+the costs are approximable by actual finite quotients retaining
+the marking. The distinction from \cite{R} is that all the
+independent choices here can be distinguished in finite images.
+
+\section{The paths and a restriction on lengths}\label{s:lengths}
+
+We take the solvable initial graph $H$ of \cite[\S2]{S}, for
+$m=3\cdot7^k$ the least such integer at least $g$. Write $Y$
+for the cover recording signed edge counts of $H$ modulo
+three, and $\Gamma$ for its arc group. Recall that the arc
+group of $H$ is virtually abelian and solvable of derived
+length $O(\log m)$. It retains the rotation quotient of
+order three, acts regularly on arcs and has the local
+$m$-gonal tessellation through radius $50D$, $D=m^5$.
+The extension $\Gamma$ has abelian kernel, and is residually
+finite by \cite[\S3]{R}. Indeed one can fold the counts to
+any finite quotient of the underlying motion, separating a
+finite set of edges at will.
+
+Use the path choices of \cite[Lemma~2.1]{E} with the fixed
+solvable projection of \cite[\S2]{S}. Their lengths are
+$n=jl$ for a fixed block length $l$. They satisfy a lower
+distance bound by index difference divided by $L$, and distinct
+placed paths, including translates, have fewer than
+$1-\beta$ times the smaller length in common edges.
+We use $\lfloor2^{\rho n}\rfloor$ choices at each retained
+length, with $\rho>0$ small and $3p\rho<1/100$ for fixed
+sufficiently large $p$. Two features matter here.
+\begin{enumerate}
+\item On a fixed virtually abelian projection $\Lambda$
+every block gives the same nonzero translation $u$ in a
+free abelian normal subgroup $B$ of finite index. Thus each
+path of $j$ blocks reads $ju$ there, in additive notation.
+\item A lift of a placed path to $Y$ gives an ordered pair
+$A,B'$ of cycles of length $3m$ at its two ends. These are
+the triple lifts of the two $m$-gons avoiding the incident
+path edges. The pairs of one choice form a free transitive
+orbit under $\Gamma$. Edges of $Y$ in opposite members of a
+pair are said to be in conflict. Each conflict belongs to
+just one pair, and a path in $Y$ between its two cycles
+uses every edge of the placed path in projection to $H$.
+These facts are proved in \cite[\S3]{E}.
+\end{enumerate}
+
+Fix $q_h=2^{h^2}$ for positive integers $h$. For a sufficiently
+large fixed $h_0$ use only those $j$ with
+\begin{equation}\label{e:avoid}
+              \operatorname{dist}(j,q_h\Z)\ge h
+                       \qquad (h_0\le h\le j).
+\end{equation}
+Successive retained $j$ have gaps $O(\log j)$. Indeed in an
+interval $[j,j+M]$ with $M\le j$ only $q_h\le4j$ can
+exclude anything. The count excluded is at most
+$\sum_{q_h\le4j,\ h\ge h_0}(2h+1)(M/q_h+2)$, bounded by
+$M/4+O(\log j)$ for large $h_0$. Choose $M$ a sufficiently
+large multiple of $\log j$. Begin at the smallest retained
+$n_0$ with
+\[
+            R_{n_0}\ge N-m/20,\qquad
+            R_n=4n+12m,\qquad N=3pm .
+\]
+Thus $R_{n_0}=N-m/20+O(\log m)$.
+
+\begin{lemma}\label{l:separate}
+Given a finite set of edges of $Y$ and a finite list of
+choices there is a finite quotient of $\Gamma$ with all
+the following properties. It retains the rotation and can
+be required to separate any prescribed finite ball.
+\begin{enumerate}
+\item The conflicts induced on the specified edges by
+projecting \emph{all} conflicts are exactly the original ones,
+including no self-conflicts there.
+\item For each listed choice the projected pairs form a
+free orbit of the finite group. Each projected pair has
+the original incidences of its two cycles and each of its
+conflicts belongs to just that projected pair among all
+projected pairs.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Identify arcs with $\Gamma$ by one reference arc. Two
+ordered arcs $x,y$ up to simultaneous translation are
+specified by the displacement $x^{-1}y$. Use both orders
+and both possible orientations of each edge. In projection
+to $\Lambda$ the displacements coming from conflicts at
+length $jl$ have the form
+\[
+                           b_1(\pm ju)b_2
+\]
+with $b_1,b_2$ from a fixed finite set depending on $m$.
+Indeed fix the initial arc of a path representative and
+move to either of its end-face arcs by bounded additional
+words. The block property gives the expression.
+
+We may exclude all sufficiently long choices from any
+specified finite set of displacements even in a finite
+quotient. Choose $\phi:B\to\Z$ with $\phi(u)=c>0$.
+Project $\Lambda$ modulo $c q_h B$. For a displacement to
+coincide with a prescribed one, $\pm ju$ must then coincide
+modulo $c q_h B$ with one of finitely many fixed elements
+of $B$, obtained by removing the outside factors. For
+large fixed $h$ their $\phi$-values are all smaller than
+$ch$ in absolute value. This contradicts \eqref{e:avoid}
+for $j\ge h$.
+
+Apply this to the displacements on the given finite edge set,
+and also to all conflict displacements in the finite list,
+using representatives. Among the remaining bounded lengths
+there are only finitely many displacement comparisons to
+preserve. Use residual finiteness and take the diagonal with
+the quotient just found. We may preserve the finite patterns
+themselves and any further finite ball. If two translated
+projected pairs share a listed conflict, orient and order
+the two arcs to agree. The corresponding representative
+displacements must already have been equal upstairs.
+Translating by the match of the first arc therefore identifies
+the two conflicts upstairs. By uniqueness the pairs upstairs
+coincide after this translation. The translation is unique
+even on the original patterns, by the free action on pairs
+and regularity on arcs. Projecting this identification gives
+the assertion, including triviality of the stabilizer. Indeed
+a stabilizer element matching two arcs of the same representative
+in this way lifts to a stabilizer of the original pair.
+\end{proof}
+
+\section{Testing all compatible letters}\label{s:labels}
+Use arbitrary reference orientations on the edges of $Y$.
+For every finite conflict-free set $E$ of these edges use
+the truncated Magnus test of \cite[\S3]{S}, with
+\[
+     \mathcal A_E=\F_p\langle X_e:e\in E\rangle/
+                       (\text{monomials of degree }\ge p).
+\]
+The letter $e$ reads $1+X_e$ and its reverse the inverse.
+Other letters are deleted. The new point is that $E$ may
+be arbitrarily large and scattered. Write $J_E$ for the
+augmentation ideal. The groups $1+J_E$ all have exponent
+$p$, nilpotency class at most $p-1$ and derived length at
+most $\lceil\log_2p\rceil$. The direct product has the same
+bounds. Orientations and signed relabelings act on the
+algebras by substitution, preserving their filtrations.
+
+For every actual pair $A,B'$ also keep the pair group
+of \cite[\S3]{E}. It reads count vectors $a,b$ on its two
+cycles and their ordered cross terms $z$, with law
+\[
+                  (a,b,z)(a',b',z')=
+                (a+a',b+b',z+z'+a\otimes b').
+\]
+It is permitted to release a pair, allowing the last
+coordinate on the line of $x_A\otimes x_{B'}$ in a return,
+where $x_A,x_{B'}$ are the signed cycle vectors in $\F_p$.
+Orient these equivariantly within each free orbit. As before
+the initial model is the one without releases. Take the
+component of the identity in the cover recording label
+products along paths over $Y$. For invariant selections
+these are marked quotients of $F$, by the semidirect product
+argument of \cite[\S3]{E}. They are solvable of derived
+length $O(\log m)$ since the kernel over $\Gamma$ is a
+subgroup of the displayed product of nilpotent groups.
+Over the abelian subgroup of finite index in the arc group
+of $H$ the derived length is at most $2+\lceil\log_2p\rceil$.
+All models retain the common odd walk of length $N$ by
+exponent $p$, hence $P\ge-1+N^{-2}$ even for noninvariant
+releases.
+
+Exactly as in \cite[Lemma~2.1]{R}, the kernel between the
+models with no releases and all releases is
+\[
+                    K=\bigoplus_i \F_p[\Gamma].
+\]
+It consists of the central pair lines in the label group,
+with only finitely many nonzero on any walk. The commutator
+of a turn around $A$ and a turn around $B'$ transported
+back along the marked path gives precisely that pair
+generator. A conflict-free test sees at most one of the
+two turns. No other pair sees the commutator, by conflict
+uniqueness and the class-two law. The entire kernel is
+therefore obtained. We can release full orbits independently,
+or first quotient each summand by the kernel of augmentation.
+In the latter version each remaining generator is central
+of order $p$, giving the group $G$ of Theorem~\ref{t:main}.
+
+\section{Finite quotients of the actual groups}\label{s:finite}
+\begin{lemma}\label{l:finite}
+Both versions of every invariant release selection in
+Section~\ref{s:labels} are residually finite.
+\end{lemma}
+\begin{proof}
+Write $L$ for the vector space of finite formal sums of
+oriented edges of $Y$ over $\F_p$, with reversal giving a
+minus sign. A useful equivalent test in addition to the
+conflict-free tests uses the degree-two tensor algebra on
+$L$. Read each letter by $1+X_e$ as before, now through
+degree two on \emph{all} letters. When individual counts
+vanish the degree-two term is skew, with zero diagonal.
+Indeed the diagonal coefficient for signed count $a_e$
+is $\binom{a_e}{2}$, and the sum of the two coefficients
+at distinct $e,f$ is $a_e a_f$. Each coefficient on two
+nonconflicting edges already vanishes by their joint test.
+On opposite edges of a pair it is just the ordered
+cross term. Write
+\[
+             k_{A,B'}=x_A\otimes x_{B'}-x_{B'}\otimes x_A.
+\]
+Thus, with all the conflict-free tests imposed, the remaining
+test on a return is membership of the degree-two tensor in
+a subspace $U_2$. For an orbit fully released include all
+its $k_{A,B'}$ in the spanning set of $U_2$. For an orbit
+kept as a central generator include all differences between
+its $k_{A,B'}$. For an unreleased free summand include none.
+The tensors of the actual pairs are independent by disjoint
+conflict supports.
+
+Take a finite quotient $Q$ as in Lemma~\ref{l:separate} and
+project to its finite graph. Use all finite tests there
+avoiding projected conflicts. Also take the degree-two
+group on its entire edge set modulo the image of $U_2$
+under the induced tensor projection. This is a central
+subgroup of the degree-two group. The subspace is invariant
+under $Q$ since the construction upstairs is equivariant.
+The path products in these finite groups and the motion in
+$Q$ give a finite marked image. It is a quotient of the
+group in question. Indeed the inverse image of any tested
+set of letters downstairs is conflict-free. For a fixed word,
+keep its finite set of visited letters in that inverse image,
+apply the corresponding test upstairs and fold by substitution,
+sending each $1+X_e$ to the appropriate unit or inverse
+downstairs. The degree-two term also folds by tensor projection
+when the linear part vanishes. A trivial motion stays trivial.
+This proves the factorization for every word.
+
+Conversely a nontrivial motion can be retained in $Q$. For a
+failed conflict-free test, restrict to the finitely many
+letters of the word. Choose $Q$ separating its support and
+preserving the absence of conflicts on the tested letters.
+The test still fails downstairs. If only the degree-two test
+fails, consider its tensor on the finite support of the word.
+Choose the list in Lemma~\ref{l:separate} to include every
+choice with a conflict on this support, finitely many by
+uniqueness. Enlarge the support to include the entire two
+cycles for every actual pair so encountered. Keep this finite
+set injective. All projected tensors of the listed orbits
+still have disjoint conflict supports, avoiding all unlisted
+ones, and distinct encountered pairs remain distinct.
+If the original tensor is not a sum on the allowed lines,
+the same is true downstairs, since each encountered block of
+coefficients is retained. If an orbit sum of its scalar
+coefficients was nonzero, that sum is unchanged. Thus the
+failed test remains failed in every case. This proves the
+lemma.
+\end{proof}
+
+\section{The new cut conditions}\label{s:cuts}
+It remains to prove that the extra tests permit the signed
+estimate. We use the expansion of \cite[\S\S5--8]{E}, also
+with the character weights of \cite[\S\S2--3]{C}.
+The following verification treats the new dependence between
+distant letters.
+
+Recall the expansion for releasing one actual pair.
+Write $I$ for the stem, with $A$ at its left end and $B'$
+at its right. First return to the whole fibers over $I$ and
+the two end faces in $H$, then remove immediate reversals.
+There are reduced direct runs on these edges separated by
+error blocks of propagation length $\ell$ off these edges.
+A contributing walk has nonzero cross tensor on the selected
+line. It must visit the two cycles alternately at least four
+times and use at least $4n+12m$ direct steps. A clean cut
+is an edge of $I$ crossed exactly four times, satisfying
+the guard inequalities of \cite[\S7]{E}, with the load
+$K_0(D+m+\ell)$ at both ends of each error as in \cite{C}.
+By \cite[Lemma~7.1]{E} the crossings are at the prescribed
+$Y$ edge and the two sides have disjoint projected edge sets.
+No other conflict has its two edges visited on different
+sides, allowing assignment of the cut to either side.
+These assertions use only the geometry, the alternating
+visits and the guards.
+
+Between successive clean edges there are four passages, in
+cyclic order forward, backward, forward, backward. At either
+end are two turns from the bounding clean edge back to itself.
+Use the prescribed $Y$ states at the cuts, and impose on
+each strip the ordinary return tests after concatenating
+its passages or turns, excluding the bounding steps.
+As in \cite[\S7]{E}, test in an end strip that the first
+turn has count vector on its end cycle a nonzero multiple
+of the full signed cycle, and the second has the opposite
+vector. These tests on end strips give the selected cross
+tensor by taking the product of the two first vectors up
+to sign. Nonselected pair tests have the same splitting
+as there. A label touching both its cycles sees them within
+one strip, and one touching only one cycle uses just counts.
+The corresponding phases of \cite{C} multiply strip by strip,
+except for the selected phase which depends on the two end
+vectors.
+
+For a word of actual $Y$ edges, say that a test on a subset
+$E$ is \emph{high} if its value is in $1+J_E^{p-1}$. This
+is a subgroup central in the truncated group. We add the
+following conditions.
+\begin{enumerate}
+\item In the left end strip the first turn must be high
+on every finite conflict-free set avoiding the edges of
+$A$. In the right end strip impose the same rule avoiding
+$B'$.
+\item In each interior strip with successive passages
+$w_1,w_2,w_3,w_4$, both $w_1w_2$ and $w_2w_3$ must be
+high on all finite conflict-free sets.
+\end{enumerate}
+
+\begin{lemma}\label{l:glue}
+With these extra conditions the strip tests are exactly the
+global tests on a changed walk with the indicated clean cuts.
+They preserve the bounds by products of block norms in the
+strip estimates, including when character weights on other
+released pairs are used.
+\end{lemma}
+\begin{proof}
+At a cut the two left turns and two right turns alternate
+in the whole sequence. A turn here may include several
+strips. Restricting a global conflict-free test to one
+side gives that the two turn values are inverse in every
+such test, since the two sides have disjoint supports.
+One may assign the cut step to the left, so a left turn
+is conjugated by that step. Deleting its letter removes
+this conjugation. Each side separately passes its
+concatenated return test, and by deletion so does each
+individual strip.
+
+Fix a conflict-free set $E$ of visited edges on the left,
+excluding the cut and avoiding the whole cycle $A$.
+Take a single edge $f$ of $B'$. Then $E\cup\{f\}$ is
+conflict-free by the cut separation. The first right
+turn has nonzero linear coefficient at $f$ by the selected
+tensor, and the global test requires it to commute with the
+first left turn on $E$. This forces that left turn to be
+high. Indeed if its first nonconstant homogeneous term is
+$U$ of degree $j<p-1$, the first possible commutator term
+is a nonzero multiple of
+\[
+                         U X_f-X_f U
+\]
+in degree $j+1$, nonzero by disjoint alphabets. The same
+argument on the other side gives the symmetric condition.
+It does not matter which of the two turns on a side is
+called first, by inversion. Restrict these conditions by
+deletion to one strip at a time. At the left boundary of
+an interior strip the relevant turn projects to $w_1w_2$
+or its complementary turn, and at its right boundary to
+$w_2w_3$ or its complement. This proves necessity, including
+the end rules.
+
+Conversely these conditions give the high tests on the
+whole left turn at any cut whenever $A$ is avoided.
+Indeed start at the left end and move the cut right.
+In adding a strip, the turn is obtained by inserting the
+previous turn, conjugated by a cut step, between the two
+passages $w_2,w_3$ or between the complementary two.
+The inserted value is high and so is the product of the
+two passages, by the strip tests. The conclusion follows
+by induction, with the analogous statement from the right.
+Inversion of the paired turns on either side persists even
+when the marker is included. Indeed if $L,L^{-1}$ are inserted
+into a strip with $w_1w_2w_3w_4=1$, the new products
+$w_2 L w_3$ and $w_4 L^{-1} w_1$ are inverse because
+$w_3w_4=(w_1w_2)^{-1}$ is high, hence central. The same
+argument from the other end uses $w_2w_3$. At a cut, a
+global conflict-free set omits either $A$ entirely or $B'$
+entirely. One side is therefore high, so the two turn values
+commute. Including the cut step as a conjugation changes
+neither inversion nor the high condition. This proves the
+global test. The clean crossings and the other pair tests
+glue as before.
+
+We finish with the norm bound. Work with the original cover
+over $Y$, or the cover on which a single character of the
+other charges is recorded, as in \cite[\S2]{C}. In the
+latter case sum at most $p$ weighted vertical endpoint entries.
+The ordinary tests on all conflict-free sets are present in
+either cover. The high condition at an end is just an
+additional projection at the intermediate state, comparing
+all the selected label coordinates modulo $J_E^{p-1}$ with
+their initial values. In the interior, $w_1w_2$ high is
+also a projection $P_0$ after the second passage. For
+$w_2w_3$ high, the vector of all label values modulo these
+ideals after the third passage must equal the one after the
+first. Both vertices in $Y$ are prescribed. Partition their
+fibers by that vector into orthogonal projections $P_t$.
+The label values can be read relative to any fixed initial
+lift, since equality in each quotient is unchanged by left
+multiplication. If $T_i$ are the passage products with the
+prescribed joins, the required expression for one endpoint
+has the form
+\[
+         \sum_t \langle x,T_1P_t T_2P_0T_3P_t T_4 y\rangle .
+\]
+Its absolute value is at most $\prod_i\|T_i\|$ for unit
+$x,y$, by Cauchy--Schwarz applied to
+$\|P_tT_1^*x\|$ and $\|P_tT_4y\|$. This also applies with
+infinitely many tests since the graph fibers are countable.
+The two high conditions are preserved under reversing the
+four passages, by the strip return. Thus the real-kernel
+symmetry used for characters is unchanged as well.
+\end{proof}
+
+\section{Signs and interval filling}\label{s:finish}
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+First the estimate before releases in \cite[\S4]{S}
+applies to the new tests. Indeed all the previous bounded
+region tests are present. The common odd relation of length
+$N$ survives, so the truncation and positive contribution
+from its powers around faces are unchanged. The bounds on
+all other cyclic cores still apply by inclusion. Hence the
+starting excess is $2^{-N+o(m)}$. The same holds after
+augmenting the free summands to central lines, by the proof
+of \cite[\S4]{C}. A new short return requires two distinct
+charges in one orbit, and the middle cut or the support
+count there bounds their total absolute weight by
+$O(2^{-N-m})$ through the short range.
+
+We explain precisely why the quantitative changes are the
+same. For a free summand use \cite[\S\S5--9]{E}, and for
+the central lines use the Fourier calculation of
+\cite[Lemma~3.1 and \S4]{C}. In the first-return expansion
+only the lower spectral bound, local geometry and finite
+propagation of the error blocks are needed. They are
+unchanged. A contributing walk still requires all the
+compulsory direct steps on the stem and end faces, and
+the actual commutator at length $R_n$ still contributes.
+The summations at $n\le m^{12}$ and in the absence of
+clean cuts require no splitting of labels. When clean
+cuts occur, Lemma~\ref{l:glue} gives the exact strip tests
+and the same product norm bounds. The leading error-free
+strips still occur. The interior passages go straight
+with the two successive products trivial, and each end
+turn is the conjugate of a lifted face, trivial upon
+deletion of that face. Hence the normalized interior
+kernel between cuts $i<j$ is still
+\[
+              \id_{j=i+1}+O(e^{-c_1m-c_2(j-i)/D}).
+\]
+The end estimates and real renewal induction in
+\cite[\S8]{E} apply with the same exponentially small
+errors. For the character estimate, the comparison with
+other prior releases in the same orbit in \cite[\S3]{C}
+uses only the support requirement for a second charge
+and the no-cut bound, both retained. Averaging the phases
+over the unremoved central lines gives the stated central
+change as there.
+
+Consequently in either version the decrease in cost for
+a single additional choice of length $n$, uniformly over
+all other choices, lies between
+\[
+              C_1^{-1} R_n^{-1/2}2^{-R_n} e^{-\eps n},
+       \qquad C_1 R_n^{-1/2}2^{-R_n}e^{\eps n},
+                         \qquad \eps=e^{-c_3m}.
+\]
+At successive retained lengths $n<n'$ we have
+$n'-n=O(\log n)$. The total lower bound from even
+$\lceil2^{\rho n'/2}\rceil$ choices at $n'$ therefore
+exceeds the preceding single upper bound, since the
+loss is polynomial times $\exp(\eps(n+n'))$.
+The first single lower bound exceeds twice the initial
+excess for large $m$, by the choice of $n_0$.
+
+Every finite walk depends on finitely many release
+coordinates by conflict uniqueness. This gives continuity
+by polynomial approximation. The interval argument of
+\cite[\S4]{R} now gives every value between the all-released
+and initial costs. More explicitly, the intervals spanned
+by the two extreme completions after either decision at
+one coordinate overlap strictly by the next-length bound.
+Their diameters tend to zero by summability of the upper
+bounds including the numbers of choices. This argument
+persists after fixing arbitrary sufficiently late bits,
+provided one leaves $\lceil2^{\rho n/2}\rceil$ free per
+retained length. For an interior value take the late
+tail small compared with its distance from the endpoints.
+Each such assignment then extends to the prescribed value.
+Distinct choices are detected by the individual commutator
+words, so continuum many assignments give continuum many
+isomorphism types by countability of markings on a fixed
+countable group. Since $g\le m<7g$, the interval in the
+statement lies strictly inside for an absolute $C$.
+
+Residual finiteness was proved in Lemma~\ref{l:finite}.
+The balanced formula applies to all the solvable groups
+here, giving the ordinary translation Schur norm. Separating
+successive finite balls by actual finite quotients and
+using polynomial approximation of the square root gives
+convergence of the corresponding norms.
+\end{proof}
+
+\begin{thebibliography}{C}
+\bibitem{C}\href{amenable-right-central.tex}{Simultaneous Schur norms on central covers of amenable groups around the balanced cubic tree}.
+\bibitem{E}\href{amenable-right-exact.tex}{Amenable attainment around the balanced cubic tree by changing commutations between two lifts}.
+\bibitem{R}\href{amenable-residual.tex}{An interval of Schur norms with one marked profinite completion}.
+\bibitem{S}\href{amenable-right-solvable.tex}{Solvable groups around the balanced cubic tree with logarithmic derived length}.
+\end{thebibliography}
+\end{document}

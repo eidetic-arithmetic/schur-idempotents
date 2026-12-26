@@ -1,0 +1,430 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\s}{\mathsf s}
+\newcommand{\F}{\mathcal F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\Gam}{\Gamma}
+\newcommand{\oo}{\omega}
+\newcommand{\supp}{\operatorname{supp}}
+\title[Height at derived length three]{Honeycomb divisors and the exact height\\
+of the low spectrum at derived length three}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+Below $3/\sqrt5$, the last nonempty derivative of the
+indicator norm spectrum at group derived length at most
+three is the $\omega^2$th. Its unique point is the balanced
+price of the integral homology cover of the honeycomb.
+We determine every derivative from $\omega$ on by ideals
+of a two-variable Laurent ring. The multiples of $\omega$
+count orbits of irreducible divisors with multiplicity.
+At each positive finite multiple the minimum reduces to
+a finite list of principal ideals. Six shifts suffice
+simultaneously, with the same answer in the closure from
+finite groups and on actual countable groups.
+\end{abstract}
+\maketitle
+
+\section{The spectrum and its last point}\label{s:main}
+Write $\F_3$ for the closure of the Fourier norms of
+indicators on finite groups of derived length at most three.
+Let $\A_3$ use the ordinary translation Schur multiplier
+norm on arbitrary discrete groups of derived length at
+most three, with arbitrary subsets of finite norm. We work
+in the open range
+\[
+                  U=(-\infty,3/\sqrt5).
+\]
+Use derived sets in the real line, with the first consisting
+of limits of distinct prices and intersections at limit
+ordinals. For a nonclosed set we use its closure at step
+zero. Write
+\[
+   F=C_3*C_2=\langle a,t\mid a^3=t^2=1\rangle,\qquad
+   \Gam=F/F''',\qquad \Lam=F/F''.
+\]
+Use the six shifts $\langle a\rangle\sqcup\langle a\rangle t$
+on the indicated groups, with their images on quotients
+where they remain distinct. Denote the price on $\Gam$
+by $T_3$, in the convention of \cite{S} extended to
+derived length three. The corresponding cubic graph has
+vertices the left cosets of $\langle a\rangle$ and edges
+all translates of the edge from that coset to $t\langle a\rangle$.
+
+\begin{theorem}\label{t:main}
+For $X=\F_3$ or $\A_3$,
+\[
+  X^{(\oo^2)}\cap U=\{T_3\},\qquad
+  X^{(\oo^2+1)}\cap U=\varnothing,\qquad
+    1.33753<T_3<1.33800991813542141723 .
+\]
+From the $\oo$th derivative on the two spectra agree in
+$U$, and agree there with the derivatives using just the
+six shifts on finite quotients of $\Gam$ with bipartite
+simple cubic graphs. The closure of this last family is
+well ordered in increasing price, of order type
+$\oo^{\oo^2}+1$, with $T_3$ its unique maximum.
+Every price in this closure is attained on a countable
+residually finite quotient of $\Gam$.
+\end{theorem}
+
+Here is the precise description of the derivatives.
+Identify the oriented hexagons of the honeycomb with the
+monomials of
+\[
+                  R=\Z[X^{\pm1},Y^{\pm1}].
+\]
+The rotation $c$ of order six about a face acts by
+$cX=Y$, $cY=YX^{-1}$, in a basis of translations
+at angle $\pi/3$. We will identify $A=F''/F'''$ with
+the additive group of $R$ in such a way that the normal
+subgroups of $\Gam$ contained in $A$ are exactly the
+$c$-invariant ideals. For such $I$ let $s_I$ be the price
+on $\Gam/I$. In particular $s_0=T_3$.
+
+For $I\ne0$ write $g=\gcd(I)$ up to a unit, allowing
+$g=1$. Factor it into irreducibles in $R$. The multiplicity
+is constant on each orbit under $c$, with associates
+identified. Let
+\[
+       d(I)=\sum_{\text{orbits of prime factors}}m_{\rm orbit},
+                  \qquad V(I)=(g)/I .
+\]
+In particular an integer prime counts once per power.
+Let $a(I)$ be the maximum length of a strict chain of
+$c$-invariant $R$-submodules of $V(I)$ with each successive
+quotient infinite, counting inclusions. This integer is
+finite and has a local composition length formula below.
+Use ordinal addition, in the specified order, in
+\[
+  h(0)=\oo^2,\qquad
+  h(I)=1+\oo\cdot d(I)+a(I)\quad(I\ne0).
+\]
+Thus $h(I)=\oo\cdot d(I)+a(I)$ for $d(I)>0$ and $1+a(I)$
+otherwise.
+
+\begin{theorem}\label{t:formula}
+For every $\alpha\ge\oo$ and either spectrum in
+Theorem~\ref{t:main},
+\[
+           X^{(\alpha)}\cap U
+              =\{s_I:cI=I,\ h(I)\ge\alpha\}.
+\]
+The rank of the marking $\Gam/I$ is exactly $h(I)$ also
+at finite ranks, in the marked closure for the first cubic
+table at derived length at most three. For any integer $k\ge1$,
+\begin{equation}\label{e:min}
+ \min (X^{(\oo\cdot k)}\cap U)
+      =\min\{s_{(g)}:c(g)R=gR,\ d((g))=k\}.
+\end{equation}
+A minimizing ideal at this step must be principal, and
+Section~\ref{s:search} gives a finite search for all such
+minima for each given $k$.
+\end{theorem}
+
+These results refine the countability bound of \cite{S}.
+The restriction to the low range forces the two-dimensional
+lattice and the sharp height. For a different family of
+two-coset norms, one-dimensional lattices with many distinct
+characters give the heights of \cite{O}.
+
+\section{The unique infinite-rank table}\label{s:table}
+The reduction of \cite[\S2]{S} leaves for the two spectra
+only the seven cubic tables of \cite[\S2]{F}, apart from
+a set with empty second derivative in $U$. This exceptional
+set includes the possible tree prices. In a table
+$W=B*_K J$ we are considering quotients of $W/W'''$,
+with the clopen local tests. Use the continuous price
+\[
+            f(N)=\tau\sqrt{2I+2P_{X_N}}
+\]
+of the rooted cubic graph, where $P$ is simple random
+walk. On our groups this is the ordinary Schur norm by
+amenability and balance. The finite-group approximation
+and strict bipartite quotient arguments are recalled in
+\cite[\S3]{G}.
+
+\begin{lemma}\label{l:tables}
+Except when $B=C_3$, $W/W'''$ is virtually finitely generated
+abelian. For $B=C_3$ one has $W=F$, and $\Lam$ is the
+orientation-preserving honeycomb group
+$\Z^2\rtimes C_6$ with the indicated rotation.
+\end{lemma}
+\begin{proof}
+The abelianization $Q$ of $W$ is finite. Unless $B=C_3$,
+its Sylow two-subgroup $K$ maps onto $B_{\rm ab}$, by the
+list $S_3,S_3\times C_2,S_4,S_4\times C_2$. In $Q$ the
+images of $K,B$ therefore agree, and $J$ maps onto $Q$.
+The graph of the $W'$-action on the amalgam tree has
+vertices $Q/\bar B$ and $Q/\bar J$, and edges $Q/\bar K$
+with the natural incidences. It is a star. Its vertex
+groups are finite, so $W'$ is generated by finitely many
+finite groups, using the tree presentation. Thus $W'/W''$
+is finite. Now $W''$ has finite index and $W''/W'''$ is
+finitely generated abelian.
+
+For $F$, the commutator subgroup acts freely on the
+amalgam tree and the quotient has $2+3$ vertices and
+six edges. Hence $F'$ is free of rank two. Map $F$ to
+the orientation-preserving honeycomb group, with the
+vertex rotation and the half-turn about the midpoint
+of an incident edge as in \cite[\S3]{S}. These generate
+that group. The commutator image is its translation
+lattice since rotation by $\pi/3$ minus the identity
+is a lattice automorphism. The resulting surjection
+of free abelian groups of rank two on $F'/F''$ is an
+isomorphism, and so is the map on the two abelianizations
+of order six.
+\end{proof}
+
+In the first table, $F''$ is the group of covering
+transformations from the cubic tree to the honeycomb.
+Its abelianization is the first integral homology of
+that graph, and the conjugation action factors through
+the geometric action of $\Lam$. Finite integral cycles
+have as basis the counterclockwise face boundaries.
+For example the full planar tiling is contractible,
+so its cellular boundary map from finite two-chains
+to one-cycles is an isomorphism. Translations act
+regularly on this basis. Taking a face center as origin
+gives the asserted Laurent module $A=R$, with translations
+acting by monomial multiplication and $c$ by substitution.
+In particular $\Gam$ gives the integral homology cover.
+Its proper quotient $\Lam$ is bipartite, and so is every
+$\Gam/I$ because the sign homomorphism factors through
+$\Lam$.
+
+Every nontrivial normal subgroup of $\Lam$ has finite index.
+If it meets the lattice nontrivially, use irreducibility
+of the rational rotation. Otherwise it centralizes the
+lattice and is trivial by faithfulness of the rotation.
+Consequently any quotient of $\Gam$ by a kernel projecting
+nontrivially to $\Lam$ is virtually finitely generated
+abelian, with the image of $A$ of finite index.
+
+All the table quotients just described are residually
+finite. Indeed $F'/F'''$ is a finite-index finitely
+generated metabelian subgroup of $\Gam$. Use residual
+finiteness of finitely generated metabelian groups
+\cite{H} also on its images, and intersect finitely many
+conjugates of finite-index separating subgroups. All
+these finite quotients have derived length at most three.
+Furthermore every normal subgroup of $\Gam$ is finitely
+normally generated, by Noetherianity for the intersection
+with $A$ and finite generation of subgroups in $\Lam$.
+The same is immediate for the other six groups. Hence
+the entire marked spaces of quotients at derived length
+at most three are countable compact spaces, and every
+normal subgroup is determined relative to this class of
+finite groups. The formula of \cite[Theorem 1.1]{G} for the
+rank is therefore
+\begin{equation}\label{e:rec}
+     \ell(G)=\sup\{\ell(G/L)+1:L\triangleleft G,\ |L|=\infty\}.
+\end{equation}
+We write $\ell(G)$ for the rank of the corresponding
+marking in its table, before any clopen restrictions.
+This formula also proves that virtually abelian quotients
+have finite rank, given by the number of rational
+constituents in a normal lattice as in \cite[Lemma 4.1]{G}.
+Only markings $\Gam/I$ can have transfinite rank.
+
+\section{Multiplicity of the face relations}\label{s:module}
+We give some details on the finite term $a(I)$. They also
+allow its use for ideals with both rational and finite-field
+components. Write $I=gJ$. The ring $R$ is a Noetherian
+unique factorization domain of dimension three. By the
+definition of $g$, $J$ is in no height-one prime. Thus
+$V(I)$, isomorphic to $R/J$ as an $R$-module, has support
+of dimension at most one. Use the actual action of $c$
+on $(g)/I$ throughout, allowing the unit $cg/g$ when using
+coordinates in $R/J$.
+
+Put $S=R^{C_6}$ and let $D=R\rtimes C_6$ be the skew group
+ring, with $cr=c(r)c$. Then
+\begin{equation}\label{e:local}
+ a(I)=\sum_{\substack{\mathfrak p\in\supp_S V(I)\\
+                         \dim S/\mathfrak p=1}}
+          \operatorname{length}_{D_{\mathfrak p}}
+                                   V(I)_{\mathfrak p}.
+\end{equation}
+Indeed $S$ is central in $D$ and $R$ is finite over $S$.
+One can first take the finitely generated subring of
+invariants generated over $\Z$ by the coefficients of the
+orbit polynomials of the four Laurent generators. The
+generators are integral over it, so $R$, and then $S$,
+are finite modules over that Noetherian ring. Thus $S$
+is of finite type over $\Z$ and dimension of support
+is preserved under the finite integral extension.
+The displayed primes are among the finitely many minimal
+primes of the support. At each, the localized module has
+finite length already over $S_{\mathfrak p}$.
+A subquotient has zero total length there exactly when
+it is finite, by dimension zero and the finite residue
+fields of a finite type $\Z$-algebra. Localization is exact,
+so every infinite successive quotient uses at least one
+unit of this total. Conversely choose a composition series
+in each localization and take inverse images, imposing
+one new step at a time. A condition in one localization
+does not change the other localizations, since the quotient
+imposed has annihilator containing a power of that prime.
+The final residual submodule is finite. This proves
+\eqref{e:local} and additivity of the same count for
+subquotients.
+
+\begin{lemma}\label{l:height}
+For $I\ne0$ one has $\ell(\Gam/I)=h(I)$.
+\end{lemma}
+\begin{proof}
+Induct in the recursion \eqref{e:rec}. First take an
+infinite kernel in the remaining face module. This amounts
+to passing from $I$ to $I'\supseteq I$ with $I'/I$ infinite.
+Then $g'=\gcd(I')$ divides $g$. Either $d$ drops or the
+two greatest common divisors agree up to a unit. In the
+latter case $I'/I\subseteq V(I)$ and $a$ drops by at least
+one. Both operations strictly decrease $h$.
+
+If the kernel projects nontrivially to $\Lam$, the new
+rank is finite. For $d>0$ this suffices. For $d=0$ one
+has $V(I)=R/I$. The image of this module has finite index
+in the quotient group. Its rational irreducible constituent
+count is at most $a(I)$, since a composition series in the
+rational vector space pulls back to a chain of invariant
+submodules with infinite successive quotients. This proves
+the upper bound also in this case.
+
+For the reverse bound note that $\ell(\Lam)=1$ by rational
+irreducibility. If $a(I)>0$, a chain of maximal length in
+$V(I)$ gives a first infinite submodule $I'/I$ consuming
+exactly one unit, by \eqref{e:local}, with $g'=g$ up to a
+unit. This gives the successor step of the formula.
+For $d=0$ and $a=0$, the quotient onto $\Lam$ and monotonicity
+of rank suffice.
+
+It remains to reach $\oo\cdot d$ for $d>0$. By monotonicity
+we may pass from $I$ to $(g)$. Write $g=h_0 f$, with $f$
+the product of a single orbit of primes, each taken once.
+Both factors are invariant up to units. Choose a Laurent
+polynomial $u$ also invariant up to units, relatively prime
+to $f$, such that $R/(f,u)$ is infinite. For $f$ an integer
+prime use the product of the rotations of $X-1$. Otherwise
+use an integer prime large enough that $f$ keeps at least
+two terms on reduction. In both cases the resulting nonzero
+nonunit equation over a finite field has quotient of
+dimension one. For $n\ge1$ put
+\[
+                     I_n=(g,h_0 u^n).
+\]
+Its greatest common divisor is $h_0$, and $I_n/(g)$ is
+infinite since multiplication by $h_0u^n$ identifies it
+as an $R$-module with $R/(f)$. Its small-dimensional part
+\[
+                    V(I_n)=(h_0)/I_n\simeq R/(f,u^n)
+\]
+has at least $n$ infinite steps by the invariant powers
+of $u$. Each layer is $R/(f,u)$ as an $R$-module because
+$u$ is a non-zero-divisor modulo $f$. Thus the ranks of
+the quotients by $I_n$ are cofinal in $\oo\cdot d$ by
+induction. This proves the lemma.
+\end{proof}
+
+For $I=0$, every infinite-kernel quotient has rank
+strictly below $\oo^2$ by the lemma and the finite-rank
+cases. The ideals $(2^k)$ have rank $\oo\cdot k$.
+This proves $\ell(\Gam)=\oo^2$.
+
+\section{The spectral ranks}\label{s:spectrum}
+\begin{proof}[Proof of Theorems~\ref{t:main} and \ref{t:formula}
+apart from the search]
+All table markings are limits of finite models in the class,
+and each price is realized on the indicated countable group.
+For the upper inclusion on the derivatives pass to the
+finite disjoint union of compact table spaces. Each
+derived price has a marking of at least that rank, by
+compactness and continuity. This applies in $U$ ignoring
+the exceptions of empty second derivative there. A price
+of rank at least $\oo$ thus has a lift of the form $\Gam/I$.
+All such lifts are bipartite and give prices at most $T_3$.
+
+Conversely the first bipartite table alone transfers every
+rank to a lower bound on the price rank by
+\cite[Theorem 2.1]{G}. In particular there is no loss by
+restricting the marking to the sign kernel. The unquotiented
+group $\Gam$ is the only marking at its rank, is the
+largest price on this table, and has lower price than the
+tree since $F'''\ne1$ and all returns added are even.
+Use the tree enclosure of \cite{S} for the upper number
+in Theorem~\ref{t:main}. The lower bound follows from
+\cite[Theorem 1.1]{D}, which leaves only three first
+accumulation points through $1.33753$, all strictly below
+that cutoff. Now the closed first bipartite table is well
+ordered by \cite[Theorem 2.1]{G}. Its order topology agrees
+with the subspace topology by compactness. Since its last
+point is the unique point surviving to step $\oo^2$, its
+order type is $\oo^{\oo^2}+1$ by Cantor normal form.
+
+Finally $h(I)\ge\oo\cdot k$ for $I\ne0$ exactly when
+$d(I)\ge k$. Pass to the larger ideal generated by the
+product of any $k$ of the prime orbits in the greatest
+common divisor, counted with multiplicity. This strictly
+lowers price unless that was already the ideal.
+The zero ideal also cannot minimize at a finite $k$.
+Compactness gives attainment, proving \eqref{e:min}.
+\end{proof}
+
+\section{A finite search for each multiple of omega}\label{s:search}
+Here we reduce the right side of \eqref{e:min} to a
+computable finite list of exact group prices. No separation
+assumption on their numerical values is needed. Take
+$s_*=s_{(2^k)}<T_3$. Choose $n$ large enough that
+\[
+      \sqrt2\sum_{j>n}\left|\binom{1/2}{j}\right|
+                            <T_3-s_* .
+\]
+All the terms of the difference from the even-return
+counts have the same sign. Thus one may use any positive
+initial partial sum for the right side, and the binomial
+tail is given by one minus the corresponding finite sum
+of absolute coefficients starting at one.
+
+List every closed walk in the honeycomb of length at most
+$n$ from the root. Compute its integral face chain $v\in R$,
+discarding zero. Factor each of these nonzero Laurent
+polynomials. Retain the divisors $g$ up to units having
+exactly $k$ prime orbits with multiplicity and invariant
+principal ideal. The minimum among the corresponding
+$s_{(g)}$ is the required minimum.
+Indeed any price no greater than $s_*$ must have gained
+at least one return of length at most $n$ relative to
+$\Gam$. Such a return projects to a listed walk and has
+$v\ne0$ with $g\mid v$. Conversely the price on a candidate
+can be computed to arbitrary precision using just these
+divisibility tests at increasing lengths and the same
+binomial tail bound. This gives both a finite minimum
+formula and uniform computability of these endpoints.
+
+The search is much smaller in principle than a search
+over all group presentations. For example at the first
+multiple one keeps only a single rotation orbit of a
+prime divisor of a nonzero face chain. Which orbits
+minimize at successive multiples of $\oo$? The rank
+calculation alone does not compare incomparable ideals.
+
+\begin{thebibliography}{D}
+\bibitem{D}\href{decagon.tex}{The third accumulation point of indicator norms on finite groups}.
+\bibitem{F}\href{foster.tex}{Small cubic incidence costs from local symmetry and return bounds}.
+\bibitem{G}\href{group-derivatives.tex}{Every derived set of the bipartite cubic group prices and the minima without bipartiteness}.
+\bibitem{H}\href{effective.tex}{Effective finite tests, rounding and signed coset bounds for Fourier--Stieltjes norms}.
+\bibitem{O}\href{ordinal.tex}{Transfinite accumulation with two cosets}.
+\bibitem{S}\href{fourth.tex}{Six shifts and four derived steps for intervals below the balanced cubic tree}.
+\end{thebibliography}
+\end{document}

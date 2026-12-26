@@ -1,0 +1,647 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.81in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cost}{\mathsf s}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Lef}{\mathcal L}
+\newcommand{\Rf}{\mathcal R}
+\newcommand{\Cyl}{\mathcal C}
+\title[The first perfect group cost]{Finite relations at the first perfect group cost\\
+and the obstruction in the finite residual}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+For the closure from finite groups the first perfect price
+is the minimum of a spectral mean over infinite bipartite
+cubic actions with a relation property. Every finite list
+of their relations admits a finite model missing another
+relation. Each such action gives Cantor sets of higher
+prices arbitrarily close to its own. The same infimum on
+amenable actions gives the first perfect price for both
+residually finite and locally embeddable amenable groups.
+If the unrestricted amenable threshold is lower, all
+variation below it is confined to the finite residual in
+countably many fixed finite presentations. We characterize
+this alternative using masses of normal subgroups of a
+single amenable group.
+\end{abstract}
+\maketitle
+
+\section{The variational problem}
+
+For a set of real prices $S$ write
+\[
+       b(S)=\inf\{x: S\cap(-\infty,x)\ \text{is uncountable}\}.
+\]
+Use $+\infty$ for an empty infimum. In the settings below
+this equals the infimum of the minima of Cantor subsets
+of $S$. For closed $S$ with uncountably many points it is
+the minimum of the perfect kernel. For a nonclosed set we
+make no assumption of attainment.
+
+Use the following four spectra of indicator norms, with the
+ordinary translation Schur norm on the amenable groups.
+Write $b_{\rm fin}$ for $b$ of the \emph{closure} of the
+finite-group spectrum and $b_{\rm am}$ for $b$ of the
+actual amenable spectrum. Write $b_{\rm rf},b_{\rm lef}$
+for the actual amenable spectra restricted to residually
+finite groups and to groups locally embeddable in finite
+groups, respectively. For the latter two restrictions we
+use the faithful group on the reduced connected graph.
+Equivalently in the variational results one can take the
+indicator on that group itself. We discuss this convention
+in Section~\ref{s:actions}.
+
+The finite list of spaces of marked groups used in the
+theorems is the seven cubic tables in \cite[\S2]{F}.
+Each is given by a fixed finite amalgam
+\[
+                        W=B*_K J ,
+\]
+with $[B:K]=3$, $[J:K]=2$ and $t\in J\setminus K$.
+We use its marked quotients with the prescribed local
+action on the simple cubic coset graph $X$ on the left
+cosets of $B$, taking the translates of $\{B,tB\}$
+as edges. This includes $W=C_3*C_2$ for regular actions
+on arcs. Write
+\[
+          \cost(X)=\tau\sqrt{2I+2P_X},
+\]
+where $P_X$ is simple random walk and $\tau$ the vertex
+state. A marked group is specified by its kernel
+$N\triangleleft W$. Put
+\[
+  D(E)=\bigcap\{\ker\phi:\ \phi:W\longrightarrow Q,\quad
+                       Q\ {\rm finite},\ E\subseteq\ker\phi\}.
+\]
+Consider the relation property
+\begin{equation}\label{e:escape}
+     \text{for every finite }E\subseteq N,\qquad
+                          N\not\subseteq D(E).
+\end{equation}
+This tests the existence of finite models missing a
+further relation. No spectral calculation occurs in the
+test. It does not ask that the finite models separate
+the nonrelations.
+
+\begin{theorem}\label{t:finite}
+The first perfect value in the finite-group closure is
+\[
+ b_{\rm fin}=
+   \min\{\cost(X(W/N)): W/N\text{ is bipartite, locally
+            embeddable in finite groups and satisfies \eqref{e:escape}}\}.
+\]
+Here and below bipartite means that the coset graph is
+bipartite. All groups in this minimum are infinite.
+Above the price of every eligible graph, arbitrarily
+close to it, are Cantor sets of prices in the finite-group
+closure. Every minimizing kernel is maximal by inclusion
+among eligible kernels in its table. Every proper bipartite quotient
+with the same table which is locally embeddable in finite
+groups has kernel $D(E)$ for a finite set $E$.
+\end{theorem}
+
+\begin{theorem}\label{t:amenable}
+One has
+\[
+ \begin{split}
+ b_{\rm am}\ \le\ b_{\rm rf}=b_{\rm lef}
+    &=\inf\{\cost(X(W/N)):W/N\text{ is bipartite, amenable
+                                    and satisfies \eqref{e:escape}}\}.
+ \end{split}
+\]
+The same infimum results by also requiring residual
+finiteness. Above each eligible price one obtains Cantor
+sets of actual amenable prices arbitrarily close to it.
+If the marked group is locally embeddable in finite groups,
+those Cantor sets can be made of residually finite amenable
+prices. Moreover $b_{\rm fin}\le b_{\rm rf}$.
+\end{theorem}
+
+For regular actions on arcs alone each assertion holds
+using just the first table and six shifts, and likewise
+for any fixed sublist of tables whenever there are
+uncountably many prices and the stated infima are below
+the tree value. The proof gives an explicit way to
+construct the Cantor sets by retaining a subsequence of
+finite tests.
+
+Here is the obstruction to extending the formula of
+Theorem~\ref{t:amenable} directly to $b_{\rm am}$.
+Write $\Res(G)$ for the intersection of the kernels
+of all maps from $G$ to finite groups.
+
+\begin{theorem}\label{t:obstruction}
+Every amenable cubic action of price strictly below
+$b_{\rm rf}$ has a finite list $E\subseteq N$ such that
+\[
+               \langle\!\langle E\rangle\!\rangle_W
+                           \subseteq N\subseteq D(E).
+\]
+Thus the marked groups throughout this range belong to
+countably many families, each consisting of quotients of
+one finitely presented group $P=W/\langle\!\langle
+E\rangle\!\rangle$ by normal subgroups of $\Res(P)$.
+Within a family all maps of the marked generators to any
+fixed compact group are the same. Only one member of a
+family can be locally embeddable in finite groups.
+
+If $b_{\rm am}<b_{\rm rf}$, in every right neighborhood
+of $b_{\rm am}$ below $b_{\rm rf}$ there is a Cantor set
+of actual distinct prices on quotients of a \emph{single}
+finitely generated amenable group by subgroups of its
+finite residual. Both the common group and the quotients
+may be taken inside one such family, with one fixed word
+trivial on all its finite images and nontrivial on all
+the chosen groups. The quotients can agree with the
+common group through any prescribed finite radius.
+\end{theorem}
+
+We give the exact resulting mass criterion for $b_{\rm am}$
+in Section~\ref{s:mass}. This does not decide whether the
+finite-residual obstruction actually lowers the threshold.
+
+\section{Local actions and cost}\label{s:actions}
+
+We recall the reductions in \cite[\S2]{S} and
+\cite[\S3]{U}. Strictly below $3/\sqrt5$ the noncubic
+cases contribute only a countable closure. A balanced
+cubic action is transitive on arcs. On a graph with
+cycles its faithful group is a marked quotient of one
+of the seven tables above, by \cite[\S2]{F}. The tree
+itself contributes at most one balanced price. Conversely
+the graph price for such an amenable action is realized
+by the indicator of $B\sqcup Bt$ or its inverse by the
+balanced formula. Both the finite and the unrestricted
+amenable reductions pass to the faithful action. For
+the RF and LEF restrictions we make the restriction at
+this last step. Passing to an arbitrary quotient of
+an ambient RF or LEF group need not preserve these
+properties. For finite shifts, however, the restrictions
+on the ambient group give the same cubic price sets in
+this range, as explained below.
+
+The table conditions on the kernel are finite tests.
+Require the embeddings of $B,J$ and the intersection
+$B\cap tBt^{-1}=K$, with $t\notin B$. These give the
+cubic action by the coset description and faithfulness
+by the common-core condition of the table. They persist
+on passing to a smaller kernel. A quotient map preserving
+the table is a covering on coset graphs. If the kernel
+strictly increases, the covering is nontrivial, since the
+additional kernel meets $B$ trivially in the source.
+Equivalently the kernel of the covering action moves
+a vertex. The natural sign map $\epsilon:W\to C_2$
+kills $B$ and takes $t$ to the nonidentity. Bipartiteness
+is exactly $N\subseteq\ker\epsilon$. The bipartite double
+has kernel $N^+=N\cap\ker\epsilon$, with the same graph
+in the bipartite case.
+
+The cost depends continuously on the kernel in the
+topology of eventual agreement on each word. Indeed
+vertex identifications and neighbors in any fixed ball
+are decided by finitely many word tests, and the square
+root is uniformly approximable by polynomials. By the
+absolutely summable binomial coefficients a connected
+nonbipartite graph has strictly larger price than its
+bipartite double. All even returns agree and an odd
+return of positive coefficient is lost. On bipartite
+graphs a proper marked quotient strictly lowers cost.
+Every old return persists, at least one new return
+occurs by the covering description, and all nonconstant
+even coefficients are negative.
+
+For the finite-shift assertion above, take a connected
+component of the support with its stabilizer in the
+ambient group. This subgroup acts freely and transitively
+on the rows and likewise on the columns, before removal
+of repetitions. Each row and column has finitely many
+copies because each column and row has finite degree.
+Consequently the kernel of the action on the reduced
+graph is finite. A quotient of an RF group by a finite
+normal subgroup is RF by simultaneous separation of
+finitely many elements. The same holds for LEF. Indeed
+take a finitely generated subgroup of the quotient, lift
+its generators and adjoin all of the finite kernel.
+On sufficiently large finite models of the resulting
+subgroup the kernel copies form a normal subgroup, by
+checking their multiplication and conjugation by the
+generators. The finite quotient models then separate
+any prescribed finite list of distinct cosets. This
+justifies the finite-shift interpretation.
+
+The space of kernels for a table is compact, as a closed
+subspace of $\{0,1\}^W$. The LEF part is precisely the
+closure of its finite-index kernels. For a finitely
+generated marked group this is the finite-ball definition
+of local embeddability, since finite models can be
+required to satisfy the fixed finite presentation of $W$
+and the finite table tests. The amenable part is Borel
+by the F\o lner criterion. Each specified tolerance admits
+a finite witness checked on finitely many words and
+their nonidentifications. The RF condition is Borel
+as well, by quantifying over finite marked images for
+each nontrivial word. Thus the price sets here are analytic,
+so uncountability in an open interval implies existence
+of a Cantor set there by the perfect set theorem. The same
+fact also follows from the construction in
+Section~\ref{s:carrier} for amenable actions. The bounds
+of \cite{D,S} and the intervals in \cite{RF} ensure the
+thresholds under consideration lie strictly above
+$1.33753$ and strictly below the balanced tree value.
+
+\section{Independent finite tests}\label{s:finite}
+
+Condition \eqref{e:escape} passes to $N^+$. Indeed if
+$N$ contains an odd element $w$, include $w$ in the
+finite list of relations to be preserved. Any missed odd
+relation can then be multiplied by $w$ to give a missed
+even one. The double preserves amenability, LEF and RF,
+using the diagonal with $C_2$. For LEF kernels $N$ one
+has
+\begin{equation}\label{e:rigid}
+     \text{failure of \eqref{e:escape}}
+                \quad\Longleftrightarrow\quad
+                 N=D(E)\text{ for some finite }E\subseteq N .
+\end{equation}
+Indeed a sequence of finite models converging to $N$
+eventually kills all of $E$, so $D(E)\subseteq N$.
+In particular the exceptional kernels in \eqref{e:rigid}
+form a countable set. Finite-index kernels are exceptional
+by finite generation as subgroups. In fact there is an exact
+local alternative for bipartite LEF prices at a given marking.
+If $N=D(E)$, every sufficiently close bipartite LEF action
+is a quotient of this one, hence has price no larger.
+Otherwise the next lemma gives perfect sets strictly above
+it in every neighborhood, even using finite extensions for
+the individual one-test changes.
+
+\begin{lemma}\label{l:cantor}
+Let $N$ be bipartite and satisfy \eqref{e:escape}. It is
+the least-price point in a Cantor family of marked covers
+whose prices are all distinct. The family can be confined
+to any prescribed neighborhood. If $W/N$ is amenable,
+all the covers are amenable. If it is LEF all the covers
+other than the starting one can be taken RF.
+\end{lemma}
+\begin{proof}
+There are finite marked images $\phi_i$ and words $w_i$
+such that
+\[
+  w_i\in N,\qquad
+  \phi_i(w_i)\ne1,\qquad \phi_j(w_i)=1\quad(j\ne i),
+  \qquad \phi_i(w)=1\ \text{eventually for each }w\in N .
+\]
+To construct them, let $K$ be the intersection of the
+earlier finite kernels. Take a finite transversal in $N$
+of $N\cap K$. Add it to the finite test set along with
+the earlier $w_j$, an increasing exhaustion of $N$ and
+all its elements in any fixed initial ball. A finite
+model killing this set but missing some relation in $N$
+must miss one in $N\cap K$, by division by a transversal
+element. Take that as $w_i$. When $N$ is LEF, take also
+the diagonal with a finite approximation matching the
+prescribed relations and separating the nonrelations
+in the first $i$ balls. Thus in that case we can require
+$\ker\phi_i\to N$.
+
+For $U\subseteq\mathbb N$ put
+\[
+                        N_U=N\cap\bigcap_{i\in U}\ker\phi_i.
+\]
+This is continuous in $U$ by eventual vanishing, and
+inclusions of sets give strict reverse inclusions of
+kernels by the private words $w_i$. The groups map onto
+$W/N$ with kernel a subgroup of the restricted direct sum
+of the finite images, since the image of each word of $N$
+is finitely supported. This gives the amenability assertion.
+When $\ker\phi_i\to N$, the intersection over any infinite
+$U$ is already contained in $N$, giving residual finiteness
+of the cover.
+
+Take a Cantor subset of $[0,1]$ with minimum zero and
+avoiding an enumerated dense sequence $d_i$ in $(0,1)$.
+Use $U_x=\{i:d_i<x\}$. This gives a continuous strictly
+nested family, infinite away from zero. Prices strictly
+increase by the bipartite covering argument, so the price
+image too is a Cantor set, as required.
+\end{proof}
+
+There is also a way to go downward from an amenable
+example satisfying \eqref{e:escape} to an LEF one.
+We include the local-action issue in the proof.
+
+\begin{lemma}\label{l:down}
+Every bipartite $W/N$ satisfying \eqref{e:escape} has
+a bipartite LEF quotient $W/M$ in the same table satisfying
+\eqref{e:escape}. Thus $\cost(X(W/M))\le\cost(X(W/N))$.
+\end{lemma}
+\begin{proof}
+Take finite models killing increasing exhausting lists
+of relations of $N$, each missing at least one other
+relation in $N$. Include $\epsilon$ by a diagonal product.
+Extract a convergent subsequence of kernels, with limit
+$M$. Then $N\subseteq M\subseteq\ker\epsilon$. Every finite
+list in $M$ eventually holds in these models, which all
+miss some element of $N$, so $M$ has \eqref{e:escape}.
+In particular $W/M$ is infinite.
+
+In fact every infinite quotient of a table group $W$
+preserves its table. To see this write bars for images.
+If $\bar B=\bar K$ or $\bar J=\bar K$ the quotient is
+finite. Otherwise both prime indices persist. The kernel
+intersects both $B,J$ inside $K$ since it preserves their
+indices over $K$. The common intersection is normal in
+both, so trivial by the table condition. Finally if
+$\bar B\cap\bar t\bar B\bar t^{-1}$ strictly contains
+$\bar K$, it equals $\bar B$ by the prime index. Then
+$\bar t$ normalizes $\bar B$ and its square belongs to
+$\bar B$, again giving a finite group. Thus the finite
+table tests pass at the limit, hence eventually in the
+models. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{t:finite}
+and \ref{t:amenable}]
+By the countable exceptions \eqref{e:rigid}, any interval
+containing uncountably many LEF prices in the low range
+contains a price of an action with \eqref{e:escape}.
+Pass to the double if necessary to get a bipartite
+example of no higher price, preserving the condition.
+This works also within the amenable LEF or RF classes.
+Conversely every eligible LEF graph gives Cantor sets
+arbitrarily close above it by Lemma~\ref{l:cantor}.
+All these prices are in the finite-group closure.
+In the amenable setting they are actual RF prices apart
+from the possible starting point. For arbitrary amenable
+graphs satisfying the condition use Lemma~\ref{l:down}
+first to get the same upper bound on $b_{\rm rf}$. The
+countable exceptions can be removed again among the RF
+covers, so the infimum is unchanged if RF is required.
+The inequality $b_{\rm fin}\le b_{\rm rf}$ follows by
+finite quotients separating balls. This proves the
+infimum assertions.
+
+For attainment in Theorem~\ref{t:finite}, the preceding
+argument gives uncountably many bipartite LEF prices
+arbitrarily close above $b_{\rm fin}$. In one fixed table
+take an action of price $b_{\rm fin}$ every neighborhood of
+which gives uncountably many such prices arbitrarily close
+above that value. This follows by compactness, or by
+repeatedly taking one cell of a finite clopen partition
+with this property and shrinking the diameters to zero.
+If this kernel were $D(E)$, all nearby LEF kernels
+would contain it by \eqref{e:rigid}, so their bipartite
+prices could only be smaller or equal. This is impossible.
+The minimizing kernel therefore satisfies \eqref{e:escape}.
+A strictly larger eligible kernel has strictly smaller price,
+proving maximality and the assertion on proper bipartite
+quotients by \eqref{e:rigid}.
+\end{proof}
+
+\section{One amenable group carries the variation}\label{s:carrier}
+If an amenable marked group has price below $b_{\rm rf}$,
+it cannot satisfy \eqref{e:escape} by Theorem~\ref{t:amenable},
+applied to the double if necessary. Thus it has the finite
+list in Theorem~\ref{t:obstruction}. In the associated family
+the same maps to finite groups factor through every member,
+by the two inclusions. Consequently the same holds for maps
+to compact groups, by residual finiteness of finitely
+generated linear groups applied to finite-dimensional unitary
+representations, and Peter--Weyl. Equation \eqref{e:rigid}
+gives the LEF assertion.
+
+The following point permits a reduction from an arbitrary
+family of amenable groups to the normal subgroups of just
+one amenable group. Unrestricted diagonal products of
+amenable groups would not suffice.
+
+\begin{lemma}\label{l:carrier}
+Let $\mathcal P$ be a collection of normal subgroups of a
+finitely generated group $W$, with all quotients amenable.
+Suppose a continuous real function on the space of kernels
+has uncountably many values on $\mathcal P$. Then there
+is a Cantor set $\mathcal K$ in $\overline{\mathcal P}$
+on which the function is one-to-one, with
+\[
+                     W/\bigcap_{N\in\mathcal K}N
+                               \quad\text{amenable}.
+\]
+One may require all the kernels and their intersection
+to agree through any prescribed finite initial ball.
+\end{lemma}
+\begin{proof}
+Start with one clopen cylinder of agreement on this ball
+with uncountably many values. Construct a binary tree of
+clopen cylinders, each with uncountably many values from
+$\mathcal P$, with diameters tending to zero and with
+disjoint closed ranges of values on the two children.
+For this splitting choose two disjoint open intervals
+with disjoint closures each meeting the current values
+uncountably. Take small cylinders mapping into them using
+a countable basis. Within each child pick a member of
+$\mathcal P$ every neighborhood of which still meets
+$\mathcal P$ in uncountably many values there. Such a
+choice is possible by removing the countable union of
+basic neighborhoods with countable image.
+
+At the $j$th level the quotient by the intersection of
+these finitely many chosen kernels is amenable as a subgroup
+of a finite product. Fix a finite F\o lner witness with
+error $1/j$ for a fixed generating set in this quotient.
+The test is preserved by agreement on a finite set of
+words. Shrink all the level cylinders around the chosen
+members to impose that agreement on each member separately.
+For any selection of nonempty sets of kernels in every
+cylinder, their \emph{total intersection} agrees with the
+finite intersection on these words. One failed test in
+one cylinder suffices for a failure, and a true test holds
+throughout every cylinder. All cylinders still have
+uncountably many values. Continue the construction.
+The branch limits form the desired Cantor set, and their
+total intersection has a F\o lner witness at every level.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{t:obstruction}]
+In the indicated right neighborhood there are uncountably
+many actual prices. Select a smaller closed subinterval
+there with uncountably many, and one table and one finite
+list $E$ as above. Drop the one possible LEF action.
+By countability of words we may require some fixed
+$w\in D(E)$ to remain nontrivial while retaining uncountably
+many prices. Apply Lemma~\ref{l:carrier}, using the cost
+on the clopen table space, with the initial radius chosen
+also to ensure the common group's price remains in the
+desired neighborhood by uniform continuity. The inclusions
+between the normal closure of $E$ and $D(E)$ pass to the
+closure and to the intersection, as does the failure of
+$w$. The resulting quotients are all amenable, and their
+kernels in the common group lie in its finite residual
+by the same inclusions.
+\end{proof}
+
+\section{An intrinsic test on the finite residual}\label{s:mass}
+
+For an amenable table action $G$, write $o=B$ and let
+$p_n$ denote its walk probabilities. Put, for $h\in G$,
+\[
+   \mu_G(h)=\sqrt2\sum_{n\ge1}(-1)^n
+                        \left|\binom{1/2}{n}\right|p_n(o,ho).
+\]
+This signed mass is absolutely summable, since
+$\sum_{h\in G}p_n(o,ho)=|B|$. For every normal subgroup
+$L$ giving a quotient in the same table,
+\begin{equation}\label{e:mass}
+              \cost(X(G/L))=\cost(X(G))-\mu_G(L\setminus\{1\}).
+\end{equation}
+Indeed the fiber of the root consists of the distinct
+vertices $ho$ with $h\in L$, and the walk lifts uniquely.
+For bipartite actions and $L\subseteq\Res(G)$ every
+nonidentity term on $L$ is strictly positive since the
+sign quotient is finite.
+
+Use word balls in $G$ with generating set $B\cup J$.
+For $R\ge10$ let $d_R$ be the infimum of $\cost(X(G))$
+over amenable table actions $G=W/N$ with the following
+two properties.
+\begin{enumerate}
+\item For some finite $E\subseteq N$ one has $N\subseteq D(E)$.
+\item The normal subgroups $L\le\Res(G)$ with
+$L\cap\operatorname{Ball}_R=\{1\}$ admit a probability
+law for which the random variable
+$\mu_G(L\setminus\{1\})$ has no atoms.
+\end{enumerate}
+The second test is on a compact space of subgroups of
+one fixed group. Equivalently the closure of the masses
+of \emph{finitely normally generated} such $L$ is
+uncountable. Indeed any $L$ is exhausted by the normal
+closures of finite lists in it, the mass is continuous
+by absolute summability, and an uncountable compact image
+admits a Cantor subset with an injective continuous
+choice of preimages by the binary-cylinder construction
+of Lemma~\ref{l:carrier} without the F\o lner tests.
+A diffuse law on this Cantor set suffices.
+
+\begin{cor}\label{c:mass}
+One has
+\[
+                  b_{\rm am}=\min\{b_{\rm rf},
+                                         \lim_{R\to\infty} d_R\}.
+\]
+For bipartite cubic prices alone the same assertion holds
+with $d_{10}$ in place of the limit, restricting the common
+groups to bipartite graphs. In that case possessing a
+strictly nested continuum of admissible normal subgroups
+of the finite residual suffices for the second test.
+\end{cor}
+\begin{proof}
+The ball avoidance ensures the table and leaves the first
+$\lfloor(R-1)/2\rfloor$ return probabilities unchanged,
+since a path of $n$ steps has a representative of length
+at most $2n$ and ending in the root coset allows one more
+letter. Thus the quotient prices in \eqref{e:mass} are
+within $O(R^{-1/2})$ of the original one, by the binomial
+tail. The second test gives uncountably many, proving
+$b_{\rm am}\le\lim d_R$. The reverse bound if
+$b_{\rm am}<b_{\rm rf}$ follows from
+Theorem~\ref{t:obstruction} with arbitrarily large prescribed
+radius and the preceding equivalence. In the bipartite
+case all quotient prices are at most the original one,
+so no tail estimate is needed. The finite-residual
+subgroups preserve bipartiteness. Strict nestedness gives
+distinct masses by strict positivity, as asserted.
+\end{proof}
+
+In particular any strict improvement on the RF threshold
+by amenable groups must involve a finitely presented
+amalgam quotient whose finite residual has uncountably
+many invariant subgroups. A finitely generated abelian
+or polycyclic finite residual cannot do this. More generally
+a maximal condition on invariant subgroups excludes the
+obstruction, since then every invariant subgroup is generated
+as such by a finite list. For example this applies to an
+abelian finite residual finitely generated as a module
+over a Noetherian quotient of the action ring.
+
+\section{When finite tests already give an interval}\label{s:interval}
+There is also a quantitative distinction between perfect
+sets and intervals in Lemma~\ref{l:cantor}. It uses only
+the distribution of lengths of the missed relations.
+Let $W/N$ be bipartite and use the finite tests there.
+For $u\in N\setminus\{1\}$ write $\ell(u)$ for the
+distance from $B$ to $uB$ in the coset tree of $W$.
+Give it mass
+\[
+          \nu(u)=\sqrt2\sum_{j\ge1}
+               \left|\binom{1/2}{j}\right|p_j^{\rm tree}(B,uB).
+\]
+This depends only on $\ell(u)$ and is comparable to
+$(1+\ell(u))^{-3/2}2^{-\ell(u)}$ by
+\cite[Lemma~2.1]{P}. Its sum is finite as in
+Section~\ref{s:mass}. Set
+\[
+  D_i=\{u\in N:\phi_i(u)\ne1\},\qquad
+  a_i=\nu\left(D_i\setminus\bigcup_{j\ne i}D_j\right),\quad
+  b_i=\nu(D_i).
+\]
+Thus $a_i>0$ by the private relations. The exact price on
+the diagonal indexed by $U$ is
+\[
+           \cost(X(W/N))+\nu\left(\bigcup_{i\in U}D_i\right)
+\]
+by lifting the even returns to the tree. Let
+$d_i=\nu(\bigcup_{j>i} D_j)$. These tail masses tend to zero
+by eventual vanishing.
+
+\begin{cor}\label{c:gap}
+If $a_i>d_i$ at every step, the family of prices is a
+Cantor set, with a gap at each binary decision. If instead
+\[
+                         b_i\le\sum_{j>i} a_j
+\]
+at every step, the image is the full interval from the
+initial price to the all-tests price. Under strict
+inequalities in this last condition, every interior
+price is attainable on an infinite selection of tests.
+\end{cor}
+\begin{proof}
+A first differing decision costs at least its private mass
+in the selected direction and the remaining choices can
+cost at most $d_i$ in the opposite direction. This proves
+the first assertion by continuity. In the second case,
+for every prefix consider the interval spanned by its
+two extreme completions. The two child intervals overlap
+since the next test adds at most $b_i$ and the tail adds
+at least the disjoint private masses. Iterating with a
+target in the intervals gives equality since their
+diameters tend to zero. With strict overlap an interior
+target can be kept interior at every step. If only
+finitely many tests were selected, the price would
+equal the lower endpoint after the last selection,
+a contradiction.
+\end{proof}
+
+The last criterion would give actual RF amenable intervals
+abutting the price of an amenable LEF action from above,
+possibly omitting the endpoint if that action is not RF.
+The minimum in Theorem~\ref{t:finite} alone forces the
+private relations, with no such quantitative control.
+Whether an interval starts at that minimum, or at the
+first perfect amenable price, remains open.
+
+\begin{thebibliography}{RF}
+\bibitem{D}\href{decagon.tex}{The third accumulation point of indicator norms on finite groups}.
+\bibitem{F}\href{foster.tex}{Small cubic incidence costs from local symmetry and return bounds}.
+\bibitem{P}\href{packing.tex}{Sharp width of the interval up to the tree under the one-sixth overlap condition}.
+\bibitem{RF}\href{amenable-right-rf.tex}{An interval about the balanced cubic tree on residually finite solvable groups}.
+\bibitem{S}\href{fourth.tex}{Six shifts and four derived steps for intervals below the balanced cubic tree}.
+\bibitem{U}\href{universal.tex}{The least indicator norm requiring an infinite group and its two finite neighbors}.
+\end{thebibliography}
+\end{document}

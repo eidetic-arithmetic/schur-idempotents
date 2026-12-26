@@ -1,0 +1,292 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title[A row-two accumulation window]{A window of the row-two accumulation set\\
+with a single branching vertex}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+We classify all infinite connected reduced masks with two ones
+per row at most and norm between $1.276829$ and $1.278215$.
+There is a single branching vertex in the graph on the columns.
+The least accumulation point in this window, of norm
+$1.2773392095$ to the indicated precision, has a unique infinite
+connected reduced realization and is a second accumulation point
+from above. Sixteen classes determined by the first singleton
+row and the lengths of the short arms have mutually separated
+norms and are separated from the remaining tail of values.
+\end{abstract}
+\maketitle
+
+\section{The window}
+For a zero--one matrix with at most two ones per row let $s$
+be its Schur multiplier norm on operators between complex
+coordinate Hilbert spaces. Let $D$ be the set of such norms,
+including infinite matrices. One may in addition impose any
+column bound at least three and any girth lower bound, including
+forests. All our statements about $D$ hold simultaneously for
+these choices. Girth and distances unless specified are for
+the bipartite graph of the matrix. A mark on a column adds
+a singleton row there.
+
+Use a ray starting at a column, with columns numbered $0,1,\ldots$
+in order. Add two disjoint finite arms at zero. For
+$S\subseteq\{1,2,\ldots\}$ always mark every column in $S$.
+Use the following two forms.
+\begin{itemize}
+\item $H(S)$ has arms of lengths two and four and no other
+marks.
+\item $F(S,E)$ has arms of lengths two and two, with any
+subset $E$ of their two tips marked as well.
+\end{itemize}
+Write $k=\min S$ with $\min\varnothing=\infty$. Put
+\[
+         I=(1.276829,1.278215),\qquad h=s(H(\varnothing)).
+\]
+
+\begin{theorem}\label{th:win}
+The connected infinite locally finite reduced masks with row
+bound two and norm in $I$ are exactly
+\[
+              H(S)\quad(k\ge8),\qquad
+              F(S,E)\quad(k=1,2).
+\]
+Here reduced means no zero or repeated rows or columns. Their
+norms constitute $D'\cap I$. Moreover
+\[
+ \boxed{\displaystyle
+        \min(D'\cap I)=h\in D'',\qquad
+        1.2773392094<h<1.2773392096.}
+\]
+Only $H(\varnothing)$ attains this minimum among these masks.
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Centers of enclosures of radius $10^{-9}$.
+For $H$ at $22$ the enclosure concerns first mark exactly $22$.
+Its upper endpoint bounds the entire class $k\ge22$.}
+\label{tab:win}
+\begin{tabular}{crl@{\qquad}crl}
+\toprule
+form& $k$& center&form& $k$& center\\
+\midrule
+$H$&8&1.2782113980& $H$&16&1.2774140105\\
+$H$&9&1.2780101022& $H$&17&1.2773912027\\
+$F$&1&1.2779646709& $H$&18&1.2773750503\\
+$H$&10&1.2778498638& $H$&19&1.2773637557\\
+$H$&11&1.2777231000& $H$&20&1.2773559378\\
+$H$&12&1.2776238546& $H$&21&1.2773505683\\
+$H$&13&1.2775472379& $F$&2&1.2773491536\\
+$H$&14&1.2774890766& $H$&22&1.2773469019\\
+$H$&15&1.2774457277\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}\label{th:order}
+For each displayed form and $k$ in Table~\ref{tab:win} all
+the corresponding norms lie strictly inside its enclosure.
+The order in the table, down the first column then down the
+second, is strictly decreasing independently of all other
+choices. The sixteen classes before $22$ and the one remaining
+class $H$ with $k\ge22$ give seventeen nonempty mutually
+separated compact subsets of $D'\cap I$.
+\end{theorem}
+
+For example $(1.276829,h)$ contains no accumulation point
+even with the column degree unrestricted. Every compact
+subinterval contains only finitely many row-two norms.
+
+\section{Shape and first mark}
+Regard a reduced mask as a simple graph on its columns,
+with an edge per two-entry row and marks for singleton rows.
+We use the following norm comparisons, verified below.
+Write $U=1.278215$.
+\begin{enumerate}
+\item A double ray marked at every column has norm
+$T_2<1.275$.
+\item The following have norms greater than $U$,
+where the central vertex is a column and the lengths are
+back in the bipartite graph:
+\[
+  (1,2,2,\infty),\qquad(2,5,\infty),\qquad(3,4,\infty).
+\]
+The same holds for an eight-cycle with a ray at one vertex
+and for $(2,4,\infty)$ with either an additional leaf or an
+additional two-edge arm at the middle column of the four-edge arm.
+\item $H(\{k\})$ has norm greater than $U$ for $1\le k\le7$.
+With both tips marked and all ray columns from $3$ onwards
+marked, $F$ has norm less than $1.276829$.
+\end{enumerate}
+
+Suppose the column graph contains a cycle. From a vertex of
+this finite cycle a ray leaves without returning to the cycle
+by local finiteness and connectedness. A triangle gives a
+six-cycle in the bipartite graph, of norm $4/3$ \cite{E}.
+A square gives the eight-cycle comparison. A longer cycle
+can be opened by discarding an edge row, keeping arms of
+lengths two and at least six at the chosen vertex. These
+are restrictions in the matrix sense since any extra edges
+of the column graph can also be discarded as rows.
+The $(2,5,\infty)$ test excludes this case.
+
+Thus the column graph is a tree. A path has norm at most
+$T_2$ by restriction. At a vertex of degree at least three
+choose an infinite direction and two other neighbors.
+The $(1,2,2,\infty)$ test forces degree exactly three and
+no mark at that vertex. The two other branches extend at
+most two column steps and at most one extends that far.
+In the depth-two case the $(2,5,\infty)$ and $(3,4,\infty)$
+tests exclude marks at the two tips. The middle column
+can neither have another child nor carry a mark. Thus the
+two branches have precisely one of the stated forms.
+Nor can there be another branching vertex along the chosen
+ray. Looking back from such a vertex, its finite branch in
+the direction of the first vertex would contain a fork.
+In particular it could neither be a single column nor the
+required unmarked path of two columns. This proves the
+shape assertion and the first mark exclusions.
+
+
+\begin{proof}[Proof of Theorems~\ref{th:win} and \ref{th:order}]
+The remaining numerical inputs are the two bounds on $h$
+and the enclosures of Table~\ref{tab:win}. It suffices to
+test a single mark for each lower bound and the full set of
+marks from $k$ onwards for each upper bound, using also both
+tip marks for the upper bound in form $F$. In particular the
+last upper test handles every $k\ge22$ in form $H$. Strict
+increase over $h$ for every nonempty $S$ follows from
+\cite[Theorem 1.1]{B}, and $h\in D''$ by
+\cite[Theorem 4.1]{B}.
+
+The identification with $D'$ follows by
+\cite[Theorem 1.2]{R}. For a forest and unbounded column
+degree, the reduced degree bound below $\sqrt2$ in
+\cite[Appendix A]{E} also allows a fixed finite column bound
+locally in norm, after reduction and finite approximation.
+All listed masks are reduced infinite trees with column
+degrees at most three.
+
+For compactness one can use a uniform exponential estimate.
+If the first $n$ ray columns agree in the two decorations of
+the same fixed end, take a maximizing probability for the
+larger norm. It exists by \cite[Lemma 2.1]{B} with
+$h$ there replaced by $T_2$. The estimate for its tail masses
+is uniform. Indeed with $R_j$ the mass from spine site $j$
+onwards including the leaves,
+\[
+ (1.276829-T_2) R_{j+1}\le 2\sqrt{p_jp_{j+1}}
+ \le 2\sqrt{(R_j-R_{j+1})R_{j+1}}.
+\]
+Thus $R_j\le C\theta^j$ for some $\theta<1$. Cutting just
+before the first possible difference bounds the norm by
+the larger of the common initial norm and $T_2$, plus
+$O(\theta^{2n})$. Both are bounded by the smaller norm.
+This gives continuity on the compact product of choices.
+\end{proof}
+
+In particular the cost of a first mark on $H$ obeys
+\[
+        c_1 e^{-C_1 k}\le s(H(S))-h\le C_2 e^{-c_2 k}
+                              \quad(k=\min S<\infty,\ k\ge8),
+\]
+uniformly over all later choices. For the lower bound use
+the optimizing mass estimate of \cite[Theorem 1.1]{B}
+and adjacent comparability in \cite[Lemma 2.1]{B}.
+
+\section{The periodic comparison}
+With normalized Lebesgue measure on the frequency circle put
+\[
+ x=2+2\cos u,\quad \beta=0.02253466947949527,\qquad
+ z=(\beta+(1-\beta)x)^{1/2}.
+\]
+Use the Laurent operator of symbol $z$ for the column Gram
+and the inverse Gram on row prescriptions. Thus
+\[
+  \int z\le T_2\le\max\left\{\int z,\int 1/z,\int x/z\right\}.
+\]
+For the lower bound take the periodic incidence path with
+$n$ columns and all marks. Give its columns equal masses
+$1/(2n)$, its edge rows masses $(1-\beta)/(2n)$ and its
+singleton rows masses $\beta/(2n)$. Fourier diagonalization
+in the trace test gives the average of $z$ over the $n$ roots.
+Removing the closing edge row changes the trace by $O(1/n)$
+and gives a restriction of the double ray.
+
+On $|\Im u|\le1/10$, $\Re(z^2)\ge\beta-
+2(1-\beta)(\cosh(1/10)-1)>0.012$. Thus the three integrands
+are analytic and bounded by $100$ there. Shifting contours
+bounds the absolute errors of their $512$-point averages
+by $200/(\exp(512/10)-1)$. The interval computation gives
+\[
+                   1.27499848771670<T_2<1.27499848771672.
+\]
+
+\section{Finite certificates}
+Run \texttt{python3 gates.py} with NumPy and python-flint.
+The inputs are in \texttt{gates.json.xz}. The periodic
+comparison alone uses Arb. The following inequalities use
+exact integers and rationals. For the lower bounds retain
+$55$ ray columns starting with zero. With $A$ the resulting
+mask and $p,q$ nonnegative integer vectors in row and column
+order, use an integer test matrix $C$. With $Z$ the largest
+absolute row sum of the smaller of $C^\top C,CC^\top$ the test
+is
+\[
+ 2\sum_{ij} A_{ij}C_{ij}p_i q_j
+                > t\sqrt Z(\|p\|^2+\|q\|^2).
+\]
+Here $Z>0$, so Schur multiplication of the contraction
+$C/\sqrt Z$ has norm greater than $t$. The vectors are stored.
+The code rounds a polar matrix of $\operatorname{diag}(p)A
+\operatorname{diag}(q)$ to propose $C$, and checks the
+inequality by sign and squaring.
+
+For all upper bounds except the bare $H$ use $174$ ray
+edges, multiplying the last $90$ spine entries by $1.0002$.
+For the bare $H$ use $151$ ray edges, multiplying the last
+$82$ entries by $1.00002$. Each stored symmetric column Gram
+$X$ in units $10^{-13}$ is tested for positive definiteness
+by positivity of the coefficients of $\det(xI+X)$, then for
+\[
+              X_{jj}<t,\qquad a^\top X^{-1}a<t
+\]
+at every column and every row prescription $a$. Here $t$ is
+the required upper endpoint. The weights are included in $a$.
+The labels $-k$ denote $F$ tests, positive $k$ denote $H$
+tests and zero the bare $H$.
+
+For the infinite extension use \cite[Lemma 2.2]{O} with
+$b=\cosh v$, $N$ the number of increased entries and
+$a$ their value. The required conditions are
+\[
+             b\,t_{\rm tail}<t,\qquad
+             2(a-1)\sinh^2(Nv)\ge1 .
+\]
+Use $(b,t_{\rm tail})=(1.00142,T_2)$ in the marked case
+and $(1.00320,4/\pi)$ for bare $H$. The recurrence
+$u_0=0$, $u_1=1$, $u_{i+1}=2bu_i-u_{i-1}$ gives
+$\sinh^2(Nv)=(b^2-1)u_N^2$. The same proof works with
+singleton rows on the overlap. Give each attached leaf the
+angle of its column, using the same unit entry in both
+factorizations so that the diagonal weighting on the edge is
+$\cos^2+\sin^2=1$. Only spine entries need to be lowered
+by averaging signs, which works on every tree by multiplying
+independent edge signs along root paths. The strict cost
+comparisons allow a slight decrease of $t$.
+
+\begin{thebibliography}{T}
+\bibitem{E} Etz--Gray, \href{https://github.com/Jason1649/Math/blob/main/staging/idempotent-norms/papers/row-degree/Row-Degree-and-Schur-Idempotent-Norms.tex}{Row degree and the set of norms of idempotent Schur multipliers}.
+\bibitem{B} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/balance.pdf}{Balance on an infinite incidence graph and second accumulation of Schur norms}.
+\bibitem{R} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/realization.pdf}{Connected realization of the entire Schur idempotent spectrum and its accumulation points}.
+\bibitem{O} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/extension7.pdf}{A connected Schur norm interval between two periodic patterns}.
+\end{thebibliography}
+\end{document}

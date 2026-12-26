@@ -1,0 +1,387 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.82in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\s}{\mathsf s}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\G}{\Gamma}
+\title[One profinite completion]{An interval of Schur norms with one marked profinite completion}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+On countable amenable groups having the same marked finite quotients
+and the same maps to compact groups, the translation Schur norm
+of six fixed words fills a neighborhood of the balanced cubic tree
+price. The groups are quotients of a single amenable group by
+submodules of a free module in its finite residual. All are marked
+limits of finite groups, with uniform approximation of the norms.
+On every interior level set one can assign freely a proportion
+tending to one of the independent coordinates at each large length.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Put $F=\langle a,t\mid a^3=t^2=1\rangle$. Use the markings
+$a,t$ also for quotients. We consider the Schur norm $\s(G)$
+of the translation mask of
+\[
+                  \langle a\rangle\sqcup\langle a\rangle t .
+\]
+Write $T=1.3380099181354214\ldots$ for the root value of
+$\sqrt{2I+2P}$ for simple random walk $P$ on the cubic tree.
+For a group $G$ write $\Res(G)$ for the intersection of the
+kernels of its maps to finite groups.
+
+\begin{theorem}\label{t:main}
+For any lower girth bound there are a finitely generated amenable
+quotient $G$ of $F$ and a closed interval $J$ with $T$ in its
+interior having the following properties.
+\begin{enumerate}
+\item The norms of a family of marked quotients $G_U$ of $G$
+fill exactly $J$. They have simple cubic coset graphs of the
+prescribed minimum girth. Their kernels in $G$ are elementary
+abelian for a common odd prime and lie in $\Res(G)$.
+\item All $G_U$ have the same marked finite quotients and the same
+marked profinite and Bohr compactifications. More precisely, the
+maps from $F$ to any fixed compact Hausdorff group that factor
+through $G_U$ are independent of $U$.
+\item Every $G_U$ is a marked limit of finite groups. The
+approximation to any fixed radius for the entire family uses
+quotients of a common finite marked group. The corresponding
+six-word norms converge uniformly.
+\item For each $x\in\operatorname{int}J$, continuum many pairwise
+nonisomorphic $G_U$ have norm $x$. Every $G_U$ has infinite
+finite residual and admits no finite presentation.
+\end{enumerate}
+\end{theorem}
+
+The difference between (2) and (3) is essential. Finite
+quotients of a given group impose all its relations. A marked
+approximation through a given length imposes just the correct
+relation tests through that length. In our case even the identities
+of all finite-dimensional unitary representations taken together
+miss the changes of norm. The argument also identifies the
+resolution of each change in the metric on marked groups.
+
+\section{Coordinates in the finite residual}\label{s:module}
+We use the construction and signed estimate of
+\cite[\S\S2--5,9]{E}. We give the structural details since the
+local labels and the two different graphs in that construction
+have different roles in this question.
+
+Fix a sufficiently large odd multiple $m$ of $21$. The first
+graph $H$ has a virtually abelian group acting regularly on arcs,
+with a rotation quotient $C_3$ and an infinite translation
+subgroup. The graph $Y$ is its cover recording signed edge counts
+modulo three. Write $\G$ for its lifted arc group, also a quotient
+of $F$. Its kernel over the arc group of $H$ is the group of
+finite mod-three cycles of $H$, acting by deck transformations.
+In particular that kernel is infinite, by taking disjoint
+translates of face boundaries.
+
+For large fixed odd prime $p$ let
+\[
+    N_0=3pm,\qquad D=m^5,\qquad
+    n=n_0,n_0+l,n_0+2l,\dots,\qquad
+    d_n=\lfloor 2^{\rho n}\rfloor,\qquad R_n=4n+12m .
+\]
+Here $l,\rho>0$ are fixed, $l$ is an integer, and $n_0$ is the
+first multiple of $l$ with $R_{n_0}\ge N_0-m/20$. The set $I$
+of choices contains $d_n$ paths up to translation at each length
+$n$. The constants and $m$ obey the conditions of \cite{E}.
+Each path in $H$ has distance at least its parameter difference
+divided by a fixed $L$. Its lifts to $Y$ give pairs of oriented
+cycles $A,B$ of length $3m$, going three times around faces at
+the two ends. The order of the ends is fixed. The pairs for
+one choice form a free transitive $\G$-set. Every walk in $Y$
+from the first cycle to the second uses every projected path edge.
+A conflict is an unordered pair of edges, one on each of these
+cycles. Every conflict belongs to just one pair.
+
+The group $G$ records the motion in $\G$ and products of edge
+labels along the path in $Y$. There are two kinds of tests.
+\begin{enumerate}
+\item A finite group reads the edge word on each conflict-free
+subset in a component over a ball of radius $D$ in $H$. There
+are only finitely many types up to translation and all their
+supports are finite. The singleton tests record each signed
+edge count modulo $p$.
+\item At every actual pair the group records the two vectors
+of counts $u,v$ on the two cycles modulo $p$ and a tensor $z$,
+with multiplication
+\[
+ (u,v,z)(u',v',z')=(u+u',v+v',z+z'+u\otimes v').
+\]
+The tensor records ordered crossings. For $U\subset I$ release
+each choice in $U$ by reducing $z$ at all its pairs modulo the
+line of $x_A\otimes x_B$, where $x_A,x_B$ are the full signed
+cycles. This gives $G_U$, with $G=G_\varnothing$.
+\end{enumerate}
+All these tests are equivariant. The group $N=\ker(G\to\G)$
+is locally finite since the orders of the finite groups are
+bounded for fixed $m$. Its elements are represented by loops
+with trivial final motion. If a word first returns after a
+release at a specified pair then the omitted tensor is nonzero
+on every pair of cycle edges. Each edge occurs at least twice
+since its total count vanishes modulo $p$. For any two opposite
+edges there must be four alternating occurrences, since otherwise
+a cyclic rotation groups their occurrences separately and gives
+zero cross term. Thus at least $R_n$ color steps are required,
+by the path condition. This applies whenever that tensor is
+nonzero in a word trivial in $G_I$.
+
+\begin{lemma}\label{l:free}
+As a module for conjugation by $\G$,
+\[
+       K=\ker(G\to G_I)=\bigoplus_{i\in I}\F_p[\G].
+\]
+The kernel for $G_U$ is the subsum on $U$. Furthermore
+\[
+                     K\subset [N,N]\subset \Res(G).
+\]
+\end{lemma}
+\begin{proof}
+Every element of $K$ has trivial local records and only central
+pair records on the specified lines. Only finitely many are
+nonzero since a word meets finitely many edges and each conflict
+determines its pair. The action of $N$ on these coordinates
+is trivial. For each actual pair the commutator of the first
+cycle with the second carried back along the lifted path is
+supported exactly on its line and generates it. Indeed in a
+local test at most one of the two cycles occurs, and in a pair test the
+commutator sees the tensor of the two count vectors. Uniqueness
+of conflicts excludes all other pair tests. Base both loops at
+the root using a common approach path if necessary. They are
+in $N$ since a closed color path in $Y$ has trivial motion,
+by the rotation quotient and the vertex stabilizer of order three.
+This proves the assertions about the lines, with bases transported
+using the free action on each orbit. In particular $K\subset[N,N]$.
+
+Take a map $\phi$ from $G$ to a finite group and $v,w\in N$.
+Fix finite edge supports of representative loops in $Y$.
+The projection of $\ker\phi$ to $\G$ has finite index, so
+contains infinitely many deck transformations above $H$.
+We show that for all but finitely many of these transformations
+$\gamma$, the first support and the translated second support
+meet no common local test and contain no conflict between them.
+
+For local tests this follows from finiteness of the supports and
+of the number of tests through each edge, and freeness of deck
+transformations on oriented edges. For a conflict with one edge
+fixed in $Y$ and the projection of the other fixed in $H$, the
+length $n$ of a witnessing path is bounded by $L$ times the
+distance in $H$ between the two projected edges plus $O_L(m)$.
+There are only finitely many such placed paths by local finiteness.
+For each, specifying a lifted cycle edge fixes the lift of its
+endpoint up to finitely many possibilities. This again excludes
+only finitely many deck transformations.
+
+Lift an allowed $\gamma$ to $b\in\ker\phi$. In the local factors
+$v$ and $bwb^{-1}$ commute by disjointness. In a pair factor
+conjugation within the label group changes only the central
+coordinate. The two count vectors of the translate have support
+on the translated edges, so absence of conflicts gives commutation
+there as well. Thus $\phi(v)$ and $\phi(w)$ commute.
+\end{proof}
+
+Even after all the releases, the image of $[N,N]$ is infinite.
+Take the two lifted cycles around adjacent faces through a
+common lifted vertex, and form the commutator of their turns
+based there. No two of their edges conflict, since the faces
+of any marked pair are at distance greater than $2m$. A local
+test on two edges, one exclusive to each cycle, detects the
+commutator. Indeed its word is a commutator of the two letters
+up to inversions. This is nontrivial in the defining group of
+the test by mapping the letters to the two generators of the
+upper unitriangular three by three group over $\F_p$, of
+exponent $p$. Thus all the power relations hold, and the
+finite test preserves nontriviality through length $D$.
+The commutator has trivial pair records and finite nonempty
+support among local records. Infinitely many translates can
+be taken with disjoint local supports by the same deck
+argument. Conjugation inside each factor preserves the support.
+
+The marked profinite assertion follows at once. A homomorphism
+from $G$ to a finite-dimensional unitary group has finitely
+generated linear image, residually finite by Mal'cev's theorem.
+It therefore also kills $\Res(G)$. Continuous unitary
+representations separate points of compact Hausdorff groups
+by Peter--Weyl. This gives the assertion for all compact targets.
+
+\section{Finite models without separating quotients}\label{s:finite}
+We give the approximation argument for arbitrary choices of
+release coordinates, including nonperiodic ones. We use the
+following elementary observation.
+
+\begin{lemma}\label{l:patterns}
+Let a residually finite quotient $B$ of $F$ act regularly on arcs
+of its cubic coset graph, retaining the rotation quotient.
+Fix finitely many patterns, each consisting of a finite set of
+oriented edges with labels in a finite group, read by inverses
+on reverse traversal and by identity elsewhere. Use all
+$B$-translates of every pattern as separate tests. An extension
+recording the motion and these tests can be modeled through
+any given word length by a finite quotient of $F$. The same
+model projects to the models with prescribed quotient tests on
+each orbit of patterns.
+\end{lemma}
+\begin{proof}
+Take a finite quotient $Q$ of $B$ retaining the rotation quotient,
+whose graph agrees on a ball large compared with the prescribed
+length $r$ and the maximum diameter $b$ of a support, say through
+$2(r+b+2)$. Such a quotient follows by separating a finite set
+of elements, including the tests for trivial motion. For each
+pattern take a copy of its group for every element of $Q$,
+using the projected labeled pattern translated by that element.
+The path products together with motion in $Q$ define a group
+homomorphism from $F$ to the semidirect product of these finite
+groups by $Q$, since motion translates the patterns, rotation
+at a vertex contributes no edge and a reversal cancels. Take
+its image. Passing to quotient tests is an equivariant operation
+on the factors and gives a quotient of this image.
+
+Each translated support meeting the path in the infinite graph
+is inside the ball of radius $r+b+1$. The corresponding test
+in the finite model has the same incidences. Conversely, for
+a finite test meeting the projected path, lift one incident
+oriented edge to the original path. The original pattern has
+a translate carrying its specified edge to that lift. Its motion
+projects to the desired element by regularity on arcs. The
+whole translated support now lies in the same ball, so all
+incidences agree. A stabilizer of a pattern causes harmless
+repetitions of tests. This proves the assertion.
+\end{proof}
+
+First $\G$ is residually finite. Indeed the arc group on $H$
+is finitely generated virtually abelian and thus residually
+finite. A nontrivial motion on $Y$ is detected either there
+or on a specified edge count modulo three. Project $H$ to a
+finite quotient retaining the rotation and injective on a ball
+containing the finite path and all its edges. The finite
+edge-count extension is a quotient of $\G$, since projecting
+sums the signed counts on the corresponding preimages. It still
+detects the movement. This also follows from the finite-support
+description of a cycle.
+
+For the extension of $\G$ keep the local tests and just the
+pairs for $n\le r$. These have finitely many patterns up to
+translation. Changes of coordinates by signed permutations in
+a test do not change the return it detects, so we may use copies
+indexed by the translating elements as in the lemma. For a word
+with at most $r$ color steps, the omitted pairs cannot see
+both cycles. With only one cycle the test requires the
+individual edge counts to vanish modulo $p$, already required
+by the singletons. Words in $a,t$ reduce to color steps and a
+final rotation, with one color step for each occurrence of
+$t$. Lemma~\ref{l:patterns} now proves the simultaneous
+finite approximation, including the marking. Choose the radius
+at least $m$ to keep the girth bound.
+
+The agreement of the first $r$ return probabilities suffices
+for uniform convergence of the norms by the balanced formula
+\cite[\S3]{U} and polynomial approximation of $\sqrt{2+2x}$
+on $[-1,1]$. In fact for $r\ge N_0$ the common odd face
+power persists, so $P\ge-1+N_0^{-2}$ on all the graphs by
+\cite[\S3]{E}. Truncating
+$2\sqrt{1-(1-x)/2}$ at degree $r$ gives a uniform error for
+the comparison of at most $4\exp(-r/(2N_0^2))$.
+
+\section{Intervals, size of a level set and continuous choices}\label{s:code}
+Let $f(U)=\s(G_U)$. Order the coordinates by nondecreasing
+$n$, breaking ties arbitrarily. Identifying $U$ with its bits
+gives the product topology. Agreement up to $n$ implies
+agreement of all color relations of length less than $R_{n+l}$
+by Section~\ref{s:module}, and hence $f$ is continuous. If two
+bit strings first differ at length $n$, the shortest color
+relation distinguishing their marked groups has length
+\emph{exactly} $R_n$. Indeed base the commutator for that pair
+at the start of its lifted path, translating this vertex to
+the root. Its color length is $4n+12m$ and no other coordinate
+affects this test.
+
+The estimate of \cite[\S9]{E} applies to arbitrary background
+choices. For a coordinate $i$ of length $n$ and $i\notin U$,
+\[
+    a_n\le f(U)-f(U\cup\{i\})\le b_n,\qquad
+    a_n=C^{-1}R_n^{-1/2}2^{-R_n}e^{-\epsilon n},\qquad
+    b_n=C R_n^{-1/2}2^{-R_n}e^{\epsilon n}
+\]
+where $\epsilon=e^{-cm}$ and $c,C>0$ are fixed independently
+of $m$. Thus $f$ is strictly decreasing under proper inclusion,
+and the oscillation upon fixing the coordinates of length
+less than $n$ is at most
+\[
+               \sum_{j\ge0}d_{n+jl}b_{n+jl}
+                     \le C' d_n b_n .
+\]
+In particular this gives an explicit modulus in the marked
+relation metric. Put $e_n=\lceil 2^{\rho n/2}\rceil$.
+For all sufficiently large $m$ and every available $n$ we have
+\begin{equation}\label{e:split}
+               e_n<d_n,\qquad e_{n+l}a_{n+l}>b_n .
+\end{equation}
+Indeed the ratio in the second inequality grows at least as
+a fixed constant times $\exp((\rho\log 2/2-2\epsilon)n)$,
+and $n_0$ tends to infinity.
+
+\begin{lemma}\label{l:choice}
+Freeze any bits, provided at least $e_n$ bits remain free
+at each length. The image of the remaining product is the
+closed interval between its values with all free bits one
+and all free bits zero. The two child intervals at each
+successive decision in the free bits overlap in their interiors.
+\end{lemma}
+\begin{proof}
+Associate to every free prefix the interval spanned by those
+two completions. At the next decision the gain from changing
+the tested bit is at most $b_n$. The change made by the next
+whole free level is at least $e_{n+l}a_{n+l}$. Thus the two
+child intervals overlap strictly and cover their parent.
+Following children containing the target gives equality in
+the limit since the oscillations vanish.
+\end{proof}
+
+Take $J=[f(I),f(\varnothing)]$. Its top is above $T$ by
+\cite[Lemma~4.1]{E}, with excess $2^{-N_0+o(m)}$. Even one
+drop at length $n_0$ exceeds twice this excess for large $m$
+since $R_{n_0}=N_0-m/20+O(1)$, so the bottom is below $T$.
+The lemma proves the range assertion. For $x\in\operatorname{int}J$,
+choose $n_*$ so large that the sum of the $d_n b_n$ over
+$n\ge n_*$ is less than the distance from $x$ to either endpoint.
+At each such length let $d_n-e_n$ bits be arbitrary. For
+every assignment, the top and bottom with the remaining bits
+free still strictly bracket $x$. Lemma~\ref{l:choice} applies.
+In particular the projection of this level set to all the
+arbitrary bits is onto. The fraction of these bits at each
+length tends to one.
+
+In fact this projection has a continuous section. More generally,
+let the arbitrary bits and the target vary continuously on a
+compact zero-dimensional space, with each target strictly inside
+the corresponding free interval. For every free decision the
+two requirements of lying in the interior of a child give an
+open cover, by strict overlap and continuity of the endpoints.
+A finite clopen partition subordinate to it allows a continuous
+choice of that bit. Iteration gives a continuous map into the
+product, with exactly the prescribed values by the oscillation
+bound.
+
+The groups in the level set have continuum many distinct
+markings by the distinguishing words. Each isomorphism type
+is countable and admits at most countably many marked pairs.
+A finitely presented group that is a marked limit of finite
+groups is residually finite. Indeed the finitely many defining
+relations eventually hold in the approximations and each
+nonidentity word eventually survives. This proves all of
+Theorem~\ref{t:main}.
+
+\begin{thebibliography}{E}
+\bibitem{E}\href{amenable-right-exact.tex}{Amenable attainment around the balanced cubic tree by changing commutations between two lifts}.
+\bibitem{U}\href{universal.tex}{The least indicator norm requiring an infinite group and its two finite neighbors}.
+\end{thebibliography}
+\end{document}

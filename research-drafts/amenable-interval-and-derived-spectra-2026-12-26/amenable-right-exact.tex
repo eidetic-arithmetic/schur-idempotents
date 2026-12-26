@@ -1,0 +1,1082 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.78in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cost}{\mathsf s}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\id}{\mathbf1}
+\newcommand{\LL}{\Lambda}
+\title[Amenable attainment around the tree]{Amenable attainment around the balanced cubic tree\\
+by changing commutations between two lifts}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+We use two covers of a periodic cubic graph. In the first,
+edge counts modulo three force every trip between two specified
+lifts to use all the edges of a long path. In the second, changing
+one commutation requires four such trips and two full circuits at
+each end. We obtain a signed estimate uniform over the other
+commutations. A short odd face power places the initial cost above
+the tree. All groups are amenable, including the limit in which
+infinitely many commutations have been changed.
+\end{abstract}
+\maketitle
+
+\section{The statement and the choices}
+
+Write $F=\langle a,t\mid a^3=t^2=1\rangle$, with colors
+$s_i=a^ita^{-i}$, $i=0,1,2$. For a quotient retaining the
+rotation quotient of order three, the graph on cosets of
+$\langle a\rangle$ is the Cayley graph of the color subgroup.
+Use
+\[
+          \cost(X)=\tau\sqrt{2I+2P_X},\qquad T=\cost(X(F)),
+\]
+where $P_X$ is simple walk and $\tau$ the root state.
+
+\begin{theorem}\label{t:main}
+For every prescribed lower bound on girth, a neighborhood of
+$T$ consists of actual costs on simple cubic graphs of at least
+that girth from countable amenable quotients of $F$. Each is the
+ordinary translation Schur norm for the six shifts
+$\langle a\rangle\sqcup\langle a\rangle t$.
+\end{theorem}
+
+The last implication uses the balanced formula \cite[\S3]{U}.
+Here is the plan. The initial graph $H$ has large odd faces of
+length $m$. Its edge-count cover $Y$ modulo three has face lifts
+of length $3m$. All further constructions keep the $p$th power
+of each lifted face trivial, for a large fixed odd prime $p$.
+Put
+\[
+                           N=3pm,\qquad D=m^5 .
+\]
+The initial excess over $T$ will be $2^{-N+o(m)}$. We reserve
+paths of lengths $n$ starting just below $(N-12m)/4$. At the
+two ends of each path use one face each. Allowing one more
+commutation between the lifts of these faces will give a drop
+of order
+\[
+                      (4n+12m)^{-1/2} 2^{-4n-12m}
+                                   \exp(\pm e^{-cm} n)
+\]
+up to constant factors. Here and below $\exp(\pm x)$ in a
+two-sided bound means a factor between $\exp(-x)$ and $\exp(x)$.
+The two shifts of size $12m$ have the same source. A walk
+accounting for a change must use each of the two lifted faces
+at least twice. To place the initial cost we must prevent other
+short walks from giving a larger error. For that purpose we use
+finite groups attached to bounded regions of $H$.
+
+\section{The graph and its marked paths}\label{s:paths}
+We detail the constants that may be fixed before sending $m$ to
+infinity. Use odd multiples $m$ of $21$. Let $H_0$ be the periodic
+graph group of \cite[\S3]{Dg}, a quotient of
+$\langle a,t\mid a^3=t^2=(at)^7=1\rangle$ with a free abelian
+translation subgroup of finite index and positive rank.
+Use the triangle group with $(at)^m=1$ and take its diagonal image
+in $H_0$, the rotation quotient $C_3$ and a finite quotient
+separating balls of radius $100D$ in the coset graph. The latter
+exists by residual finiteness of finitely generated linear groups,
+using the hyperbolic tessellation as in \cite[\S5]{S}. Denote
+the coset graph of the diagonal by $H$. It is virtually abelian
+in the sense that a virtually abelian group acts transitively
+with finite stabilizers. Its local $m$-gonal tessellation agrees
+with the plane tessellation to radius $50D$, at every vertex.
+The girth is $m$. The action is regular on arcs.
+
+\begin{lemma}\label{l:paths}
+There are constants $l,L,\rho,\beta>0$ independent of $p,m$
+and, for each sufficiently large $n$ divisible by $l$, at least
+$\lfloor2^{\rho n}\rfloor$ marked paths of length $n$ in $H$,
+taken up to the arc action, simultaneously, with these properties.
+\begin{enumerate}
+\item The distance between vertices on a path is at least their
+index difference divided by $L$. No path follows the boundary
+of any face for more than a fixed constant number of steps.
+\item Two different placed paths have fewer than
+$(1-\beta)$ times the smaller length in common edges, including
+all translates and distinct translates of one choice.
+A placed path means an actual translate in the graph.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Take a nonempty even cyclically reduced color word $U$ trivial
+in $H_0$ and a cyclically reduced color word $W$ giving a nonzero
+translation there. For the latter first use a translation lift
+in the color subgroup, taking a third power if necessary, and
+cyclically reduce. The translation subgroup here is normal.
+For $U$ one can use $(at)^{42}$. By inversion and rotation of
+colors arrange that both begin in 0 and end in 1. Use the blocks
+\[
+            (01)^b\,2\,U\,2\,(10)^b\,2\,U^{\pm2}\,2\,W\,2\,U\,2
+\]
+for a fixed $b$ very large relative to the fixed words. This
+bounds the displayed long alternating runs on both sides by
+the letter 2.
+The block length is $l$ and every block gives the same translation.
+Thus a segment has a linear lower bound on distance up to an
+additive constant, by projection to $H_0$. Short segments are
+geodesics by girth. This gives a fixed $L$. The face readings
+are the two periodic color patterns of period three, so the long
+runs in the blocks give the first assertion.
+
+In any match containing several complete blocks the long runs
+fix the color rotation. The two gaps between successive runs
+have different lengths, and the short gap between the two
+displayed runs contains $U$. Thus block positions align and
+reversal is impossible by $U\ne U^{-1}$, as in \cite[\S4]{Dg}.
+If all but $\beta n$ edges of a shorter path are shared, divide
+its shared edges into consecutive runs. They match consecutive
+edges of the other path, since both paths are simple. At most
+$O(\beta n+1)$ blocks fail to have a full aligned match, discarding
+a bounded number per interruption. All the long matches use the
+same block offset. Indeed, use an initial arc of an aligned block.
+Its translate determines the translating group element by arc
+regularity, and on projection to $H_0$ this element is the power
+of the nonzero translation given by the block offset. In
+particular offset zero in a self-match forces the identity.
+Choose $\beta$ small enough that at least $95$ percent of the
+shorter string must match at a single offset.
+
+To avoid this, choose independent fair bit strings in order of
+block count, one at a time. For each old string of length $j$
+and each offset, the probability of $95$ percent agreement is
+at most $2^{-.6j}$ by the binomial bound. The same estimate holds
+for a self-comparison at a nonzero offset. The equalities on a
+specified set of positions are independent since the comparison
+edges form disjoint paths. Missing positions count as failures.
+Assign local lemma weight $2^{-j/4}$, using the current length
+for self-comparisons. At any bit the sum of incident weights
+is at most $\sum_{j\ge j_0}Cj^2 2^{\rho lj}2^{-j/4}$, arbitrarily
+small for small fixed $\rho$ and large initial count $j_0$.
+Each event uses at most $2j$ fresh bits. The elementary local
+lemma as in \cite[\S3]{Fll} gives avoidance at every step.
+\end{proof}
+
+Here are local consequences used below. In a disk of the plane
+tessellation a circuit of length $r$ encloses at most
+$(r-6)/(m-6)$ faces by Euler's formula. Two faces share at
+most one edge. Each marked path meets each face in at most one
+interval of bounded length, allowing a single vertex as an
+interval. Otherwise a subpath off the face joins two vertices
+of it. Its length is at most $Lm/2$. Close by the shorter arc
+on the face. In the resulting disk there are $O_L(1)$ faces.
+The face incident on the inside can change only boundedly many
+times along the subpath, since two distinct faces share at most
+one edge. Thus the subpath has bounded length, contradicting
+girth. The same reasoning shows that any circuit of length
+$O_p(m)$ meets a marked path in only $O_p(1)$ edges.
+
+Take $p$ a sufficiently large fixed prime, in particular much
+larger than $L$ and $1/\beta$, and use only lengths beginning
+with the smallest multiple $n_0$ of $l$ such that
+\begin{equation}\label{e:first}
+               4n_0+12m\ge N-m/20 .
+\end{equation}
+For each placed path $I$ of length $n$ use the unique face
+at each endpoint avoiding its incident path edge. These faces
+meet $I$ just at the two respective endpoints. They are
+disjoint, since $n/L>10m$. Denote their union with $I$ by $S_I$.
+An excursion starting off $S_I$ and ending at a different vertex
+of it has length at least $c m$ for fixed $c>0$. This follows
+by girth for two endpoints on $I$ or on one face and by separation
+for opposite faces. In the remaining case a shorter excursion
+would give a circuit of length $O_L(m)$ using a subpath of $I$
+and at most half a face. That subpath has bounded length by
+the preceding argument, again impossible. Throughout, reduce
+an excursion first to a simple path when using this observation.
+
+\section{Which commutations to record}\label{s:labels}
+Let $Y$ be the connected cover of $H$ recording signed edge counts
+modulo three. Give edges arbitrary reference orientations.
+For every lift of $I$ to $Y$ take the two simple cycles $A,B$
+through the lifted endpoints obtained by going three times
+around the respective faces. They have length $3m$.
+Orient them once and denote their signed edge vectors over
+$\F_p$ by $x_A,x_B$. Call this a pair. Edges of $Y$ are
+in conflict if one belongs to $A$ and the other to $B$ for
+some pair.
+
+Every path in $Y$ from an edge of $A$ to an edge of $B$
+must project onto all edges of $I$. Indeed the difference of
+the endpoint counts on $I$ is precisely the oriented path,
+modulo three, independently of the positions around the faces.
+A conflict comes from just one pair. If two different placed
+paths gave it, each is contained in the other together with
+the other two faces, contradicting Lemma~\ref{l:paths}
+since $2m<\beta n_0$. For the same placed path, a translation
+of the lift that preserves both end cycles must belong to
+the two distinct cyclic subgroups of the count group generated
+by the respective faces. They have trivial intersection.
+This also proves that the pairs belonging to one path choice
+are permuted freely and transitively by the lifted arc group
+of $Y$.
+
+We now attach labels in groups to the oriented edges of $Y$,
+traversing a reverse edge by the inverse label. In all cases
+take the connected component of the cover recording products
+of labels. A projected walk returns exactly when it returns
+in $Y$ with product one.
+
+\subsection*{Local labels}
+Use every ball of radius $D$ in $H$ and every component of its
+preimage in $Y$. These components have uniformly bounded finite
+size for fixed $m$, since edge counts vary only in the ball.
+For every subset $E$ of the edges of a component containing
+no conflict, use one finite group recording the word in the
+individual edge letters of $E$, all other edges giving identity.
+Here is the precise finite group requirement.
+
+For any finite set $E$ of edges define $T(E)$ on its individual
+letters. For every lifted face of length $3m$ use the $p$th
+power of every nonempty ordered subword of its circular edge
+reading restricted to $E$. Here subword permits deletions at
+arbitrary positions. Use these powers as relations.
+Deletion of letters outside $E'\subset E$ defines a retraction
+onto $T(E')$, since the presentations include all subwords.
+Use finite quotients distinguishing all words of length at most
+$D$ nontrivial in $T(E)$. They can be chosen equivariantly by
+intersecting the kernels up to a common finite index bound.
+There are only finitely many possible presentations on the
+bounded numbers of letters.
+
+We justify the finite quotients. Distinct symmetrized readings
+of the power relations, after removing duplicates, overlap in
+at most the shorter period. Indeed the letters of a period
+have distinct underlying edges. A longer match requires the
+two periods to be equal and then gives identical readings.
+This gives classical small cancellation for our large $p$.
+One can eliminate the proper powers before applying the
+residual finiteness argument of \cite[\S2]{A}. Map to the
+elementary abelian $p$-group on the letters. Each period has
+order exactly $p$ in it. In the corresponding finite Cayley
+graph attach the lifted power readings at every start.
+Their edge presentations have the same overlap bound and no
+proper powers since a return through a period takes all $p$
+repeats. Thus the ordinary presentation on the oriented graph
+edges is residually finite by the small cancellation argument
+there. Its free factor given by the fundamental group is the
+kernel of the finite map. The finite extension is residually
+finite as well.
+
+\subsection*{Labels on pairs}
+At every pair $(A,B)$ record two vectors $a,b$ of counts on
+the respective cycles modulo $p$, and their cross term, by
+the group law
+\[
+               (a,b,z)(a',b',z')=
+            (a+a',b+b',z+z'+a\otimes b').
+\]
+Each edge on either cycle gives its signed basis vector,
+with initial last coordinate zero. Other edges give identity.
+We can release the pair by factoring the last group by
+$\F_p(x_A\otimes x_B)$. Thus after the change a new return
+requires a nonzero scalar multiple of exactly this tensor.
+We will ultimately release all the pairs in any selected
+path choices. The conflicts and local labels stay fixed.
+
+The label groups have uniformly bounded finite size for fixed
+$m$. Their direct product is locally finite, since a fixed
+number of generators has only finitely many possibilities on
+the factors up to isomorphism. For invariant selections the
+resulting graph is the coset graph of an amenable quotient of
+$F$. Indeed the arc group of $H$ lifts to that of $Y$ by the
+edge-count construction \cite[\S3]{Ft}. This acts on all the
+label groups by permuting factors and mapping edge letters to
+the corresponding letters or inverses. For pairs use the given
+order of the two ends. In either stage the product along the
+path of a word, together with its underlying motion, is a
+homomorphism into the semidirect product. Backtracking cancels,
+and the final vertex rotation costs no edge. The kernel above
+the underlying motion is a subgroup of the label group.
+The first extension is abelian and the second locally finite.
+The rotation quotient survives, and so does the girth.
+
+Even for arbitrary releases a common odd walk of length $N$
+closes through every vertex. It is the $p$th power of the
+lifted face, by the power relations and the exponent $p$ of
+the groups on pairs. The walk operator $P$ in every case
+satisfies
+\begin{equation}\label{e:gap}
+                         P\ge-1+\kappa,\qquad \kappa=N^{-2}.
+\end{equation}
+Indeed sum the alternating telescoping identity along these
+walks, choosing an initial arc uniformly and always turning
+in the same direction. Successor on arcs is a permutation.
+Cauchy--Schwarz and summation over starting vertices give
+$4\|f\|^2\le2 N^2\langle f,(I+P)f\rangle$ as in \cite[\S5]{S}.
+
+\section{The starting value}\label{s:start}
+Write $X_0$ for the graph with no releases. Decrease $\rho$,
+after choosing $p$, so that $3p\rho<1/100$, and use exactly
+$\lfloor2^{\rho n}\rfloor$ choices of each length.
+
+\begin{lemma}\label{l:start}
+For fixed $p$ as above and $m$ sufficiently large,
+\[
+                        \cost(X_0)-T=2^{-N+o(m)}>0 .
+\]
+\end{lemma}
+\begin{proof}
+First, the polynomial of degree $D$ obtained by truncating
+$2\sqrt{1-(I-P)/2}$ gives an operator error $O(e^{-\kappa D/2})$
+by \eqref{e:gap}, also on the tree. On expanding in powers of
+$P$, nonconstant coefficients have sign $(-1)^{j+1}$ in degree
+$j$, and are bounded in absolute value by the corresponding
+full coefficients. Contributions from paths reducing to the
+empty word cancel against the tree. A fixed nonempty reduced
+color word of length $r$ has absolute weight at most $C2^{-r}$,
+by the tree Green function \cite[\S3]{A}, with sign $(-1)^{r+1}$.
+For a word of length $N$ the weight is at least $2^{-N-o(m)}$
+by \cite[Lemma~2.1]{Fll}. Indeed its truncated weight is the
+corresponding off-diagonal entry on the tree, so truncation
+there costs exponentially little in $D$. It suffices to count
+cyclically reduced cores. A conjugating tail of length $b$
+costs $2^{-2b}$ with at most $3\cdot2^b$ choices, and the
+counts at its end are uniform by transitivity.
+
+We recall the following diagram count for the two uses below.
+For the edge presentation of the plane tessellation with laws
+of length $m$, or for the edge presentation of $Y$ with only
+the full lifted face powers of length $N$, write $d=m$ or
+$d=N$ respectively. In a reduced diagram with $f$ faces and
+$B$ edges with exterior on both sides, a cyclically reduced
+boundary has length
+\[
+             r\ge(d-6)f+2B.
+\]
+Indeed distinct readings overlap in at most one edge. In the
+second case each lifted face is simple and the lifts through a
+given oriented edge of a given face downstairs give only one
+cyclic reading. After suppression of degree two vertices there
+are at most $3f$ arcs by Euler, with a lone cycle treated
+separately. Each internal arc is a piece by reduction.
+The number of such boundary readings from a fixed starting
+vertex is at most
+\[
+                       2^{B+o(df+B)}
+\]
+uniformly as $m$ grows. This is the plane map count of
+\cite[\S3]{A}. Suppressed maps cost $2^{O(f)}$ and subdivisions
+and rootings $2^{o(df+B)}$ by the binomial bound on $3f$
+arcs. Face labels cost only a constant per face, since a face
+through a specified vertex has boundedly many readings. Develop
+the labeling from the root by adjoining faces at known vertices
+and exterior paths, with the latter costing at most
+$2^{B+O(f)}$ by reduction. Incident edge endpoints in a diagram
+are consistent in the graph because every face and the outer
+walk read paths in it. Equivalently one may use ordinary
+diagrams in the graph with disks attached, by the spanning
+tree argument of \cite[\S2]{A}.
+
+For $4N<r\le D$ the core closes already on $H$, thus in the
+tessellation by the local agreement. The first count gives
+at most $2^{.55r}$ words, negligible with the weight $2^{-r}$.
+For $r\le4N$ consider the word in the $Y$-edge letters of its
+support $E$. Suppose first that it is trivial in $T(E)$.
+Then it is trivial using just the full lifted face powers.
+Indeed by Greendlinger's lemma a nonempty reduced null path
+contains more than half of a power reading. In particular a
+period repeats consecutively. Since the period is a subword of
+a simple lifted face and reads a closed path at this occurrence,
+it is the whole face. Replacement by the complementary reading
+preserves the path condition and shortens the word. This proves
+the assertion by induction. In the second diagram count a
+single face gives a word of odd length $N$, and at least one
+such word occurs through the root. The total absolute weight
+for $f\ge2$ is at most $2^{-2N+o(m)}$.
+
+It remains to bound returns of length $r\le4N$ with nontrivial
+word in $T(E)$. Choose a minimal subset of $E$ on which the
+projected word is nontrivial, using the retractions. It contains
+a conflicting pair of edges $e,f$, say in $A,B$ for a path $I$
+of length $n$, since the whole walk lies in a component over
+a ball of radius $D$ and all conflict-free subsets are tested.
+There must be four alternating occurrences of $e,f,e,f$ around
+the word. Otherwise rotate and split it into $uv$ with $u$
+avoiding $f$ and $v$ avoiding $e$. Deleting $e$ gives
+$u_{\widehat e}v=1$ and deleting $f$ gives $uv_{\widehat f}=1$.
+Deleting both gives $u_{\widehat e}v_{\widehat f}=1$, a
+contradiction. Thus each edge of $I$ is used at least four
+times, by the four trips between the two cycles. In addition
+every individual $Y$-edge count and every two-edge cross term
+of the walk vanish modulo $p$. For conflicting edges this follows
+from the unreleased labels. For two other distinct edges it
+follows from the local test, since a class two group of the
+displayed form with one coordinate on each side has exponent
+$p$ and respects every power law.
+
+Here is the quantitative penalty for these walks. In the
+projected support in $H$ let $B$ be the number of distinct
+bridges outside $I$. We claim
+\begin{equation}\label{e:penalty}
+                   r-B\ge 4n+13m-O_p(1).
+\end{equation}
+If $r-4n>40m$ this follows since every such bridge is used at
+least twice. Otherwise choose an edge in the middle third of
+$I$ crossed exactly four times and away from all excursions.
+For precision, for every maximal portion off the edges of $I$
+of length $b$ mark indices within $4L(b+1)$ of its initial
+vertex. At most $O(Lm)$ indices are marked, and at most $40m$
+edges have more than four uses. The choice is possible by
+$p\gg L$. No off-path portion can cross the chosen cut and
+the supports of all such portions on opposite sides are
+disjoint by the distance bound. Each of the four trips crosses
+the cut once. These crossings are on the identical lift in $Y$.
+Indeed at a crossing the counts on the left of the cut are
+determined by the endpoint on $B$, and the counts on the right
+by the endpoint on $A$. On the cut edge itself the count just
+before a left to right traversal is fixed by $A$, and it has
+the corresponding value just after a reverse traversal. This
+uses the support separation on both sides and the fact that
+all states on a lifted face agree off that face.
+
+Split the cyclic walk into four loops at that same lifted
+cut, for example at its left vertex, assigning the cut edge
+to the right. Each loop visits its designated edge $e$ or
+$f$, alternately left and right. If its side of the stem has
+length $k$, it uses all $k$ edges, by the count difference to
+its designated edge. Each is used at least twice since the loop
+is closed in $Y$. For a loop of length $r'$ subtract $2k$ and
+the number of its own off-stem support bridges. The remainder
+is at least $3m-O_p(1)$ and is at least $4m-O_p(1)$ except
+for a conjugate of three turns around a single face.
+
+To see this, the projected support has bounded cycle rank
+$O_p(1)$ by planarity, girth and length $O_p(m)$. Its nonbridge
+edges lie on a bounded number of simple circuits, for instance
+the fundamental circuits of a spanning tree. They therefore
+use only $O_p(1)$ stem edges by Section~\ref{s:paths}.
+In rank at least two their union contains at least
+$2m-O_p(1)$ edges. Indeed the union of the disks of the
+circuits contains at least two tessellation faces and only
+$O_p(1)$ faces in all, with their external boundary in the
+circuits. Each used edge occurs at least twice by the zero
+counts modulo three. In rank one a reduced walk except at its
+base is a conjugate of a power of the circuit, necessarily a
+nonzero multiple of three. A circuit other than a face already
+has length at least $2m-6$. Rank zero is impossible.
+
+If all four loops are exceptional, each has nonzero $Y$-edge
+count vector modulo $p$, that of a simple lifted face with
+orientation. The two on each side have opposite vectors since
+the total vanishes and the sides have disjoint supports. Pick
+one nonzero coordinate per side. The four loops alternate,
+so the cross term on these coordinates is nonzero, a
+contradiction. Summing the four bounds proves \eqref{e:penalty},
+since every off-stem bridge of the whole support is a bridge
+in any loop using it.
+
+For a fixed path choice and fixed $r,B$ there are at most
+$m^{O_p(1)}2^B$ such words at the root. Rotate the walk to the
+designated occurrence on the first face, paying at most $r$
+and using transitivity to fix the placed path. The support in
+$H$ has rank $O_p(1)$, has no leaves and has boundedly many
+vertices of degree three. Its circuits can be specified from
+known vertices with polynomially many choices, since each
+bounds $O_p(1)$ contiguous tessellation faces. More explicitly,
+grow the support from $I$ by adjoining simple circuits through
+a known vertex whenever possible, adding at least one edge each
+time, and by adjoining chains of bridges to the next branching
+vertex or circuit. Each new circuit increases cycle rank.
+There are boundedly many bridge chains off $I$, each costing
+at most twice the number of binary strings of its length.
+Endpoints, attachment vertices and lengths cost polynomially
+many choices. In the resulting support each branching vertex
+is visited $O_p(1)$ times by girth and reduction, so reading
+the walk also costs at most a polynomial. This counts projected
+walks, which determine all the colors. Since $4n\le r\le4N$,
+there are at most $O(N)2^{\rho N}$ path choices. Thus
+\eqref{e:penalty} and \eqref{e:first} make the total weight
+at most $2^{-N-.8m}$ for large $m$. This completes the initial
+estimate.
+\end{proof}
+
+\section{One pair and the cyclic expansion}\label{s:cyclic}
+Fix an actual pair $A,B$ in $Y$ for a placed path $I$. Other
+pairs may have been released in an arbitrary set, without
+invariance. Let $c_j$ count the closed walks in $Y$ of length
+$j$, summed over starting vertices, that become returns on
+releasing just this pair. They are counted once per start in
+$Y$, irrespective of the starting lift. Define
+\[
+       Z(s)=\sum_{j\ge1}\frac{(-s/3)^j}j c_j,\qquad
+       u=s/3,\quad h=u(1+2h^2),\quad 0<s<1,\quad 0<h<1/2 .
+\]
+This series is absolutely convergent. Every such walk uses
+one fixed edge of $A$, so $c_j\le 2j\,3^j$ by rotation.
+The central estimate will be
+\begin{theorem}\label{t:change}
+For fixed sufficiently large $p$ and all sufficiently large $m$
+there are constants $C,c>0$ independent of $m,n,s$ and the
+other releases such that, writing $R=4n+12m$,
+\[
+              C^{-1} h^R e^{-e^{-cm} n}
+                 \le Z(s)\le C h^R e^{e^{-cm} n}.
+\]
+\end{theorem}
+
+We derive an expansion with a particularly simple main term.
+Write $S=S_I$ and call its direct edges the edges of the
+skeleton. In both covers of $Y$, before and after the release,
+take signed first return to the union $V$ of the whole fibers
+over vertices of $S$ in $H$. Write $W$ for the complement.
+With adjacency $\mathcal A$ this matrix is
+\[
+          M=-u\mathcal A_{VV}
+          +u^2\mathcal A_{VW}(I+sP_{WW})^{-1}\mathcal A_{WV}.
+\]
+For corresponding products of blocks in these two matrices
+write $\LL$ for the difference, after minus before, of diagonal
+sums over starting vertices of $Y$, taking one lift per vertex.
+This is applied to the difference before summation. At the level
+of walks it tests exactly the new returns. It is cyclic, since
+rotation preserves the two return conditions. In particular
+\begin{equation}\label{e:log}
+                       Z(s)=\sum_{j\ge1}\frac{\LL(M^j)}j .
+\end{equation}
+This just counts starts on $V$ with the reciprocal of the number
+of visits to $V$ in the half-open cyclic walk, as in
+\cite[\S2]{Crc}.
+
+Put $d_v=\deg_S(v)$. The tree comparison of \cite[Lemma~2.1]{S}
+gives
+\[
+ M=J+\sum_{\ell\ge1}E^{(\ell)},\qquad
+ J=-u\mathcal A_{VV}+\operatorname{diag}((3-d_v)uh),
+ \qquad
+ \|E^{(\ell)}_{vw}\|\le C e^{-c_0m-c_0\kappa\ell}
+ \quad(v,w\in S).
+\]
+Each error connects states by walks of length at most $\ell$
+over $H$ using no skeleton edge. These statements hold for
+blocks between the whole fibers over $H$. Indeed the only
+geometric inputs to the proof there are the tree balls out
+to a small multiple of $m$ and the excursion lower bound in
+Section~\ref{s:paths}. The norm of a walk prefix of this length
+from a single fiber gains the tree factor $(2\sqrt2/3)^{cm}$
+by disjointness of the balls in the cover. The rest of the
+inverse expands in powers of $s(I-P_{WW})/(1+s)$, with norm at
+most $1-\kappa/2$ by \eqref{e:gap}. This also explains why the
+errors have common walk expansions in both models, allowing
+stays. There are at most $C(m+\ell)$ destinations from a
+given vertex by the path distance bound. The sum of absolute
+block norms in a row of $J$ is uniformly less than one after
+conjugating by vertex weights $1.1$ at the two junctions and
+one elsewhere, multiplying by destination weight and dividing
+by source weight. The junctions are nonadjacent, and every
+other vertex has degree two in $S$. The errors preserve this
+strict bound.
+
+We explain a summation detail important for infinite fibers.
+For a fixed sequence of blocks with $r$ specified direct steps,
+a changed return must use the fixed edge of $A$ on one of those
+steps. Split by its first occurrence, inserting projections
+at the direct steps to require or exclude it. Rotate to that
+occurrence. The starting $Y$-vertex is now fixed, and the
+difference is bounded by twice the product of block norms.
+The projections simply select subsets of fibers over $H$,
+since the direct step is a prescribed bijection. Thus the
+whole difference is bounded by $2r$ times the product, or
+zero when there are no direct steps. This argument uses
+cyclicity only for corresponding walk sums. For fixed error
+blocks one can expand the walks first, since they have finite
+propagation. For $s<1$ the inverse expansion also converges
+absolutely in row sums of absolute walk weights, by
+$2s/(1+s)<1$. Together with the strict row bounds this
+justifies the replacements in \eqref{e:log}, including the
+cyclic regroupings below. In particular we take no absolute
+values inside an error when estimating its norm.
+
+\subsection*{Removing immediate reversals}
+The contribution with $q\ge1$ errors can be rooted at an
+error with weight $1/q$ by cyclic counting. Between errors
+sum the runs of $J$ with $(I-J)^{-1}$. This gives the following
+rules.
+\begin{enumerate}
+\item With $q\ge1$ errors use $q$ reduced direct runs, possibly
+empty, alternating cyclically with errors. Weight each direct
+step by $-h$ and each error by $(1-3uh)^{-1}E^{(\ell)}$.
+Use divisor $q$ with a distinguished error.
+\item With no errors use cyclically reduced nonempty direct
+walks with step weight $-h$ and divisor the number of steps,
+with a distinguished start.
+\end{enumerate}
+In both cases take $\LL$. For the first rule attach disjoint
+infinite tree branches at missing edges of the lifted skeleton.
+Summing excursions into them gives precisely the diagonal of
+$J$. In this cubic completion walks reducing to a prescribed
+path have weight $(-h)^r/(1-3uh)$ by the tree Green function.
+Reduced paths between original vertices stay in the skeleton.
+
+For the second rule here are details of the usual determinant
+identity at the level of cyclic walks. Let $O,T_1$ be the
+vertex by arc incidence matrices of origins and termini on
+the lifted skeleton, and $Q$ arc reversal. Put
+$\mathcal B=T_1^*O-Q$, the nonbacktracking matrix. In the
+formal trace of the logarithm,
+\[
+ \begin{split}
+  I+h\mathcal B&=(I-hQ)
+           \big(I+h(I-hQ)^{-1}T_1^*O\big),\\
+  I+hO(I-hQ)^{-1}T_1^*
+       &=(I+h\mathcal A_{VV}+h^2(d-1))/(1-h^2),\\
+  I-J&=(I+h\mathcal A_{VV}+h^2(d-1))/(1+2h^2).
+ \end{split}
+\]
+Here $d$ is the skeleton degree matrix. Trace logarithms
+add on products with identity constant term and allow
+interchanging rectangular factors inside $I+UV$, by cyclicity
+or formal differentiation. These identities apply coefficient
+by coefficient to the difference trace $\LL$, using one lifted
+arc per $Y$ arc on the arc side. Scalar terms and the reversal
+factor have zero difference. Thus $-\LL\log(I-J)$ is the
+nonbacktracking sum asserted. The series converge through the
+range used here. In a reduced run branching is possible only
+at the two junctions, with successive junction visits separated
+by at least $m$ steps.
+
+\subsection*{Compulsory length}
+In any contributing walk every entry of the changed cross
+tensor is nonzero, with all single counts zero modulo $p$.
+Thus every edge of $A,B$ occurs at least twice, and there
+are four alternating occurrences of any specified two edges
+from opposite cycles. Otherwise their cross term is zero.
+Since no errors use skeleton edges, there are at least $12m$
+direct face steps and at least four direct steps on each edge
+of $I$ by Section~\ref{s:labels}. In particular $r\ge R$.
+These support conditions can be imposed before the block norm
+bounds, since $r$ and the numbers of direct steps on base edges
+are fixed by the runs. The conditions refer to contributing
+walks in the finite expansions of the blocks.
+
+The walk consisting of a turn around $A$, the lifted path to
+$B$, a turn around $B$, the return along the path, then the
+same sequence with each turn reversed, contributes at length
+$R$. Indeed the two turns compute a commutator, with the
+second conjugated by the path. A local label sees at most one
+of the two turns. In a pair group conjugation changes only a
+central coordinate, and the commutator is trivial unless the
+two turns use conflicting edges for this pair group. By
+uniqueness of the conflict only the changed pair sees this
+commutator. It gives exactly the required nonzero tensor.
+
+\section{Bounds on runs}\label{s:runs}
+We record explicit summation bounds, also for use on subpaths.
+For complete cyclic terms a reduced direct run of specified
+length starting at a specified base vertex has a bounded number
+of choices times two per junction visit. Over $q$ runs there
+are at most
+\[
+      C(q+1)+C(r-4n)/m
+\]
+junction visits for a contributing walk. Indeed each complete
+trip between junctions consumes $n$ steps on $I$, and each
+return to the same one consumes $m$ face steps. The face
+budget is at most $r-4n$. Partial trips at the ends of runs
+cost $O(q+1)$ visits. With $t=r-R\ge0$ the resulting counting
+factor is at most $C^{q+1}e^{Ct/m}$. We can allow $C(n+m)$
+starting sites and the $2r$ factor in the block norm bound.
+For each error allow $C(m+\ell)$ choices of destination. Its
+norm including the extra Green factor is bounded by
+$C e^{-c_0m-c_0\kappa\ell}$.
+
+For $n\le m^{12}$ these estimates already prove
+Theorem~\ref{t:change}. In the contributions with $q\ge1$,
+after extracting $h^R$, the excess gives
+$h^t e^{Ct/m}\le e^{-t/2}$ for large $m$. Put
+$\gamma=1/(n+m)$. We may bound this by
+$C e^{-\gamma r}$ and sum the run lengths independently at
+a cost $O(\gamma^{-1})$ each, also absorbing $r$ at polynomial
+cost by halving $\gamma$. The errors sum to
+$O(e^{-c_0m}(m+\kappa^{-1})^2)$ each. Thus all $q\ge1$
+contributions cost at most $e^{-cm} h^R$. For $q=0$ any
+excess is at least $m$, since complete direct trips have lengths
+$n$ and $m$ and at least four stem trips and twelve face turns
+are required. The same exponential saving follows for those
+terms. At $r=R$ all terms have positive sign. Root at a fixed
+edge of $A$ by the first-occurrence argument, canceling $r$
+against the divisor. This gives a constant upper bound times
+$h^R$, since the initial base edge is now fixed and the
+junction count bounded. For the lower bound take the explicit
+commutator above and its rotations. Its multiplicity as a
+power is at most four by the stem crossings, so it contributes
+at least $h^R/4$.
+
+\section{Separating the four trips}\label{s:cuts}
+Assume henceforth $n>m^{12}$. Number the stem vertices from
+$0$ to $n$, and call the edge from $i-1$ to $i$ edge $i$.
+We use cuts with room to spare on both sides. Assign an error
+at its starting index a load
+\[
+              K(D+m+\ell),
+\]
+using index $0$ or $n$ for starts on the corresponding face.
+Here $K$ is a sufficiently large fixed integer depending on
+$L,\beta$. Add a load $M_*=K(D+m)$ at each endpoint.
+Write $w_j$ for the resulting total load at index $j$.
+Call an edge $i$ clean if it is used exactly four times and
+\begin{equation}\label{e:guard}
+       \sum_{j=a}^{i-1}w_j\le i-a-1\quad(0\le a<i),
+       \qquad
+       \sum_{j=i}^{b}w_j\le b-i\quad(i\le b\le n).
+\end{equation}
+These tests use only direct runs and the error block indices
+and lengths.
+
+\begin{lemma}\label{l:split}
+At a clean edge the four crossings alternate and are on the
+same edge of $Y$, namely the edge on the given lift of $I$.
+All parts on the two sides have disjoint projected edge sets
+in $H$. Every local label meeting both sides or a clean edge
+sees just portions of identical direct passages near that edge.
+No pair other than $A,B$ can have an edge of one of its cycles
+visited on one side and an edge of the other cycle visited on
+the opposite side or at the cut. Here one may assign the cut
+to either side.
+\end{lemma}
+\begin{proof}
+An error with index $j$ and length $\ell$ can affect only
+edges within distance $m+\ell$ of vertex $j$ in $H$.
+By \eqref{e:guard} the distance in indices to the cut is at
+least $K(D+m+\ell)$, with the same bound using $\ell=0$
+for each end face. Thus no error crosses the cut.
+The actual projected edge sets of the two sides are disjoint
+by the lower distance bound on $I$. More explicitly, put each
+direct stem edge at its own position, up to one unit, and each
+other step at the index of its error or end face. Two steps
+on different sides within graph distance $2D$ must have
+index separation at most $L(2D+2m+\ell_1+\ell_2+4)$, with
+zero lengths for direct steps. This excludes every error
+and end face and confines both steps to indices within
+$O_L(D)$ of the cut. A ball of radius $D$ meeting both sides
+or the cut itself therefore meets only a central stretch of
+direct stem passages. The same argument with $4D$ ensures
+this for all its visited edges. There can be no reversals
+there because the direct runs are reduced and have no errors
+or junctions nearby.
+
+The four alternating marker visits divide the walk into trips
+each crossing this edge exactly once. The count argument in
+Lemma~\ref{l:start} identifies the crossings with the given lift.
+Indeed the counts on each side agree there with those given by
+the far marker, since the rest of the trip to that marker cannot
+change them. This also fixes the two unused-face contributions
+by comparison with the given lift. All four direct passages
+near the cut thus agree in $Y$ up to reversal.
+
+Consider another conflict witnessed across the cut, for a
+placed path $I'$ of length $n'$. Its entire path is covered by
+the projected steps of the walk by Section~\ref{s:labels}.
+If $I'\ne I$, at least $\beta n'$ of its edges are off $I$
+by Lemma~\ref{l:paths}. Discard at most $2m$ on the two end
+faces. At least $\beta n'/2$ must be supplied by errors.
+Consider all errors supplying edges of $I'$ and any errors
+supplying the witnessing edges of its end faces. Write $b$
+for the maximum of their lengths. Their starting indices
+together with the indices of the witnesses lie in an interval
+of length $O_L(n'+m+b)$, by projection and the distance bound
+on $I$. Indeed all relevant edges are on $I'$ or within an end
+face, and their assigned indices are at graph distance at most
+$m+b+1$ from those edges. This interval meets the cut. By
+\eqref{e:guard} the sum of these error lengths is therefore
+at most $C_L(n'+m+b)/K$, impossible for large $K$ since it
+is at least both $b$ and $\beta n'/2$.
+
+If $I'=I$, the other two cycles are a common deck translate
+of the given ones in $Y$. Reach the left witness from the
+nearest preceding crossing, staying on the left. Comparing
+with the given lift and the corresponding position on the
+given left cycle, the deck difference is supported on the
+left. For the right witness it is supported on the right.
+The two differences are the same, hence zero. The end faces
+are far from the cut, so neither witness is the cut edge in
+this case. This proves the assertion.
+\end{proof}
+
+We describe precisely the gluing consequences. In order along
+the stem, any two successive clean edges $i<j$ bound a strip
+with four passages, alternating forward and backward, through
+vertices $i,\ldots,j-1$. The two outer pieces are end strips,
+each with two turns from the corresponding cut back to it.
+The four trips between alternating marker visits cross all
+clean edges in order. Root at one of the two rightward
+crossings of the leftmost clean edge. This replaces the cyclic
+divisor by 2. Indeed the two positions can be distinguished
+in every cyclic sequence, just as the error positions or
+direct steps were distinguished before. This counts periodic
+sequences as well. A clean edge contributes $(-h)^4=h^4$.
+
+For a fixed list of clean edges use these rules on the strips,
+excluding the clean steps themselves.
+\begin{enumerate}
+\item Require the passages to run between the prescribed
+$Y$ vertices at the cuts. Direct runs are reduced, including
+their joins to the clean steps. There are no errors near
+these joins by \eqref{e:guard}. The end turns start and finish
+at the same prescribed $Y$ vertex.
+\item Require \eqref{e:guard} at the bounding cuts, tested
+within the strip, and no interior clean edge. The latter test
+also uses only loads in the strip. Indeed an interval extending
+past a bounding cut can be split there. The sum beyond the cut
+is bounded by its length, by the guard there. The same reasoning
+makes the guard tests at the bounding cuts sufficient for the
+full guards after gluing.
+\item Read the four passages of an interior strip in cyclic
+order, concatenating them at the prescribed vertices. Test for
+a return in the original cover before releasing $A,B$. In an
+end strip do this with the two successive turns. Additionally,
+at the end of the first turn require that its vector of counts
+on the corresponding cycle is a nonzero scalar multiple of
+$x_A$ or $x_B$, respectively.
+\end{enumerate}
+These are exactly the tests for a changed return with that
+list. To verify this in detail, the required four passages
+and their directions follow from the alternation. A local
+label meeting more than one strip or a clean edge sees only
+identical passages, in opposite directions in alternation,
+by Lemma~\ref{l:split}. It gives identity globally and in each
+strip, since restriction of a passage to its letters gives
+the same word or its inverse. All other local tests are
+confined to one strip. In particular individual counts vanish
+in every strip, using the singleton labels, since the generators
+in their cyclic groups have order $p$. Each pair label other
+than the selected one either sees both types of letters only
+in one strip, or sees just one type globally by
+Lemma~\ref{l:split}. With a single type it tests only the
+individual counts. In the selected label the two left turns
+see only the first cycle, the two right turns only the second.
+Their vectors in each strip are opposite, and the total cross
+term is, up to sign, the tensor product of the first two
+vectors, one from each side. This is a nonzero multiple of
+$x_A\otimes x_B$ exactly under the two stated conditions.
+Within each strip the selected cross term is zero.
+
+Conversely, after gluing, the specified pulses give alternating
+marker visits and the $Y$ conditions give the prescribed
+crossings. The separation proof applies to these walks as well,
+since it used only the guards, the $Y$ paths and the crossings.
+Thus the strip tests imply precisely the required global
+conditions. There are no dependencies on the order chosen to
+name the two turns except their cyclic order prescribed by
+the root. In particular the strip weights multiply, with no
+summation over an unidentified state. For bounds, after fixing
+the direct runs and error blocks, the signed sum under the strip
+tests is a diagonal entry in the original cover, with
+projections at the joins onto the prescribed $Y$ vertices.
+The intermediate pulse test is also a projection, since its
+counts are recorded in the cover relative to the initial
+state. These observations bound the sum by the product of
+the block norms, without resolving individual walks inside
+an error.
+
+\section{Renewal and sign}\label{s:renew}
+For $i<j$ write $D_{ij}$ for the sum of the interior strip
+weights divided by $h^{4(j-i-1)}$. Write $G_L(k),G_R(k)$
+for the end strip sums at a distance of $k$ stem edges from
+their junctions, divided by $h^{4k+6m}$. Suppress positional
+dependence on the fixed path and the other labels.
+The end sums vanish unless $k\ge M_*$. The following bounds
+hold for some fixed $c_1,c_2>0$ and $\xi=e^{-c_1m}$:
+\begin{align}
+ |D_{ij}-\id_{j=i+1}|&\le \xi e^{-c_2(j-i)/D},\label{e:D}\\
+ |G_\nu(k)-b_\nu\id_{k=M_*}|&\le \xi e^{-c_2 k/D}
+                \quad(\nu=L,R),\qquad C^{-1}\le b_\nu\le C .
+ \label{e:G}
+\end{align}
+Here the estimates for the end sums are used only where
+there is room for both ends. The total contribution from
+terms without any clean edge satisfies
+\begin{equation}\label{e:nocut}
+                  |\mathcal R|\le C h^R e^{-c_2 n/D}.
+\end{equation}
+
+We give the proof. With no errors, interior passages can
+only go straight. The absence of interior clean edges forces
+$j=i+1$, giving one. With no errors in an end strip, each
+turn follows the stem to its junction, goes around that end
+face and returns. In particular each stem edge is used four
+times in all, so the only allowed length is $k=M_*$. The
+prescribed $Y$ states require winding numbers divisible by
+three. Three turns each way on the face, with opposite
+orientations in the two passages, give a positive main term
+bounded above and below by constants after normalization.
+They cancel in every label within the end strip. All excess
+face steps cost at least $h^m$ in total up to a constant by
+the geometric series on the numbers of turns. This gives
+the asserted $b_\nu$.
+
+For the estimates with errors let $d$ be the number of stem
+edges in a strip, excluding its bounding cuts, or $n$ for
+the no-cut estimate. Write $q$ for the number of errors,
+$R_0=4d$ with $6m$ added per included end face, and $r$
+for the number of direct steps. We have $r\ge R_0$. Indeed
+each of the four passages in an interior strip uses every
+stem edge by its prescribed endpoint counts modulo three.
+Each of the two turns in an end strip must reach the end
+cycle and return, by its pulse test and the same count
+difference. The pulses are opposite and nonzero on every
+edge, giving $6m$ face steps. For the no-cut estimate these
+are the compulsory lengths already proved.
+
+An edge failing the guard is adjacent to an interval with
+load at least its length. All such edges number at most
+$C\sum w_j$. For instance choose disjoint witnessing intervals
+in decreasing order of length and enlarge the chosen ones
+by a constant factor to include all those they meet and their
+adjacent edges. There are no clean interior edges. Consequently,
+with $t=r-R_0$,
+\[
+                d\le t+C K\left(2(D+m)
+                             +\sum_{\nu=1}^q(D+m+\ell_\nu)\right).
+\]
+Indeed other edges have at least one excess direct step.
+This argument works within a strip by the local guard rule.
+
+The run count of Section~\ref{s:runs} applies with factor
+$C^{q+1}e^{Ct/m}$ also in a strip. There are at most $q+4$
+direct runs, the separate passages having fixed starts.
+Only an end strip has a junction, and successive visits to
+it in a reduced run require a complete face turn. Allowing
+all distributions of the errors among the passages costs
+another $C^{q+1}$. In the no-cut bound we may also have the
+factor $C(n+m)r$ discussed there.
+Choose $\gamma=c_3/D$ with $c_3>0$ a sufficiently small fixed
+constant. The preceding inequality and $r\le4d+12m+t$ give
+\[
+       h^t e^{Ct/m}\le e^{-t/2}
+       \le C e^{-\gamma(d+r)}
+              \prod_{\nu=1}^q e^{C K\gamma(D+m+\ell_\nu)}.
+\]
+The error factors on the right are absorbed by the error
+norms, since $\gamma=o(\kappa)$. Sum run lengths with
+$e^{-\gamma r/2}$ at cost $O(D)$ per run, and errors at
+cost $C e^{-c_0m}(m+\kappa^{-1})^2$ each, including destination
+indices. Any extra factor $C(n+m)r$ in the no-cut case costs
+only a polynomial in $m$ upon halving the remaining exponential
+rates. This proves \eqref{e:D} and \eqref{e:G} for $q\ge1$
+after summation, and \eqref{e:nocut} including $q=0$, since
+$n>m^{12}$. The bounds also justify summing the strip
+factorizations.
+
+\begin{proof}[Proof of Theorem~\ref{t:change} for $n>m^{12}$]
+Let $F(i,j)$ be the sum over all increasing sequences from
+$i$ to $j$ of products of the corresponding $D$ entries,
+with $F(i,i)=1$. From \eqref{e:D}, for $\eta=\sqrt{\xi}$
+and all large $m$ it is positive and
+\[
+       1-\eta\le \frac{F(i,j)}{F(i+1,j)}\le 1+\eta,\qquad
+       1-\eta\le \frac{F(i,j)}{F(i,j-1)}\le 1+\eta
+                           \qquad (i<j).
+\]
+Indeed split at the first step and induct on length.
+Relative to the unit first step the error is at most
+$\xi\sum_{b\ge1}e^{-c_2 b/D}(1-\eta)^{1-b}<\eta$.
+Splitting at the last step gives the other inequality.
+
+Include the four direct steps at every clean edge. The
+factorization of Section~\ref{s:cuts} now gives exactly
+\[
+      Z(s)=\mathcal R+
+       \frac{h^R}{2}
+          \sum_{M_*+1\le i\le j\le n-M_*}
+              G_L(i-1)\,F(i,j)\,G_R(n-j).
+\]
+All the terms involving an end error in \eqref{e:G} together
+are $O(\xi D)$ times $F(M_*+1,n-M_*)$ inside the sum.
+Indeed moving either endpoint inward by $b$ costs at most
+$(1-\eta)^{-b}$, absorbed by the exponential end decay.
+The main term is bounded above and below by positive constants
+times this same entry. By the ratio bounds that entry lies
+between $e^{-2\eta n}$ and $e^{2\eta n}$. The no-cut error
+is negligible by \eqref{e:nocut} since $\eta=o(1/D)$.
+This proves the theorem.
+\end{proof}
+
+\section{The simultaneous orbit and the interval}\label{s:interval}
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Suppose any invariant selection of other choices has already
+been released. Release one new path choice of length $n$, thus
+a whole orbit of pairs. For $0<s<1$ take the series defining
+$Z(s)$ now for the new returns at a fixed root of $Y$ for this
+simultaneous change. Call it $Z_{\rm orb}(s)$. We have
+\[
+                        Z_{\rm orb}(s)=3\,\mathbb E Z(s)
+\]
+for one fixed actual pair in the orbit, using the following
+random earlier releases. Give the pairs in this orbit independent
+uniform priorities in $[0,1]$. At the fixed pair release just
+those of strictly smaller priority before computing its change.
+For any walk the tests that can change involve only finitely
+many pairs, by uniqueness of the conflict for any two edges.
+Thus the individual changes telescope to the simultaneous
+change, walk by walk. This identity holds in expectation with
+the background at each pair distributed equivariantly. Sum
+over translates of the fixed pair and move the starting vertex
+by the inverse translation. The stabilizer of a pair is trivial
+and each vertex occurs three times, by the arc action of $Y$.
+This proves the formula coefficient by coefficient, and the
+bound on $c_j$ justifies the series identity.
+
+The drop in the cost is
+\[
+       \frac{\sqrt2}{2\pi}\int_0^1
+                     Z_{\rm orb}(s)\,\frac{ds}{s^{3/2}\sqrt{1-s}}.
+\]
+Indeed $j$ times the absolute binomial coefficient for the
+square root in degree $j$ is the beta integral with numerator
+$s^{j-3/2}$ and denominator $\sqrt{1-s}$ divided by $2\pi$.
+The simultaneous change at the root has unsigned probabilities
+bounded by one, so termwise integration is valid by summability
+of the absolute binomial coefficients. Now $h\le s/2$ and
+$h\ge1/2-C(1-s)$ near one, so Theorem~\ref{t:change} gives
+uniform lower and upper bounds on the drop
+\[
+           C^{-1}R^{-1/2}2^{-R}e^{-\eps n},\qquad
+           C R^{-1/2}2^{-R}e^{\eps n},\qquad
+           R=4n+12m,\quad \eps=e^{-cm}.
+\]
+In particular every change is strictly downward.
+
+Start at the cost in Lemma~\ref{l:start} and consider choices
+in order of length. For a chosen target below the initial
+value, make each change unless it would pass the target.
+At the first length $n_0$, even a single lower bound exceeds
+twice the initial excess over the tree for large $m$, by
+\eqref{e:first} and the fixed spacing $l$. Hence every target
+in the closed interval with center $T$ and radius half the
+initial excess forces a skip at this length. At any subsequent
+length $n+l$, the sum of the lower bounds over the choices
+there exceeds the upper bound at $n$. This follows from
+$\lfloor2^{\rho(n+l)}\rfloor$ choices and $2\eps<\rho\log 2$,
+for sufficiently large $m$. A skip at one length therefore
+forces a skip at the next. The remaining distance is bounded
+by the upper bound at every completed length and tends to
+zero.
+
+Use the resulting invariant set of releases in the single
+label construction of Section~\ref{s:labels}. Each finite
+walk has stabilized return tests by the finite conflict
+observation above, so the costs converge to its cost by
+polynomial approximation of the square root. This gives exact
+attainment on an amenable quotient with girth at least $m$.
+The odd multiples of $21$ can be taken arbitrarily large.
+\end{proof}
+
+\begin{thebibliography}{Crc}
+\bibitem{A}\href{axis.tex}{The balanced cubic tree is an interior point of the closure of finite-group indicator norms}.
+\bibitem{Crc}\href{amenable-right-circuits.tex}{Circulation around a long cycle and the sign of a return coefficient}.
+\bibitem{Dg}\href{amenable-right.tex}{Independent approximation for central double covers near the balanced cubic tree}.
+\bibitem{Fll}\href{filling.tex}{A whole interval up to the balanced cubic tree in the closure of finite-group indicator norms}.
+\bibitem{Ft}\href{fourth.tex}{Six shifts and four derived steps for intervals below the balanced cubic tree}.
+\bibitem{S}\href{amenable-right-segments.tex}{Signs of lifts of long segments in nonbipartite cubic graphs}.
+\bibitem{U}\href{universal.tex}{The least indicator norm requiring an infinite group and its two finite neighbors}.
+\end{thebibliography}
+\end{document}

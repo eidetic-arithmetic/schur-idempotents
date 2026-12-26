@@ -1,0 +1,338 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.92in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\qb}{\overline{\mathbb Q}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\K}{\mathcal K}
+\newcommand{\dd}{\,d}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Sym}{\mathfrak S}
+\newcommand{\W}{\mathcal W}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GSp}{\operatorname{GSp}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\ei}{\epsilon}
+\newcommand{\Ff}{\mathbb F_2}
+
+\newcommand{\one}{\mathbf1}
+\newcommand{\M}{\mathcal M}
+\title[Effective tests and coset bounds]{Effective finite tests, rounding and signed coset bounds\\
+for Fourier--Stieltjes norms}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+For integer functions on arbitrary discrete groups we give
+an algorithm returning a size of Gram test sufficient for a
+prescribed bound on the Fourier--Stieltjes norm with a
+prescribed positive error. It also returns a rounding
+tolerance and a bound on the number of signed cosets. The
+bounds apply without an a priori global norm bound. On
+recursively axiomatized classes of amenable groups one may
+use ordinary Schur submatrices as the tests. We give algorithms
+for certifying gaps and for computing certain closed spectra.
+The method is proof enumeration, with no claim of feasible
+running time.
+\end{abstract}
+\maketitle
+
+\section{Tests}\label{s:test}
+Let $G$ be a discrete group with $f:G\to\Z$. Write $b(f)$
+for the Fourier--Stieltjes norm and $s(f)$ for the Schur norm
+of the translation mask $(f(x^{-1}y))_{x,y\in G}$. Use
+infinity outside the corresponding spaces. For rationals
+$M,\delta\ge0$, the Gram test at $g_1,\ldots,g_n\in G$
+requires a positive semidefinite matrix indexed by
+$(i,a)$, $1\le i\le n$, $a=1,2$, with entries
+\[
+             K_{ia,jb}=k_{ab}(g_j^{-1}g_i),
+\qquad
+  k_{aa}(1)\le M,\qquad
+  |k_{12}(h)-f(h)|\le\delta
+\]
+for the differences $h$ present. The four functions on
+this finite difference set can vary from test to test.
+Repeated elements of the tuple are allowed. Positivity uses
+the Gram convention linear in the first entry.
+
+\begin{theorem}\label{t:eff}
+Given rational $M\ge0$ and rational $\epsilon>0$, an algorithm
+returns integers $n,L$ and rational $\delta>0$ such that
+over all discrete groups, if all size $n$ Gram tests pass,
+then
+\[
+          b(f)<M+\epsilon,\qquad
+          f=\sum_{i=1}^l \sigma_i\one_{a_i H_i},
+          \quad l\le L,\quad \sigma_i\in\{-1,1\}.
+\]
+It also returns a finite list of first-order subgroup
+formulas with parameters sufficient for such descriptions.
+In particular the conclusions hold for the rounding
+of any $h$ with $b(h)\le M$ and $\|f-h\|_\infty\le\delta$.
+\end{theorem}
+
+\begin{theorem}\label{t:schur}
+Let $\mathcal C$ be a class given by a recursively enumerable
+list of first-order axioms in the group language, with all
+models amenable. Given this enumeration and $M,\epsilon$ as
+above, an algorithm returns $n,L$ with the same conclusions
+if every translation submatrix of size at most $n$ by $n$
+has Schur norm at most $M$. This includes any fixed bound
+on derived length.
+\end{theorem}
+
+In Theorem~\ref{t:schur} the enumeration is a promise on
+the input. We do not decide whether a theory implies
+amenability. The result for a fixed bound on derived
+length applies to its finite groups too. A common Schur
+test for \emph{all} finite groups fails even on three
+shifts \cite[Theorem 3.1]{U}.
+
+\section{Both strict comparisons}\label{s:strict}
+Use the first-order language of groups with one unary
+predicate per value of a fixed finite integer alphabet.
+Include the axioms that these predicates partition the
+group. For a rational threshold $q$ we give effective
+lists of sentences for the two strict comparisons with
+$b(f)$. Each comparison holds precisely when at least
+one sentence of its list holds.
+
+\subsection*{Lower certificates}
+For $q\ge0$ use failure of one Gram test with $M=q$
+and $\delta=0$. Each test for all tuples of fixed size is
+a first-order sentence obtained effectively. Enumerate
+the equality patterns of the differences together with
+their labels. For each pattern real closed field decision
+on the finite matrix constraints gives the answer, using
+real and imaginary parts and all principal minors. This
+works also for rational $\delta>0$. The analogous Schur test
+uses the definition of the operator norm in finite dimension,
+again semialgebraic.
+
+All exact Gram tests pass if and only if $b(f)\le q$.
+A unitary coefficient with both vector norms at most
+$\sqrt q$ gives the matrices by translation. Such vectors
+exist by polar decomposition and the cyclic representation
+of a positive functional. Conversely, use compactness of
+the product of closed complex disks of radius $q$ indexed
+by $(a,b,h)$. The test constraints are closed with the
+finite intersection property, since tuples can be combined
+and each entry is bounded by $q$. A global choice gives
+an invariant positive kernel. Take the Hilbert space of
+its Gram vectors, on which simultaneous left translations
+act unitarily. The two vectors at the identity give $f$
+with the required bounds. For negative $q$ the comparison
+$b(f)>q$ is automatic.
+
+\subsection*{Upper certificates}
+We spell out the effective list for $b(f)<q$, $q>0$.
+Enumerate candidate descriptions by finitely many signed
+cosets, with representatives and group parameters
+existentially quantified. Use arbitrary first-order
+formulas in the given language to specify the subgroups.
+Require the subgroup axioms and pointwise equality of the
+description to $f$, which are first-order by the finite
+alphabet. For each such description one needs a finite
+upper estimate. The following uses \cite[\S\S2--4]{O}.
+
+For each of the two lists of marked points (sources and
+targets) partition the list into blocks, guessing finite
+indices of the common stabilizer intersection in each
+stabilizer within each block. Require precisely those
+indices. \emph{No} requirement is made on different blocks.
+Each condition on a fixed finite index is first-order.
+Form the enlarged permutation representation and the
+finite list of colors from \cite[(3)]{O}: a map from an
+intersection coset to a point in a marked transitive
+set, its adjoint, or a projection. All are commutant
+operators, with explicit norm bounds from the indices.
+Use the vectors $x,y$ from that construction, without
+discarding any cross terms.
+
+Enumerate rational complex polynomials in the colors
+symmetrized to be self-adjoint, writing $Q$ for one.
+Compute an integer $D\ge\|Q\|$ from the degrees and
+coefficients. Enumerate rational real polynomials $P,R$
+such that on $[-D,D]$
+\[
+                    P>0,\qquad P R\ge1 .
+\]
+Use real closed field decision for these inequalities.
+Require
+\begin{equation}\label{e:upper}
+       \tfrac12\big(\langle P(Q)x,x\rangle
+                        +\langle R(Q)y,y\rangle\big)<q.
+\end{equation}
+This too is first-order: enumerate the needed bounded
+path counts between marked points and test the rational
+inequality. Each count is a finite collection of paths
+with distinctness and exhaustiveness tested on coset
+representatives, using subgroup membership. The degree
+bounds limit all possible counts.
+
+Every accepted certificate is sound by the commutant
+variational formula \cite[(2)]{O} with $T=P(Q)$.
+Conversely, if $b(f)<q$, a definable description exists
+by \cite[Lemma 2.1 and \S2]{I}. Use the actual blocks of
+commensurable stabilizers in each list. By
+\cite[Lemma 3.1 and \S4]{O} the infimum can be approached
+by $h(Q)$ for positive continuous $h$ bounded away from
+zero and self-adjoint polynomials $Q$. Rational complex
+coefficients suffice by continuity on a common compact
+interval. Approximate $h$ by positive rational polynomials
+and then their reciprocals from above by rational polynomials.
+The strict slack ensures \eqref{e:upper} for some choices.
+This proves completeness of the list. For $q\le0$ take
+the empty list.
+
+\section{Searching for finite bounds}\label{s:algo}
+\begin{proof}[Proof of Theorem~\ref{t:eff}]
+Use the alphabet $\Z\cap[-M-1,M+1]$. A Gram test with
+$n\ge2,\delta\le1$ already bounds every value by $M+1$.
+Let $T_n$ be the size $n$ Gram condition with
+$\delta=1/n$. These sentences are nested by padding tuples.
+Together they imply all exact Gram conditions at $M$
+by compactness of each finite feasible matrix problem.
+They therefore imply $b(f)\le M$. Take the theory consisting
+of the group and labeling axioms, all $T_n$, and the
+negations of all upper certificates at $q=M+\epsilon$.
+This recursively enumerable theory has no model. Enumerate
+formal proofs until a contradiction is found. First-order
+completeness guarantees termination.
+
+Take the largest test size used, increased to at least two,
+the corresponding $\delta=1/n$, and the finite list of
+descriptions used in the upper certificates of this proof.
+The negations cannot all hold under this test. The largest
+number of signed terms in the list is a valid $L$.
+The rounding assertion follows by using Gram vectors of $h$
+in all tests, decreasing $\delta$ below $1/2$ if desired.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:schur}]
+Include the given axioms and replace the $T_n$ by the
+ordinary Schur tests. Together these imply $s(f)\le M$,
+hence $b(f)\le M$ since every model is amenable by hypothesis.
+Now use exactly the same proof search.
+\end{proof}
+
+These results apply also to a fixed finite alphabet of
+algebraic complex values. In the coset description allow
+coefficients in the additive group of the alphabet, coded
+by integer lists. For upper certificates use these coefficients
+in $x$. All required real algebraic comparisons are effective.
+
+\begin{cor}\label{c:approx}
+For a positive rational cap $B$ and accuracy $\eta>0$
+rational, one can compute $n$ such that the least Gram
+bound passing the exact size $n$ tests, truncated at $B$,
+approximates $\min(b(f),B)$ within $\eta$ uniformly over
+integer functions on all groups. There is an analogous
+result for Schur tests under the promise of
+Theorem~\ref{t:schur}.
+\end{cor}
+\begin{proof}
+Take a finite rational mesh of $[0,B]$ with gaps less than
+$\eta/2$. Apply the theorem at each mesh value with
+$\epsilon=\eta/2$ and use the largest $n$. Round the local
+bound up to the next mesh point if below the cap.
+\end{proof}
+
+\section{Computing closed spectra}\label{s:spectra}
+\begin{theorem}\label{t:gap}
+For any recursively axiomatized class of groups the spectrum
+of finite $b$-values on integer functions, or on a fixed
+finite algebraic alphabet, is effectively closed. One can
+include any recursively enumerable first-order conditions
+on the labels for a fixed alphabet. In particular an algorithm
+halts and certifies disjointness for each compact rational
+interval missing the spectrum, and only then.
+
+For the abelian integer spectrum one can also enumerate
+all rational open intervals meeting the spectrum. For
+abelian indicators this holds within $(-\infty,37/7)$.
+Both algorithms also apply to metabelian indicators of
+any fixed finite support size on the entire line.
+\end{theorem}
+\begin{proof}
+For an interval $[a,b]$ with $b\ge0$ use the given alphabet
+or $\Z\cap[-b,b]$. To the axioms add negations of every
+lower certificate at $b$ and every upper certificate at
+$a$. Search for a contradiction. By \S\ref{s:strict} and
+completeness this succeeds exactly in case of disjointness.
+The spectrum is closed by \cite[Theorem 1.3]{I}, or directly
+by the same tests and compactness. Negative intervals
+strictly below zero need no search.
+
+For the positive information enumerate finite groups with
+their operation tables and the permitted functions, testing
+the norm for membership in open intervals. The finite norm
+is semialgebraically computable by the Schur formula. The
+density assertions needed for the abelian cases are
+\cite[Theorem 1.1]{C} and \cite[Theorem 1.1]{Q}.
+For metabelian groups with a fixed number of shifts use
+\cite[Theorem 1.1 and \S2]{L}: reduce to finitely generated
+groups, approximate by finite quotients by residual
+finiteness and use continuity of the finite-support norm.
+For clarity, an element outside the derived group survives
+in a finite abelian quotient. A nonzero element inside
+survives in a finite module quotient of the derived group
+over the integral group ring of the abelianization, by
+\cite[Lemma 4.1, proof]{R}. Factor out its module kernel.
+The resulting finitely generated group has finite derived
+group, so each generator has finite conjugacy class and
+the center has finite index. A sufficiently divisible
+power subgroup of this finitely generated center avoids
+all nontrivial elements of the finite derived group and
+still has finite index.
+The size of a finite support is first-order.
+\end{proof}
+
+For example on the entire line in the abelian integer case
+one can compute distance to the spectrum at every rational
+point: bracket it using open intervals known to meet and
+closed intervals known to miss the set. The individual
+computability of \emph{every value} on metabelian groups,
+even with no support bound \cite{R}, answers a different
+question. A computable closed set can contain noncomputable
+points.
+
+\begin{thebibliography}{T}
+\bibitem{I} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/internal.pdf}{Closed countable spectra for all metabelian groups and the sharp derived length for an interval}.
+\bibitem{U} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/uniform.pdf}{Uniform finite tests for indicator masks characterize uniform amenability}.
+\bibitem{O} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/orbit.pdf}{Fourier--Stieltjes norms of linear combinations of cosets from finitely many return laws}.
+\bibitem{C} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/cosets.pdf}{All abelian idempotent Schur norms without an exponent or degree bound}.
+\bibitem{Q} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/quotient.pdf}{Finite quotients of abelian indicators and the cost of a signed correction}.
+\bibitem{L} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/lamps.pdf}{An interval in the closure of the Fourier norms of indicators on finite two-groups}.
+\bibitem{R} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/tracial.pdf}{Two finite traces for a coset norm and computability on metabelian groups}.
+\end{thebibliography}
+\end{document}

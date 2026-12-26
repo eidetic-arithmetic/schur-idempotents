@@ -1,0 +1,272 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cost}{\mathsf s}
+\newcommand{\WP}{\operatorname{WP}}
+\title[Six shifts and word problems]{Six shifts, one tower of finite quotients\\
+and the degrees of the word problems}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+In an open interval about the balanced cubic tree norm, the
+possible Turing degrees of the word problems realizing a given
+norm are exactly the degrees computing that real. All are
+attained among central quotients of one residually finite
+solvable group. One descending sequence of kernels of finite
+quotients gives simultaneous approximations for the whole
+interval. It completes the changing center to the full product
+of its prime-order coordinates.
+\end{abstract}
+\maketitle
+
+\section{An exact range with oracles}
+Use the marked groups of \cite[Theorem 1.1]{R} and the
+six shifts $\langle a\rangle\sqcup\langle a\rangle t$ on
+quotients of $F=\langle a,t\mid a^3=t^2=1\rangle$.
+Write $\cost$ for the ordinary translation Schur norm
+of the indicator and $T=1.3380099181354214\ldots$ for the
+root value of $\sqrt{2I+2P}$ on the cubic tree.
+A set $A\subseteq\mathbb N$ computes a real if a Turing
+machine with oracle $A$ can approximate it within any prescribed
+positive rational error. We use the usual Turing degree of the
+word problem on a finite generating set, independent of the
+generating set by finite substitutions.
+
+\begin{theorem}\label{t:main}
+For any prescribed girth there is one finitely generated
+residually finite solvable group $G$ with independent central
+elements $z_j$ of a fixed prime order $p$ such that, with
+\[
+      G_U=G/\langle z_j:j\in U\rangle,\qquad
+      J=[\cost(G_{\mathbb N}),\cost(G)],
+\]
+the following hold.
+\begin{enumerate}
+\item All $G_U$ are residually finite, with simple cubic
+coset graphs of the prescribed minimum girth. The interval
+$J$ has computable endpoints and contains $T$ in its interior.
+The function $U\mapsto\cost(G_U)$ maps onto $J$.
+\item There is one computable sequence of finite quotients
+$G\to Q_j$ with nested kernels. For every $U$ the quotients
+$Q_j/\langle z_i:i\in U\rangle$ of $G_U$ agree with $G_U$
+through word length $j$ and are computable from a fixed
+finite initial segment of $U$ depending only on $j$.
+Their norms converge uniformly with a computable modulus.
+\item For every $x\in\operatorname{int}J$ and every set $A$,
+\[
+  \exists U\ \big(\cost(G_U)=x,\ \WP(G_U)\equiv_T A\big)
+                 \quad\Longleftrightarrow\quad A\text{ computes }x .
+\]
+\end{enumerate}
+\end{theorem}
+
+In particular every computable real in the open interval is
+attained on a group with decidable word problem. Every
+noncomputable real in it requires an undecidable word problem
+even if we allow arbitrary finitely generated amenable groups
+and arbitrary finite supports. Indeed for $k$ elements the
+norm in an amenable group is the canonical trace of the
+absolute value of the sum of their translations, by Fourier
+duality. Approximate the square root uniformly on $[0,k^2]$
+by rational polynomials and use the word problem to compute
+their traces on the sum times its adjoint. For example after
+scaling to $[0,1]$, Bernstein approximation has error at most
+$(4n)^{-1/4}$ at degree $n$ by the binomial variance bound,
+apart from any additional prescribed error in rationalizing
+the values at the nodes. These observations give the same
+conclusion for any given oracle, including a uniform modulus
+whenever finite groups agree through a specified word length.
+This is complementary to computability without a word problem
+oracle on virtually metabelian groups \cite[Corollary 4.2]{M}.
+
+\section{Finite information in the construction}
+We explain the algorithmic choices in \cite{R}. Fix all its
+finite parameters, with rational $\rho$ in the supply
+$\lfloor2^{\rho n}\rfloor$ of path choices at each retained
+length $n$. We need existence of these constants for each
+girth. No uniform extraction of the first admissible parameters
+from the asymptotic estimates is claimed.
+
+The initial motion is a fixed finitely generated virtually
+abelian group with finite marking. It is computable with its
+finite extension data built in, using normal forms modulo a
+normal free abelian subgroup of finite index. Finite quotients
+separating any finite set can be made by reducing this subgroup
+modulo large integers. The motion $\Gamma$ on the mod-three
+edge-count cover $Y$ is computable as well. Read a word first
+in the initial motion, recording the finitely many oriented
+edge counts modulo three, then test both motion and counts.
+To separate a finite ball in $\Gamma$ fold these counts along
+a finite quotient of the initial motion separating all edges
+met in the ball and retaining the rotation. This gives genuine
+finite images, since zero counts fold to zero.
+
+The lengths are computable by \cite[Section 2]{R}. At each
+retained length take the bit strings in \cite[Lemma 2.1]{E}
+in order, using the first available string in lexicographic
+order. Only finitely many offsets have to be tested against
+each previous string or against the string itself, since
+missing positions count as failures. Existence at each
+successive step holds for every previous legal list by the
+local lemma there. Thus the sequence of choices, the two
+oriented cycles of a representative pair of each choice,
+and a word representing its individual commutator are
+computable. Index choices by increasing length, starting
+with index one.
+
+On any finite set of edges of $Y$ one can find all conflicts
+and identify the responsible pairs. For each pair of edges
+join them by a walk. Every edge of the projected path in a
+conflict must occur between the two cycles. Hence the length
+of this walk bounds the lengths to check. For a given choice
+one specified oriented edge in its cycle determines its
+translate by arc regularity. Run over both orientations and
+all the possible positions. For the support of a word of
+length $j$, only choices of path length at most $j$ can be
+needed.
+
+For such a word the conflict-free tests of \cite[Section 3]{R}
+need only run over subsets of its finite support, since all
+letters outside the support can be deleted. The remaining
+test is the degree-two tensor in \cite[Section 4]{R}. Check
+each encountered block on its entire two cycles with coefficients
+extended by zeros. Require membership in the indicated line,
+and require zero sum of its scalar coefficients per orbit
+unless the orbit is killed by $U$. Thus $\WP(G_U)$ is computable
+from $U$, with the stated finite use at any bounded word length.
+Conversely its value on the individual commutator for $i$
+decides $i\in U$. We have proved
+\begin{equation}\label{e:degree}
+                        \WP(G_U)\equiv_T U .
+\end{equation}
+
+\section{One tower for every quotient}\label{s:tower}
+For clarity we describe an effective finite version of the
+tensor test. We will not need to compute the projection of
+an infinite set of conflicts to a finite quotient.
+
+Fix $j$. List the choices through length $j$, and let $k_j$
+be their number. In $Y$ take a ball containing all the words
+through length $j$. Enlarge the finite edge set to include
+the supports of all the actual pairs giving a conflict in
+this ball. Apply \cite[Lemma 2.1]{R} to this set and the
+entire list. Its finite motion quotient $Q$ can be found
+effectively. In the notation of that lemma, choose an integral
+linear functional taking a positive value $c$ on the fixed
+translation $u$. The factors to the left and right of the
+long translation come from bounded end readings on the two
+faces with their arc rotations. Use all such readings,
+a computable finite list. Choose $h$ large enough to bound
+the finitely many resulting absolute functional values
+strictly by $ch$, and beyond the prescribed list of block
+lengths. Reduction modulo $c\,2^{h^2}$ in the translation
+lattice now excludes all longer comparisons by the avoidance
+condition there. Separate the finitely many remaining
+displacements using the preceding finite ball construction.
+Take the diagonal of the two finite motions.
+
+Use only the conflict-free subsets of the original ball,
+projected and then translated by $Q$, as separate finite
+Magnus tests. Their full inverse images are conflict-free
+by the displacement condition. For degree two use the
+truncated Magnus group on the entire finite edge set. In
+the central degree-two layer discard every tensor coordinate
+except the ordered conflicts in the projected listed orbits.
+In these orbits kill all differences of the alternating
+tensors
+\[
+                x_A\otimes x_B-x_B\otimes x_A
+\]
+between pairs in the same orbit, with the transported signs
+of \cite{R}. This finite quotient is equivariant since the
+projected listed orbits are free with unique conflicts.
+All these tests together with the motion give a finite
+image $P_j$ of $G$. Indeed the conflict-free tests factor
+by letter substitution, and the degree-two layer folds
+linearly once the individual counts vanish. No unlisted
+conflict projects into any retained block. This verifies
+every relation of $G$, including the identifications on
+the central lines.
+
+Moreover the images of $z_1,\ldots,z_{k_j}$ are independent
+and the other $z_i$ vanish. Each listed generator has precisely
+one alternating tensor on one projected pair before identification,
+distinguished by the sum on the orbit. It has zero counts and
+trivial conflict-free tests. Every other generator has none
+of the retained coordinates. For a word of length at most $j$,
+a failure of motion or of a conflict-free test survives by
+the ball and displacement properties. If these pass, all
+counts vanish, so the degree-two obstruction lies entirely
+in the retained blocks, without identifications of distinct
+pairs encountered in that ball. Membership in the released
+lines and all the sums on the other lines are therefore
+detected exactly in $P_j/\langle z_i:i\in U\rangle$.
+This proves the simultaneous word tests.
+
+Take $Q_j$ to be the diagonal image in $P_1,\ldots,P_j$.
+The projection to the last factor preserves the required
+separations, also after killing the generators on $U$.
+This is the tower of Theorem~\ref{t:main}. In its inverse
+limit the closure of the subgroup generated by the $z_i$
+is central and is the full product $\prod_i\F_p$, by the
+description of their images at every level. For each $U$
+one can quotient the inverse limit by the subproduct on $U$
+to obtain a compact group with $G_U$ as a dense subgroup.
+In fact the map is injective on $G_U$ by the finite word
+tests and has dense image by the construction. We make no
+assertion that this compact group uses all the finite images
+of $G_U$.
+
+\section{Prescribing the degree}\label{s:oracle}
+\begin{proof}[Completion of the proof of Theorem~\ref{t:main}]
+The interval assertion and the group properties follow from
+\cite[Theorem 1.1 and Section 6]{R}. By Section~1 and
+\eqref{e:degree} the cost is computable relative to $U$,
+uniformly, so the endpoints are computable. This proves the
+necessary condition as well as the norm assertion for the tower.
+
+Suppose $x$ is interior and $A$ computes $x$. At each sufficiently
+late retained length $n$, reserve one arbitrary bit, in order,
+for a successive bit of $A$. The first reserved length can be
+chosen so far out that the two extreme completions on all the
+other bits strictly bracket $x$, uniformly over all assignments
+of the reserved bits. This follows by continuity at the two
+endpoints, or by monotonicity and testing the two adverse
+assignments. A suitable length can also be found by searching
+for both strict inequalities with oracle $A$.
+
+Now fix the reserved bits. After every finite decision on the
+free bits the intervals given by the two children overlap
+strictly and cover their parent, by the next-level estimate
+of \cite[Section 6]{R}. Only one bit per late level was
+reserved, leaving the required exponential supply. Both
+intervals have endpoints computable relative to $A$, using the
+two extreme completions of each. Whenever $x$ is interior to
+the parent it is interior to at least one child. Test both
+strict memberships in parallel by increasingly fine rational
+enclosures and choose the first successful child. Thus all
+bits of $U$ are computable from $A$. The diameters tend to
+zero by uniform continuity, so $\cost(G_U)=x$. The reserved
+bits recover $A$ from $U$, with the starting length fixed.
+Now \eqref{e:degree} gives the desired equivalence.
+\end{proof}
+
+In particular the assertion is about every degree above the
+cost, with no loss for exact equality. Choosing by strict
+membership matters since equality of computable reals need
+not be decidable. At an endpoint of $J$ the description of
+the degrees in this family changes. Only the corresponding
+extreme completion occurs there, by strict decrease in each
+coordinate, so only the computable degree occurs.
+
+\begin{thebibliography}{R}
+\bibitem{E}\href{amenable-right-exact.tex}{Amenable attainment around the balanced cubic tree by changing commutations between two lifts}.
+\bibitem{M}\href{tracial.tex}{Two finite traces for a coset norm and computability on metabelian groups}.
+\bibitem{R}\href{amenable-right-rf.tex}{An interval about the balanced cubic tree on residually finite solvable groups}.
+\end{thebibliography}
+\end{document}
