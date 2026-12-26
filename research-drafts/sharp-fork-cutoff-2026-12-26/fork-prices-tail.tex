@@ -1,0 +1,501 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\arcosh}{arcosh}
+\DeclareMathOperator{\sech}{sech}
+\title{Finite tests for singleton inactivity on incidence rays}
+\date{Research note}
+\begin{document}
+\maketitle
+
+\section{The finite comparison}
+Consider a grounded incidence mask with a finite core followed by a
+single ray. Let $t$ be its Schur multiplier norm. Suppose the norm
+of the exterior is strictly lower and let $p_j,w_j,z_j$ be the
+optimizing masses at column $j$, its forward edge row, and its
+singleton respectively. Put $z_j=0$ for an absent singleton. Every
+column and every edge row on the ray is active by \cite{B}. Choose
+signs on the ray so that the edge prescription at $j$ is $e_j-e_{j+1}$.
+
+Use $P=\diag(p)$, and let $L$ be the column covariance before the
+column weights are applied. On the ray it is the Laplacian of the
+conductances $w_j$ with shunts $z_j$. In the core it is the sum of
+weighted rank-one row prescriptions. Write
+\[
+ H=P^{1/2} L P^{1/2},\qquad
+ G(u)=P^{1/2}(H+u^2)^{-1}P^{1/2}, \quad u>0.
+\]
+Thus $G(u)$ is the resolvent of the network with additional shunt
+$u^2/p_j$ at column $j$. The inverse optimal column Gram equals
+$(2/\pi)\int_0^\infty G(u)\,du$ on finite vectors by \cite[Section 2]{L}.
+The diagonal prices of the Gram itself are
+\[
+ X_{ii}=\frac{2}{\pi p_i}\int_0^\infty
+                (1-u^2G_{ii}(u)/p_i)\,du.
+\]
+Write $b_i$ for the inverse Gram diagonal and $d_i$ for the inverse
+Gram cost of $e_i-e_{i+1}$. These are the singleton and edge prices.
+
+Assume that beyond a fixed column the following inequalities hold
+with $W,C\ge1$ and $0<\rho<1$:
+\begin{gather*}
+ W^{-1}p_i\le w_i,w_{i-1}\le W p_i,\qquad 0\le z_i\le Wp_i,\qquad
+ W^{-2}\le p_{i+1}/p_i\le W^2,\\
+ p_{i+k}\le C\rho^k p_i\quad(k\ge0).
+\end{gather*}
+They hold with uniform constants for $t$ in any compact subinterval
+of $(T_2,\sqrt2)$, where $T_2$ is the fully marked double ray norm.
+Indeed \cite[Lemma 2.1]{B} gives adjacent comparability from projection
+on the two components of a cut, with a saving depending only on the
+upper endpoint for $t$. For the uniform decay use the Chebyshev
+estimate of \cite[Theorem 2.1]{R} on the tail from column $j$. Set
+$h=T_2$ and $v=\arcosh(t_0/T_2)$ for the lower endpoint $t_0$ of the
+price range. If $R_j$ is the mass from column $j$ onward, including
+its outgoing row and mark, then
+\[
+ R_{j+k}\le\sech^2(2kv)R_j,\qquad
+ R_j-R_{j+1}\le (1+2W)p_j.
+\]
+The first inequality uses the bipartite distance $2k+1$ to the
+complement at column $j+k$. Thus $C=4(1+2W)/\tanh^2(2v)$ and
+$\rho=\exp(-4v)$ suffice. Rational relaxations of the constants also work.
+
+\begin{theorem}\label{th:prices}
+Set $B=1+CW\rho/(1-\rho)$ and $M=B(C+1)$. Sufficiently far along the
+ray, retain a finite interval $[a,b]$ of columns. For the upper
+resolvent retain the actual interior data, replace the two endpoint
+shunts $z_a,z_b$ by $p_a/B,0$, and omit all connections outside the
+interval. For the lower resolvent ground $a$ and $b$ completely.
+At $a<i<b$ put
+\[
+ A_i=Bp_i/p_a,\qquad D_i=p_b/p_i,\qquad K=3W.
+\]
+The resulting finite resolvents give lower and upper enclosures of
+$b_i$ and $d_i$. The width of the singleton enclosure is at most
+\[
+ E_i=\frac4\pi(\sqrt{A_i}+\sqrt{M D_i}).
+\]
+The width of the edge enclosure is at most $2(E_i+E_{i+1})$ when
+both endpoints are interior. Reversing the resolvent inequalities
+gives an enclosure of $X_{ii}$ of width at most
+\[
+ J_i=\frac2\pi\left(\frac43 K^{3/4}A_i^{1/4}+2\sqrt{K D_i}\right).
+\]
+In particular all three widths decrease exponentially in the distance
+to the window endpoints, uniformly over the stated price range and
+without a limiting-ratio assumption.
+\end{theorem}
+
+\begin{proof}
+Eliminate the core to the left of a column past an active ground.
+Its effective resistance at frequency zero is finite. In the signed
+bipartite case use a path to an active singleton. An active odd
+cycle also gives a positive Schur complement at the entrance to the
+ray, by the zero set of the sum of the squared row prescriptions.
+These are the active grounds in \cite[Lemma 2.1]{L}. Let $R_0$
+be the resistance at the chosen entrance column $j_0$. The left
+resistance at $a$ is at most $R_0+\sum_{j_0\le j<a} w_j^{-1}$,
+since the extra shunts can only decrease it. Multiplying by $p_a$
+and using the decay gives an upper bound
+$p_aR_0+CW\rho/(1-\rho)$. The first term is at most one for all
+sufficiently late $a$. Therefore the true left admittance at zero
+is at least $p_a/B$. Admittance is nondecreasing in $u$, by minimizing
+the network energy at a fixed boundary value. Its shunt at the left
+endpoint, besides $u^2/p_a$, remains at least $p_a/B$.
+The right endpoint has at least its frequency shunt $u^2/p_b$.
+
+For the upper resolvent discard the rest of the outside energy and
+use these lower bounds on endpoint admittances. For the lower
+resolvent restrict the test function to vanish at the endpoints and
+outside. The variational formula for the inverse gives the resulting
+Loewner sandwich. Equivalently it follows from the Schur complement.
+This argument also works on the countable graph using the resolvent
+quadratic form, since all competitors with zero endpoints and no
+outside support belong to its domain.
+
+An incoming resistance $R$ is transformed at a spine step by
+\[
+ R\longmapsto\frac{w^{-1}+R}{1+(z+u^2/p)(w^{-1}+R)}.
+\]
+Its derivative belongs to $[0,1]$. At an interior column the
+resolvent diagonal is the reciprocal of the sum of the two incoming
+admittances and the local shunt. Its partial derivative in either
+incoming resistance, before adding the resistance of the adjacent
+edge, also belongs to $[0,1]$. The endpoint resistance intervals have
+width at most $B/p_a$ and $p_b/u^2$ respectively. Thus the diagonal
+resolvent width is bounded by their sum everywhere in the window.
+It is also bounded by $p_i/u^2$. A path through the left edges to
+its artificial ground bounds the upper diagonal by
+$B/p_a+\sum_{a\le j<i}w_j^{-1}\le M/p_i$.
+
+In units $u=p_i\omega$, the normalized diagonal width is consequently
+at most
+\[
+                    \min(M,\omega^{-2},A_i+D_i/\omega^2).
+\]
+For the singleton integral use
+$\int_0^\infty\min(A_i,\omega^{-2})\,d\omega=2\sqrt{A_i}$
+and $\int_0^\infty\min(M,D_i/\omega^2)\,d\omega=2\sqrt{MD_i}$.
+For the edge form apply Cauchy--Schwarz to the positive difference
+of the two resolvents. For the column integral the normalized
+integrand width is at most $\min(K/\omega^2,A_i\omega^2+D_i)$.
+Indeed the positive matrix of the grounded lower resolvent satisfies
+$H_-(H_-+u^2)^{-1}\preceq H_-/u^2$ and its original interior diagonal
+is $p_i(w_{i-1}+w_i+z_i)$. The two integrals from this minimum are
+$\frac43 K^{3/4} A_i^{1/4}$ and $2\sqrt{K D_i}$, proving the claim.
+\end{proof}
+
+\section{A criterion for a whole price range}
+\begin{corollary}\label{cor:test}
+Fix a compact interval $\mathcal I\subset(T_2,\sqrt2)$ and uniform
+constants above, enlarged to rational values if needed. For windows
+$[-N,N]$, normalize $p_0=1$ and impose all stated mass inequalities
+inside the window. Allow a binary mark choice at each column and set
+its $z_i$ to zero when unmarked. Test the following finite constraints:
+\begin{enumerate}
+\item $t\in\mathcal I$ lies in every interior column and edge price enclosure.
+\item At marked $i$, the lower endpoint of the singleton price
+  enclosure is at most $t$. If $z_i>0$, its upper endpoint is
+  at least $t$.
+\item The upper endpoint of the singleton price enclosure at $0$ is
+  at least $t$.
+\end{enumerate}
+If a window has no solution, every grounded incidence end of price
+in $\mathcal I$ admits insertion of all sufficiently late singleton
+rows at exactly its norm. Its existing marks there have zero mass
+in the optimizer. The required distance is uniform after the left
+resistance bound of Theorem~\ref{th:prices} first applies.
+
+These finite tests are infeasible for some $N$ if and only if there
+is no normalized bi-infinite mass profile obeying the same mass
+bounds, column and edge prices equal to $t$, the singleton
+complementarity conditions, and $b_0\ge t$.
+\end{corollary}
+\begin{proof}
+For the first assertion translate a window centered at any sufficiently
+late column. Optimizing masses satisfy the first two constraints by
+equality in the trace bound. Infeasibility forces $b_i<t$ there.
+The optimal column Gram admits all such rows independently by the
+inverse Gram test, and active singleton rows have cost $t$.
+
+For the equivalence, the prices on a bi-infinite profile are well-defined
+by taking Dirichlet boundaries to infinity in the electrical resolvent.
+The left resistance remains bounded by $\sum_{j<i}w_j^{-1}$, finite
+by backward mass growth. The right resistance is at most $p_i/u^2$
+at frequency $u>0$. Monotonicity gives the limiting resistances.
+The bounds of Theorem~\ref{th:prices} apply to these limits, including
+the left bound since $p_i\sum_{j<i}w_j^{-1}\le B-1$. A bad profile
+therefore supplies a solution on every window.
+
+Conversely take feasible windows of unbounded radii. Normalization
+and adjacent comparability put all coordinates of any fixed size
+window in compact intervals. Pass to a diagonal subsequence for the
+masses, price, and marks. The limiting profile has the required mass
+bounds. For a fixed smaller window $[a,b]$, the finite upper and
+lower resolvents on the growing windows both satisfy the same
+boundary sandwich there for all large $N$. Indeed at $a$ their
+left resistance in units of $1/p_a$ is at most
+$BC\rho^{a+N}+(B-1)\le B$ for all large $N$, and the right
+resistance at $b$ is at most $p_b/u^2$. The corresponding prices
+are consequently within the smaller window enclosures. Their
+endpoints are continuous functions of the smaller window data.
+Pass to their limit and then grow $[a,b]$ to recover all exact
+price conditions and $b_0\ge t$, by the exponential error bounds.
+The singleton complementarity constraints are closed, since the
+implication from $z_i>0$ is equivalent to a product inequality
+with factor $z_i$.
+\end{proof}
+
+The finite constraints use only matrix square roots, inverses, and
+polynomial inequalities with rational constants when $\mathcal I$ has
+rational endpoints. The frequency integrals are the usual positive
+matrix square-root and inverse square-root formulas. Thus the test
+can be implemented by real quantifier elimination or by rigorous
+interval enclosures on mass data. A bi-infinite profile in this test
+need not already have a realization from a finite core. An explicit
+infeasible window for a new price range would give an inactivity
+result there.
+
+\section{Averaging the singleton masses}\label{s:average}
+Write $r_*=.87639172099352\ldots$ and
+$t_*=1.27507412558577\ldots$ for the threshold of \cite{L}.
+The following condition of small successive differences is weaker
+than assuming geometric limits. There is no condition on the
+singleton masses.
+
+\begin{theorem}\label{th:average}
+Let a grounded incidence end have $t_*\le t<\sqrt2$. Suppose an
+optimizing probability satisfies, with $q_i=p_{i+1}/p_i$ and $d_i'=w_i/p_i$,
+\[
+                q_{i+1}-q_i\to0,\qquad d_{i+1}'-d_i'\to0 .
+\]
+Then $q_i\to q$, $d_i'\to 2q/(1+q)$ and $z_i/p_i\to0$, with
+$t=T(\sqrt q)$ and $\sqrt q\le r_*$ in the notation of \cite{L}.
+For $t>t_*$ every sufficiently late singleton already present
+has zero mass, and all sufficiently late singleton rows can be
+added or deleted together at no cost.
+\end{theorem}
+
+Translate to infinity on any subsequence along which the two
+ratios converge and all the shifted singleton ratios have limits.
+The uniform decay and mass bounds give, after normalization at
+the center, a profile on $\Z$ of the form
+\[
+    p_i=q^i,\quad w_i=dq^i,\quad z_i=e_i q^i,
+    \qquad 0<q<1,\ d>0,\ 0\le e_i\le W .
+\]
+Indeed fixed translates of the first two ratios have the same
+limits, and $q^k\le C\rho^k$ for every $k$. The profile has all
+column and edge prices equal to $t$, with $e_i(b_i-t)=0$,
+by Theorem~\ref{th:prices}. Put $D=\diag(q^i)$. Write $X$ for
+the column Gram and $C_0=X^{-1}$ for its inverse on this profile.
+The Hardy and resolvent proof of \cite[Lemmas 2.1--2.2]{L} uses
+only pointwise convergence of the local coefficients, and works
+with variable $e_i$ as well. Thus
+\[
+             X D X=L,\qquad L C_0=X D,
+             \qquad (C_0)_{ii}=b_i .
+\]
+These identities hold at matrix entries. For example the square
+root of $D^{1/2}LD^{1/2}$ has domain $\operatorname{dom}D$ and
+is comparable to $D$ in form order. The first identity follows
+by multiplying its columns. For the second, apply the square
+root to the product of the square root and its inverse on a
+coordinate vector, using that a coordinate vector belongs to
+the domain of each.
+
+In the diagonal of $LC_0=XD$ substitute
+$2(C_0)_{i,i+1}=b_i+b_{i+1}-t$ and $e_i b_i=e_i t$. This gives
+\[
+      t=e_i t+\frac d2(t+b_i-b_{i+1})
+                  +\frac d{2q}(t+b_i-b_{i-1}).
+\]
+Since the $b_i$ are bounded, the mean of the $e_i$ over $[-n,n]$
+converges to
+\[
+             E=1-\frac{d(1+q^{-1})}{2}\in[0,1).
+\]
+Average the translates of the singleton ratios on these same
+intervals, retaining the fixed column and edge masses. The
+profile converges pointwise to the constant $E$. Every translate
+has the same column and edge prices, by rescaling all masses to
+restore $p_0=1$. The column price is concave and the edge price
+is convex in the shunts. Indeed at every positive frequency the
+resolvent quadratic form is convex in them by the variational
+formula, and it enters the two integrals with opposite signs.
+The window estimates permit passage to the limit. Thus with
+$c(E),a(E),b(E)$ the column, edge and singleton prices of the
+constant profile respectively,
+\begin{equation}\label{e:sand}
+             a(E)\le t\le c(E)=(1-E)a(E)+E b(E).
+\end{equation}
+Here and below the notation for varying $E$ always uses
+$d=2q(1-E)/(1+q)$.
+
+\begin{lemma}\label{l:move}
+For fixed $0<q<1$ one has
+\[
+                  2(1-E)c'(E)> b(E)-c(E)
+                             \qquad(0\le E<1).
+\]
+\end{lemma}
+\begin{proof}
+Write $r=\sqrt q=\exp(-h)$ and let $x=\kappa Y$, $y=1/x$
+be the two reciprocal Laurent symbols of \cite[Lemma 3.1]{L}.
+In particular $x_0=c(E)$, $y_0=b(E)$, $a(E)=2(y_0-y_1)$.
+For $z$ on the unit circle
+\[
+ x(rz)x(z/r)=\ell(z)
+       =2-E-(1-E)(z+z^{-1})/\cosh h.
+\]
+Let $Q$ be the Fourier multiplier $\operatorname{sech}(nh)$,
+and denote the circle mean by angle brackets. The multiplier
+preserves strict positivity. It takes the boundary values on
+both sides of the strip $|\Im\theta|\le h$ to the center line
+of the periodic harmonic extension. Since all symbols and the
+Fourier series for $\log x$ are analytic past the two circles,
+\[
+ 2(1-E)c'(E)
+         =\langle Qx,1/\ell\rangle-c(E).
+\]
+Here the brackets with two arguments mean the average of their
+product. This follows by taking logarithms, applying $Q/2$ and
+differentiating, using $(1-E)\partial_E\ell=1-\ell$.
+
+Now $y(z/r)$ and $y(rz)$ are conjugates. Their product is
+$1/\ell$ and the real part of either square has Fourier
+coefficients $\cosh(nh)(y^2)_n$. Consequently
+\[
+ \langle Qx,1/\ell\rangle
+   =\langle x,y^2\rangle+
+          2\langle Qx,(\Im y(rz))^2\rangle>b(E).
+\]
+The last integral is positive since $y$ is real and nonconstant
+on the unit circle, with real symmetric coefficients, and $r<1$.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{th:average}]
+If $E>0$, \eqref{e:sand} forces $b(E)\ge a(E)$, or $y_1/y_0\ge1/2$.
+As $E$ increases at fixed $q$, the parameter $\beta$ of
+\cite[Section 3]{L} decreases strictly from $r$ to zero by the
+formula for $E/d$. Thus $y_1/y_0$ decreases strictly to zero
+by \cite[Lemma 5.1]{L}. This requires $r>r_*$ and there is
+$E^\sharp\ge E$ with $b(E^\sharp)=a(E^\sharp)$.
+On $[E,E^\sharp]$ we have $b\ge c$ by the last identity of
+\eqref{e:sand}. Lemma~\ref{l:move} gives
+\[
+                       t\le c(E)\le c(E^\sharp)<t_*,
+\]
+since $E^\sharp$ gives the marked geometric profile of
+\cite[Theorem 1.1]{L}. This is impossible.
+
+Thus $E=0$ and \eqref{e:sand} gives $t=c(0)=a(0)=T(r)$.
+Any positive $e_i$ in the original profile would strictly
+raise the column price at $i$ above $c(0)$, by the rank-one
+resolvent formula and monotonicity. Hence every $e_i$ vanishes.
+Strict monotonicity of $T$ fixes $q$ uniquely, and so fixes $d$.
+Compactness now gives convergence of all three ratios. For
+$t>t_*$ apply \cite[Theorem 1.1]{L} to obtain strict singleton
+slack and the insertion and deletion assertions.
+\end{proof}
+
+In particular, it suffices for the rank-three criterion in
+\cite[Theorem 1.2]{R} to have the two small-difference conditions
+at grounded ends above $t_*$, and at finitely marked grounded ends
+below $t_*$ in the specified window. In the latter case the
+translated singleton masses already vanish and the proof uses
+only the $E=0$ argument.
+
+\section{Recovering the shunts from column data alone}
+In a shorter range one can omit all the edge price and
+complementarity information from the uniqueness step.
+
+\begin{theorem}\label{th:high}
+Fix $0<q\le .71$, $d>0$ and $a=d(1+q^{-1})$. On the doubly
+infinite chain with $p_i=q^i$, $w_i=d q^i$ allow any shunts
+$z_i=e_i p_i$ with $0\le e_i\le U$, where
+$\tfrac12\sqrt{a/(a+U)}\ge79/200$. The column price vector
+determines $e$ uniquely. Its inverse map on the image is
+Lipschitz in the supremum norm. In particular constant column
+prices imply a constant shunt ratio.
+\end{theorem}
+\begin{proof}
+Let $c_i(e)$ be the column Gram diagonal on these fixed geometric
+column and edge masses with singleton masses $p_j e_j$. Write $G_e(u)$
+for the resolvent on this chain. The derivative with respect to $e_j$
+is nonnegative and equals
+\[
+       D_{ij}(e)=\frac2\pi\int_0^\infty
+          \frac{u^2p_j}{p_i^2}(G_e(u)_{ij})^2\,du.
+\]
+This follows by differentiating the resolvent column-price integral.
+All entries of the resolvent are nonnegative and decrease when shunts
+increase. These facts follow by finite ground comparison or the chain
+recursion. The formula extends to bounded directions in $e$ by
+summing the bare derivative row, whose finite sum is computed below.
+For the sum at $e=0$, the resolvent identity for an increase of all
+shunts by $\varepsilon p_j$ gives an integrand with product
+$G_0(u)_{ij}G_\varepsilon(u)_{ij}$. The kernels increase to $G_0$ as
+$\varepsilon\downarrow0$, so monotone convergence identifies the
+sum with the constant-shunt derivative at zero. These resolvent
+identities hold on the geometric chain by the Hardy bounds of
+\cite[Section 2]{L}, or by finite Dirichlet exhaustion.
+
+Put $\eta=q/(1+q)^2$. Normalizing at $i$ gives the
+one-column lower bound
+\[
+                   D_{ii}(e)\ge\frac1{2\sqrt{a+U}} .
+\]
+For the bare derivative use in addition the two adjacent columns
+with Dirichlet conditions just beyond them. At $i=0$ and $u=\sqrt a\,x$
+the resolvent lower bound is
+\[
+ G_0(u)_{00}\ge\frac1a
+ \left(1+x^2-\eta\left(\frac1{1+q^2x^2}+\frac1{1+x^2/q^2}\right)\right)^{-1}.
+\]
+This is the three-by-three Schur complement. Squaring and using
+$(1-y)^{-2}\ge1+2y$ gives
+\[
+ D_{ii}(0)\ge\frac1{\sqrt a}\left(\frac12+\frac\eta4\right).
+\]
+For the linear term use
+\[
+ \frac2\pi\int_0^\infty\frac{x^2\,dx}{(1+x^2)^3(1+k^2x^2)}
+             =\frac{3k+1}{8(1+k)^3},
+\]
+whose values at $k=q,q^{-1}$ sum to $1/8$. This integral follows by
+differentiating the partial fractions integral of
+$((x^2+a^2)(1+k^2x^2))^{-1}$ before putting $a=1$.
+
+The sum of the bare row is $D(q)/\sqrt a$, with
+\[
+ \begin{split}
+ P(q)&=\sum_{n\ge0}\frac{q^n(1+q^{2n+1})}{(1-q^{2n+1})^2},\\
+ S(q)&=\sum_{n\ge1}\frac{2(1-q)^2q^{3n-1}}
+             {(1+q^n)(1-q^{2n-1})(1-q^{2n+1})},\\
+ D(q)&=\sqrt{\frac{(1+q)^3}{P(q)}}\,
+                      \frac{1/2-S(q)}{(1-q)^2}.
+ \end{split}
+\]
+To see this, vary a uniform singleton ratio with $d$ fixed in the
+Laurent formula of \cite[Section 3]{L}. Write $r=\sqrt q$, use
+$\kappa^2=d/(r\beta)$, and differentiate
+$e=d(\beta+\beta^{-1}-r-r^{-1})/r$ at $\beta=r$.
+The bare normalized Fourier coefficients of $Y$ satisfy
+\[
+          -f_n=\frac{(1-q)^2q^{2n-1}}
+                         {(1-q^{2n-1})(1-q^{2n+1})}\quad(n\ge1).
+\]
+This follows from the sum and difference identities and the formula
+for $v_n$ in \cite[Sections 3--4]{L}. Logarithmic differentiation of
+$c(\beta)=\kappa Y_0$ therefore gives
+$\partial_e c|_0=c(0)q(1/2-S(q))/(d(1-q))$.
+Finally $c(0)/\sqrt a=T(r)/\sqrt2$ by the bare formula in \cite{L}.
+
+On $0\le q\le71/100$
+the rational check in \texttt{fork-prices-tail.py} proves
+\[
+ D(q)<\frac12+\frac\eta4+\frac{79}{200},
+              \qquad \frac{79}{200}<\frac12\sqrt{1-1.2797^{-4}}.
+\]
+It uses lower sums for $P,S$ on rational subintervals and checks the
+squared inequality. The same code checks the bound on the Chebyshev
+ratio by the fourth-angle formula for the hyperbolic cosine.
+Consequently
+\[
+  \sum_{j\ne i}D_{ij}(e)\le\sum_{j\ne i}D_{ij}(0)
+             < D_{ii}(e)
+\]
+with uniform relative slack for the fixed $q,d,U$.
+
+For two profiles integrate the derivative along their segment
+and use this strict dominance. With
+$\delta=(\tfrac12+\eta/4+79/200-D(q))/\sqrt a>0$ we obtain
+\[
+             \|c(e)-c(e')\|_\infty\ge\delta\|e-e'\|_\infty,
+\]
+by testing along indices approaching the largest absolute
+difference in shunt ratios. Translating a profile with constant
+column prices proves the last assertion by homogeneity.
+\end{proof}
+
+For example, at a translated geometric column and edge profile
+from a ray with $1.2797\le t<\sqrt2$, the Chebyshev bound
+gives $q\le\exp(-4\arcosh(t/T_2))\le .71$ using the upper
+bound $T_2<1.27499848771672$ of \href{gates.tex}{\em A window of the
+row-two accumulation set with a single branching vertex}, Section~3.
+Use $U=t^{-2}$ since $t z_i\le\sqrt{z_i p_i}$ at active shunts.
+By Cauchy--Schwarz at columns $t^2\le a+U$, so the displayed
+condition on $U$ holds.
+\begin{thebibliography}{R}
+\bibitem{B} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/balance.tex}{Balance on an infinite incidence graph and second accumulation of Schur norms}.
+\bibitem{L} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/lambert.tex}{When is a distant singleton free? Two geometric profiles and an odd divisor sum}.
+\bibitem{R} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/rank.tex}{Finite ends, the second derivative and the remaining row-two window for Schur idempotent norms}.
+\end{thebibliography}
+\end{document}

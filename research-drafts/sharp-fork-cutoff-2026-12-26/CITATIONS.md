@@ -1,0 +1,12 @@
+# Proof crosswalk
+
+All of the direct manuscript links below are available locally as exact copies of already-public proofs with the same Git blob identity at the pinned source. Prior public collections retain associated PDFs, data and further dependencies.
+
+- [rank.tex](../constrained-and-central-spectra/rank.tex) — `72f1021666aed4d5cdc7be7a88f2b9335f5ec1b7`
+- [dormant.tex](../constrained-and-central-spectra/dormant.tex) — `4f1b3950742aca34a493da5e07ff72809809f60f`
+- [sided-middle.tex](../critical-group-and-constrained-spectra-2026-12-26/sided-middle.tex) — `f26ff9a53c6dd5741e0f7127da89d56e35cf653f`
+- [fork-prices.tex](../amenable-interval-and-derived-spectra-2026-12-26/fork-prices.tex) — `c8d650b3d814e5693265400d08fec8483785ceb4`
+- [fork-prices-tail.tex](../amenable-interval-and-derived-spectra-2026-12-26/fork-prices-tail.tex) — `9230a8dd901870c8f38cd94614244bdb937a4049`
+- [ray-current.tex](../critical-group-and-constrained-spectra-2026-12-26/ray-current.tex) — `60723619a8191ef678fa95431f219250bb6c38b3`
+- [lambert.tex](../constrained-and-central-spectra/lambert.tex) — `7a3f5381542c7f91310755bb2e41e79017c3a5c8`
+- [two-prices.md](../persistent-column-ratios-2026-12-26/two-prices.md) — `3d2ad292a875d4fef5c2114276832620f815860f`

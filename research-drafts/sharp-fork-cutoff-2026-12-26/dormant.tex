@@ -1,0 +1,566 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\calN}{\mathcal N}
+\newcommand{\meas}{\,d\nu}
+\title[An isolated second accumulation point]{An isolated second accumulation point\\
+of Schur idempotent norms at row degree two}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+The row-two spectrum takes at least three Cantor--Bendixson
+derivatives to stabilize. In an explicit window its first
+derivative is a sequence with one limit, together with two
+other specified values. The second derivative in the window
+consists of the single norm approximately $1.277339209464$ of the tree
+with arms $2,4,\infty$. The result holds even for forests
+with column degree at most three. On the infinite trees in
+this window, the first singleton row along the ray determines
+the norm once the short arms are fixed. All later singleton
+rows can be added simultaneously with uniform slack in
+squared length. We prove this by solving the infinite
+stationarity equations in boxes of mass ratios.
+\end{abstract}
+\maketitle
+
+\section{One derivative later}
+Let $D$ be the set of Schur multiplier norms of zero--one
+matrices with at most two ones per row, acting on operators
+between complex coordinate Hilbert spaces. Infinite matrices
+are allowed. One can impose any column degree bound at least
+three and any girth lower bound, including forests. Denote
+the successive derived sets by $D',D'',D'''$.
+
+Use the bipartite graph of a matrix and write $s$ for its
+norm. On a ray with sites $0,1,2,\ldots$ let the even sites be
+columns. Add two finite arms at site zero, of lengths two
+and four for $H$, two and two for $F$. Put a new singleton
+row at each site $2k$, $k\in S$, where
+$S\subseteq\{1,2,\ldots\}$. In form $F$ one can also put a
+singleton row at each of a subset $E$ of the two tips.
+Write $H(S)$ and $F(S,E)$ for the resulting masks. Put
+\[
+ \begin{split}
+ h&=s(H(\varnothing)),\qquad h_k=s(H(\{k\})),\\
+ f_k&=s(F(\{k\},\varnothing)),\qquad I=(1.276829,1.278215).
+ \end{split}
+\]
+
+\begin{theorem}\label{th:rank}
+Simultaneously for all the degree and girth choices above,
+\begin{align*}
+ D'\cap I&=\{f_1,f_2,h\}\cup\{h_k:k\ge8\},\\
+ D''\cap I&=\{h\},\qquad D'''\cap I=\varnothing .
+\end{align*}
+Here $h_k>h$, $h_k\to h$ and
+\[
+                 1.277339209463<h<1.277339209465 .
+\]
+In particular $D$ is countable in this window, and its
+Cantor--Bendixson rank is at least three.
+\end{theorem}
+
+In the unrestricted problem the second derivative is perfect
+\cite{K}. Even with both degrees bounded the second derivative
+locally agrees with the perfect kernel below $\sqrt2$ if both
+bounds are at least three \cite[Theorem 1.2]{K}. The row bound
+two changes the answer.
+
+\begin{theorem}\label{th:free}
+For $k=\min S$ finite,
+\[
+  s(H(S))=h_k\quad(k\ge8),\qquad
+  s(F(S,E))=f_k\quad(k=1,2).
+\]
+In each case there is a factorization at the stated norm in
+which \emph{every} additional row, beyond the first on the ray
+and including any indicated tips, costs less than the common
+norm by at least $10^{-7}$ in squared length.
+\end{theorem}
+
+\begin{proof}[Deduction of Theorem~\ref{th:rank}]
+The classification in \cite[Theorem 1.1]{W} gives exactly the
+listed forms. Apply Theorem~\ref{th:free}. By the balance
+theorem \cite[Theorem 1.1]{B} the first mark on $H$ always
+raises its norm, and $h_k\to h$ by the tail bound of
+\cite[\S2]{W}. This proves the derivative formulas. Isolated
+points of a subset of the real line form a countable set.
+The improved enclosure of $h$ follows from the same stationarity
+checks as Theorem~\ref{th:free}, below.
+\end{proof}
+
+Thus the countability assertion is compatible with continuum
+many pairwise nonisomorphic connected infinite reduced
+realizations of each $f_k,h_k$ in the formulas. Every one of the
+independent choices after the first mark leaves the norm fixed.
+
+\section{From local prices to equality}
+Use $G=H(\varnothing),H(\{k\})$ or $F(\{k\},\varnothing)$
+in the stated ranges. Write $A$ for symmetric adjacency and
+take strictly positive summable masses $y$ on all its vertices.
+Use
+\[
+ D_y=\diag(\sqrt y),\quad B_y=D_y A D_y,\quad
+ E=\Tr|B_y|,\quad M=\sum_i y_i,\quad s=E/M,\quad
+                  g_i=|B_y|_{ii}/y_i.
+\]
+The norm of $G$ is the supremum of $E/M$ \cite{P}. If every
+$g_i=s$, the within-side Grams $D_y^{-1}|B_y|D_y^{-1}$
+give an optimal factorization. Indeed they dominate both signs
+of $A$ on finite sets. We use $s$ for the quotient until equality
+is proved.
+
+On a tree at frequency $u>0$ use directed messages
+\[
+ m_{i\to j}=(u/y_i+\sum_{l\sim i,\ l\ne j}m_{l\to i})^{-1},
+ \quad Z_i=\sum_{l\sim i}m_{l\to i},\qquad m_i=(u/y_i+Z_i)^{-1}.
+\]
+With $d\nu=2\,du/\pi$ the two prices needed are
+\begin{equation}\label{eq:price}
+       g_i=\int_0^\infty\frac{Z_i m_i}{y_i}\meas,\qquad
+       C_i=\int_0^\infty m_i\,\frac{\meas}{u}.
+\end{equation}
+Here $C_i$ at a column, in the case with a singleton already
+present, is the minimum squared length to represent a singleton
+at $i$ in this factorization. To recall the formulas,
+$m_i=y_i\langle e_i,(u-\mathrm i B_y)^{-1}e_i\rangle$
+by elimination. The spectral measure is symmetric. Integrating
+$B_y^2/(u^2+B_y^2)$ gives $|B_y|$. For the second formula
+use polar decomposition for the column synthesis map times
+$D_y$, whose squared modulus is the column block of $|B_y|$.
+The dual cost is its inverse quadratic form at $\sqrt{y_i}e_i$,
+giving \eqref{eq:price} by integration. Each unit prescription
+is representable by a finite alternating combination of the
+singleton and the edge rows. See also \cite[\S4]{T}.
+Representatives of several singleton rows can always be used
+together since all are on the same side.
+
+\section{An infinite box test}
+Root at zero. Use $i$ also for the edge leading to a nonroot
+vertex $i$, and write $i^-$ for its parent. Use coordinates
+$\xi_i=\log(y_i/y_{i^-})$ with $y_0=1$. Write $T_i$ for
+the descendant set including $i$, $M_i$ for its mass, and
+\[
+                f_i=y_i^{-1}\sum_{j\in T_i}y_j(g_j-s).
+\]
+We give a sufficient test with numerical constants for precision.
+Take a box about a reference with radii $d_i\delta$,
+$1\le d_i\le 12/5$, $\delta=10^{-8}$. Suppose throughout the
+box that the masses decay exponentially with distance from
+the root, uniformly, that $M_i\le50 y_i$ and that all
+child to parent ratios are between $1/8$ and $2$.
+
+For two different edges $i,j$ remove both and use the two
+outer components, one beyond each edge away from the other.
+Differentiate $E$ once in the common log mass on each component.
+Let $K_{ij}$ denote this mixed derivative with positive sign
+for nested descendant sets, negative sign for disjoint sets.
+For $K_{ii}$ take the mixed derivative across the one cut,
+with positive sign. Then $K$ is symmetric and the derivative
+of the prices obeys, for finitely supported velocities $v=\dot\xi$,
+\begin{align}
+ M\dot s&=\sum_i y_i f_i v_i,\label{eq:ds}\\
+ y_i\dot f_i&=-\sum_j K_{ij}v_j
+              +\sum_{j\in T_i\setminus\{i\}} y_j f_j v_j
+              -M_i\dot s.\label{eq:df}
+\end{align}
+Indeed $\partial E/\partial\xi_i=\sum_{T_i}y_jg_j$ by the
+trace formula or differentiating along a diagonal scaling
+against the polar sign. For the second derivative, the
+Hessian in linear masses kills the common scaling by
+homogeneity. For nested sets replace the larger scaling by
+the negative of its complement in this Hessian. The derivative
+of the prefactors $y_j$ gives the intersection contribution,
+with $y_i f_i v_i$ canceled by differentiation of the
+normalization. This gives \eqref{eq:df}. Equivalently one
+may use homogeneity directly on the mixed log derivatives
+and the formula for the first derivative. The disjoint
+derivatives used here have the convergent integrals below.
+
+\begin{lemma}\label{lem:test}
+Assume that for some number $s_0$ the reference satisfies
+$|g_i-s_0|<4\cdot10^{-13}$ at every vertex and throughout
+the box
+\begin{equation}\label{eq:dom}
+        K_{ii}d_i-\sum_{j\ne i}|K_{ij}|d_j>0.009 y_i,
+                 \qquad K_{ii}\le3 y_i.
+\end{equation}
+There is a point in the box with all $g_i=s$ and
+$|s-s_0|<5\cdot10^{-13}$.
+\end{lemma}
+\begin{proof}
+At the reference $|s-s_0|<4\cdot10^{-13}$ and
+$\|f\|_\infty\le4\cdot10^{-11}$. On any unit-time segment
+from the center changing only finitely many coordinates put
+$L=\sup\|f\|_\infty$ along it. This is finite by uniform boundedness
+of $g_i$ from its integral and the neighbor bounds. By
+\eqref{eq:ds}--\eqref{eq:dom},
+\[
+             L\le4\cdot10^{-11}+15\delta+240\delta L
+                         <2\cdot10^{-7}
+\]
+where the last bound follows by solving the inequality.
+The variation in $s$ is at most $(12/5)\delta L$.
+On a segment to the positive face for $i$, the first term of
+\eqref{eq:df} is at most $-0.009\delta y_i$ while the rest
+costs at most $240\delta L y_i$. Hence $f_i$ is strictly
+negative there and positive on the opposite face.
+Freeze all but the first $n$ coordinates at the center,
+add $f_i$ to each varying coordinate and clip to the box.
+A Brouwer fixed point solves those $n$ equations. Along a
+coordinatewise convergent subsequence the masses converge
+in $\ell^1$ and the price equations pass to the limit by
+continuity of the absolute value in operator norm and the
+uniform mass tails. Thus $f_i=0$ for all nonroot vertices.
+Subtract child sums to get $g_i=s$ there and use $E=sM$
+at the root.
+\end{proof}
+\section{Bounding an entire Hessian row by two messages}
+For an edge $e$ let $a,b$ be its two oriented messages.
+Write
+\[
+         V(m)=-\frac{d\log m}{d\log u},\quad
+         Z(e)=\frac{ab}{(1+ab)^2}.
+\]
+The spectral representation of a diagonal resolvent gives
+$|V|\le1$. More explicitly an outgoing message
+$m=(u/y+\sum_l m_l)^{-1}$ satisfies
+\[
+          1+V(m)=2-\sum_l \kappa_l(1+V(m_l)),
+          \qquad \kappa_l=m m_l,\qquad
+          \sum_l\kappa_l<1 .
+\]
+For that orientation define the two nonnegative quantities
+\[
+       L(m)=\sum_l\kappa_l W(m_l),\qquad
+       W(m)=d_e|V(m)|+L(m).
+\]
+Use the sum over finite paths for these recursions on
+infinite branches. Then
+\begin{align}
+ K_{ee}&=\int Z(e)V(a)V(b)\meas,\label{eq:K}\\
+ \sum_{j\ne e} d_j|K_{ej}|
+  &\le\int Z(e)\big(|V(a)|L(b)+|V(b)|L(a)\big)\meas.
+                                                    \label{eq:off}
+\end{align}
+In particular $K_{ee}\le3y_e$ by integrating
+$\min(1/4,y_e y_{e^-}/u^2)$, writing $y_e$ for the mass
+of the child.
+
+To see the formulas, split the matching determinant at $e$.
+The energy equals the integral of
+$\log\det(I-\mathrm i B_y/u)$ against $d\nu$ by the scalar
+formula on pairs of eigenvalues. Relative to the two
+separate trees the determinant gains a factor $1+ab$,
+by Schur complementation. Scaling an entire component in
+mass replaces $u$ by the inversely scaled frequency in
+its message. Thus the mixed derivative across $e$ is
+\eqref{eq:K}. Scaling just the part beyond a different
+edge on one side differentiates the log message by its own
+$V$ propagated along the path, with multiplier $-\kappa_l$
+per step. Summing absolute values gives \eqref{eq:off}.
+These identities hold first on finite trees. They also
+follow on infinite ones by the trace class determinant or
+truncation, using convergence of the resolvents at every fixed
+positive frequency. For each pair of cuts the mixed derivative
+is dominated locally in the scalings by
+$\min(1/4,C y_e y_{e^-}/u^2)$, so differentiation under
+the integral follows also by integrating the mixed difference
+on a rectangle. Bounds for the absolutely summed integrals
+are given below.
+
+\section{Reference profiles}
+We describe the finite tests fully to specify the infinite
+families they certify. Use the integer records in
+\texttt{dormant.dat.xz} with scale $10^{15}$ for all entries
+after the index. The index is $k$ for $H(\{k\})$, zero for
+$H(\varnothing)$ and $-k$ for $F(\{k\},\varnothing)$.
+Write $m=2k$ for the marked site, $m=0$ in the unmarked
+case. Set $P=192$, $R=240$, $K=P+R=432$, using $K$ now
+for the cutoff index. The trial data are ratios, with
+the \emph{child} as index.
+\begin{enumerate}
+\item For indices $-2,-1,0,8,\ldots,109$, read $s_0$,
+$m+P$ consecutive spine ratios, then the ratios on the
+short arms in order away from the root, starting with
+the two-edge arm. Next comes the ratio on the singleton
+if present. Two numbers $a,b$ finish the record. Beyond
+the stored part continue with $a,b$ at odd, even child
+indices respectively in the unmarked case and $b,a$ in
+the marked case.
+\item For $k\ge110$ use the price, arm ratios and $a,b$
+from index zero. Start with the unmarked spine ratios
+through $m$ and continue with $b,a$ from $m+1$. Record
+$1000$ supplies an interface list for the offsets
+$-P+1,\ldots,P$ from $m$ and the singleton ratio. Its
+leading price and last two entries are unused. Replace
+the ratios on these offsets by the interface list.
+At an index in the overlap with the first $P$ sites,
+also add the original deviation of its ratio from the
+unmarked $a,b$ alternation.
+\end{enumerate}
+This explicitly defines every reference even if the two
+finite lists overlap. The profiles were found by Newton steps
+on the price equations, using an alternating continuation
+as in \cite{G}. Only their certified inequalities enter the
+argument.
+
+Use $d_i=1$ except at the singleton, where $d_i=12/5$,
+and at the terminal point of the four-edge arm for
+$k=8,9$, where $d_i=6/5$. Throughout the log box the
+following elementary bounds hold. In any $64$ consecutive
+spine ratios, all prefix and suffix products are below
+three, the full product is less than $1/128$, and each
+sum of products of lengths zero through $63$ from either
+end is less than $21$. Indeed \texttt{local\_bounds} checks
+these with ratios inflated by $1+2\cdot10^{-8}$, sufficient
+on the spine. All such blocks occur within the finite part
+tested or its periodic extension. For $k>K$ the two lists
+are already separated by at least $2R$ unchanged alternating
+ratios, so no new block is possible. Short blocks next to
+zero can be extended to the right. In particular for $j\ge i$
+on the spine
+\begin{equation}\label{eq:64}
+       y_j/y_i\le3\cdot128^{-\lfloor(j-i)/64\rfloor}.
+\end{equation}
+Forward sums $\sum_{j\ge i}y_j/y_i$ are below $22$.
+Backward sums $\sum_{j\le i}y_i/y_j$ are below $200$ by
+summing \eqref{eq:64} directly.
+The reference ratios lie between $0.70$ and $1.10$ on
+the spine, between $0.30$ and $0.80$ on the arms and
+between $0.14$ and $0.20$ at a singleton. In particular
+all tree ratios are in $[1/8,2]$ after perturbation and
+$M_i\le50 y_i$, by the forward sum and the extra vertices.
+
+\subsection{Left and right histories}
+Write $l_i$ for the message from spine site $i$ to $i+1$.
+At even sites strictly before $m$ (all even sites when unmarked),
+and odd sites after a mark,
+\begin{equation}\label{eq:left}
+             1\le Q_i=\frac{y_i}{u l_i}\le2048.
+\end{equation}
+In fact $Q_0$ is at most one plus the sum of $1/y_v$
+at the even arm sites. This follows by taking two steps at
+a time in the message recursion. It is less than $200$ since
+each arm ratio exceeds $0.29$. At successive sites of the
+indicated parity, $Q_i\le1+(y_i/y_{i-2})Q_{i-2}$. At the
+first odd site after a mark,
+$Q_{m+1}\le1+y_{m+1}/y_*$, where $*$ denotes the singleton.
+These inequalities give \eqref{eq:left} by \eqref{eq:64}
+and summing.
+For $C_i$ at a prescribed additional singleton the full
+message satisfies $m_i\le10^7 u/y_i$. Indeed the reciprocal
+bound on the preceding odd message gives this on the right.
+For a tip of $F$ follow the path back to the singleton, at
+distance at most seven, summing reciprocal row masses along
+the path as above. There are at most four such terms and $4\cdot8^7<10^7$.
+
+The left incoming $W$ along the spine is less than $15000$.
+Off the mark every pair of steps on a fixed parity segment
+contracts by at least the factor $1-1/2048$ in the sense
+that the transmission is at most that number. This follows
+from \eqref{eq:left} and $\sum\kappa_l=1-1/Q_i$.
+Each step adds at most $12/5$. At the single change of
+parity allow two uncontracted steps with the larger incoming
+$W$ as initial bound, since the $\kappa$ sum is at most one.
+The finite arms contribute at most $12$ initially. Summing
+the two-step geometric recursion (or taking the maximum
+of the initial bound and $2(12/5)\cdot2048$ on each part)
+gives the claim.
+
+The incoming $W$ from a right infinite part starting at $i$
+is bounded by
+\[
+                1000+300\log_+(y_i/u),
+           \qquad \log_+(x)=\max(0,\log x).
+\]
+Indeed after $64(1+\lceil\log_2^+(y_i/u)\rceil)$ steps
+the spine masses are at most $3u/128$ by \eqref{eq:64}.
+The sum of transmissions there is below $1/2$ using
+$m\le y/u$ and the neighbor ratios, so the remainder costs
+at most five. Each previous step costs at most $12/5$,
+allowing also a terminal singleton step. Hence for any
+edge with child mass $y_e$, each directed $W$ is bounded by
+$20000+1000\log_+(y_e/u)$, allowing a passage through
+the core or to a leaf. For those short paths all the relevant
+mass ratios are bounded by $8^5$ and at most five steps are
+needed.
+
+\section{Checking infinitely many inequalities}\label{sec:checks}
+Run on a machine with binary64 and at least $64$ significand
+bits for extended precision, for example x86-64 Linux:
+\begin{verbatim}
+g++ -std=c++17 -O3 -fno-fast-math -ffp-contract=off dormant.cpp -o dormant
+xz -dc dormant.dat.xz | ./dormant
+\end{verbatim}
+Optional integer arguments after the executable name select
+individual indices, with $432$ representing $k\ge432$.
+The three inequalities verified are
+\begin{align}
+ |g_i-s_0|&<4\cdot10^{-13} &&\text{at the reference},\label{eq:g}\\
+ C_i&<s_0-10^{-7}-5\cdot10^{-13}
+             &&\text{in the box at all extra rows},\label{eq:c}\\
+ d_i K_{ii}-\sum_{j\ne i}d_j|K_{ij}|&>0.009 y_i
+             &&\text{in the box at all cuts}.\label{eq:d}
+\end{align}
+
+\subsection{Coverage}
+Each interval of the spine used in the verifier carries a set
+of outputs. An output vertex requires \eqref{eq:g} and, when
+applicable, \eqref{eq:c}. Its parent edge requires \eqref{eq:d}.
+Include as outputs the arms whenever the root is present
+and the singleton whenever present. At an artificial left end
+$A$ allow the message toward the right to range from
+$y_A/(2048u)$ to $y_A/u$ by \eqref{eq:left}. At an artificial
+right end $B$ allow $[0,y_B/u]$ toward the left. Allow $|V|\le1$
+and $W\le20000$ at both boundaries on the frequency grid
+for \eqref{eq:d}, justified below. Scale the mass at the
+first site of each interval to one.
+
+Write $b=m+P$. For $k<K$ and for the unmarked case use
+$[0,b+2R+2]$ with outputs through $b+R+1$. For $k\ge K$
+verify at $k=K$ the following intervals with their outputs:
+\[
+\begin{array}{c|c}
+   [0,P+2R]&[0,K]\\
+   {}[P,b+2R+2]&[K,b+R+1].
+\end{array}
+\]
+As $k$ grows the first interval stays fixed and the second
+translates with the singleton. The intervening outputs are
+in the unmarked alternating part with at least $R$ steps
+of this part in each direction. Use the two middle outputs
+of $[P,P+2R+2]$ for $k=K+1$. Translation by an even number
+of sites suffices, with both ends inside the alternating
+part. More explicitly the missing indices are $K+1$ through
+$K+2(k-K)-1$. Write each as $K$ or $K+1$ plus $2j$,
+$0\le j\le k-K-1$. The translated interval ends at
+$P+2R+2+2j\le2k-P$, as required. In all cases cover
+the rest of the infinite ray by the two outputs at offsets
+$R,R+1$ in an alternating interval of length $2R+2$ edges
+starting at $b+1$ for a marked graph and $b$ otherwise.
+This puts every artificial left boundary at a parity for
+\eqref{eq:left}. All these comparisons concern identical
+ratios on the retained intervals. No closeness to a geometric
+history outside the interval is assumed.
+
+Within an interval every actual mass divided by its reference
+mass lies between $\chi^{-1}$ and $\chi$, $\chi=1.00004$,
+since there are at most $1600$ vertices and
+$\exp(1600\cdot 2.4\delta)<\chi$. The same property for
+messages follows by addition and reciprocation, including
+the intervals for the artificial boundary messages. Thus
+an upper bound on $m_i$ at the reference with the boundary
+intervals may simply be multiplied by $\chi$ for the dual
+test. For the cut test the mass intervals are propagated
+directly.
+
+\subsection{The two price tests}
+Use the trapezoidal rule in $\log u$ at powers of $5/4$
+with step $a=\log(5/4)$. Its infinite sum has relative
+error at most
+\[
+              4/(\exp(\pi^2/a)-1)<3\cdot10^{-19}.
+\]
+Indeed by the spectral representation the integrands in
+$\log u$ are positive mixtures of translates of
+$1/\cosh x$, whose Fourier transform is
+$\pi/\cosh(\pi \omega/2)$ at angular frequency $\omega$.
+Summing the nonzero Fourier coefficients of the periodization in absolute value gives the asserted error. A zero spectral point contributes nothing
+to $g$ and cannot have positive atom in a finite $C$ test.
+
+Start below $10^{-24}$ times the least reference mass
+of an output and continue to at least $10^{23}$.
+In units $w=u/y_i$ the integrand for $g$ in log frequency
+before $2/\pi$ is bounded by $\min(w,32/w)$ by the
+neighbor bounds. The dual integrand is bounded by
+$\min(10^7 w,1/w)$. Summing the geometric tails, using
+the mass factor $\chi$ and the upper bound $100$ on
+normalized reference masses, costs less than $10^{-15}$
+in each price. In fact at the lower end the code starts
+at or below $10^{-25}$ times the minimum up to rounding.
+Here the relative quadrature error can be applied to the
+infinite sum bounded by the computed sums plus these tails.
+The tests require residual below $3.9\cdot10^{-13}$ on the
+finite sum for $g$ and slack exceeding $10^{-6}$ for $C$.
+
+\subsection{The cut test}
+Use intervals in geometric progression with ratio
+$1+1/q$, $q=128$ below index $22$ and $40$ from there on.
+On each interval use the entire mass box described above.
+In particular for $r=m_l$ and $b$ the remaining terms in
+the denominator of the outgoing message, bound
+$\kappa_l=r/(b+r)$ by monotonicity at the endpoints.
+Propagate $1+V$ and the upper bounds on $L,W$ by the
+displayed recursions. Bound $x/(1+x)^2$ by its endpoint
+values and its maximum $1/4$ if the interval contains one.
+For a product of two $V$'s of certified equal sign use
+the lower product of the absolute values, otherwise use
+the negative upper product. Multiply by the frequency
+length and $2/(\pi y_i)$, accumulating the positive and
+negative contributions separately.
+
+The initial frequency is $10^{-11}$ times a lower bound
+for the least reference mass at the outputs, and the final
+one is at least $10^{12}$. The mass at the right boundary
+divided by this minimum is at most $10^5$ by \eqref{eq:64},
+the short branch ratios and the enclosures of the trial
+products. Thus the earlier right history bound is below
+$20000$ at that boundary on the entire grid.
+For either direction the general $W$ bound proves that the
+omitted cost in the normalized cut test is below $0.0004$.
+Indeed integrate
+\[
+     (40010+2000\log_+(1/w))\min(1/4,8/w^2)
+\]
+on $0<w<2\cdot10^{-11}$ and $w>9\cdot10^9$, using
+$w=u/y_i$ and $2/\pi<1$. The finite test requires a
+margin greater than $0.0095$.
+
+\subsection{Arithmetic and conclusion}
+The verifier uses nonnegative intervals and round-to-nearest
+basic operations. For a lower endpoint subtract a tiny positive
+quantity and multiply by $1-\epsilon$, clipping at zero.
+For an upper endpoint add that quantity and multiply by
+$1+\epsilon$. In binary64 use $10^{-290},2^{-50}$ and
+in extended precision $10^{-1000},2^{-61}$. These inflations
+cover the rounding of the basic operation and of both
+corrections, including absolute subnormal errors. The code
+checks the arithmetic format and rejects overflow, division
+by zero and invalid operations. All frequency grids use only
+basic operations. The two constants $2\log(5/4)/\pi$ and
+$2/\pi$ use respectively the intervals
+\[
+ [0.142057596842945920,0.142057596842945923],
+ \qquad [0.6366197723675812,0.6366197723675815].
+\]
+For example, the bounds follow from $32$ terms in the series
+for $2\operatorname{arctanh}(1/9)$ and Machin's formula for
+$\pi$ with $32$ arctangent terms each, bounding the positive
+tail by a geometric sum.
+
+\begin{proof}[Proof of Theorem~\ref{th:free}]
+The verified bounds \eqref{eq:g} and \eqref{eq:d} give an
+optimal factorization by Lemma~\ref{lem:test}. Use
+\eqref{eq:c} to supply every further singleton row. The original
+graph is a restriction, so this gives equality for each subset.
+For the bare $H$, $s_0=1.277339209464085$ gives the claimed
+enclosure of $h$ by the same lemma.
+\end{proof}
+
+\begin{thebibliography}{T}
+\bibitem{K} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/kernel.pdf}{The second derivative of the Schur idempotent norm spectrum is perfect}.
+\bibitem{W} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/gates.pdf}{A window of the row-two accumulation set with a single branching vertex}.
+\bibitem{B} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/balance.pdf}{Balance on an infinite incidence graph and second accumulation of Schur norms}.
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/ratios.pdf}{An exact decay equation for the optimizing weights at the first perfect Schur norm}.
+\bibitem{T} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/tail.pdf}{Optimal factorizations on a ray with one distinguished column}.
+\bibitem{G} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/geometric.pdf}{The polar factor of a geometric path and a decay equation for Schur multipliers}.
+\end{thebibliography}
+\end{document}

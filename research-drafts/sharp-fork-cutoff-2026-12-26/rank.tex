@@ -1,0 +1,472 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.96in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\U}{\mathcal U}
+\newcommand{\K}{\operatorname{Perf}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\eps}{\varepsilon}
+\title[The remaining row-two window]{Finite ends, the second derivative and the remaining\\
+row-two window for Schur idempotent norms}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+Between the fully marked path and the double ray with an extra
+two-edge arm, all long masks of row degree at most two have
+a bounded end at each terminus of a marked path. We give a
+finite approximation algorithm for the accumulation set and
+an exponential bound on the distance of finite values to it.
+A Chebyshev estimate for the mass of optimal norm tests works
+for arbitrary Schur multipliers. The second derivative in the
+window is characterized by unmarked bipartite ends and two
+precise obstructions on grounded rays. In particular the rank
+is three if the indicated local ratios have limits on grounded
+rays. No uniformity in the limits is required.
+\end{abstract}
+\maketitle
+
+\section{The remaining window}
+Fix a row bound of two, a column bound $b\ge3$ and a girth
+lower bound $g$. Either of the latter two parameters may be
+infinite. Write $\D$ for the set of Schur multiplier norms $s$
+of the corresponding zero--one masks on operators between the
+coordinate Hilbert spaces, allowing infinite masks. We use
+bipartite graph distances unless specified otherwise.
+Write $T_2$ for the norm of a double ray with a leaf at every
+second vertex and $\lambda$ for that of a double ray with
+one extra two-edge arm. Put
+\[
+    I=(T_2,\lambda),\qquad T_2=1.2749984877167\ldots .
+\]
+By \cite[Theorem 1.2]{K}, outside $I$ and below $\sqrt2$
+the second derivative equals the perfect kernel and consists
+of the accumulation points at least as large as the norm
+$\sigma$ of the double ray with one leaf. Here $\lambda<\sqrt2$.
+The interval $I$ already contains an isolated point of $\D''$
+by \cite[Theorem 1.1]{D}.
+
+Represent a connected reduced mask by the graph $L$ on its
+columns. A row of size two is an edge of $L$ and a singleton
+row is a mark. Reduction removes zero and repeated rows and
+columns, preserving the norm and the bounds. Call the graph
+grounded if there is a mark or an odd cycle in $L$.
+The \emph{end} used below is a finite connected column graph
+with marks and a specified column from which a single infinite
+path continues. Marks on the continuing path are free choices
+of zero or one per column. In graph descriptions only use masks
+respecting the bounds and connected, infinite, locally finite
+and reduced.
+
+\begin{theorem}\label{t:classification}
+On every compact subinterval of $I$, $\D'$ is exactly the
+set of values there from a finite list of ends with arbitrary
+binary sequences of marks. This list is effective. In $I$,
+$\D''$ consists exactly of the union of the following sets.
+\begin{enumerate}
+\item[$\U$] Norms of unmarked ends with bipartite $L$ and
+no marks on the continuation. This set is locally finite in $I$.
+\item[$+$] Norms of grounded ends with finitely many marks for
+which arbitrarily distant single new marks raise the norm.
+\item[$-$] Norms of grounded ends on which every maximizing
+probability gives positive mass to infinitely many singletons.
+\end{enumerate}
+In the second case it suffices to test the diagonal of one
+inverse column Gram. In the last case it suffices to compare
+the norm with those after deleting all but finitely many marks.
+\end{theorem}
+
+The signs refer to the side of approximation by other points
+of $\D'$. The three sets need not be taken disjoint.
+Section~\ref{s:finite} also gives explicit finite lists
+approximating $\D'$ and bounds for isolated values.
+
+\begin{theorem}\label{t:reduction}
+Put $t_*=1.27507412558577\ldots$ as in \cite[Theorem 1.1]{L}.
+The following are sufficient for rank exactly three.
+\begin{enumerate}
+\item At every grounded end of price in $(T_2,t_*)$ with
+finitely many marks, arbitrarily late new marks raise the norm.
+\item In $(t_*,\lambda)$ neither grounded obstruction $+$ nor
+$-$ of Theorem~\ref{t:classification} occurs.
+\end{enumerate}
+It suffices in particular that each grounded end with price in
+$I\setminus\{t_*\}$ admit one maximizing probability for which
+the ratios of consecutive column masses and the ratios of
+forward edge and singleton masses to column mass converge.
+In all cases use zero for an absent singleton.
+Under the two sufficient conditions,
+\[
+ \D''\cap(T_2,t_*)=\K(\D)\cap(T_2,t_*)=\D'\cap(T_2,t_*),
+ \qquad \D''\cap(t_*,\lambda)=\U\cap(t_*,\lambda),
+ \qquad \D'''=\K(\D).
+\]
+\end{theorem}
+
+Theorem~\ref{t:classification} is unconditional. The two
+sufficient conditions in Theorem~\ref{t:reduction} remain
+to be established in full generality.
+
+\section{A tail bound for arbitrary Schur multipliers}\label{s:cheb}
+
+Use the graph of the nonzero entries of a matrix $M$,
+allowing arbitrary complex entries. The norm of its Schur
+multiplier is $s(M)$. Write $M[V]$ for the restriction to
+a subset $V$ of row and column vertices. Distances refer to
+this support graph. Put $[t]_H=\max(t,H)$.
+
+\begin{theorem}\label{t:cheb}
+Suppose $s(M)\le T$ and $s(M[V])\le h<H$. Let $V_k$
+consist of the vertices at distance greater than $k$ from
+the complement of $V$, and $k\ge1$. Then
+\begin{equation}\label{e:loss}
+ 0\le [s(M)]_H-[s(M[V_k^c])]_H
+         \le \frac{T+h}{\sinh^2(k\arcosh(H/h))}.
+\end{equation}
+Use the zero bound when $h=0$. In a finite norm test attaining
+$t=s(M)>h$ the optimal mass satisfies
+\begin{equation}\label{e:mass}
+  p(V_k)\le\sech^2(k\arcosh(t/h))\,p(V).
+\end{equation}
+The same holds for any attaining probability on a countable mask.
+\end{theorem}
+\begin{proof}
+For a vertex probability $p$, let $D$ have diagonal $\sqrt p$
+and let $A$ denote the Hermitian dilation of $M$. The norm is
+the supremum of $\|DAD\|_1$, with subscript denoting trace
+norm. This follows from trace duality by testing the masked
+contraction against two unit vectors, absorbing their phases
+and using total mass $1/2$ on each side. Use finite tests first.
+For countable tests the formula passes to the limit, since a
+factorization of cost $T$ gives a product of Hilbert--Schmidt
+matrices after weighting, continuous in $\sqrt p$.
+
+Let $J$ be the spectral sign of $DAD$ and $B$ the entrywise
+product of $A$ and $\overline J$. The off-diagonal block of
+$\overline J$ is a contraction. Hence $B$ is Hermitian with
+norm at most $t$, and $B[V]$ has norm at most $h$. At an
+attaining probability $u=\sqrt p$ satisfies $\langle u,Bu\rangle=t$
+and thus $Bu=tu$. For every polynomial $P$ of degree at most
+$k$, the vector $P(B[V])u_V$ agrees with $P(t)u$ on $V_k$
+by propagation along edges. Take $P(x)$ to be the Chebyshev
+polynomial of the first kind of degree $k$ at $x/h$.
+It has modulus at most one on $[-h,h]$ and value
+$\cosh(k\arcosh(t/h))$ at $t$. This gives \eqref{e:mass}.
+
+If $t>H$ write $u=v+w$, where $w$ is supported on $V_k$
+and $v$ on its complement. With $\eps=\|w\|^2$,
+\[
+ \langle v,Bv\rangle
+ =t(1-2\eps)+\langle w,Bw\rangle\ge t-(2t+h)\eps .
+\]
+Divide by $1-\eps$ to bound the retained norm from below.
+The loss is at most $(t+h)\eps/(1-\eps)$, proving
+\eqref{e:loss}. For arbitrary matrices take finite restrictions
+and pass to the supremum. Restriction can only increase
+distances to the retained complement of $V$, so the same
+bound applies with the original $V_k$. When $h=0$ the
+induced support on $V$ has no edges and $V_1$ is isolated.
+\end{proof}
+
+In particular two graphs with common retained part and
+exteriors satisfying the same hypothesis agree in clipped
+norm up to the right side of \eqref{e:loss}. One can also
+cut away a middle region. The estimate involves neither the
+volume of the exterior nor its number of components.
+
+\section{All long masks in the window}\label{s:shape}
+
+Fix $T_2<H<U<\lambda$. Use distances in the column
+graph $L$ in this section. Choose integers $n,m$ so that
+\begin{enumerate}
+\item the incidence tree with three arms of lengths $n,n,1$
+in $L$ has norm greater than $U$,
+\item the incidence mask of a star with $m$ leaves has norm
+greater than $U$.
+\end{enumerate}
+The first is possible by exhaustion of the defining graph
+of $\lambda$. For the second, take uniform row masses and
+column masses $1/2$ at the center and $1/(2m)$ at each leaf,
+normalizing the two colors separately in the rectangular
+trace test. The value is
+\[
+       \frac{\sqrt{1+1/m^2}+1-1/m}{\sqrt2}\longrightarrow\sqrt2.
+\]
+Finite comparisons can be made by real quantifier elimination
+on Gram factorizations, so a search terminates for rational
+$U$ in this range. We may discard unwanted edges of $L$
+by deleting rows. In particular it is enough to find the
+three-arm tree as a subgraph, with no induced condition.
+
+\begin{lemma}\label{l:shape}
+Consider a connected reduced mask of norm in $[H,U]$.
+Its column graph has maximum degree less than $m$.
+If infinite it has a finite part contained in a ball of
+radius $2n$, followed by a single path to infinity.
+If finite and of sufficiently large diameter $D$, it has
+two ends, each contained in a ball of radius $n$, joined
+by a path of length $D-2n$. All interior vertices of that
+path have just their two path neighbors. Here marks are
+arbitrary subject to the original bounds.
+\end{lemma}
+\begin{proof}
+The star gives the degree bound. An infinite graph of
+maximum degree two is excluded since a marked path has
+norm at most $T_2$. Start a geodesic ray at a vertex $v_0$
+with at least three neighbors, using local finiteness.
+A vertex $v_i$ on the ray for $i\ge n$ has no third
+neighbor, since it would lie off the ray and give the
+forbidden three arms. A shortest path from outside to the
+ray therefore ends at $v_i$ with $i<n$. If its length is
+at least $n$, take this path and the forward ray. A third
+arm is available at $v_i$ from $v_{i-1}$ if $i>0$, and
+from another neighbor if $i=0$. Such a neighbor at $v_0$
+cannot occur later along the shortest path. This proves
+the infinite assertion.
+
+If $L$ has a simple cycle of length at least $3n+3$, it must
+be exactly this cycle. Any neighbor off the cycle gives the
+forbidden arms, as does any chord whose endpoints are more
+than $n$ steps apart in both directions. For a shorter chord,
+go around the longer arc and use the chord to close it. This
+gives a cycle of length at least $2n+1$ on which one endpoint
+of the chord has a neighbor outside the new cycle. Again the
+arms are forbidden. A simple cycle of length $l$ with any
+marks has norm at most $T_2+\sqrt2/l$, by deleting a random
+edge row and adding back the average deleted mask.
+Thus every cycle has length at most
+$C=\max(3n+3,\lceil\sqrt2/(H-T_2)\rceil)$.
+
+Take a diameter path $v_0,\ldots,v_D$ with $D>2n+C$.
+At each $v_j$ for $n\le j\le D-n$ a third neighbor is
+impossible by geodesicity and the forbidden arms. Every
+edge in the segment from $v_n$ to $v_{D-n}$ is a bridge,
+since a cycle through it would contain the entire segment.
+On the side of $v_n$ the distance of a vertex from
+$v_{D-n}$ plus $n$ is its distance from $v_D$, which is
+at most $D$. Thus it is within distance $n$ of $v_n$.
+The same argument works at the other end.
+\end{proof}
+
+\section{Finite lists and effective errors}\label{s:finite}
+Write $\pi_{H,U}(x)=\min(U,[x]_H)$ and set
+\[
+         E_k(H)=\frac{\sqrt2+T_2}{\sinh^2(k\arcosh(H/T_2))}.
+\]
+All matrix entries in the following finite tests are zero or one.
+
+\begin{theorem}\label{t:effective}
+Fix rational $T_2<H<U<\lambda$.
+\begin{enumerate}
+\item The compact set
+$\{H,U\}\cup(\D'\cap[H,U])$ has a finite approximation of
+Hausdorff error at most $E_{2j}(H)$ using at most
+$2+C_{H,U}2^j$ algebraic numbers for $j\ge1$.
+\item For all sufficiently large column diameters $D$, every
+finite connected reduced mask of norm $x\in[H,U]$ satisfies
+\[
+       \dist(x,\D')\le E_{D-2n-1}\big((H+T_2)/2\big).
+\]
+The constants and the starting diameter are effective. In
+particular given a positive rational distance from $\D'$,
+a finite list contains all values in $[H,U]$ at least that far
+away, and contains only actual norms.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By \cite[Theorem 1.2]{R}, through this range the accumulation
+points are exactly the norms of the connected infinite masks
+in our description. For $g=\infty$ and $b=\infty$ first reduce
+finite approximating masks and pass to a component attaining
+the finite maximum. The star bound with a slightly larger
+upper cutoff bounds their degrees uniformly, so one can apply
+the finite degree version there too.
+
+Enumerate all possible rooted finite parts of
+Lemma~\ref{l:shape}, respecting the bounds after attaching
+a ray. The size is bounded by the ball of radius $2n$ with
+degree less than $m$. There is no reduction issue on an
+infinite connected simple incidence mask, since two identical
+columns could only be the two vertices of an isolated edge
+without marks. Use every assignment of marks to the first
+$j$ new columns. Evaluate the finite mask through that
+column, including its mark if prescribed, apply $\pi_{H,U}$
+and add $H,U$ to the list. This is a finite calculation over
+the reals by the Gram criterion. In a full continuation take
+$V$ to consist of the new path starting with the first edge
+row, including the new marks. Its norm is at most $T_2$.
+Every vertex within distance $2j$ of the core lies in the
+finite truncation. Apply Theorem~\ref{t:cheb}. Each test
+extends, for example by an unmarked continuation, and each
+accumulation in the window comes from a test. The two
+endpoints account for clipping outside the window. This
+proves the Hausdorff bound.
+
+For the second part use the two ends from Lemma~\ref{l:shape},
+including $v_n,v_{D-n}$ and any marks there. The intermediate
+part is a marked path with endpoint edge rows, of norm at
+most $T_2$. Apply Theorem~\ref{t:cheb} with
+$k=D-2n-1$ in bipartite graph distances and
+$H_0=(H+T_2)/2$. The retained pieces are disjoint, since
+the middle vertex is deleted. Each of the two pieces is an
+initial part of a single infinite end obtained by continuing
+through the middle without further marks. In each infinite end
+use the same truncation at bipartite distance $k$ from its
+finite part, with the same estimate. This gives a common
+lower bound for the clipped norm of the original mask and
+the larger of the two clipped infinite norms, with error at
+most $E_k(H_0)$ in each case. For $E_k(H_0)<H-H_0$ the
+larger infinite norm exceeds $H_0$. It belongs to $\D'$.
+This proves the inequality. Finally any value outside $\D'$
+comes from a finite connected reduced mask by finite exhaustion.
+Use the diameter and degree bounds to enumerate the remaining
+finite possibilities. The estimates for $T_2$ can be refined
+effectively, e.g.\ by \cite[\S5]{L} at $h=0$.
+\end{proof}
+
+\section{Which ends survive a second derivative?}\label{s:derivative}
+\begin{proof}[Proof of Theorem~\ref{t:classification}]
+The list assertion follows from Lemma~\ref{l:shape}
+and the realization theorem used above. On each list
+the clipped norm is a continuous function of the binary
+sequence by Theorem~\ref{t:effective} and its proof, with
+uniform error tending to zero on cylinders. Take any
+$x\in I$ and choose the cutoffs strictly on either side
+of $x$. Then $x\in\D''$ if and only if there is a sequence
+of value $x$ on whose every prefix cylinder the norm function
+is nonconstant. Indeed in one direction take distinct norms
+in $\D'$ tending to $x$, pass to one end and then to a
+convergent subsequence of binary sequences by compactness.
+In the other direction take a different norm on each
+shrinking cylinder.
+
+On such a sequence retain the first $j$ bits and set every
+later bit to zero. These lower values increase weakly to
+$x$. If none equals $x$, every optimizer uses infinitely
+many singleton rows. Otherwise keeping all marks used by a
+finitely marked optimizer would preserve its trace value.
+Conversely, equality for any $j$ gives an optimizer using
+only finitely many marks, by \cite[Lemma 2.1]{B} on the
+truncated decoration and extension by zero. This proves
+exactly the criterion $-$, including its converse.
+
+Suppose a finite decoration already gives $x$. If it has no
+ground its norm lies in $\U$. Every remote mark on the
+finite decoration strictly increases the norm by
+\cite[Theorem 1.1]{B}, giving the converse for $\U$.
+Local finiteness follows by taking just the unmarked choice
+on each end of the finite list. If there is a ground, all
+columns are active and their Gram $X$ is bounded and boundedly
+invertible by \cite[Lemma 2.1]{L}. An added singleton at
+site $i$ costs $(X^{-1})_{ii}$ in squared length. Thus the
+obstruction $+$ occurs precisely when this diagonal exceeds
+$x$ arbitrarily late. Its sufficiency follows by taking
+these marks one at a time. For necessity, if all sufficiently
+late marks cost at most $x$, they can be added simultaneously.
+Each actual intervening mark is also free against the same
+Gram, since keeping it alone between the fixed prefix and
+the full set still costs $x$. Freeze these choices. Keeping or removing any still later ones now gives
+exactly $x$, by the finite lower witness and simultaneous
+upper bound. This contradicts nonconstancy on every cylinder.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:reduction}]
+In $(T_2,t_*)$, take any end with finitely many marks.
+It can be increased strictly and arbitrarily little by a
+new singleton arbitrarily far out, by hypothesis if grounded
+and by the balance theorem otherwise. Repeat on both choices,
+keeping every price below $t_*$. At each split, start later
+changes sufficiently far out that the two closed price
+intervals are disjoint and have lengths at most half the
+previous length. This is possible by Theorem~\ref{t:cheb}.
+The resulting binary choices give a continuous injection of
+Cantor space into the norms, including the original norm.
+All accumulation points in this open range are limits of
+such values by exhaustion of the marks. Use closedness of
+the perfect kernel. The geometric ratio hypothesis implies
+the first condition by \cite[Theorem 1.1]{L}.
+
+In $(t_*,\lambda)$ the second condition gives exactly $\U$
+at the second derivative, hence no third derivative there
+by local finiteness. The ratio hypothesis implies the second
+condition since the limiting singleton cost is then strictly smaller than
+the price and the optimizing probability has at most finitely
+many active marks. At $t_*$ itself any third derivative point
+must be approached from the left by second derivative points,
+again by local finiteness of $\U$ in $I$. It therefore lies
+in the perfect kernel.
+
+It remains only to check the outer endpoints. The row bound
+gives $s\le\sqrt2$. If $\sqrt2$ is a third derivative point,
+it is approached from below by second derivative points in
+the perfect kernel by \cite[Theorem 1.2]{K}. The same theorem
+already applies at $T_2,\lambda$ and elsewhere outside $I$
+below $\sqrt2$. Thus $\D'''=\K(\D)$, and the isolated second
+derivative point of \cite[Theorem 1.1]{D} proves strictness
+of the last step.
+\end{proof}
+
+\section{How much do several costly rows add?}\label{s:gain}
+The diagonal test at a ground also gives a quantitative bound
+when there is no geometric hypothesis. In the next result allow
+any grounded incidence mask as in \cite[\S1]{L}, of norm $t$,
+with a maximizing probability and an exterior gap as there.
+Write $p_i$ for its column masses and $X$ for its column Gram.
+
+\begin{prop}\label{p:gain}
+There is a constant $a>0$ depending only on the base and its
+maximizing probability such that adding singleton rows on a
+set $S$ of previously unmarked columns gives
+\[
+ s(G+S)-t\ \ge\
+        a\sum_{i\in S}p_i\big((X^{-1})_{ii}-t\big)_+^2 .
+\]
+In particular there is no separation requirement on the rows.
+\end{prop}
+\begin{proof}
+Use $P=\operatorname{diag}(p)$ and the weighted column square
+$H$ of \cite[\S2]{L}. There $H\ge cP^2$ for some $c>0$
+and $X^{-1}$ is bounded. Start with finite $S$ and add
+unnormalized masses $v_i\ge0$ on the new rows, zero off $S$.
+The numerator in the trace formula increases by
+$2\Tr(\sqrt{H+V}-\sqrt H)$ with $V=\operatorname{diag}(p_i v_i)$.
+At $u>0$ put
+\[
+        Z(u)=V^{1/2}(H+u^2 I)^{-1}V^{1/2}.
+\]
+The gain is $(2/\pi)\int_0^\infty\log\det(I+Z(u))\,du$,
+by the determinant lemma and the scalar integral of
+$\log(1+x/u^2)$. The formula holds in infinite dimension
+by the Fredholm determinant identity, or by finite compression
+and trace norm convergence of the weighted rectangular matrices.
+Use $\log(1+x)\ge x-x^2/2$ for $x\ge0$. Integrating the linear
+term gives $\sum_i v_i (X^{-1})_{ii}$.
+Since $0\le Z(u)\le \operatorname{diag}(p_iv_i/(cp_i^2+u^2))$,
+the integrated quadratic cost is at most
+\[
+               \sum_i\frac{v_i^2}{4c^{3/2}p_i}.
+\]
+Indeed trace of the square is monotone on positive matrices.
+The new total mass is $1+\sum_i v_i$. Subtract $t$ times
+the extra mass and set
+$v_i=2c^{3/2}p_i((X^{-1})_{ii}-t)_+$.
+The denominator stays uniformly bounded, proving the result
+for finite sets and hence for all $S$ by increasing finite subsets.
+\end{proof}
+
+\begin{thebibliography}{R}
+\bibitem{B} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/balance.tex}{Balance on an infinite incidence graph and second accumulation of Schur norms}.
+\bibitem{D} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/dormant.tex}{An isolated second accumulation point of Schur idempotent norms at row degree two}.
+\bibitem{K} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/kernel.tex}{The second derivative of the Schur idempotent norm spectrum is perfect}.
+\bibitem{L} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/lambert.tex}{When is a distant singleton free? Two geometric profiles and an odd divisor sum}.
+\bibitem{R} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/realization.tex}{Connected realization of the entire Schur idempotent spectrum and its accumulation points}.
+\end{thebibliography}
+\end{document}

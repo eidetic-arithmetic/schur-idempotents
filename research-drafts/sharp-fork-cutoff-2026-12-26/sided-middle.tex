@@ -1,0 +1,453 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.95in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}
+\title[Blocks of small singleton masses]{One block of small singleton masses\protect\\
+forces a free continuation of an incidence ray}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+We exclude strict increases at arbitrarily late singletons of a grounded
+finitely marked end throughout the part of the row-two window above
+the free-singleton threshold. For the other grounded obstruction we
+prove a quantitative necessary condition. Every sufficiently late
+block of a fixed length must contain a singleton whose optimizing
+mass is at least a fixed fraction of the corresponding column mass.
+For both constants it suffices to know a compact price interval.
+The proof compares a small-mark block with a bare ray solved at the
+same incoming conductance. A trace deficit tending to zero gives
+local agreement of the masses even though the left part can have
+arbitrarily large total mass.
+\end{abstract}
+\maketitle
+
+\section{A necessary density of active singletons}
+
+Consider a finite connected graph on the columns followed by a
+single infinite ray. Each edge gives a row with ones at its endpoints.
+A mark at any column adds a singleton row there, with at most one
+mark per column. Assume grounding, meaning the presence of a mark or
+an odd cycle. Let $t$ be the Schur multiplier norm. Write $p_j,w_j,z_j$
+for the masses on column $j$ of the ray, the edge row joining it to
+$j+1$, and its singleton in an optimizing probability for the symmetric
+trace formula. Use $z_j=0$ for an absent singleton.
+We use the decreasing function of \cite[Theorem 1.1]{L},
+\[
+ q=r^2,\qquad d=\frac{2q}{1+q},\qquad
+ T(r)^2=\frac{2(1+q)}{(1-q)^2}
+ \bigg(\sum_{n\ge0}\frac{q^n(1+q^{2n+1})}{(1-q^{2n+1})^2}\bigg)^{-1},
+\]
+and the increasing function
+\[
+ F(e^{-h})=\frac12\sum_{n\ge0}\frac{\sinh h}{\sinh((2n+1)h)}.
+\]
+Put $F(r_*)=1$ and $t_*=T(r_*)=1.27507412558577\ldots$.
+
+\begin{theorem}\label{t:block}
+Fix a compact subinterval $K$ of $(t_*,1.276829]$ and let $t\in K$.
+There are $D\in\mathbb N$ and $\eps>0$ depending only on $K$ with
+the following property. If a sufficiently late block of $D$ consecutive
+columns satisfies $z_j\le\eps p_j$ throughout, then all singleton masses
+beyond the block vanish. The starting depth required for this assertion
+may depend on the end and probability.
+
+In that case all sufficiently late marks may be added or deleted
+simultaneously at no change in norm. With $T(r)=t$, every optimizing
+probability has, for some $A>0$,
+\[
+    p_j=A q^j(1+O(.995^{2j})),\quad
+    w_j=A d q^j(1+O(.995^{2j})),\quad z_j=0
+\]
+on the late ray. The minimum squared length for a singleton in any
+optimal factorization converges there to $tF(r)<t$.
+\end{theorem}
+
+\begin{cor}\label{c:rank}
+Let $\D$ be the Schur norm spectrum for zero--one masks of row degree
+at most two, with any column bound at least three and any girth lower
+bound, including infinite bounds. Let $\lambda$ be the price of the
+double ray with an extra two-edge arm. In $(t_*,\lambda)$,
+the grounded obstruction $+$ of \cite[Theorem 1.1]{R} is absent.
+Thus $\D''$ there is the union of the locally finite set of prices
+from unmarked ends with bipartite column graph and the prices of
+grounded ends with the following property. Every optimizing probability
+has a singleton with $z_j>\eps p_j$ in every sufficiently late block
+of $D$ consecutive columns. Such grounded prices must lie in
+$(t_*,1.276829]$.
+\end{cor}
+\begin{proof}
+In the lower part Theorem~\ref{t:block} gives the assertion.
+In $(1.276829,1.278215)$ use the classification of
+\cite[Theorem 1.1]{G} and the strict slack of \cite[Theorem 1.2]{D}.
+Indeed all additional marks on the continuing ray have strict slack
+in one optimal factorization, so every optimizer has zero mass there.
+For $t\ge1.278215$ use \cite[Theorem 1.1 and Corollary 1.2]{H}.
+These facts exclude both grounded obstructions above $1.276829$.
+Apply \cite[Theorem 1.1]{R}.
+\end{proof}
+
+In fact $D,\eps$ can be chosen simultaneously in the corollary.
+The gap about $t_*$ in \cite[Theorem 1]{F} allows a single compact $K$
+covering all relevant end prices in the lower part. The corollary
+does not decide whether an end satisfying the density condition
+exists.
+
+\section{Selecting and solving a cut}\label{s:cut}
+The fully marked double ray price is $T_2<1.275<t_*$.
+There is an optimizer, its active support contains every column and
+ray edge row, and there is an active ground by \cite[Lemma 2.1 and
+Corollary 3.1]{B} and \cite[Lemma 2.1]{L}. Use the active support and
+let $A$ denote its symmetric adjacency. Write $D_x=\diag\sqrt{x}$ and
+$E(x)=\Tr|D_x A D_x|$ for arbitrary summable masses $x$. For optimizing
+masses $x$,
+\[
+       E(x)=t\sum x_i,\qquad B\sqrt{x}=t\sqrt{x},\qquad
+       B=A\circ\operatorname{sgn}(D_x A D_x).
+\]
+Here $\circ$ denotes entrywise product. These relations allow common
+rescaling of all the masses.
+
+Before column $j$ cut the entry joining it to the preceding row.
+Let $H_-$ be the resulting left block of $D_x A D_x$ and $e$ the
+coordinate of its last row. Define
+\[
+ J_j(s)=w_{j-1}\langle e,s^2(s^2+H_-^2)^{-1}e\rangle,
+ \qquad C_j=J_j(0+).
+\]
+By elimination and grounding, $C_j>0$ for all late $j$ and
+\begin{equation}\label{e:rec}
+ J_{j+1}^{-1}=w_j^{-1}+(J_j+z_j+s^2/p_j)^{-1},
+ \qquad C_{j+1}=\frac{w_j(C_j+z_j)}{w_j+C_j+z_j}.
+\end{equation}
+Use the uniform bounds of \cite[Section 1]{W}, including its proof
+of the resistance bound. For constants $M\ge1$, $0<\rho<1$ and
+$\gamma>0$ depending only on $K$, at all sufficiently late columns,
+\begin{equation}\label{e:bounds}
+ \begin{gathered}
+ M^{-1}p_j\le w_j,w_{j-1}\le M p_j,\qquad
+ 0\le z_j\le M p_j,\qquad p_{j+k}\le M\rho^k p_j\quad(k\ge0),\\
+                     C_j\ge\gamma w_{j-1}.
+ \end{gathered}
+\end{equation}
+For the last bound sum $1/w_i$ back to a fixed positive conductance
+using \eqref{e:rec}. Only the starting depth needs to absorb the
+resistance at the fixed entrance.
+
+Call a cut good when $C_j\ge c w_{j-1}$ for the indicated $r,c$.
+Here and below take $T(r)=t$.
+\[
+ \begin{array}{c|ccccccc}
+ 1000r&828\!:\!836&836\!:\!844&844\!:\!852&852\!:\!860&
+                 860\!:\!868&868\!:\!876&876\!:\!879\\
+ 1000c&250&240&228&217&205&193&180 .
+ \end{array}
+\]
+The table covers $K$ since $T(.828)>1.276829$ and $r_*<.879$.
+Either choice works at common endpoints.
+
+\begin{lemma}\label{l:cut}
+For some $H$ and $\eps_0>0$ depending only on $K$, every sufficiently
+late interval of $H$ columns with $z_j\le\eps_0 p_j$ throughout
+contains a good cut before one of its columns.
+\end{lemma}
+\begin{proof}
+There is strict room in
+\[
+      \exp(-4\arcosh(t\pi/4))<1-c
+\]
+for each range, by the scalar checks in Section~\ref{s:verification}.
+Choose $\eps_0>0$ so this holds uniformly with $t\pi/4$
+replaced by $t/(4/\pi+t\eps_0)$.
+
+On the spine alone remove the singleton vertices and add the diagonal
+entry $t z_j/p_j$ at each column. The resulting operator still has
+the spine part of $\sqrt x$ as a $t$-eigenvector. Indeed a singleton
+contributes $t z_j/\sqrt{p_j}$ in the eigenvector equation at its
+column, by its own equation. On the interval of $H$ columns starting
+at $j$, retain also their $H-1$ internal edge rows. The compression
+to these vertices has norm at most $4/\pi+t\eps_0$ by the bare path
+Schur bound applied to the contraction in $B$.
+
+For $1\le k\le H/2$ the site of $w_{j+k-1}$ is at distance at least
+$2k$ from the complement. Applying the Chebyshev polynomial of degree
+$2k-1$ to the compression divided by $4/\pi+t\eps_0$ therefore gives
+\[
+ w_{j+k-1}\le C\sech^2\big((2k-1)\arcosh(t/(4/\pi+t\eps_0))\big)
+                 w_{j-1}.
+\]
+Indeed the polynomial at that site acts as evaluation at the eigenvalue,
+has operator norm at most one on the compression, and the entire
+interval has mass at most $Cw_{j-1}$ by \eqref{e:bounds}.
+If no cut is good, \eqref{e:rec} gives
+$w_{j+k-1}\ge C_{j+k}\ge(1-c)^k\gamma w_{j-1}$.
+Take $k=\lfloor H/2\rfloor$ sufficiently large for a contradiction.
+\end{proof}
+
+At a good cut label the alternating new spine sites by $i=0,1,\ldots$,
+starting with a column. Sites $-1,-2$ are the preceding row and column.
+Rescale the optimizing masses $x$ so that $x_{-1}=1$. A bare comparison
+$y$ keeps the active left masses unchanged and replaces the entire
+right part by the bare continuation.
+
+\begin{lemma}\label{l:bare}
+At every good cut there is a bare comparison with all new spine
+prices $|D_y A D_y|_{ii}/y_i$ equal to $t$. With $k\ge0$,
+\[
+ y_{2k}=A_0 q^k(1+O(.995^{2k})),\qquad
+ y_{2k+1}=A_0d q^k(1+O(.995^{2k})).
+\]
+Here $A_0$ is bounded above and away from zero and all estimates are
+uniform. In particular, for each fixed $i$ the mass $y_i$ is bounded
+above and away from zero. The singleton costs $b_k(y)$ in the column
+Gram of this test are uniformly bounded and converge uniformly to
+$tF(r)$. Thus for some $m\in\mathbb N$, $\delta>0$ depending only on
+$K$ we have
+\begin{equation}\label{e:slack}
+                       b_k(y)\le t-\delta\qquad (k\ge m).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The incoming function $J_j$ after normalization is a probability mixture
+of $s^2/(s^2+\ell)$ with mass at least $c$ at $\ell=0$.
+For the last range of the table the continuation argument and
+enclosures of \cite[Sections 3--5]{S} apply verbatim. For the first
+six use Section~\ref{s:verification} below. In each case the first
+mass belongs to $[.1,2]$ and the errors in the logarithmic ratios
+are bounded by $.25$ through site $63$ and
+$.01401\cdot .995^{i-64}$ from site $64$ onward. Summation gives
+the uniform conclusions on $y$.
+
+To see uniformity for the singleton costs, use the network resolvent
+of \cite[Section 1]{W}. At a column of mass $P_k$ its diagonal is the
+reciprocal of the total admittance, consisting of $s^2/P_k$, the
+singleton mass and the two incoming admittances. The cost is the
+integral of this diagonal against $2\,ds/\pi$. Indeed the column Gram
+of the trace test, after conjugation by the square roots of the column
+masses, is the positive square root of the weighted column covariance.
+The inverse quadratic form follows by integrating its resolvent,
+as in \cite[Section 2]{L}. The left resistance for $y$ at column $k$
+is at most $1/c+\sum_{a<k,\ a\ge0}1/y_{2a+1}$, which is at most
+$C_1/P_k$ uniformly since $P_k=y_{2k}\asymp q^k$. Thus the integrand
+is bounded by $\min(C_1/P_k,P_k/s^2)$, giving a uniform bound.
+
+For $k$ tending to infinity scale to $P_k=1$. On any fixed window
+of radius $n$ the masses converge uniformly to those of the geometric
+model at the same $r$. The true incoming resistance at the left end
+is bounded by $C_1P_{k-n}^{-1}$, and the right endpoint resistance
+including its frequency shunt by $P_{k+n}/s^2$. Both bounds tend
+uniformly to zero as $n\to\infty$ at each fixed $s>0$ and apply also
+to the geometric model, increasing $C_1$ if necessary. The resistance
+recursions in \cite[Theorem 1.1]{W} are $1$-Lipschitz in the incoming
+resistance. Thus for each $s>0$ the two center integrands differ
+by a quantity tending uniformly to zero. Integrate by domination
+and use the geometric value $tF(r)$ of \cite[Section 4]{L}.
+Compactness of $K$ now gives \eqref{e:slack}.
+\end{proof}
+
+\section{Comparison on a block}\label{s:block}
+
+Let $F_y$ be the two within-side Grams with zero cross blocks for the
+test $y$, obtained by removing the mass weights from $|D_y A D_y|$.
+They give a factorization since they dominate both signs of the
+adjacency on the support. Extend to the active support of $x$ by
+representing the missing singletons at the minimum costs $b_k(y)$.
+Write $Z_k$ for the singleton mass of $x$ at column $k$ in the new
+numbering. Put $G=D_x F_y D_x$, $H_x=D_x A D_x$. We have
+$G\ge\pm H_x$ and
+\begin{align}
+ 0\le\Delta&=\Tr G-\Tr|H_x|\notag\\
+ &= E(y)-t\sum_i y_i+\sum_{k\ge0}Z_k(b_k(y)-t)
+ \le C_2\sum_{k<m} Z_k-\delta\sum_{k\ge m}Z_k.\label{e:loss}
+\end{align}
+In fact $G$ has summable diagonal by the finite left part and the
+uniform right prices. The identity follows by subtracting the two
+tests, since the left masses agree and every new spine price is $t$.
+Here $E(y)\le t\sum y_i$ by the norm bound.
+
+If the first $m$ singleton masses are zero, all subsequent ones
+are zero by \eqref{e:loss} and $y$ is optimizing. We will also use
+a limiting version of this observation. The total left mass after
+our normalization need not have any uniform bound.
+
+\begin{lemma}\label{l:limit}
+Take a sequence of good cuts in the range of \eqref{e:bounds},
+possibly on different rays with prices in $K$, with $Z_k\to0$
+at each fixed $k\ge0$. Then
+\[
+ x_i-y_i\to0\quad (i\ge0\text{ fixed on the spine}),\qquad
+ b_k(x)-b_k(y)\to0\quad(k\ge0\text{ fixed}).
+\]
+In particular $Z_k=0$ eventually for each fixed $k\ge m$.
+\end{lemma}
+\begin{proof}
+By \eqref{e:loss}, $\Delta\to0$. For a coordinate vector $e_i$,
+\begin{equation}\label{e:local}
+           \|(G-|H_x|)e_i\|^2\le G_{ii}\Delta .
+\end{equation}
+Indeed split the range into the spectral projections $P_+$ of $H_x$
+for nonnegative spectrum and $P_-$ for negative spectrum. For each sign,
+$P_\pm(G-|H_x|)=P_\pm(G\mp H_x)$. Apply Cauchy--Schwarz in the positive
+form $G\mp H_x$ against an orthonormal basis of the corresponding
+spectral space and sum. Both diagonal terms at $i$ are $G_{ii}$
+and the sum of the projected traces is $\Delta$.
+In particular $|G_{ii}-t x_i|\le\sqrt{G_{ii}\Delta}$
+at active coordinates.
+
+For fixed spine sites $i\ge-2$ the masses $x_i$ are bounded above
+and away from zero by \eqref{e:bounds}. Thus $G_{ii}$ is bounded,
+$(F_y)_{ii}-t\to0$, and $\|H_x e_i\|$ is bounded as well. Since
+$|H_x|$ commutes with $H_x$, \eqref{e:local} implies for every fixed
+$i\ge0$
+\[
+ (F_y\diag(x)A-A\diag(x)F_y)_{i-2,i-1}\longrightarrow0
+\]
+by removing the endpoint weights from the commutator. The same
+quantity with $y$ is exactly zero by the construction of $F_y$,
+including for the zero masses at added singletons.
+Subtract these equations in order of increasing $i$. The coefficient
+of $x_i-y_i$ is $(F_y)_{i-2,i}$, bounded away from zero. In fact
+projecting the two vectors on their common neighbor gives the lower
+bound $2/t-t-o(1)>0$. All remaining terms use earlier spine masses,
+unchanged left masses, or singleton masses tending to zero with bounded
+Gram entries by Cauchy--Schwarz. This proves the first limit inductively.
+
+For the second limit the left incoming function at zero is identical
+in the two tests and bounded below by $c$. At fixed $s>0$ the new
+admittances to the left of any fixed column approach one another by
+\eqref{e:rec}. For the incoming right admittances the same recursion
+runs backward. It is $1$-Lipschitz in the further admittance, which is
+at most the mass of the crossing edge. Beyond a long fixed interval
+this mass is uniformly small for both tests by \eqref{e:bounds} and
+Lemma~\ref{l:bare}. Thus the two resolvent diagonals approach one
+another at each $s>0$. They are dominated by a constant depending
+only on the fixed column times $\min(1,s^{-2})$, using the path to
+the left input at low frequencies. Integration gives the second
+limit. An active singleton has price exactly $t$ by equality in the
+trace test, so \eqref{e:slack} proves the last assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:block}]
+Start sufficiently late for \eqref{e:bounds} to apply also two sites
+before the chosen block. If the assertion of vanishing after the block
+failed, choose blocks of lengths tending to infinity with
+$\max z_j/p_j\to0$ on the block and an active singleton after it.
+Choose a good cut within the first $H$ columns by Lemma~\ref{l:cut}.
+For each fixed $k\ge0$, the rescaled masses satisfy $Z_k\to0$.
+By Lemma~\ref{l:limit}, all singleton masses at the fixed positions
+$m,\ldots,2m+H$ are zero for all sufficiently large members of the
+sequence. Use Lemma~\ref{l:cut} again on the $H$ columns starting at $m$.
+The new good cut has at least $m$ successive zero singleton masses
+after it. The exact consequence of \eqref{e:loss} at this second cut
+excludes any subsequent active singleton. This is a contradiction.
+
+Once a tail is free of active singletons we can take a further good
+cut there. Equality in \eqref{e:loss} makes the bare comparison
+optimizing. It agrees with the original optimizing masses by the
+same commutator induction with $\Delta=0$. All columns are active, so
+the column Gram in every optimal factorization agrees with the one
+given by $y$. Hence \eqref{e:slack} allows all sufficiently late
+singletons simultaneously, and forces strict slack there in one
+optimal factorization of the original mask by representing its
+existing singletons at the minimum costs. In every optimizer their
+masses must therefore vanish. Deletions preserve the original test.
+Apply the same bare comparison to each optimizer for the asymptotics.
+\end{proof}
+
+\section{The six additional continuation ranges}\label{s:verification}
+We use the equations and interval argument of
+\cite[Sections 3--4]{H} for the first six ranges of the cut table,
+including the same outward arithmetic. Only the bare price equations
+are needed. There is no desired bound by $t$ on the initial singleton
+costs. The script \texttt{sided-middle.py} checks the scalar inequalities
+and produces the source by changing constants in \texttt{sided-high.cpp}.
+Run with python-flint and binary64 arithmetic as in \cite{H}.
+\begin{verbatim}
+python3 sided-middle.py > /tmp/middle.cpp
+g++ -std=c++17 -O3 -fno-fast-math -ffp-contract=off /tmp/middle.cpp -o /tmp/middle
+/tmp/middle
+\end{verbatim}
+The binary takes optional arguments selecting a half-open range of
+strips, numbered from zero as in \cite{H}. For the price endpoints
+the script checks $T(.828)>1.276829$ and the six decay inequalities
+at the upper $r$ endpoints by using $100$ summands and bounding the
+remainder by $2q^{100}/(1-q)$. For the last column of the table
+the estimate in \cite[Section 2]{S} gives the stricter upper bound
+$.815$ on the decay factor.
+
+We give the changed enclosures explicitly, retaining the notation
+of \cite{H} just in this section.
+The three anchor ranges for $J_0$ at $3/8,1,3$ respectively are now
+$[3,18]/16,[5,19]/16,[7,24]/16$. The scale tests at $.84$ and $6$
+use $[.14,.84]$ and $[1,6]$. Thus $.839<a_0<6$, giving $J_0\ge.15$
+before the cap improvements. Since $c\ge.193$, the one-sample
+derivative bound gives $v_0\ge.2$.
+
+Use $M=64$ and retain $\rho=199/200$. For the reference tail the
+lower bounds on the incoming functions are $.15$, and the occupancy
+difference is at most $10s$. Indeed for $s\le.1$ use
+$s(s+1.2)/.15$ and otherwise use one. The bound on $|y_i|$ for
+$i\ge M$ is consequently
+\[
+ \frac{10r^{64}\cdot1.2^2}{9\cdot8\cdot\eta^{11}}\rho^{i-M}
+      \le Y\rho^{i-M},
+\]
+where the table also gives the bound $U$ on $|T_i|/\rho^{i-M}$
+using $U\ge .901\cdot .01401 Y/(1-.901)$.
+\[
+ \begin{array}{c|cccc}
+ 1000r&828\!:\!852&852\!:\!860&860\!:\!868&868\!:\!876\\
+ \eta&.81&.81&.84&.84\\
+ Y&.000075&.00014&.00017&.0004\\
+ U&.000012&.000022&.000026&.00007
+ \end{array}
+\]
+Here $\eta$ bounds all reference mass ratios below. Use the column
+corresponding to the full strip under consideration. The velocity
+radius on the tail uses the binary64 value of $.012$ on the first
+three strips and $.014$ on the remaining three.
+
+The local grid above one has successive ratios $1+1/m$ with
+$m=192,80,11$ for $624,280,118$ steps respectively, with reciprocal
+bins below one. The check uses $32$ as the bound on both histories
+divided by $W_i$. Indeed before $M$ use $64\cdot.25$ for the left
+history and $64\cdot.25+.01401/(1-\rho)$ for the right history.
+The same upper bound of $.993$ on the left rescaled transmission
+per pair from $M$ onward holds since $zL_{-1}\ge .15e^{-.161}>.1$
+at the first cut and all ratio constraints are unchanged. Two new
+terms add less than $.03$, so $20$ suffices at the even tail cuts,
+leaving room for one more step and omission of the nearest term.
+Allow $.00003$ for the omitted parts of each scaled off-diagonal
+integral, using $Z_i\le1/4$ below $10^{-7}$ and $8/z^2$ above $10^7$.
+The threshold test on the singleton costs in \cite{H} is replaced
+by a redundant test that the first is at most ten. It plays no role in
+the argument.
+
+For every admissible box the check requires positive denominators
+and strict inclusion of the velocity map over one or two steps,
+including both tail parities. The depth limit for bisection is six.
+The accepted box counts in order of increasing $r$ are
+$279,287,310,318,332,358$, with maximum depth two.
+The continuation and scale matching of \cite[Section 3]{H} now give
+the bare comparison in Lemma~\ref{l:bare}.
+
+\begin{thebibliography}{R}
+\bibitem{B}\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/balance.tex}{Balance on an infinite incidence graph and second accumulation of Schur norms}.
+\bibitem{D}\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/dormant.tex}{An isolated second accumulation point of the Schur idempotent norm spectrum at row degree two}.
+\bibitem{F}\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/fork-prices.tex}{A gap at the free-singleton threshold for row-two Schur norms}.
+\bibitem{G}\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/gates.tex}{A window of the row-two accumulation set with a single branching vertex}.
+\bibitem{H}\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/sided-high.tex}{Eventual inactivity of arbitrary singleton rows on incidence rays at high prices}.
+\bibitem{L}\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/lambert.tex}{When is a distant singleton free? Two geometric profiles and an odd divisor sum}.
+\bibitem{R}\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/rank.tex}{Finite ends, the second derivative and the remaining row-two window for Schur idempotent norms}.
+\bibitem{S}\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/sided-rays.tex}{Exponential convergence of the optimal mass ratios on a grounded incidence ray}.
+\bibitem{W}\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/fork-prices-tail.tex}{Finite tests for singleton inactivity on incidence rays}.
+\end{thebibliography}
+\end{document}

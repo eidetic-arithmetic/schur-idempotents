@@ -37,3 +37,7 @@ Cited companion notes are included as draft LaTeX sources, along with the [incid
 ## Persistent column ratios (December 26, 2026 UTC — later research checkpoint)
 
 [Two additional original notes](persistent-column-ratios-2026-12-26/) propose a weighted Green matrix inequality for grounded incidence rays and a two-price comparison eliminating constant-ratio persistent singleton profiles on compact subintervals of the lower row-two window. The remaining rank-three obstruction requires persistent variation of column ratios themselves. See dated source identities, direct dependencies and the original numerical certificate scope; the interval replay and full analytic proof have not been rerun here.
+
+## Local singleton patterns and sharp fork cutoff (December 26, 2026 UTC — later research checkpoint)
+
+[Two original research notes](sharp-fork-cutoff-2026-12-26/) propose a uniform local solution of the translated price equations for every singleton pattern near the bare crossing and a sharp finite cutoff at column 23 for grounded forks with the stated early marks. Their source-reported certificates count 1,043 early-mark family norms and 997 first-derived points of the row-two spectrum in the specified upper interval, with no second-derived points there. Full rank-three classification and realization of arbitrary translated solutions remain open. Exact notes, numerical checkers, compressed data, direct proof dependencies and verification limits are supplied. Earlier releases remain unchanged.
