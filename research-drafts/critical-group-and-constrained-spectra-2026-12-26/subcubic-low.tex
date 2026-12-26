@@ -1,0 +1,196 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Extending a subcubic tree interval by rooted Gram tests}
+\date{Research note}
+\begin{document}
+\maketitle
+
+\begin{theorem}\label{t:extension}
+Every price in $[1.290464,1.291204]$ is realized by a connected
+subcubic tree consisting of a double ray with single-leaf
+attachments. The attachment gaps are odd and at least three.
+\end{theorem}
+
+We extend the three rooted comparisons in \cite[Lemma~2.1]{I},
+keeping the matrices of that proof. Most test points and cones can
+also be retained. A small diagonal change pays for part of the
+extension without changing the shapes of the original lower Grams.
+The following observation applies to general rooted matrices.
+
+\begin{lemma}\label{l:shift}
+Suppose a rooted Gram $G$ has squared-length bound $h$, and let
+$F_G$ denote its response as in \cite[Section~1]{P}. For $d\ge0$
+the shifted Gram $G+dI$ has bound $h+d$ and
+\[
+                           F_{G+dI}(z)\ge F_G(z)+d
+                           \qquad(0\le z\le1).
+\]
+Consequently every lower form $a$ provided by $G$ in the
+coordinates $(w_0,w_1,w_2,u_1,u_2)$ is replaced by
+$a+d(w_0+w_1+w_2)$ at the higher price.
+\end{lemma}
+\begin{proof}
+The response is the infimum of the quadratic form of the two
+within-side Grams and the cross pairing scaled by $\sqrt z$.
+The root coefficient on the first side is one. The diagonal
+shift adds $d$ times the squared norm of the two coefficient
+vectors. This is at least $d$ throughout the infimum.
+Shift the rational minorant by the same constant and shift each
+of the three affine intercepts by $d$.
+\end{proof}
+
+\subsection*{Changing the price and refining a face}
+Write $h=1.290464$. For each of the three
+later-mark matrices, use the original upper dual certificates
+at the original test points. The upper bounds at a higher price
+$h'$ increase by at most $(h'-h)$ times the sum of the two lists of diagonal
+multipliers \cite[Lemma~3.1]{P}. Round those increases upwards.
+The free coordinate rays are treated as in \cite[Section~5]{I}.
+Use the shifted lower forms of Lemma~\ref{l:shift} for the
+one-mark matrix. For example, the endpoint $1.290474$ keeps all
+$14308$ original cones and uses new mixtures on $189$ of them.
+Those mixtures are in \texttt{subcubic-low.json}.
+
+At $h'=1.290534$ add the lower Grams in
+\texttt{subcubic-low-advanced.json.xz} and refine two faces of the
+original cone family. Add a ray in the relative interior of each
+face and subdivide the incident cones. The new rays are positive
+integer combinations of their face generators. Use new upper
+dual certificates on these rays, checking the implied affine
+upper bounds at both prices. To keep the ray coordinates exact,
+use their total atom mass as the scale in the upper tests. In
+the cone checks use their unnormalized coordinates and the
+corresponding unnormalized costs, by homogeneity. The checker
+verifies all $14314$ cones at both endpoints. In particular the
+backward affine bounds from the new dual certificates are also
+dominated by the original lower mixtures at $h$.
+
+\begin{proof}[Proof through $1.290534$]
+At both prices the comparisons follow from \cite[Theorem~3.2]{P}.
+Interpolate the affine upper bounds and use the endpoint mixtures
+of lower forms, with the product of the mixture weights on the
+interpolated Grams. Concavity of the response in the Gram preserves
+the lower inequalities, as in \cite[Section~5]{I}. The boosted
+terminal part still extends to a bare ray throughout the price
+interval by the original overlap inequality.
+Apply the greedy proof of \cite[Section~3]{I}. Its three
+forbidden words and all reflected bounds remain the same.
+The full spacing-three comb of price $T_3$ lies strictly above
+$h'$ by the original periodic trace trial with the larger
+comparison price. The resulting graphs have maximum degree three.
+\end{proof}
+
+\section*{Separating successive short gaps}
+For a comb with singleton leaves let $f(S)$ be its norm, where $S$
+is the set of marked spine positions. Write $T_j=f(j\mathbb Z)$.
+As in \cite{I}, a word $w$ gives the marks $S(w)$ at zero and the
+successive partial sums of $w$. Use $U(a,w,b)$ for the norm of the
+periodic reflection of this piece with $a$ bare sites on the left
+and $b$ on the right. An empty word gives a single mark.
+
+\begin{lemma}\label{l:spacing}
+Fix an odd minimum gap $q\ge1$ and an integer $k\ge1$. Put
+$p=q+2$, $a=(q-1)/2$, $b=a+1$, $c=a+2$, and $m=\lfloor k/2\rfloor$.
+Suppose that for each $0\le j<k$, every permitted earlier mark set
+$W\subset(-\infty,-q]$ satisfies the implication
+\[
+    f(W\cup(2+S(w)))\le t\quad\Longrightarrow\quad f(W\cup\{0\})\le t,
+    \qquad w=q\,p^j\,q.
+\]
+Set
+\[
+\begin{split}
+C_k=\max\big(\{T_p,\; &U(a,p^k,a),\ U(a,p^m,b),\ U(a,p^{k-1}q,d)\}\\
+ &{}\cup\{U(a,p^i,c):0\le i<m\}\big),
+\end{split}
+\]
+where $d$ is any fixed positive integer. If $C_k<t<T_q$, then
+$t$ is the norm of a comb with odd gaps at least $q$.
+\end{lemma}
+\begin{proof}
+Choose marks greedily as in \cite[Section~3]{I}, starting at zero.
+Each time choose the smallest odd gap at least $q$ for which the
+whole comb with these marks has norm at most $t$. A receding new mark
+has vanishing effect on the norm by the sine window estimate, so
+every strict stage permits another choice. If a stage attains $t$
+there is nothing further to choose. Otherwise, the limit has norm
+at most $t$ and infinitely many gaps larger than $q$ because
+$t<T_q$.
+
+At the end of any gap larger than $q$ the site two positions
+earlier was rejected. The comparison for a word $w$ shows that no
+copy of $w$ can begin there. After the first such gap each short
+gap of length $q$ starts at an enlarged endpoint. A run of two or more
+would start with the forbidden word $q\,q$. Therefore the late
+part has at least $k$ gaps of length $p$ between successive gaps of
+length $q$ unless a gap of length at least $p+2$ intervenes.
+
+Cut at gaps of length $q$ and at gaps of length at least $p+2$.
+A remaining piece contains only gaps of length $p$. Each side of
+a short cut has room for $a$ bare sites, and each side of a long
+cut has room for $c$. Between two short cuts with exactly $k$
+gaps, keep the piece $U(a,p^k,a)$. With more gaps, keep $m$ at
+each end and use $U(a,p^m,b)$ and its reverse. Separate these two
+end pieces and any intermediate single marks by gaps of length
+$p$. This uses $2m+1\le k+1$ gaps before filling the extras.
+A piece from a short cut to a long cut uses $U(a,p^i,c)$ if its
+number of gaps $i$ is less than $m$, or $U(a,p^m,b)$ followed
+by single marks otherwise. A piece between two long cuts uses
+single marks. Single marks have $b$ bare sites on each side and
+reflected norm $T_p$. These allocations fit all used gaps. Fill unused sites
+with bare single vertices. Reflection \cite[Theorem~3.1]{R} bounds
+the norm on the resulting late part by $C_k$.
+
+Suppose the limiting norm is strictly below $t$. If arbitrarily
+late gaps have length at least $p+2$, choose rejected trials
+that shorten such a gap by two and then stop. The new gap is
+still at least $p$, and the same tiling applies, with an
+arbitrarily long bare region after the last mark. If long gaps
+cease and short gaps continue, take the $k$-th gap of length
+$p$ after a late short gap and shorten it to $q$. End the tiling
+with $U(a,p^{k-1}q,d)$ immediately after the preceding short cut.
+Its initial bare sites fit this cut. Finally, if short gaps
+cease as well, shortening a late gap of length $p$ gives just one
+new short gap
+and the ordinary tiling applies. In every case there are
+arbitrarily late rejected trials with late norm at most $C_k$.
+Apply the sine window estimate as in \cite[Section~3]{I}. Each
+sufficiently long but fixed-size window of a late rejected trial
+either sees the limiting comb or lies in the late portion of
+cost at most $C_k<t$. This contradicts rejection.
+\end{proof}
+
+\begin{proof}[Proof of the remaining interval in Theorem~\ref{t:extension}]
+Take $q=3$, $k=3$ and $d=14$. The reflection tests give
+$C_3<1.290527315$ and the original trace trial gives $T_3>1.291204$.
+The three required words are $(3,3)$, $(3,5,3)$ and $(3,5,5,3)$.
+The first two retain the existing upper dual certificates at the
+original rays. For the third, use the new upper dual tests on
+the corresponding later-mark matrix at price $1.291204$. The same
+positive matrix inequalities give affine upper bounds back to $h$.
+Their inequalities with the lower mixtures at both ends are
+checked after subdividing the indicated faces with ten new rays.
+Interpolation and the original tail overlap give the infinite
+comparisons. Lemma~\ref{l:spacing} applies from $1.290534$
+through $1.291204$.
+\end{proof}
+
+For the weaker two-word comparison, the same data have an
+independent test up to $1.291204$. With $q=3$, $k=2$ and $d=22$,
+the reflection tests give $C_2<1.291194488$. This is the next
+lower cap if only the two-word comparison is used.
+
+Run \texttt{python3 subcubic-low.py --advanced} with NumPy and
+python-flint for the integer tests. Add \texttt{--full} to replay
+the original certificates used by the extension.
+
+\begin{thebibliography}{I}
+\bibitem{I} \href{interval3.tex}{A Schur idempotent norm interval through the tripod}.
+\bibitem{P} \href{ports.tex}{Rooted comparison for Schur multipliers by a finite convex containment test}.
+\bibitem{R} \href{reflection.tex}{A local variational formula for Schur norms on trees and a sharp spacing theorem for pendant vertices}.
+\end{thebibliography}
+\end{document}

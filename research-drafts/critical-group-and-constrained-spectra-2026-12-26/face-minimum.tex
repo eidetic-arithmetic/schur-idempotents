@@ -1,0 +1,347 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Gam}{\Gamma}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\title[The first two face minima]{The seven hexagons and the first two minima\\
+on the space of critical honeycomb relations}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+Two minimizations on cubic actions at group derived
+length three have unique answers. The lowest marking in
+the ambient perfect kernel uses order two on each face
+and kills the sum of a face and its six neighbors.
+The least norm at the $\omega$th derivative with the
+length bound retained uses just order two on each face.
+We obtain these as the minimum and first accumulation
+point of a single well ordered set of prices of curves
+over finite fields. The second derivative consists of
+the price of the full homology cover. The proof uses
+a bound on the Newton polygon of a relation coming from
+a short return, and exact walks through length $38$.
+\end{abstract}
+\maketitle
+
+\section{The two minima}\label{s:main}
+Use the notation of \cite[\S\S1--2]{R}. Put
+\[
+ F=C_3*C_2=\langle a,t\mid a^3=t^2=1\rangle,\quad
+ \Gam=F/F''',\quad R=\Z[X^{\pm1},Y^{\pm1}].
+\]
+The oriented faces of the honeycomb give the monomial
+basis of $F''/F'''=R$. Write $cX=Y$, $cY=Y/X$ for
+the sixty-degree rotation. For an invariant ideal $I$
+let $s_I$ be the Schur norm on $\Gam/I$ for the six shifts
+$\langle a\rangle\sqcup\langle a\rangle t$. This is
+the balanced cost
+\[
+                        s_I=\tau\sqrt{2+2A/3}
+\]
+on the associated bipartite cubic graph, for adjacency
+$A$ and root state $\tau$. Put $T_3=s_0$.
+Write $f^\circ$ for the product of the distinct rotations
+up to association of an irreducible Laurent polynomial
+over the indicated ring. Use
+\[
+ \begin{split}
+ \C&=\{s_{J(p,f)}: p\text{ prime},\ f\text{ irreducible in }R/pR\},
+      \qquad J(p,f)=(p,f^\circ),\\
+ \D&=\{s_{(h^\circ)}: h\text{ irreducible in } R\}.
+ \end{split}
+\]
+In the first line lift the second generator arbitrarily.
+An irreducible is always a nonunit. The second line includes
+the ordinary primes. Let
+\[
+            B=1+X+Y+X^{-1}+Y^{-1}+X/Y+Y/X.
+\]
+
+\begin{theorem}\label{t:min}
+One has
+\begin{align*}
+  \min\C&=s_{(2,B)}\in(1.33800037,1.33800054),\\
+  \min\D&=s_{(2)}\in(1.33800069,1.33800081).
+\end{align*}
+Each minimizing ideal is unique. The first value minimizes
+over all bipartite cubic markings of derived length at most
+three in the perfect kernel of the marked finite-group
+closure with no length bound. The second is the first
+point of the $\omega$th derivative of the indicator norm
+spectrum at derived length at most three, both for finite
+groups and for arbitrary discrete groups.
+\end{theorem}
+
+The assertions interpreting the two minima are
+\cite[Theorems 1.1--1.2]{C} and
+\cite[Theorems 1.1--1.2]{R}, using $T_3<3/\sqrt5$.
+In the first statement we minimize over markings with
+the specified property. A price can have different lifts.
+
+\begin{theorem}\label{t:order}
+The closure of $\C$ has order type $\omega^2+1$ and
+\[
+             \C'=\D\cup\{T_3\},\qquad
+             \C''=\{T_3\},\qquad \C'''=\varnothing .
+\]
+For fixed $p$ the prices in $\C$ from that characteristic
+have order type $\omega$, converging to $s_{(p)}$.
+\end{theorem}
+
+\section{Limits of single orbits}\label{s:limits}
+Use the compact metrizable topology of eventual agreement
+on finite membership tests on $R$. On invariant ideals
+$s_I$ is continuous, strictly decreasing under proper
+inclusion, by the return moments and the strict bipartite
+cover comparison of \cite[\S3]{G}. The entire space of
+these prices is well ordered by \cite[Theorem 1.1]{R}.
+For clarity, an infinite strictly decreasing sequence would
+have a subsequence of ideals converging to an ideal $I$.
+Since $I$ is finitely generated it would be contained in all
+late ideals of that subsequence. This contradicts the
+direction of approach.
+
+For fixed $p$, distinct $J(p,f)$ converge to $(p)$, since a
+nonzero polynomial modulo $p$ has only finitely many prime
+divisors. There are infinitely many choices, for example
+using $Y+1+X^k$ with $k\ge1$. Containment and strictness give
+the claimed price limit and order. The same argument over
+$R$ shows $\D'=\{T_3\}$, using for instance ordinary primes.
+
+Consider a sequence of primes tending to infinity, with a
+choice of $f$ for each. Take a subsequence on which the
+inverse images of $(f)$ converge to a prime ideal $P$.
+Primality is preserved by the finite membership tests, and
+$P$ meets $\Z$ trivially. Any two elements of $P$ have a
+common nonunit divisor over $\Q$, unless both are zero.
+Indeed, two coprime Laurent polynomials remain coprime for
+all sufficiently large primes. Over $\Q(X)$ they generate
+the unit ideal in the Laurent variable $Y$. Clear
+denominators to get a nonzero one-variable member of
+their ideal over $\Z$ in $X$ alone, and likewise one in
+$Y$ alone. Both survive outside finitely many primes.
+Thus if $P\ne0$, factor a nonzero element to find a
+primitive nonconstant irreducible $h\in P$. It divides
+every member of $P$ by Gauss's lemma, so $P=(h)$.
+Intersection of the six rotations commutes with convergence,
+giving limit $(h^\circ)$ or zero for $J(p,f)$.
+
+Conversely, for any such $h$ use one irreducible factor of
+its reduction at every sufficiently large prime. The same
+coprimality argument gives limit $(h^\circ)$, and the
+inclusions are strict since $p\in J(p,f)$. This proves
+the derivative identities. The closure is a compact
+countable well ordered subset of the line whose last
+point alone is in its second derivative. Equivalently,
+the successive first-derivative points below the last
+divide it into successive blocks of type $\omega$ and a
+last point. This proves Theorem~\ref{t:order}.
+
+\section{What can a short walk kill?}\label{s:short}
+Index the black and white vertices of the honeycomb as
+$U_i,V_i$, $i\in\Z^2$, with edges from $U_i$ to
+$V_{i+e_j}$ for $e_0=0$, $e_1=(1,0)$, $e_2=(0,1)$.
+Write $w_j$ for the Laurent polynomial of signed traversals
+of edges of type $j$, based at their black ends.
+For any closed walk there is an integral face chain $v$ with
+\[
+       w_0=(X-Y)v,\qquad w_1=(Y-1)v,\qquad w_2=(1-X)v .
+\]
+Indeed these formulas for $v=1$ give an oriented face
+and translations give the rest. They also follow from
+$\sum w_j=w_0+Xw_1+Yw_2=0$. The walk returns on the cover
+for $I$ exactly when $v\in I$.
+
+For a nonzero polynomial $v$ over any domain, let
+$D_i(v)$ be the width of its support in the $i$th of
+the three coordinates $x,y,x+y$. Each width is additive
+under products, since the polynomial on an extreme line
+of a product is the product on the two corresponding
+extreme lines. The same holds for every linear functional.
+We record the required perimeter bound, also used
+in \cite{O}.
+
+\begin{lemma}\label{l:width}
+For a walk of length $l$ with nonzero face chain $v$,
+\[
+ l\ge2(3+D_1(v)+D_2(v)+D_3(v)),\qquad
+                 \max_{x,y}|v_{xy}|\le l/6 .
+\]
+The perimeter inequality also holds for the support of
+any nonzero reduction. For a nonunit Laurent polynomial
+$g$ with at least two terms generating a rotation-invariant
+ideal, the three widths are equal to $2r$, $r\in\Z_{\ge1}$.
+Thus a nonzero multiple requires $l\ge 12r+6$.
+\end{lemma}
+\begin{proof}
+Use the three families of lines through face centers
+in the directions of neighboring centers. Each line
+meets edges transversely at their midpoints, with each
+edge meeting just one line of the three families.
+The face coefficient is the signed winding number up
+to a fixed sign. For each family, all lines from the
+minimum to the maximum included must cross the walk
+at least twice, because a point of nonzero winding is
+inside the convex hull and vertices miss the lines.
+This counts the gaps even for disconnected support.
+The six rays from any one center each see at least the
+absolute winding there in crossings, proving the other
+bound.
+
+The rotation of $g$ is a unit times $g$. Translate the
+support by an integer vector to make it invariant, possible
+since $1-c$ is unimodular. The half-turn then makes
+the extrema opposite, and rotation permutes the three
+pairs of directions. This proves the last assertions.
+\end{proof}
+
+Up to length $24$, only $r=1$ can occur for such a
+divisor. Its translated support contains all six points
+at distance one in the hexagonal lattice. Therefore
+each of its six extreme lines has at least two terms.
+The same is true of every nonzero multiple, since the
+width along a line of a product of two line polynomials
+is the sum of the widths along that line.
+
+For $J(p,f)$ with $p$ odd, test the six lines for the
+reduction of $v$, accepting zero as well. For $p\ge5$
+the support is unchanged by the coefficient bound.
+Thus the following single upper count through length
+$24$ suffices for every odd $p$. Accept a return to
+the honeycomb if the test passes over $\Z$ \emph{or}
+modulo $3$. It works also for $(p)$ with $p$ odd
+and all $(h^\circ)$ for primitive nonconstant $h$.
+
+Over $\F_2$ use lengths through $38$. Only radii one and
+two can occur, by Lemma~\ref{l:width}. For larger radii
+use exactly the counts for $(2)$. There are four orbits
+in the radius-two ball $\max(|x|,|y|,|x+y|)\le2$,
+represented by
+\[
+                   (0,0),\quad(1,0),\quad(2,0),\quad(1,1).
+\]
+Encode a union of these orbits by adding the corresponding
+numbers $1,2,4,8$. Take the codes $2$ through $15$, even
+allowing products outside our list. Code zero means the
+ideal $(2)$ itself. Code three is $B$ modulo two, and
+\[
+      B=(1+X+Y)(1+X^{-1}+Y^{-1})\pmod2 .
+\]
+The first factor is irreducible by linearity, the two
+triangles are nonassociate and rotation interchanges the
+classes. This code therefore does occur in $\C$.
+
+\section{A finite moment proof}\label{s:verify}
+Use
+\[
+ B_0(x)=1,\quad B_1(x)=x,\quad B_2(x)=x^2-3,\qquad
+ B_j(x)=xB_{j-1}(x)-2B_{j-2}(x)\quad(j\ge3).
+\]
+The return count $\tau B_j(A)$ counts all closed
+nonbacktracking walks of length $j$ at the root, allowing
+the last edge to reverse the first. This follows by
+extension by one edge, subtracting immediate reversals.
+To check the theorem run with C++17 and python-flint
+and leave assertions enabled.
+\begin{verbatim}
+g++ -O3 -std=c++17 face-minimum.cpp -o /tmp/face-minimum
+/tmp/face-minimum | python3 -B face-minimum.py
+\end{verbatim}
+
+\subsection{Exact counts}
+In \texttt{OddWalks} start at $U_0$ and enumerate edge
+types, forbidding successive equal types. After an even
+number of steps, each remaining pair can decrease the
+hexagonal distance to zero by at most one. Prune using
+this test. On return recover $v$ by
+\[
+                   v_{xy}=-\sum_{b\le y}(w_1)_{xb}.
+\]
+The upper counts just described are zero through length
+$16$, then $24,24,180,708$ at the next four even lengths.
+
+In characteristic two, \texttt{HalfWalks} generates the
+$3\cdot 2^{j-1}$ half paths of length $j$ for $1\le j\le19$.
+Pair ordered paths ending at the same vertex, requiring
+their last letters to differ. All edge bases lie in
+$[-10,10]^2$, since displacements after two steps have
+size at most one in each coordinate, with one extra step
+allowed. This box thus contains the support of the full
+$v$ by the prefix-sum formula and vanishing above the
+last traversal in each column. Apply that formula in
+the box to each half separately and add modulo two.
+For membership in $(g)$ we need only the translates
+of $g$ lying in this box. Indeed coordinate extrema
+of a product are additive, so every term of its other
+factor translates $g$ into the box. These translates
+have distinct lexicographically last terms. In
+\texttt{Reduction} eliminate each such term in favor
+of earlier ones, using one independent bit for each
+uneliminated monomial. The accumulated bit string of
+a half path uses only type-one edges. Two strings agree
+exactly when the full $v$ belongs to the required ideal.
+Sorting and grouping gives the exact ordered counts.
+For instance code three first differs from all other
+codes at length $18$, giving $42$ in place of $24$.
+
+\subsection{Positive and negative errors}
+By bipartiteness we need the mean of
+\[
+ H(x^2)=\tfrac12(\sqrt{2+2x/3}+\sqrt{2-2x/3}),
+           \qquad H(z)=\sqrt{1+\sqrt{1-z/9}} .
+\]
+Every derivative of positive order of $H$ is negative
+on $[0,9)$ by the binomial series of the first expression.
+Use Hermite interpolation at distinct double interior
+nodes. For a lower bound include $9$ as a simple node
+and optionally $0$ as a simple node. For an upper bound
+use only the double nodes. The signs follow by the
+interpolation remainder, since the product of the linear
+factors is nonpositive in the first case and nonnegative
+in the second. Rolle's theorem only uses continuity at
+the simple endpoint $9$.
+
+The script \texttt{face-minimum.py} gives all interior
+nodes as integers in units of $10^{-9}$. The first list
+approximates the squared interior nodes for cubic-tree
+quadrature with the spectral ends imposed. The other
+two approximate the nodes from the moments for codes
+three and two respectively. The choice needs no checks
+apart from location, multiplicity and the resulting
+inequalities. Table entries are rigorous outward bounds.
+\[
+ \begin{array}{c|c|c|c|c}
+ \text{input}&\text{list}&\text{simple nodes}&
+          \deg_z&\text{bound on cost}\\\hline
+ \text{odd or integral test}&13&9&12&>1.33800217\\
+ \text{code }0&20&0,9&19&>1.33800069\\
+ \text{codes }2,4,\ldots,15&20&0,9&19&>1.33800060\\
+ \text{code }3&20&0,9&19&>1.33800037\\
+ \text{code }0&19&\varnothing&19&<1.33800081\\
+ \text{code }3&19&\varnothing&19&<1.33800054
+ \end{array}
+\]
+Use Arb with $256$ bits for divided differences and
+Newton evaluation in the $B_{2i}(x)$ basis. Multiplication
+by $z=x^2$ has coefficients $1,4,4$ at indices
+$i+1,i,i-1$ for $i\ge2$, with the last coefficient six
+for $i=1$ and just $1,3$ for $i=0$. All nonconstant basis
+coefficients are checked strictly negative. This justifies
+using the upper counts in the first row. The separation
+proves Theorem~\ref{t:min}.
+
+\begin{thebibliography}{O}
+\bibitem{C}\href{amenable-bottom-curves.tex}{Finite models of primitive recurrences and the length-three candidates for the first perfect cost}.
+\bibitem{G}\href{group-derivatives.tex}{Every derived set of the bipartite cubic group prices and the minima without bipartiteness}.
+\bibitem{O}\href{amenable-bottom-octagon.tex}{An octagonal upper bound excludes every length-three marking at the first perfect group cost}.
+\bibitem{R}\href{three-ranks.tex}{Honeycomb divisors and the exact height of the low spectrum at derived length three}.
+\end{thebibliography}
+\end{document}

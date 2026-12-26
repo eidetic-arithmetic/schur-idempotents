@@ -1,0 +1,672 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.95in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\dd}{\,ds}
+\newcommand{\D}{\mathcal D}
+\title[Free marks at high prices]{Eventual inactivity of arbitrary singleton rows\\
+on incidence rays at high prices}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+For a grounded incidence mask with norm from $1.278215$ to
+$1.282407$, every optimal probability vanishes on the singleton
+rows sufficiently far along each ray. All missing singletons there
+can be inserted simultaneously for free. The graph can have a
+finite core of arbitrary size and the marks can follow any pattern.
+We compare a tilted test at the critical decay rate with a Fourier
+factorization having different prices for the ordinary and singleton
+rows. This gives a cut with enough conductance to solve the entire
+remaining ray without using any singletons.
+\end{abstract}
+\maketitle
+
+\section{An upper part of the row-two window}\label{s:main}
+Use a connected simple graph on the columns, consisting of a finite
+part and finitely many disjoint infinite rays. Each edge gives a
+row with a one at each endpoint. An arbitrary set of columns can
+also be marked, giving a singleton row at each of these columns.
+The mask is grounded if it has a mark or the graph on the columns
+has an odd cycle. Use the Schur multiplier norm $t$.
+Set
+\[
+ q=r^2,\quad d=\frac{2q}{1+q},\qquad
+ T(r)^2=\frac{2(1+q)}{(1-q)^2}
+  \bigg(\sum_{j\ge0}\frac{q^j(1+q^{2j+1})}{(1-q^{2j+1})^2}\bigg)^{-1}.
+\]
+This function $T$ is strictly decreasing by \cite[Theorem 1.1]{L}.
+
+\begin{theorem}\label{t:main}
+Let the mask be grounded with $1.278215\le t\le1.282407$,
+and $T(r)=t$. Take any optimizing probability for the symmetric
+trace formula. On each ray let $p_j,w_j,z_j$ be its masses on
+column $j$, the edge row joining $j$ to $j+1$, and the singleton
+at $j$, using zero if absent. For some $C>0$ on each ray,
+\[
+  p_j=C q^j(1+O(.995^{2j})),\qquad
+  w_j=Cd q^j(1+O(.995^{2j})),\qquad z_j=0
+  \quad\text{for all sufficiently large }j .
+\]
+In every optimal factorization the minimum squared length to
+represent a singleton at such a column is less than $1.278201$.
+Deleting or inserting arbitrary marks beyond these cuts preserves
+the norm.
+\end{theorem}
+
+\begin{cor}\label{c:rank}
+Write $\D$ for the spectrum with row bound two, any column bound
+at least three and any girth lower bound, including infinite bounds.
+Let $\lambda$ be the double ray price with one extra two-edge arm.
+In $[1.278215,\lambda)$ the second derivative $\D''$ consists
+precisely of the norms there of unmarked ends with bipartite
+column graph. This set is locally finite in that interval.
+\end{cor}
+\begin{proof}
+The upper bound $\lambda<1.282407$ is verified in
+Section~\ref{s:scalar}. The fully marked double ray
+price $T_2<1.275$ by \cite[Section 3]{G}. In the indicated
+part of $(T_2,\lambda)$, Theorem~\ref{t:main} eliminates both
+grounded alternatives of \cite[Theorem 1.1]{R}.
+\end{proof}
+
+\section{The incoming conductance}\label{s:cut}
+Write $A$ for the symmetric adjacency of the support,
+$D_x=\diag\sqrt x$ and
+\[
+    E(x)=\Tr|D_x A D_x|,\qquad
+    t=\max\{E(x):x\ge0,\ \textstyle\sum x_i=1\}.
+\]
+An optimizer exists, with connected active support containing
+every column and every edge row on the rays, by
+\cite[Lemma 2.1 and Corollary 3.1]{B}. The exterior price bound is
+$T_2<t$. There is an active ground by \cite[Lemma 2.1]{L}.
+Use only the active sites of an optimizer $x$.
+
+Fix one ray. Just before column $j$, delete the crossing entry
+from its preceding row, keeping this row on the left. Let $H_-$
+be the weighted dilation on this left part and $e$ the coordinate
+of the last row. The incoming function is
+\[
+ J_j(s)=w_{j-1}\langle e,s^2(s^2+H_-^2)^{-1}e\rangle,
+ \qquad C_j=J_j(0+).
+\]
+Eventually $C_j>0$. Indeed one can cancel the remaining entry
+of the last row by a finite linear combination of earlier rows
+using a path to a fixed active ground. Dividing the coefficients
+by square roots of the corresponding row masses gives a kernel
+vector with nonzero coordinate at $e$. Schur complementation at
+the new column and row gives
+\begin{equation}\label{e:pair}
+ J_{j+1}^{-1}=w_j^{-1}+(J_j+z_j+s^2/p_j)^{-1},\qquad
+ C_{j+1}=\frac{w_j(C_j+z_j)}{w_j+C_j+z_j}.
+\end{equation}
+The scalar $C_j$ is a conductance to the active ground.
+
+\begin{lemma}\label{l:cut}
+For $1.278215\le t\le1.282407$ there are arbitrarily late cuts
+with $C_j/w_{j-1}\ge c$, using the following table.
+\[
+   \begin{array}{c|cccccccc}
+   1000r &740\!:\!748&748\!:\!756&756\!:\!764&764\!:\!772&
+      772\!:\!780&780\!:\!788&788\!:\!796&796\!:\!804\\
+   1000c &340&327&315&302&288&275&275&275 .
+   \end{array}
+\]
+At a common endpoint either adjoining column applies.
+\end{lemma}
+
+\begin{proof}
+Put $a_j=p_j+w_j+z_j$ and $u=\limsup_{j\to\infty}a_j^{1/j}$.
+By the Chebyshev bound \cite[Theorem 2.1]{R} with exterior
+price at most $1.275$,
+\begin{equation}\label{e:rate}
+        u\le \exp(-4\arcosh(t/1.275))<.753 .
+\end{equation}
+This bound is strict below $1-c$ in the first five columns
+of the table by the scalar checks in Section~\ref{s:scalar}.
+If $C_{j+1}<c w_j$ eventually, then
+\begin{equation}\label{e:flow}
+            C_{j+1}\ge (1-c)(C_j+z_j)
+\end{equation}
+eventually by \eqref{e:pair}. Thus $u\ge1-c$, already a
+contradiction for those five columns.
+
+For the remaining columns suppose \eqref{e:flow} holds with
+$C_{j+1}<c w_j$ and $c=.275$, so $.725\le u\le.753$.
+We tilt the optimizing test at this value $u$. Take
+$\alpha_j=d_j u^{-j}$ with $d_j>0$, $d_{j+1}/d_j\to1$ such
+that $S_N=\sum_{j=0}^N \alpha_j a_j\to\infty$.
+To obtain such $d_j$, choose $j_k\ge 2j_{k-1}$ increasing
+with $u^{-j_k}a_{j_k}\ge e^{-j_k/k}$. Interpolate
+$\log d_{j_k}=j_k/k$ linearly and complete the finite initial
+part. Since $\limsup S_N^{1/N}=1$, there is a subsequence with
+$\alpha_N a_N/S_N\to0$. Divide sums up to $N$ by $S_N$ and
+pass to limits on a further common subsequence. Denote the
+limits of the sums of
+\[
+   \alpha_j p_j,\quad \alpha_j u^{-1/2}w_j,\quad
+   \alpha_j z_j,\quad \alpha_j C_{j+1}
+\]
+by $P,W,Z,Q$, respectively. All are nonnegative and
+$P+\sqrt u W+Z=1$. Finite initial terms disappear.
+The sum of $\alpha_j C_j$ has limit $Q/u$, by the ratio of
+successive weights and the vanishing last term. Therefore
+\begin{equation}\label{e:tiltZ}
+ Z\le\frac{u-1+c}{(1-c)u}Q
+    \le\frac{c(u-1+c)}{(1-c)u}\sqrt u W .
+\end{equation}
+
+Here are two further relations on the tilted masses. Let
+$B=A\circ\operatorname{sgn}(D_x A D_x)$, with $\circ$
+denoting entrywise product. Then $\|B\|\le t$ and
+$B\sqrt x=t\sqrt x$ as in \cite[Theorem 2.1]{R}.
+On any bridge $B_{ij}\ge0$, since otherwise changing signs of
+$\sqrt x$ on one side increases its Rayleigh quotient. Thus
+the numbers $B_{ij}\sqrt{x_i x_j}$ on the ray are nonnegative,
+and sum to $t x_i$ at each site $i$. On an edge row multiply
+both incident numbers by the weights $\alpha_j,\alpha_{j+1}$
+of their respective columns. Both weights are at least
+$\alpha_j$ eventually since $u<1$. At a singleton the entire contribution
+is $t\alpha_j z_j$. Summing the column equations gives
+\begin{equation}\label{e:tiltP}
+                      P\ge\sqrt u W+Z.
+\end{equation}
+
+Use a second test vector $v$ given by multiplying $\sqrt x$ by
+$\sqrt{\alpha_j}$ on columns and singletons and
+$\sqrt{\alpha_j}u^{-1/4}$ on edge rows, zero off the segment.
+In the sum of the equations $B\sqrt x=t\sqrt x$ weighted
+by $v_i^2/\sqrt{x_i}$ at active sites, an internal undirected
+edge contributes $2v_i B_{ij}v_j$ times the hyperbolic cosine
+of the log ratio of the two multipliers. This factor is one at
+singletons and tends to $f=\cosh((\log u)/4)$ at both kinds
+of spine adjacency. The boundary contributions vanish after
+division by $S_N$, since they are bounded by the initial terms
+and $t u^{-1/2}\alpha_N w_N$. Thus $t(P+W+Z)$ is the limit of
+the normalized Rayleigh forms with the spine entries of $B$
+multiplied by $f$.
+
+Set $A_0=.0088$, $X=2+A_0+2\cos\theta$ and use circle means
+\[
+ Y=\langle\sqrt X\rangle,\quad G=\langle1/\sqrt X\rangle,\quad
+ K=\sqrt{1-A_0G/Y},\quad H=KY,\quad L=G/K .
+\]
+The fully marked double ray with spine entries $f$ has a Gram
+factorization with squared lengths $fH$ on columns and edge
+rows, $L/f$ on singletons. Use column translates of
+$(fK\sqrt X)^{1/2}$ in circle $L^2$, the singletons its
+reciprocal translates and edge rows $f$ times the sum of two
+consecutive singleton vectors. The contraction giving $B$
+paired with these vectors weighted by $v$ bounds the Rayleigh
+form by the sum of their weighted squared lengths, by
+Cauchy--Schwarz. It follows that
+\[
+       t(P+W+Z)\le fH(P+W)+(L/f)Z .
+\]
+Here $fH<t_0<L/f$ with $t_0=1.278215$. Hence $W>0$ by
+\eqref{e:tiltZ}. Substituting \eqref{e:tiltP} and
+\eqref{e:tiltZ} gives
+\[
+ (t_0-fH)(1+1/\sqrt u)\le
+            (L/f-t_0)\frac{c(u-1+c)}{(1-c)u}.
+\]
+In fact the left side exceeds the right side by more than
+$.0003$ throughout this interval, as checked in
+Section~\ref{s:scalar}. This proves the lemma.
+\end{proof}
+
+\section{A bare solution to the right of the cut}\label{s:continuation}
+Use a cut from Lemma~\ref{l:cut}, late enough that the two
+preceding spine sites are plain in the column graph and active.
+Scale the masses to make $w_{j-1}=1$. Relabel individual sites
+of the bare continuation by $i=0,1,2,\ldots$, alternating columns
+and edge rows. The last row of the left part is now $-1$. Write
+$J_{\rm in}=J_j$ after normalization. This function is a
+probability mixture of $s^2/(s^2+\ell)$ for $\ell\ge0$, with
+mass at least $c$ at zero.
+
+\begin{lemma}\label{l:solver}
+Take any such incoming function with $r,c$ from
+Lemma~\ref{l:cut}. There are positive summable masses on the
+bare continuation which give every new site price $T(r)$
+and every possible new singleton cost at most $1.2782$.
+The masses on the continuation satisfy the asymptotics of
+Theorem~\ref{t:main}.
+\end{lemma}
+
+Here prices mean the diagonal of the within-side Grams
+$D_y^{-1}|D_y A D_y|D_y^{-1}$ for the resulting masses $y$.
+Singleton cost is minimum squared length against the column
+vectors of this Gram. We first prove the main result from the lemma.
+
+\begin{proof}[Proof of Theorem~\ref{t:main} given Lemma~\ref{l:solver}]
+Take the masses $y$ of the lemma, keeping the left masses and
+putting zero on all right singletons. On the support of $y$
+the indicated Gram dominates both signs of adjacency on finite
+vectors, so gives a factorization. Extend it to the positive
+support of the original $x$ by representing each omitted singleton
+at cost at most $1.2782$. Testing with $x$ now gives
+\[
+ E(x)\le E(y)+t\sum_i(x_i-y_i)
+        -(t-1.2782)\sum_{k\ge j} z_k .
+\]
+Indeed the Gram prices on the left are weighted by the same
+masses in the two tests, and the new spine sites have price
+$t$. The weighted Gram is trace class since its diagonal sums
+to a finite number. As $E(x)=t\sum x_i$ and
+$E(y)\le t\sum y_i$, this proves $z_k=0$ for all $k\ge j$.
+It also proves that $y$ is optimal after normalization.
+
+The same within-side Grams $F$ in any optimal factorization
+satisfy $D_x F D_x=|D_x A D_x|$ and
+$D_y F D_y=|D_y A D_y|$ on this common support by equality in
+the trace tests. As in \cite[Section 3]{S}, commutation gives
+$F\diag(x) A=A\diag(x) F$ and likewise for $y$.
+In entry $(i-2,i-1)$ this determines the mass at $i$ from
+the preceding masses, for every $i\ge0$. All right singletons
+have vanished. At $i=0$ any singleton at $-2$ is already in
+the unchanged left part. The coefficient of the new mass is
+$F_{i-2,i}\ge 2/t-t>0$, by projecting both vectors onto their
+common neighbor. Thus $x=y$ by induction.
+All columns are active, so the singleton costs of the lemma
+apply in every optimal factorization. Insertions can use the
+indicated vectors simultaneously. Deletions preserve the
+optimizing test, completing the proof.
+\end{proof}
+
+\subsection{The equations}
+We specify the verification of Lemma~\ref{l:solver} in
+\texttt{sided-high.cpp}. First take a finitely supported mixture.
+It can be realized on a finite left part in the weighted dilation.
+Indeed choose a positive semidefinite row block with the given
+spectral measure at the last row by an orthogonal change of basis,
+then use a square root as the rectangular block. All masses on
+this side can be set to one. The proof needs no price conditions
+on that part.
+
+Normalize the new column mass to $x_0=1$ and use the equations of
+\cite[Section 3]{S}. We recall the details needed for the
+interval bounds. With $a,\beta>0$ free until matching the scale,
+put
+\[
+ L_{-1}=aJ_{\rm in}(\beta s)/s,\quad
+ L_i=(s/x_i+L_{i-1})^{-1},\qquad R_i=(s/x_i+R_{i+1})^{-1}.
+\]
+Write
+\[
+ m_i=\frac{L_{i-1}R_i}{1+L_{i-1}R_i},\quad Z_i=m_i(1-m_i),\quad
+ \kappa_i=L_i L_{i-1},\quad \kappa'_i=R_i R_{i+1}.
+\]
+Let $v_i,b_i$ be the negative logarithmic slopes in $s$ of
+$L_{i-1},R_i$. Then
+$v_{i+1}=1-\kappa_i(1+v_i)$ and
+$b_i=1-\kappa'_i(1+b_{i+1})$.
+With $g_i$ the site prices, set
+\[
+ f_i=\frac{\pi}{2x_i}\sum_{k\ge i} x_k(g_k-t),\qquad
+ x_{2k}^\circ=q^k,\quad x_{2k+1}^\circ=dq^k .
+\]
+A superscript $\circ$ uses this reference with its ideal
+input from extending the masses to all negative indices as in
+\cite{S}. At these new masses calibrate $a=a_0$ by $f_0=0$.
+Writing $J_0=a_0 J_{\rm in}(\beta s)$, the values $y_i$ of
+$f_i$ at the calibrated trial are
+\begin{equation}\label{e:y}
+ y_i=\frac{1}{x_i^\circ}\int_0^\infty b_i^\circ
+      \prod_{k<i,\ k\ge0}(-{\kappa'_k}^\circ)
+ \left(\frac{J_0R_0^\circ}{s+J_0R_0^\circ}-m_0^\circ\right)\dd .
+\end{equation}
+In particular $y_0=0$.
+
+Take $M=44$ and $N\ge M$. Continue $f_i=(1-\theta)y_i$ for
+$i\le N$ and $0\le\theta\le1$. Use
+$u_0=\log(a/a_0)$ and
+$u_i=\log((x_i/x_{i-1})/(x_i^\circ/x_{i-1}^\circ))$,
+setting $u_i=0$ after $N$. The velocity $h=du/d\theta$
+satisfies the affine equation $h=\Psi(h)$ of \cite[Section 3]{S}.
+To avoid ambiguity we give its full definition, reusing $B,C$
+for the two histories. With $h_j=0$ for $j>N$ and $C_N=0$ put
+\begin{align*}
+ B_0&=-h_0,& B_{i+1}&=-\kappa_i(B_i+\mathbf1_{i>0} v_i h_i),
+ & C_i&=-\kappa'_i(C_{i+1}+b_{i+1}h_{i+1}),\\
+ T_i&=\sum_{j>i}(x_j/x_i)y_j h_j,&
+ O_i&=x_i^{-1}\int_0^\infty Z_i(v_i C_i+\mathbf1_{i>0}b_i B_i)\dd .
+\end{align*}
+Thus
+\begin{equation}\label{e:psi}
+ \Psi_0=\frac{O_0-(1-\theta)T_0}{\int_0^\infty Z_0 b_0\dd},
+ \qquad
+ \Psi_i=\frac{y_i+(1-\theta)T_i-O_i}
+ {x_i^{-1}\int_0^\infty Z_i b_i v_i\dd}\quad (i>0).
+\end{equation}
+At even $i$ the cost of a singleton is
+\begin{equation}\label{e:single}
+   \frac{2}{\pi}\int_0^\infty
+       \frac{\dd}{s(R_i^{-1}+L_{i-1})}.
+\end{equation}
+Indeed the diagonal resolvent at the column after elimination
+is $1/(x_i(R_i^{-1}+L_{i-1}))$. Integrating the resolvent as
+in \cite[Section 2]{D} gives the inverse quadratic form for
+the weighted column Gram. Only the single crossing is needed
+in the elimination, even with cycles on the left.
+
+\subsection{The finite check and its implication}
+The following enclosures are verified in Section~\ref{s:cert}.
+In every indicated range of $r,c$ and for every $\beta>0$,
+the calibration exists with $.839<a_0<6$. Divide $[0,1]$ into one
+or two equal steps. On each step $[\theta_0,\theta_0+\ell]$
+there are closed velocity intervals $D_i\subset[-.25,.25]$, with
+$D_0\subset[-.161,.161]$ and
+\[
+   D_i=[-\delta,\delta]\rho^{i-M}\quad (i\ge M),
+   \qquad \rho=199/200,\qquad 0<\delta<.01401 ,
+\]
+with the following property. Start the step at intervals $U_i$,
+initially $\{0\}$. Whenever $u_i\in U_i+[0,\ell]D_i$
+the denominators in
+\eqref{e:psi} are positive and $\Psi$ maps $\prod_{i=0}^N D_i$
+strictly into itself. In the same region the cost in
+\eqref{e:single} is at most $1.2782$. Start the next step
+at $U_i+\ell D_i$.
+
+These conditions prove Lemma~\ref{l:solver} by the continuation
+argument of \cite[Section 3]{S}. Indeed strict inclusion makes
+the linear part a contraction for the maximum norm weighted
+by the box radii. Thus the Jacobian of the continuation
+equations is invertible at each solution in the indicated
+region. The implicit solution starting at zero remains
+in the stated boxes by integrating the strictly enclosed velocities
+on each step, and continues to $\theta=1$. Its endpoint $a$
+is continuous in $\beta$ by uniqueness of local continuation
+along the compact segment. The uniform bounds on $a$ allow
+matching $a\beta=1$ at some $\beta\in[.1,2]$.
+Multiply the new masses by $\beta$ to restore the given input.
+The price equations and singleton costs are unchanged in this
+rescaling.
+
+Take a coordinatewise limit on a subsequence as $N\to\infty$.
+For a general spectral probability in the incoming function
+one may simultaneously take finite mixtures converging weakly
+to it with at least the given mass at zero. At positive
+frequencies all messages converge by the recursions and the
+uniformly summable right masses, using
+$\kappa'_i\le x_i x_{i+1}/s^2$. The site prices $g_i=t$ for
+$N>i$ pass by
+$\pi x_i g_i/2=\int_0^\infty (m_i+m_{i+1})\dd$
+and domination by a multiple of $\min(1,s^{-2})$.
+The upper bounds on \eqref{e:single} pass by Fatou's lemma.
+Summing the geometric log-ratio errors gives the asserted
+asymptotics. This proves the lemma subject to the enclosures.
+
+\section{Interval enclosures}\label{s:cert}
+Use the source \texttt{sided-high.cpp} with binary64 arithmetic,
+round-to-nearest and no excess precision. The commands are
+\begin{verbatim}
+g++ -std=c++17 -O3 -fno-fast-math -ffp-contract=off sided-high.cpp -o high
+./high
+\end{verbatim}
+Two optional integer arguments $l,h$ select the columns
+$l,\ldots,h-1$ of the table in Lemma~\ref{l:cut}, numbered from
+zero. A further two select a half-open range of initial bins of
+the first sample, from the full range $[4,18)$.
+Arithmetic uses the outward enlargement
+$2^{-48}|x|+10^{-250}$ and the elementary function checks of
+\cite[Section 5]{S}.
+
+\subsection{The calibrated input}
+The calculation uses the one- and two-sample bounds of
+\cite[Section 4]{S} with the new $c$.
+As a function of $y=s^2$, $J_0$ is a positive mixture of
+$(y+c\ell)/(y+\ell)$, $\ell\ge0$. The one-sample bound at
+$b\le s$ is
+\[
+      1\le J_0(s)/J_0(b)\le
+         ((s+\sqrt c\,b)/(b+\sqrt c\,s))^2 .
+\]
+We round $\sqrt c$ down to a multiple of $.001$. The slope
+$v_0$ is in $[.32,1]$ by this inequality. The two-sample
+interpolation, implemented in \texttt{Anchor::bounds}, uses
+the positive root interval of the quadratic in
+\cite[Section 4]{S} and intersects the two formulas for the value
+at $s$. The secant bound there further restricts $v_0$.
+
+For \eqref{e:y}, sample on the log grid $s=\exp(k/10)$,
+$-320\le k<320$, with weight $s/10$. The truncation and
+quadrature error is less than $2\cdot10^{-12}/x_i^\circ$.
+Here are details. A finite directed message on either side
+has the form $U(s)=a\int s/(s^2+\ell)\,d\mu(\ell)$, with
+$\mu$ a probability and $a$ the adjacent mass or input amplitude.
+For $|\arg s|\le\pi/4$, each summand has argument between
+$-|\arg s|$ and $|\arg s|$, so the sum is nonzero.
+Its absolute value is at most $\sqrt2 a/|s|$.
+The negative logarithmic derivative of each summand has
+modulus at most one. Projection onto the positive real axis
+therefore gives $|sU'/U|\le\sqrt2$. Products of two messages
+are in the closed right half-plane, giving $|m_i|\le1$,
+$|\kappa'_i|\le1$ by the recursion. All these bounds apply
+in the reference limits. For example finite truncations are
+locally bounded and analytic for $|\arg s|<\pi/2$ by the
+same sector argument with constants depending on the sector,
+and converge on the positive axis. Thus the limits are analytic
+with derivative convergence on compact subsets.
+
+In the variable $v=\log s$ the integrand including $ds/dv$
+in \eqref{e:y} is consequently bounded by
+$\sqrt2\min(2e^v,16e^{-v})/x_i^\circ$ with $v$ replaced by its
+real part. Here $a_0\le6$ and the ideal incoming amplitude is
+at most two. The infinite trapezoidal sum differs from the
+integral by at most
+\[
+      \frac{40}{x_i^\circ (e^{5\pi^2}-1)}.
+\]
+Indeed periodize the integrand at period $.1$, and bound the
+nonconstant Fourier coefficients by moving the contour to
+$\operatorname{Im} v=\pm\pi/4$. Sum the two geometric series.
+The omitted terms on the real grid use the sharper bound
+$\min(e^v,6e^{-v})/x_i^\circ$ since both occupancies are
+between zero and $\min(1,6/s^2)$. These estimates imply the
+stated error.
+
+For each table column, split the reference calculations over
+sixteen equal subintervals of the $r$-range and use hulls.
+Start at $250$ on the right and $-72$ on the left with the
+bounds of \cite[Section 4]{S}. The integral sign tests in
+\texttt{scale\_check} use $.20\le J_0\le .84$ and
+$1.5\le J_0\le6$ for the lower and upper calibration trials,
+respectively. The first trial uses the binary64 number printed
+as $.84$. This proves the asserted calibration bounds by strict
+monotonicity in the scale, with $J_0\in[.2,6]$.
+The same signs using one-sample bounds in
+\texttt{anchor\_check} prove
+\[
+       J_0(3/8)\in[4,18]/16,\qquad
+       J_0(1)\in[6,19]/16,\qquad
+       J_0(3)\in[8,23]/16 .
+\]
+Take all nondecreasing triples in these ranges by boxes of side
+$1/16$, including shared boundaries.
+
+A useful additional bound comes from the calibration itself.
+On each box try upper caps $A$ on $J_0(\infty)=a_0$, clipping
+all the pointwise upper bounds to $A$. If the enclosures become
+inconsistent or the calibration sum including its error is
+strictly negative, we have proved $a_0>A$. Thus $J_0\ge c A$
+at \emph{every} frequency. This step improves the singleton
+integrals especially at small frequencies. The eleven bisections
+in \texttt{Reference::force} just choose the caps to test.
+With the improved lower bound, compute the occupancy difference
+directly and also as
+\[
+       \frac{(J_0-J^\circ)D}{(J_0+D)(J^\circ+D)},\qquad
+       D=s/R_0^\circ,\quad J^\circ=sL_{-1}^\circ .
+\]
+Enclose \eqref{e:y} for $i<M$ directly and after subtracting
+two trial multiples of $y_0=0$, retaining all truncation
+errors as in \cite{S}.
+
+For $i\ge M$, write $\eta$ for a common lower bound on
+the reference mass ratios. Use $\eta=.7$ for $r\le.78$
+and $.75$ otherwise. Then $R_i^\circ\le1.2$ by the two-step
+recursion since $1.2^2\eta>1$. The occupancy difference at
+cut zero is bounded by $6s$. Indeed both incoming functions
+are at least $.23$ by the calibration bound and
+$R_0^\circ\ge1/(s+1.2)$. For $s\le1/6$ use
+$s(s+1.2)/.23$, and otherwise use one.
+In the variable $z=s/x_i^\circ$, the product of the last ten
+transmissions is at most
+$(1+\eta^{5.5}z/1.2)^{-10}$ by convexity of
+$y\mapsto\log(1+ze^y/1.2)$. Thus
+\[
+ |y_i|\le\frac{6 x_i^\circ\,1.2^2}{9\cdot8\cdot\eta^{11}}
+            <.00021\rho^{i-M}.
+\]
+Use $x_M^\circ=r^{44}$ and the two bounds on $r$ separately.
+
+\subsection{The velocity and singleton enclosures}
+Use weights $W_i=\rho^{\max(i-M,0)}$ and store candidate
+intervals for $h_i/W_i$. From $M$ onward these are
+$[-\delta,\delta]$ for the binary64 value of $.014$.
+For $u_i$ use the interval for the step given above, dropping
+$W_i$ on the tail since the intervals there are symmetric.
+The program checks $|u_i|\le.25$, $|u_0|\le.161$,
+and $\eta_i=x_i/x_{i-1}\in[.51,1.11]$ for $i\ge1$,
+with upper bound $.951$ from $6$ onward and $.901$ from $M$
+onward. In \eqref{e:psi} the triangular sum satisfies
+$|T_i|/W_i\le.00003$ from $M$ onward by the geometric series
+with ratio $.901$ and the bound on $y_i$. Sum it backwards
+before that.
+
+The grid for the local frequency $z=s/x_i$ uses $702$ intervals
+above one and their reciprocals below one. Successive ratios
+above one are $1+1/m$ with $m=128,48,11$ for $416,168,118$
+steps respectively. Take hulls over all bins met by a shift.
+For an incoming history use $z\eta_i$ on the preceding grid,
+and for a right history use $z/\eta_{i+1}$ on the following grid.
+As in \cite[Section 5]{S}, the left and right tables propagate
+the message, slope and history $B_i/W_i$ or $C_i/W_i$.
+At and after $M$ close the two parities on the right in descending
+frequency order, and on the left in ascending order including
+the initial history at $M$. Strict shifts in the stated directions
+are checked. Beyond $N$ the velocities are zero and ratios are
+the reference, already in the tail intervals.
+
+To preserve cancellation in $O_i$ store also the term in each
+history involving the nearest velocity separately, in the form
+of its coefficient and the remaining sum. For example for
+$C_i/W_i$ these are
+\[
+ -\kappa'_i (W_{i+1}/W_i)b_{i+1},\qquad
+ -\kappa'_i (W_{i+1}/W_i)(C_{i+1}/W_{i+1}).
+\]
+On the left use $v_{i-1}$ instead of $b_{i+1}$ with the
+corresponding shifts, and at $i=1$ use $-1$ and remainder zero.
+Integrate the coefficients before multiplying by the intervals
+for the respective velocities. For the preceding velocity of an
+even tail cut take the hull for indices $M-1$ and $M+1$.
+For \eqref{e:single} integrate the positive expression
+$1/(z(R_i^{-1}+L_{i-1}))$ on the same grid.
+
+Here are the bounds for shifts outside the grid and for tightening
+the enclosures. The right message is at most $1/z$ and at most
+$1.41$ by the two-step recursion with $.51\cdot1.41^2>1$.
+At cut zero, $z L_{-1}\in[.1,8]$. At even $i\ge2$,
+$.02\le z L_{i-1}\le 2$ by \eqref{e:pair}.
+In detail, an upper bound $Q$ for the reciprocal at the preceding
+even cut propagates by $Q\mapsto\eta_i(1+\eta_{i-1}Q)$, and
+$z L_{i-1}\le1/\eta_i$. Starting at $10$, three steps with
+$1.11$ leave the reciprocal below $50$, an invariant upper
+bound thereafter. The program also uses this recursion with
+actual ratio intervals, starting at lower bound $.2e^{u_0}$
+for $zL_{-1}$. In closing the even tail, if the map sends
+$1/.3$ below $3.3$ use the larger of $1/.3$ and the bound
+at $M$ as an invariant upper bound. For odd cuts take one step
+from an even cut.
+
+Both histories divided by $W_i$ have modulus at most $20$.
+On the right use $44\cdot.25+.01401/(1-\rho)<14$, and on
+the left through $M$ use $44\cdot.25$. Thereafter each left
+pair beginning at an even cut has rescaled transmission at most
+$1/(\rho^2(1+.02/1.11))<.993$ by \eqref{e:pair}, and the
+two new terms cost less than $.03$. This keeps the even bounds
+below $14$, leaving room for an extra step. The same bound
+$20$ holds on omitting the nearest term, whose coefficient
+has modulus at most two.
+
+The uncomputed parts have $z<10^{-7}$ or $z>10^7$.
+At small $z$ use $Z_i\le1/4$ and the singleton integrand at
+most $50$. At large $z$ use $Z_i\le8/z^2$, the singleton
+integrand at most $1/z^2$ and both scaled histories bounded by
+one. Indeed the adjacent transmissions are at most $1.11/z^2$
+on the right and $8/(.49z)^2$ on the left, except for the
+unpropagated amplitude at zero. Hence errors of $10^{-5}$
+on the diagonals and singleton integrals before multiplication
+by $2/\pi$, and $2\cdot10^{-5}$ on the scaled off-diagonal
+integrals, suffice.
+
+On a box the velocity search uses the initial sixteen rows
+first. Acceptance requires a fresh full computation with positive
+denominators, strict inclusion at every row including both tail
+parities and all singleton bounds. Otherwise bisect cyclically
+among the three samples. The depth cap is twelve, with failure
+if any box remains unverified there. The eight columns give respectively
+$383,417,428,449,497,529,399,330$ accepted boxes. The run discards
+$8942$ empty boxes and uses $1726$ subdivisions, reaching depth five.
+
+\section{Scalar checks}\label{s:scalar}
+Run \texttt{python3 sided-high.py} with NumPy, SciPy and
+python-flint. The script uses Arb for the scalar bounds.
+For $T(r)$ take the first hundred summands and allow
+$2q^{100}/(1-q)$ for the rest. This verifies
+$T(.740)>1.282407$, $T(.804)<1.278215$, and the decay
+comparisons used in Lemma~\ref{l:cut}. For $a=\pm1/2$ the
+binomial expansion gives
+\[
+ \langle X^a\rangle=(2+A_0)^a
+   \sum_{j\ge0}\binom{a}{2j}\binom{2j}{j}(2+A_0)^{-2j}.
+\]
+Use $4000$ terms and bound the rest of the sum by the
+geometric series with ratio $4/(2+A_0)^2$.
+The last inequality in Lemma~\ref{l:cut} is checked on
+$280$ equal subintervals of $[.725,.753]$.
+
+For the bound on $\lambda$, take the path with $66$ column
+edges and add one column leaf at its center. Multiply all
+entries on the last $15$ edge rows of both long arms by $1.002$.
+The script produces a factorization of this matrix at price
+less than $1.282407$. A singular value decomposition with
+trial vertex weights proposes vectors, whose coordinates are
+rounded to multiples of $10^{-12}$. The check uses integers.
+For each entry of residual $b$ add an independent coordinate
+of squared length $|b|$ to each incident vector, choosing the
+sign to realize $b$. Check the resulting squared lengths on
+all rows and columns.
+
+Extend on each side by a bare ray with entries $1.002$, of
+price at most $1.002\cdot4/\pi<1.282407$. Use the last $30$
+bipartite edges as overlap, scaling the finite vectors and the
+ray vectors there by $\cos(k\pi/60)$ and $\sin(k\pi/60)$
+respectively at outward positions $0\le k\le30$ in orthogonal
+spaces. This preserves the cost bound and gives every overlap
+entry $1.002\cos(\pi/60)>1$. All other required entries are
+also at least one. Reducing them to one is contractive on a
+tree. Indeed assign independent random signs to the edges with
+means the reciprocals of the realized entries and propagate
+the signs from a fixed root by products along paths. Average
+the resulting vertex sign changes. This proves the upper
+bound for $\lambda$.
+
+\begin{thebibliography}{R}
+\bibitem{B}\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/balance.tex}{Balance on an infinite incidence graph and second accumulation of Schur norms}.
+\bibitem{D}\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/dormant.tex}{An isolated second accumulation point of the Schur idempotent norm spectrum at row degree two}.
+\bibitem{G}\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/gates.tex}{A window of the row-two accumulation set with a single branching vertex}.
+\bibitem{L}\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/lambert.tex}{When is a distant singleton free? Two geometric profiles and an odd divisor sum}.
+\bibitem{R}\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/rank.tex}{Finite ends, the second derivative and the remaining row-two window for Schur idempotent norms}.
+\bibitem{S}\href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/sided-rays.tex}{Exponential convergence of the optimal mass ratios on a grounded incidence ray}.
+\end{thebibliography}
+\end{document}

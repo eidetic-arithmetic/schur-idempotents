@@ -1,0 +1,337 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.84in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cost}{\mathsf s}
+\newcommand{\Gam}{\Gamma}
+\newcommand{\Lam}{\Lambda}
+\title[The octagon and the first perfect group cost]{An octagonal upper bound excludes every\\
+length-three marking at the first perfect group cost}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+The first perfect value in the finite-group closure
+admits no minimizing marking of derived length at most
+three. The same holds for the amenable variational problem
+using the finite relation test. The triangle group of
+type $(2,3,8)$ puts actual residually finite intervals
+below $1.337728$. In contrast, a curve in the face
+equations of the honeycomb forces perimeter at least
+eighteen for a nontrivial reduction. This puts all
+eligible length-three costs above $1.337862$.
+We also bound girth and short-cycle multiplicities of
+arbitrary minimizing markings. At girth eight the
+octagons must be the faces of a surface.
+\end{abstract}
+\maketitle
+
+\section{The separation}\label{s:main}
+Write $b_{\rm fin}$ for the least perfect price in the
+closure from finite groups, $b_{\rm rf}$ for the
+threshold for uncountably many actual residually finite
+amenable prices, and $i_{\rm rf}$ for the infimum of
+the interior of the latter spectrum. Use the conventions
+of \cite{B}, including the seven tables and the balanced
+cost $\cost(X)=\tau\sqrt{2I+2A/3}$ for adjacency $A$
+of a simple cubic graph and root state $\tau$. Let
+$b_L$ be the minimum under the large presentation
+condition of \cite{L}. A group is large if it virtually
+maps onto a nonabelian free group. Here we use all
+tables, though the upper bound will use only the
+first one.
+
+\begin{theorem}\label{t:main}
+For the cubic graph of the indicated triangle group
+in the first table, one has
+\[
+ b_{\rm fin}\le b_{\rm rf}\le i_{\rm rf}\le b_L
+       <\cost\big(\langle a,t\mid a^3=t^2=(ta)^8=1\rangle\big)
+       <1.337728 .
+\]
+In particular there are intervals below $1.337728$
+on actual residually finite amenable groups, with six
+shifts and virtual derived length three.
+
+In contrast, every bipartite cubic marking of derived
+length at most three passing the finite relation test of
+\cite[(1)]{B} has cost strictly greater than $1.337862$.
+This holds even when the finite tests use groups of
+arbitrary derived length.
+\end{theorem}
+
+Thus a minimizer in \cite[Theorem~1.1]{B} for the first
+perfect price, or in the amenable infimum there if
+attained, must have derived length at least four if
+solvable. The separation also holds for markings in
+the perfect kernel of the full space of marked limits
+from finite groups, by \cite[Theorem~1.1]{C}. This is
+a condition on a marking, since a given price could
+have other lifts.
+
+On a cubic graph transitive on arcs write $r_j$ for the
+number of nonbacktracking closed walks of length $j$
+starting with a specified arc, and $c_j$ for the number
+also reduced at the cyclic join. These are both even,
+since the corresponding counts from a vertex are three
+times as large and are even by reversal.
+
+\begin{theorem}\label{t:screen}
+Every infinite bipartite cubic arc-transitive graph
+with
+\[
+                         1.33753<\cost(X)\le1.337728
+\]
+has girth $8,10,12$ or $14$. Its cyclic and ordinary
+nonbacktracking counts satisfy
+\begin{align}
+          1351c_8+236c_{10}+44c_{12}+8c_{14}
+                   &<4800,\label{e:upper}\\
+          1268r_8+283r_{10}+81r_{12}+27r_{14}+9r_{16}
+                   &>1590.\label{e:lower}
+\end{align}
+At girth fourteen $r_{14}\ge6$. At girth eight
+$r_8=2$, and filling the octagons gives a complete
+hyperbolic surface covered by the regular octagonal
+tessellation with three faces at each vertex.
+Only the first two stabilizer orders, three and six,
+are possible in this case.
+\end{theorem}
+
+The upper end here can be used for every minimizing
+marking for $b_{\rm fin}$ and $b_L$. The lower end
+is strict by \cite[Theorem~1.1]{D} and \cite{B}.
+For the rational checks run
+\href{amenable-bottom-octagon.py}{\texttt{amenable-bottom-octagon.py}}
+with Python 3 and assertions enabled.
+
+\section{The triangle group and the upper bound}
+\label{s:triangle}
+
+Let $F=C_3*C_2$ on $a,t$ and $P=F/\langle\!\langle
+(ta)^8\rangle\!\rangle$. It is large. To see this,
+use the finite matrix image $Q$ over $\F_3$ given by
+\[
+              a=\begin{pmatrix}1&1\\0&1\end{pmatrix},
+                \qquad t=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+These have orders three and two, and $(ta)^4=-I$.
+The kernel in $F$ acts freely on the amalgam tree
+and is free of rank $1+|Q|/6$. Indeed its quotient
+has $|Q|$ edges and $|Q|/2+|Q|/3$ vertices.
+In this kernel it suffices to impose $|Q|/8$ conjugates
+of $(ta)^8$ to pass to the corresponding subgroup of
+$P$, by using representatives of the cosets of
+$\langle ta\rangle$ in the finite image. This gives
+deficiency at least $1+|Q|/24\ge2$. The deficiency
+criterion, proved in \cite[Lemma~7.1]{L}, gives largeness.
+The relation is even, so this is a bipartite marking.
+The strict inequality $b_L<\cost(P)$ follows from
+\cite[Theorem~1.2]{L} since no minimizer there is large.
+Alternatively take a proper large quotient by an even
+power of an infinite order element by \cite[Lemma~7.1]{L}.
+The interval assertion then follows directly from
+\cite[Theorem~2.1]{L} with $A=1$ applied to $P$, since
+all its bipartite quotients of the same table have cost
+at most $\cost(P)$.
+
+Here are lower bounds for reduced returns in $P$.
+Write $x=ta$, $y=ta^{-1}$. The cyclically reduced
+words $x^8,y^8$ and $x^{16},y^{16}$ represent one.
+So do all seven rotations of $(x^6 y)^2$ and all
+seven with $x,y$ interchanged, since $x^6y=a^{-1}ta$
+and $y$ is conjugate to $x^{-1}$. In each pair the
+last turn restores the original arc. Distinct cyclic
+turn lists of this form at a fixed starting arc give
+distinct nonbacktracking walks, since the last turn
+is determined by the incoming and starting arcs.
+This gives at least $6,42,6$ cyclically reduced returns
+at a vertex at lengths $8,14,16$, respectively.
+
+For any of our graphs the number of nonbacktracking
+returns from a vertex whose cyclic core has length $j$
+and whose conjugating tail has length $k$ is
+\[
+                  3c_j\,b_k,\qquad b_0=1,\quad
+                      b_k=2^{k-1}\quad(k\ge1).
+\]
+For $k\ge1$ take any of the $3\cdot 2^{k-1}$ reduced
+tails. At its end, precisely $c_j$ cyclic returns avoid
+the incoming edge at both ends by local transitivity,
+since each cyclic return omits exactly one incident
+edge at the join. Cyclic reduction recovers the
+decomposition uniquely.
+
+Let $w_{n,j}$ count walks on the cubic tree from the
+root to one fixed vertex at distance $j$. Use the
+initial row $\delta_{0j}$ and
+\[
+        w_{n+1,0}=3 w_{n,1},\qquad
+        w_{n+1,j}=w_{n,j-1}+2w_{n,j+1}\quad(j\ge1).
+\]
+By lifting to the tree every cyclic family just counted
+increases the return count in length $n$ by
+$3c_j\sum_k b_k w_{n,j+2k}$. The ordinary tree returns
+$w_{n,0}$ are always present. On a bipartite graph all
+nonconstant terms of the cost series having nonzero
+returns have negative sign. Thus just these contributions
+through $n=180$, weighted by $\sqrt2\,3^{-n}
+|\binom{1/2}{n}|$ for positive even $n$, give the required
+upper bound $1.337728$ for $P$ by \texttt{upper}.
+
+For use on arbitrary bipartite graphs the same calculation
+bounds the tree cost by $1.33801$ and gives the following
+strict lower bounds on the decrement per unit of $c_j$,
+in units of $10^{-7}$.
+\[
+\begin{array}{c|rrrrrr}
+ j&4&6&8&10&12&14\\ \hline
+ &68000&8630&1351&236&44&8
+\end{array}
+\]
+For costs above $1.33753$ this excludes girth four or
+six and gives \eqref{e:upper}. At girth eight it forces
+$c_8=r_8=2$.
+
+\section{Two lower polynomials}\label{s:minorants}
+Write $U_0=1,U_1=x,U_2=x^2-3$ and
+$U_j=xU_{j-1}-2U_{j-2}$ for $j\ge3$. By the
+nonbacktracking recurrence $\tau U_j(A)=3r_j$ for
+$j\ge1$. Use the minorant of \cite[Lemma~4.1]{S},
+interpolating $\sqrt{2+2x/3}$ at $x=\pm3$ simply
+and at the given internal nodes doubly. The nodes
+are $x=3y^2/2-3$ for rational $y$ listed in the
+function \texttt{lower}, with denominator $10^6$.
+The minorant follows also by the interpolation remainder
+for $\sqrt{2+2x/3+\delta}$ and letting $\delta$ decrease
+to zero. The derivative of even order is negative and
+the node polynomial is nonpositive. Write the polynomial
+as $\sum d_j U_j$. The function \texttt{minorant}
+solves the interpolation equations by rational elimination,
+using derivative $1/(3y)$ at the double nodes.
+
+In degree fifteen the constant $d_0$ is greater than
+$1.337745$ and $d_{14}<0$ with
+$d_0+12d_{14}>1.33773$. Thus girth at least sixteen is
+impossible in Theorem~\ref{t:screen}, and girth fourteen
+requires $r_{14}\ge6$. In degree seventeen we have
+$d_0>1.337887$ and the upper bounds on $-3\cdot 10^7 d_j$
+for $j=8,10,\dots,16$ are exactly the coefficients on
+the left of \eqref{e:lower}, proving that inequality.
+
+For the surface assertion, at girth eight with $r_8=2$
+each edge belongs to two shortest cycles, so every
+wedge is in one of them by the vertex rotation.
+Attach a regular hyperbolic octagon with angles
+$2\pi/3$ to each. The links are triangles of total
+angle $2\pi$, giving a complete hyperbolic surface by
+uniform local geometry. Its universal cover is the
+hyperbolic plane with this regular tessellation, by
+developing successively across edges, as in the flat
+case of \cite[Lemma~2.1]{S}. Graph automorphisms
+preserve these faces, hence lift to isometries and
+the vertex stabilizer acts faithfully by symmetries
+of the three incident edges. This proves
+Theorem~\ref{t:screen}.
+
+\section{The perimeter forced by a curve}\label{s:perimeter}
+
+Use \cite[Theorems~1.1 and 1.2]{C}. To bound the price
+of a marking of derived length at most three passing the
+finite relation test it suffices to use the quotients
+by $J(p,f)$. These are covers of the honeycomb. In the
+translation lattice basis with unit directions at
+angle $\pi/3$, the centers of adjacent hexagons differ
+by one of
+\[
+            \pm(1,0),\quad \pm(0,1),\quad \pm(1,-1).
+\]
+A closed walk on the honeycomb has a unique integral
+face chain $v\in\Z[X^{\pm1},Y^{\pm1}]$ with its signed
+edge counts as boundary, by the face basis in
+\cite[\S2]{R}. It lifts closed on this cover exactly
+when $\bar v$, reduced modulo $p$, is a multiple
+of the product $f^\circ$ of a full orbit of distinct
+irreducibles under the lattice rotation $c$ of order six.
+
+\begin{lemma}\label{l:short}
+If $\bar v\ne0$ is such a multiple, the walk has length
+at least eighteen.
+\end{lemma}
+\begin{proof}
+The Newton polygon of $f^\circ$ is invariant up to
+integral translation under $c$. Translate it to be
+invariant exactly. This is possible by
+$\det(1-c)=1$. It now contains the orbit of a nonzero
+lattice point since the polynomial is a nonunit.
+That orbit spans the plane and is centrally symmetric,
+so the widths in each of the coordinates $x,y,x+y$ are
+at least two. Widths add under multiplication of nonzero
+Laurent polynomials over a field, by multiplying leading
+and trailing parts. Thus the support $S$ of $\bar v$
+has all three widths at least two and spans the plane.
+
+Every edge on the boundary of $S$ separates a face with
+nonzero coefficient from one with zero coefficient,
+so must occur at least once. For each edge-connected
+component $D$ of $S$, its number of boundary edges
+is at least
+\[
+                   2\sum_{\ell=x,y,x+y}
+                              (1+\operatorname{width}_{\ell} D).
+\]
+Indeed in each of the three families of parallel rows
+all intermediate rows are occupied by connectedness,
+and each occupied row has at least two exposed edges
+in its row direction. A single component therefore gives
+at least eighteen edges. Three or more give the same
+bound. For two components at least one is nonsingleton
+since $S$ spans the plane. Its perimeter is at least
+ten, the other's at least six. Their vertices are
+disjoint, since two faces meeting at a vertex in the
+honeycomb share an edge. A closed walk meeting both
+uses at least two additional steps to pass between
+them. This proves the lemma.
+\end{proof}
+
+If the reduction is zero, every used edge occurs at
+least twice since its signed count vanishes modulo $p$.
+Consider a nonempty cyclically reduced return of length
+at most sixteen. Its projected support has at most eight
+edges and minimum degree at least two. It cannot have
+cycle rank two or more. Indeed two edge-disjoint circuits
+already use at least twelve edges, and a theta graph
+uses at least nine by summing the three circuit lengths
+and dividing by two. Thus the return is a power of a
+simple circuit of length at most eight. Such a circuit
+is a hexagon, by the perimeter bound for two or more
+faces in its disk. The only possible power is twice
+around one hexagon and requires $p=2$.
+
+Consequently in odd characteristic there are no reduced
+returns of positive length through sixteen. At $p=2$
+there are exactly six cyclically reduced returns at
+length twelve and no others in this range. Including
+their tails as in Section~\ref{s:triangle}, the counts
+at the root are $6,6,12$ at lengths $12,14,16$.
+The degree seventeen minorant gives in this last case
+\[
+                   d_0+6d_{12}+6d_{14}+12d_{16}
+                                >1.337862
+\]
+by \texttt{lower}. This completes the proof of
+Theorem~\ref{t:main}.
+
+\begin{thebibliography}{S}
+\bibitem{B}\href{amenable-bottom.tex}{Finite relations at the first perfect group cost and the obstruction in the finite residual}.
+\bibitem{C}\href{amenable-bottom-curves.tex}{Finite models of primitive recurrences and the length-three candidates for the first perfect cost}.
+\bibitem{D}\href{decagon.tex}{The third accumulation point of indicator norms on finite groups}.
+\bibitem{L}\href{amenable-bottom-large.tex}{Intervals of cubic prices from large presentations and the first perfect group cost}.
+\bibitem{R}\href{three-ranks.tex}{Honeycomb divisors and the exact height of the low spectrum at derived length three}.
+\bibitem{S}\href{foster.tex}{Small cubic incidence costs from local symmetry and return bounds}.
+\end{thebibliography}
+\end{document}

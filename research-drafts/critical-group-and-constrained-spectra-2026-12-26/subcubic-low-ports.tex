@@ -1,0 +1,165 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Passing a rooted Schur comparison across a common edge}
+\date{Research note}
+\begin{document}
+\maketitle
+
+For a rooted real matrix $M$ write $\Phi(M,t;\mu)$ for the
+optimized Gram response of \cite{P}. If the root is a row, let
+$\widehat M$ add a new column with its single entry one at the
+old root and then transpose, making that column the new root row.
+
+\begin{theorem}\label{t:edge}
+Suppose $\Phi(A,t;\mu)\ge\Phi(B,t;\mu)$ for every finitely
+supported positive measure $\mu$ on $[0,1]$, and both original
+Gram sets are nonempty. If the Gram set of $\widehat B$ is
+nonempty, so is that of $\widehat A$, and
+\[
+          \Phi(\widehat A,t;\mu)\ge\Phi(\widehat B,t;\mu)
+\]
+for every such measure. The implication iterates along a common
+bare path to the roots.
+\end{theorem}
+
+\section*{Pointwise comparison of fixed Grams}
+First, for each feasible Gram $G_B$ of $B$ there is a feasible
+Gram $G_A$ of $A$ with $F_{G_A}(z)\ge F_{G_B}(z)$ on $[0,1]$.
+Indeed on any finite list of $z$ the downward closure of the
+possible response vectors is closed and convex. Closedness follows
+from compactness of the Gram set and upper semicontinuity of each
+response. Convexity follows because the response is an infimum of
+linear functions of the Gram. Separation from the downward closure
+would give a nonnegative linear combination of these responses
+that separates $G_B$ from all $G_A$, contrary to the hypothesis.
+The finite intersection property then gives simultaneous domination.
+
+Fix an old Gram $G=\left(\begin{smallmatrix}X&M\\M^\top&Y\end{smallmatrix}\right)$
+that admits a new root of cost at most $t$. Its diagonal can be
+increased to $t$. Work on the ranges of $X,Y$ and use
+\[
+       K=Y^{-1/2}M^\top X^{-1/2},\qquad v=X^{-1/2}e_0 .
+\]
+The new root has cross vector $e_0$ to the old rows and some
+within-side vector $c$ to the old columns. Positivity requires
+$e_0,c$ to lie in the respective ranges. Normalizing
+$\widetilde c=Y^{-1/2}c$, one has $\|K\|\le1$ and
+\begin{equation}\label{e:old}
+   \frac1{F_G(z)}=v^\top(I-zK^\top K)^{-1}v
+         =\int\frac{d\eta_G(s)}{1-zs}\qquad(0\le z<1),
+\end{equation}
+where $\eta_G$ is the spectral measure of $K^\top K$ at $v$.
+The formula follows by minimizing over the old columns in the
+response and then applying the inverse form with root coefficient one.
+
+For the extended Gram, its response at $z$ is $t-D(z)$, where
+\begin{equation}\label{e:def}
+  D(z)=z\|v\|^2+
+      (\widetilde c-zKv)^\top(I-zKK^\top)^{-1}(\widetilde c-zKv).
+\end{equation}
+This follows by eliminating the old rows in the Schur complement
+at the new root. A positive extension at cost $t$ is equivalent to
+$D(1)\le t$, using the limit of the quadratic form in
+the singular directions at one and allowing $+\infty$. In a unit
+singular direction $\widetilde c$ must have the same component as
+$Kv$. Minimizing $D(1)$ gives $\|v\|^2$, so feasibility for $G$
+is equivalent to $\|v\|^2\le t$.
+
+\section*{The optimized deficit}
+Let $C_G(\mu)$ be the infimum of $\int D(z)\,d\mu(z)$ under
+$D(1)\le t$. For $\lambda>0$, put $\nu=\mu+\lambda\delta_1$,
+$L=\nu([0,1])$, and
+\[
+             J(s)=\int\frac{d\nu(z)}{1-sz} .
+\]
+In a singular direction of squared value $s$ with component $v_i$,
+write $\widetilde c_i=\sqrt{s}\,v_i\alpha$. Zero components of $Kv$
+use $\widetilde c_i=0$. For $s<1$, the infimum of the contribution
+per $v_i^2$ with the added multiplier is
+\[
+ \inf_\alpha \int\left(z+\frac{s(\alpha-z)^2}{1-sz}\right)d\nu(z)
+       = g_\lambda(s):=\frac{L}{s}\left(1-\frac L{J(s)}\right).
+\]
+At $s=0$ use the limit $\int z\,d\nu$. At $s=1$ the constraint
+forces $\alpha=1$ and the value is $L$, also the limit from below.
+The displayed minimization is the weighted mean of $z$ for the
+weights $(1-sz)^{-1}d\nu(z)$, followed by the identities for its
+first and second moments. Thus
+\begin{equation}\label{e:dual}
+ C_G(\mu)=\sup_{\lambda>0}
+       \left\{\int g_\lambda(s)\,d\eta_G(s)-\lambda t\right\}.
+\end{equation}
+For strict feasibility this is ordinary quadratic convex duality,
+working on the affine space fixed by the unit singular directions.
+At $\|v\|^2=t$ the feasible point is $\widetilde c=Kv$. The
+$\lambda$ penalty forces the minimizing vector to this point as
+$\lambda$ tends to infinity, giving the same formula. More
+explicitly, $D(1)-\|v\|^2$ dominates the squared distance to $Kv$
+on that affine space, and the remaining objective is a continuous
+nonnegative quadratic there. This also permits atoms of $\mu$ at one.
+
+Every $g_\lambda$ is a positive linear combination of the
+functions $s\mapsto (1-us)^{-1}$, $0\le u<1$. To see this let
+$Z$ be multiplication by $z$ on $L^2(\nu/L)$ and split off its
+constant unit vector. Write
+$Z=\left(\begin{smallmatrix}\beta&b^\top\\b&C\end{smallmatrix}\right)$.
+Schur complementation gives
+\[
+ \frac{L}{J(s)}=1-s\beta-s^2b^\top(I-sC)^{-1}b.
+\]
+Since $0\preceq Z\preceq I$, the vector $b$ is perpendicular to
+the kernels of both $C$ and $I-C$, with
+$\beta\ge b^\top C^\dagger b$. Consequently
+\[
+ \frac{g_\lambda(s)}{L}=
+   \beta-b^\top C^\dagger b+b^\top C^\dagger(I-sC)^{-1}b,
+\]
+which is the claimed positive combination, including the constant
+term. The formula is continuous through $s=1$.
+
+\begin{proof}[Proof of Theorem~\ref{t:edge}]
+Given any feasible Gram of $\widehat B$, restrict it to $G_B$
+and choose $G_A$ with the pointwise domination established above.
+At zero this gives $\|v_A\|^2\le\|v_B\|^2\le t$, so an extension
+of $G_A$ is feasible. Equation~\eqref{e:old} orders the integrals
+of $(1-us)^{-1}$ for $\eta_{G_A},\eta_{G_B}$, with the former
+no greater. The positive combination and \eqref{e:dual} give
+$C_{G_A}(\mu)\le C_{G_B}(\mu)$. Subtracting the deficits from
+$t\mu([0,1])$ proves that the best extension of $G_A$ has
+response integral at least that of the given Gram of $\widehat B$.
+Take the supremum and then iterate.
+\end{proof}
+
+The estimate also transports a uniform strict margin. If every
+$G_B$ has a choice of $G_A$ with $F_{G_A}\ge F_{G_B}+\epsilon$,
+then the conclusion of Theorem~\ref{t:edge} holds with an
+additional term $(\epsilon/t^2)\int z\,d\mu(z)$ on the $A$ side.
+Indeed the reciprocals in \eqref{e:old} differ by at least
+$\epsilon/t^2$. The sum of the positive coefficients of
+$g_\lambda$ is $g_\lambda(0)=\int z\,d\mu(z)+\lambda$.
+Use this contribution in \eqref{e:dual} before taking the supremum.
+
+\section*{An obstruction at one placement of the root}
+Take the one-mark matrix $A$ with root one step before its mark
+in \cite[Section~5]{I}, including its boosted terminal segment.
+Take the later-mark matrix $B$ there for the word $(3,5,3)$.
+At $t=1.292699$ the all-measure test reverses at the zero atom:
+\[
+           \Phi(A,t;\delta_0)\le1.106155904385
+           <1.106255904385\le\Phi(B,t;\delta_0).
+\]
+The checker uses the upper dual test of \cite[Lemma~3.1]{P}
+for the weighted matrix $A$. For $B$ it gives a feasible Gram
+with row block $X$ and checks $X-1.106255904385 e_0e_0^\top\succeq0$.
+The latter condition is the zero-atom lower bound by the defining
+infimum of the response. Run \texttt{python3 subcubic-low-ports.py}
+with the integer data in \texttt{subcubic-low-ports.json}.
+
+\begin{thebibliography}{P}
+\bibitem{I} \href{interval3.tex}{A Schur idempotent norm interval through the tripod}.
+\bibitem{P} \href{ports.tex}{Rooted comparison for Schur multipliers by a finite convex containment test}.
+\end{thebibliography}
+\end{document}

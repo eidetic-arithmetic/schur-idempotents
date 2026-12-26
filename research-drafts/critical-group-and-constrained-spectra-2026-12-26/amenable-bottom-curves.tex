@@ -1,0 +1,467 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.82in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cost}{\mathsf s}
+\newcommand{\Gam}{\Gamma}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\C}{\mathcal C}
+\title[Curves at the first perfect cost]{Finite models of primitive recurrences and\\
+the length-three candidates for the first perfect cost}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+We characterize the cubic markings of derived length
+three which admit arbitrarily close proper covers of
+higher price in the finite-group closure. Exactly one
+test is needed on the honeycomb face ideal. Its zero set
+must contain a curve in some finite characteristic.
+Otherwise the full rank in the space of finite-group
+limits is the same finite ordinal as at length three.
+The general input is that finitely generated virtually
+metabelian groups of finite Pr\"ufer rank have all their
+relations forced in finite models by a finite list.
+The minimum passing the curve test reduces by a terminating
+search to finitely many single orbits of irreducible
+curves. Every minimizing marking has rank two at length
+three and all its proper quotients are virtually abelian.
+\end{abstract}
+\maketitle
+
+\section{Which actions pass the finite relation test?}
+
+A finitely generated group $G$ is \emph{determined in
+finite groups} if for some marking by finitely many
+generators there is a finite list of its relations such
+that every tuple in a finite group satisfying the list
+satisfies all its relations. This is independent of the
+generators. Express the old generators in the new ones,
+substitute into the finite list and add the identities
+expressing the new generators back in terms of the old.
+For a group marked as a quotient of a finitely presented
+group $W$ one may therefore work with maps from $W$.
+For groups locally embeddable in finite groups (LEF)
+this is precisely determination as in
+\cite[\S1]{G}. Without determination the marking passes
+the finite relation test of \cite[(1)]{B}.
+
+Use the seven cubic tables of \cite[\S2]{S}, with the
+marked action given by a quotient of the amalgam $W$.
+Take bipartite actions and use the balanced price
+$\cost=\tau\sqrt{2I+2P}$ for simple walk $P$. Proper
+marked covers strictly increase price in this setting.
+Write
+\[
+  F=C_3*C_2,\qquad \Gam=F/F''',\qquad
+  \Lam=F/F'',\qquad R=\Z[X^{\pm1},Y^{\pm1}] .
+\]
+In the first table $W=F$, the face subgroup
+$F''/F'''$ identifies with $R$ as in \cite[\S2]{R}.
+Normal subgroups in it are the ideals invariant under
+$cX=Y$, $cY=YX^{-1}$, with $c$ of order six. Write
+$G_I=\Gam/I$ and $s_I=\cost(G_I)$.
+
+\begin{theorem}\label{t:curve}
+For a marking of derived length at most three the
+following conditions are equivalent.
+\begin{enumerate}
+\item It is not determined in finite groups.
+\item Its rank in the space of marked finite-group limits
+is infinite, meaning membership in the perfect kernel.
+\item It is in the first table, of the form $G_I$, and
+\begin{equation}\label{e:curve}
+                        |R/(I,p)|=\infty
+                            \quad\text{for some prime }p .
+\end{equation}
+\item Arbitrarily close to it are proper marked covers in
+the finite-group closure. One can even use actual
+residually finite groups of derived length four, giving
+Cantor sets of strictly higher prices.
+\end{enumerate}
+Otherwise its rank in the full space is finite and
+equals its rank with the derived length bound three.
+In the determined case for $G_I$ this rank is
+$1+a(I)$ in the notation of \cite[Theorem~1.2]{R}.
+\end{theorem}
+
+All ranks here are ranks of \emph{markings}. A price
+of finite marking rank could also have another lift.
+The finite groups in the second assertion are arbitrary.
+It is enough to use those of derived length at most four.
+
+For a prime $p$ put $R_p=R/pR$. In this Laurent ring
+take an irreducible nonunit $f$ up to association, and
+write $f^\circ$ for the product of its distinct translates
+under the six rotations, taking each associate class once.
+Let $J(p,f)$ be the inverse image of $(f^\circ)$ in $R$.
+
+\begin{theorem}\label{t:min}
+The minimum price on the markings of
+Theorem~\ref{t:curve} passing \eqref{e:curve} is
+\[
+                         \min_{p,f}\ s_{J(p,f)} .
+\]
+Every minimizer is of this form, and a terminating finite
+search in Section~\ref{s:search} gives a list containing
+all minimizers. For every $J(p,f)$ all proper quotients
+of $G_{J(p,f)}$ are virtually abelian. Its marking rank
+at derived length at most three is exactly two.
+\end{theorem}
+
+In particular any minimizer for the unrestricted
+finite-group perfect threshold of \cite[Theorem~1.1]{B}
+having derived length at most three must occur on this
+finite list. Each candidate price is itself in the
+perfect kernel at length four and is the left endpoint
+of a Cantor set of actual residually finite amenable
+prices, by \cite[Theorem~1.1]{T}. We do not assert that
+a minimizer for the unrestricted problem has derived
+length three.
+
+\section{Propagation in finite groups}\label{s:propagation}
+
+A primitive polynomial has relatively prime coefficients.
+It need not be monic. The following elementary fact is
+why finite models behave differently from arbitrary ones.
+
+\begin{lemma}\label{l:propagate}
+Let $(b_i)_{i\in\Z}$ be elements of a finite group.
+Suppose $b_i$ and $b_j$ commute for $|i-j|\le d$ and
+\[
+                    \prod_{j=0}^d b_{i+j}^{a_j}=1
+                             \quad (i\in\Z)
+\]
+with $\gcd(a_0,\ldots,a_d)=1$, $d\ge1$.
+Then all the $b_i$ lie in the abelian group generated
+by any $d$ consecutive terms.
+\end{lemma}
+\begin{proof}
+Fix a prime $p$. Replace each term by its $p$-part
+in its own cyclic subgroup. The recurrences still hold
+on these parts because every window in question is
+abelian. For a sequence of $p$-elements induct on a
+common exponent $p^e$, with the case $e=0$ immediate.
+The $p$th powers obey the same equations. By induction
+all these powers belong to the subgroup generated by any
+$d$ consecutive terms of the original sequence.
+
+Fix one such block and its subgroup. Let $j_+$ be the
+last index with $p\nmid a_{j_+}$. To include the next
+term on the right, put that term at position $j_+$ of
+a recurrence. All earlier terms of the window are already
+in the subgroup, and each later contribution is a power
+of a $p$th power. Hence the desired term raised to
+$a_{j_+}$ belongs to the subgroup and so does the term.
+Repeat to the right and use the first such index to the
+left. This proves the induction. Apply the conclusion
+for every prime dividing the finite group order and
+multiply the primary parts of each original term.
+\end{proof}
+
+\begin{theorem}\label{t:rank}
+A finitely generated virtually metabelian group of
+finite Pr\"ufer rank is determined in finite groups.
+The same holds for all its quotients. More generally,
+for a finitely generated metabelian group it suffices
+that its derived subgroup have finite rational rank
+and finite torsion subgroup.
+\end{theorem}
+\begin{proof}
+First note that determination passes from a subgroup
+of finite index to the group. Use generators for the
+subgroup and representatives of its right cosets,
+including the identity. Impose a determining list for
+the subgroup and finitely many equations for rewriting
+a representative times a generator or its inverse as
+a subgroup word times a representative. Every relator
+rewrites to a subgroup relator, hence holds in every
+finite model of this list.
+
+Take now a finitely generated metabelian group $H$ and
+let $A=H'$. This is a finitely generated module over
+$\Z[H/A]$, generated by the basic commutators. If $H$
+has finite Pr\"ufer rank, so that all its finitely
+generated subgroups have a uniform generator bound,
+then $A$ has finite rational rank. Its torsion subgroup
+is a submodule, hence finitely generated as a module
+over this Noetherian ring. Thus it has bounded exponent
+and by the rank bound is finite. The same hypotheses on
+$A$ will suffice in what follows.
+
+Choose lifts $x_1,\ldots,x_r$ of generators of $H/A$
+and module generators $b_1,\ldots,b_s$ for $A$.
+Together they generate $H$, since we may include the
+original generators among the $x_i$. For each $i$
+conjugation by $x_i$ on $A$ satisfies a primitive
+polynomial of positive degree $d_i$. Indeed take a
+rational annihilator on $A\otimes\Q$ and clear
+denominators and content. Its image in $A$ is torsion,
+so multiply by $T^m-1$ where the $m$th power of the
+action is trivial on the torsion subgroup. The product
+is primitive by Gauss's lemma.
+
+For each $b_j$ take the finite collection of conjugates
+\[
+                x_1^{n_1}\cdots x_r^{n_r} b_j
+                         x_r^{-n_r}\cdots x_1^{-n_1},
+                   \qquad 0\le n_i\le d_i .
+\]
+Require all these elements to commute pairwise.
+On each coordinate line in the box require the
+corresponding recurrence starting at zero. Also require
+that conjugation by $x_i$ sends a box element to the
+one with $n_i$ increased by one whenever both are in
+the box. These are true relations by the abelian
+quotient action on $A$.
+
+In any finite model, take the subgroup generated by the
+box with $0\le n_i<d_i$. It is abelian. On every line
+parallel to direction $i$ the given terms of indices
+$0,\ldots,d_i$ are successive conjugates by $x_i$.
+The entire two-sided sequence of such conjugates satisfies
+the local commutations and the recurrence by translating
+the given ones. Lemma~\ref{l:propagate} shows in
+particular that the step out of the smaller box remains
+in the subgroup. Conjugation by $x_i$ thus preserves
+this finite subgroup. Include also relations expressing
+every $[x_i,x_k]$ as a product of conjugates of the
+$b_j$. The resulting finite model has abelian quotient
+by the box subgroup and is metabelian.
+
+Finally the relations of any finitely generated
+metabelian group are finitely generated relative to
+metabelian groups. Indeed, in the free metabelian group
+on the chosen generators the projection of the kernel to
+the abelianization is finitely generated, and the part
+in the derived group is a submodule of a finitely
+generated module over a Noetherian group ring. Lifts
+of generators of the former together with module
+generators of the latter normally generate the kernel.
+Add these finitely many relations. This proves
+determination. Finite Pr\"ufer rank and virtual
+metabelianity pass to quotients, finishing the proof.
+\end{proof}
+
+\section{The face module and its quotients}\label{s:module}
+\begin{lemma}\label{l:module}
+For an ideal $I$ of $R$ the following are equivalent.
+\begin{enumerate}
+\item $R/(I,p)$ is finite for every prime $p$.
+\item $R/I$ has finite rational rank and finite torsion
+subgroup as an abelian group.
+\item $I$ contains a nonzero primitive polynomial in
+$X$ alone and one in $Y$ alone.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Assume the first condition. The ideal $I$ is nonzero
+and its generators have greatest common divisor one
+up to units. A common integer prime divisor gives an
+infinite quotient at that prime. A common nonunit
+factor with at least two terms gives one at any prime
+retaining at least two of the terms, since a hypersurface
+in the two-dimensional torus over a finite field has
+infinite coordinate ring. Over $\Q(X)[Y^{\pm1}]$ the
+generators then generate the unit ideal by Gauss's
+lemma. Clearing denominators yields a nonzero member
+of $I$ involving $X$ alone. Similarly for $Y$. Hence
+$(R/I)\otimes\Q$ is finite-dimensional.
+
+The torsion subgroup $T$ of $R/I$ is finitely generated
+as an $R$-module, so has bounded exponent. For every
+prime $p$, $T/pT$ injects into $R/(I,p)$ because an
+element with torsion $p$-multiple is itself torsion.
+Thus all these quotients are finite. Applying the
+filtration by powers of $p$ to the finitely many primary
+components proves finiteness of $T$.
+
+The second condition implies the third by the primitive
+polynomial argument of Theorem~\ref{t:rank}, applied to
+the two monomial actions. The third implies the first
+by reduction, since neither polynomial becomes zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:curve}]
+The structure theorem of \cite[Lemma~2.1 and \S2]{R}
+leaves only the groups $G_I$ apart from virtually
+finitely generated abelian groups. The latter are
+determined by Theorem~\ref{t:rank}. In $G_I$ the image
+of $F'$ has finite index and is metabelian, with
+derived subgroup $R/I$. If \eqref{e:curve} fails,
+Lemma~\ref{l:module} and Theorem~\ref{t:rank} prove
+determination. They prove the same for each quotient,
+since its derived module at this step is a quotient
+module, and finiteness of every reduction persists.
+
+A determined group has no arbitrarily close proper
+covers in the space of finite-group limits. The finite
+determining list holds on all sufficiently close
+markings, where all its finite consequences hold by
+approximation. On the other hand, if \eqref{e:curve}
+holds, \cite[Theorem~1.1]{T} gives precisely the
+assertion on proper covers at length four, including
+the Cantor price assertion by taking a continuous
+strictly nested Cantor chain of subsets of $\mathbb N$.
+It also places the marking itself in a Cantor set of
+marked finite-group limits. Thus the implications
+concerning determination and covers hold.
+
+For the ranks, all quotients of the original marking
+are residually finite by \cite[\S2]{R}. When they are
+all determined, the recursion of \cite[Theorem~1.1]{G}
+uses precisely the same quotient cone for all finite
+groups and for finite groups of derived length at most
+three. The ranks therefore agree. They are finite in
+the virtually abelian cases, and in the face case
+$\gcd(I)$ is a unit as in Lemma~\ref{l:module}. The
+formula of \cite[Theorem~1.2 and Lemma~3.1]{R} is then
+$1+a(I)$. This completes the equivalences and the
+finite-rank assertion.
+\end{proof}
+
+For example the intersection of the evaluation ideals
+of the six rotations of $(X,Y)=(2,1)$ has no infinite
+finite-field reduction. Its additive quotient embeds
+in $\Z[1/2]^6$ and maps onto $\Z[1/2]$. Thus the
+determination conclusion applies even with a face
+module which is not finitely generated as an abelian
+group.
+
+\begin{lemma}\label{l:orbit}
+The rotation-invariant ideals maximal among those
+satisfying \eqref{e:curve} are exactly the $J(p,f)$.
+Every proper quotient of $G_{J(p,f)}$ is virtually
+abelian and every infinite proper quotient is finite
+by $\Lam$.
+\end{lemma}
+\begin{proof}
+An ideal of $R_p$ has infinite quotient precisely when
+its elements have a common irreducible divisor, allowing
+any irreducible divisor for the zero ideal. Indeed a
+common divisor gives a curve, and without one the
+one-variable elimination of Lemma~\ref{l:module}
+over the finite field gives finite dimension. For a
+rotation-invariant ideal the entire orbit product is
+then a common divisor. Thus \eqref{e:curve} is
+equivalent to containment in some $J(p,f)$. Inclusions
+between these ideals require the same prime and the
+same orbit by irreducible factorization, proving
+maximality. A strict invariant enlargement of $J(p,f)$
+has finite quotient as a ring, since it already contains
+$p$.
+
+Now consider a proper quotient of $G_{J(p,f)}$. If its
+kernel lies in the face module the quotient is finite
+by $\Lam$. This implies virtual abelianity. Indeed after
+restricting to a subgroup of finite index centralizing
+the finite kernel and mapping to translations, the
+commutator subgroup is central and finite. The center
+then has finite index by taking powers of a finite
+generating set. Otherwise the kernel projects to a
+nontrivial normal subgroup of $\Lam$, hence to a
+subgroup of finite index by the irreducible faithful
+rotation action. The image of the face module has
+finite index, so is finitely generated. It has exponent
+dividing $p$, proving finiteness of this quotient.
+\end{proof}
+
+\begin{proof}[Proof of the minimum in Theorem~\ref{t:min}]
+The invariant ideals satisfying \eqref{e:curve} form
+a compact space in the topology of membership on
+finite sets. Indeed failure is witnessed by the two
+polynomials in Lemma~\ref{l:module}. The marking of
+$G_I$ depends continuously on $I$ by the fixed face
+module description. Hence a minimizer exists. It must
+be maximal by strict lowering of price under proper
+bipartite quotients. Apply Lemma~\ref{l:orbit}. Finally,
+$J(p,f)$ has greatest common divisor one, and its
+quotient module is infinite with every nonzero invariant
+submodule of finite index. Thus $a(J(p,f))=1$ by the
+chain description of \cite[Theorem~1.2]{R}. This gives
+the asserted rank two.
+\end{proof}
+
+\section{A terminating search}\label{s:search}
+
+Here the output is a finite list of exact group prices
+whose minimum gives the desired minimum, without an
+assumption on separation between real prices. The search
+does not take an upper bound for the prime or the size
+of an irreducible Laurent polynomial as input.
+
+Start with $I=0$. Each node has a finitely generated
+rotation-invariant ideal $I$ and seeks all globally
+minimizing ideals containing $I$.
+\begin{enumerate}
+\item Test \eqref{e:curve}. On failure stop the branch.
+On success choose any witness $J=J(p,f)\supseteq I$
+as in Lemma~\ref{l:orbit}. If $J=I$ output $J$ and stop
+the branch.
+\item Otherwise choose $v\in J\setminus I$ and write it
+as the integral face chain of a closed walk of length
+$l$ at the root on the honeycomb. Use based facial loops
+and their inverses. The walk gives a new return on $G_J$
+relative to $G_I$. In particular
+\[
+       s_I-s_J\ge\sqrt2\,3^{-l}\left|\binom{1/2}{l}\right| .
+\]
+Choose $m$ so large that
+\[
+       \sum_{n>m}\left|\binom{1/2}{n}\right|
+                            <3^{-l}\left|\binom{1/2}{l}\right| .
+\]
+\item Enumerate the closed walks of lengths at most $m$
+at the root on the honeycomb. For each of their face
+chains $w\notin I$, branch to the ideal obtained from
+$I$ by adding all rotations of $w$.
+\end{enumerate}
+
+If $I_*$ is a globally minimizing ideal above the
+current $I$ then $s_{I_*}\le s_J$. All additional
+returns contribute with one sign, and the tail above
+$m$ is too small to give the improvement just proved.
+A new return must already occur through $m$. It
+projects to the honeycomb and its face chain gives
+one of the indicated children still contained in $I_*$.
+Thus no minimizer is lost. There are only finitely
+many children at each step, and each step strictly
+increases $I$. Noetherianity rules out an infinite
+branch. The whole search is finite by K\"onig's lemma.
+
+For effectiveness, \eqref{e:curve} can be decided by
+the proof of Lemma~\ref{l:module}. For $I=0$ or a
+nonunit greatest common divisor, choose a prime as
+there. For greatest common divisor one, produce the
+two one-variable polynomials by elimination. Only
+primes at which at least one of these polynomials
+vanishes identically need be checked, by a greatest
+common divisor over $R_p$. A witness $J$ then comes
+from factorization over the finite field. Ordinary
+ideal membership in these Laurent rings suffices for
+all other choices. Alternatively, to decide membership
+of $w$ in $I$, enumerate both ideal expressions and
+finite group evaluations separating a representative
+of $w$ from the identity on $G_I$. For the latter use
+only groups of derived length at most three satisfying
+the given generators of $I$ as relations. These already
+factor through $G_I$ by invariance and the module action.
+Residual finiteness ensures termination in case of
+nonmembership. The binomial tail tests are rational,
+using that the sum of absolute coefficients from one
+on is one. This also gives computation of each price
+to arbitrary accuracy.
+
+\begin{thebibliography}{T}
+\bibitem{B}\href{amenable-bottom.tex}{Finite relations at the first perfect group cost and the obstruction in the finite residual}.
+\bibitem{G}\href{group-derivatives.tex}{Every derived set of the bipartite cubic group prices and the minima without bipartiteness}.
+\bibitem{R}\href{three-ranks.tex}{Honeycomb divisors and the exact height of the low spectrum at derived length three}.
+\bibitem{S}\href{foster.tex}{Small cubic incidence costs from local symmetry and return bounds}.
+\bibitem{T}\href{face-tests.tex}{From every transfinite group price at length three to a Cantor family at length four}.
+\end{thebibliography}
+\end{document}

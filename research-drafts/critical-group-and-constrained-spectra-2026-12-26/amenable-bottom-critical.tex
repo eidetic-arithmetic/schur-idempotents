@@ -1,0 +1,345 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.83in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Gam}{\Gamma}
+\title[Finite tests at a critical group]{The minimal finite tests at a critical cubic group}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+At a minimizing cubic marking for the first perfect
+finite-group cost, every sequence of finite models
+with an increasing list of prescribed relations but a
+further relation missing converges to the original marking
+after the sign is retained. Models of minimum order have
+a unique minimal normal subgroup. All their proper
+quotients are quotients of the original group, and the
+least dimension of a linear representation detecting
+the minimal normal subgroup tends to infinity over all
+fields. We give additional obstructions when the critical
+group is not residually finite. In particular a finite
+maximal residually finite quotient forces approximation
+of the finite residual itself by bounded powers of finite
+simple groups of unbounded linear degree.
+\end{abstract}
+\maketitle
+
+\section{Critical groups}
+
+Work with a cubic table $W=B*_K J$ and its sign
+$\epsilon:W\to C_2$ as in \cite[\S2]{B}. All infinite
+quotients retain the table. A bipartite marking has
+kernel $N\subseteq\ker\epsilon$. A finitely generated
+group is \emph{determined} if a finite list of its
+relations forces all its relations in finite groups,
+as in \cite{C}. The property does not depend on the
+finite generating set. For groups locally embeddable
+in finite groups (LEF), determination implies residual
+finiteness (RF), by approximating the marking by finite
+models satisfying the list.
+
+Call $\Gam=W/N$ \emph{critical} if it is a bipartite
+LEF marking, is not determined, and all its proper
+bipartite LEF quotients are determined. We may include
+the finite quotients without the table requirement,
+since they are always determined. Every minimizing
+marking of \cite[Theorem~1.1]{B} is critical by strict
+lowering of cost under proper bipartite quotients.
+This also applies to any LEF minimizer of the amenable
+infimum in \cite[Theorem~1.2]{B}, since amenability
+passes to quotients. Write
+\[
+          R=\Res(\Gam)=\bigcap_{\phi:\Gam\to Q,\ Q\ {\rm finite}}
+                            \ker\phi,\qquad A=\Gam/R .
+\]
+
+\begin{theorem}\label{t:critical}
+In a critical group $\Gam$ the sign kernel contains
+no nontrivial finite normal subgroup of $\Gam$.
+There is no nontrivial finite normal subgroup except
+possibly a single central involution of odd sign.
+Nor can the sign kernel contain nontrivial normal
+subgroups $H_1,H_2$ of $\Gam$ with finite intersection
+and product of finite index.
+
+If $\Gam$ is not RF then $R$ is infinite, $A$ is
+determined and every proper bipartite LEF quotient
+factors through $A$. In particular every nontrivial
+normal subgroup in the sign kernel yielding an LEF
+quotient contains $R$.
+\end{theorem}
+
+Take increasing finite sets $E_i$ exhausting $N$.
+Let $\phi_i:W\to Q_i$ be any surjective maps to finite
+groups killing $E_i$ but missing at least one relation
+of $N$. Such maps exist by failure of determination.
+Write $Q_i^+$ for the image of $(\phi_i,\epsilon)$.
+
+\begin{theorem}\label{t:finite}
+Every such sequence $Q_i^+$ converges to $\Gam$ in
+the marked topology. Every limit point of $Q_i$ is
+$\Gam$ or its quotient by the exceptional involution
+of Theorem~\ref{t:critical}.
+
+Suppose in addition each $Q_i$ has the least possible
+order for its test. Put $L_i=\phi_i(N)$. Then
+\begin{enumerate}
+\item $L_i$ is the unique minimal nontrivial normal
+subgroup of $Q_i$. It is elementary abelian or a power of
+a nonabelian finite simple group. Every proper quotient
+of $Q_i$ is a quotient of $A$.
+\item The smallest dimension of a linear representation
+of $Q_i$ over \emph{any} field nontrivial on $L_i$
+tends to infinity.
+\item If $|L_i|$ stays bounded on a subsequence, then
+$\Gam$ is RF. Along that subsequence the marked groups
+$Q_i/L_i$ with the sign restored also converge to $\Gam$.
+\item If $A$ is virtually polycyclic, $L_i$ is eventually
+nonabelian. If $A$ is amenable but $\Gam$ is not, then
+$L_i$ is eventually a power of a nonabelian finite
+simple group whose order tends to infinity.
+\end{enumerate}
+\end{theorem}
+
+\begin{cor}\label{c:finite}
+If $A$ is finite then $R$ is infinite, finitely
+generated and has no nontrivial finite quotient.
+For some $k\le |A|$ it is a marked limit of $S_i^k$
+for nonabelian finite simple groups $S_i$ whose
+smallest faithful linear degree over all fields tends
+to infinity.
+\end{cor}
+
+\section{Finite normal subgroups}
+We recall the elementary permanence properties needed
+for the first obstruction.
+
+\begin{lemma}\label{l:normal}
+Let $G$ be a finitely generated LEF group and $H$ a
+finite normal subgroup. Then $G/H$ is LEF. Determination
+of $G$ and of $G/H$ are equivalent.
+\end{lemma}
+\begin{proof}
+Take words for all $h\in H$. A finite list of true
+relations records the identity, the multiplication
+table on these words, and their conjugation by each
+generator. In sufficiently close finite models the
+images form an isomorphic normal subgroup. Quotienting
+by these images gives finite approximations of $G/H$
+since equality modulo $H$ is decided by a finite list
+of alternatives.
+
+Determination of $G$ passes to $G/H$ by adjoining the
+relations killing $H$. Conversely suppose we have a
+finite determining list for $G/H$. Lift each relation
+to its equality with the corresponding word for a
+member of $H$ in $G$, and impose also the table and
+action relations above. Let $\phi$ be any finite model
+of the lifted list, and let $w$ be any true relation
+in $G$. Choose a finite LEF approximation $\psi$ of
+$G$ respecting the same list, killing $w$ and injective
+on $H$. Use the diagonal image of the generators in
+the two finite groups. There the image of $H$ is a
+single diagonal normal subgroup, even if $\phi$
+collapses part of $H$. Modulo that subgroup the finite
+model respects the determining list for $G/H$.
+Thus the pair of evaluations of $w$ lies in the diagonal
+image of $H$. Its second component is trivial, so
+injectivity forces the first one to be trivial as well.
+This proves determination of $G$.
+\end{proof}
+
+\begin{lemma}\label{l:index}
+For finitely generated groups, determination and
+local embeddability in finite groups each pass in both
+directions through finite index. Both pass to finite
+direct products.
+\end{lemma}
+\begin{proof}
+For determination, passage from a subgroup $H$ of
+finite index to $G$ follows by rewriting with the
+finite right coset transversal, as in
+\cite[Theorem~2.2]{C}. For the converse take
+representatives $r_i$ of $H\backslash G$, with $r_1=1$.
+For each generator $s$ of $G$ use its permutation of
+these cosets and label its transition out of $i$ by a
+word in generators of $H$ for
+$r_i s r_{i\cdot s}^{-1}$. Use the inverse transitions
+for $s^{-1}$. The label of a word $w$ starting at $i$
+is the product along its transitions and represents
+$r_i w r_{i\cdot w}^{-1}$.
+
+Suppose $G$ is determined. Require all the labels of
+its finite determining list from all starting indices
+to be trivial. Also for each generator of $H$ fix a
+word in the generators of $G$, and require its label
+from $1$ to be the given generator of $H$. These are
+finitely many true relations in $H$. Any model of
+them in a finite group gives a model of the determining
+list of $G$ in the finite wreath product of the label
+group with the permutation group of the cosets.
+Thus every relation in $G$ holds in this wreath
+product. Reading a relation of $H$ from $1$ proves
+it holds in the initial finite model, as required.
+
+The same transition construction with finite local
+approximations for the labels proves passage of LEF
+from $H$ to $G$. A word not representing the identity
+either moves coset $1$ or has nontrivial label there,
+so separation on a prescribed ball uses finitely many
+tests. The converse is immediate by restriction. For
+direct products take the separate finite approximations
+or the determining lists together with cross commutations
+of the generators.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:critical}]
+A nontrivial finite normal subgroup of even sign would
+give a proper bipartite LEF quotient, hence a determined
+one, contradicting Lemma~\ref{l:normal}. Thus the sign
+is injective on every finite normal subgroup. There is
+at most one nontrivial such subgroup, since the product
+of two is again a finite normal subgroup.
+
+For $H_1,H_2$ as in the theorem the intersection must
+then be trivial, and their product is a direct product
+since commutators lie in the intersection. Each quotient
+$\Gam/H_i$ is LEF by Lemma~\ref{l:index}, since the
+other subgroup embeds in it with finite index and is a
+finitely generated LEF group. Criticality makes both
+quotients determined. The same lemma now gives
+determination of both factors and thus of $\Gam$,
+a contradiction.
+
+Finally $R$ lies in the sign kernel and $A$ is RF.
+If $R\ne1$ it must be infinite by the first assertion.
+Criticality gives determination of $A$ and of all
+proper bipartite LEF quotients, which are therefore RF
+and factor through $A$.
+\end{proof}
+
+\section{The models of minimum order}
+
+\begin{proof}[Proof of Theorem~\ref{t:finite}]
+Any subsequential limit of the kernels of $Q_i^+$
+contains $N$, lies in the sign kernel and is LEF.
+It is undetermined. Indeed the sequence eventually
+kills every finite list of relations of that limit,
+yet always misses some relation of $N$. Thus it equals
+$N$ by criticality. This proves convergence by
+compactness. Any limit $M$ of the original kernels
+therefore satisfies $M\cap\ker\epsilon=N$, so $M/N$
+has order at most two and the first assertion follows.
+
+Now take minimum order. Every proper quotient of $Q_i$
+must kill $N$ by minimality. Thus every nontrivial normal
+subgroup contains $L_i$, proving the minimality and the
+assertion on $A$. The description by simple groups
+is the elementary structure of finite characteristically
+simple groups. For completeness choose a minimal
+nontrivial normal subgroup of $L_i$ and its distinct
+automorphic images. They generate $L_i$ by characteristic
+simplicity and commute pairwise for distinct images.
+Take a maximal direct subproduct of these images.
+Any omitted image has nontrivial intersection with
+that product or could be added, so lies in the product
+by minimality. Thus this is the whole group, and
+each factor is simple since any of its normal subgroups
+is normal in the direct product.
+
+For fixed $d$, use matrix variables for the generators
+and their inverses of size $d$. The ideal over $\Z$
+generated by the entries of $w-I$ for all relation
+words $w$ of $\Gam$ is generated by those from a finite
+subset of these words by Noetherianity. Consequently
+for large $i$ every representation of $Q_i$ of dimension
+$d$ over any field kills $N$ on the given generators.
+This proves the second assertion.
+
+For a subsequence with $|L_i|\le C$, pass to a limit
+of the kernels of $Q_i/L_i$ with the sign restored.
+This limit contains $N$ and its image in $\Gam$ has
+at most $C$ elements. Indeed any fixed finite collection
+of distinct elements in this image is represented in
+$Q_i^+$ eventually by distinct elements of
+$L_i\times\{1\}$, by convergence. This finite normal
+subgroup is trivial by Theorem~\ref{t:critical}.
+Since each $Q_i/L_i$ with sign is a finite quotient
+of $\Gam$, convergence proves residual finiteness.
+
+Suppose that $A$ is virtually polycyclic. Write
+$T=\ker(W\to A)$. This normal subgroup is finitely
+normally generated since $A$ is finitely presented.
+Its abelianization is a finitely generated module
+over $\Z[A]$, a Noetherian ring. Here one may use
+the ordinary skew Laurent extension proof of the Hilbert
+basis theorem along a polycyclic series and finite module
+extensions at finite index. Thus the image of $N$ in
+$T/[T,T]$ is generated as a module by a finite list
+from $N$. Since $Q_i/L_i$ factors through $A$, we have
+$\phi_i(T)=L_i$. Whenever $L_i$ is abelian, vanishing
+on the finite list forces $\phi_i(N)=1$. This is
+impossible for large $i$.
+
+Finally suppose $A$ is amenable. If $L_i$ is abelian
+on a subsequence, $R$ is abelian by convergence, since
+every word of $T$ maps into $L_i\times\{1\}$ in $Q_i^+$.
+If instead $L_i$ is a power of a nonabelian simple
+group of bounded order along a subsequence, $R$ is
+locally finite. In fact the subgroup generated by
+$r$ elements of a direct power of a fixed finite group
+$S$ has order at most $|S|^{|S|^r}$ by retaining one
+coordinate for each tuple of entries. The same bound
+for fixed $r$ and bounded $|S|$ passes to the marked
+limit by separation of finite lists of distinct elements.
+Both cases make $\Gam$ amenable. This proves the last
+assertion.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:finite}]
+Since $\Gam$ is infinite and $A$ finite,
+$R$ is an infinite subgroup of finite index, hence
+finitely generated. A proper finite index subgroup of
+$R$ would have finite index in $\Gam$ and its normal
+core would contain $R$ by definition, a contradiction.
+
+Take the minimum tests of Theorem~\ref{t:finite}.
+Eventually $L_i=S_i^{k_i}$ with $S_i$ nonabelian
+simple. The action of $Q_i$ permutes the simple factors
+transitively by minimality of $L_i$, and factors for
+this permutation through $Q_i/L_i$. Thus
+$k_i\le |A|$. Pass to a subsequence with $k_i=k$.
+A faithful representation of $S_i$ of dimension $d$
+over any field gives a representation of $L_i$ by
+projection to a single factor. Inducing to $Q_i$ gives
+one of dimension at most $|A|d$ nontrivial on $L_i$,
+so $d$ must tend to infinity.
+
+Fix a finite generating list of $T=\ker(W\to A)$,
+which has finite index in $W$. Its images generate
+$R$ in $\Gam$ and $L_i$ in $Q_i^+$, since
+$\phi_i(T)=L_i$ and $T$ has trivial sign.
+Convergence on these words is precisely the asserted
+approximation of $R$.
+\end{proof}
+
+The conclusions for a nonamenable critical group apply
+to every minimizer at the finite-group perfect threshold
+if that threshold is strictly lower than the corresponding
+RF amenable threshold, by \cite[Theorem~1.2]{B}.
+In particular if its maximal RF quotient is amenable,
+such a strict gap requires minimal tests with nonabelian
+simple factors of unbounded order. No growth hypothesis
+on the original marked graphs is needed.
+
+\begin{thebibliography}{C}
+\bibitem{B}\href{amenable-bottom.tex}{Finite relations at the first perfect group cost and the obstruction in the finite residual}.
+\bibitem{C}\href{amenable-bottom-curves.tex}{Finite models of primitive recurrences and the length-three candidates for the first perfect cost}.
+\end{thebibliography}
+\end{document}
