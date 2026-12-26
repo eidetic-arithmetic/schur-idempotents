@@ -1,0 +1,304 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diag}{\operatorname{diag}}
+\title[Balance on an infinite incidence graph]{Balance on an infinite incidence graph\\
+and second accumulation of Schur norms}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+For the unsigned incidence matrix of a bipartite graph with
+finitely many rays and a finite core, a new row supported on
+one column raises the Schur norm strictly at every column,
+provided the original norm lies strictly between $4/\pi$ and
+$\sqrt2$. We characterize all finite rows representable against
+an optimal column family, without a bound on the representing
+vector. An unbalanced row costs order $n$ in squared length
+when prescribed just through distance $n$. The norm increase
+for a remote singleton is bounded below by a constant times
+the optimizing mass there. We obtain infinitely many points
+of the second derivative of the row-two spectrum converging
+to the norm of the double ray with one extra arm of length two.
+\end{abstract}
+\maketitle
+
+\section{A missing linear functional}
+Let $L$ be a connected infinite simple graph consisting of a
+finite core and finitely many disjoint rays leaving the core.
+Use columns for its vertices and one row for each edge, with
+ones at its two endpoints. Write $G$ for the resulting mask
+or its bipartite graph, the subdivision of $L$. Write $s$ for
+the Schur multiplier norm on operators between coordinate
+Hilbert spaces. Suppose
+\begin{equation}\label{eq:t}
+                     4/\pi<t=s(G)<\sqrt2 .
+\end{equation}
+An optimal factorization uses column vectors $v_i$ and row
+vectors $w_e$ of squared lengths at most $t$ and prescribed
+cross inner products. We use real vectors. For $L$ bipartite
+take $\chi_i=\pm1$ on its two parts.
+
+\begin{theorem}\label{th:balance}
+In every optimal factorization, a real finitely supported row $b$
+can be represented by a vector $u$ with
+$\langle u,v_i\rangle=b_i$ at every column if and only if
+\[
+      \sum_i\chi_i b_i=0\quad\text{when $L$ is bipartite}.
+\]
+There is no condition when $L$ has an odd cycle. If the condition
+fails, the minimum squared length with the equations imposed
+only on the core and the first $n$ columns of each ray is
+$\Theta_b(n)$ as $n\to\infty$.
+
+In particular for $L$ bipartite, writing $G+i$ for the addition
+of a singleton row at column $i$,
+\[
+           s(G+i)-t\ \ge\ c_G p_i>0
+\]
+for an optimizing probability $p$ of the symmetric trace formula,
+with $c_G>0$ uniform in the column. The same conclusion holds
+for each choice of $p$, with the constant allowed to depend on it.
+\end{theorem}
+
+Finite edge combinations alone give the stated subspace of rows.
+The issue is whether the Hilbert space completion at the optimal
+norm permits additional ones. Even a vector of arbitrarily large
+finite length cannot represent a singleton in the bipartite case.
+Here bipartiteness refers to $L$, before subdivision.
+
+\section{Cutoffs for active vectors}
+We allow more general ends. Take a finite connected bipartite
+graph with finitely many rays attached and allow at most one
+extra leaf at each site along them. Suppose that the norm $t$
+is less than $\sqrt2$ and that after deleting a finite initial
+part each remaining component has norm at most $h<t$.
+Use its symmetric adjacency $A$, $D=\diag(\sqrt p)$ and
+$H=DAD$ for a vertex probability $p$. Then
+\[
+                   t=\sup_p \Tr |H| .
+\]
+Call positive masses of an optimizer active.
+
+\begin{lemma}\label{lem:cut}
+An optimizer exists. Its support is connected and dominating,
+and contains the late spine of every ray. The two active
+families have the same closed span. Write $F$ for the two
+within-side Grams with zeros across the sides. Then
+\begin{equation}\label{eq:gram}
+ DFD=|H|,\qquad
+ |F_{ij}|\le\left(\frac{\sum_{k\sim j}p_k}{p_i}\right)^{1/2}
+                         \quad(i,j\text{ active}).
+\end{equation}
+Along any spine, indexed by successive sites $j$, there are
+constants $C>0$, $0<\theta<1$ such that at late sites
+\begin{equation}\label{eq:dec}
+ C^{-1}p_j\le p_{j+1}\le C p_j,\qquad
+ p_{j+l}\le C\theta^l p_j\quad(l\ge0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Cut one edge per ray in the segment from $n$ to $2n$ with
+sum of endpoint masses at most $2/n$. The loss in the trace
+norm is at most this sum. A total mass $m$ past $2n+1$
+therefore gives a bound $t-(t-h)m+O(1/n)$ by the separate
+trace tests. This proves tightness of maximizing sequences.
+Use continuity in $\ell^1$ by Hilbert--Schmidt Cauchy--Schwarz.
+The proof in \cite[Lemma 2.1]{K} now applies verbatim to the
+support and equality of spans. In brief $DFD$ dominates both
+signs of $H$ by Gram positivity. Equality of the traces with
+$|H|$ forces equality on an eigenbasis. Projecting either
+active side onto the other cannot lower its cost. Each active
+component alone attains the norm, so a vertex at distance two
+from that component would be orthogonal to its common span.
+The intervening vector would require squared length at least
+$2/t>t$. This proves connectedness and domination.
+The bound on $F_{ij}$ follows from
+$\||H|e_j\|^2=p_j\sum_{k\sim j}p_k$.
+
+For comparability, delete a late spine site $j$ and put
+$m=\sum_{k\sim j}p_k$. In each separated component project
+its neighbor of $j$ off the vector of a neighbor in a different
+component. This preserves every required pairing there and
+saves at least $(2/t-t)^2/t$ in squared length, by projecting
+both neighbors first along the common vector at $j$ to bound
+their inner product from below. Restoring all deleted entries
+costs at most $2\sqrt{p_j m}$ in trace norm. Thus $m\le C p_j$.
+Finally let $R_j$ be the mass of the tail starting at site $j$,
+including any leaves. Cutting between $j$ and $j+1$ gives
+$(t-h)R_{j+1}\le2\sqrt{p_j p_{j+1}}$. Hence $R_j\le C p_j$
+and $R_{j+1}\le(1-1/C)R_j$ after enlarging $C$.
+\end{proof}
+
+\begin{theorem}\label{th:null}
+On either side let $f$ be bounded, supported on the active
+vertices of that side, vanishing at late extra leaves. Suppose
+$Af$ vanishes at all opposite active vertices. Then every
+vector $u$ whose pairings $b_i$ with the chosen active family
+are absolutely summable satisfies
+\[
+                         \sum_i f_i b_i=0.
+\]
+In particular $Af$ also vanishes at all inactive vertices.
+\end{theorem}
+\begin{proof}
+After a fixed finite part the sum is taken only over the spines.
+On each keep the chosen side up to just before its first
+spine mass less than $\eps$ beyond that part, and keep the
+finite part. Call the truncation $f^\eps$. Take $\eps$ small.
+By \eqref{eq:dec}, with inverses on the active support,
+\begin{equation}\label{eq:cut}
+  \|D^{-1} f^\eps\|^2\le C/\eps,\qquad
+  \|H D^{-1} f^\eps\|^2=\|DA f^\eps\|^2\le C\eps .
+\end{equation}
+Indeed the sum of reciprocal masses on each initial spine
+is bounded by a constant times the last reciprocal, by geometric
+decay forward. The only errors on active vertices occur at the
+cuts, with masses $O(\eps)$ by comparability. Any late leaf
+retained or omitted as an equation has just one spine neighbor
+and the zero equation stays zero there.
+
+The resulting finite vector sums $V^\eps$ in the factorization
+are bounded by \eqref{eq:gram}, \eqref{eq:cut} and Cauchy--Schwarz.
+Their pairings with every fixed opposite active vector tend
+to zero. They belong to the common span and hence converge
+weakly to zero. Pair with $u$ and pass to the limit.
+\end{proof}
+
+
+\section{Columns and costs}
+\begin{cor}\label{cor:active}
+For the incidence mask of $L$ one may include an arbitrary
+set of singleton rows, assuming the hypotheses of
+Lemma~\ref{lem:cut}. Every column is active and so is every
+two-entry row whose edge is a bridge of $L$. If $L$ is
+bipartite and at least one singleton is present, some
+singleton is active.
+\end{cor}
+\begin{proof}
+If a column is inactive, take an incident active two-entry
+row leading to the active connected support. Such a row
+exists by domination, since a singleton there could not
+belong to the infinite active component. Continue along a
+simple active path to infinity. Alternating $1,-1$ on the
+successive rows of this path, starting with that incident row,
+gives a function forbidden by Theorem~\ref{th:null}. Its sum at
+the initial column is one. This proves the column assertion,
+and connectedness gives the bridge assertion. If no singleton
+is active, use $f=\chi$ on the columns. Its value against
+any singleton is nonzero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:balance}]
+Apply the preceding results with $h=4/\pi$, the bare ray
+norm \cite{E}. Along a finite path, alternating sums of
+rows can move any entry to a fixed column with the sign
+changed at each step. The condition in the theorem cancels
+the resulting entry. An odd cycle can supply twice the unit
+row at a point of that cycle, settling the other case.
+Necessity follows from Theorem~\ref{th:null} with $f=\chi$.
+
+For the upper cost bound move the remaining entry along
+one ray to the first unconstrained column. By \eqref{eq:gram}
+and \eqref{eq:dec} the Gram entries between its late edge
+rows decay exponentially in their separation. Thus the
+squared cost, including the fixed initial part, is $O_b(n)$.
+For the lower bound the cuts in Theorem~\ref{th:null} satisfy
+for $\eps'\le\eps$
+\[
+ |\langle V^\eps,V^{\eps'}\rangle|
+ \le\|D^{-1}f^\eps\|\,\||H|D^{-1}f^{\eps'}\|
+ \le C(\eps'/\eps)^{1/2}.
+\]
+Use dyadic levels $\eps=2^{-j}$, starting at a fixed large
+$j_0$ so every cutoff contains the support of $b$. Through
+$j=\lfloor c n\rfloor$ for sufficiently small $c>0$, all
+cuts lie inside the prescribed columns by \eqref{eq:dec}.
+The sum of these vectors has squared norm $O(n)$ and its
+pairing with a representing vector has modulus of order $n$.
+Cauchy--Schwarz proves the claim.
+
+To estimate the new norm, put $d=s(G+i)-t$ and take an
+optimal factorization at that cost. Its within-side Grams
+restricted to the old vertices give $B=DF_{\rm new}D\succeq\pm H$
+with $\Tr B\le t+d$. Then
+\begin{equation}\label{eq:stable}
+                          B\preceq 2|H|+2dI.
+\end{equation}
+Indeed pinch to the nonnegative and negative spectral
+subspaces of $H$. On each the excess over $|H|$ is positive
+and has trace at most $d$. The original positive operator is
+at most twice its pinching.
+
+Take $\eps_j=c_1 p_i 2^{-j}$ for $0\le j<m$ with $c_1>0$
+small enough that all cuts contain $i$. This is uniform by
+\eqref{eq:dec}. Write $a=\sum_{j<m}f^{\eps_j}$.
+The old squared norm is at most $C m$ and
+$\|D^{-1}a\|^2\le C 2^m/p_i$ by summing a geometric series
+of norms. The new squared norm is at least $m^2/s(G+i)$ by
+the new singleton equation. Therefore
+\[
+            m^2/s(G+i)\le 2 C m + 2 C d\, 2^m/p_i .
+\]
+Use $s(G+i)\le\sqrt2$ by the row bound and fix $m$ large.
+\end{proof}
+
+\section{The second derivative}
+Write $D$ for the spectrum with row bound two, any column
+bound at least three, and any girth lower bound, including
+forests. Infinite masks are allowed. Write $\sigma$ for the
+norm of a double ray with one leaf, and $\lambda$ for the
+norm with one arm of length two instead. For $m\ge2$ put
+\[
+             t_m=s(\text{tree with arms }2,2m,\infty)
+\]
+in bipartite graph distances, taking the center to be a column.
+
+\begin{theorem}\label{th:second}
+Every unmarked incidence graph as in Theorem~\ref{th:balance}
+with $L$ bipartite, $t\ge\sigma$ and satisfying the degree and
+girth bounds, belongs by its norm to $D''$. In particular
+\[
+              t_2<t_3<t_4<\cdots\longrightarrow\lambda,
+                         \qquad t_m\in D'' .
+\]
+\end{theorem}
+\begin{proof}
+Add a singleton at a column going to infinity along one ray.
+Each new norm lies in $D'$ by \cite[Theorem 1.2]{R} or
+finite exhaustion, since the mask is connected, infinite
+and reduced. In the forest case one may also impose a finite
+column bound containing the construction. Each new norm is
+strictly larger and they tend to $t$. Indeed a cut of small
+mass in the middle third between the core and the addition
+bounds the norm by $\max(t,\sigma)+o(1)$ as in \cite[\S4]{K}.
+
+The indicated three-arm graphs are incidence graphs of trees.
+Their norms exceed $\sigma$ by the $(2,3,48)$ test in
+\cite[\S2]{G} and are at most $\lambda<\sqrt2$ by restriction
+and the tripod bound \cite{P}. Adding a singleton to the tip
+of the finite long arm already raises the norm and the result
+is a restriction of the next graph. The union in the limit is
+the double ray with one arm of length two.
+\end{proof}
+
+This argument gives points in the second derivative even when
+it is impossible to iterate the same proof at the next step.
+After the first singleton there is a row representing each
+finitely supported prescription by a linear combination, so
+the squared lengths themselves become decisive.
+
+\begin{thebibliography}{T}
+\bibitem{K} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/kernel.pdf}{The second derivative of the Schur idempotent norm spectrum is perfect}.
+\bibitem{E} Etz--Gray, \href{https://github.com/Jason1649/Math/blob/main/staging/idempotent-norms/papers/row-degree/Row-Degree-and-Schur-Idempotent-Norms.tex}{Row degree and the set of norms of idempotent Schur multipliers}.
+\bibitem{R} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/realization.pdf}{Connected realization of the entire Schur idempotent spectrum and its accumulation points}.
+\bibitem{G} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/growth.pdf}{Counting reduced Schur idempotents by diameter at the first perfect point}.
+\bibitem{P} \href{https://github.com/Jason1649/Math/blob/main/research/schur-idempotent-norms/tripod.pdf}{The tripod threshold for Schur idempotent norms}.
+\end{thebibliography}
+\end{document}

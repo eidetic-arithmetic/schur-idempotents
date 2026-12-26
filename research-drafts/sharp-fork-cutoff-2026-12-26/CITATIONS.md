@@ -10,3 +10,7 @@ All of the direct manuscript links below are available locally as exact copies o
 - [ray-current.tex](../critical-group-and-constrained-spectra-2026-12-26/ray-current.tex) — `60723619a8191ef678fa95431f219250bb6c38b3`
 - [lambert.tex](../constrained-and-central-spectra/lambert.tex) — `7a3f5381542c7f91310755bb2e41e79017c3a5c8`
 - [two-prices.md](../persistent-column-ratios-2026-12-26/two-prices.md) — `3d2ad292a875d4fef5c2114276832620f815860f`
+
+- [balance.tex](../constrained-and-central-spectra/balance.tex) — `1e91e9c1c4468e2972ef548de12890b3b1a2efe5`
+- [sided-high.tex](../critical-group-and-constrained-spectra-2026-12-26/sided-high.tex) — `dd0534e1e2f0a25a3bdb391ae03e3e87e2569a56`
+- The new notes' other direct dependencies are already local (ray-linear.md, fork-boxes.md, fork-prices.tex, fork-prices-tail.tex, lambert.tex, ray-current.tex, two-prices.md), byte-identical at the new pin. The original C++ checker requires no input files.
