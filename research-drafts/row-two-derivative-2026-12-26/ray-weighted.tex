@@ -1,0 +1,278 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.94in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{cor}{Corollary}[section]
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\eps}{\epsilon}
+\newcommand{\HH}{\mathcal H}
+\hypersetup{pdftitle={Exponential locality of the mass and price comparison on incidence lines}}
+\title[Locality of the mass comparison]{Exponential locality of the mass and price comparison on incidence lines}
+\date{Research note}
+\author{Jason Gray and Nick Etz}
+\hypersetup{pdfauthor={Jason Gray and Nick Etz}}
+\begin{document}
+\begin{abstract}
+On any two incidence lines with comparable neighboring masses
+and uniform forward decay, the nonlinear price pairing controls
+the mass difference in a weighted square norm. A slowly varying
+exponential weight is allowed. The two profiles need neither
+comparable scales nor the same decay rate. This crosses the
+square-root growth threshold in uniqueness from the left.
+A splice gives a quantitative estimate for the effect of
+distant changes in the allowed singletons from the right.
+\end{abstract}
+\maketitle
+\section{The comparison}
+Let $x_i=(p_i,w_i,z_i)$ denote column, forward edge and singleton
+masses at $i\in\Z$. We assume
+\begin{equation}\label{bd}
+ 0<p_i\asymp w_i\asymp p_{i+1},\qquad
+ 0\le z_i\lesssim p_i,\qquad
+ p_{i+k}\le M\rho^k p_i\quad(k\ge0),\qquad 0<\rho<1 .
+\end{equation}
+Use common bounds for all profiles. Write
+\[
+ P=\diag p,\quad v_i=\delta_i-\delta_{i+1},\quad
+ L=\sum_i w_i v_i v_i^\tr+\diag z,\qquad
+ XPX=L,\quad Y=X^{-1}
+\]
+with the principal limit of \cite{R}.
+The prices are $g_i=(c_i,a_i,b_i)=(X_{ii},v_i^\tr Y v_i,Y_{ii})$.
+
+For two profiles $x,x'$ put $d_i=x'_i-x_i$, $l_i=p_i+p'_i$,
+$\Delta_i=g_i(x)-g_i(x')$. Define
+\[
+  \HH_\lambda=\sum_i\lambda_i |d_i|^2/l_i .
+\]
+
+\begin{theorem}\label{main}
+There is $\eps>0$ depending only on \eqref{bd}, with
+$e^{2\eps}\rho<1$, such that for all positive weights
+$|\log(\lambda_{i+1}/\lambda_i)|\le\eps$ and
+$\HH_\lambda<\infty$,
+\begin{equation}\label{H}
+ \boxed{\quad
+ \HH_\lambda\asymp
+ \sum_i\lambda_i d_i^\tr\Delta_i
+ \asymp\sum_i\lambda_i l_i |\Delta_i|^2 .
+ \quad}
+\end{equation}
+The middle expression is an absolutely convergent signed sum.
+The same comparison holds on replacing $1/l_i$ in $\HH_\lambda$
+by the reciprocal of the logarithmic mean of $p_i,p'_i$.
+There are no price equations or stationarity assumptions.
+\end{theorem}
+
+A common scaling of all masses is invisible to the prices.
+The distance hypothesis fixes it, since $\lambda_i p_i\to\infty$
+towards the left and therefore $p'_i/p_i\to1$ there. The size
+of the permitted exponent depends on the decay bounds.
+For example a weight decreasing faster to the left than the
+growth of a bare profile could admit two distinct multiples.
+
+\begin{cor}\label{first}
+Suppose $c_i=c'_i$, $a_i=a'_i$ and
+$(z'_i-z_i)(b_i-b'_i)\le0$ at all sites. The latter holds in
+particular with a common price and mutual feasibility of singleton
+prices on the two positive supports. If after one rescaling
+\[
+            \frac{|x'_i-x_i|}{\sqrt{p_i+p'_i}}
+                  =O(e^{\eta |i|})\qquad(i\to-\infty)
+\]
+for some $\eta<\eps/2$, the lists coincide after that rescaling.
+\end{cor}
+Indeed take $\lambda_i=e^{-\eps|i|}$ and use the middle expression.
+The left error may thus have small exponential growth even after
+division by the square root of the mass.
+
+
+\section{Proof of Theorem \ref{main}}
+For a profile $m$ write $\pi_i$ for its column masses and let
+$K_{ij}$ be the $3$ by $3$ blocks of the negative physical
+price derivative there. We use two uniform bounds
+\begin{align}
+  (\pi_i+\pi_j)|K_{ij}|&\le C e^{-\gamma|i-j|},\qquad
+                           K_{ij}=K_{ji}^\tr, \label{decay}\\
+ \sum_{ij} f_i^\tr K_{ij} f_j&\ge c\sum_i |f_i|^2/\pi_i
+                        \qquad(f\text{ finitely supported}). \label{coer}
+\end{align}
+The first follows from the Green estimates for the physical
+Hessian in \cite{O}. The regularity argument there needs only
+\eqref{bd}. The second is the finite-distance comparison, (13)
+of \cite{R}, applied to $m,m+\tau f$ and divided by $\tau^2$,
+then passed to the limit. To allow either sign at zero shunts,
+first add $\delta\pi_i$ at every site, keep fixed enlarged bounds
+for small perturbations and then let $\delta$ decrease to zero.
+Continuity of the individual derivative blocks under this limit
+follows from the same Green estimates. The finite-distance
+theorem applies to arbitrary profiles and does not require
+the perturbations to satisfy any optimality equations.
+
+By \eqref{decay} the matrix with blocks
+$\sqrt{\pi_i\pi_j}K_{ij}$ is bounded on the square norm.
+Multiplying these blocks by $\sqrt{\lambda_i/\lambda_j}$ changes
+its norm by at most $C\eps$ in the sense of the norm of the
+difference. Indeed
+\[
+ \left|\sqrt{\lambda_i/\lambda_j}-1\right|
+ \le\eps|i-j| e^{\eps |i-j|},
+\]
+and the resulting exponential majorant is summable. Thus for
+small enough $\eps$, whenever the sum on the right is finite,
+\begin{align}
+ \sum_{ij}\lambda_i f_i^\tr K_{ij}f_j
+      &\ge (c/2)\sum_i\lambda_i |f_i|^2/\pi_i,\label{low}\\
+ \sum_i\lambda_i\pi_i\left|\sum_j K_{ij} f_j\right|^2
+      &\lesssim\sum_i\lambda_i |f_i|^2/\pi_i .\label{up}
+\end{align}
+The absolute sum in \eqref{low} has the matching upper bound
+by the same convolution argument.
+
+
+Use $m(u)=(1-u)x+u x'$ for $0\le u\le1$, with $\pi_i(u)$,
+$K(u)$ as above. All \eqref{bd} bounds persist. We claim
+\begin{equation}\label{login}
+ \int_0^1\sum_i \lambda_i |d_i|^2/\pi_i(u)\,du\asymp\HH_\lambda .
+\end{equation}
+By scalar integration the weight replacing $1/l_i$ on the left
+is the reciprocal of the logarithmic mean, comparable to
+$(1+|\log(p'_i/p_i)|)/l_i$. If there is an index where the
+ratio leaves $[1/2,2]$, let $k$ be the first such index. It
+exists by the observation following Theorem \ref{main}.
+The sum in \eqref{login} from $k$ onwards after integration is
+bounded by
+\[
+ C\lambda_k l_k\sum_{n\ge0}(1+n)(\rho e^\eps)^n .
+\]
+Indeed the ratio at the crossing is bounded above and away from
+zero by adjacent comparability, so its log grows at most linearly
+thereafter. Also $|d_i|\lesssim l_i$. But the $k$ term in
+$\HH_\lambda$ alone controls $\lambda_k l_k$. Before $k$, or
+if there is no crossing, the estimate is immediate. This proves
+\eqref{login}.
+
+On every compact subinterval of $(0,1)$ the variations of all
+masses are bounded in units of $\pi_i(u)$. The derivative formula
+therefore gives
+\[
+                 \Delta_i=\int_0^1\sum_j K_{ij}(u)d_j\,du .
+\]
+For precision, first differentiate on the compact subinterval
+by finite variations and the uniform Green bounds, or use the
+ratio derivative of \cite{O}. Its sum agrees with the physical
+derivative by telescoping the log increments against the bounded
+relative variations. Then take the endpoint limits by price
+continuity and absolute integrability. The latter follows from
+\eqref{up}, \eqref{login} and Cauchy--Schwarz in $u$ for each
+fixed $i$, since $\int_0^1 1/\pi_i(u)\,du$ is finite.
+
+
+Integrate \eqref{low} and its absolute upper bound with $f=d$.
+Equation \eqref{login} proves the first comparison in \eqref{H}.
+Before the first crossing, $\pi_i(u)\gtrsim l_i$ uniformly,
+so integrating \eqref{up} and using Jensen's inequality controls
+that part of the last sum in \eqref{H}. At and after the crossing
+use the uniform bounds on all prices from \cite{R} and sum the
+geometric tail $\sum_{i\ge k}\lambda_i l_i\lesssim\HH_\lambda$.
+The reverse estimate follows by Cauchy--Schwarz from the middle
+sum. This completes the proof.
+
+\section{Influence of a distant change of available singletons}
+Let $x,x'$ satisfy $c_i=a_i=t$, $c'_i=a'_i=t'$ and impose the
+usual singleton conditions. That is, $b_i\le t$ on available
+sites, equality if $z_i>0$, and $z_i=0$ off those sites.
+Apply the primed version to $x'$. Normalize both entering edges
+by $w_{-1}=w'_{-1}=1$. Let $F,F'$ be the two admittances at
+column zero from the strict left, including the entering edge.
+Use the norm
+\[
+ \|F'-F\|_*=\frac2\pi\int_0^\infty
+                  \frac{|F'(s)-F(s)|}{1+s^2}\,ds .
+\]
+Only the nonnegative half-line needs the stated price conditions.
+
+\begin{theorem}\label{splice}
+If the available sets agree on $[0,n)$, with $n=\infty$ allowed,
+write $E_i=z_i(t'-b'_i)+z'_i(t-b_i)\ge0$ there.
+For some $\eps>0$ and all weights in Theorem \ref{main} with
+this exponent,
+\begin{align}
+ \sum_{i\ge0}\lambda_i\frac{|x'_i-x_i|^2}{l_i}
+           +\sum_{0\le i<n}\lambda_i E_i
+ \ \lesssim\quad
+  \lambda_0\big(\|F'-F\|_*^2+|t'-t|^2\big)
+                  +\lambda_n l_n ,\label{in}
+\end{align}
+where the last term is zero for $n=\infty$.
+
+
+If $F=F'$ and $t=t'$, for every $0\le i<n<\infty$ this gives
+\begin{equation}\label{two}
+ \frac{|x'_i-x_i|}{l_i}
+              \lesssim e^{-\eps(n-i)/2}\sqrt{l_n/l_i}.
+\end{equation}
+If $n=\infty$, at every $i\ge0$ one has
+\begin{equation}\label{one}
+ \frac{|x'_i-x_i|}{\sqrt{l_i}}
+        \lesssim e^{-\eps i/2}(\|F'-F\|_*+|t'-t|).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Splice the strict left part of $x$ onto the right part of $x'$
+as in \cite{J}, retaining the common entering edge. Call the
+profile $y$. Since $p_0,p'_0\asymp1$, the splice satisfies
+\eqref{bd} with adjusted constants. Use the exponent from
+Theorem \ref{main} for these bounds. Its distance hypothesis
+holds between $x$ and $y$ by equality on the left and summability
+of $\lambda_i l_i$ to the right. The rank-one resolvent comparison
+in \cite{J} gives
+\[
+              |g_i(y)-g_i(x')|\lesssim\|F'-F\|_*
+                          \qquad(i\ge0).
+\]
+Indeed the change in the Green matrix on the right is
+$(F'-F)G^y_{i0}G'_{0j}$. Each factor at site $i$ is bounded by
+$C\min(1,(p'_i/s)^2)$ by the left propagation bound. These
+majorize all three price integrands in the norm shown, including
+the factor $s^2/(p'_i)^2$ for the column.
+
+Apply the first comparison of \eqref{H} between $x$ and $y$,
+and add and subtract the actual primed prices. For $0\le i<n$,
+\[
+       d_i^\tr\Delta_i=(t-t')\sum_{\nu=1}^3 d_{i,\nu}-E_i.
+\]
+
+
+At $i\ge n$ we need only $|d_i^\tr\Delta_i|\lesssim l_i$.
+Use $\sum_{i\ge n}\lambda_i l_i\lesssim\lambda_n l_n$ for finite
+$n$. The input error and price change cost at most a constant times
+\[
+ (\|F'-F\|_*+|t'-t|)\sqrt{\lambda_0}
+            \left(\sum_{i\ge0}\lambda_i |d_i|^2/l_i\right)^{1/2}
+\]
+by Cauchy--Schwarz. Absorb half of the mass bound to get
+\eqref{in}. Take $\lambda_j=e^{-\eps j}$ for \eqref{two} and
+$\lambda_j=e^{\eps j}$ for \eqref{one}.
+\end{proof}
+
+Thus a later change of marks has an extra exponential attenuation
+even in relative units. An input change has this attenuation in
+square-root units. Dividing \eqref{one} by another $\sqrt{l_i}$
+can lose the decay. In particular these estimates alone do not
+deduce convergence of the successive column ratios.
+
+\begin{thebibliography}{9}
+\bibitem{J} \emph{What one incoming response determines},
+\texttt{ray-response.md}, Theorem 1 and the splice proof.
+\bibitem{O} \emph{A necessary singularity on a two-sided incidence
+line}, \texttt{ray-obstruction.tex}, regularity in ratio coordinates
+and the physical Hessian.
+\bibitem{R} \emph{Recovering an incidence ray from its column Gram},
+\texttt{ray-rigidity.md}, Corollary 3.
+\end{thebibliography}
+\end{document}

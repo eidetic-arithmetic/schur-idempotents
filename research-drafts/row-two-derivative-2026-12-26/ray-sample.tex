@@ -1,0 +1,350 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.94in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dm}{\,d\mu}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\bo}{b^0}
+\newcommand{\la}{\lambda}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ra}{\mathcal R}
+\newcommand{\de}{\mathcal D}
+\newcommand{\cf}{\mathcal F}
+\hypersetup{pdftitle={One frequency and two crossings on a Schur incidence line}}
+\title[One frequency and two crossings]{One frequency and two crossings on a Schur incidence line}
+\date{Research note}
+\author{Jason Gray and Nick Etz}
+\hypersetup{pdfauthor={Jason Gray and Nick Etz}}
+\begin{document}
+\begin{abstract}
+A single upper bound on a Green diagonal at each column
+determines an entire two-sided incidence profile under one-sided
+price inequalities. The test frequency can be independently assigned
+at each column, anywhere above a common threshold in local units.
+With exact spine prices and singleton complementarity one need only
+test columns where the singleton price reaches or exceeds the target.
+The result is quantitative, with no stationarity assumption.
+Any exception to unrestricted rigidity would have a definite
+positive, negative, positive pattern against the reference Green
+diagonal at the same column in every sufficiently far backward block
+of bounded length.
+\end{abstract}
+\maketitle
+
+\section{The tests}
+On $\Z$ take column, edge and singleton masses $p_i,w_i,z_i$ with
+\begin{equation}\label{bounds}
+ 0<p_i\asymp w_i\asymp p_{i+1},\qquad
+ 0\le z_i\lesssim p_i,\qquad p_{i+k}\le M\rho^k p_i\quad(k\ge0)
+\end{equation}
+for fixed comparison constants and $0<\rho<1$. Put $P=\diag p$,
+$v_i=\delta_i-\delta_{i+1}$ and
+\[
+ L_0=\sum_i w_i v_i v_i^*,\qquad L=L_0+\diag z,\qquad
+ G(s)=(L+s^2P^{-1})^{-1}.
+\]
+Use the grounded limits of \cite{R} and the three prices
+\[
+ XPX=L,\quad X>0,\quad Y=X^{-1},\qquad
+ c_i=X_{ii},\quad a_i=v_i^*Yv_i,\quad b_i=Y_{ii}.
+\]
+All statements concern infinite profiles. No realization from a
+finite initial segment is assumed or inferred.
+
+Fix $t_*\le t\le1.2751590669$, where
+$t_*=1.2750741255857764\ldots$ is the free-singleton crossing
+in \cite{L}. Take the bare solution
+\[
+ p_i=q^i,\quad w_i=d q^i,\quad z_i=0,\qquad
+ T(\sqrt q)=t,\quad d=2q/(1+q),\quad .763<q<.769 .
+\]
+It has $c_i=a_i=t$ and $b_i=\bo\le t$. Write $h(v)$ for
+its normalized Green diagonal, independent of the site. Use
+\[
+ g_i(v)=p_iG_{ii}(p_i v),\qquad D_i(v)=g_i(v)-h(v),\qquad
+ R_i=\sum_{k<i}1/w_k,\quad H_i=p_iR_i\asymp1.
+\]
+In particular $R_i$ uses the edges alone. Define
+\[
+ e_i=z_i/p_i,\quad r_i=|p_{i+1}/p_i-q|+|w_i/p_i-d|+e_i,\quad
+ f_i=|c_i-t|+|a_i-t|.
+\]
+Below $\la$ can be any positive summable weight with
+$|\log(\la_{i+1}/\la_i)|\le\epsilon_0$. For instance take
+$\la_i=\exp(-\epsilon|i-m|)$ for any center and $0<\epsilon\le\epsilon_0$.
+
+\begin{theorem}\label{one}
+There are $\epsilon_0>0$ and $V>0$ depending only on the bounds
+in \eqref{bounds}. For \emph{any} choices $s_i\ge V$ put
+$B_i=s_i^4D_i(s_i)$. Then
+\begin{equation}\label{main}
+ \sum_i\la_i r_i\asymp\sum_i\la_i
+ \big((c_i-t)_++(t-a_i)_++(B_i)_+\big).
+\end{equation}
+If $c_i\le t$ and $a_i\ge t$ everywhere there is a signed estimate
+\begin{equation}\label{signed}
+ \sum_i\la_i H_i B_i\asymp\sum_i\la_i r_i.
+\end{equation}
+If $c_i=a_i=t$ everywhere and $b_i\ge t$ wherever $z_i>0$, then
+for \emph{every} $\tau\le t$
+\begin{equation}\label{signed2}
+ \sum_{i:\, b_i\ge\tau}\la_i H_i B_i\asymp\sum_i\la_i r_i .
+\end{equation}
+All comparison constants have the same uniformity.
+\end{theorem}
+
+In particular $g_i(s_i)\le h(s_i)$ on the indicated sites forces
+the bare solution up to scale. In \eqref{signed2} the test set
+can contain sites where no singleton row is available. The condition
+on $b_i$ holds in particular under $z_i(b_i-t)=0$.
+For the one-sided spine inequalities no singleton price information
+is needed. All the assertions include $s_i=\infty$, interpreted as
+\begin{equation}\label{moment}
+ B_i=\eta_i=2-\frac{w_{i-1}+w_i+z_i}{p_i}.
+\end{equation}
+Thus even upper bounds on the local column masses by half their
+incident masses give a rigidity test in the spine case.
+
+\begin{theorem}\label{osc}
+Suppose $c_i=a_i=t$ and $b_i\ge t$ wherever $z_i>0$.
+For some $\theta<1$ close enough to one put
+$M_i=\sum_j\theta^{|i-j|}r_j$. There are $\kappa>0$, $V<\infty$
+and a finite set of rational pairs $0<u<v<V$ such that the
+following sites carry a fixed share of the error:
+\begin{align}
+ b_i&\ge t,\qquad \eta_i\ge\kappa M_i>0, \notag\\
+ D_i(u)&\ge\kappa M_i,\qquad D_i(v)\le-\kappa M_i
+                  \quad\text{for some pair in the set},\notag\\
+ s^4D_i(s)&\ge\kappa M_i\quad(s\ge V).                       \label{pattern}
+\end{align}
+More precisely, for the set $J$ of such sites,
+\[
+             \sum_{i\in J}\la_i\eta_i\ \gtrsim\ \sum_i\la_i r_i .
+\]
+All constants and the finite set depend only on \eqref{bounds}.
+\end{theorem}
+
+\begin{cor}\label{persist}
+Suppose a nonbare solution with $c_i=a_i=t$ and
+$z_i(b_i-t)=0$ exists. There are $m$ and $\delta>0$ such that
+every sufficiently far left block of length $m$ contains a site
+satisfying \eqref{pattern} with $\kappa M_i\ge\delta$.
+In particular two distinct crossings occur in a common compact
+subinterval of positive frequencies, in local units.
+\end{cor}
+
+\section{Localization with a shunt penalty}
+Write $\ra=\sum_i\la_i r_i$. We will use the estimates
+\begin{equation}\label{base}
+ \ra\asymp\sum_i\la_i(e_i+f_i),\qquad
+ \sum_i\la_i(M_i+|b_i-\bo|)\lesssim\ra .
+\end{equation}
+Here the profiles are arbitrary under \eqref{bounds}. We include
+the deduction, since smallness of the ratios is not an assumption.
+
+First $f_i+|b_i-\bo|\lesssim M_i$ by the entrywise estimate
+(3) in \cite{B}. The summation of $M_i$ costs a fixed factor if
+$\theta e^{\epsilon_0}<1$. For the converse let
+\[
+ x_i=\left(\log\frac{p_{i+1}}{q p_i},
+       \log\frac{w_i}{d p_i}-\frac12\log\frac{p_{i+1}}{q p_i},e_i\right)
+\]
+and take the box $Q$ given by the absolute coordinate bounds
+$.005,.001,.0008$. There is a fixed $n$ such that
+\begin{equation}\label{win}
+ \operatorname{dist}(x_i,Q)\lesssim\sum_{|j-i|\le n}(e_j+f_j).
+\end{equation}
+In fact if the sum is sufficiently small for some fixed $n$, $x_i$
+lies in $Q$. Otherwise normalize $p_i=1$ at a sequence of centers
+with $x_i$ outside $Q$ and sums tending to zero on expanding
+windows. Pass to a limit in the compact ratio coordinates and
+prices, using grounded continuity \cite{R}. The limit is unshunted
+with both spine prices equal to the limiting target everywhere.
+It is bare by the pointwise corollary of \cite{P}. This forces
+$x_i\to0$, a contradiction since the third coordinate is nonnegative.
+When the sum is bounded away from zero use uniform boundedness of $x_i$.
+
+Theorem 1 of \cite{A} bounds $r_i\asymp |x_i|$ by a constant times
+\[
+ \sup_j \theta_1^{|i-j|}
+       \left(f_j+\min(e_j,(t-b_j)_+)+\operatorname{dist}(x_j,Q)\right),
+          \qquad \theta_1<1 .
+\]
+Substitute \eqref{win}, bound the minimum by $e_j$, then sum with
+$\la$ taking $\epsilon_0$ small enough. This proves \eqref{base}.
+In particular the use of the unshunted result involves no inference
+of ratio convergence from exponential decay.
+
+For later use the uniform frequency estimates are
+\begin{align}
+ |D_i(v)|&\lesssim (1+v^2)^{-2}M_i\qquad (v>0),\notag\\
+ |v^4D_i(v)-\eta_i|&\lesssim v^{-2}M_i\qquad (v\ge1).
+                                                               \label{freq}
+\end{align}
+Indeed apply (6) of \cite{M}, with $\theta\ge.8$. The first
+normalized Jacobi moment is $2-\eta_i$, and each of the next
+two differs from its bare value by $O(M_i)$ by local dependence.
+On each fixed compact interval inside $(0,\infty)$, $D_i$ also
+has Lipschitz constant $O(M_i)$. To see this, use the interpolation
+in \cite{B}, in units $p_i=1$. On grounded windows put
+$A=L+v^2P^{-1}$ and $a'_k=p_k+v^2/p_k$ along that interpolation.
+After division of rows and columns by $\sqrt{a'_k}$, both
+$\dot A$ and $\partial_v\dot A$ have entries in row $k$ bounded
+by $C M_i\theta^{-|k-i|}$, by summing $r_j$ from $i$ to $k$.
+Here the dot is the interpolation derivative. The same normalization
+of $\partial_v A$ gives bounded entries. The inverse of the
+normalized tridiagonal matrix has entries $O(e^{-\alpha|k-l|})$
+for some $\alpha>0$ by (4) of \cite{B}. Differentiate
+$-G\dot A G$ in $v$, using $\partial_v G=-G(\partial_v A)G$.
+After cancelling the normalizations, each of the three products
+at $(i,i)$ is $O(M_i)$ by summing geometric series, with
+$\theta$ sufficiently close to one. Integration along the
+interpolation gives the asserted Lipschitz bound, uniform on
+windows, hence also in the limit.
+
+\section{A current and its upper level sets}
+The central identity uses a first moment of the spectrum and
+a price seen on neither of the two prescribed diagonals.
+Since $XP=LY$ by grounded limits and
+$2Y_{i,i+1}=b_i+b_{i+1}-a_i$, its diagonal gives
+\begin{equation}\label{current}
+\begin{aligned}
+ t H_i\eta_i
+   ={}&2H_i(t-c_i)+R_iw_i(a_i-t)+R_iw_{i-1}(a_{i-1}-t)\\
+      &+R_i z_i(2b_i-t)+R_i(L_0 b)_i.
+\end{aligned}
+\end{equation}
+In particular the last term is an exact difference:
+\[
+ R_i(L_0b)_i=F_i-F_{i-1},\qquad
+ F_i=R_iw_i(b_i-b_{i+1})+b_i-\bo.
+\]
+Here $R_i-R_{i-1}=1/w_{i-1}$. By \eqref{base},
+$\sum_i\la_i|F_i|\lesssim\ra$, so the sum of the last term
+with weights $\la_i$ is $O(\epsilon_0\ra)$.
+
+The inverse inequality $b_i c_i\ge1$ gives
+\[
+ 2b_i-t\ge 2/t-t-2(c_i-t)_+/t^2,\qquad 2/t-t>.29 .
+\]
+Both $R_iw_i$ and $R_iw_{i-1}$ are bounded above and away from
+zero, as is $H_i$, and $e_i$ is bounded. Thus with fixed $c,C>0$
+we obtain
+\begin{equation}\label{charge}
+ t\sum_i\la_i H_i\eta_i
+ \ge c\sum_i\la_i(e_i+f_i)-C\sum_i\la_i
+       \big((c_i-t)_++(t-a_i)_+\big)-C\epsilon_0\ra .
+\end{equation}
+The use of a positive multiple of all of $f_i$ here is harmless
+since the two unfavorable parts are charged separately.
+By \eqref{freq}, replacing $\eta_i$ by $B_i$ costs at most
+$C V^{-2}\ra$. Now \eqref{base} and absorption give the lower
+estimates of \eqref{main} and \eqref{signed}. Their upper
+estimates follow immediately from \eqref{freq} and \eqref{base}.
+
+For \eqref{signed2}, take any nondecreasing $\phi$ with values
+in $[0,1]$, put $\phi_i=\phi(b_i)$, and set
+$\Phi(x)=\int_{\bo}^x\phi(y)\,dy$. Direct summation by edges gives
+\begin{align}
+ \sum_i\la_i\phi_i R_i(L_0b)_i
+ ={}&\sum_i\la_i\left(R_iw_i(\phi_i-\phi_{i+1})(b_i-b_{i+1})
+            +\phi_{i+1}(b_{i+1}-b_i)\right)\notag\\
+ &+\sum_i(\la_{i+1}-\la_i)\phi_{i+1}R_{i+1}w_i(b_{i+1}-b_i).
+                                                              \label{parts}
+\end{align}
+The first product in parentheses is nonnegative. The second term
+in parentheses dominates $\Phi(b_{i+1})-\Phi(b_i)$ by convexity,
+including at a jump. Since $|\Phi(b_i)|\le|b_i-\bo|$, the entire
+right side is bounded below by $-C\epsilon_0\ra$.
+Choose $\phi=\ind_{[\tau,\infty)}$ with $\tau\le t$. In
+\eqref{current} the spine errors vanish, and all sites of positive
+$z_i$ keep their full charge $R_i z_i(2b_i-t)\ge tR_i z_i$.
+The same absorption proves \eqref{signed2}, completing the proof
+of Theorem \ref{one}.
+
+For instance under a stationary law up to common mass scaling,
+with exact spine prices and $z_i(b_i-t)=0$, the unweighted form
+of \eqref{parts} gives at any fixed site
+\[
+ t\E[\phi_i H_i\eta_i]\ \ge\
+ t\phi(t)\E[R_i z_i]
+    +\E\big[R_iw_i(\phi_i-\phi_{i+1})(b_i-b_{i+1})\big].
+\]
+Indeed shifts preserve all terms in normalized units and the
+potential difference has zero expectation. With $\phi=1$ this
+is an equality. In particular the signed first moment on every
+upper level set containing the target is at least its total
+on the line in stationary average.
+
+\section{The signs occur at a single column}
+Apply \eqref{signed2} with $\tau=t$ and $s_i=\infty$.
+By \eqref{base}, for a sufficiently small fixed $\alpha>0$
+the sites
+\[
+                 b_i\ge t,\qquad \eta_i\ge\alpha M_i>0
+\]
+still have $\sum\la_i\eta_i\gtrsim\ra$. The omitted positive
+contribution is at most $C\alpha\ra$, and $H_i\asymp1$.
+At each retained site put $F(v)=D_i(v)/M_i$. It satisfies
+\begin{equation}\label{test}
+ |F(v)|\le C(1+v^2)^{-2},\qquad
+ v^4F(v)\ge\alpha/2\quad (v\ge V),\qquad
+ \int_0^\infty F(v)\,dv\ge0,\qquad
+ \int_0^\infty v^2 F(v)\,dv=0
+\end{equation}
+after increasing $V$ by \eqref{freq}. The integrals use exactly
+\[
+ b_i-\bo=\frac2\pi\int_0^\infty D_i(v)\,dv,\qquad
+ c_i-t=-\frac2\pi\int_0^\infty v^2D_i(v)\,dv ,
+\]
+by the two Green formulas of \cite{R}. In particular they refer
+to the \emph{same} column as the first moment.
+
+These functions have compact closure for uniform convergence on
+compact subsets of $(0,\infty)$, by the Lipschitz estimate after
+\eqref{freq}. Every limit satisfies \eqref{test} by domination.
+Any such function is negative somewhere by its second integral
+and the positive tail. Put $x=\sup\{v:F(v)<0\}$. Then $0<x<V$
+by continuity. If there is no positive value before a negative
+one, $(v^2-x^2)F(v)$ is nonnegative everywhere and strictly positive
+on the tail, contradicting \eqref{test} upon integration.
+Thus there are rational $0<u<v<V$ with $F(u)>0>F(v)$.
+These strict inequalities define open sets on the compact closure.
+A finite subcover and the positive minimum of
+$\max_{(u,v)}\min(F(u),-F(v))$ give uniform margins.
+Decreasing $\kappa$ if necessary proves Theorem \ref{osc}.
+
+To see Corollary \ref{persist}, use the last result of \cite{P}.
+On the given nonbare line every sufficiently far left block of
+some fixed length has a site with $e_i$ bounded below by a
+positive constant. At every center $m'$ sufficiently far left,
+$\ra$ for $\la_i=\exp(-\epsilon_0|i-m'|)$ is therefore bounded
+away from zero. The conclusion of Theorem \ref{osc} has the same
+property. Since $\eta_i$ is bounded, sites at distance greater
+than a fixed radius contribute less than half this lower bound.
+Within that radius some site in $J$ has $\eta_i$ uniformly positive.
+As $|\eta_i|\lesssim M_i$ by \eqref{moment}, the required margin
+follows. The constants here can depend on the line. This is a
+necessary condition for a hypothetical exception to unrestricted
+rigidity. It does not construct one.
+
+\begin{thebibliography}{9}
+\bibitem{A} \emph{Localized rigidity and the cost of a late contact},
+\texttt{ray-localization.md}, Theorem 1.
+\bibitem{B} \emph{Stability inside a block of arbitrary profiles},
+\texttt{ray-block.md}, local estimates in the two directions.
+\bibitem{L} The bare incidence law and crossing,
+\texttt{lambert.tex}.
+\bibitem{M} \emph{Three moments and three frequencies},
+\texttt{ray-moments.md}, uniform high-frequency comparison.
+\bibitem{P} \emph{Unmarked stationary profiles are geometric},
+\texttt{ray-pure.md}, from stationary laws to individual lines.
+\bibitem{R} \emph{Recovering an incidence ray from its column Gram},
+\texttt{ray-rigidity.md}, entries seen from the far right.
+\end{thebibliography}
+\end{document}

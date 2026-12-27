@@ -1,0 +1,610 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.94in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dm}{\,d\mu}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\bo}{b^0}
+\newcommand{\la}{\lambda}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\F}{\mathcal F}
+\newcommand{\K}{\mathcal K}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tr}{\mathsf T}
+\hypersetup{pdftitle={A necessary singularity on a two-sided incidence line}}
+\title[A necessary singularity]{A necessary singularity on a two-sided incidence line}
+\date{Research note}
+\author{Jason Gray and Nick Etz}
+\hypersetup{pdfauthor={Jason Gray and Nick Etz}}
+\begin{document}
+\begin{abstract}
+We reduce a global uniqueness question for the row-two incidence
+equations to linearized equations at a single profile.
+Raise the minimum price of a positive singleton until it cannot
+be raised further. A nongeometric solution would force, on a
+minimal family at that endpoint, both a bounded Jacobi field in
+ratio coordinates and a bounded adjoint field in physical masses.
+The adjoint has nonnegative singleton components, supported at
+the minimum price, and a zero flux condition at every cut.
+The proof passes through finite-dimensional periodic problems
+with nonzero residual, allowing changes of the active set.
+It needs neither a surjectivity assertion on bounded sequences
+nor an assumed periodic solution.
+\end{abstract}
+\maketitle
+
+\section{The obstruction}
+Consider a line of columns $i\in\Z$, with column masses $p_i$,
+edge masses $w_i$ on $(i,i+1)$, and singleton masses $z_i$.
+Assume
+\begin{equation}\label{bounds}
+ 0<p_i\asymp p_{i+1}\asymp w_i,\qquad
+ 0\le z_i\lesssim p_i,\qquad p_{i+n}\le M\rho^n p_i
+        \quad(n\ge0),\quad 0<\rho<1.
+\end{equation}
+Write $P=\diag(p)$, $v_i=\delta_i-\delta_{i+1}$ and
+\[
+ L=\sum_i w_i v_i v_i^\tr+\diag(z),\qquad
+ XPX=L,\quad X>0,\quad Y=X^{-1},
+ \qquad (c_i,a_i,b_i)=(X_{ii},v_i^\tr Yv_i,Y_{ii}).
+\]
+Use principal intervals with both outgoing edges retained as
+connections to ground \cite{R}. Fix
+$t_*=1.2750741255857764\ldots\le t\le1.2751590669$.
+The reference $p_i=q^i,w_i=dq^i,z_i=0$ has $c_i=a_i=t$ and
+$b_i=\bo\le t$, where $T(\sqrt q)=t$ and $d=2q/(1+q)$
+as in \cite{L}. We call this solution and its positive multiples
+bare.
+
+For $\sigma\ge t$ consider the one-sided problem
+\begin{equation}\label{eq}
+          c_i=a_i=t,\qquad b_i\ge\sigma\quad\text{if }z_i>0 .
+\end{equation}
+There is no constraint on $b_i$ when $z_i=0$. The usual problem
+with equality $b_i=t$ on the positive set is included at $\sigma=t$.
+Write
+\[
+ x_i=(l_i,d_i,e_i)=\left(\log\frac{p_{i+1}}{p_i},
+                      \log\frac{w_i}{p_i},\frac{z_i}{p_i}\right),
+ \qquad g(x)_i=(c_i,a_i,b_i),\qquad J_x=g'(x).
+\]
+The prime is the derivative in these three ratio coordinates.
+Section \ref{reg} justifies the derivative and exponential locality
+in both matrix directions. Thus the entrywise transpose $J_x^\tr$
+also acts on bounded sequences.
+
+\begin{theorem}\label{main}
+Suppose a nonbare solution of \eqref{eq} exists at $\sigma=t$.
+There is a \emph{largest} $\sigma$ admitting a nonbare solution.
+At this $\sigma$ there is a compact minimal shift-invariant family
+$\K$ of solutions in ratio coordinates, separated from the bare
+point. For every such minimal family at the maximum the following
+two conclusions hold, possibly at different members.
+\begin{enumerate}
+\item At some $x\in\K$ there is a nonzero bounded ratio variation
+$u=(\dot l,\dot d,\dot e)$ with $(\dot c,\dot a,\dot b)=J_x u$
+satisfying
+\begin{equation}\label{primal}
+ \dot c_i=\dot a_i=0,\qquad
+ \dot b_i=0\ \text{if }e_i>0,\qquad
+ \dot e_i=0\ \text{if }b_i<\sigma,\qquad
+ \dot e_i\dot b_i\ge0 .
+\end{equation}
+
+\item At some $x\in\K$ there are a nonzero bounded list
+$y=(P',W',Z')$ of \emph{absolute} mass variations and a bounded
+scalar list $h$ with
+\begin{equation}\label{dual}
+ \begin{gathered}
+       J_x^\tr y=(0,0,h),\qquad e_i h_i=0,\\
+       Z'_i\ge0,\qquad (b_i-\sigma)Z'_i=0,\qquad Z'_i h_i\ge0 .
+ \end{gathered}
+\end{equation}
+In particular all first-coordinate equations in \eqref{dual}
+hold, even for a single cut. The corresponding physical price
+variations, defined entrywise in Section \ref{flux}, satisfy
+\[
+                \delta c_i=\delta a_i=0,\qquad p_i\delta b_i=h_i .
+\]
+\end{enumerate}
+\end{theorem}
+
+Neither list is required to have a nonzero singleton component.
+The first conclusion allows either sign of $\dot e_i$. The
+second forces a common sign of $Z'_i$ even though the column
+and edge components are unrestricted. Excluding \emph{either}
+field on the indicated nonbare profiles would prove uniqueness
+for \eqref{eq}. The singularity occurs at the extremal threshold,
+which may exceed the starting price. Theorem \ref{main} concerns
+the abstract line. The rank proof for finite cores in \cite{T}
+does not require this reduction.
+
+\section{A common compact set for the one-sided problem}
+
+\begin{lemma}\label{compact}
+All solutions of \eqref{eq}, with arbitrary $\sigma\ge t$, admit
+common constants in \eqref{bounds}. The singleton prices are
+uniformly bounded.
+\end{lemma}
+
+\begin{proof}
+Here are the details of extending the pressure argument of
+\cite{G}. Write $r_i=p_{i+1}/p_i$ and $u_i=w_i/p_i$. We use
+\[
+        1/3.82<r_i<3.82,\qquad 1/2.22<u_i<2,\qquad e_i<.494 .
+\]
+The Gram trials and share bounds in \cite{S} use only nonnegative
+shunts and the spine equations. In detail, write
+$x_i'=-X_{i,i+1}/t$, $g_i'=(b_i-b_{i+1}+t)/(2t)$. The share bounds
+$x_i'p_i\le g_i' w_i$ and $x_{i-1}'p_i\le (1-g_{i-1}')w_{i-1}$
+follow from entries $(i\pm1,i)$ of $XP=LY$ by the nonnegativity
+of $Y$ and its decrease away from the source \cite{C}.
+The diagonal gives
+\[
+      g_i'w_i+(1-g_{i-1}')w_{i-1}+(b_i/t)z_i=p_i .
+\]
+Thus the same upper share bounds hold and $e_i<.494$ follows
+from $x'_i,x'_{i-1}>.253$. The remaining algebra of (2) in
+\cite{S} is unchanged.
+
+Freeze a penalty $\beta_i=\max(b_i,t)$ at each physical site,
+using the prices of the given solution throughout all comparisons.
+These penalties are bounded for each individual list by
+\eqref{bounds} and the form estimates of \cite{R}.
+Use the tail pressure (8) of \cite{U} with the local penalty
+$t(p_j+w_j)+\beta_j z_j$. The comparison in Lemma 4 there is
+unchanged. Indeed on the positive support $\beta_j=b_j$,
+and at a zero shunt $\beta_j\ge b_j$. In the finite trace
+comparison all unchanged masses cancel and on the right the
+pairings pass to the limit by summable domination. The
+site-dependent linear penalty stays fixed in this step.
+
+Include the current shunt in the left input $A_i$ in units
+$p_i=1$, and omit its own penalty in the pressure $V_i$.
+Use $A^\circ,h^\circ$ for the bare input and normalized
+diagonal Green function. With $d\mu=2\,ds/\pi$, set
+\[
+ U_i=\int h^\circ A_i\dm-m-V_i,\qquad
+ m=\int s(A^\circ)'h^\circ\dm,\qquad
+ F_i=h^\circ(A_i-A^\circ).
+\]
+These are $U_i^*$ and $X_i$ of \cite{G} for the new schedule.
+The post-shunt one-step cost $T_i$ satisfies exactly
+\[
+ U_i=T_i+r_i\left[U_{i+1}+(\beta_{i+1}-\bo)e_{i+1}\right].
+\]
+Indeed the next shunt is charged at $\beta_{i+1}$ and its
+contribution to the linear input term is $\bo e_{i+1}$.
+The local expression for $T_i$ is unchanged. It is (3) in
+\cite{D} with input $A_i$ and the separate shunt set to zero.
+The scalar estimates of \cite{D,G} therefore give
+\[
+ T_i\ge .0005(\sqrt{r_i}-\sqrt q)^2,\qquad
+ T_i\ge\norm{F_i}_2^2/800 .
+\]
+The pressure is bounded in column units for each individual
+list by its summable majorant \cite{U}, so telescoping to the
+right gives $U_i\ge T_i$. Keeping the current shunt and using
+the bare future is admissible in the pressure comparison. Hence
+\[
+ U_i\le\int(F_i-\log(1+F_i))\dm\le4.5\norm{F_i}_2^2<46 .
+\]
+Here the middle bound uses only the input estimates of \cite{G},
+and $0\le A_i,A^\circ<2.494$ and $\int (h^\circ)^2\dm<1.6$
+give the last. In particular the upper bound needs no estimate
+of the sum of the future penalties.
+
+Take nine tenths of $T_i\ge U_i/3600$ and one tenth of the
+square-root ratio bound. Since
+$\sup_{r>0}(r-5(\sqrt r-\sqrt q)^2)=5q/4<1-1/4000$, this gives
+\[
+      r_i(1+10^5 U_{i+1})\le(1-1/4000)(1+10^5 U_i).
+\]
+Iteration proves the uniform decay with $M=4600001$. Now
+$L\asymp P$ uniformly by telescoping from the left ground,
+so $X,Y\asymp I$ by the positive square root formula.
+\end{proof}
+
+Nonbare solutions have a positive singleton by the unshunted
+theorem of \cite{P}. Thus $\sigma$ is bounded on the nonbare
+set. By Theorem 2 of \cite{A} there are common $n_0$ and
+$\delta>0$ such that in each nonbare solution sufficiently
+far to the left every interval of length $n_0$ contains an
+$e_i>\delta$. The defect used there is zero under \eqref{eq}.
+Take a sequence of nonbare solutions tending to the supremal
+threshold and translate each sufficiently far back. By the lemma,
+local compactness and continuity of the Green formulas give a
+limit at the supremum, with $\max e_i\ge\delta$ in every
+$n_0$-block. Its shift closure still has that property and admits
+a nonempty compact minimal invariant subset. This proves the first
+assertions of Theorem \ref{main}. In any such family there is a
+positive lower bound on the maximum of $e_i$ on every block of
+some common length, also by compactness and unshunted uniqueness.
+
+\section{Regularity in ratio coordinates}\label{reg}
+We give the local facts used in the finite-dimensional argument.
+They apply also to signed $e$ in a sufficiently small neighborhood
+of the physical profiles.
+
+\begin{lemma}\label{regular}
+On lists with fixed comparison and decay bounds on $p,w$, bounded
+$e$ and a sufficiently small bound on $e_-$, the prices extend
+to a continuously differentiable map in the uniform norm on
+ratio coordinates, with
+\begin{equation}\label{jac}
+            |(J_x)_{ij}|\le C\exp(-\gamma|i-j|).
+\end{equation}
+The constants are uniform after a fixed small enlargement of the
+class. Each price and each derivative entry is continuous for
+coordinatewise convergence within that class. At a periodic
+list of ratios of period $N$, the derivative along periodic
+lists is obtained by summing each input column index modulo $N$.
+\end{lemma}
+
+\begin{proof}
+A sufficiently small uniform neighborhood preserves all needed
+bounds, enlarging the decay base by a factor at most
+$\exp(\|\Delta l\|_\infty)$. Use the proof of the local estimates
+in \cite{B}. For clarity, on grounded windows the unshunted
+Laplacian dominates a fixed positive multiple of $P$, by the
+telescoping argument of \cite{R}. A small negative part of $e$
+preserves this bound with a smaller constant. Thus for $s>0$
+the pencil $A=L+s^2P^{-1}$ is uniformly comparable to the
+diagonal with entries $m_i=p_i+s^2/p_i$, and
+\[
+          |(A^{-1})_{ij}|\le C e^{-\gamma_0|i-j|}/\sqrt{m_i m_j}.
+\]
+Indeed normalize by that diagonal and expand the inverse of
+the tridiagonal matrix in a geometric series after scalar
+rescaling. Each entry has a limit under exhaustion, continuous
+for local convergence by that same series. Integrate against
+$d\mu$ to get $Y$. For fixed indices the integral is continuous
+by domination after setting $p_i=1$. It has a uniform exponential
+bound since $\int 1/m_i\dm=1$.
+
+For one derivative in the ratio coordinate at $k$, keep $p_i$
+fixed. After the same normalization the tridiagonal derivative of
+$A$ has bounded entries and vanishes in rows at distance less
+than $|k-i|-1$ from $i$. Indeed the derivative of $\log p_j$
+in $l_k$ is zero unless the intervening path uses edge $k$,
+and is otherwise $\pm1$. Differentiate the inverse as
+$-A^{-1}(\partial A)A^{-1}$. Summing exponential bounds and
+integrating gives
+\[
+                 |\partial_{x_k}Y_{ij}|\le
+                     C e^{-\gamma_1(|i-j|+|i-k|)} .
+\]
+This also gives convergence and continuity of these entries.
+The inverse $X$ has uniform exponential decay as well. For example
+conjugate $Y$ by the diagonal with entries
+$\exp(\eta\min(|j-i|,N))$ at $j$. The operator changes by
+$O(\eta)$ uniformly in $N$ by the row and column sums, while
+the inverse norm is uniformly bounded. Bound the $i$-th inverse
+column, then let $N$ tend to infinity. Exponential decay and
+$XY=I$ identify all local limits, and
+$\partial X=-X(\partial Y)X$ passes to the limit with a similar
+exponential estimate. This proves \eqref{jac} for the limits
+of finite derivatives. On each row integrate the derivative along
+a short segment of ratio lists, first on windows and then in the
+limit by \eqref{jac}. Uniform continuity of the derivative in
+operator norm follows by truncating the sum of offsets, using
+compactness on centered lists and continuity of the finitely many
+remaining coefficients. This proves the asserted differentiability
+and the periodic assertion follows by absolute convergence.
+\end{proof}
+
+\section{Near returns and the finite extremum}
+
+Fix any minimal family $\K$ in Theorem \ref{main} at the largest
+$\sigma$. Every $x^*\in\K$ admits returns by positive shifts
+$N\to\infty$ locally tending to itself. Indeed the set of forward
+limit points is nonempty, compact and invariant. Repeat
+$x^*_{[0,N)}$ periodically to form $x^N$. Every local limit of
+arbitrary translates of these periodic lists belongs to $\K$.
+For centers at unbounded distance from the seam this follows
+directly from the original blocks. At bounded distance from the
+seam it follows from the return. These lists satisfy common
+comparison and decay bounds. To see decay, choose a fixed length
+$k$ with $M\rho^k<1/4$ on $\K$. Every length $k$ product of
+column ratios on $x^N$ is below $1/2$ for $N$ large by local
+convergence, and decomposition into $k$-blocks suffices.
+The same argument gives a fixed positive lower bound on the
+maximum shunt fraction on each sufficiently long block.
+In particular these statements persist with relaxed constants
+in a fixed small uniform neighborhood.
+
+Take $\sigma_N>\sigma$ tending to $\sigma$. On lists $x$ of
+period $N$, introduce an auxiliary vector $\alpha$ of period $N$
+and the residual
+\begin{equation}\label{res}
+ \F_N(x,\alpha)_i=
+    \big(c_i-t,\ a_i-t,\ \min\{e_i,\sigma_N+\alpha_i-b_i\}\big),
+                   \qquad 0\le\alpha_i\le A .
+\end{equation}
+Choose $A$ large enough that throughout the small neighborhood
+$\sigma_N+A-b_i>e_i+1$. This is possible by Lemma \ref{regular}.
+A zero of \eqref{res} would have $e_i\ge0$ and solve
+\eqref{eq} at $\sigma_N$, with a positive shunt somewhere.
+Thus there are no zeros in that neighborhood.
+On the other hand,
+\[
+       \eta_N=\min_\alpha\norm{\F_N(x^N,\alpha)}_\infty\to0 .
+\]
+Indeed use $\alpha_i=(b_i-\sigma_N)_+$ and take local limits at
+any claimed bad sites. The limiting residual vanishes on $\K$
+by \eqref{eq}. In this argument periodicity of ratios makes the
+prices periodic by invariance under a common rescaling.
+
+Minimize, in the closed small neighborhood and the indicated box,
+\[
+        \norm{\F_N(x,\alpha)}_\infty+
+                     \sqrt{\eta_N}\,\norm{x-x^N}_\infty .
+\]
+At a minimizer $(\bar x^N,\bar\alpha^N)$ the residual is nonzero
+and at most $\eta_N$. Moreover $\norm{\bar x^N-x^N}_\infty
+\le\sqrt{\eta_N}$, so the list variables are interior for
+$N$ large. Let $J_N$ be the periodic derivative of $g$ there.
+
+\begin{lemma}\label{mult}
+There exist $\mu_i\in[0,1]$ and a vector $y^N$ of $\ell^1$ norm
+one on the $3N$ output coordinates such that the square matrix
+\begin{equation}\label{switch}
+ D_N u=(\dot c_i,\dot a_i,(1-\mu_i)\dot e_i-\mu_i\dot b_i)_i,
+ \qquad (\dot c,\dot a,\dot b)=J_N u ,
+\end{equation}
+satisfies
+\begin{equation}\label{almost}
+ \norm{D_N^\tr y^N}_1\le\sqrt{\eta_N},\qquad
+ \mu_i y^N_{3,i}\ge0,\qquad \bar\alpha_i^N\mu_i y^N_{3,i}=0 .
+\end{equation}
+Here $\mu_i=1$ if the price branch of the minimum in \eqref{res}
+is strictly smaller, and $\mu_i=0$ if the shunt branch is
+strictly smaller.
+\end{lemma}
+
+\begin{proof}
+Take the coordinates attaining the residual norm, with the sign
+making each value positive. Use all their signed gradients, with
+both gradients allowed at a tie of the minimum. No coordinate
+occurs with both signs because the residual norm is nonzero.
+Take the convex hull of these gradients, and add the convex hull
+of the active gradients of the norm penalty, using its usual
+dual ball if the argument is zero.
+
+The resulting compact convex set contains a functional nonnegative
+on every feasible direction. Otherwise separate it strictly from
+the closed cone of such functionals. The separating vector is a
+feasible direction by the bipolar theorem and makes all the
+indicated sums strictly negative. Along this direction the first
+directional change of the objective is at most the maximum of
+these sums, including at a tie, contrary to minimality.
+
+Group the coefficients of the residual gradients by signed
+coordinate. They give a vector $y^N$ of $\ell^1$ norm one.
+At a tie take $\mu_i$ to be the fraction on the price branch,
+arbitrary if the coordinate got zero weight. The functional must
+vanish on the $x$ variables and the penalty contributes at most
+$\sqrt{\eta_N}$ in dual norm, giving the norm bound. In the
+$\alpha_i$ variable the functional has coefficient $\mu_i y^N_{3,i}$.
+It must be nonnegative at zero and vanish in the interior.
+At the upper end $\mu_i=0$ by the choice of $A$. This proves
+\eqref{almost}.
+\end{proof}
+
+\section{Two limits of the same matrices}
+By finite-dimensional duality there is $u^N$ with
+$\norm{u^N}_\infty=1$ and $\norm{D_Nu^N}_\infty\le\sqrt{\eta_N}$.
+For a nonsingular matrix this follows from
+$\|D_N^{-1}\|_{\infty\to\infty}=\|(D_N^\tr)^{-1}\|_{1\to1}$,
+and for a singular one take a null vector. Recenter at a
+maximizing coordinate. Pass to coordinatewise limits of the
+periodic extensions of $u^N,\bar x^N,\bar\alpha^N,\mu$. We get a
+nonzero bounded $u$, a member $x$ of $\K$, and lists $\alpha,\mu$.
+By Lemma \ref{regular} the limiting equations are \eqref{switch}
+with zero right side and derivative $J_x$. At each site,
+\begin{equation}\label{logic}
+ \min\{e_i,\sigma+\alpha_i-b_i\}=0,\quad
+ e_i>0\ \Longrightarrow\ \mu_i=1,\quad
+ \sigma+\alpha_i>b_i\ \Longrightarrow\ \mu_i=0 .
+\end{equation}
+Thus the equations give \eqref{primal}.
+
+The transpose requires another choice of centers. Its residual
+bound is in $\ell^1$, and the maximum of $|y^N|$ might itself
+tend to zero. Write $d_N$ for cyclic distance, $Y_i^N$ for
+the sum of absolute values of the three entries of $y^N$ at $i$
+and $E_i^N$ for the analogous sum for $D_N^\tr y^N$. Set
+$\eps_N=\eta_N^{1/4}$ and
+\[
+       (Mv)_i=\max_j e^{-\eps_N d_N(i,j)} v_j
+\]
+for nonnegative vectors on the cycle. We have
+\[
+ \sum_i (M Y^N)_i\ge1,\qquad
+ \sum_i (M E^N)_i\le
+    (1+2/(e^{\eps_N}-1))\sqrt{\eta_N}=o(1).
+\]
+Choose $i$ with $(M E^N)_i\le o(1)(M Y^N)_i$ using the ratio
+of these sums, and $j$ attaining $(M Y^N)_i$. Then for all $k$
+\[
+ Y_{j+k}^N\le e^{\eps_N |k|}Y_j^N,\qquad
+ E_{j+k}^N\le o(1)e^{\eps_N |k|}Y_j^N .
+\]
+Indeed both inequalities follow from the triangle inequality
+for cyclic distance. Divide by $Y_j^N$ and recenter at $j$.
+
+Passing to a subsequence gives a nonzero bounded limiting
+multiplier $v$, normalized to local $\ell^1$ norm one at the
+origin. We again have $x\in\K$ and \eqref{logic}. In the
+transpose product the periodic derivative sums over translates
+of the output index, by simultaneous $N$-periodicity of the
+Jacobian. The bound \eqref{jac} absorbs $e^{\eps_N |k|}$,
+so the limiting transpose product vanishes. In view of the positive
+signs of the first two rows of \eqref{switch}, this says
+\[
+    0=J_x^\tr(v_1,v_2,-\mu v_3)+(0,0,(1-\mu)v_3).
+\]
+Set
+\[
+             y=(-v_1,-v_2,\mu v_3),\qquad h=(1-\mu)v_3 .
+\]
+Then $J_x^\tr y=(0,0,h)$. The vector $y$ cannot vanish since
+that would also give $h=0$ and $v=0$. Equations \eqref{almost}
+and \eqref{logic} imply all signs of \eqref{dual}. In detail,
+$Z'_i>0$ forces $\alpha_i=0,\ \mu_i>0$ and $v_{3,i}>0$, hence
+$b_i=\sigma$ and $h_i\ge0$. This proves the two limiting
+assertions.
+
+\section{Physical variables and the zero flux}\label{flux}
+Let $m_i=(p_i,w_i,z_i)$ and let $H_{ij}$ be the derivative
+of $g_i$ with respect to the three physical masses at $j$.
+Write $J_{i,l_j},J_{i,d_j},J_{i,e_j}$ for the columns of the
+corresponding block of $J_x$. The chain rule gives the three
+columns of $H_{ij}$:
+\begin{equation}\label{physical}
+ \frac{J_{i,l_{j-1}}-J_{i,l_j}-J_{i,d_j}-e_j J_{i,e_j}}{p_j},
+ \qquad \frac{J_{i,d_j}}{w_j},\qquad \frac{J_{i,e_j}}{p_j}.
+\end{equation}
+The symmetry $H_{ij}=H_{ji}^\tr$ holds by passing to the limit
+in the finite Hessian of
+$2\operatorname{Tr}(P^{1/2}LP^{1/2})^{1/2}$, whose gradient on
+internal sites is $g$. The finite derivatives converge by
+Lemma \ref{regular}. Consequently
+\[
+   (p_i+p_j)|H_{ij}|\le C e^{-\gamma|i-j|},\qquad
+   H_{ij}m_j=J_{i,l_{j-1}}-J_{i,l_j}.
+\]
+In particular $\delta g_i=\sum_j H_{ij} y_j$ converges absolutely
+for bounded $y$. This definition does not require $m+\lambda y$
+to be an admissible infinite list for any $\lambda\ne0$.
+Apply \eqref{physical} by transposition to \eqref{dual}. The
+three components are $-e_i h_i/p_i,0,h_i/p_i$, giving the claimed
+variations since $e_i h_i=0$.
+
+There is an extra condition on this physical field. At every
+cut $k$ we have
+\begin{equation}\label{current}
+ \boxed{\quad
+  \sum_{i\le k<j}\big(y_i^\tr H_{ij}m_j-m_i^\tr H_{ij}y_j\big)=0 .
+ \quad}
+\end{equation}
+Indeed $J_{i,l_k}=\sum_{j>k}H_{ij}m_j=-\sum_{j\le k}H_{ij}m_j$
+by telescoping. In the $l_k$ component of $J_x^\tr y$ use the
+first sum at $i\le k$ and the second at $i>k$. Each double sum
+is absolutely convergent by exponential decay. This proves
+\eqref{current}, completing Theorem \ref{main}. Merely subtracting
+neighboring current equations would lose the value of this constant.
+
+\section{Closing at the original price}
+There is a consequence for the usual singleton equalities which
+keeps the price fixed throughout. Mark allowed sites by a binary
+list $S$. Impose
+\[
+  c_i=a_i=t,\qquad
+  e_i=0\quad(i\notin S),\qquad \min(e_i,t-b_i)=0\quad(i\in S).
+\]
+Any solution with $z_i(b_i-t)=0$ admits this labeling, for example
+by taking its positive set. Include the labels when taking limits.
+
+\begin{theorem}\label{closing}
+Let $\K$ be a compact invariant family of such marked solutions,
+with common bounds \eqref{bounds}. Consider on each member the
+operators
+\[
+ u\longmapsto(\dot c_i,\dot a_i,(1-\mu_i)\dot e_i-\mu_i\dot b_i)_i
+\]
+as in \eqref{switch}, allowing every $\mu$ in $[0,1]$ with
+$\mu_i=0$ off $S$ or at $b_i<t$, and $\mu_i=1$ at $e_i>0$.
+If none has a nonzero bounded kernel vector, the following holds.
+
+For some neighborhood of $\K$ in local convergence, every periodic
+ratio list with labels, all of whose translates belong to that
+neighborhood, has a solution of the same period with the same
+labels and price at uniform distance at most $C$ times its
+maximum price residual. Here the three residuals are
+$c_i-t,a_i-t$ and $e_i$ off $S$ or $\min(e_i,t-b_i)$ on $S$.
+The period of the solution may divide the specified period.
+
+In particular every recurrent member of $\K$ is a local limit
+of genuine periodic solutions, by repeating its return words and
+then correcting the ratios.
+\end{theorem}
+
+\begin{proof}
+Take a sufficiently small local neighborhood so all such lists
+have common bounds as in Lemma \ref{regular}, including a fixed
+small uniform neighborhood in ratio coordinates. This uses the
+same fixed-length product test as in the near-return argument.
+At finite periodic lists use the derivative of $g$ on that period.
+Admit every choice of switches from the branches attaining the
+minimum in the residual, including convex combinations at ties,
+and set $\mu_i=0$ off $S$.
+
+After shrinking the local neighborhood, all these finite matrices
+have a common positive lower bound $c$ in the maximum norm.
+Otherwise take lists with translates tending locally to $\K$,
+directions of uniform norm one and images tending uniformly to
+zero. Recenter at a maximum and pass to the limit by
+Lemma \ref{regular}, retaining the switches as well. The limiting
+switches are allowed, and the resulting nonzero bounded kernel
+vector is forbidden. In finite dimensions the same lower bound
+holds for the transposes in the sum norm.
+
+Shrink once more so a fixed uniform ball around each list stays
+in the preceding neighborhood and its initial residual norm
+$\eta$ is small enough that $2\eta/c$ is less than the ball
+radius. Both follow by compactness and local continuity, taking
+all translates into account. Minimize the residual norm plus
+$c/2$ times the uniform displacement within the ball. A minimizer
+lies in its interior, at distance at most $2\eta/c$. A nonzero
+residual would give by the same signed gradient argument as
+Lemma \ref{mult} a transpose direction of sum norm one and
+image of sum norm at most $c/2$, a contradiction. This proves the
+uniform estimate. On return words the initial residuals tend to
+zero by local continuity, which proves the last assertion.
+\end{proof}
+
+Thus failure of unrestricted rigidity at the original price implies
+either a nonbare periodic solution or a bounded field of type
+\eqref{primal} at that very price. Indeed take a minimal family
+in the backward limit of a nonbare solution with its labels.
+It stays away from the bare solution by \cite{A}. If there is
+no such field, Theorem \ref{closing} applies and the approximating
+periodic solutions are nonbare. The tests in \cite{Q} exclude
+periods two through four but supply no uniform period bound.
+This argument gives no realization of an abstract periodic list
+by an optimizer attached to a finite core.
+
+\begin{thebibliography}{10}
+\bibitem{A} \emph{Localized rigidity and the cost of a late contact},
+\texttt{ray-localization.md}, Theorem 2.
+\bibitem{B} \emph{Stability inside a block of arbitrary profiles},
+\texttt{ray-block.md}, local estimates in the two directions.
+\bibitem{C} \emph{Two sharp cut inequalities for incidence Grams},
+\texttt{ray-cuts.md}, controlling the scalar terms.
+\bibitem{D} \emph{An explicit one-step lower bound on conditional pressure},
+\texttt{ray-state.md}.
+\bibitem{G} \emph{Uniform pressure dissipation and finite response moments},
+\texttt{ray-gain.md}.
+\bibitem{L} The bare incidence law and crossing, \texttt{lambert.tex}.
+\bibitem{P} \emph{Unmarked stationary profiles are geometric},
+\texttt{ray-pure.md}, from stationary laws to individual lines.
+\bibitem{Q} Periodic profiles, \texttt{ray-periods.md}.
+\bibitem{R} \emph{Recovering an incidence ray from its column Gram},
+\texttt{ray-rigidity.md}.
+\bibitem{S} \emph{Adjacent Gram entries and mass ratios by finite trials},
+\texttt{ray-shares.md}.
+\bibitem{T} The third derivative at row degree two,
+\texttt{rank-three.tex}.
+\bibitem{U} Conditional pressure and recovery,
+\texttt{ray-response.md}, Lemma 4.
+\end{thebibliography}
+\end{document}

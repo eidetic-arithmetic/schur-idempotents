@@ -1,0 +1,360 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.94in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}{Corollary}[section]
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dm}{\,d\mu}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\dd}{\delta}
+\newcommand{\eps}{\epsilon}
+\hypersetup{pdftitle={Opposite currents at a singular incidence line}}
+\title[Opposite currents]{Opposite currents at a singular incidence line}
+\date{Research note}
+\author{Jason Gray and Nick Etz}
+\hypersetup{pdfauthor={Jason Gray and Nick Etz}}
+\begin{document}
+\begin{abstract}
+On a graded incidence line with a positive shunt in each block
+we obtain estimates on both null fields forced by failure of
+translated rigidity. Each carries a directed quadratic current.
+A positive weighted average over cuts to the right of every site
+is required of the bounded absolute field, a negative average
+over cuts to the left of every site of the bounded ratio field.
+The currents belong to different variations and may even occur
+on different lines. We also give an energy estimate at every
+intermediate power of the mass, and exclude an open band of
+growth exponents around the square root.
+\end{abstract}
+\maketitle
+
+\section{The two currents}
+Let $p_i,w_i>0$ and $z_i\ge0$ be the column, forward edge and
+singleton masses for $i\in\Z$. Throughout this note assume
+\begin{equation}\label{bd}
+ p_i\asymp w_i\asymp p_{i+1},\quad z_i\lesssim p_i,\quad
+ p_{i+k}\le M\rho^k p_i\quad(k\ge0),\quad 0<\rho<1,
+ \quad \inf_i\max_{i\le j<i+m}z_j/p_j>0
+\end{equation}
+for some finite $m$. The last condition is automatic on any
+nonbare minimal family from the extremal obstruction theorem
+\cite{O}. Otherwise centering arbitrarily long blocks of arbitrarily
+small relative shunts gives an unshunted member by compactness.
+The unshunted result \cite{P} makes it bare, contrary to separation.
+This argument also applies to the one-sided singleton bounds in
+\cite{O}.
+
+
+Write $P=\diag p$, $d_i=\delta_i-\delta_{i+1}$ for the coordinate
+difference and
+\[
+ L=\sum_i w_i d_i d_i^\tr+\diag z,\quad
+ XPX=L,\quad Y=X^{-1},\qquad
+ (c_i,a_i,b_i)=(X_{ii},d_i^\tr Yd_i,Y_{ii}).
+\]
+Use the positive square root and principal limits of \cite{R}.
+We need no equations at the base point. For a mass variation
+$y_i=(\dot p_i,\dot w_i,\dot z_i)$ set $v_i=\dot p_i/p_i$,
+\[
+ r_i=(v_{i+1}-v_i,\ (\dot w_i-w_i v_i)/p_i,\
+                         (\dot z_i-z_i v_i)/p_i).
+\]
+The ratio case assumes $r$ bounded, the absolute case assumes
+$y$ bounded. As in \cite{A}, put
+\[
+ \begin{split}
+ N&=X\dot P X-\dot L,\qquad G=G(s)=(L+s^2P^{-1})^{-1},
+ \qquad d\mu=2\,ds/\pi,\\
+ U&=4\int_0^\infty s^2 G N G P^{-1}G\dm,\quad
+ V=U X P=V^\tr,\qquad h_i=\dot b_i .
+ \end{split}
+\]
+Use the following local conditions
+\begin{equation}\label{gauge}
+   U_{ij}=h_i\quad(|i-j|\le1),\qquad z_i h_i=0,\qquad
+                      h_i\dot z_i\ge0 .
+\end{equation}
+They hold for both fields of \cite{O} by the central three diagonals
+identity in \cite{A}. In particular the absolute case uses the
+extra zero-current equation, in addition to the linearized prices.
+Define the \emph{quadratic} current, oriented across cut $k$, by
+\begin{equation}\label{defQ}
+ J_{ij}=X_{ij} V_{ij}(v_j-v_i),\qquad
+ Q_k=\sum_{i\le k<j}J_{ij},\qquad A_i=\sum_{j<i}1/w_j .
+\end{equation}
+Here $A_i\asymp1/p_i$ and $1+\dd\le A_{i+1}/A_i\le C$ for
+some $\dd>0$. Thus this current is distinct from the linear
+condition already used in \eqref{gauge}.
+
+
+\begin{theorem}\label{dir}
+There is a constant $\alpha>1$ depending only on the bounds
+in \eqref{bd} such that at every cut index $l$,
+\begin{align}
+ \sum_{k\ge l}\big(A_k^{-\alpha}-A_{k+1}^{-\alpha}\big)Q_k
+    &>0 &&\text{for an absolute field with }y\ne0, \label{pos}\\
+ \sum_{k< l}\big(A_{k+1}^{\alpha}-A_k^{\alpha}\big)Q_k
+    &<0 &&\text{for a ratio field with }r\ne0 . \label{neg}
+\end{align}
+Both tests require \eqref{gauge}. All sums converge absolutely.
+In the two cases respectively one has $|Q_k|\lesssim1/p_k$ and
+$|Q_k|\lesssim p_k$.
+\end{theorem}
+
+In particular the absolute field has positive current at arbitrarily
+late cuts and the ratio field has negative current at arbitrarily
+early cuts. Reversing either weak sign on the indicated half-line
+would suffice for exclusion. A statement about all cuts individually
+does not follow just by differencing \eqref{pos} or \eqref{neg}.
+
+\section{Powers of the mass}
+Here is a quantitative version. For $0<\theta\le1$ consider a
+variation with
+\[
+ u_i=p_i^{\theta-1}y_i\qquad\text{bounded}.
+\]
+This notation includes the absolute case at $1$. At $\theta=0$
+use instead $u_i=r_i$, accounting for common scaling. The integrals
+and identities below give the interpretation of \eqref{gauge} for
+intermediate powers with $h_i=U_{ii}$.
+
+\begin{theorem}\label{power}
+At each such $\theta$, for some $c,\eps>0$, put
+\[
+ R_i=\sigma_i A_i^{1-2\theta},\qquad
+ \sigma_i>0,\quad \sum_i\sigma_i<\infty,\quad
+                 |\log(\sigma_{i+1}/\sigma_i)|\le\eps .
+\]
+For every field satisfying \eqref{gauge},
+\begin{equation}\label{est}
+ \sum_k (R_k-R_{k+1})Q_k
+ \ \ge\ c\sum_i\sigma_i|u_i|^2+\sum_i R_i h_i\dot z_i .
+\end{equation}
+The constants are uniform on compact subintervals of $(0,1]$.
+In particular there is $\eps_1>0$ such that the only field for
+$|\theta-1/2|\le\eps_1$ is zero.
+\end{theorem}
+
+
+\section{A pointwise Green bound}
+Write $m_i(s)=p_i+s^2/p_i$. We claim
+\begin{equation}\label{G}
+ 0\le G_{ij}(s)\le C e^{-\eta |i-j|}
+                 \min(m_i(s)^{-1},m_j(s)^{-1})
+\end{equation}
+for some $\eta>0$. Indeed $G_{ii}\lesssim m_i(s)^{-1}$ by
+the left path to ground. In the product for the voltage ratio
+$G_{ij}/G_{ii}$ each step away from $i$ costs a factor at most
+one and each arrival at a site with $z_k\ge c_0p_k$ costs at
+most $1-c_1$ by the series rule. Take $c_0,c_1>0$ using
+\eqref{bd}. Now use symmetry. This proof applies also on grounded
+windows. The same majorant holds for $s^2 G P^{-1}G$ since it is
+entrywise bounded by $2G(s/\sqrt 2)$ by the resolvent identity.
+The extra decay in \eqref{G} compared with the voltage bound by
+one will matter for bounded absolute variations.
+
+Write $B=G N G$. In the estimates below the exponential constant
+may decrease a finite number of times. One can take
+$a_i=\sum_k e^{-\eta|k-i|}|u_k|$ with a sufficiently small fixed
+$\eta>0$. For $0<\theta\le1$ we have
+\begin{align}
+ |N_{ij}| &\lesssim a_i e^{-\eta |i-j|}p_i^{1-\theta},\notag\\
+ |B_{ij}| &\lesssim a_i e^{-\eta |i-j|}
+                         m_i(s)^{-\theta}m_j(s)^{-1},\label{NB}\\
+ |U_{ij}| &\lesssim a_i e^{-\eta |i-j|}p_i^{-\theta} .\notag
+\end{align}
+Indeed $|X_{ik}|\lesssim\min(p_i/p_k,p_k/p_i)^2$ by \cite{R},
+so insertion of $(p_k/p_i)^{1-\theta}$ leaves exponential
+decay in $|k-i|$. This proves the first bound, including the
+neighboring terms of $\dot L$ by comparability. For the second
+use the first with indices $k,l$ inside the two Green factors.
+The bound on $G_{ik}$ absorbs $p_k^{1-\theta}$ at the cost
+of retaining just $m_i(s)^{-\theta}$, since $m_k(s)\ge p_k$.
+The exponential factors absorb the convolutions. The same estimate
+applies with $G$ on the right replaced by $s^2 G P^{-1}G$.
+Use $m_i(s)\ge p_i$ and $\int m_j(s)^{-1}\dm=1$ to get the last
+line. All three estimates are valid with absolute values inside
+the products. For the $\theta=0$ convention, the first and last
+bounds hold with the indicated power zero, by subtracting the
+common scaling at the first index before estimating $N$.
+For $B$ at this endpoint use
+\begin{equation}\label{Br}
+  |B_{ij}|\lesssim a_i e^{-\eta|i-j|}
+                        (m_i(s)m_j(s))^{-1/2},
+\end{equation}
+as in (14) of \cite{A}, using the geometric mean of the two
+bounds for $N$.
+
+
+For intermediate powers, finite-support truncations of $y$ therefore
+give entrywise convergence of $N,U$ and $V$, proving symmetry of
+$V$ from \cite{A}. They also identify $\sym U=\dot Y$ and the
+price derivatives by the exponential physical Hessian estimate
+in \cite{O}. In fact on each fixed output row this estimate
+is summable against $p_j^{1-\theta}$ for $0\le\theta\le1$.
+In the ratio case use \cite{A} directly.
+
+For $i\le k<j$, use $V_{ij}=p_j(UX)_{ij}$ with \eqref{NB}.
+For $\theta>0$ we get
+\[
+ |J_{ij}|\lesssim e^{-\eta(j-i)}
+ p_j^{1-\theta}p_i^{-\theta}a_i(|u_i|+|u_j|).
+\]
+Here $p_j/p_i$ is bounded. For $\theta=0$ use the sum of
+the ratio variations between $i$ and $j$ in place of
+$|u_i|+|u_j|$. Since $p_j^{1-\theta}p_i^{-\theta}\lesssim
+p_k^{1-2\theta}$, in either case, possibly decreasing $\eta$ in
+the definition of $a$,
+\begin{equation}\label{Q}
+           \sum_{i\le k<j}|J_{ij}|\lesssim p_k^{1-2\theta}a_k^2 .
+\end{equation}
+All the manipulations use only exponential convolution. For example
+$a_i$ formed with an exponent $\eta_0$ is bounded by
+$e^{\eta|k-i|}a_k$ formed with any $\eta\le\eta_0$.
+
+\section{Positive diagonal weights}
+For the unshunted resistance $A_i$ we have
+$\sym(A L)\succeq0$ on finite supports. In fact its edge weights
+are $w_i(A_i+A_{i+1})/2$ and its shunts are $A_i z_i$, since
+$w_i(A_{i+1}-A_i)=1$. In the present setting this improves to
+\[
+                         \sym(A L)\succeq c A P.
+\]
+The edge weights are bounded below and there is a shunt bounded
+below every $m$ sites. Bound the square at a site by twice the
+square at one such shunt, plus $2m$ times the intervening sum of
+squared edge differences, and sum. Here $A P\asymp I$.
+
+There is consequently $\alpha>1$ so that for any positive
+diagonal $R$ satisfying
+\begin{equation}\label{tilt}
+             |\log(R_{i+1}/R_i)|\le \alpha\log(A_{i+1}/A_i)
+\end{equation}
+one has
+\begin{equation}\label{anti}
+                         \sym(R L)\succeq c' R P .
+\end{equation}
+Indeed after congruence by $(RP)^{-1/2}$ the diagonal is
+independent of $R$ and the off-diagonal is
+\[
+ -\frac{w_i}{\sqrt{p_i p_{i+1}}}
+                  \cosh\!\left(\tfrac12\log(R_{i+1}/R_i)\right).
+\]
+For $\alpha=1$ use absolute values of the test vector and the
+previous bound. The perturbation in the tridiagonal coefficients
+is uniformly $O(\alpha-1)$. This proves \eqref{anti} for $\alpha$
+close enough to one. It covers the weights of Theorem \ref{power}
+if $\eps$ is small.
+
+
+\section{Coercivity and summation by cuts}
+For either endpoint convention or an intermediate power assume
+\eqref{tilt} and $\sum_i R_i p_i^{1-2\theta}<\infty$. The matrix
+identity (13) of \cite{A} gives
+\begin{align}
+ \sum_i R_i(N U^\tr)_{ii}
+ &=4\int_0^\infty s^4\sum_{ij}\frac{R_i B_{ij}^2}{p_i p_j}\dm
+   +4\int_0^\infty s^2\sum_j
+   \frac{B_{\cdot j}^\tr\sym(R L)B_{\cdot j}}{p_j}\dm .
+                                                        \label{energy}
+\end{align}
+To verify it, expand $U$ and write $N G=(L+s^2P^{-1})B$.
+The row products before this substitution are absolutely integrable
+and summable by \eqref{NB}, with total bounded by a constant times
+$\sum_i R_i p_i^{1-2\theta} a_i^2$. For the part involving $L$,
+the tridiagonal bound reduces absolute convergence to
+\[
+ \int_0^\infty s^2 \sum_{ij}\frac{R_i p_i}{p_j} B_{ij}^2\dm
+                 \lesssim \sum_i R_i p_i^{1-2\theta}a_i^2 .
+\]
+For $\theta>0$ use \eqref{NB}, $m_i(s)\ge p_i$ and
+$\int s^2 m_j(s)^{-2}\dm=p_j/2$. For $\theta=0$ use
+\eqref{Br} with $s^2/m_j(s)\le p_j$. These bounds justify
+\eqref{energy}, including \eqref{anti} by finite truncation.
+
+
+The first integral in \eqref{energy} controls, for each fixed $n\ge0$,
+\begin{equation}\label{Nlower}
+                  \sum_i (R_i/p_i)|N_{i,i+n}|^2
+\end{equation}
+up to a constant depending also on $n$. Indeed
+$N=(L+s^2P^{-1})B(L+s^2P^{-1})$. On $p_i\le s\le 2p_i$ its
+$(i,i+n)$ entry uses at most nine entries of $B$ with coefficients
+$O_n(p_i^2)$, while $s^4R_k/(p_k p_l)\asymp_n p_i^2 R_i$
+on those entries $(k,l)$. Integrate and use bounded overlap.
+Thus a zero left side in \eqref{energy} forces $N=0$ and hence
+$u=0$ by the finite-diagonal estimates \cite{R,F} in the bounded
+norm. These apply to independent entries of the tridiagonal
+variation, since its diagonal and upper diagonal recover
+$\dot w,\dot z$ by a bounded local formula in the given weights
+when $\theta>0$. For $\theta=0$ use (9) of \cite{R} directly.
+
+Under \eqref{gauge}, subtract $v_iL$ from both terms of $N$ in
+row $i$. Since $V=UXP$,
+\[
+     (N U^\tr)_{ii}=\sum_j J_{ij}-h_i\dot z_i .
+\]
+In particular $h_i\dot z_i=h_i(\dot z_i-v_i z_i)$ in the ratio
+case. Antisymmetry and \eqref{Q} now give
+\begin{equation}\label{sumQ}
+ \sum_i R_i(N U^\tr)_{ii}+\sum_i R_i h_i\dot z_i
+       =\sum_k(R_k-R_{k+1})Q_k .
+\end{equation}
+To obtain Theorem \ref{dir}, in the absolute case put
+$R_i=\min(A_l^{-\alpha},A_i^{-\alpha})$. In the ratio case use
+$R_i=\min(A_l^\alpha,A_i^\alpha)$. Both obey \eqref{tilt}
+and the summability required above, by $\alpha>1$. Equation
+\eqref{sumQ} is strictly positive if $u\ne0$, proving both signs.
+
+
+Finally take $R$ from Theorem \ref{power}. In \eqref{Nlower}
+the coefficient $R_i/p_i$ is comparable to
+$\sigma_i p_i^{2\theta-2}$. For finitely many offsets these
+sums together control $\sum_i \sigma_i|u_i|^2$. To see this,
+apply the unweighted finite-diagonal estimate in the square norm
+to $\sqrt{\sigma_i}u_i$. The linear map from $u$ to each fixed
+diagonal $(p_i^{\theta-1} N_{i,i+n})_i$ has exponentially decaying
+coefficients by the first bound in \eqref{NB}. Thus its commutator
+with multiplication by $\sqrt\sigma$, applied to $u$, has norm at
+most $C\eps\|\sqrt{\sigma}u\|_2$ by
+\[
+ \left|\sqrt{\sigma_i/\sigma_j}-1\right|
+         \le \eps |i-j|e^{\eps |i-j|}.
+\]
+Absorb the error. For uniformity on a compact subinterval of
+$(0,1]$, the offset choice and constants in (3) of \cite{F}
+are uniform there by the bounds on $\rho^{n(2-\theta)}$ and
+$\rho^{n\theta}$. This proves \eqref{est}.
+
+When $\theta$ is near $1/2$,
+\[
+ |R_k-R_{k+1}|\lesssim (\eps+|1-2\theta|)R_k .
+\]
+By \eqref{Q} the absolute value of the left side of \eqref{est}
+is at most
+$C(\eps+|1-2\theta|)\sum_k\sigma_k a_k^2$.
+The latter sum is at most $C'\sum_k\sigma_k|u_k|^2$ by the
+same exponential convolution estimate. Choose
+$\sigma_k=e^{-\eps|k|}$ for a sufficiently small $\eps>0$ and
+take $|1-2\theta|$ small enough. Then $u=0$, finishing
+Theorem \ref{power}.
+
+
+\begin{thebibliography}{9}
+\bibitem{A} \emph{A local matrix for a Jacobi field on the weighted
+line}, \texttt{ray-angular.md}, Propositions 1 and 2.
+\bibitem{F} \emph{Two observations far to the right recover absolute
+mass variations}, \texttt{ray-far.md}, estimates (1)--(4).
+\bibitem{O} \emph{A necessary singularity on a two-sided incidence
+line}, \texttt{ray-obstruction.tex}, Theorem 1.1 and the physical
+current.
+\bibitem{P} \emph{Unmarked stationary profiles are geometric},
+\texttt{ray-pure.md}, including the reduction to individual lines.
+\bibitem{R} \emph{Recovering an incidence ray from its column Gram},
+\texttt{ray-rigidity.md}, Theorem 2 and the Green estimates.
+\end{thebibliography}
+\end{document}

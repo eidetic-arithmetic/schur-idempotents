@@ -1,0 +1,545 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.94in]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dm}{\,d\mu}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\la}{\lambda}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Om}{\mathcal O}
+\hypersetup{pdftitle={Recovering a graded incidence line by scaling its tail}}
+\title[Recovery by scaling a tail]{Recovering a graded incidence line by scaling its tail}
+\date{Research note}
+\author{Jason Gray and Nick Etz}
+\hypersetup{pdfauthor={Jason Gray and Nick Etz}}
+\begin{document}
+\begin{abstract}
+We split a line at one positive singleton, assigning its mass
+first to one side and then to the other. For each split we vary
+a single scalar, the common scale of the right side. The two
+resulting pressure curves determine the whole Jacobi matrix.
+Only the derivatives at one scale of arbitrarily sparse unbounded
+orders are needed. For a line with common column price this recovers
+the individual masses on both sides, without knowing the other
+available marks. The interaction has a complete Bernstein
+representation whose density at the origin separates the two
+responses. We also prove a uniform inverse estimate from four
+scalar curvatures per site, including a version without any price
+or singleton hypothesis.
+\end{abstract}
+\maketitle
+
+\section{Measuring at one cut}
+
+Write $p_i,w_i,z_i$ for column, forward edge and singleton masses
+on $\Z$. We assume
+\begin{equation}\label{bd}
+ p_i\asymp p_{i+1}\asymp w_i>0,\qquad 0\le z_i\lesssim p_i,\qquad
+ p_{i+m}\le M\rho^m p_i\quad(m\ge0),\quad 0<\rho<1 .
+\end{equation}
+Put $P=\diag p$, $v_i=\delta_i-\delta_{i+1}$ and
+\[
+ L=\sum_i w_i v_i v_i^\tr+\diag z,\qquad S=P^{1/2}LP^{1/2}.
+\]
+We use the closed form on the domain of $P$, with finitely
+supported vectors as a core, as in \cite{R,J}. In particular
+$L\asymp P$ as forms by summing differences from the left.
+The column price $c_i$ satisfies $p_i c_i=(\sqrt S)_{ii}$.
+
+Fix a cut column $i$ and write $p=p_i$. Denote the admittances
+entering from the left and the right by $J_i(s),K_i(s)$, with
+shunts $s^2/p_j+z_j$ at $j\ne i$. For example
+\[
+ J_{i+1}(s)=w_i-\frac{w_i^2}{w_i+J_i(s)+z_i+s^2/p_i}.
+\]
+Use grounded limits and set $x=s^2$. Choose one of the following
+splits.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+ & $A(x)$ & $C(x)$\\
+\midrule
+$-$ & $J_i(s)$ & $s^2/p+z_i+K_i(s)$\\
+$+$ & $J_i(s)+z_i$ & $s^2/p+K_i(s)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In both, the left side retains the incoming edge. Scale all
+masses on the right by $r>0$, including $p$. Define
+\begin{equation}\label{E}
+ E(r)=\int_0^\infty
+       \log\left(1+\frac{A(s^2)}{r C(s^2/r^2)}\right)\dm,\qquad
+ d\mu=2\,ds/\pi .
+\end{equation}
+This is the interaction part of the conditional pressure.
+In fact the pressure with the left side removed scales linearly
+in $r$, and changing the input from zero to $A$ adds exactly
+\eqref{E} by the rank-one determinant identity \cite{J}. All
+frozen linear charges on the two sides add at most an affine
+function of $r$. The derivatives of orders at least two are
+therefore accessible from the pressure itself.
+
+
+\begin{theorem}\label{single}
+At a cut with $z_i>0$, fix any $r_0>0$ and measure
+\[
+ (E^-)^{(n)}(r_0),\qquad (E^+)^{(n)}(r_0)
+\]
+on any unbounded sets of positive integer orders, possibly different.
+These measurements determine all entries of $S$. If $c_j=t$
+for all $j$, with $t$ specified, they determine all three mass
+lists. There are no conditions on edge or singleton prices.
+\end{theorem}
+
+In particular use column units at each cut, dividing $E$ by $p_i$.
+If two positive singletons give identical data in these units
+and the column price is constant, the entire triple of ratios
+\begin{equation}\label{coord}
+ y_i=(\log r_i,\log u_i,e_i),\qquad
+ r_i=p_{i+1}/p_i,\quad u_i=w_i/p_i,\quad e_i=z_i/p_i
+\end{equation}
+is periodic with a period equal to the separation of the cuts.
+This follows by applying the theorem to the two translates.
+One needs no recurrence hypothesis on the allowed marks.
+The short-period exclusions of \cite{P} apply with their price
+hypotheses. Theorem \ref{finite} below will instead use just
+two scales per split, measuring at every cut.
+
+\section{The interaction measure}
+
+\begin{theorem}\label{pick}
+For either split there is a unique positive measure $\nu$ on
+$(0,\infty)$ with $\int(1+a)^{-1}\,d\nu(a)<\infty$ such that
+\begin{equation}\label{rep}
+                 E(r)=\int\frac{r}{r+a}\,d\nu(a).
+\end{equation}
+Put $B(v)=p C(1/v)-1/v$. Near $a=0$ the measure has the density
+\begin{equation}\label{dens}
+ \frac{d\nu}{da}=\frac2\pi\sqrt{\frac{h(-a)}a},\qquad
+ h(r)=p A(-rh(r))+r B(-r/h(r)),
+\end{equation}
+where $h$ is analytic near zero and $h(0)=p A(0)>0$.
+\end{theorem}
+
+\subsection{The upper half-plane argument}
+First take a finite grounded interval. The energy
+$2\operatorname{Tr}\sqrt S$ equals
+$\operatorname{Tr}|D^{1/2} M D^{1/2}|$, where $M$ is the
+symmetric bipartite matrix with the signed incidence matrix in
+its upper right block and $D$ lists all the masses on both
+parts. Omit zero rows of the weighted incidence matrix. Write
+$D=D_L+r D_R$ using disjoint coordinate sets, and let $f(r)$
+denote this energy.
+
+The function $f$ continues analytically to the upper half-plane
+with nonnegative imaginary part. Indeed, for $0<\arg r=\theta<\pi$
+the nonzero eigenvalues of $D^{1/2}MD^{1/2}$ lie in the sector
+$[0,\theta]$ of arguments and its negative. To see this use
+$M u=\la D^{-1}u$ and pair with $u$. The denominator $u^*D^{-1}u$
+is nonzero with argument in $[-\theta,0]$. Zero has no generalized
+eigenvector of rank two since $M v=D^{-1}u$, $M u=0$ would
+contradict this same nonvanishing. Thus twice the sum in the first
+sector, defined by local spectral projections, gives the stated
+continuation. Bipartite symmetry and the corresponding argument
+near each positive real $r$ identify its real boundary values.
+
+By the Herglotz representation, the representing measure for this
+continuation is carried by $(-\infty,0]$. The function is real
+analytic on the positive axis. Subtract the representation at
+$\eps>0$ from the one at $r>\eps$ and let $\eps$ decrease to zero.
+Since $f(0+)$ is finite, monotone convergence excludes an atom
+at zero and gives
+\[
+ f(r)=f(0+)+b r+\int_{(0,\infty)}\frac{r}{r+a}\,d\nu(a)
+\]
+with $\nu$ the reflected measure divided by $a$. Here
+$b=\lim_{r\to\infty}f(r)/r$ by dominated convergence.
+These two affine terms are precisely the disconnected energies
+on the two sides, by continuity in finite dimensions. A row
+crossing the cut remains on the left as an edge to ground. A
+singleton moved to the left at the cut has no left column, hence
+adds zero to the disconnected energy. Eliminating the left block
+in the integral of $\log\det(I+S/s^2)$ gives \eqref{E} for the
+difference, proving \eqref{rep} on the interval.
+
+
+The limit of the interactions exists by grounded exhaustion,
+dominated by the integral of $\log(1+r p(w_{i-1}+z_i)/s^2)$.
+In particular $E(r)=O(\sqrt r)$ at both ends. Take a weak limit
+of the finite measures $(1+a)^{-1}d\nu(a)$ on $[0,\infty]$,
+using boundedness at $r=1$. The two possible endpoint atoms
+would add a nonnegative constant and a nonnegative linear term.
+The square-root bound excludes both. This proves \eqref{rep},
+with uniqueness by Stieltjes inversion of $E(r)/r$.
+
+\subsection{An analytic separation at small scale}
+
+The function $A(x)$ is analytic at zero. Indeed the left principal
+restriction $S_-$ of $S$ is bounded below by a positive constant,
+by \eqref{bd} and the form bound. We have
+\[
+ J_i(\sqrt x)=w_{i-1}-w_{i-1}^2p_{i-1}
+               [(S_-+xI)^{-1}]_{i-1,i-1}.
+\]
+Also $A(0)\ge(\sum_{j<i}1/w_j)^{-1}>0$. The analogous right
+restriction $S_+$ on $j>i$ is bounded. Thus
+\[
+ K_i(1/\sqrt v)=w_i-v w_i^2p_{i+1}
+               [(I+vS_+)^{-1}]_{i+1,i+1}
+\]
+is analytic at zero as a function of $v$, and so is $B$.
+They have real analytic continuations along the positive axis.
+The implicit function theorem now gives the stated $h$.
+
+We claim
+\begin{equation}\label{exp}
+                   E(r)=2\sqrt{r h(r)}+D(r)
+\end{equation}
+with $D$ analytic near $0$. Subtract $\log(1+rh(r)/x)$
+in the integral, using the elementary log integral. The remainder
+is the integral of
+\begin{equation}\label{rem}
+ \log\frac{x+rp A(x)+r^2 B(r^2/x)}{x+rh(r)}
+             -\log\left(1+\frac{r^2}x B(r^2/x)\right).
+\end{equation}
+Split at $s=M_1 r$ and $s=\delta$, with $M_1$ sufficiently large
+and $\delta$ sufficiently small, for small positive $r$.
+
+On the first part put $s=r u$. Formula \eqref{rem} becomes
+\[
+ \log\frac{p A(r^2u^2)+r(u^2+B(1/u^2))}{h(r)+r u^2}
+                 -\log(1+B(1/u^2)/u^2).
+\]
+The first term is uniformly analytic for $0<u<M_1$, since
+$B(1/u^2)$ is bounded there. The second is independent of $r$,
+nonnegative before subtraction and integrable by the same bound.
+The Jacobian contributes $r$. On the last part $s\ge\delta$,
+the original remainder is analytic in a common disk, bounded
+by a constant times $s^{-2}$ there, since $A$ is bounded on the
+positive axis.
+
+On the middle part put $v=r^2/x$. The first logarithm's argument
+in \eqref{rem} factors exactly as
+\begin{equation}\label{factor}
+ 1+rp A^{[1]}(x,-rh(r))
+                  +\frac{rv}{h(r)} B^{[1]}(v,-r/h(r)).
+\end{equation}
+Here $f^{[1]}$ is the divided difference, using $f'$ on the
+diagonal. The identity follows by subtraction of \eqref{dens}.
+Both logarithms are now analytic in the three independent variables
+$r,x,v$ at zero. Integrate their convergent series using
+\[
+ \int_{M_1r}^{\delta} s^{2j}(r/s)^{2k}\,ds
+   =\frac{\delta^{2j+1}(r/\delta)^{2k}
+        -M_1 r(M_1 r)^{2j} M_1^{-2k}}{2j-2k+1}.
+\]
+The denominator never vanishes, and both endpoint series converge
+normally on a small disk by choosing $\delta^2,M_1^{-2}$ inside
+the polydisk and then reducing the radius for $r$. This proves
+\eqref{exp}. In particular the small scales of all the future
+masses cause no additional fractional powers.
+
+Apply Stieltjes inversion to $E(r)/r$ on the negative axis near
+zero. The continued square root in \eqref{exp} has positive
+imaginary part on the upper lip and $D(-a)$ is real. The limits
+are locally uniform away from zero, giving \eqref{dens} and
+completing the proof of Theorem \ref{pick}.
+
+
+\subsection{A sharp scalar bound from the tangent}
+At unit scale put $d=E'(1)$, $V=E(1)-d$. Both are positive.
+For a price solution with all active right prices charged at their
+actual values, $d$ is the negative of the disconnected right
+pressure and $V$ is the optimized conditional pressure. Indeed
+the pressure on varying just the right scale is $E(r)$ plus
+$r$ times the disconnected pressure. Its derivative at $1$
+vanishes by \cite{J}, using frozen singleton charges if necessary.
+
+For all $r>0$,
+\begin{equation}\label{tan}
+ \frac{r(V+d)^2}{rV+d}\ \le\ E(r)\ \le\ V+rd,\qquad
+ 0\le V+rd-E(r)\le\frac{Vd(r-1)^2}{rV+d}.
+\end{equation}
+For the first bound use the probability measure
+$d\nu(a)/((1+a)(V+d))$. The variable $u=(1+a)^{-1}$ has mean
+$V/(V+d)$ and $E(r)/(V+d)$ is the mean of $r/(1+(r-1)u)$.
+Apply Jensen's inequality. The upper bound follows by concavity.
+Both bounds are strict off $r=1$ by \eqref{dens}, and the lower
+bound is sharp for the general representation \eqref{rep} by
+a one-atom measure. In particular
+$0<-E''(1)<2Vd/(V+d)$ by the strict variance inequality.
+These are scale variations at one split. Optimality under those
+variations alone supplies no price equations for individual sites.
+
+\section{Recovering the line}
+
+For $n\ge1$ put
+\[
+ M_n=(-1)^{n+1}\frac{r_0^n}{n!}E^{(n)}(r_0)
+    =\int\frac{a}{r_0+a}\left(\frac{r_0}{r_0+a}\right)^n\,d\nu(a).
+\]
+Suppose two lists give different germs $h$. Write
+$\sqrt{h_1(-a)}-\sqrt{h_2(-a)}=c a^k+O(a^{k+1})$ with $c\ne0$.
+Then
+\begin{equation}\label{mom}
+ M_{n,1}-M_{n,2}\sim
+ \frac{2c}{\pi}\Gamma(k+3/2) r_0^{k+1/2} n^{-k-3/2}.
+\end{equation}
+Indeed the part away from zero is exponentially small by the
+integrability in Theorem \ref{pick}. On the remaining small interval
+use \eqref{dens}, substitute $a=r_0 v/n$ and dominate the rescaled
+integrand by a constant times $v^{k+1/2}e^{-v/2}$.
+This proves that even an unbounded subsequence determines $h$.
+It also gives a successive reconstruction by subtracting the
+previous Taylor terms of the density on a small fixed interval
+before taking each limit.
+
+\begin{proof}[Proof of Theorem \ref{single}]
+Write
+\[
+ a(x)=p J_i(\sqrt x),\qquad b(v)=p K_i(1/\sqrt v),\qquad d=p z_i .
+\]
+Denote the germs from the two splits by $h,k$, respectively.
+By \eqref{dens},
+\[
+ h=a(-rh)+r[b(-r/h)+d],\qquad
+ k=a(-rk)+d+r b(-r/k).
+\]
+Hence $a(0)=h(0)$ and $d=k(0)-h(0)>0$. At each order $m\ge1$
+the two new Taylor coefficients $a_m,b_{m-1}$ have matrix
+\[
+ \begin{pmatrix}
+ (-h(0))^m&(-1/h(0))^{m-1}\\
+ (-k(0))^m&(-1/k(0))^{m-1}
+ \end{pmatrix}.
+\]
+Its determinant is nonzero since $k(0)>h(0)>0$. Thus both
+germs are recovered, hence both functions along the positive
+axis by real analyticity. The two units of measurement must agree
+in this argument.
+
+The limits $a(\infty),b(0)$ give $p w_{i-1},p w_i$. Adding
+these and $d$ gives $S_{ii}$. Further,
+\[
+ a(\infty)-a(x)=S_{i,i-1}^2[(S_-+xI)^{-1}]_{i-1,i-1}
+\]
+and the corresponding formula holds for $b(0)-b(1/x)$ on the
+right. Multiplying by $x$ and letting $x\to\infty$ gives the two
+squared couplings. Since the off-diagonal signs are negative
+and the couplings do not vanish, the successive Schur complements
+of \cite{J} recover both principal Jacobi matrices. The specified
+column price then gives $p_j=(\sqrt S)_{jj}/t$. The off-diagonals
+give $w_j$, and the diagonals yield $z_j$.
+\end{proof}
+
+There is also a one-sided consequence at \emph{any} cut. In a
+single split, if $C$ is known, it gives $p$ and $B$, so that $h$
+determines $A$ by \eqref{dens}. Conversely if $A$ is known, first
+recover $p=h(0)/A(0)$ and then $B$. The two argument maps
+$r\mapsto-rh(r),-r/h(r)$ have nonzero derivatives at zero.
+In particular one can measure against a fixed known geometric
+tail to determine the actual input, without assuming the tail
+is an optimizer at that input.
+
+
+\section{A fixed number of measurements per site}
+
+We now use the units $p_i=1$ separately at each site, dividing
+the interaction by the original $p_i$. Write $E_i^\pm$ for the
+two functions in these units. Allow the option of adding a fixed
+$\eta\in\{0,1\}$ to $A$ in the $+$ measurement only, in these
+same units. This is a specified extra conductance to ground and
+requires no extra singleton in the underlying line. Define
+\begin{equation}\label{probes}
+ F_i^\pm(r)=-2 r^{3/2}(E_i^\pm)''(r),\qquad
+ T_i^\pm(\eps)=\left(2 F_i^\pm(\eps)-F_i^\pm(2\eps),\
+        \frac{F_i^\pm(2\eps)-F_i^\pm(\eps)}{\eps}\right).
+\end{equation}
+Let $T(\eps)$ be the list of both pairs.
+
+\begin{theorem}\label{finite}
+Fix common bounds in \eqref{bd}. With $\eta=1$ there exist
+$\eps_0,c,C>0$ such that for any two profiles and $0<\eps<\eps_0$,
+\begin{equation}\label{bi}
+ c\|y-\widetilde y\|_\infty
+ \le \|T(\eps)-\widetilde T(\eps)\|_\infty
+ \le C\|y-\widetilde y\|_\infty .
+\end{equation}
+With $\eta=0$ the same assertion holds if for some fixed $m,\delta>0$
+the first profile has $\max_{i\le j<i+m}e_j\ge\delta$ in every
+block. The constants may then also depend on $m,\delta$.
+No price equations are used.
+\end{theorem}
+
+In particular the natural measurements suffice on the minimal
+families forced by a failure of unrestricted rigidity in
+\cite{O}. In that case \eqref{bi} even allows comparison with a
+profile having no shunts. For any fixed $\eps$ in the theorem,
+periodicity of the four curvature sequences forces periodicity
+of the ratios. We give the precise limiting version after the proof.
+
+\subsection{Uniform control of the analytic remainder}
+
+We need Lipschitz bounds in the uniform norm of \eqref{coord}.
+Write $d_y=\|y-\widetilde y\|_\infty$. We claim, for each split,
+that the analytic functions $h(r)$ and $D(r)-rD'(0)$ in
+\eqref{exp} are bounded on a common disk and their differences
+there are $O(d_y)$. All constants are independent of the cut.
+The linear term is removed because the low-frequency contribution
+from the disconnected right part need not have a uniform
+Lipschitz bound at a vanishing static right admittance.
+
+Here are details for the input functions. Interpolate linearly
+in $y$, keeping $p_i=1$. The profile bounds persist, since
+all mass ratios interpolate geometrically. Along this path,
+\[
+ |\dot p_j|+|\dot w_j|+|\dot z_j|
+           \lesssim (1+|i-j|)p_j d_y .
+\]
+On the left use $Q=P^{-1/2}LP^{-1/2}$ restricted to $j<i$.
+This is a bounded uniformly positive tridiagonal matrix depending
+locally and smoothly on the ratios. The resolvent in the formula
+for $J_i$ can be written
+\[
+ (S_-+xI)^{-1}=P_-^{-1}(Q+xP_-^{-2})^{-1}P_-^{-1}.
+\]
+Here $P_-$ denotes the left restriction. Both $P_-^{-1}$ and
+its derivative are bounded, the latter by $O(d_y)$ by
+\eqref{bd}. This proves the required bounds for $A$ on a small
+complex disk. For real $x\ge0$, put $D_j=1+x/p_j^2$. We have
+\[
+ |[(Q+xP_-^{-2})^{-1}]_{jk}|
+       \lesssim e^{-\gamma|j-k|}/\sqrt{D_jD_k}.
+\]
+Indeed the matrix divided on both sides by $\diag(\sqrt D)$ has
+spectrum in a fixed compact subinterval of $(0,\infty)$.
+Expand its inverse by a geometric series and use tridiagonality.
+The derivative of $x/p_j^2$ costs at most $2|i-j|D_j d_y$.
+Differentiating the inverse therefore gives the same uniform
+Lipschitz bound for the needed boundary entry, hence for $A$
+on the positive axis.
+
+On the right $S_+$ and its derivative are bounded, the derivative
+by $O(d_y)$, by the forward decay in \eqref{bd}. This gives the
+analytic bounds for $B$ on a fixed disk. To bound $B(1/u^2)$
+for all real $u>0$, apply unit voltage at $i$, initially on a
+finite grounded right interval. The voltages $V_j$ obey
+$0\le V_j\le1$ and
+$(u^2/p_j)V_j\le w_{j-1}+w_j\lesssim p_j$ for $j>i$ by the
+node equation. Differentiate the minimum electrical energy with
+the voltages held fixed at the minimizer. The terms due to a
+change of any mass at $j$ cost $O((1+|j-i|)p_j d_y)$, including
+the term with $u^2/p_j$. Summing and passing the Lipschitz
+estimate to the limit proves the assertion on the positive axis.
+
+
+Since $A(0)$ is bounded above and below by positive constants,
+the implicit equation in \eqref{dens} is uniformly contractive
+in $h$ close to $A(0)$ on a small disk in $r$. Its solutions
+differ by $O(d_y)$ there, for example by iteration in a common
+complex neighborhood of the positive interval of initial values.
+In the proof of \eqref{exp}, the only term without an immediate
+Lipschitz bound is the integral of the second logarithm on
+$0<s<M_1r$. It is exactly linear in $r$ after changing variables.
+For the first logarithm on that part, the numerator and denominator
+are within $O(|r|)$ of $A(0)$ on a common complex disk, uniformly
+in real $u\in(0,M_1)$. Their differences between profiles are
+$O(d_y)$ there. Thus the principal logarithms differ by $O(d_y)$,
+which integrates to $O(|r|d_y)$ with the Jacobian. No complex
+extension in $u$ is used. On the last part the difference of
+the logarithms in \eqref{rem} between profiles is bounded by
+$O(|r|s^{-2}d_y)$ on the same reduced disk. In \eqref{factor}
+use Cauchy bounds on smaller disks for the divided differences
+and then for the coefficients of the three-variable series.
+In particular their differences are bounded by
+$C d_y R_1^{-n} R_2^{-j} R_3^{-k}$ in degrees $n,j,k$, for
+common radii $R_l>0$. Take $\delta^2<R_2$, $M_1^{-2}<R_3$
+in the endpoint summation. This proves the claim, reducing
+the disk once to subtract the remaining linear coefficient.
+
+\subsection{Inverting the first two coefficients}
+
+Write $h_0=h(0)$ and $h_1=h'(0)$ separately for each split.
+The expansion \eqref{exp} and the preceding bounds imply
+\[
+ -2r^{3/2}E''(r)=\sqrt{h_0}
+                  -\frac{3h_1}{2\sqrt{h_0}}r+O(r^{3/2}),
+\]
+with error differences $O(r^{3/2}d_y)$.
+Hence \eqref{probes} differs from
+$(\sqrt{h_0},-3h_1/(2\sqrt{h_0}))$ by an error with Lipschitz
+constant $O(\sqrt\eps)$. This pair and $(h_0,h_1)$ are uniformly
+equivalent for differences since $h_0$ stays bounded away from
+zero and $h_0,h_1$ are bounded.
+
+Put $l_i=J_i(0)/p_i$ and
+$D_i=p_i\,\partial_x J_i(\sqrt{x})|_{x=0}$ in physical units.
+For the two splits the four leading coefficients in column units
+are
+\begin{align}
+ h_0^-&=l_i,& h_0^+&=l_i+e_i+\eta,\notag\\
+ h_1^-&=u_i+e_i-l_i D_i,&
+ h_1^+&=u_i-(l_i+e_i+\eta)D_i. \label{first}
+\end{align}
+The first row recovers $l_i,e_i$. At an index with $e_i+\eta>0$,
+\[
+ D_i=\frac{h_1^--h_1^+-e_i}{e_i+\eta},\qquad
+ u_i=h_1^++(l_i+e_i+\eta)D_i .
+\]
+At every index, differentiating the electrical recurrence yields
+\begin{equation}\label{next}
+ r_i=\frac{(l_i+e_i)u_i}{l_{i+1}(u_i+l_i+e_i)},\qquad
+ D_{i+1}=r_i\left(\frac{u_i}{u_i+l_i+e_i}\right)^2(1+D_i).
+\end{equation}
+Hence for $\eta=1$ all the inverse formulas are uniformly
+Lipschitz. For $\eta=0$ start at a site in the preceding $m$
+positions with $e_j\ge\delta$, and propagate by \eqref{next}
+and the formula for $u$ from $h_1^+$. In comparing profiles,
+if the supremum difference of the coefficients is less than
+$\delta/4$, the starting denominator for the second profile is at
+least $\delta/2$. Otherwise use the uniform bound on the ratio
+lists divided by $\delta/4$. All other denominators in the
+propagation are bounded below on both profiles. The number of
+applications is bounded in terms of $m$. This proves a Lipschitz
+inverse for the four coefficients \eqref{first}.
+
+The forward Lipschitz bound follows from the analytic bounds.
+Absorb the $O(\sqrt\eps)d_y$ error in the lower inequality by
+choosing $\eps_0$ sufficiently small. This proves
+Theorem \ref{finite}.
+
+\begin{cor}
+Suppose the block condition of Theorem \ref{finite} holds
+eventually on the right, or take $\eta=1$. Fix $k\ge1$.
+If $\|T_{i+k}(\eps)-T_i(\eps)\|\to0$ as $i\to+\infty$, then
+$\|y_{i+k}-y_i\|\to0$ at the same end.
+\end{cor}
+
+Indeed every sequence of translates has a subsequence converging
+coordinatewise in the ratios, with the same bounds. The
+curvatures are continuous in this topology. For example \eqref{E}
+is continuous at every fixed scale by grounded convergence and
+the displayed log majorant, and \eqref{rep} gives local normality
+on the positive axis by boundedness of $E(1)$. Thus every limit
+has $k$-periodic measurements. Apply \eqref{bi} to the limit and
+its translate and argue by contradiction. This conclusion allows
+slow variation of the translated limits. It does not assert
+convergence of mass ratios from mass decay, or that an abstract
+line can be reached from any finite core.
+
+\begin{thebibliography}{9}
+\bibitem{J} \emph{What one incoming response determines},
+\texttt{ray-response.md}, Jacobi recovery and Lemma 4.
+\bibitem{O} \emph{A necessary singularity on a two-sided incidence
+line}, \texttt{ray-obstruction.tex}, Theorem 1.1.
+\bibitem{P} \emph{Eliminating short periods in the translated ray equations}, \texttt{ray-periods.md}.
+\bibitem{R} \emph{Recovering an incidence ray from its column Gram},
+\texttt{ray-rigidity.md}, grounded limits and the trace comparison.
+\end{thebibliography}
+\end{document}

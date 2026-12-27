@@ -2,6 +2,21 @@
 
 **Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
 
+**27 December 2026 UTC — newly dated research continuation.** Source snapshot `25748f58a23ec076830c06a9d3981af0fd1a87bb` (06:42:18 UTC). [Prior credited edition](https://github.com/eidetic-arithmetic/schur-idempotents/tree/d1b851c7dbf58b93d457d761bec1cec759d20e95/research-drafts/row-two-derivative-2026-12-26) remains intact.
+
+- [Tail scaling](ray-scale.pdf) ([source](ray-scale.tex)) recovers the entire graded incidence line at a common column price from two scalar pressure curves split at a positive singleton; arbitrarily sparse unbounded derivative orders at one scale suffice. Four scalar curvatures per site give uniform inverse estimates under the respective local assumptions.
+- [Finite graph completion](ray-vertical.md) fixes singleton prices and gives unique completed diagonal and simultaneous comparisons for a positive definite symmetric M-matrix; [dual completion](ray-vertical-dual.md) fixes the entire matrix and recovers unique positive column masses, with signed comparison and fractional covariance kernels. These do not settle arbitrary mixed-line rigidity.
+- [One frequency and two crossings](ray-sample.pdf) ([source](ray-sample.tex)), [three moments](ray-moments.md), [local Green tests](ray-mismatch.md) and [far-right recovery](ray-far.md) establish exact and quantitative inverse criteria. A nonbare solution under the stated spine and singleton hypotheses must exhibit two crossings at a single column within every sufficiently far left block of bounded length.
+- [Exponential locality](ray-weighted.pdf) ([source](ray-weighted.tex)) controls nonlinear price differences under weighted square-norm assumptions; [singularity obstruction](ray-obstruction.pdf) ([source](ray-obstruction.tex)) forces bounded Jacobi/adjoint fields at the extremal threshold if a nonbare solution exists. [Opposite currents](ray-flow.pdf) ([source](ray-flow.tex)), [rank-two transmission](ray-scatter.md), [saddle point test](ray-saddle.md), [local angular currents](ray-angular.md), [two-ended obstruction](ray-two-ends.md), and [projective transmission and signed shunt exchange](ray-projective.md) extend the program. **Unrestricted mixed-profile entrance-free nonlinear rigidity remains open.** The earlier rank-three certificate and sharp simple-fork stopping rule are unchanged.
+
+20 original source paths recorded, including 5 PDF manuscripts, 5 TeX sources and 10 notes. Both research programme authors credited on the public title pages/first headings and in PDF metadata; PDF credit-only edition uses verified blank margin and retains the exact original byte prefix and mathematical text. [Verification](VERIFICATION.md) · [Source manifest](SOURCE-BLOBS.tsv) · [Credit editions](CREDIT-EDITION.tsv) · [Checksums](SHA256SUMS).
+
+## Previous edition (historical)
+
+# Row-two derived spectrum and stability of optimizing probabilities
+
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Attribution-only edition: manuscript credit lines and corresponding PDF metadata have been added. Mathematical text and verification artifacts are unchanged. [CREDIT-EDITION.tsv](CREDIT-EDITION.tsv) maps original public file hashes to credited files; the pre-credit [exact public snapshot](https://github.com/eidetic-arithmetic/schur-idempotents/tree/7fe1f182de1517e87148bf45ba7cf393e801334c/research-drafts/row-two-derivative-2026-12-26) and its SOURCE-BLOBS.tsv retain original source identity. PDF credit lines use blank margin space without reflow; previous title and acknowledgments remain intact. [Checksums](SHA256SUMS) cover the current credited edition. Standalone TeX source title credit is updated; historical input fragments and checkers are unchanged.
 
 **27 December 2026 UTC — latest continuation.** Source snapshot `efda039a7376c42c8fdf0dda249317fec3a9b50c` (04:42:12 UTC). [Previous edition](https://github.com/eidetic-arithmetic/schur-idempotents/tree/d8c343235b2596daa2e168a8232ce34d2a43b8c1/research-drafts/row-two-derivative-2026-12-26) is preserved.
