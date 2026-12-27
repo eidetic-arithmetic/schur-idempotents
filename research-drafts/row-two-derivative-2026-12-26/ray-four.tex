@@ -1,0 +1,591 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.95in]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\file}[1]{\href{#1}{\texttt{#1}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d\mu}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\T}{\mathsf T}
+\title[Four steps of conditional pressure]{Contraction of normalized conditional pressure\\ on a priced incidence ray}
+\date{Research note}
+\hypersetup{pdftitle={Contraction of normalized conditional pressure on a priced incidence ray}}
+\begin{document}
+\begin{abstract}
+We compare the loss against the geometric model at two cuts,
+in units of the respective column masses. For every sufficiently
+small loss the quotient four sites later is at most $.995$, uniformly
+over all translated price solutions, all available singleton sets
+and prices up to $1.2751590669$ starting at the transition.
+A single further electrical transition bounds the effect of the
+entire unknown tail. The proof uses an inequality on a cone in
+each of sixteen cases, with interval certificates.
+\end{abstract}
+\maketitle
+
+\section{The estimate}
+
+Take a two-sided profile as in \cite{response}. The column masses
+$p_i$ and forward edge masses $w_i$ are positive. The singleton
+masses $z_i$ are nonnegative. Assume
+\[
+ w_i\asymp p_i\asymp p_{i+1},\qquad z_i\lesssim p_i,\qquad
+ p_{i+n}\le M\theta^n p_i\quad(n\ge0),\quad\theta<1.
+\]
+Use the grounded column Gram $\mathcal X$ with
+$\mathcal X\diag(p)\mathcal X$ equal to the weighted Laplacian plus
+$\diag(z)$, and write $\mathcal Y=\mathcal X^{-1}$.
+Each column diagonal of $\mathcal X$ and each forward difference
+cost in $\mathcal Y$ must equal
+$t\in[t_*,1.2751590669]$, with $t_*=1.2750741255857764\ldots$
+as in \cite{prices}. Require $b_i=\mathcal Y_{ii}=t$ where $z_i>0$.
+The proof uses no inequality at an unused singleton.
+
+Let $q\in[.763,.769]$ be the bare column ratio at this price,
+$d=2q/(1+q)$ and $g=t-b^\circ\ge0$ the bare singleton slack.
+Use the following normalized data, with $J_i,K_i$ the incoming
+admittances from left and right using shunts $s^2/p_j+z_j$
+away from $i$. Set
+\[
+ r_i=p_{i+1}/p_i,\quad u_i=w_i/p_i,\quad e_i=z_i/p_i,\quad
+ A_i(s)=J_i(p_i s)/p_i+e_i,\quad B_i(s)=K_i(p_i s)/p_i .
+\]
+Use $L,R_0$ for the corresponding bare admittances. The diagonal
+Green functions and normalized deviations are
+\[
+ h=(s^2+L+R_0)^{-1},\quad h_i=(s^2+A_i+B_i)^{-1},\quad
+ x_i=h(A_i-L),\quad y_i=h(B_i-R_0),\quad f_i=x_i+y_i .
+\]
+All integrals and $L^2$ norms use $d\mu=2\,ds/\pi$ for $s>0$.
+
+Use $U_i=U_i^*$ and $T_i=T_i^*$ of \cite{gain}, thus including
+the singleton at the current site in the given incoming response.
+Explicitly take the pressure $V$ in (8) of \cite{response}, in
+units $p_i=1$, with input $A_i$, no singleton charged at $i$ and
+the given remaining masses. Then
+\[
+ U_i=\int h A_i\dd-m-V,\qquad m=\int s L'h\dd,\qquad
+ T_i=U_i-r_i(U_{i+1}+g e_{i+1}).
+\]
+In particular $T_i$ depends only on $x_i,r_i,u_i$.
+
+\begin{theorem}\label{thm}
+There is an $\eta>0$ independent of all the profile constants
+such that
+\[
+             U_i\le\eta\quad\Longrightarrow\quad U_{i+4}\le .995 U_i .
+\]
+In fact $\limsup U_{i+4}/U_i\le .99$ along any sequence with
+$0<U_i\to0$. The same limsup bound holds on each fixed optimizing
+ray of a grounded finite core satisfying the support, price and
+decay conditions of \cite{recovery}, at the indicated prices.
+\end{theorem}
+
+Consequently one sufficiently close approach of the incoming
+response to the bare one in the norm $\norm{x_i}$ forces convergence
+of $r_j,u_j,e_j$ to $q,d,0$ and of $b_j$ to $t-g$ as
+$j\to+\infty$. Indeed the estimates below control each intervening
+site by the starting loss with a fixed factor, and control all
+three ratio errors and $|b_j-b^\circ|$ by $O(\sqrt{U_j})$
+(with a shift back one step for $e_j$). This gives exponential
+convergence, in particular finitely many positive shunts in the
+future for $g>0$. A two-sided solution with $\liminf_{i\to-\infty}
+U_i=0$ is bare everywhere. This argument leaves open a whole-line
+solution staying away from zero throughout the past.
+
+\section{Local estimates and the unknown tail}
+
+We recall the inputs to the proof. Write $j=i+1$ and
+$\mathcal A_i=\norm{x_i}^2+\norm{y_i}^2+(r_i-q)^2+
+(u_i-d)^2+e_j^2$. Equations (1), (2) and (7) of \cite{gain}
+give uniform bounds
+\begin{equation}\label{gain}
+ \mathcal A_i\lesssim U_i\lesssim\norm{x_i}^2,\qquad
+ p_j U_j+g z_j\le (1-1/3600)p_i U_i .
+\end{equation}
+The reflected inequality (7) of \cite{state} gives
+\begin{equation}\label{ref}
+ U_i\ge\int [f_i-\log(1+f_i)]\dd+G_i,\qquad
+ G_i=\sum_{k>i}(p_k/p_i)g e_k .
+\end{equation}
+Here $h/h_i=1+f_i$. In \eqref{gain} all adjacent ratios
+are bounded above and away from zero by \cite{shares}.
+The bounds on these ratios refer to the column and edge masses.
+
+
+\subsection*{Use on a fixed ray}
+For the finite-core assertion it suffices to use the same estimates
+with profile-dependent constants and a fixed contraction factor
+below one in \eqref{gain}, starting sufficiently far along the ray.
+Here are the details. By compactness of translates
+\cite{current}, the strict bounds $1/3.82<r_i<3.82$,
+$u_i,w_i/p_j<2$ and $e_i<1.284$ of \cite{shares,gain} hold
+eventually. A violation arbitrarily late would pass to a two-sided
+price solution. The scalar forward and reflected inequalities of
+\cite{state} and the lower bound $T_i\ge\norm{x_i}^2/800$ of
+\cite{gain} apply directly. They use those bounds, the nonnegative
+nondecreasing input and $A_i\le3.284$.
+The pressure comparison with the bare trial fixing the current
+shunt gives
+\[
+ U_i\le\int [x_i-\log(1+x_i)]\dd .
+\]
+Indeed, the argument of Lemma 4 of \cite{response} compares only
+masses on the right and the same finite trace inequality applies
+after keeping the core fixed. In the limit the prices on the
+changed part are uniformly bounded by the grounded comparability
+of the Gram and its inverse, and the changed masses are summable.
+The pressure sums converge with a uniform bound in column units
+by the assumed forward decay. Thus the two telescopings to the
+right in \cite{state} apply, giving \eqref{ref} and $U_i\ge T_i$.
+
+The static input from the left is bounded below in column units.
+Use the finite resistance to a fixed ground plus the sum of
+$1/w_k$ along the arm up to $i-1$, which is $O(1/p_i)$.
+Thus $1+x_i=h(s)(s^2+A_i+R_0)$ is bounded away from zero
+and $U_i\lesssim\norm{x_i}^2$. This and the lower bound on $T_i$
+give the contraction in physical units. The proof of (7) in
+\cite{gain}, or its pointwise estimates together with $r_i U_j\le
+U_i$, now gives $\mathcal A_i\lesssim U_i$.
+Throughout the fixed-ray argument one can start beyond any fixed
+initial segment since a sequence of strictly positive losses
+tending to zero must leave it.
+
+
+\subsection*{Small-loss limits}
+Consider any sequence of initial cuts indexed as $0$ with
+$U_0=\eps^2\to0$, $\eps>0$. Work either throughout the class
+of two-sided profiles or on a single fixed ray. On every fixed
+future window $\mathcal A_i+U_i=O(\eps^2)$ by \eqref{gain}.
+We have
+\begin{equation}\label{regular}
+ \norm{x_i}_\infty+\norm{y_i}_\infty=o(1),\qquad
+ \norm{s x_i'}+\norm{s y_i'}=o(1).
+\end{equation}
+In fact all the admittances are positive mixtures of constants and
+$s^2/(s^2+c)$ with uniformly bounded total mass, by the spectral
+formula for the Schur complement. This bounds each of the first two
+logarithmic derivatives. The right inputs also satisfy
+$B_i(s)-B_i(0)\le\sqrt2 s$ by \cite{slope}, and the same holds
+on the left for whole lines. For a fixed ray truncate the left
+input $n$ edges back. The width due to the omitted part is at most
+$C p_i/p_{i-n}$ in normalized units by the static lower bound
+and resistance elimination. Indeed each step adds the edge
+resistance after reducing the incoming resistance by the shunt,
+a $1$-Lipschitz operation, and the last resistance is at least
+$1/w_{i-1}$. Grounding the truncated boundary gives a change
+from frequency zero bounded by $\sqrt2 s$ on the retained part.
+This proves uniform continuity at zero along the sequence by
+taking $n$ large and then $s$ small. On compact subintervals of
+$(0,\infty)$ use the derivative bounds and $L^2$ convergence.
+At infinity $x_i,y_i$ and their first logarithmic derivatives
+are $O(s^{-2})$. These facts give \eqref{regular}, including
+the derivative assertion by compactness and domination.
+
+\section{The first variations}
+
+In local units define
+\[
+ k=h(s/q)/q,\quad v=-1-sh'/h,\quad D=h(L-sL'),\quad
+ \phi(1+\phi)=d^2 h k,\quad \phi>0 .
+\]
+A subscript $+$ denotes evaluation at $s/q$. Put
+\[
+ \rho=\frac{\phi}{1+\phi},\quad c=\frac1{1+\phi},\quad
+ \ell=1+2\phi,\quad \beta=d h c,\quad
+ V_0=\frac{\phi}{\ell},\quad V_1=\frac{\phi(1+\phi)}{\ell}.
+\]
+Suppress the site on $\xi=(R,W,Z)^\T=
+(\log(r_i/q),\log(u_i/d),e_{i+1})^\T$.
+Use the rows and symmetric matrix
+\begin{align*}
+ A&=(-D_+,\,k d(1-\beta)^2,\, h_+),&
+ E&=(-V_0 v_+,\,\beta-2V_0,\,0),\\
+ F_{11}&=-V_1(v+2)v_+,& F_{12}&=2V_1 v_+,\qquad F_{22}=2V_0 .
+\end{align*}
+The last row and column of $F$ vanish. Define
+\begin{equation}\label{cost}
+ \mathfrak t(x,\xi)=\int\left[\ell(c x+E\xi)^2+\xi^\T F\xi\right]\dd .
+\end{equation}
+
+
+\begin{lemma}\label{first}
+On every fixed window put $x=x_i$, $f=f_i$,
+$\widehat x=x_{i+1}(s/q)$ and $\widehat f=f_{i+1}(s/q)$.
+Then
+\begin{align}
+ \widehat x&=\rho x+A\xi+o(\eps),&
+ 2T_i&=\mathfrak t(x,\xi)+o(\eps^2),\label{state}\\
+ f&=\tfrac12\partial_x\mathfrak t+\rho\widehat f+o(\eps),&
+ 0&=\tfrac12\partial_\xi\mathfrak t+
+       \int A^\T\widehat f\dd+(0,0,qg)^\T+o(\eps).\label{adj}
+\end{align}
+Read the last equality only in the first two entries and, if
+$Z>0$, the third. Function errors are in $L^2$.
+\end{lemma}
+
+\begin{proof}
+Use $r=r_i$, $u=u_i$, $P=s^2+A_i+u$. Then
+\[
+ r A_{i+1}(s/r)=u-u^2/P+rZ .
+\]
+At the bare point $P=(1+\phi)/h$ and $u/P=\beta$.
+Differentiation at fixed $s$, subtracting $r L(s/r)$ on the left
+and multiplying by $h(s/r)/r$, gives the first formula of
+\eqref{state}. In particular the variation due to $R$ is $-D_+R$.
+Replacing the output argument $s/r$ by $s/q$ costs $o(\eps)$ by
+\eqref{regular} and $R=O(\eps)$.
+
+For clarity the scalar minimization of \cite{state}, with zero
+test function, gives the exact expression
+\[
+ T_i=D_0(r,u)+
+ \int\left[\delta-\log(1+\delta)
+          +\phi_r\,\frac{\delta^2}{1+\delta}\right]\dd,\qquad
+ \delta=\frac{hP}{1+\phi_r}-1,\quad
+ \phi_r(1+\phi_r)=u^2 h\, h(s/r)/r .
+\]
+Here $D_0$ is (4) there with $\gamma=0$. Its value and first
+derivatives vanish at $(q,d)$. Its Hessian in $(R,W)$ is the
+integral of the corresponding block of $F$, by the derivative
+formulas following (6) of \cite{state}. Direct differentiation
+gives $\delta=c x+E\xi+o(\eps)$, proving \eqref{cost} and
+\eqref{state}.
+
+
+These expansions can also be differentiated to first order as
+follows. Locally in $R,W$ the two rational expressions for the
+new state at $s/r$ and for $\delta$ have denominators bounded
+away from zero after multiplying $P$ by $h$. The terms independent
+of $x$ and their control derivatives through second order are
+$O((1+s^2)^{-1})$ after subtraction of the bare value, using the
+spectral bounds, and the multipliers of $x$ and their first
+derivatives are uniformly bounded. Thus the state derivative in
+$x$ at fixed $s$ differs from multiplication by $\rho$ by
+$o(1)$ in operator norm, and the control derivatives differ from
+$A$ by $o(1)$ in $L^2$. For the cost, the derivative of its
+integrand in $\delta$ is
+$(1+2\phi_r)\delta+O(\delta^2)$ uniformly. Together with
+$\norm{\delta}_\infty=o(1)$ and $\norm{\delta}=O(\eps)$
+this gives $T_i'=\mathfrak t'/2+o(\eps)$ in the two derivative
+norms. The control derivative of $\phi_r$ outside $\delta$
+multiplies a quadratic error.
+
+At fixed remaining masses the input derivative of $U_i$ in the
+variable $x$ is exactly
+\[
+             1-h_i/h=f_i/(1+f_i)=f_i+o(\eps)
+\]
+by the rank-one formula in Lemma 4 of \cite{response}. This
+calculation can first use bounded variations on compact frequency
+intervals, then use the indicated $L^2$ representatives. Differentiate
+$U_i=T_i+r(U_{i+1}+g Z)$ in $x$ and in the allowed controls,
+keeping the future shape fixed in units $p_{i+1}$. The derivatives
+in those controls vanish since the given tail maximizes pressure,
+also under dilation of the whole subsequent tail. For $Z>0$ both
+signs of the variation are admissible. The control derivative of the
+outer $r$ contributes $O(\eps^2)$ by \eqref{gain}.
+
+
+At fixed output frequency the $R$ derivative of the new state
+has one additional logarithmic derivative of that state. It is
+$o(1)$ in $L^2$ by \eqref{regular}. In the pairing against the
+new input derivative change variables from the output frequency
+to $s/r$, cancelling the factor $r$. Replacing $f_{i+1}(s/r)$
+by $\widehat f$ costs $o(\eps)$ as before. Finally if $Z>0$,
+\[
+ g=b_{i+1}-b^\circ=\int(h_{i+1}-h)\dd=O(\eps)
+\]
+by Cauchy--Schwarz, since $h\in L^2$ and
+$\norm{f_{i+1}}_\infty=o(1)$. Thus $r g$ may be replaced by $qg$
+in the third equation. This proves \eqref{adj}.
+\end{proof}
+
+\begin{lemma}\label{terminal}
+On every fixed window,
+\begin{equation}\label{identity}
+ 2U_i=\ip{x_i}{f_i}+G_i+o(\eps^2).
+\end{equation}
+In particular, setting $\ell_i^{\,\rm rem}=\widehat f-\rho x_i$
+and $H_i=\int(\ell E^\T E+F)\dd$ in local units,
+\begin{equation}\label{upper}
+ 2U_i\le \norm{x_i}^2-\xi^\T H_i\xi-
+             \norm{\ell_i^{\,\rm rem}}^2+o(\eps^2).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Pair \eqref{adj} with $x_i,\xi$ and add, using homogeneity and
+\eqref{state}. The result is
+\[
+ \ip{x_i}{f_i}
+   =2T_i+r_i\ip{x_{i+1}}{f_{i+1}}+r_i g e_{i+1}+o(\eps^2).
+\]
+Indeed $q$ can be replaced by $r_i$ at this order. Hence the
+discrepancy in \eqref{identity} at $i$ is $r_i$ times the
+discrepancy at $i+1$, up to $o(\eps^2)$. For every $k$ its
+absolute value is at most $C U_k$ by \eqref{gain} and \eqref{ref}.
+Iterate through $n$ steps at fixed $n$, divide by $\eps^2$
+and take limsup. By the physical contraction in \eqref{gain}
+the remainder is at most $C_i\theta_1^n$ with $\theta_1<1$.
+Now let $n$ increase. This step allows arbitrarily distant large
+departures from the geometric ratios.
+
+
+Using $\norm{f_i}_\infty=o(1)$ in \eqref{ref} gives
+$U_i\ge \norm{f_i}^2/2+G_i+o(\eps^2)$. With \eqref{identity}
+at $i+1$ this implies
+\[
+ 2U_{i+1}\le 2\ip{x_{i+1}}{f_{i+1}}-\norm{f_{i+1}}^2
+                         +o(\eps^2).
+\]
+Substitute into $2U_i=2T_i+2r_i(U_{i+1}+g e_{i+1})$
+and use the paired equation again. This yields
+\[
+ 2U_i\le 2\ip{x_i}{f_i}-\mathfrak t(x_i,\xi)
+                  -\norm{\widehat f}^2+o(\eps^2).
+\]
+Use \eqref{adj} in the first term and $\ell c^2=1-\rho^2$.
+Completing the square gives \eqref{upper}.
+\end{proof}
+
+\section{Four transitions and a terminal inequality}
+
+From now on use the initial frequency $s$ at all sites. Thus
+a coefficient in step $i$ is evaluated at $s/q^i$, including in
+the extra step $4$. For the exact linear model set
+\[
+ X_0=x,\qquad X_{i+1}=\rho_i X_i+A_i^{\rm lin}\xi_i\quad (0\le i<4),
+ \qquad V=(\xi_0^\T,\ldots,\xi_3^\T)^\T .
+\]
+Here $A_i^{\rm lin}=A(s/q^i)$. Define coefficient functions
+$a,B,C$ and a symmetric matrix $H$ by
+\begin{align}
+ X=X_4&=a x+B V,\qquad a=\prod_{i=0}^3\rho_i ,\label{traj}\\
+ S&=\int\sum_{i=0}^3
+ [\ell_i(c_i X_i+E_i\xi_i)^2+\xi_i^\T F_i\xi_i]\dd\nonumber\\
+ &=\int[(1-a^2)x^2+2 x C V]\dd+V^\T H V .\label{sum}
+\end{align}
+The discount $q^i$ in the local squared errors cancels against
+the frequency Jacobian, and the coefficient of $x^2$ telescopes.
+
+
+Let $d_0$ be a vector of length $12$, with $q^{i+1}$ in each
+third position of block $i$ and all other entries zero. Use
+the first two controls only in the following matrices of step $4$,
+dropping the final row or column as appropriate. Put
+\[
+ C_4=\ell_4 c_4 E_4,\qquad
+ H_4^\circ=\int(\ell_4 E_4^\T E_4+F_4)\dd .
+\]
+Fix $t_4\in\mathbb R^2$ and a real $L^2$ function $l$. Put
+\begin{align}
+ u&=X+C_4 t_4+\rho_4 l,\qquad
+ b=\frac{100}{99 q^4}-1,\label{future}\\
+ m_0&=H V+g d_0+\int(C^\T x+B^\T u)\dd .\label{FOC}
+\end{align}
+For any choice of active singletons among $1,\ldots,4$, keep
+both spine controls and the chosen singleton coordinates, setting
+the others to zero. The kept singleton coordinates are nonnegative.
+Write $m_{\rm act}$ for the restriction to all kept controls.
+
+\begin{proposition}\label{four}
+Uniformly for $q\in[.763,.769]$, $g\ge0$ and the sixteen choices,
+\begin{equation}\label{ineq}
+ S+2g d_0^\T V \ \ge\
+ b\big(\norm X^2-t_4^\T H_4^\circ t_4-\norm l^2\big)
+      -C_*(|V|+g\,\mathbf1_{\{\text{some active}\}})|m_{\rm act}|
+\end{equation}
+with a finite absolute constant $C_*$. In particular the last
+term vanishes for the exact first variations.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem \ref{thm} from Proposition \ref{four}]
+Take $x=x_0$ and the actual controls, using only positive shunts
+as active. Set $t_4=(R_4,W_4)^\T$ and
+$l(s)=\ell_4^{\,\rm rem}(s/q^4)$, using the remainder in
+Lemma \ref{terminal} at its own frequency. By Lemma \ref{first}
+and $\ell c^2+\rho^2=1$,
+\[
+ X=x_4(s/q^4)+o(\eps),\quad
+ u=f_4(s/q^4)+o(\eps),\quad |m_{\rm act}|=o(\eps).
+\]
+
+
+For the middle equality write the first equation of \eqref{adj}
+in step $4$ as
+$f_4=x_4+C_4^{\rm loc}t_4+\rho\,\ell_4^{\,\rm rem}+o(\eps)$.
+For the last equality, pair \eqref{adj} in each of the first
+four steps against any variation of the kept controls and its
+induced state variation starting from zero. Weight by $q^i$
+and add. All interior state terms cancel, leaving half the
+variation of $S$, the terminal pairing with $u$, and the variation
+of $g d_0^\T V$, as asserted in \eqref{FOC}. If a shunt is
+active then $g=O(\eps)$ as seen in Lemma \ref{first}.
+
+The transport equation for $U$ now gives
+\[
+ 2U_0=S+2g d_0^\T V+2q^4 U_4+o(\eps^2).
+\]
+Indeed every actual prefix discount is $q^i+O(\eps)$ and all
+discounted terms are $O(\eps^2)$. The parenthesis in \eqref{ineq}
+is at least $2q^4 U_4+o(\eps^2)$ by \eqref{upper}. Thus
+$U_0\ge (1+b)q^4 U_4+o(\eps^2)$, which proves the limsup.
+The zero case follows by \eqref{gain}. The asserted neighborhood
+follows by contradiction.
+\end{proof}
+
+\section{Verification of the cone inequality}
+
+\begin{proof}[Proof of Proposition \ref{four}]
+Subtract the main term on the right of \eqref{ineq} from its
+left side. Add $2y^\T m_0$ for a freely chosen vector $y$ supported
+on the kept coordinates. Define
+\[
+ R=C-ba B,\quad J=C+a B,\quad
+ D_s=(1-(1+b)a^2)^{-1}.
+\]
+Here $D_s$ is positive and bounded, as checked below.
+Minimizing pointwise in $x,l$ leaves the following quadratic form
+in $(V,t_4,g,y)$. It equals
+\begin{align}
+ &V^\T H V +2g d_0^\T V+b t_4^\T H_4^\circ t_4
+       +2 y^\T (H V+g d_0)\nonumber\\
+ &\quad+\int\big[-b(BV)^2+2(By)(BV+C_4 t_4)
+          -D_s(RV+Jy)^2-b^{-1}\rho_4^2(By)^2\big]\dd .
+ \label{matrix}
+\end{align}
+
+
+Indeed the two squares eliminated have diagonal coefficients
+$1/D_s,b$ and linear coefficients $2(RV+Jy),2\rho_4 By$.
+A certificate consists of a linear choice of $y$ in $(V,g)$,
+independent of $g$ for the empty set, making \eqref{matrix}
+nonnegative on the cone. The last term in \eqref{ineq} then
+follows by Cauchy--Schwarz, since only finitely many maps occur.
+
+\subsection*{The finite check}
+Run \file{ray-four.cpp} and \file{ray-four.py} with
+\file{ray-stress.cpp} present, using C++17 and Python with
+\texttt{python-flint}. One replay command is
+\begin{verbatim}
+leancap-run bash -ec '
+  g++ -O3 -std=c++17 -ffp-contract=off -fno-fast-math \
+      ray-four.cpp -o /tmp/ray-four
+  /tmp/ray-four > /tmp/ray-four.dat
+  python3 -B ray-four.py /tmp/ray-four.dat'
+\end{verbatim}
+The first program uses the interval Taylor routines and the
+bare admittance recursions of \cite{stress}. It covers
+$a_0=q^{1/16}\in[.98323,.98372]$ in twelve boxes, including
+all the required $q$ and staying within $.762<q<.770$.
+With coordinate $z\in[-1,1]$ on each box it emits the lower
+triangle of the $27$ by $27$ matrix of \eqref{matrix} in the form
+$m+xz+pz^2+[-e,e]$ before the integration error. For \eqref{sum}
+it starts from $a=1,B=0$ and accumulates the quadratic cost
+before advancing by the linear recurrence. In constructing
+$H_4^\circ$ the program retains the initial units, as required.
+
+The second program uses $224$-bit ball arithmetic. It bounds
+the absolute residual in each entry from $m+xz$ by $|p|+e+10^{-8}$.
+The last allowance covers the quadrature below and printing the
+binary64 coefficients with $17$ significant digits. The check
+that each row sum of these bounds is below $.00003$ gives the
+matrix lower bound
+\[
+ M+z N,\qquad M=(m_{ij})-.00003 I,\qquad N=(x_{ij}).
+\]
+
+
+In each case delete the unused coordinates of $V,y$ and drop
+$g$ if there are no shunts. At $M$ eliminate $t_4$ by a Schur
+complement, then solve the stationary equations in $y$ as a
+linear function of the remaining variables. Take the midpoints
+as a proposed multiplier. This solve has no accuracy requirement.
+The multiplier is freely chosen because it multiplies only the
+given equations \eqref{FOC}. The program verifies the resulting
+quadratic form with that same choice at both $M-N$ and $M+N$,
+including $t_4$ again. This suffices at every $z$ by affinity.
+
+At each endpoint verify by positive pivots that the form at $g=0$
+is positive definite in the retained variables after substitution
+of $y$. For $g>0$ set $g=1$ and minimize in the unconstrained
+spine coordinates and $t_4$. This leaves a strictly convex
+quadratic in the active shunts on their closed positive orthant.
+On every face, including the full orthant and the origin, solve
+the unconstrained minimum on its span. If any coordinate is
+strictly negative the relative interior cannot contain the optimum.
+Otherwise verify the value is positive. A minimum exists by
+coercivity and is interior to one of these faces relative to
+its span. The replay passes all $12\cdot16$ cases, with $108$
+face minima excluded by signs across the two endpoints of
+each box.
+
+\subsection*{Integration error}
+Use $s=a_0^{-n}$, $|n|\le3296$, with weight
+$(2/\pi)s\Delta$, $\Delta=-\log a_0<.01692$. The adjoint
+formulas need indices through $3296+5\cdot16<3392$, inside the
+grid for the bare recurrence. The seed and arithmetic bounds
+of \cite{state,stress} therefore suffice. In particular the left
+seed for $L(qs)/q$ includes the factor $1/q$.
+
+
+For complex frequency $s$, $|\arg s|\le .16$, put
+$r=|s|$ and $m_r=\min(1,r^{-2})$. Use the spectral bounds of
+\cite{stress}, which give the following also at $s/q^i$.
+\[
+ |h|\le4m_r,\qquad |k|\le 6m_r,\qquad
+ |v|\le3.1,\qquad |D_+|\le18m_r,\qquad
+ |1-\beta|\le 1/\cos(.32).
+\]
+Since the two Green factors have arguments of modulus at most
+$.32$, $\lambda=(1+4d^2 h k)^{-1/2}$ satisfies
+$1/\sqrt{74}\le|\lambda|\le1$ and $|\arg\lambda|\le .32$.
+Thus
+\[
+ |\rho|^2=\left|\frac{1-\lambda}{1+\lambda}\right|^2
+ \le\frac{1+|\lambda|^2-1.898|\lambda|}
+          {1+|\lambda|^2+1.898|\lambda|}<.68 .
+\]
+In particular $1<b<2$, $(1+b)|a|^2<3(.68)^4$ and
+$|D_s|\le 3$. All integrands in \eqref{matrix} are analytic on
+the open sector and continuous up to its sides.
+
+For an explicit size bound, $|c|\le1$, $|\ell|\le9$ and
+$|V_0|,|V_1|\le19m_r^2$. Each entry of $A,E,F$ has modulus
+at most $20m_r,60m_r,310m_r^2$ respectively. Each column
+of the state row $B$ is introduced just once and subsequent
+propagations multiply it by $\rho$, so its modulus is at most
+$20m_r$. In each cost term the control coefficients inside
+the square are then bounded by $80m_r$. The entries of $C$
+are bounded by $3200m_r$, and the integrands of $H$ by
+$3\cdot10^5 m_r^2$. These bounds give $10^{11}m_r$ for each
+integrand entry of \eqref{matrix}, including the extra step.
+
+
+As in \cite{state}, the sum of the logarithmic trapezoid error
+and the omitted tails is bounded by
+\[
+ \frac{(8/\pi)10^{11}}{\exp(2\pi\cdot .16/\Delta)-1}
+ +\frac{(4/\pi)10^{11}\Delta a_0^{3297}}{1-a_0}<10^{-11}.
+\]
+This completes the verification.
+\end{proof}
+
+\begin{thebibliography}{10}
+\bibitem{prices} \file{fork-prices.tex}, transition and bare parameters.
+\bibitem{current} \file{ray-current.tex}, compactness of translates.
+\bibitem{recovery} \file{ray-rigidity.md}, realization on a finite core.
+\bibitem{response} \file{ray-response.md}, pressure and comparison.
+\bibitem{shares} \file{ray-shares.md}, bounds on adjacent masses.
+\bibitem{state} \file{ray-state.md}, scalar pressure inequalities.
+\bibitem{stress} \file{ray-stress.md}, two-sided linearization and quadrature.
+\bibitem{slope} \file{ray-slope.md}, slopes of the incoming admittances.
+\bibitem{gain} \file{ray-gain.md}, uniform dissipation in physical units.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,376 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.95in]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\file}[1]{\href{#1}{\texttt{#1}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d\mu}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\T}{\mathsf T}
+\title[Sharpness for conditional tails]{Why the conditional pressure estimate takes four steps}
+\date{Research note}
+\hypersetup{pdftitle={Why the conditional pressure estimate takes four steps}}
+\begin{document}
+\begin{abstract}
+For each of the first three horizons we construct a finite
+electrical input and a fully optimized incidence tail with
+arbitrarily small positive normalized loss. At the specified
+horizon the loss is more than one percent larger, even with
+the first column mass free. This proves minimality of four
+for local contraction in a class of conditional problems.
+The examples use a prescribed weighted past. Joint optimality
+of the past and future would impose additional equations.
+\end{abstract}
+\maketitle
+
+\section{Conditional problems}
+
+Use the notation of \cite{four}. An input $J(s)$ to column $0$
+comes by elimination of a fixed finite path to its left, with
+positive column and edge masses and a positive singleton mass at
+the far end. It includes the effect of the fixed crossing edge.
+The frequency shunt at a column of mass $p$ is $s^2/p$.
+Optimize to the right of this edge, including $p_0$. Require the
+column and forward edge prices to be $t$ at every $i\ge0$, and
+the singleton prices to be at most $t$ on the available set, with
+equality for positive masses. These equations suffice for
+maximization of the penalized pressure $V$ of \cite{response}
+against summable comparable tails with geometric forward decay.
+Indeed fix the left path, apply the finite trace inequality and
+pass to the limit as in \cite[Lemma 4]{response}. The pressure
+is in physical units until a cut is rescaled.
+
+Take $t_*\le t\le1.2751590669$ and use the following coarse
+bounds to specify the class of problems. Assume
+\begin{gather}
+ J(0)\ge .2,\quad J(\infty)\le1.3,\quad
+ J(s)-J(0)\le3s,\quad .9\le p_0\le1.1,\nonumber\\
+ .7\le r_i\le.82,\qquad .8\le u_i\le.95,\qquad 0\le e_i\le .1 .
+ \label{coarse}
+\end{gather}
+The bounds on the tail describe the optimizing point.
+The variations in pressure are free of these box restrictions.
+Write $U_i$ for the pressure loss per unit column mass as
+in \cite{four}, with the shunt at $i$ included in the input.
+
+
+\begin{theorem}\label{main}
+For tails satisfying \eqref{coarse},
+$\limsup U_4/U_0\le.99$ as $0<U_0\to0$.
+For each $j=1,2,3$ there are such tails with $0<U_0\to0$ and
+\[
+                         U_j>1.01\,U_0 .
+\]
+The only available singleton on the tail is at $j$, and it has
+positive mass. This holds at $t=t_*$ and along prices strictly
+above $t_*$ tending to it. The same sequence of inputs works
+for all three choices of $j$.
+\end{theorem}
+
+The upper assertion follows by the proof of \cite[Theorem 1]{four}.
+In detail, the adjacent bounds needed in its scalar estimates follow
+from \eqref{coarse}. The normalized left inputs are bounded by $2$,
+including the shunt, and their static parts are uniformly bounded
+below by the path resistance estimate
+\[
+ p_i\left(J(0)^{-1}+\sum_{k=0}^{i-1}1/w_k\right)
+ \le 1.1/.2+\sum_{\ell\ge1}.82^\ell/.8 .
+\]
+The increment bound $3s$ is preserved under the series recursion
+by \cite{gain}, using $w_k\le 9p_k$. The right inputs have
+the same bound by reversal. Thus all constants in the fixed-ray
+argument there are uniform, including the small-frequency
+continuity. The pressure comparison used at every cut holds with
+the prescribed finite past. This gives the upper assertion for
+the whole class.
+
+In fact joint optimization at this price is impossible on the
+constructed graphs. The whole path with its singleton rows is
+a restriction of the fully marked double ray, of norm
+$T_2<t_*$ by \cite{rank}. Thus the conditional increase does
+not give a joint optimizer or a two-sided translated solution.
+
+
+\section{One finite input for all three tests}
+
+Let $\eps>0$ tend to zero. Take $t=t_*$ or let $t\downarrow t_*$
+with bare singleton gap $g=o(\eps)$, possible by continuity.
+Use the bare parameters $q,d,L$ at the current $t$. Recall
+$L$ is the left admittance with $p_0=1$ in the geometric model.
+Set
+\begin{equation}\label{test}
+ \kappa(s)=-2-\tfrac32 L(s)+\tfrac52\,\frac{s^2}{s^2+.06^2},
+ \qquad
+ J_\eps(s)=(1-\tfrac32\eps)L^{(m)}(s)-2\eps+
+             \tfrac52\eps\,\frac{s^2}{s^2+.06^2}.
+\end{equation}
+Here $L^{(m)}$ grounds the bare past at distance $m$, with $m$
+chosen so $q^m\le\eps^3$. Then
+$J_\eps=L+\eps\kappa+O(\eps^3)$ uniformly in frequency, since
+the resistance error at the far boundary is at most the
+untruncated static resistance $O(q^m)$ there. It propagates
+with factor at most one, and the conductance is bounded by
+the crossing edge. The input bounds in \eqref{coarse} hold for
+small $\eps$, by $L(0)=2(1-q)/(1+q)$, $L(\infty)=2/(1+q)$
+and the increment estimate for the bare ladder. The added term
+has increment at most $(5\eps/2)s/.12$.
+
+\begin{lemma}
+The input $J_\eps$ can be obtained from a finite path as specified
+above, with only one grounding singleton.
+\end{lemma}
+\begin{proof}
+With $x=s^2$ the input is a positive constant plus a finite
+positive combination of $x/(x+a)$ with $a>0$. For $L^{(m)}$
+this is the spectral formula after elimination of the finite
+path, and the negative constant correction leaves the static
+term positive. Combine repeated poles. If $J$ has this form
+with at least one pole, take $w=J(\infty)$ as the entering edge.
+On its far side the required load is
+\[
+ \frac{w^2}{w-J}-w,\qquad w-J=\sum_{\nu=1}^k
+                    \frac{b_\nu}{x+a_\nu},\quad b_\nu>0.
+\]
+
+
+The denominator decreases strictly between its poles, with a
+simple negative zero in each intervening gap. The load therefore
+has negative residues, a positive linear coefficient and a
+positive constant value at zero. Remove the linear term $x/p$
+by using a column of mass $p$ there. What remains is a function
+of the indicated form with $k-1$ poles. Repeat until the
+remainder is the final positive grounding mass.
+\end{proof}
+
+Take the optimized tail supplied by the construction of \cite{admit}
+with input $J_\eps$ at scale one and just the available mark $j$.
+Indeed $J_\eps/L=1+O(\eps)$ uniformly, and the initial mass,
+ratios and shunts in the construction obey \eqref{coarse}
+by its bounds on the critical displacements and the embedding
+at $-1$. All the following comparisons concern this actual
+optimal tail.
+
+On every fixed interval one has
+\begin{equation}\label{first}
+ p_0=1+O(\eps),\qquad
+ \log(r_i/q),\ \log(u_i/d),\ e_{i+1}=O_i(\eps).
+\end{equation}
+For clarity, compare to the bare tail by the splice argument
+of \cite[Theorem 1]{response}. Put the optimizing right masses
+after the exact bare past and retain the bare crossing edge.
+The two-sided comparison of this list to the bare list uses
+the trace inequality with a uniform lower bound by the squared
+mass distance $H_+$ in that theorem. Indeed \eqref{coarse}
+gives common profile constants. The input used for this splice
+is $L$ in place of $J_\eps$. All right prices change by
+$O(\eps)$ uniformly in the index by the rank-one resolvent
+calculation in that proof. For this last estimate the input
+on the actual tail has a common positive lower bound at zero.
+The propagation bound to column $i$ therefore still holds,
+by the static resistance argument with this initial ground.
+
+
+The pairing at the unspliced prices is nonpositive by
+complementarity, since the bare price at the singleton is
+$t-g$. Thus $H_+\lesssim \eps\sqrt{H_+}$ as the right masses
+have bounded sum. This proves \eqref{first}.
+
+\section{A finite comparison including the first column}
+
+Use physical units for the pressure and write
+\[
+ \mathcal B(p,J)=\int h(s)J(ps)\dd-p\int h(s)sL'(s)\dd,\qquad
+ \mathcal H_\eps=\frac{2}{\eps^2}
+             [\mathcal B(1,J_\eps)-V(J_\eps,\text{tail})].
+\]
+Because the first column carries no singleton, the definition
+of $U_0$ gives exactly
+\begin{equation}\label{scale}
+ \mathcal H_\eps
+  =\frac{2[\mathcal B(1,J_\eps)-\mathcal B(p_0,J_\eps)]}{\eps^2}
+    +2p_0 U_0/\eps^2 .
+\end{equation}
+For the quadratic forms below all bare coefficients are evaluated
+at the limit $t_*$. Write
+\[
+ D=h(L-sL'),\qquad v=-1-sh'/h,\qquad k=h\kappa,\qquad
+ \alpha=(p_0-1)/\eps .
+\]
+For bounded $\alpha$ the first term on the right of \eqref{scale}
+is $P(\alpha)+o(1)$, where
+\begin{equation}\label{p}
+ P(\alpha)=\alpha^2\int vD\dd-2\alpha\int v k\dd.
+\end{equation}
+Indeed the first derivative in $p$ at $(1,L)$ vanishes,
+$-\int h s^2 L''\dd=\int vD\dd$ and
+$\int h s\kappa'\dd=\int v k\dd$ by integration by parts.
+The logarithmic derivatives of $L,\kappa$ through order three
+are bounded by their spectral formulas, so the expansions are
+uniform. The uniform input error in \eqref{test} costs only
+$O(\eps)$ after division.
+
+
+Put $N=24$. Use controls
+\[
+ \xi_i=(R_i,W_i,Z_i)^\T
+   =\eps^{-1}\big(\log(r_i/q),\log(u_i/d), e_{i+1}\big)^\T
+                         \qquad(0\le i<N)
+\]
+where $q,d$ inside the logarithms are at the current price.
+All $Z_i$ except $Z_{j-1}$ vanish. In the following forms use
+the coefficients $A,E,F,\rho,\ell,c$ of \cite[Section 3]{four}
+with subscript $i$ for evaluation at the limiting argument $s/q^i$.
+Respectively these are the transition row, the cost row and matrix,
+and the three scalar coefficients of the linear model. In common
+frequency units set
+\begin{align*}
+ X_0&=k-\alpha D,\qquad X_{i+1}=\rho_i X_i+A_i\xi_i,\\
+ Q_n&=\int\sum_{i=0}^{n-1}
+       [\ell_i(c_i X_i+E_i\xi_i)^2+\xi_i^\T F_i\xi_i]\dd,\qquad
+ Q_N^+=Q_N+\norm{X_N}^2 .
+\end{align*}
+
+For any bounded choice of these variables and $n\le N$,
+\begin{equation}\label{horizon}
+ 2p_0 U_0/\eps^2=Q_n+2p_n U_n/\eps^2+o(1) .
+\end{equation}
+Only the stated prefix is being expanded. At its start the
+normalized input discrepancy is $\eps X_0+o(\eps)$ in $L^2$ and
+uniformly, by expanding $J_\eps(p_0 s)/p_0$. Apply the transition
+and stage expansions of \cite[Lemma 3.1]{four} successively.
+These two expansions use only elimination and the incoming data.
+For variable price, the finite number of bare admittance functions
+and their logarithmic derivatives converge locally uniformly by
+truncation and the spectral derivative bounds. The decay of $h$
+at infinity gives the required norm convergence. The physical
+discounts tend to $q^i$ and cancel the Jacobians, and the
+extra terms $g e_{i+1}$ are $o(\eps^2)$. This proves
+\eqref{horizon}.
+
+
+At the optimizer $U_N\ge0$ by the scalar forward estimate and
+telescoping, as in the upper assertion of Theorem \ref{main}.
+For a trial prefix followed from $N$ by the scaled bare tail,
+the rank-one formula gives
+$U_N=\int[x_N-\log(1+x_N)]\dd$ with $x_N=h(A_N^{\rm in}-L)$
+the actual input discrepancy at $N$. Here $A_N^{\rm in}$ is
+the incoming admittance, distinct from the transition row.
+Consequently $2p_N U_N/\eps^2=\norm{X_N}^2+o(1)$.
+Combining \eqref{scale} and \eqref{horizon}, we have
+\[
+ (P+Q_N)_{\rm opt}+o(1)\ \le\
+ \mathcal H_\eps^{\rm opt}\ \le\ (P+Q_N^+)_{\rm trial}+o(1).
+\]
+The trial may have any bounded controls with $Z_{j-1}\ge0$
+and its own $\alpha$.
+
+\begin{lemma}\label{finite}
+Use respectively $a_j=.7981725,.7985469,.9359284$ for
+$j=1,2,3$. In each case there is a trial with $Z_{j-1}>1$ and
+$P+Q_N^+<a_j$. Introduce a coordinate for the constant $1$ to make the forms
+homogeneous. Both forms below are positive definite.
+\begin{align}
+ P+Q_N-a_j&\qquad\text{on } Z_{j-1}=0,\label{zeroface}\\
+ (1-1.01q^j) Q_N-Q_j+300(P+Q_N-a_j)&\qquad
+                       \text{on all variables}.\label{goal}
+\end{align}
+All unavailable coordinates are removed.
+\end{lemma}
+
+It follows that $P+Q_N<a_j$ at the optimizer for all sufficiently
+small $\eps$, with fixed positive slack. Thus $Z_{j-1}>0$ by
+\eqref{zeroface}. Equation \eqref{goal} gives a strictly positive
+lower bound on $(1-1.01q^j)Q_N-Q_j$. By \eqref{horizon} at $N$
+and $j$, using $1-1.01q^j>0$,
+\[
+ \frac{2p_j}{\eps^2}(U_j-1.01U_0)
+ \ \ge\ (1-1.01q^j)Q_N-Q_j+o(1) .
+\]
+Indeed $p_j/p_0\to q^j$ and $U_0=O(\eps^2)$ by the upper trial
+bound and boundedness of $\alpha$. Nonnegativity and transport
+then force $U_0>0$. This proves Theorem \ref{main}.
+
+
+\section{Verification of Lemma \ref{finite}}
+
+Run \texttt{leancap-run python3 -B ray-growth.py} with
+\file{ray-linear.py}, NumPy and \texttt{python-flint} available.
+The computations use $224$-bit Arb enclosures and the
+$10^{-50}$ bracket of the critical ratio in \cite{linear}.
+The program generates the two control coordinates at every step
+and the singleton controls at steps $0,1,2$, before taking the
+specified principal submatrices.
+
+To compute $Q_N^+$ telescope the squares of the states.
+The initial term is $\norm{X_0}^2$. Since
+$\ell c^2+\rho^2=1$, the contribution of step $i$ is
+\[
+ \int[2X_i\, B_i\xi_i+\xi_i^\T H_i\xi_i]\dd,\qquad
+ B=\ell c E+\rho A,\qquad H=\ell E^\T E+F+A^\T A.
+\]
+The diagonal blocks are $q^i\int H\dd$ in the kept coordinates.
+For the cross block between steps $i<i+l$, rescaling $s$ by
+$q^i$ yields
+\[
+ q^i\int A^\T\left(\prod_{b=1}^{l-1}\rho_b\right) B_l\dd .
+\]
+For the initial two coordinates versus step $l$ use
+$(k,-D)^\T\prod_{b=0}^{l-1}\rho_b$ on the left instead, with
+no initial factor $q^i$. Restriction to controls through step
+$n-1$ gives $Q_n+\norm{X_n}^2$, since with later controls
+zero all later contributions vanish. The checker subtracts
+the directly integrated Gram of $X_n$ to obtain $Q_n$.
+
+The grid is $s=\exp(m\Delta)$ for $|m|\le3792$,
+$\Delta=-(\log q)/16$. As in \cite{four} propagate $L,R_0$
+and their logarithmic derivatives along the grid, using
+$16$ indices per step. At the low end seed $L$ at its static
+value and its derivative at zero, and at the high end seed
+$R_0$ at $d$ and its derivative at zero. The allowances
+$10^{-42}$ suffice by the bounds $8s^2$ and $4/s^2$ of
+\cite{state} at the respective omitted arguments.
+
+
+The integration allowance of $10^{-16}$ per entry, separately
+in $P,Q_N^+$ and the terminal Grams, uses the same logarithmic
+trapezoid argument as \cite{four}. For $|\arg s|\le.16$ the
+coefficients of $X_0$ are bounded by $40m_r$, where
+$m_r=\min(1,|s|^{-2})$. Indeed $|L|\le2$ by the positive
+mixture and the added pole factor in \eqref{test} has modulus
+below $2$. The estimates of \cite[Section 5]{four} on
+$D,h,\rho,\ell,A,E,F$ apply here. Each state coefficient is
+introduced once and then multiplied by factors of modulus
+at most one. The displayed integrands, including the entries
+of the terminal Grams, are therefore bounded by $10^6 m_r$
+throughout the sector. With $\Delta<.0165$ the entry error is
+at most
+\[
+ \frac{(8/\pi)10^6}{\exp(2\pi\cdot .16/\Delta)-1}
+ +\frac{(4/\pi)10^6\Delta\,\exp(-3793\Delta)}
+        {1-\exp(-\Delta)}<10^{-16}.
+\]
+
+Finally the script proposes a trial by a linear solve for
+$P+Q_N^+$ with the initial coordinate $1$ fixed. It verifies
+the value and the sign of the singleton control with balls.
+In the three cases the values lie within $10^{-10}$ of
+$.7981724050,.7985467485,.9359282345$. For each required
+positive definite form a numerical inverse Cholesky factor
+is used as a candidate change of basis. The congruence is
+recomputed in Arb and checked for strict diagonal dominance
+with positive diagonal. This condition also implies that the
+proposed square change of basis is invertible. No accuracy
+assumption on the numerical solves is needed.
+
+\begin{thebibliography}{10}
+\bibitem{four} \file{ray-four.tex}, contraction and local expansions.
+\bibitem{rank} \file{rank-three.tex}, thresholds for incidence rays.
+\bibitem{response} \file{ray-response.md}, splice estimate and pressure comparison.
+\bibitem{gain} \file{ray-gain.md}, pressure dissipation and slope bounds.
+\bibitem{admit} \file{ray-admit.md}, construction at prescribed input.
+\bibitem{state} \file{ray-state.md}, scalar inequalities and quadrature.
+\bibitem{linear} \file{ray-linear.py}, function \texttt{critical}.
+\end{thebibliography}
+\end{document}

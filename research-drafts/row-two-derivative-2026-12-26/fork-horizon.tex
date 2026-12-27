@@ -15,8 +15,7 @@ above the Schur norm transition}
 \begin{document}
 \begin{abstract}
 For the fork with two one-edge tips and one infinite arm, above
-the free-singleton transition, conditional on the fixed-cut bounds
-(4), the exact last possible active singleton
+the free-singleton transition, the exact last possible active singleton
 is at column 154. We complete the upper bound on the shorter prefixes
 by testing a moving block of prices. A rank-one change of electrical
 input drives the block. Keeping the frequency dependence through an
@@ -36,7 +35,7 @@ $t_*=1.27507412558577642583264934\ldots$ the transition in
 \cite{prices}.
 
 \begin{theorem}\label{th:main}
-Suppose $t>t_*$ and assume the fixed-cut bounds (4).
+Suppose $t>t_*$.
 Deleting, inserting or changing any set of marks
 at columns $155,156,\ldots$ leaves $t$ unchanged. There is one
 optimal factorization in which the singleton tests there are
@@ -123,8 +122,8 @@ Let $E_i=\|R_i-R^\circ\|_\infty$, using the input of the bare
 line at price $t$.
 
 \subsection{A first test at column 74}
-The numerical hypothesis to check with \cite{tight} on the
-continuation trees in \cite{coverage} is
+The calculation in \cite{tight} on all the continuation trees
+in \cite{coverage} gives
 \[
 \begin{array}{c|rrrr}
  &10^6\sup|D_i|&10^6\sup|V_i|&10^6\sup e_i&E_{74}\\
@@ -133,8 +132,8 @@ continuation trees in \cite{coverage} is
  28{:}350&53&4.5&4.1&.006
 \end{array}                                                         \tag{4}
 \]
-as upper bounds, with suprema over $i\ge74$. The verification of
-this table is in progress. The other tables below are verified.
+as upper bounds, with suprema over $i\ge74$. The full band
+$\sigma\le.0065$ applies by (1).
 We give replay details in Section~\ref{s:replay}. This already
 suffices for the first $80$ indices and all $\sigma\ge10^{-7}$.
 
@@ -677,6 +676,20 @@ combined by taking componentwise maxima in each group and summing
 the counts. The price and Green function computations in this
 note use new finite tests on the continuation certificates.
 There is no new half-line inversion.
+
+The replay of (4) tested all $34{,}343$ leaves. Here are upper
+bounds rounded out from the three summaries. Each leaf also
+passed the full continuation test before the extra estimates.
+\[
+\begin{array}{c|r|rrrr}
+\text{indices}&\text{leaves}&10^6\sup|D_i|&10^6\sup|V_i|&10^6\sup e_i&E_{74}\\
+\hline
+ 0{:}16&16{,}523&174.77&12.73&4.001&.01539\\
+ 16{:}28&10{,}077&59.02&4.95&4.001&.00564\\
+ 28{:}366&7{,}743&49.93&4.297&4.001&.00495
+\end{array}
+\]
+The digest of the uncompressed manifest is given in \cite{coverage}.
 
 \begin{thebibliography}{12}
 \bibitem{boxes}\file{fork-boxes.md}, How far a singleton can matter on a fork.

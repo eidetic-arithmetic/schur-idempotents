@@ -598,6 +598,20 @@ independent of the rank deduction below, which needs only
 Theorem~\ref{t:leaf} and the complete partition. We do not assume
 a classification of arbitrary two-sided lists outside $B$.
 
+\subsection{The sharp stopping rule}
+For the fork with two one-edge tips, unmarked center and arbitrary
+marks on the tips and the ray, the last possible positive
+singleton mass above $t_*$ is at column $154$, counting out from
+column $0$ at the center. This further result uses
+Theorem~\ref{t:leaf}. Its proof in \file{fork-horizon.pdf}
+uses the whole incoming resistance function to bound the errors
+after solving for the ordinary prices in a finite block.
+A positive mass at any of $152,153,154$ requires prefix $365$.
+For sharpness, with that prefix and no later marks the singleton
+price at $154$ exceeds the norm by more than $2.5\cdot10^{-18}$
+\cite[Theorem 1.1 and Lemma 1.2]{contact}. Adding that row forces positive mass.
+The argument for rank below is independent of the sharp calculation.
+
 \section{The derivatives and the local order}\label{s:consequences}
 
 \begin{proof}[Proof of Theorem~\ref{t:main}]
@@ -786,6 +800,9 @@ deduction. For the additional cutoff in the companion proof
 also run \file{ray-fade.py} and \file{ray-envelope.py}. The former
 uses python-flint. The source notes are \file{ray-localization.md},
 \file{ray-envelope.md} and \file{ray-switching.md}.
+For a combined replay with the sharp bound, the three ranges of
+\file{fork-tight.py} given in \file{fork-horizon.tex} include
+all the numerical checks of \file{fork-cover.py}.
 
 \clearpage
 \appendix
@@ -832,6 +849,8 @@ and a comparison uniform in the surrounding matrix}.
 \bibitem{terminal}
 \schurdoc{ray-terminal.tex}{Two finite approximations to a row-two Schur
 norm at its geometric scale}.
+\bibitem{contact}
+\schurdoc{fork-contact.tex}{The first accumulation point above the singleton transition}.
 \bibitem{switch}
 \schurdoc{ray-switch.tex}{The first distant mark at every unmarked
 bipartite end in the row-two window}.

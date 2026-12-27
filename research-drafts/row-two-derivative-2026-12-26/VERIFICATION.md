@@ -1,3 +1,9 @@
+# Verification — 27 December 2026 UTC (04:42 source)
+
+39 exact pinned source files from `efda039a7376c42c8fdf0dda249317fec3a9b50c` transferred, with source and destination blob identities and byte lengths checked and SHA-256 generated. Prior public edition `d8c343235b2596daa2e168a8232ce34d2a43b8c1` retained in Git history. The source's completed joint replay at c89978d721ec237b87c4a36cb17d9c3e40642237 uses the same pinned partition (uncompressed SHA-256 ea69f2f080510af1d415f4995508c13e9a2673b99204919185b3187e13d58add) and fixed-cut tests. Source-reported minimum inclusion margins: 16,523 leaves >3.04e-10; 10,077 >2.10e-10; 7,743 >2.21e-10. Reproduce with `fork-tight.py --start 0 --stop 16`, `--start 16 --stop 28`, and `--start 28 --stop 366`, with the Python numerical libraries and flags described in fork-horizon.tex. The old standalone continuation pass need not be duplicated. No fresh interval, manuscript, Lean or full analytic replay was performed in this publication. Restricted local contraction and spectral criteria do not imply general mixed-profile rigidity.
+
+## Previous verification record (historical)
+
 # Verification — 27 December 2026 UTC (02:42 source)
 
 43 exact pinned original files transferred; source and destination Git blob SHA-1 values agreed for every file and each decoded byte length was checked. SHA-256 checksums generated from those exact bytes. No original verification script, full numerical computation, manuscript rebuild, proof audit, or Lean replay was newly executed in this sync. The earlier source-reported and fresh replays below remain historical; their scope is unchanged by this continuation.

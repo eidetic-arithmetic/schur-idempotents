@@ -384,12 +384,27 @@ from edge $m+K$ on. Both expressions decrease in $x$ in these bands. The second 
 
 ## Replay status
 
-The manifest supplies **34,343 leaves on 366 cylinders**. The maximum record length is 61. The SHA-256 of the uncompressed list is `ea69f2f080510af1d415f4995508c13e9a2673b99204919185b3187e13d58add`. The [moving cuts](ray-envelope.md) give strict slack from column 1000 throughout. Run the following from this folder.
+The manifest supplies **34,343 leaves on 366 cylinders**. The maximum record length is 61. The SHA-256 of the uncompressed list is `ea69f2f080510af1d415f4995508c13e9a2673b99204919185b3187e13d58add`. The [sharp stopping rule](fork-horizon.tex#L36-L47) gives strict slack from column 155 throughout. Run the following from this folder.
 ~~~sh
 export OPENBLAS_NUM_THREADS=1
 leancap-run python3 -B fork-cover.py
 ~~~
 The switch <code>--coverage-only</code> checks only the finite partition, without any real-variable assertions.
+
+A subsequent [full numerical replay](fork-horizon.tex#L654-L697)
+with [the fixed-cut extension](fork-tight.py) passed on the
+entire list. It calls the same continuation test on each record
+and additionally checks the input and ratio bounds used in
+the stopping rule. For a joint replay use the three commands
+with `fork-tight.py` in that paper. There is no need to repeat the
+plain numerical pass. The minimum reported inclusion margins
+on the three runs were above the following values.
+
+| Cylinder indices, end excluded | Leaves | Margin greater than |
+| ---: | ---: | ---: |
+| 0 to 16 | 16,523 | $3.04\cdot10^{-10}$ |
+| 16 to 28 | 10,077 | $2.10\cdot10^{-10}$ |
+| 28 to 366 | 7,743 | $2.21\cdot10^{-10}$ |
 
 Run `python3 -B fork-partition.py` for an [independent integer
 check](fork-partition.py) of both levels of the partition and the

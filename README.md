@@ -1,5 +1,9 @@
 # Schur idempotents
 
+## Sharp all-fork cutoff and pressure continuations — 27 December 2026 UTC
+
+The [row-two research draft](research-drafts/row-two-derivative-2026-12-26/README.md) now gives the sharp last active singleton column 154 on every simple fork above the transition, with strict slack from 155. The source team reports the stronger fixed-cut and continuation replay on all 34,343 leaves. The unrestricted mixed-profile rigidity problem remains open. Earlier editions and rank results are retained.
+
 ## Sharp accumulation catalogue and rigidity continuations — 27 December 2026 UTC
 
 The [row-two research draft](research-drafts/row-two-derivative-2026-12-26/README.md) identifies the first 6,144 accumulation prices above the transition and proves a sharp last-active index 154 on the sixteen longest lower prefixes. All-fork optimal cutoff and unrestricted mixed-profile rigidity remain open. These are draft source-reported results, distinct from the earlier formally verified paper; no new Lean or full independent numerical audit is claimed.

@@ -1,5 +1,17 @@
 # Row-two derived spectrum and stability of optimizing probabilities
 
+**27 December 2026 UTC — latest continuation.** Source snapshot `efda039a7376c42c8fdf0dda249317fec3a9b50c` (04:42:12 UTC). [Previous edition](https://github.com/eidetic-arithmetic/schur-idempotents/tree/d8c343235b2596daa2e168a8232ce34d2a43b8c1/research-drafts/row-two-derivative-2026-12-26) is preserved.
+
+- [Sharp all-fork singleton cutoff](fork-horizon.pdf) ([TeX](fork-horizon.tex), [joint replay](fork-tight.py), [coverage](fork-coverage.md#replay-status)): on **every simple fork above the transition**, the last possible active singleton is column 154, with strict slack from column 155. Only the last of the 366 lower prefixes can have positive singleton mass at columns 152–154. The source team reports the full continuation and stronger fixed-cut replay on all **34,343 leaves** (16,523 / 10,077 / 7,743), in the three index ranges [0,16), [16,28), [28,366). The partition and [manifest](fork-cover.txt.xz) are preserved. [Contact](fork-contact.pdf) proves sharpness on the achieving fork; the revised [rank-three manuscript](rank-three.pdf) retains its rank conclusion, independent of the sharp cutoff.
+- [Four-step contraction](ray-four.pdf), with an explicit local small-defect hypothesis and arbitrary later singleton sets, and [growth examples](ray-growth.pdf) showing that one, two or three steps cannot replace four for the specified fixed-input class. [Small-input pressure contraction](ray-shallow.md) and [uniform dissipation](ray-gain.md) use the exact admittance and pressure hypotheses. [Stress](ray-stress.md) excludes nonzero bounded whole-line linearized oscillations. None is an unrestricted nonlinear result.
+- [Spectral coordinates](ray-coordinates.md), [weights](ray-weights.md), [high-pole rigidity](ray-atoms.md), [unit-flow cut](ray-escape.md), [directed interval transport](ray-directed.md) and [two-sided interval criterion](ray-interval.md) give equivalent or sufficient tests under their respective assumptions. **Unrestricted mixed-profile entrance-free rigidity remains open.**
+
+39 exact original files transferred. Source-reported replay status is distinguished from this publication's exact identity transfer. [Verification](VERIFICATION.md) · [Source manifest](SOURCE-BLOBS.tsv) · [Checksums](SHA256SUMS).
+
+## Prior release guide (historical)
+
+# Row-two derived spectrum and stability of optimizing probabilities
+
 **27 December 2026 UTC — latest continuation.** Source snapshot `36426f0cbaee9494e1382649cd82dfae30f4f10d` (02:42:22 UTC). [Previous edition](https://github.com/eidetic-arithmetic/schur-idempotents/tree/1282b5a2ff833cd7865b1d2534e518a9df28ef29/research-drafts/row-two-derivative-2026-12-26) remains intact.
 
 - [The first 6,144 accumulation points above the transition](fork-catalogue.pdf) ([source](fork-catalogue.tex), [order/gap checker](fork-catalogue.py)) are exactly the extensions of the least price by marks in columns 142–154 (marks from 155 on are free). The sole identification among 8,192 words is that column 154 is free when column 153 is present. The first gap is about 2.46734e−52 and the closest pair in this list has gap between 1.51257e−54 and 1.51262e−54. [Packing](fork-packing.pdf) ([source](fork-packing.tex), [checker](fork-packing.py)) obtains more than 2e22 distinct accumulation prices in the first interval of length 1.4e−19 starting at the least price.
