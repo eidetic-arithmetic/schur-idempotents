@@ -1,5 +1,17 @@
 # Row-two derived spectrum and stability of optimizing probabilities
 
+**27 December 2026 UTC — latest continuation.** Source snapshot `6c7cd8f5062a844eb07237af95651f0bdde21db1` (00:42:13 UTC). [Previous complete rank-three edition](https://github.com/eidetic-arithmetic/schur-idempotents/tree/dc0c23be02f56966107ac6c71d6848416cf781cb/research-drafts/row-two-derivative-2026-12-26) remains intact.
+
+- [Complete partition](fork-coverage.md#replay-status): all 366 lower cylinders, 34,343 leaves, max length 61. The source reports independent integer interval traversal agreeing both levels of the partition ([fork-partition.py](fork-partition.py)), forward generation agreeing the closing 13 indices, and rational threshold replay on all 610 cylinders. No fresh complete replay is claimed by this release. The [rank-three manuscript](rank-three.pdf) and exact third-derivative statement are unchanged.
+- [First accumulation point above the transition](fork-contact.pdf) ([TeX](fork-contact.tex), [checker](fork-contact.py), [electrical calculation](fork-contact.cpp), [trial](fork-contact.txt)): value 1.2750741255857764259958618947 within 1.1e-26; its gap above the free-singleton threshold is about 1.632125e-19. The stated achieving fork has the prescribed 26 marks through column 61, no marks at 62–154, arbitrary marks from 155 onwards. An added mark at 154 raises its price. The universal last-active cutoff remains unknown (1000 is the current lower-cylinder bound). The exact threshold/rank claims use the source's interval enclosures, not a fresh independent replay here.
+- [Adjacent shares](ray-shares.md), [variable-weight cut transport](ray-flex.md), [whole-line current](ray-harmonic.md), [singleton interpolation](ray-shunt-lift.md), [zero-cut obstruction](ray-cubic.md), [mass-only projection](ray-projection.md) develop the global rigidity route. Their precise ratio, decay, stationarity and positivity hypotheses remain essential: arbitrary entrance-free abstract two-sided rigidity is not proved. [Finite switching](ray-switching.md) remains the grounded-end theorem under geometric limiting law and strict tail slack.
+
+17 exact new original notes, checkers, PDF/TeX, data and rational prerequisites are supplied. [Verification](VERIFICATION.md).
+
+## Prior release guide (historical)
+
+# Row-two derived spectrum and stability of optimizing probabilities
+
 ## 26 December 2026, 23:58 UTC source — complete partition and exact rank three
 
 The revised [main manuscript (PDF)](rank-three.pdf) ([TeX](rank-three.tex), [technical estimates](rank-three-estimates.tex)) now gives an unconditional computer-assisted research proof, with the stated analytic inputs and **all 366 lower cylinders closed**, of the exact Cantor–Bendixson rank three for the row-degree-at-most-two Schur norm spectrum, for every column bound $b\ge3$ and every girth bound, including forests. In its notation,

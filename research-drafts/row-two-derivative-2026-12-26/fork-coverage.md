@@ -391,7 +391,10 @@ leancap-run python3 -B fork-cover.py
 ~~~
 The switch <code>--coverage-only</code> checks only the finite partition, without any real-variable assertions.
 
-As a second partition test, represent a word $w$ by the half-open interval
+Run `python3 -B fork-partition.py` for an [independent integer
+check](fork-partition.py) of both levels of the partition and the
+manifest digest. It needs only the Python standard library.
+Represent a word $w$ by the half-open interval
 $[k2^{70-|w|},(k+1)2^{70-|w|})$, with $k$ its value in binary.
 The sorted intervals abut exactly inside each lower root. Combining
 them with the original upper tests gives the three full first-mark
@@ -412,3 +415,13 @@ and then `--start 17 --stop 28`. The smallest reported inclusion
 margin on those runs exceeded $2.10\cdot 10^{-10}$, against the
 checker threshold $2\cdot 10^{-10}$. This diagnostic is distinct
 from the proof of the rounding allowances above.
+
+The complete forward generation also passed separately on those
+13 indices and produced exactly the same sets of word and length
+pairs as the corresponding manifest entries. The electrical trials
+use the same checker in both traversal orders. For the threshold
+labels, `python3 -B fork-prices.py` passed all 610 cylinders in
+the rational replay. Its outward rounded upper and lower test limits
+were $1.275074125585776425770873$ and $1.275074125585776425995616$,
+respectively. See [the threshold proof](fork-prices.tex) for the
+distinction between those bounds and the crossing enclosure.

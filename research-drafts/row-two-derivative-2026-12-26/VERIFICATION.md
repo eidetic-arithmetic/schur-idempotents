@@ -1,3 +1,9 @@
+# Verification — 27 December 2026 UTC continuation
+
+17 original files transferred with exact Git blob identities and SHA-256 manifests. Source reports independent two-level integer partition verification, 34,343 leaf records, closing generation reproducing all 13 indices, and rational threshold replay on all 610 cylinders. The new first-contact calculation's high-precision enclosure and all whole-line estimates are source-reported; no fresh interval replay, independent numerical/analytic proof audit, Lean or LaTeX rebuild claimed. Prior publications remain in Git.
+
+## Prior verification records (historical)
+
 # Verification at this release
 
 - Original bytes pinned to private research checkpoint `ca98a7c93b36574412a7b2a2df4e5151ae0a89cc`, 26 December 2026 at 22:35 UTC; the source assertions in rank-three and associated notes are distinguished from independent checks.

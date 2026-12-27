@@ -1,0 +1,449 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.96in]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\D}{\mathcal D}
+\newcommand{\file}[1]{\href{#1}{\texttt{#1}}}
+\newcommand{\tp}{t_+}
+\newcommand{\eps}{\epsilon}
+\hypersetup{pdftitle={The first accumulation point above the singleton transition}}
+\title[The first price above the transition]{The first accumulation point
+above the singleton transition and a contact at column 154}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+The least accumulation point above the row-two free-singleton
+threshold exceeds it by $1.632125\ldots\cdot10^{-19}$. We identify
+the realizing end, including exactly which later marks preserve its
+price. A mark at column 154 still raises the norm, and all later
+marks together are free on this end. The certificate uses a
+higher precision version of a right inverse test for infinite forks.
+\end{abstract}
+\maketitle
+\section{The first point and the last contact}
+
+Let $\D$ be the Schur multiplier norms of zero--one masks with at
+most two ones per row. One may impose any column bound at least
+three and any lower girth bound, including the forest condition.
+Use $t_*$ for the free-singleton threshold of \cite{lambert} and
+write $\D'$ for the derived set. A fork has initial column $0$,
+two short tips and a ray of columns $1,2,\ldots$. Each edge of
+this column tree represents a row with ones at its endpoints.
+A mark adds a singleton row at the given column. Let $F$ have
+unmarked tips and mark set
+\[
+\begin{split}
+ A=\{&14,15,16,17,18,19,20,21,24,26,27,29,30,\\
+     &34,35,36,38,39,41,42,48,49,52,54,57,61\}.
+\end{split}
+\]
+Only columns $1$ through $61$ have so far been used for marks.
+
+\begin{theorem}\label{thm:contact}
+The minimum of $\D'\cap(t_*,\infty)$ is the price $\tp$ of $F$, with
+\[
+        |\tp-1.2750741255857764259958618947|< 1.1\cdot10^{-26}.
+\]
+Among infinite connected reduced masks, exactly the extensions
+of $F$ by arbitrary marks in $[155,\infty)$ realize this price,
+up to relabeling. In particular adding a singleton at $154$ raises
+the norm strictly.
+\end{theorem}
+
+Thus a uniform bound on the last active ray singleton on the
+$366$ lower cylinders of \cite{threshold} must be at least $154$.
+Indeed when the sole added mark is at $154$, every optimizer
+uses it by the strict increase. A singleton can have an effect
+well beyond the length of the word in the threshold partition.
+The theorem specifies the extension behavior at the minimum.
+It leaves open the sharp uniform cutoff with earlier marks allowed
+to vary.
+
+\begin{lemma}\label{lem:signs}
+The fork $F$ has the stated price enclosure. In its optimal
+factorization the minimum squared length $b_i$ representing a
+singleton at $i$ satisfies
+\[
+ \begin{array}{ll}
+ b_i-\tp>7.4\cdot10^{-18},& 62\le i\le153,\\
+ 2.5\cdot10^{-18}<b_i-\tp<2.7\cdot10^{-18},& i=154,\\
+ b_i-\tp<-1.1\cdot10^{-18},& i\ge155 .
+ \end{array}
+\]
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{thm:contact} from the lemma]
+Use the threshold bracket of \cite[Theorem 1]{threshold}
+\[
+ 1.27507412558577642583264934<t_*<1.27507412558577642583264935.
+\]
+The connected realization theorem \cite[Theorem 1.2]{real}
+gives $\tp\in\D'$ and reduces other accumulation points here to
+connected infinite masks, as in \cite[\S3]{rank}.
+An infinite degree is impossible on a reduced such mask at these
+prices, since arbitrarily large finite column stars would force
+a norm at least $\sqrt2$. The shape argument and upper tests
+of \cite{threshold} imply that in $(t_*,\tp]$ we need only
+consider forks with a marked tip, a mark through column 11,
+or one of the 366 lower prefixes.
+For each of the tip test, the 11 single-mark tests and the other
+365 lower prefixes the rational trial of \cite{threshold} in
+fact gives the lower bound
+\[
+                        1.27507412558577642672 .
+\]
+This is the first check below. The sole remaining prefix is $A$
+through column 61. Row deletion gives the lower bound $\tp$
+there.
+
+The certificate in the lemma gives positive mass to every
+column of $F$. Every optimal factorization has the same column
+Gram by equality in the trace bound \cite[\S2]{lambert}.
+The last inequality of the lemma therefore allows all sites
+from $155$ on to be added together at this price. Either of the
+other inequalities rules out an optimal factorization at the
+same price after the indicated addition. Indeed restriction
+would give the old Gram and the new row would have to fit at
+squared length at most $\tp$. This proves the theorem.
+\end{proof}
+
+\section{The certificate for Lemma~\ref{lem:signs}}
+
+We give the scale and error details since a tolerance sufficient
+for establishing finite support need not resolve either sign here.
+We use the infinite box method of \cite{boxes}. All numerical data
+for this fork other than the competing lower bounds are in
+\file{fork-contact.txt}. Its first line gives $A$.
+Each subsequent line stores two hexadecimal binary64 numbers.
+Their sum rounded once to binary128 is a trial value.
+
+\subsection{Mass coordinates and prices}
+Fix column mass $p_0=1$ and give the short tips and their edges
+positive masses. Along the ray use
+\[
+ q_i=p_{i+1}/p_i,\qquad d_i=w_i/p_i,\qquad e_j=z_j/p_j,
+\]
+where $w_i$ is the mass of the edge from $i$ to $i+1$ and $z_j$
+the mass on a singleton. Only $j\in A$ have singleton mass.
+The trial $x$ has a price $t$, two pairs of tip column and edge
+masses, the $e_j$ at $j\in A$ in order, and $K=272$ successive
+pairs $d_i,q_i$ from $i=0$. Repeat the last pair forever.
+Variations of the mass pairs and the $d_i,q_i$ are logarithmic.
+The price and the $e_j$ vary additively. Write $h=5+|A|$.
+
+After signing the rows, let $P=\operatorname{diag}p$ and
+$L$ be the tree Laplacian with edge weights $w$ and shunts $z$.
+At frequency $s>0$ put $G=(L+s^2 P^{-1})^{-1}$.
+For the prices of column $j$, singleton $j$ and edge $ij$,
+respectively, integrate with measure $2\,ds/\pi$ the functions
+\[
+       \frac{1-s^2 G_{jj}/p_j}{p_j},\qquad G_{jj},\qquad
+       (\delta_i-\delta_j)^*G(\delta_i-\delta_j).
+\]
+These are the electrical formulas of \cite{lambert,boxes}.
+Use $\Phi$ for prices minus $t$ in the order root,
+two tip pairs, singleton tests on $A$, then the pairs edge $i$
+and column $i+1$. At a zero of $\Phi$, every positive mass
+has the same price. Summability and the trace factorization
+give an optimizer and identify $t$ with the norm. The extra
+singleton prices read from the middle integral are the minimum
+costs against these columns. For the full argument see
+\cite[\S2]{three}.
+
+\subsection{An approximate right inverse}
+Take
+\[
+      N=334,\qquad T=608,\qquad B=944,\qquad
+      \|y\|_\infty\le\eps=10^{-26}.
+\]
+On the tree freely cut at column $B$, compute the first $h$
+equations, pairs $0$ through $T-1$ and extra singleton costs
+through $T$ with the grid $s=(9/8)^j$, $-3000\le j\le650$,
+weights $(2/\pi)\log(9/8)\,s$.
+For the later equations translate pair $T-1$, using its dependence
+on the price and on all pairs from $K$ on, shifted by the same
+number of pairs. Earlier mass data in this model stay at the trial.
+Use the same rule for the extra singleton at $T$. Call the resulting
+finite-sum equation map $\Psi$ and its derivative at $x$ by $J$.
+
+Use as a preconditioner the stored binary64 entries of a numerical
+inverse $V$ of the first $h+2N$ rows and columns of the computed
+derivative. The tests on $V$ are independent of the method of
+choosing it. Extend $V$ to a map $R$ with finite rows. Keep the
+rows through pair $K$ unchanged, padded by zeros. For pair $K+j$,
+$j>0$, take the rows at $K$, retaining the columns before pair
+$K-55$ and shifting all other columns by $j$ pairs. Thus to test
+$JR-I$ it suffices to test through pair $T-1$ and retest that
+pair with inputs before $K$ deleted except for $t$. In the latter
+test the fixed columns of $R$ are still used and the other columns,
+including the identity coefficient, simply translate without
+overlap. The code implements this in \texttt{product}.
+
+The bounds used below are
+\[
+ \begin{gathered}
+  \|R\|_\infty<10^4,\qquad
+  \|R_t\|_1<1.002,\quad \max_{j\in A}\|R_{e_j}\|_1<2000,\qquad
+  \sum_{i<B}\|R_{\log q_i}\|_1<521000,\\
+  \|\Psi(x)\|_\infty<10^{-28},\qquad \|I-JR\|_\infty<.4.
+ \end{gathered}                                                    \tag{1}
+\]
+The subscripts denote rows. In every translated window the
+same sum bound for the ratio rows applies.
+
+\subsection{Uniform error of the finite model}
+Throughout $x+Ry$ the direct geometry tests and (1) give
+\[
+ \begin{gathered}
+ .74<q_i<1.28,\quad .84<d_i<1.12,\quad q_i<.77\quad (i\ge61),\\
+ .15<p_{\rm tip}, w_{\rm tip}<.61,\quad
+ 2\cdot10^{-6}<e_j<.10\quad(j\in A).
+ \end{gathered}
+\]
+For columns through 61, $9\cdot10^{-6}<p_i<5$.
+Let $r_j$ be $p_j$ times the resistance along a least-resistance
+path to ground via one of the shunts. The tests through $K$ give
+\[
+      \max_j r_j<18,\qquad \sum_{j\in A}r_j<200,\qquad r_K<8.
+\]
+The first bound extends to every later column by
+$r_{j+1}\le q_j(r_j+1/d_j)$. These checks use just the high
+parts of the stored numbers and positive arithmetic on paths.
+The discarded parts have size at most $2\cdot10^{-16}$ per
+input. Their relative effect is below $10^{-9}$ on any tested
+path, since there is at most one shunt factor and fewer than
+$2000$ other factors or additions. This allowance also covers
+binary64 rounding and the perturbations in (1).
+
+The truncation proof in \cite{boxes} gives a right admittance
+discrepancy at each test, measured in units of the local column
+mass, at most $2(.77)^{336}$. Indeed the omitted branch contributes
+at most $w_B$ and series reduction is nonexpansive. The worst
+exponent uses $T$ as the final test site. For a test before
+column 61 use $5(.77)^{B-61}/(9\cdot10^{-6})$ with a factor
+two for $d_B$, which is smaller. For a translated test match
+the physical scales in the common segment. Normalized incoming
+resistances $p_i/J_i(s)$ from the left are at most 8 at its start
+by the path bound and the recurrence. A step on this segment
+sends a resistance $v$ to
+\[
+ q_i\left(\frac1{d_i}+\frac{v}{1+(s/p_i)^2v}\right).
+\]
+This contracts differences by $.77$ and gives values above
+$.74/1.12$. After 335 steps the left admittance discrepancy
+is at most $30(.77)^{335}$ in local units.
+
+
+With the local mass normalized to one, the effect on any
+price is at most $10^6$ times the sum of these discrepancies,
+by the resolvent identity. In fact each response in that
+identity is bounded by $200\min(1,s^{-2})$ on the one or two
+test sites, using the path bound, adjacent comparability
+and the frequency shunt. For the column integrand include
+$s^2$ with the product of the two responses. Tip tests may
+use the root as the local site with a factor at most seven
+for rescaling masses, still within $10^6$.
+
+For quadrature the positive Stieltjes expansion on the finite
+tree gives relative error at most
+\[
+          2\sum_{l\ge1}\operatorname{sech}
+                 \bigl(\pi^2 l/\log(9/8)\bigr)<2\cdot10^{-36}
+\]
+on the infinite grid, by summing the Fourier series of the
+periodized hyperbolic secant as in \cite{boxes}. The integrands
+are at most $200\min(1/p,p/s^2)$ in terms of the local mass
+$p$, with $.74^{608}\le p\le5$. This uses $L_{jj}/s^2$ as an
+upper bound for the column integrand. The two grid tails total
+at most
+\[
+ 400\bigl((8/9)^{3000}/.74^{608}+5(8/9)^{650}\bigr)<2\cdot10^{-30}.
+\]
+Thus, using also the integrated bound $400$,
+\[
+            \|\Phi(x+Ry)-\Psi(x+Ry)\|_\infty<10^{-29}.                \tag{2}
+\]
+The same applies to the extra singleton costs.
+
+\subsection{The nonlinear test}
+In each finite model the logarithmic changes of individual
+column and edge masses are bounded by $\ell=5.4\cdot10^{-21}$.
+The absolute changes in the singleton fractions are at most
+$u=2\cdot10^{-23}$. For every real vector $v$, the path bound gives
+\[
+                \sum_{j\in A} p_j v_j^2\le 200\,v^*Lv.
+\]
+Thus the relative changes in $L+s^2 P^{-1}$ as forms are bounded
+by $\gamma=10^{-20}$, even with one test frequency shunt deleted.
+The relative remainder after linearization is bounded by
+$\gamma^2$, since
+\[
+ e^\ell-1+200u e^\ell<\gamma,\qquad
+ e^\ell-1-\ell+200u(e^\ell-1)<\gamma^2 .
+\]
+
+For the inverse forms this gives a logarithmic change with
+linear part at most $\gamma$ in absolute value and remainder
+at most $3\gamma^2$, by the inverse series after conjugation by
+the inverse square root and the scalar log series.
+For the column integrand use
+$C/(p_j(C+s^2/p_j))$, where $C$ and $C+s^2/p_j$ are reciprocals
+of inverse diagonal entries with the local frequency shunt
+deleted and present, respectively. Thus for every positive
+integrand the log has linear part bounded by $3\gamma$ and
+remainder bounded by $6\gamma^2$. The relative remainder in
+the integrand itself is at most $12\gamma^2$. All the reference
+price sums used here are below $1.28$. It follows that
+\[
+ \|\Psi(x+Ry)-\Psi(x)-JRy\|_\infty<2\cdot10^{-39}.
+\]
+All tested extra singleton costs from $62$ on change by less
+than $5\cdot10^{-20}$, including the price subtraction and the
+model error.
+
+By (1) and (2) the map $y\mapsto y-\Phi(x+Ry)$ takes the closed
+product box of radius $\eps$ into itself. Each coordinate is
+continuous in the product topology by finite truncation,
+since the unexamined right branch has uniformly vanishing
+admittance at any fixed test. The rows of $R$ are finite.
+Brouwer on increasing finite sections with the other inputs
+zero, followed by diagonal extraction, therefore gives a
+fixed point. This gives the asserted price within $1.1\eps$,
+since the sum of the two stored price parts is within $10^{-28}$
+of the displayed center. The sign tests below now prove
+Lemma~\ref{lem:signs}.
+
+\section{Numerical checks and arithmetic}
+
+Run the script in the directory of the paper. The implementation
+uses x86-64 Linux, GCC with binary128 arithmetic, Python, NumPy,
+SciPy and python-flint.
+\begin{verbatim}
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+leancap-run python3 -B fork-contact.py
+\end{verbatim}
+The first test runs \texttt{lower\_value} from \file{fork-prices.py}
+on the indicated 377 competing cases from \file{fork-prices.json.xz}.
+Only the proposals depend on the floating point SVD.
+The contraction and price checks are exact as in \cite{threshold}.
+The remaining checks use \file{fork-contact.cpp} with rounding
+to nearest, no fast math and contraction disabled.
+
+
+\subsection{Values}
+At each directed arc use the contribution $S(w,F)=wF/(w+F)$
+with $F$ the total of the other incident branches and the two
+shunts at the sending site. The site prices use $1/(C+s^2/p)$
+and $C/(p(C+s^2/p))$, with $C$ the total excluding the frequency
+shunt. The edge price uses $1/(w+S(F_1,F_2))$. The code uses
+binary128 for the values through subtraction of the trial
+price, then converts the residuals to binary64. All operations
+before subtraction use positive inputs or exact zeros. The
+prefactor $2\log(9/8)/\pi$ is within three binary128 roundoff
+units in relative error, for example by the first fifty terms
+for $2\operatorname{atanh}(1/17)$ and Machin's formula for $\pi$.
+
+In units of $1.01\cdot2^{-113}$ of absolute logarithmic error,
+grid powers cost at most $6000$, masses at most $950$, and
+frequency shunts at most $13000$. Sums propagate the maximum
+error plus one unit per addition. The exact function $S$ also
+propagates the maximum by homogeneity and monotonicity, and
+its evaluation costs three more units. Fewer than $950$ layers
+of six units each suffice, so each branch, total and $F$ costs
+under $20000$ units. Even for the column quotient a weighted
+term costs under $50000$. Accumulation adds at most $3651$.
+All intermediate powers, masses and positive price terms are
+well inside binary128 range. This gives absolute errors below
+$3\cdot10^{-29}$ on the tested sums, including subtraction.
+Allow also one binary64 relative rounding on the resulting
+residual. The computed maximum absolute equation residual was
+below $3\cdot10^{-32}$, proving the residual assertion of (1).
+The extra price residuals have measured modulus below $.004$
+from $62$ through $T$ and pass the tests
+\[
+ \begin{array}{ll}
+  >7.55\cdot10^{-18}&(62\le i\le153),\\
+  \in(2.60,2.61)\cdot10^{-18}&(i=154),\\
+  <-1.24\cdot10^{-18}&(155\le i\le T).
+ \end{array}
+\]
+The constant continuation copies the last reference test.
+
+
+\subsection{Derivative and product}
+The derivative algorithm is the one of \cite{boxes}. For
+$S(w,F)$ propagate logarithmic shares $F/(w+F),w/(w+F)$,
+and for parallel sums propagate the individual fractions.
+At a site the frequency shunt has negative log-column
+derivative and the true shunt has positive one.
+For the column integrand use
+\[
+ -\frac{C}{C+s^2/p}\,d\log p+\frac{s^2/p}{C+s^2/p}\,d\log C.
+\]
+Convert the shunt derivatives to additive derivatives by division
+by $e_j$ and use suffix sums for the log-ratio derivatives.
+The latter scale all later column masses and their forward edges.
+
+Here is an absolute bound with the larger window and smaller
+shunts used in this test. Expand each contribution into its
+individual paths, keeping each side of a difference separately.
+At each split the shares are nonnegative and sum to one. Thus for
+each integrand its value bounds the total absolute contribution
+in log-column and log-edge coefficients, and also bounds the
+total in log-shunt fractions separately. This gives a row bound
+$1.28(950+500000)$ after conversion, excluding the price coefficient.
+Along each retained path a share is accurate to within $10^{-15}$
+in relative terms by the binary128 calculation and binary64
+conversion, also for the two terms of a difference considered
+separately with a common rounding factor. There are fewer than
+$950$ steps with at most three such factors and four binary64
+operations each, plus 30 initial factors and operations. At a
+fixed frequency the paths from one test visit any site or edge
+at most once. Allow $15000$ further binary64 operations for
+accumulation and suffix conversion. Multiplication of the error
+factors gives relative error below $4\cdot10^{-11}$ per term.
+Subnormal roundoff can be charged absolutely at $10^{-300}$
+per operation, with only sums and the given conversion to
+amplify it. At most 2000 discarded branches per frequency with
+initial size below $2\cdot10^{-32}$ each cost in total less than
+$10^{-16}$ after conversion. Hence
+\[
+              \|\widehat J-J\|_\infty<3\cdot10^{-5}
+\]
+for the computed derivative, also for the translated rows.
+
+
+For $R$, positive sums give bounds $9900,1.001,1950,520000$
+in the order in (1), with more than $10^{-8}$ of relative
+slack for rounding. The computed derivative rows have absolute
+sums below 21. In the product, dropping coefficients of modulus
+below $10^{-12}$ costs less than $2200\cdot10^{-12}\cdot10^4$.
+Rounding the product, subtraction and residual sums costs less
+than $10^{-6}$, by the same row and preconditioner bounds,
+with fewer than $2200$ terms in each sum. The measured product
+residual is below $.01$ (in this run $2.09\cdot10^{-6}$ sufficed).
+Adding the derivative allowance times $10^4$ proves the last
+bound of (1). This completes the certificate.
+
+\begin{thebibliography}{9}
+\bibitem{real}
+\file{realization.tex}, Connected realization of the entire
+Schur idempotent spectrum and its accumulation points.
+\bibitem{rank}
+\file{rank.tex}, Finite ends, the second derivative and the remaining
+row-two window for Schur idempotent norms.
+\bibitem{lambert}
+\file{lambert.tex}, When is a distant singleton free? Two
+geometric profiles and an odd divisor sum.
+\bibitem{threshold}
+\file{fork-prices.tex}, A gap at the free-singleton threshold
+for row-two Schur norms.
+\bibitem{boxes}
+\file{fork-boxes.md}, How far a singleton can matter on a fork.
+\bibitem{three}
+\file{rank-three.tex}, The third derivative of the row-two
+Schur spectrum.
+\end{thebibliography}
+\end{document}
