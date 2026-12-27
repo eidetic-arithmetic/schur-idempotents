@@ -1,5 +1,7 @@
 # Transporting sharp cut sums from the right
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Keep the hypotheses, notation and price range of [the left transport](ray-half.md), including
 $$
  R_i=\sum_{k\le i}1/p_k,\qquad d_i=1/p_i,\qquad \lambda_i=p_iR_i>5/3 .

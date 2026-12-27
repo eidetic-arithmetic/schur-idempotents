@@ -1,5 +1,7 @@
 # Convexity below the mean-slope transition
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 This extends [the variable tilt theorem](ray-jensen.md) through the entire remaining range needed for translated profiles. We first verify that range without any constant ratio hypothesis.
 
 ## Tilt by the resistance of the weighted incidence path

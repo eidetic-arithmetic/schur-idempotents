@@ -1,5 +1,7 @@
 # Transporting the cuts from one side
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Here is a second way of transporting an error between [the Grams in the cut inequalities](ray-cuts.md). It weights the smaller of two indices. In particular its entries do not acquire a large factor from the distance to the second index.
 
 Use the bare reference at the same price, with $a=-\log q$, $M_0=Y_0\nabla$, $\nabla\delta_k=\delta_k-\delta_{k+1}$. Write $E=X-X_0$. More generally let $E$ be symmetric with zero diagonal and uniformly exponentially decreasing entries. Put

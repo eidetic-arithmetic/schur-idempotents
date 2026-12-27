@@ -1,5 +1,7 @@
 # How much can a maximizing probability move?
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 [The history of the two entries](studies/13-harmonic/history.md) · [Using the price of a ray](studies/13-harmonic/theorems.md) · [The two finite approximations](https://github.com/Jason1649/Math/blob/9406242621a36c94c85a36883f196c2ffddb6ff9/research/schur-idempotent-norms/ray-terminal.tex#L29-L88)
 
 Cut an infinite path at the hundredth column. In one experiment leave the incoming row. In the other, go on to the next designated column and put two short arms there. In a class of Schur norm problems the first approximation comes in low and the second high. The two errors have the same exponential rate. Their leading terms use, respectively, the **least** and the **greatest** possible amplitude of an optimizing probability far out on the path.

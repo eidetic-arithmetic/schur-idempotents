@@ -1,5 +1,7 @@
 # Complementary singular values and the two support weights
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 For the two orientations in [the exchange inequality](ray-exchange.md)
 there is an exact relation between the two cut functions. This note
 computes their linear bounds at the bare reference and shows where

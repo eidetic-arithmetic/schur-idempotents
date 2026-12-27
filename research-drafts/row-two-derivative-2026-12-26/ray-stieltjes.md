@@ -1,5 +1,7 @@
 # An incidence Hessian with a Stieltjes block
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 This is a second description of the [weighted quadratic form](ray-transport.md). First take a finite connected interval with positive edge and column masses and a positive definite Laplacian including diagonal shunts. Put
 $$
  P=\operatorname{diag}p_i,\quad L=\sum_i w_i v_i v_i^*+\operatorname{diag}z,

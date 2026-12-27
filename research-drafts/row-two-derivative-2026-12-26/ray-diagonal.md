@@ -1,5 +1,7 @@
 # Rigidity from a ceiling on singleton prices
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Use a stationary law of the translated incidence profiles from [the scalar calibration](ray-pair.md). Put
 $$
  R_i=\sum_{j<i}\frac1{w_j},\quad

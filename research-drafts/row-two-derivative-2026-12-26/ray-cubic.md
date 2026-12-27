@@ -1,5 +1,7 @@
 # A quantitative obstruction from the zero-cut component
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Use the assumptions and notation of [one-sided positivity](ray-half.md) and [the singleton correction](ray-shunt-lift.md). In particular
 $$
  R_i=\sum_{k\le i}1/p_k,\quad \lambda_i=p_i R_i,\qquad

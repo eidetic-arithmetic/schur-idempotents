@@ -1,5 +1,7 @@
 # A uniform exponential rate for the ratio errors
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The conclusion
 
 Keep the [physical ray hypotheses and notation](ray-depth.md#a-uniform-cutoff-after-entry), allowing also the threshold itself. Thus $0\le\sigma\le.0065$ is the log distance of the bare ratio from its critical value and $g=t-b^0\ge1.14\sigma$ is the bare singleton slack. Let

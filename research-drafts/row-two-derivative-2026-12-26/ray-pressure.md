@@ -1,5 +1,7 @@
 # A pressure identity with two prescribed Green diagonals
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Use the price equations on a whole line and the
 [conditional pressure and measure](ray-response.md#a-scalar-test-for-any-stationary-law),
 $d\mu=2\,ds/\pi$. The following elimination replaces comparison

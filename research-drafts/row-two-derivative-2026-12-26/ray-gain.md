@@ -1,5 +1,7 @@
 # Uniform pressure dissipation and finite response moments
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Use the whole-line hypotheses of [the conditional pressure estimate](ray-state.md), including $t_*\le t\le 1.2751590669$. The reference ratio is $q\in[.763,.769]$, its forward edge is $d=2q/(1+q)$, and its singleton gap is $g\ge0$. We use $p_i$ as local unit, $j=i+1$, $r_i=p_j/p_i$, $u_i=w_i/p_i$ and $e_i=z_i/p_i$. The normalized incoming admittances from the left and right are
 $$
  A_i(s)=J_i(p_i s)/p_i+e_i,\qquad B_i(s)=K_i(p_i s)/p_i.

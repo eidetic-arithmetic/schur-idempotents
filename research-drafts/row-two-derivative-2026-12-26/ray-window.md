@@ -1,5 +1,7 @@
 # A finite criterion for unrestricted rigidity
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 There is a single sequence of finite rational feasibility problems
 whose termination by infeasibility is equivalent to whole-line
 rigidity, including at $t_*$. There are no unspecified comparison

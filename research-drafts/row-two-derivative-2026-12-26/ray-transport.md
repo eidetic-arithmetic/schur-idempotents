@@ -1,5 +1,7 @@
 # Comparing to a geometric ray by integrating a weighted Hessian
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Use the [two-sided profiles](ray-rigidity.md#two-sided-profiles) with a stationary law up to overall scaling. Write $v_i=\delta_i-\delta_{i+1}$, $E_i=\delta_i\delta_i^*$ and let the three prices be
 $$
  a_i=v_i^*Yv_i,\qquad b_i=Y_{ii},\qquad c_i=X_{ii}.

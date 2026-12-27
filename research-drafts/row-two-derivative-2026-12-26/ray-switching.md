@@ -1,5 +1,7 @@
 # Finite response of a grounded end under independent changes of weight
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 A strict price gap on the tail turns the entire switching problem into
 one positive definite **finite** matrix. The entries encode the response
 of the infinite spine. Freezing that spine could give a different

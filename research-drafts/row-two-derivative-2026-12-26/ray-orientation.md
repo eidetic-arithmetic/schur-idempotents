@@ -1,5 +1,7 @@
 # An orientation inequality for triangular factors
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Take the [two-sided profiles](ray-rigidity.md#two-sided-profiles)
 with $X_{ii}=v_i^*Yv_i=t$, $t_*\le t\le1.2751590669$.
 Write $q$ for the [bare ratio at that price](ray-cuts.md#an-adjacent-entry-estimate)

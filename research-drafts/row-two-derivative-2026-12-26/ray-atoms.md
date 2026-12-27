@@ -1,5 +1,7 @@
 # Rigidity from the high poles at one cut
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Take the [two-sided bounds](ray-rigidity.md#two-sided-profiles) and
 all three price equations at $t_*\le t\le1.2751590669$. Normalize
 $p_0=1$ and use the same-price bare reference $p_i^0=q^i$,

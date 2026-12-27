@@ -1,5 +1,7 @@
 # Quantitative recovery by a single cut
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Take the [translated equations](ray-current.tex#L109-L166) with
 $w_i\asymp p_i\asymp p_{i+1}>0$, $0\le z_i\lesssim p_i$,
 $p_{i+k}\le M\rho^k p_i$ for $k\ge0$, $\rho<1$.

@@ -1,5 +1,7 @@
 # Moving the cut one column at a time
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 **Theorem.** In a [passing fork record](fork-coverage.md) of length
 $m$, the singleton prices satisfy $b_i<t$ simultaneously for
 $i\ge m+939$. This includes arbitrary independent multipliers in

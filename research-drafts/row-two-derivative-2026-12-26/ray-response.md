@@ -1,5 +1,7 @@
 # What one incoming response determines
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A boundary uniqueness theorem
 
 Use the [two-sided profiles](ray-rigidity.md#two-sided-profiles) on $\mathbb Z$. Throughout,

@@ -1,5 +1,7 @@
 # An exact secant formula and uniqueness for the matching demands
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Here is a two-profile version of the matching covariance kernel. In particular the integrated bond demands in [the matching coordinates](ray-matching.md) determine **every** graded physical profile up to reciprocal scaling. The summability assumption in (12) of that note is useful for existence from prescribed data. It is unnecessary for uniqueness.
 
 ## Mixed tensor formula

@@ -1,5 +1,7 @@
 # Recovering an incidence ray from its column Gram
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Two-sided profiles
 
 Take positive column masses $p_i$, positive forward edge masses $w_i$ and nonnegative singleton masses $z_i$ on $\mathbb Z$. Assume

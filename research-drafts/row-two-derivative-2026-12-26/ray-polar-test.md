@@ -1,5 +1,7 @@
 # One orthogonal matrix for both sets of prices
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 The [row test](ray-projection.md) allows its minimizing rows to be
 chosen independently. Here we put the full covariance back into
 that test. This gives a family of inequalities in the masses,

@@ -1,5 +1,7 @@
 # The prices alone do not give the corrected sign
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 The [two-square identity](ray-square.md) uses $XPX=L$ to evaluate
 the comparison by the prices. Could one prove the positive
 side using the prices, diagonal mass balance and growth bounds

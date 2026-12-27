@@ -1,5 +1,7 @@
 # Directed interval sums for the inverse error
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Use a stationary law of [whole-line profiles](ray-rigidity.md#two-sided-profiles)
 with the price equations at $t_*\le t\le1.2751590669$. As usual
 $P=\operatorname{diag}p$, $L=XPX$, $Y=X^{-1}$ and $A,B=A^{-1}$

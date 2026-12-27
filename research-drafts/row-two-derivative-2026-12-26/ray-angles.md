@@ -1,5 +1,7 @@
 # A unitary identity for the pivot comparison
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Use a stationary law of whole-line profiles with the [pivot equations](ray-pivots.md), and the prices
 $$
  X_{ii}=v_i^*Yv_i=t,\qquad z_i(Y_{ii}-t)=0.

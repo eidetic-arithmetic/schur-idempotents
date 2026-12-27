@@ -1,5 +1,7 @@
 # Stability inside a block of arbitrary profiles
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Use [the two-sided equations](ray-linear.md#the-transition-on-the-whole-line), but impose only the comparison and decay bounds on the masses. In particular
 $$
  p_i\asymp p_{i+1}\asymp w_i>0,\qquad

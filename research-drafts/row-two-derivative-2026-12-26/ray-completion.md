@@ -1,5 +1,7 @@
 # What the linear price tests determine
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 For fixed masses the [polar comparison](ray-polar-test.md) has a
 particularly rigid equality problem. Even after replacing its
 orthogonal matrix by a contraction, **there is at most one candidate**.

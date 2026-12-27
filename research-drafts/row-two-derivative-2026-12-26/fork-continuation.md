@@ -1,5 +1,7 @@
 # A simultaneous test for arbitrary continuation of a fork
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Discounting the unknown marks
 
 Take the [two short arms and one ray](fork-boxes.md#a-sharp-finite-cutoff) with no marked tips. Specify a nonempty finite set of marks through ray column $m$, and let $S$ be **any** subset of the later ray columns. Write $t_0$ for a certified lower bound on the norm of the fork with just the specified marks. The same $t_0$ works on every descendant of the prefix tree. For example one may use $1.275074125585776$ throughout the [366 lower cylinders](fork-prices.tex#L40-L75), by the strict rational lower tests there.

@@ -1,5 +1,7 @@
 # A shunt threshold without a singleton price ceiling
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Use the stationary laws and comparison of [the unmarked theorem](ray-pure.md), now allowing shunts. Thus
 $$
  L=\sum_i w_i v_i v_i^*+\operatorname{diag} z_i,\quad XPX=L,\quad

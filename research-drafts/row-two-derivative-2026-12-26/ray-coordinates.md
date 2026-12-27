@@ -1,5 +1,7 @@
 # Scalar spectral coordinates for the whole price problem
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Here is a converse construction to the [inverse on spectral
 limits](ray-weights.md#a-local-inverse-for-these-spectral-data).
 The two sequences can be specified freely before imposing the

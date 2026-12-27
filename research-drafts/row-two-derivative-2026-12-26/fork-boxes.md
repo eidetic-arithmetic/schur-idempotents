@@ -1,5 +1,7 @@
 # How far a singleton can matter on a fork
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A sharp finite cutoff
 
 Use the [row-two conventions](rank.tex#L36-L67). In a fork $F(S,E)$ the initial column has two short arms, each one edge in the column graph, and a ray with columns $1,2,\ldots$. There are marks on a set $E$ of short-arm tips and at $S$ along the ray. The initial column has no mark. Write $t$ for its Schur norm. All assertions apply with any column bound at least three and any girth lower bound, including infinity.

@@ -1,5 +1,7 @@
 # A linear transport preserving the singleton tests
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Use a stationary law as in [the left transport](ray-half.md), with its notation $R_i=\sum_{j\le i}1/p_j$, $d_i=1/p_i$, $B=Y^\circ$, $a=-\log q$, $t_*\le t\le1.2751590669$. The statement here concerns the **linear** constraints of [the singleton lift](ray-shunt-lift.md).
 
 Let $E$ be any stationary real symmetric matrix with zero diagonal, uniformly exponentially decreasing entries and zero cut sums

@@ -1,5 +1,7 @@
 # Bounds at a fixed column in the lower fork cylinders
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A refinement of the replay
 
 The [additional checker](fork-tight.py) runs the [entire continuation test](fork-coverage.md) on the indicated trees and takes four further maxima for each of several fixed cuts and price bands. The original test is sufficient for the rank argument.

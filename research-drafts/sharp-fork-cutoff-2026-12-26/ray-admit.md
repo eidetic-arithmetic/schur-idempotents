@@ -1,5 +1,7 @@
 # A one-sided test from the incoming admittance
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## How to apply it
 
 Use the prices and bare parameters of [the explicit translated neighborhood](ray-tube.md#the-translated-problem), including

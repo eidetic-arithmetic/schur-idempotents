@@ -1,5 +1,7 @@
 # Constant column ratios force a free tail
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The interval test
 
 Use [the translated limits and price equations](ray-current.tex#L109-L187) on a grounded end of row degree two. Let $p_i,w_i,z_i$ be the masses of the column, forward edge and singleton at $i$ in a maximizing probability, putting $z_i=0$ at missing singletons. Write $q_i=p_{i+1}/p_i$. Fix a compact interval $K\subset(t_*,1.276829]$.

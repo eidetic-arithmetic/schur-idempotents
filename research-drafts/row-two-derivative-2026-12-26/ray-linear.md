@@ -1,5 +1,7 @@
 # A local solution for every pattern of singletons
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The transition on the whole line
 
 Use the [translated price equations](ray-current.tex#L109-L167). The column masses $p_i>0$, forward edge masses $w_i>0$ and singleton masses $z_i\ge0$ on $\mathbb Z$ have ratios

@@ -1,5 +1,7 @@
 # Verifying boxes on the lower fork cylinders
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The certificate
 
 Use [the simultaneous continuation theorem and its coupled variant](fork-continuation.md#discounting-the-unknown-marks). A certificate record is an index into the lower cylinders, a binary word extending that cylinder and an integer $L$ specifying how much of a quadratic calculation to retain. A record refers to **all** continuations, including infinite ones. The integer has no effect on the graph. The [checker](fork-cover.py) builds its trial and preconditioners anew. We can accept them as dyadic constants whenever the tests pass. Newton, the two finite inverses and the trials from the threshold test are used to find such constants. Only the [earlier lower bounds](fork-prices.tex#L40-L75) are used as inequalities about the norm.

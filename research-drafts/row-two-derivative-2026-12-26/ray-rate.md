@@ -1,5 +1,7 @@
 # A local inequality with exponential estimates in both directions
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Use the price range $t_*\le t\le1.2751590669$, with bare ratio $q\in[.763,.769]$ and forward edge $d=2q/(1+q)$. At each site take $p_i$ as mass unit. The left admittance $A_i$ includes the current shunt, and the right admittance $B_i$ excludes it. Let $L,R_0$ denote their bare values,
 $$
  h=(s^2+L+R_0)^{-1},\quad X_i=h(A_i-L),\quad Y_i=h(B_i-R_0),

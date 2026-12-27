@@ -1,5 +1,7 @@
 # A scalar interpolation for the directed interval sums
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Use the [directed inverse-Gram notation](ray-directed.md).
 Thus $e=A-X$, $u=Y-B$, $F=A P A$, $R$ is the unshunted
 resistance and

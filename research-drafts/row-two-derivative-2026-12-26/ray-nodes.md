@@ -1,5 +1,7 @@
 # The nodes of the pivot comparison
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Use the half-line notation and scalar admissible function of [the pivot test](ray-pivots.md). This note gives an exact comparison with the square root, including a sign obstruction to one attempt at rigidity. A companion identity for nonsymmetric profiles is proved at the end.
 
 ## The bare case

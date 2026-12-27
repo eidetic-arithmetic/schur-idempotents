@@ -1,5 +1,7 @@
 # A weighted Green matrix inequality for incidence rays
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Consequence for the row-two problem
 
 Use the notation and the compact price window $K\subset(t_*,1.276829]$ of [Signed averages](ray-current.tex#L26-L75). Put $q_*=r_*^2$, with $r_*=.87639172099\ldots$ the [singleton transition](lambert.tex#L65-L101), and $I=[0,q_*]$.

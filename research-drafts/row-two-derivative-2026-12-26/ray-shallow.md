@@ -1,5 +1,7 @@
 # Weighted pressure when the static input is small
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Use the two-sided profiles, price range, bare constants $q,d$, site units and measure of [the pressure gain](ray-gain.md). Thus $t_*\le t\le 1.2751590669$, $.763\le q\le.769$, and at $j=i+1$ we write
 $$
  r=p_j/p_i,\quad w=w_i/p_i,\qquad

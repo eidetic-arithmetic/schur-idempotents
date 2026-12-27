@@ -1,5 +1,7 @@
 # A sharp derivative envelope for a loaded line
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 The equations of [the pressure comparison](ray-response.md) involve
 an incoming admittance and its frequency derivative. Positivity of
 the spectral measure alone bounds the logarithmic derivative by

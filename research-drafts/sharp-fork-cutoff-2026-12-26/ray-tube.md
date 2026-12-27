@@ -1,5 +1,7 @@
 # An explicit neighborhood of the unmarked law
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The translated problem
 
 Use [the two-sided translated price equations](ray-linear.md#the-transition-on-the-whole-line) with

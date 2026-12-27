@@ -1,5 +1,7 @@
 # A two-sided quadratic estimate on one transition
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 This gives a local inequality for the **linearized** equations with the same-price bare reference. It uses both incoming admittances, one edge price and one pressure moment. In particular it excludes bounded nonperiodic Jacobi fields under a relaxed singleton sign condition. There is no averaging over translates.
 
 ## Variables and the estimate

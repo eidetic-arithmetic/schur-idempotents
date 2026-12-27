@@ -1,5 +1,7 @@
 # Prescribing the singleton terms after cut transport
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Use [the one-sided transport notation](ray-minimum.md), at $t_*\le t\le1.2751590669$. In particular $.763<q<.769$, $a=-\log q$ and $Y_0=X_0^{-1}$ denotes the bare inverse at the same price $t$. In this note a small correction supported only on the first two off-diagonals controls all singleton tests while leaving every edge test unchanged.
 
 ## An invertible scalar convolution

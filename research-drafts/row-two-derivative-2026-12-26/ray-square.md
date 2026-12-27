@@ -1,5 +1,7 @@
 # A positive form for the cubic comparison
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Take a stationary law of [whole-line profiles](ray-rigidity.md#two-sided-profiles)
 at fixed price $t_*\le t\le1.2751590669$. Use the actual column Gram
 $X$, the bare Gram $A$ at the same price, $B=A^{-1}$, $E=X-A$,

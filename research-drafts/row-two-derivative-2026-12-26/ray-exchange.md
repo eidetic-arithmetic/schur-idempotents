@@ -1,5 +1,7 @@
 # Exchanging columns and rows in a cut inequality
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Use the [orthogonal matrix](ray-angles.md#right-static-elimination) $W$
 from right elimination, with a cut just before $i$.
 This note gives a support inequality for **both** orientations of

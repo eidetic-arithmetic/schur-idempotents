@@ -1,5 +1,7 @@
 # A diagonal bound for the inverse Gram error
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Assume the hypotheses of [the scalar calibration](ray-pair.md), with $t_0=t$ in the range $t_*\le t\le 1.2751590669$. Set
 $$
  B_i=b_i-b_\circ,\qquad K(b)=5.2+9.7\max(b-1.276,0),\qquad E=Y-Y_0 .

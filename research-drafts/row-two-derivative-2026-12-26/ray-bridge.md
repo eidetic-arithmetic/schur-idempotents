@@ -1,5 +1,7 @@
 # An interval formula for the mixed Sylvester test
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Use the [mixed Sylvester equation and notation](ray-mixed.md)
 with $a=-\log q$. The freedom in the test matrices makes it
 possible to eliminate the main diagonal **and** the two adjacent

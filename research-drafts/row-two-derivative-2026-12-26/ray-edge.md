@@ -1,5 +1,7 @@
 # One limiting ratio suffices on an incidence ray
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The result
 
 Use the [translated ray equations](ray-current.tex#L109-L166) on $\mathbb Z$.

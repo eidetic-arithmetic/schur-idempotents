@@ -1,5 +1,7 @@
 # Escape amplitudes and an exact chord decomposition
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Use the [two-sided profile bounds and operators](ray-rigidity.md#two-sided-profiles). The results through (8) require no price equations. Let $h$ be the increasing left-ground harmonic function for $L$ used there. Let $k$ be the nonincreasing harmonic function from the other end, normalized by
 $$
  w_i(h_{i+1}k_i-h_i k_{i+1})=1 .

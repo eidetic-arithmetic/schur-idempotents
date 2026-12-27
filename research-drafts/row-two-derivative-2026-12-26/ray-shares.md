@@ -1,5 +1,7 @@
 # Adjacent Gram entries and mass ratios by finite trials
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Assume the translated price equations and $t_*\le t\le1.2751590669$, as in [the pointwise voltage bound](ray-ratio.md). Put
 $$
  x_i=-X_{i,i+1}/t,\qquad a_i=-v_{i-1}^*Yv_i/t,\qquad

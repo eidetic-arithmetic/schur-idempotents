@@ -1,5 +1,7 @@
 # Four interlacing spectra at a cut
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Take [an actual line](ray-measures.md) with no hypotheses on
 prices. There are four determinant functions per cut. Two use the
 orthogonal matrix $W$, two the normalized cross-correlations of

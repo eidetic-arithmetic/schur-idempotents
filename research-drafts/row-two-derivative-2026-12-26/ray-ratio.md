@@ -1,5 +1,7 @@
 # A pointwise adjacent voltage bound
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Use the prices and profiles of [the scalar calibration](ray-pair.md), with $t_*\le t\le1.2751590669$. Write $J_i$ for the static admittance from the left before adding the shunt at $i$. For $R_i=\sum_{k<i}1/w_k$ use the resistance **without** shunts. Then at every site
 $$
  x_i=-X_{i,i+1}/t>.237,\qquad

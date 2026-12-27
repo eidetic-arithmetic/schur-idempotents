@@ -1,5 +1,7 @@
 # An explicit one-step lower bound on conditional pressure
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Use the [response and pressure formulas](ray-response.md#transport-of-a-signed-comparison) at
 $t_*\le t\le1.2751590669$. Let $q$ be the same-price bare column ratio, $d=2q/(1+q)$ the bare outgoing edge to column ratio and $g=t-b\ge0$ the bare singleton gap. Use column units at each site:
 $$

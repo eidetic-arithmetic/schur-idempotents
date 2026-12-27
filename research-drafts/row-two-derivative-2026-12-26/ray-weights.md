@@ -1,5 +1,7 @@
 # Spectral weights detect the total grounding on a block
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Use just the [two-sided mass bounds](ray-rigidity.md#two-sided-profiles).
 Write $J_i$ for the static conductance from the left before adding
 $z_i$. Use **one** left principal Jacobi half, ending at site $-1$,

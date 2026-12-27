@@ -1,5 +1,7 @@
 # Eliminating short periods in the translated ray equations
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## The periodic question
 
 Use the [whole-line prices](ray-linear.md#the-transition-on-the-whole-line) of an incidence ray. Normalize an edge row to be the difference $v_i=\delta_i-\delta_{i+1}$ and let $P=\operatorname{diag}(p_i)$, $L=\sum w_i v_i v_i^*+\operatorname{diag}(z_i)$. Take the positive column Gram $X$ solving $XPX=L$ by grounded exhaustion and its inverse $Y$. We consider

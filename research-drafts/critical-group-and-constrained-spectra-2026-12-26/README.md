@@ -1,5 +1,9 @@
 # Critical group prices, binary covers and constrained Schur spectra
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
+Attribution-only edition: manuscript credit lines and corresponding PDF metadata have been added. Mathematical text and verification artifacts are unchanged. [CREDIT-EDITION.tsv](CREDIT-EDITION.tsv) maps original public file hashes to credited files; the pre-credit [exact public snapshot](https://github.com/eidetic-arithmetic/schur-idempotents/tree/7fe1f182de1517e87148bf45ba7cf393e801334c/research-drafts/critical-group-and-constrained-spectra-2026-12-26) and its SOURCE-BLOBS.tsv retain original source identity. PDF credit lines use blank margin space without reflow; previous title and acknowledgments remain intact. [Checksums](SHA256SUMS) cover the current credited edition. Standalone TeX source title credit is updated; historical input fragments and checkers are unchanged.
+
 **Research drafts – archived publicly December 26, 2026 (UTC).** Ten original notes developed between 02:42 and 04:22 UTC on December 26, preserved from Math snapshot `1c17c31dc86d8bd8aa60877ddbe7d28ecd139631`. These are proposed results for review, not independently certified mathematical theorems. [Source provenance](SOURCE-BLOBS.tsv) · [Checksums](SHA256SUMS) · [Cited proof crosswalk](CITATIONS.md) · [Verification](VERIFICATION.md).
 
 This is a continuation of the [earlier actual amenable interval and derived-spectrum release](../amenable-interval-and-derived-spectra-2026-12-26/), not a replacement. Earlier drafts and [Paper I](../../README.md) are unchanged.

@@ -1,5 +1,7 @@
 # Unmarked stationary profiles are geometric
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Use the translated [whole-line profiles](ray-rigidity.md#two-sided-profiles), with arbitrary fluctuations of the ratios and with
 $$
        t_*\le t\le 1.2751590669,\qquad

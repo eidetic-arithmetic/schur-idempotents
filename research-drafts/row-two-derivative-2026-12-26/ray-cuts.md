@@ -1,5 +1,7 @@
 # Two sharp cut inequalities for incidence Grams
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## Statements
 
 Let $X$ be a real bounded positive operator on $\ell^2(\mathbb Z)$ with bounded inverse $Y$. Suppose $|Y_{ij}|\le M\rho^{|i-j|}$ for some $\rho<1$ and that, with $v_i=\delta_i-\delta_{i+1}$,

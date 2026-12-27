@@ -1,5 +1,7 @@
 # Localized rigidity and the cost of a late contact
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 The issue is a moving active set. A singleton may be missing, available
 at zero mass, or active. At zero mass there need be no equation at all.
 We give a stability theorem that does not track this set, even in the

@@ -1,5 +1,7 @@
 # Rigidity from the two static transmissions
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 In the comparison for an unmarked line, one number on each edge
 does two jobs. It measures the decay of correlations and the change
 in the diagonal of the static Green function. Adding shunts splits

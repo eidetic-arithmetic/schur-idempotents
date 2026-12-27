@@ -1,5 +1,7 @@
 # Explicit caps near one bare input
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 This gives a narrower box than [the one-sided admission test](ray-admit.md) when the input is known more precisely. Use the same notation, matrices $W,T$ and signed prices $f=W(c-t,t-a,t-b)$. The comparison mass $a$ in the input test is independent of the unknown tail. Here $a_i$ always denotes an edge price.
 
 **Proposition.** Set $\varepsilon=10^{-5}$ and $0\le\sigma=\log(q_{t_*}/q_t)\le.0065$. Assume

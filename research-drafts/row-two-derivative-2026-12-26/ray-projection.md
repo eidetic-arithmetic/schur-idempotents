@@ -1,5 +1,7 @@
 # Removing the Gram from the covariance obstruction
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Consider stationary whole-line solutions in the price range
 $[t_*,1.2751590669]$, with the bounds of
 [the recovery theorem](ray-rigidity.md#two-sided-profiles).

@@ -1,5 +1,7 @@
 # A two-site scalar calibration with variable edge ratios
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Consider a stationary law of translated [incidence profiles](ray-rigidity.md#two-sided-profiles) at a fixed price $t$ with
 $$
  X_{ii}=v_i^* Y v_i=t,\qquad b_i=Y_{ii},\qquad z_i(b_i-t)=0,

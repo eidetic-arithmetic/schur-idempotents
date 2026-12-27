@@ -1,5 +1,7 @@
 # The nearest entries on the alternating path
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Use the [two-sided price equations](ray-rigidity.md#two-sided-profiles) and their decay bounds. Interlace the column and ordinary edge masses as
 $$
  x_{2i}=p_i,\qquad x_{2i+1}=w_i.

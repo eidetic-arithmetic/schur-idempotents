@@ -1,5 +1,7 @@
 # The endpoint measures of an actual line
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Take an [actual whole-line profile](ray-rigidity.md#two-sided-profiles)
 with $X P X=L$ and $Y=X^{-1}$. The first part does not impose
 any price equations. We determine the change between the two

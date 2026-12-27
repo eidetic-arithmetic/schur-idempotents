@@ -1,5 +1,7 @@
 # A Dirichlet principle on pairs of vertices
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 This gives the primal and dual Hessians in [matching coordinates](ray-matching.md) as two minima of the same sum of squares. One consequence on a path is that the inverse of the **integrated** sign-adjusted matching covariance has strictly negative off-diagonal entries. The statement concerns integration before inversion.
 
 ## The product identity

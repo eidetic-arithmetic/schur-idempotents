@@ -1,5 +1,7 @@
 # Determining a ray from either half of its Jacobi matrix
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Use the [bounds on translated profiles](ray-response.md#a-boundary-uniqueness-theorem)
 $$
  w_i\asymp p_i\asymp p_{i+1}>0,\qquad 0\le z_i\lesssim p_i,\qquad

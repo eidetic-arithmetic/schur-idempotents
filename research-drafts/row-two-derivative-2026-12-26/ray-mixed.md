@@ -1,5 +1,7 @@
 # A mixed Sylvester equation for the full difference of two Grams
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Consider a stationary law of [two-sided profiles](ray-rigidity.md#two-sided-profiles)
 at a fixed $t_*\le t\le1.2751590669$. Use the price equations
 $X_{ii}=v_i^*Yv_i=t$, $z_i(Y_{ii}-t)=0$. Write $A,B=A^{-1}$

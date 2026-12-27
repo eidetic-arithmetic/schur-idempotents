@@ -1,5 +1,7 @@
 # An all-vertex dual in edge demands
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 We begin with a finite forest. The reduction gives a second Hessian which is dual to the mass Hessian and a local formula for testing resistance weights. It does not assert positivity of the transported Hessian. All the finite statements allow arbitrary positive masses, including at vertices of degree one or three. Remove isolated vertices first. The last two sections treat inverse problems on the whole line. See also [the mixed formula](ray-secant.md) for a direct comparison of two profiles.
 
 ## Matching coordinates

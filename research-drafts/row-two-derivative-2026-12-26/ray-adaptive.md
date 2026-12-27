@@ -1,5 +1,7 @@
 # The bare inverse with variable exponential weights
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Use a real stationary translated profile with the equations and bounds of [the single-ratio theorem](ray-edge.md#the-result), with neither ratio assumed constant. Use the bare reference at the **same** price $t$, so $q=q_t$, $.763<q<.7681$. Write $A,B=A^{-1}$ for its two Grams, $b_0=B_{00}$, $E=X-A$ and $\tau C=\mathbb E C_{00}$ for the trace per site. Put
 $$
  R_i=\sum_{k<i}1/w_k,\quad D_i=p_i R_i,\quad \zeta_i=z_i R_i,\quad

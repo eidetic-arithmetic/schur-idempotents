@@ -1,5 +1,7 @@
 # Two sector estimates for the normalized Grams
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Use the [whole-line comparison bounds](ray-rigidity.md). The first estimate concerns an arbitrary profile, the second the reference symbols in the [unitary identity](ray-angles.md). Together they give another necessary condition for a stationary solution. They do not control the sign of the pressure remainder.
 
 ## Numerical range on the actual profile

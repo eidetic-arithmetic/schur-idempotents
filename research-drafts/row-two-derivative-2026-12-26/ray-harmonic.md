@@ -1,5 +1,7 @@
 # A resistance for the edge error on the whole line
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 The [transport identity](ray-minimum.md#the-full-identity) contains the term
 $$
              \mathbb E\big[(B R A w)_i e_i\big].                    \tag{1}

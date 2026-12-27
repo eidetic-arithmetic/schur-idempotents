@@ -1,5 +1,7 @@
 # A variable-weight criterion for transporting cuts
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Use the stationary setting and notation of [the left transport](ray-half.md). In particular we assume the [uniform forward decay](ray-rigidity.md#two-sided-profiles) $p_{i+k}\le M\rho^k p_i$ for $k\ge0$ with $\rho<1$, so $p_{i-k}\to\infty$ for fixed $i$. Here the weights $R_i>0$ are arbitrary with $p_iR_i$ stationary and uniformly bounded above and below away from zero. Write
 $$
   H_i=R_i/R_{i-1},\qquad C_i=\sqrt{H_i}+1/\sqrt{H_i}-2 .

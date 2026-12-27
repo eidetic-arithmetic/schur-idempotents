@@ -1,5 +1,7 @@
 # A positive one-sided transport of sharp cut sums
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Use a stationary law on the [two-sided price profiles](ray-rigidity.md#two-sided-profiles), with the usual uniform bounds and
 $t_*\le t\le1.2751590669$. Let $B$ denote the bare inverse Gram at price $t$, with coefficients $b_n$ and parameter $q=q_t$ as in the [Cauchy kernels](ray-cuts.md#cauchy-kernels-of-the-bare-gram). Write $a=-\log q$. This note uses a sum of **column** resistances, including the current column,
 $$

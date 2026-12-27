@@ -1,5 +1,9 @@
 # Actual amenable intervals and derived Schur spectra
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
+Attribution-only edition: manuscript credit lines and corresponding PDF metadata have been added. Mathematical text and verification artifacts are unchanged. [CREDIT-EDITION.tsv](CREDIT-EDITION.tsv) maps original public file hashes to credited files; the pre-credit [exact public snapshot](https://github.com/eidetic-arithmetic/schur-idempotents/tree/7fe1f182de1517e87148bf45ba7cf393e801334c/research-drafts/amenable-interval-and-derived-spectra-2026-12-26) and its SOURCE-BLOBS.tsv retain original source identity. PDF credit lines use blank margin space without reflow; previous title and acknowledgments remain intact. [Checksums](SHA256SUMS) cover the current credited edition. Standalone TeX source title credit is updated; historical input fragments and checkers are unchanged.
+
 **Research drafts — public archival release December 26, 2026 (UTC).** Twenty manuscripts, originally developed between 01:03 and 02:39 UTC on December 26 (see individual checkpoints below). The original PDF, TeX, and finite-certificate artifacts are preserved exactly from Math snapshot `14d4cf83792073c86fa94f1c0b28b3d5bb182447`. These are proposed mathematical proofs for review, not independently verified general theorems. [Earlier Paper I](../../README.md), the [exact half-line draft](../exact-half-line/), and earlier [amenable left interval](../amenable-left-interval/) and [constrained/central spectra](../constrained-and-central-spectra/) releases remain unchanged.
 
 [Original source blobs](SOURCE-BLOBS.tsv) · [File checksums](SHA256SUMS) · [Direct citations](CITATIONS.md) · [Verification scope](VERIFICATION.md)

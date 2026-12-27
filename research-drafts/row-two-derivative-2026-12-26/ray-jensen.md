@@ -1,5 +1,7 @@
 # Convexity at the mean slope
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A variable tilt theorem
 
 Consider a stationary law of real symmetric positive Grams $X$ on $\ell^2(\mathbb Z)$ with bounded inverse $Y$. Let $v_i=\delta_i-\delta_{i+1}$ and suppose

@@ -1,5 +1,7 @@
 # How far can an active singleton occur?
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 ## A uniform cutoff after entry
 
 Use the [log variables of the translated estimates](ray-tube.md#variables-and-the-two-estimates). Write $q_t,d_t$ for the bare ratios at price $t$, $\sigma=\log(q_{t_*}/q_t)$, $g=t(1-F(\sqrt{q_t}))\ge1.14\sigma$. Here $t_*$ denotes the free-singleton threshold, $0<\sigma\le.0065$. On a physical ray let

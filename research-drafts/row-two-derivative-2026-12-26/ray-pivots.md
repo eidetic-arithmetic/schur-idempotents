@@ -1,5 +1,7 @@
 # A supporting functional for the entire future at a cut
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Use the [two-sided profile bounds and Grams](ray-rigidity.md#two-sided-profiles).
 In particular $X P X=L$, $Y=X^{-1}$, the matrices $X,Y$ are bounded
 and bounded below, and for $i<j$ we have

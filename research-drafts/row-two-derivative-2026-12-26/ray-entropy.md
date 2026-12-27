@@ -1,5 +1,7 @@
 # A mass entropy in the triangular comparison
 
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 Use the [upper triangular factors](ray-orientation.md#the-factors)
 $$
  X=F F^*,\qquad K=F^{-1},\qquad D=K(I-S),
