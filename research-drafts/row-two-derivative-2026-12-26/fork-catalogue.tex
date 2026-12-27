@@ -1,0 +1,476 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.96in]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\file}[1]{\href{#1}{\texttt{#1}}}
+\newcommand{\tp}{t_+}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title[The first 6144 accumulation points]{The first 6144 accumulation
+points above the row-two singleton transition}
+\date{Research note}
+\hypersetup{pdftitle={The first 6144 accumulation points above the row-two singleton transition}}
+\begin{document}
+\begin{abstract}
+We order the first 6144 Schur accumulation prices above the
+free-singleton threshold and classify their realizing connected
+ends. The gap between the first two is $2.46734\ldots\cdot10^{-52}$.
+The smallest gap in the list is about $1.5126\cdot10^{-54}$.
+A comparison of the two trace deficits of a pair of profiles
+reduces each strict ordering to a calculation on thirteen sites.
+\end{abstract}
+\maketitle
+
+\section{The catalogue}
+
+Let $\D$ denote the Schur multiplier norms of zero--one masks with
+row degree at most two, with any column bound at least three and
+any lower girth bound, including the forest condition. Use $\D'$
+for the accumulation points. The threshold $t_*$ and first
+accumulation point $\tp>t_*$ are as in \cite{contact}. Let $F$
+be the infinite fork there, with unmarked tips and $26$ marks
+through $61$. In particular $\tp$ is the norm of $F$.
+For a binary word of length $13$ add the corresponding marks
+in order at columns $142,\ldots,154$. Write $u_m$ for the price
+when the word has integer value $m$, the bit at $154$ being the
+least significant.
+
+\begin{theorem}\label{thm:first}
+The points of $\D'$ in $(t_*,\tp+2\cdot10^{-46}]$ are exactly
+\[
+             u_m,\qquad 0\le m<8192,\quad m\bmod 4\ne3.
+\]
+These $6144$ values are distinct. The only identifications among
+the $8192$ words are $u_{4j+3}=u_{4j+2}$. Up to relabeling, the
+connected infinite reduced realizations are exactly the indicated
+marked forks, allowing these identifications and any additional
+marks from $155$ on.
+
+The first three points are $\tp=u_0,u_1,u_2$, in increasing
+order, and
+\[
+                    2.467341<10^{52}(u_1-u_0)<2.467345 .
+\]
+The closest pair consists of the fork with every mark from $142$
+through $152$ added to $F$, and the same fork with $154$ added
+as well. We have
+\[
+               1.51257<10^{54}(u_{8189}-u_{8188})<1.51262 .
+\]
+All other pairs of distinct prices in this list have distance
+greater than $1.513\cdot10^{-54}$.
+\end{theorem}
+
+The checker \file{fork-catalogue.py} with \texttt{--list} gives
+the full order with enclosures on the gains from $\tp$ and on
+successive spacings. For example, it verifies that $u_{3080}$
+immediately precedes $u_{2858}$. Thus the order can reverse
+the order on binary words even after all identifications have
+been removed.
+
+The entire catalogue lies in a much larger finite cluster
+\cite{packing}. The comparisons here will use enclosures on
+the optimizing masses and the unused singleton tests. Two
+separate enclosures of absolute prices would have to resolve
+well over fifty decimal places.
+
+
+\section{Comparing two trace deficits}
+
+Use the electrical description in \cite[\S1]{limit}. For a
+profile $x$ denote the diagonal of its positive column masses by
+$P_x$, the Laplacian with singleton shunts by $L_x$, the positive
+solution of $X_xP_x X_x=L_x$ by $X_x$ and its inverse by $Y_x$.
+Write $M_x$ for the total mass of columns and rows together.
+All profiles compared have $p_0=1$, geometrically summable tails,
+bounded $X_x,Y_x$ and equal prices $t_x$ at every column and
+on all positive row masses. The underlying fork and prescribed
+positive support are common. The optional singleton masses
+$z_i^x=p_i^x e_i^x$ can differ in support. Use $b_i^x=(Y_x)_{ii}$.
+Define
+\[
+\begin{split}
+ D(x\mid y)&=\Tr(P_x X_y+L_x Y_y-2 P_x X_x),\\
+ A_{xy}&=\sum_{i\ {\rm optional}} z_i^x (b_i^y-t_y).
+\end{split}
+\]
+We use the exact identities
+\[
+\begin{split}
+ D(x\mid y)&=\Tr P_x (X_y-X_x)Y_y(X_y-X_x),\\
+ D(x\mid y)&=M_x(t_y-t_x)+A_{xy}.
+\end{split}                                                          \tag{1}
+\]
+The first follows by expansion and cyclicity, the second by
+summing the prices. The sum $A_{xy}$ only needs sites of positive
+mass at $x$ and zero mass at $y$.
+
+For a cut at $N$ beyond the last shunt define $P_x^N,L_x^N$
+by keeping the columns through $N$ and only rows supported there.
+In particular the edge from $N$ to $N+1$ is dropped. Superscript
+$N$ on $X,Y,D$ means these objects are computed on this free
+finite problem. Subscript $\mathrm h$ instead denotes restriction
+of a whole matrix to the head through $N$.
+
+
+\begin{lemma}\label{l:head}
+For $0<\epsilon<.01$ assume
+\[
+ (1+\epsilon)^{-1} P_y^N\preceq P_x^N\preceq(1+\epsilon)P_y^N,
+ \qquad
+ (1+\epsilon)^{-1} L_y^N\preceq L_x^N\preceq(1+\epsilon)L_y^N .
+\]
+Assume $t_x,t_y<2$. If $W$ bounds
+$\sum_{i\ge N}w_i+\sum_{i>N}p_i$ on each profile, then
+\[
+       D(x\mid y)\le (1+\epsilon)^2 D(y\mid x)+40W .                   \tag{2}
+\]
+\end{lemma}
+
+\begin{proof}
+In the finite problem,
+$Y^N=(L^N)^{-1}\# P^N$, the matrix geometric mean, since
+$Y^N L^N Y^N=P^N$. Joint monotonicity and homogeneity give
+$Y_y^N\preceq(1+\epsilon)Y_x^N$. Indeed monotonicity in one
+argument follows by congruence and operator monotonicity of
+the square root, and in the other by symmetry. Apply the two
+comparisons on $P$ and $Y$ to the first line of (1) in the
+finite problem. This gives (2) there with no additive error.
+
+To compare with the infinite problem, eliminating the exterior
+in $L+s^2P^{-1}$ adds a nonnegative load at $N$ to its free
+version. Thus
+\[
+           X_{\mathrm h}-X^N\succeq0,\qquad
+           Y^N-Y_{\mathrm h}\succeq0.
+\]
+For $Y$ integrate the order on the inverses. For $X$ use
+the same integral with the inverses multiplied on both sides
+by $s(P^N)^{-1}$ and the sign reversed, by the square root
+formula. These differences have the joint bound
+\[
+\begin{split}
+ &\Tr P^N(X_{\mathrm h}-X^N)+\Tr L^N(Y^N-Y_{\mathrm h})\\
+ &\qquad=\Tr P^N X_{\mathrm h}-\Tr L^N Y_{\mathrm h}
+     =t\left(\sum_{i\ge N} w_i-\sum_{i>N}p_i\right)\le2W.
+\end{split}      \tag{3}
+\]
+The first equality uses the exact finite trace identity, the
+second the infinite one and the common prices of all omitted
+columns and rows. The finite prices themselves need not agree.
+
+
+In the two cross terms of $D(x\mid y)$ the head error is at
+most $(1+\epsilon)2W$, by applying (3) to $y$ and comparing
+the weights. For its last term the head error is at most $4W$
+by (3) for $x$. The omitted cross terms and last term together
+cost at most $6W$ by the prices on the tail. Thus the total
+error is below $13W$ in either direction, giving (2).
+\end{proof}
+
+We will have (2) in both directions with factor $f=1+10^{-10}$
+and additive error $a=10^{-90}$. It follows from (1) that
+\[
+ \frac{A_{xy}-f A_{yx}-a}{M_x+f M_y}
+ \le t_x-t_y \le
+ \frac{f A_{xy}- A_{yx}+a}{f M_x+M_y}.                               \tag{4}
+\]
+Although the two $A$ terms need not have a prescribed sign,
+their coefficients in these inequalities do. The finite cut is
+important since comparing column masses by a fixed relative
+factor need not be possible on the infinite ray at two
+different prices.
+
+\section{Reduction to the last thirteen positions}
+
+The shape and competing lower bounds in \cite[\S1]{contact}
+apply on the interval in Theorem~\ref{thm:first}. In particular
+all other lower prefixes, early marks through $11$ and tip tests
+give at least $1.27507412558577642672$. The connected realization
+theorem used there reduces every price in this part of $\D'$ to
+an infinite connected reduced realization, and all the forks
+here are such realizations. Thus we need only the extensions of
+$F$. By \cite[Theorem 1.1]{limit}, all marks from $155$ onward
+are free simultaneously with strict slack.
+
+If at least one of $62,\ldots,69$ is marked, retain just the first
+of them along with the prescribed rows and all edges. The root
+comparisons of \cite[\S5]{packing} put the price more than
+$10^{-23}$ above $\tp$. If a mark is present at $j$ between $70$
+and $141$, again retain just that mark beyond $F$. For this use
+the box of case $365.0$ of \cite{limit}.
+
+
+To specify this check, let $o=(e_j)$ on the optional range and
+use the enclosures of \cite[(3)]{packing},
+\[
+        l\le b-t+Ko\le u,\qquad 0\le o\le E .                       \tag{5}
+\]
+Here $K$ is a fixed matrix of singleton responses after solving
+the linearized column, edge and prescribed equations. The
+enclosures include the full nonlinear errors. They hold also
+when a nonnegative penalty is imposed on the one mark being
+added. With only $j$ available on the optional range, the
+two triangles of \cite[Lemma 3.1]{packing} require no other
+coefficients. The increase is at least
+\[
+                \frac{\widehat p_j(l_j)_+^2}{2\cdot106.4 K_{jj}}
+                   > 2\cdot10^{-46}
+\]
+at every such position. Here $\widehat p$ denotes the trial
+column masses from \cite{limit}. We have
+$.9995/106.30676>1/106.4$. The last comparisons are rational
+on the returned binary64 numbers. Row deletion now gives the
+claimed reduction.
+
+\section{A tighter box}
+
+For $142$ through $154$ use (5) with the longer trial of
+\cite{contact}. The only optional sites are these thirteen.
+We give the numerical details in Section~\ref{s:check}. The box
+lemma of \cite{limit} gives a solution for every selection of
+sites, with all prescribed masses positive, $\rho_i=b_i-t\le0$
+on every available singleton and $\rho_i=0$ wherever $e_i>0$.
+All the conclusions use actual optimizing profiles on these
+forks.
+
+Cut at ray column $N=944$. The checked sum of log column ratio
+radii through that cut, plus the log tip column radius and
+the maximum individual radius of the spine variables, is below
+$10^{-13}$. Thus the log changes in column and edge masses
+from the trial are below $1.1\cdot10^{-13}$ on the finite
+problem. All changes in shunt fractions are below $3\cdot10^{-15}$.
+As in \cite[Lemma 2.1]{limit}, the static path estimate implies
+\[
+            \sum_{j\in I} p^0_j \delta_j\delta_j^*
+                          \preceq 150 L_0^N ,
+\]
+where $I$ consists of prescribed and optional sites and zero
+subscripts or superscripts here denote the common trial.
+
+
+All grounds and the paths to them lie in the head. The static
+bound can thus be used before or after collapsing the tips.
+Change the fractions first and then apply the multiplicative
+changes to the nonnegative rank-one terms. Each $L^N$ is
+between $1\pm10^{-12}$ times $L_0^N$ in form order.
+The analogous bounds hold on $P^N$. This gives the hypotheses
+of Lemma~\ref{l:head} with $\epsilon=3\cdot10^{-12}$. The final
+computed column mass is below $10^{-100}$ so the ratio bounds
+$q_i<.77$, $w_i/p_i<1.12$ give $W<10^{-98}$. Consequently (4)
+holds with the indicated $f,a$.
+
+Direct summation of the trial columns in the head, with the
+collapsed tip counting four times, gives
+\[
+ 106.30676019<2\sum_{\mathrm h}\widehat p_j<106.30676023 .
+\]
+The ratio products use at most $944$ high parts with relative
+errors below $2\cdot10^{-16}$. Including summation and the log
+changes leaves $p_j/\widehat p_j$ within $10^{-11}$ of one
+throughout the head. The column and row totals coincide, so
+\[
+                 106.30676<M<106.306761 .                            \tag{6}
+\]
+
+\section{Which marks are used?}
+
+Let $J$ be the positive support among the thirteen sites.
+Write $r=\rho+Ko$, so $l\le r\le u$. On $J$ one has
+$K_{JJ}o_J=r_J$. For any real matrix $W_J$ on this support,
+\[
+            o_J=W_J r_J+(I-W_J K_{JJ})o_J .                         \tag{7}
+\]
+Use a numerical inverse rounded to a dyadic grid as $W_J$,
+and enclose the last factor by $[0,E_J]$. Neither existence of
+the inverse nor accuracy of the proposal is needed. For sites
+outside the support use $\rho_i=r_i-K_{iJ}o_J$.
+
+
+The exhaustive tests of (7) give the following strict signs.
+\begin{itemize}
+\item If $153,154\in J$, the upper bound on $o_{154}$ is
+negative. This support is impossible.
+\item Otherwise the lower bounds on all $o_j$ for $j\in J$
+are positive. Every $\rho_i$ off $J$ in the thirteen positions
+is strictly positive, with one exception. If $153\in J$ then
+$\rho_{154}<0$.
+\end{itemize}
+For any offered set, its omitted members must have nonpositive
+excess. Therefore the support of the box solution is exactly the
+offered set with $154$ deleted if $153$ is also offered. In
+particular every retained support is realized by offering it
+alone. Deletion of a zero mass mark preserves the price by the
+trace lower bound on the remaining mask and restriction of the
+factorization. This proves the stated identifications.
+
+We compare the remaining supports by (4). Enclose $A_{xy}$
+by the sum of the interval products of $p_i^x o_i^x$ and
+$\rho_i^y$ just obtained, using zero for the excess on its
+positive support. For $M_x,M_y$ use (6). To \emph{suggest}
+an order the code uses an approximation to $\sum_i p_i o_i r_i$.
+The proof checks (4) for every adjacent pair in that order and
+also for every member against $F$. In particular all positive
+differences used in (4) have positive lower numerators.
+
+
+The last gain is less than $1.528\cdot10^{-46}$, and the
+numerical tests give the spacings in Theorem~\ref{thm:first}.
+All pairs except the closest have the stated lower bound since
+the second smallest lower bound on an adjacent spacing is greater
+than $1.513\cdot10^{-54}$, and a nonadjacent pair spans at least
+two gaps each greater than $1.5\cdot10^{-54}$. Together with
+the reduction, this proves the theorem subject to the following
+finite checks.
+
+\section{Verification}\label{s:check}
+
+\subsection{Electrical enclosures}
+
+We reuse \file{fork-packing.py} and \file{fork-limit.py}.
+The original parameters apply at sites $70$ through $141$.
+For the last segment \texttt{contact\_grid} selects the grid and full trial of
+\cite{contact}. In the notation of \cite[\S3]{limit}, use
+\[
+     K_{\rm cut}=272,\quad T=608,\quad B=944,\qquad
+                N_{\rm inv}=334 .
+\]
+Thus the model has $944$ ray edges and the proposed inverse
+uses $334$ pairs. Keep the width $40$ to the left in shifted
+rows. The trial is stored in \file{fork-contact.txt}. Keep
+both short arms identical. In the box lemma take
+$\varepsilon=10^{-28}$ and upper price radius $10^{-26}$.
+The pressure and all faces, including the spine, are checked
+just as in \cite{limit}, with the optional positions restricted
+as stated. Use the same formula as \cite[\S5.1]{packing} to
+return $l,u$ in (5).
+
+
+The exterior and quadrature error in any price is below $10^{-29}$.
+Indeed the exterior estimate of \cite{limit} becomes
+$10^6(30(.77)^{335}+2(.77)^{336})$, and the two grid tails
+cost less than $2\cdot10^{-30}$ by \cite{contact}. For the
+binary128 values including subtraction, use $3\cdot10^{-29}$
+as in \cite[\S3.1]{contact} and allow one relative binary64
+rounding on the result. The computed prescribed residual is
+below $10^{-30}$. The trial tolerance therefore suffices.
+Use $2\cdot10^{-28}$ for all absolute allowances in the box,
+covering these terms and the model errors on displaced profiles.
+
+\subsection{Precision of the linear calculations}
+
+Use x86-64 Linux, with the same compiler and rounding assumptions
+as \cite[\S4.2]{limit}. Use $2\cdot10^{-11}$ in place of
+$10^{-8}$ in the linear error allowance there, also in the
+doubled term for the arms. The needed change in the derivative
+kernel is to start the extended-precision reductions from the
+sums of the two trial components added in extended precision.
+Here are details, with unit roundoff at most $2^{-64}$ for
+these operations.
+\begin{itemize}
+\item The input sums cost at most $1.1$ units of logarithmic
+error relative to the binary128 trial. The masses use at most
+$944$ ratio products and two further factors. Their errors are
+below $1.3\cdot10^{-16}$. The powers of $9/8$ cost at most one
+rounding per step, since multiplying or dividing by $8$ is exact.
+The prefactor of the weights is the extended-precision value
+of $2\log(9/8)/\pi$ within two units, by the series in
+\cite{contact}. The frequencies and weights are within
+$1.7\cdot10^{-16}$, the frequency shunts within $5\cdot10^{-16}$.
+\item A load reduction takes two additions to form the sum and
+three roundings for the positive series combination. Both exact
+maps propagate the maximum input log error. Even allowing six
+roundings per step for $946$ steps, the resulting load errors
+are below $10^{-15}$. Each positive transmission factor used
+in \cite[(7)]{limit} thus costs less than $2.2\cdot10^{-15}$
+in relative error. The product of at most $946$ squared factors
+including extended arithmetic costs less than $4.2\cdot10^{-12}$.
+
+\item The remaining local products and quotients contribute
+below $5\cdot10^{-14}$, even allowing twenty further factors
+or reciprocals at $2.2\cdot10^{-15}$ each. The sum of $3651$
+terms of one sign costs below $4.2\cdot10^{-13}$ including
+extended additions followed by binary64 roundings.
+Allow $5.1\cdot10^{-12}$ in relative error for all raw entries
+including the final division and the same-sign tip adjustments.
+\item For the absolute losses the computed masses exceed
+$10^{-119}$ on the path and $10^{-78}$ on the test range.
+The final divisions above are thus by numbers larger than
+$10^{-79}$ on all nonzero slots. The swept load calculations
+are within the extended range. Underflow in the propagated
+products is harmless as in \cite{limit}, since no subsequent
+terminal source exceeds $10^{190}$. After the $10^{-120}$
+propagation cutoff the next source costs at most $7$ as there
+by $(s^2/p_{j+1})\tau_j^2\le w_j/4$. Even after summation and
+division this costs less than $10^{-36}$ per entry. Absolute
+roundoff at subnormals is smaller still. Against the radii
+of this box, these errors fit the absolute allowance above.
+\end{itemize}
+
+For the signed linear tests use the absolute sum before any
+cancellation, precisely the $S$ of \cite[\S4.2]{limit} with
+the same extra terms. Every dot product or partial sum uses
+fewer than $3000$ terms. Even ten such reductions and $100$
+more roundings per path cost under $3.5\cdot10^{-12}$ in
+binary64 by the ordinary product estimate. This includes
+the use of high parts alone in the coordinate change.
+Twice the sum of this and $5.1\cdot10^{-12}$ fits
+$2\cdot10^{-11}$, including the separate diagonal in the
+optional tests. The positive quadratic and path estimates
+use their original inflation factors. The cumulative log
+radii in extended precision have error below the $10^{-17}$
+added in the code.
+
+
+\subsection{Enumeration}
+
+Take $S=2^{160}$ here for the integer grid. Bound the entries
+of $l,u,E,K,\widehat p$ outwards by exact integer ratios on
+this grid. Check the entries of $K$ are positive. The proposed
+$W_J$ is a matrix of grid points. For clarity, with
+$k=\lfloor S K_{JJ}\rfloor$ and $w=S W_J$, bound
+$S^2(I-W_J K_{JJ})$ by
+\[
+    S^2 I-wk-(w)_+\mathbf1\mathbf1^*
+     \ \le\ S^2(I-W_J K_{JJ})\
+     \le\ S^2 I-wk+(-w)_+\mathbf1\mathbf1^*
+\]
+entrywise. Use the full nonnegative caps on $J$ and zero
+outside it. Round the two ends in (7) outwards back to
+the same grid. Compute the unused excesses similarly from
+(5), testing the signs directly. For the mass products in
+(4), apply a factor $1\pm10^{-10}$ to the bounds on
+$\widehat p_i$. Use the endpoint of each mass interval
+appropriate to the sign of the corresponding excess bound.
+All these products, sums and the quotients in (4) are done
+using integers and rational numbers. The last step rounds
+outwards to units of $10^{-64}$.
+
+Run
+\begin{verbatim}
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+leancap-run python3 -B fork-catalogue.py --list
+\end{verbatim}
+from this directory. The zero word has zero gain. Each subsequent
+line in the list gives the representative word, the two bounds
+on its gain from $\tp$, and the two bounds on the gap from its
+predecessor, all in the indicated units. The summary in one run was
+\begin{verbatim}
+first gap 2467341356039 2467344552041
+minimum gap 15125768421 15126162244 8188 8189
+last gain 1527426165719189463 1527426351477956396
+PASS 6144
+\end{verbatim}
+
+
+\begin{thebibliography}{9}
+\bibitem{contact} \file{fork-contact.pdf}, The first accumulation
+point above the singleton transition and a contact at column 154.
+\bibitem{limit} \file{fork-limit.pdf}, A sharp stopping rule for the
+sixteen longest lower fork cylinders.
+\bibitem{packing} \file{fork-packing.pdf}, Counting distinct fork
+prices by integrating the mass of a singleton.
+\end{thebibliography}
+\end{document}

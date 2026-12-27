@@ -1,3 +1,7 @@
+# Verification — 27 December 2026 UTC (02:42 source)
+
+43 exact pinned original files transferred; source and destination Git blob SHA-1 values agreed for every file and each decoded byte length was checked. SHA-256 checksums generated from those exact bytes. No original verification script, full numerical computation, manuscript rebuild, proof audit, or Lean replay was newly executed in this sync. The earlier source-reported and fresh replays below remain historical; their scope is unchanged by this continuation.
+
 # Verification — 27 December 2026 UTC continuation
 
 17 original files transferred with exact Git blob identities and SHA-256 manifests. Source reports independent two-level integer partition verification, 34,343 leaf records, closing generation reproducing all 13 indices, and rational threshold replay on all 610 cylinders. The new first-contact calculation's high-precision enclosure and all whole-line estimates are source-reported; no fresh interval replay, independent numerical/analytic proof audit, Lean or LaTeX rebuild claimed. Prior publications remain in Git.

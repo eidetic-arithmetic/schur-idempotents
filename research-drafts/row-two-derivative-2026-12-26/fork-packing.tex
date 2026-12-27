@@ -1,0 +1,398 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.96in]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\file}[1]{\href{#1}{\texttt{#1}}}
+\newcommand{\tp}{t_+}
+\newcommand{\D}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title[Counting fork prices]{Counting distinct fork prices by
+integrating the mass of a singleton}
+\date{Research note}
+\hypersetup{pdftitle={Counting distinct fork prices by integrating the mass of a singleton}}
+\begin{document}
+\begin{abstract}
+The first accumulation point above the free-singleton threshold in
+the row-two problem belongs to a very large finite cluster. More
+than $2\cdot10^{22}$ different accumulation points occur in a
+one-sided interval of length $1.4\cdot10^{-19}$ there. The proof
+penalizes one row at a time in the variational formula for the
+Schur multiplier norm. It gives bounds on the increase in price
+that can be used together along a tree without loss from the
+absolute precision of the trial prices.
+\end{abstract}
+\maketitle
+\section{A finite cluster}
+
+Let $\D$ be the Schur multiplier norms of zero--one masks with at
+most two ones per row. A column bound of at least three and any
+lower girth bound up to the forest condition may also be imposed.
+Write $\D'$ for the derived set. Use $t_*$ for the free-singleton
+threshold and $\tp$ for the least element of $\D'$ strictly above
+$t_*$. By \cite[Theorem 1.1]{contact},
+\[
+ \tp-t_*=1.632125\ldots\cdot10^{-19}.
+\]
+
+\begin{theorem}\label{thm:packing}
+The interval $[\tp,\tp+1.4\cdot10^{-19})$ contains more than
+$2\cdot10^{22}$ points of $\D'$. Every price counted can be
+realized by adding singleton rows at columns in $[62,154]$
+to the same infinite fork realizing $\tp$.
+\end{theorem}
+
+All these points are isolated in $\D'$ by the rank theorem
+\cite{rank}. The underlying tree of columns is the ray $0,1,\dots$
+with two more leaves adjacent to $0$. Each edge gives a row supported
+on the endpoints. A mark is a singleton row. For the initial fork $F$
+use the marks of \cite{contact}, namely
+\[
+\begin{split}
+ A_0=\{&14,15,16,17,18,19,20,21,24,26,27,29,30,\\
+      &34,35,36,38,39,41,42,48,49,52,54,57,61\}.
+\end{split}
+\]
+Every resulting mask is infinite, connected and reduced. Its
+price belongs to $\D'$ by the connected realization theorem used in
+\cite[\S3]{rank}.
+
+The increments we must distinguish are much smaller than the
+intervals enclosing the norms of the initial forks in our
+calculation. We compare descendants of a given word by using
+the very same price at the common prefix. We bound each additional
+increment by local tests on the optimizing masses. Only the last
+eight choices need to be remembered in these tests.
+
+\section{Charging one row}
+
+Recall the variables of \cite[\S1]{limit}. Column masses are
+$p_i$, row masses are $w_i$ for forward edges and $z_i=p_i e_i$
+for singletons, with the analogous masses on the two short arms.
+The total mass is $M$. For $P=\operatorname{diag}p$ and $L$ the
+weighted Laplacian with shunts $z_i$, use $XPX=L$ with $X$ positive,
+$Y=X^{-1}$. The column, edge and singleton prices are
+$c_i=X_{ii}$, $a_i=v_i^*Yv_i$ for the endpoint difference $v_i$,
+and $b_i=Y_{ii}$. Use the class of supported mass profiles with the
+comparability, summability and positivity properties of
+\cite[\S1.1]{limit}. In particular $p_0=1$, both short arms have
+identical parameters, and all prescribed marks, columns and edges
+have positive mass. An optional mark can have zero mass.
+
+Use a prescribed part and a set of optional marks as in the
+box lemma \cite[Lemma 1.2]{limit}. Suppose the hypotheses of that
+lemma hold. For an available optional mark $i$, let $T(h)$ be
+the supremum over the indicated profiles of
+\[
+              \frac{2\Tr(PX)-h z_i}{M},\qquad h\ge0.
+\]
+The other optional marks are kept available during this operation.
+
+\begin{lemma}\label{l:cost}
+For each $h\ge0$ the supremum is attained in the same box, with
+common price $t=T(h)$ on all positive masses except that
+\[
+          b_i-t\le h,\qquad e_i(b_i-t-h)=0.
+\]
+On the other available singletons $k$ one has $b_k\le t$.
+If $T_{\rm old}$ denotes the norm with $i$ deleted and $T_{\rm new}$
+the norm with it present, then
+\[
+          T_{\rm new}-T_{\rm old}
+             =\int_0^\infty \frac{p_i}{M}e_i\,dh .                    \tag{1}
+\]
+One can use any of the stated maximizers at each $h$.
+\end{lemma}
+
+\begin{proof}
+In the product fixed point proof of \cite[Lemma 1.2]{limit} change
+the projected update at $i$ to the projection of $e_i+b_i-t-h$.
+For each fixed $h$ continuity is unchanged, and the upper face
+inequality still rules out $e_i$ at its positive cap. At the lower
+price endpoint the resulting factorization of the prescribed fork
+still contradicts the mass test on that fork. At the upper price
+endpoint the weighted sum of costs less $h z_i$ would be at least
+$tM$. Evaluating the trace bound with the trial Gram and dropping
+the nonpositive term $-h z_i$ still gives the upper estimate from
+the box lemma, strictly below $tM$. This proves the existence of a
+solution with $c_0=t$ and the stated complementary conditions.
+The two sums of costs weighted by column and row masses separately
+are both $\Tr(PX)$. Thus the solution gives the value $t$ in the
+variational expression. For any competing profile, evaluation in
+this solution's Gram bounds the expression above by $t$.
+This proves attainment and also gives
+\[
+                 M=2\sum_k p_k - h z_i/t.                            \tag{2}
+\]
+
+We have $T(0)=T_{\rm new}$ by factorization and the trace test.
+The prices $b_i$ at these solutions are uniformly bounded by the
+box estimates, so for all large $h$ the new mass vanishes and the
+solution gives $T_{\rm old}$. As a supremum of affine functions
+of slopes in $[-1,0]$, $T$ is convex and Lipschitz. At every
+point of differentiability each attaining affine function has
+slope $T'(h)$. Thus the integrand is $-T'(h)$ almost everywhere,
+which gives (1).
+\end{proof}
+
+
+\section{Simultaneous bounds for increments}
+
+Number the optional positions in ray order. Assume all after $i$
+are absent, and allow any earlier choices. Suppose the box gives
+\[
+     r^-_j\le b_j-t+\sum_{k\le i}K_{jk}e_k\le r^+_j,\qquad
+     0\le e_k\le E_k                                                     \tag{3}
+\]
+for all optional $j\le i$ in the solutions of
+Lemma~\ref{l:cost}. Here $K$ is fixed, and the errors in (3)
+include the responses of the entire optimizing spine.
+Let $H$ be the set of available positions among the last eight
+before $i$, or among all preceding positions if fewer. Denote the
+older positions by $O$.
+
+For any $J\subseteq H$ choose a nonnegative row $\lambda_J$
+supported on $J$. With $K_j$ the $j$th row, form
+\[
+ C^J=K_i-\lambda_J K,\qquad d_J=C^J_i,\qquad
+ W^J_k=E_k\mathbf1_{\{k\in O\cup J\}}\quad(k<i).
+\]
+Require $d_J>0$. Put
+\[
+\begin{split}
+ u_H&=\left(r^+_i-\lambda_H r^-+
+               \sum_{k<i}(-C^H_k)_+ W^H_k\right)_+,\\
+ v_J&=\left(r^-_i-\lambda_J r^+-
+               \sum_{k<i}(C^J_k)_+ W^J_k\right)_+,\\
+ v&=\min_{J\subseteq H} v_J,\qquad
+ w=\min_{J\subseteq H} v_J/d_J .
+\end{split}                                                           \tag{4}
+\]
+On the empty set the row is zero.
+
+\begin{lemma}\label{l:hinge}
+If $0<m_i\le p_i/M\le M_i$ where $e_i>0$, then
+\[
+       \frac{m_i}2 v w
+          \le T_{\rm new}-T_{\rm old}
+          \le\frac{M_i}2\,u_H^2/d_H .                                  \tag{5}
+\]
+\end{lemma}
+
+\begin{proof}
+Each available earlier row satisfies $K_k e\ge r_k^-$.
+Thus when $e_i>0$, subtracting their nonnegative combination
+gives $d_H e_i\le u_H-h$. This bounds $e_i$ from above
+by $(u_H-h)_+/d_H$ everywhere.
+For the lower bound take $J$ to be exactly the positive earlier
+positions among $H$. On them $K_k e\le r_k^+$, and now
+$K_i e\ge r_i^--h$ even when $e_i=0$. Hence
+$e_i\ge(v_J-h)_+/d_J$. If $v>0$ this is bounded below by
+$w(1-h/v)_+$ for \emph{every} $J$. For $v=0$ use zero.
+Integration of the two triangles in (1) gives (5).
+\end{proof}
+
+The lower bound allows the positive subset to change with the
+penalty. The upper bound can use every available earlier row in
+the memory window, including rows of zero mass. No monotonicity
+of off-diagonal responses or of the support is required.
+
+
+\section{Packing with bounded memory}
+
+At each position $i$, use integer bounds $L(i,H),U(i,H)$ for
+the price increase in units of $10^{-90}$, rounded outwards
+from (5). A zero choice costs zero. A one choice costs the true
+increase, which need not be an integer in these units.
+The cost of a suffix is its final price less the price of
+the actual prefix completed by zeros, in the same units.
+It is the sum of the individual costs by telescoping.
+
+For integers $0\le x<b$, compute a lower bound $N(i,H,x,b)$
+on the number of \emph{distinct} suffix costs in $[x,b)$.
+The bound holds for every earlier history with the specified
+memory. At the end we count one if $0\in[x,b)$ and zero otherwise.
+An empty interval always gives zero. Write $H_0,H_1$ for the
+two shifts of the memory and $L,U$ for the current bounds.
+We can use either of
+\[
+        N(i+1,H_0,x,b),\qquad N(i+1,H_1,(x-L)_+,b-U).
+\]
+Within the second child the first increment is the same number
+for every continuation of a fixed actual history. This preserves
+all distinctions counted there. If $L$ is strictly larger than
+the maximum possible cost in the zero child we can add both
+counts. More generally, at any integer $x<s<b$ with $s\ge L$
+we may take the sum
+\[
+             N(i+1,H_0,x,s)+N(i+1,H_1,s-L,b-U).                      \tag{6}
+\]
+Indeed the first set of costs lies strictly below $s$ and the
+second lies at or above it. Maximizing over any collection of
+these lower bounds is valid by backward induction.
+
+The routine \texttt{dynamic} stores the maximum sums of $L$
+and $U$ over suffixes by the ordinary two-child recursion.
+It may discard a call if $x$ exceeds the first maximum.
+This merely forgoes a possible lower bound. Write $B(i,H)$ for
+the second maximum. We can replace $b>B(i,H)$ by $B(i,H)+1$.
+Otherwise round $b$ down, and in both cases round $x$ up, to a
+common grid chosen by level. Its spacing is a power of two,
+retaining the top $14$ bits of the largest $B$ at that level,
+with minimum spacing one. These restrictions only shrink the
+cost set being counted. The candidate cuts in (6) are $L$
+and $L$ plus the lower cost of a one following the current
+one with zero, one or two intervening zeros. The actual choice
+of cuts affects only the efficiency and the size of the resulting
+lower bound.
+
+
+\section{Proof of Theorem~\ref{thm:packing} and verification}
+
+Use the nine trials numbered $365.f$ in \cite{limit}.
+For $f=0$ the initial marks are $A_0$. For $1\le f\le8$ take
+$A_f=A_0\cup\{61+f\}$. The optional range starts at $j_f$
+in the table and ends at $154$. No other marks are used.
+The budget is $B_f\cdot10^{-23}$ and the initial call has
+$x=0$, $b=B_f\cdot10^{67}$.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$f$ & $j_f$ & $B_f$ & Count in one run\\
+\midrule
+0&70&132&2152893234845922617058\\
+8&70&160&5992479886591885111327\\
+7&69&380&4322339346876524969508\\
+6&68&830&2910302767878388770904\\
+5&68&1600&1861414886807072344192\\
+4&69&3000&1858917063148114256979\\
+3&69&4300&992815454941003679671\\
+2&69&1900&792202633017646526422\\
+1&69&500&544597808516275352999\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Write $t_f^0$ for the trial price and $\eps=1.5\cdot10^{-22}$.
+The norm with marks $A_f$ alone is within $\eps$ of $t_f^0$
+by the trial mass and factorization bounds in \cite{limit}.
+In table order, the checker verifies the intervals
+\[
+        [t_f^0-\eps,\ t_f^0+\eps+B_f\cdot10^{-23}]
+\]
+are disjoint and the last right endpoint is strictly less than
+$t_0^0-\eps+1.4\cdot10^{-19}$. For these comparisons use the exact
+sums of the two hexadecimal components before rounding to
+binary128 and charge $31\cdot10^{-23}$ for two errors of size
+$\eps$ and the two roundings. Every resulting norm is at least
+$\tp$ by row deletion. Thus all the counts may be added.
+
+
+\subsection{Electrical calculations}
+
+Run the box checks of \cite[\S\S3--4]{limit} afresh, setting caps
+before $j_f$ to zero on the optional part. This is the only change
+needed in the choice of the boxes. The original bounds on the
+price interval, on the spine update and on every upper face are
+tested. The code \file{fork-limit.py} also returns the data for
+(3). To specify them, use $H_y,K_o,c,l,u,r$ of
+\cite[(6)]{limit}. Denote the computed bound from the trial Gram by
+\[
+  \eta=\eps+\frac{1.01}{60}
+        \sum_{j=j_f}^{154}\widehat p_j E_j((r_j)_++\eps),
+\]
+where $\widehat p_j$ are the computed trial column masses.
+The proof of Lemma~\ref{l:cost} gives
+$-\eps\le t-t_f^0\le\eta$ by the prescribed mass lower bound
+and the trial Gram upper bound. In particular one may use
+$|t-t_f^0|\le\eta$ at the solution. Include all arithmetic and
+model allowances of \cite[\S4]{limit} in the one-sided errors
+$M_\pm$. Use $K=K_o$ as stored in binary64 and set
+\[
+\begin{split}
+   r^- &= r-M_- -(H_y)_+ l-(-H_y)_+u-|c|\eta ,\\
+   r^+ &= r+M_+ +(H_y)_+ u+(-H_y)_+l+|c|\eta .
+\end{split}
+\]
+This is the same Taylor test, keeping $-K_o e$ explicitly.
+The error in this signed product against all shunts in the box
+is already included in the linear allowance, which charges the
+absolute terms before the matrix multiplications. The resulting
+(3) holds uniformly over all choices and penalties.
+
+
+For the mass factor in (5) take
+\[
+ (m_i,M_i)=\frac{\widehat p_i}{106.30676}(.9995,1.0005).
+\]
+Indeed, the finite trial sum of physical column masses through
+$756$, doubled, lies between $106.3067$ and $106.3068$. In this
+sum the collapsed tip parameter counts four times. The log
+displacement through this range is less than $.00003$, checked
+by summing the radii of the ratio variables and the log tip
+column. The last trial mass is below $10^{-60}$ and the
+remaining ratios are below $.77$. These estimates may use
+relative errors $10^{-9}$ in the positive finite calculations
+as in \cite{limit}. On a positive new singleton,
+$h\le r^+_i+((-K)_+ E)_i<10^{-5}$, with the last comparison
+tested at $9\cdot10^{-6}$. This last sum uses the same linear
+absolute error bound as the face calculation. Equivalently it
+can be checked directly on the returned dyadic numbers, since
+the nonnegative product has fewer than $100$ terms and the
+absolute entries in the test are below one.
+As $z_i\le M$ and $t>1$, (2) gives the asserted bounds with
+room to spare.
+
+\subsection{Integer calculation}
+
+Put $S=2^{130}$. Round data outwards on the grid $1/S$
+by the exact integer ratios of their binary64 values.
+For $\lambda_J$ take the nonnegative part of a numerical
+solution of $\lambda_J K_{JJ}=K_{iJ}$ on $J$, rounded down on
+this grid and extended by zero. Test the sign and support.
+Only these properties and the later bounds on $d_J$ matter.
+For instance, with $k=\lfloor S K\rfloor$ and
+$\ell=S\lambda_J$, the scaled coefficient row $S^2 C^J$ lies
+between
+\[
+          S k_i-\ell k-\sum_j\ell_j \quad\text{and}\quad
+          S k_i-\ell k+S
+\]
+componentwise. The lower bound on $S^2d_J$ is checked positive.
+
+
+Compute (4) using integer products at scale $S^3$ for
+$u_H,v_J$, bounding $u_H$ above and $v_J$ below. For
+$v_J/d_J$ divide by the upper bound for $d_J$ and round down
+at scale $S$. Processing one bit at a time and taking the
+minimum with the entry having this bit turned off computes
+both minima in (4). The two divisions in (5), with outward
+rounding in units of $10^{-90}$, now use integer arithmetic.
+All counts and interval operations in the recursion are
+also integral.
+
+To reproduce the proof use GCC and NumPy as in \cite{limit}
+and run
+\begin{verbatim}
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+       leancap-run python3 -B fork-packing.py
+\end{verbatim}
+from this directory. The program reads the nine trials from \file{fork-limit.json.xz}.
+It takes the initial word from \file{fork-prices.json.xz}.
+The combined bound checked by \file{fork-packing.py} is
+$>2\cdot 10^{22}$, with sum $21427963082622833629060$ in the
+displayed run. This proves Theorem~\ref{thm:packing}.
+\hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{contact} \file{fork-contact.pdf}, The first accumulation
+point above the singleton transition and a contact at column 154.
+\bibitem{limit} \file{fork-limit.pdf}, A sharp stopping rule for the
+sixteen longest lower fork cylinders.
+\bibitem{rank} \file{rank-three.pdf}, The row-degree-two rank
+theorem in this directory.
+\end{thebibliography}
+\end{document}

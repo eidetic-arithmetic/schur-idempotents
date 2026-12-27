@@ -1,0 +1,684 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.96in]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\file}[1]{\href{#1}{\texttt{#1}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\proj}{\operatorname{proj}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\title[The last sixteen lower cylinders]{A sharp stopping rule for the
+sixteen longest lower fork cylinders}
+\date{Research note}\hypersetup{pdftitle={A sharp stopping rule for the sixteen longest lower fork cylinders}}
+\begin{document}
+\begin{abstract}
+On each of the sixteen longest lower prefixes of the fork partition,
+every singleton from column 155 on is free with strict slack, whatever
+choices precede it. A singleton at 154 can still change the norm.
+We prove the upper bound by certifying one infinite solution for every
+continuation. The proof separates the price variable and estimates a
+nonlinear inverse by the local energies in its first derivatives.
+\end{abstract}
+\maketitle
+
+\section{The last possible mark on the deepest prefixes}
+
+In the row-degree-two problem a fork has initial column $0$, two
+one-edge tips and the ray $1,2,\ldots$. An edge is a row supported
+on its two endpoints. A mark at $i$ is a singleton row there.
+All nonzero entries are ones. Use the $366$ lower prefixes of
+\cite{prices}, indexed from zero in order of length and then
+lexicographically. The tips and $0$ are unmarked.
+
+\begin{theorem}\label{thm:late}
+On indices $350$ through $365$, choose the marks arbitrarily after
+the given prefix. The Schur multiplier norm depends only on the
+marks through $154$. In an optimal factorization all the singleton
+tests from $155$ on are strictly below the common price, whether or
+not the corresponding marks are present. The bound $154$ is sharp.
+\end{theorem}
+
+The lower example is the fork on index $365$ with no further
+marks, compared with the same fork having a mark at $154$.
+See \cite[Theorem 1.1]{contact}. The margin at column $155$
+on the former fork is only $1.2474\ldots\cdot10^{-18}$.
+We give the upper proof here. It avoids enumeration of active sets
+and requires no monotonicity of a singleton test when an earlier
+mark is added.
+
+
+\subsection{Mass equations}
+Use the electrical factorization of \cite{rank,contact}.
+The column masses are $p_i$, the forward edge masses $w_i$ and the
+singleton masses $z_i$. Put $p_0=1$, use the same column mass and
+the same edge mass on both short arms, and write
+\[
+ d_i=w_i/p_i,\quad q_i=p_{i+1}/p_i,\quad e_i=z_i/p_i.
+\]
+For any such choice let $L$ be the weighted Laplacian with shunts
+$z_i$, $P=\diag p$ and $X>0$ the column Gram satisfying $XPX=L$.
+Write $Y=X^{-1}$. All masses below have positive column and edge
+coordinates, bounded adjacent ratios and geometric forward decay.
+There is a positive ground in the fixed prefix. Thus the path estimate
+of \cite{rank} gives $L\asymp P$, both $X,Y$ are bounded, and
+the total mass $M$ of columns and rows together is finite.
+
+Let $v_i$ be the difference of the endpoints of the forward edge.
+Column, edge and singleton prices are
+\[
+             c_i=X_{ii},\qquad a_i=v_i^*Yv_i,\qquad b_i=Y_{ii}.
+\]
+Include the analogous tests on the arms. The trace test gives
+a lower bound on the norm by the mass-weighted average of the prices
+when all positive masses are supported on the mask. Indeed the sum
+before division by $M$ is twice the trace norm of the incidence
+matrix weighted by square roots of the masses. It is at most
+$\operatorname{Tr}(P X'+L(X')^{-1})$ for any positive boundedly
+invertible $X'$, by factoring through the square root of $X'$.
+Thus we may bound this same average above using the prices in
+any such trial Gram. If all costs in a Gram are at most $t$, it gives
+a factorization at $t$. Sign changes give the original zero--one
+matrix. In particular a solution with common price $t$ on positive
+mass and no available row above $t$ attains the norm.
+
+
+\subsection{Spine variables and price projection}
+For $350$ through $364$ take the given prefix. For $365$ distinguish
+the first added mark in $[62,69]$, if there is one, and otherwise
+require this entire interval empty. This gives $24$ cases.
+Let $A$ be the prescribed marks and $m=\max A$. The optional
+coordinates $o=(e_j)_{m< j\le154}$ are allowed on any set
+compatible with the case. All other shunts are set to zero.
+We will test $b_i$ at every $i\ge155$.
+
+In each case fix a trial with $o=0$ and price $t_0$. The vector
+$x$ of changes from the trial has the two log masses of one short
+arm first, then additive changes of $e_j$ for $j\in A$, then the
+log changes of $(d_i,q_i)$ for $i=0,1,\dots$. Let $\Phi$ list
+the corresponding prices minus $t$, in order
+\[
+ (c_{\rm tip},a_{\rm arm}),\qquad (b_j)_{j\in A},
+                       \qquad (a_i,c_{i+1})_{i\ge0}
+\]
+before subtracting $t$. The root test $c_0$ is separate. Choose
+a linear substitution
+\[
+              x=V y+G o+g(t-t_0),                                   \tag{1}
+\]
+where the rows are finite. Use the intervals
+\[
+ -l\le y\le u,\qquad 0\le o\le E,\qquad
+ t_0-2\eps\le t\le t_0+\delta,\qquad \eps=1.5\cdot10^{-22}.
+\]
+Unavailable shunts stay at zero. Here $\delta=2\cdot10^{-16}$
+if $m\ge58$ and $1.8\cdot10^{-14}$ otherwise.
+
+
+\setcounter{equation}{1}
+\begin{lemma}\label{l:projection}
+Suppose the prescribed costs, including the root, at the trial are
+within $\eps$ of $t_0$. Write $b_j^0$ for its optional prices.
+Assume that throughout the box
+\begin{align}
+             -l&\le y-\Phi\le u,\label{eq:box}\\
+ b_i&<t\quad(i\ge155),\qquad
+ b_j<t\quad(o_j=E_j>0),\label{eq:faces}\\
+ \eps+M^{-1}\sum_{m<j\le154}
+                  p_j E_j(b_j^0-t_0)_+&<\delta .                     \label{eq:pressure}
+\end{align}
+Assume every available optional coordinate has positive cap, prescribed
+masses remain positive and the stated geometric bounds hold uniformly.
+Then there is an optimizing solution for every choice of the
+optional marks, satisfying \eqref{eq:faces}.
+\end{lemma}
+
+\begin{proof}
+Use the product fixed point map
+\[
+ y\longmapsto y-\Phi,\qquad t\longmapsto\proj(c_0),\qquad
+ o_j\longmapsto\proj(o_j+b_j-t)
+\]
+on available coordinates, projecting to the indicated closed intervals.
+By \eqref{eq:box} this maps the box into itself. The formula for
+the prices below is continuous in the product topology. Indeed
+the omitted right admittance at a fixed test tends uniformly to
+zero as the right cut recedes. Thus Brouwer on increasing finite
+sections, extending the other coordinates by zero and extracting
+a diagonal subsequence, gives a fixed point.
+
+There $\Phi=0$, and the upper optional endpoints are impossible
+by \eqref{eq:faces}. Hence the optional inequalities and equality
+at positive mass hold. At the lower price endpoint we would have
+$c_0\le t$, giving a factorization at $t$ of the prescribed fork.
+The trial mass average on that fork is at least $t_0-\eps$.
+At the upper price endpoint we would have $c_0\ge t$, so the
+mass average would be at least $t$. Using the trial Gram to bound
+this same average gives at most the left hand side of
+\eqref{eq:pressure} plus $t_0$. Both are contradictions. Therefore
+$c_0=t$ and the trace assertion proves the lemma.
+\end{proof}
+
+
+\section{A local bound for the nonlinear price error}\label{s:local}
+
+Let $H=L+s^2P^{-1}$, $D=H^{-1}$ and $d\mu=2\,ds/\pi$.
+The column, edge and singleton prices are the integrals of
+\[
+  (1-s^2D_{ii}/p_i)/p_i,\qquad v_i^*Dv_i,\qquad D_{ii},
+\]
+respectively. This follows by the positive square root integral,
+as in \cite{contact}. For finite sums below we use the same integrands
+with positive quadrature weights. A common rescaling of all the
+masses leaves each integral unchanged by substitution of the
+frequency. For each test normalize the perturbed masses by fixing
+the mass at its column. Use the first endpoint for a ray edge and
+the tip for an arm. Use a fixed grid on these normalized masses.
+
+Write $\alpha_j,\beta_j$ for the resulting log changes in $p_j,w_j$
+and $\eta_j$ for the additive changes in $e_j$. The latter are
+zero off a finite set $I$. Write $a_j^*,w_j^*,r_j^*$ for the
+absolute derivatives of a given test sum at the trial, in log $p_j$
+holding $z_j$ fixed, log $w_j$ and additive $e_j$ respectively.
+A subscript on a derivative denotes a source. In particular
+$\alpha_i=0$ at a column test $i$, so the own log derivative
+there is immaterial.
+
+Suppose
+\[
+ |\alpha_j|\le U_j,\quad |\beta_j|\le W_j,\quad
+ |\eta_j|\le Z_j,\qquad U_j,W_j\le.00101,\quad Z_j\le1.9\cdot10^{-5}.
+\]
+For the trial finite tree let $L_j^*$ be any bound on the path
+resistance from $j$ to ground. For $j\in I$ take
+\[
+ C_j\ge\sum_{h\in I}\sqrt{p_jp_h}\min(L_j^*,L_h^*),
+                         \qquad C_j\le150 .
+\]
+
+
+Put
+\[
+ A_2=\sum_j[(a_j^*+r_j^*e_j)U_j^2+w_j^*W_j^2],\quad
+ B_2=\sum_j r_j^* Z_j U_j,\qquad
+ C_2=\sum_j r_j^* C_j Z_j^2 .
+\]
+All masses in these expressions are trial masses. Define
+\[
+ \begin{split}
+ M_+&=.515 A_2+1.013 C_2+2.026\sqrt{A_2 C_2}+1.009 B_2,\\
+ M_-&=.501 A_2+1.009 B_2 .
+ \end{split}
+\]
+
+\begin{lemma}\label{l:local}
+The error after the constant and linear terms is in $[-M_-,M_+]$
+for an edge or singleton, and $[-M_+,M_-]$ for a column.
+\end{lemma}
+
+\begin{proof}
+Use primes for perturbed forms. The static diagonal of $L^{-1}$
+is bounded by the indicated path resistances, by Cauchy--Schwarz
+on each path. By the maximum principle an entry of $D$ is
+nonnegative and bounded by both corresponding static diagonals.
+Writing $S$ for the matrix with columns $\sqrt{p_j}\delta_j$,
+$j\in I$, gives
+\[
+       S^*D S\preceq\diag(C_j)
+\]
+by the row sum bound or $2|xy|\le x^2+y^2$. Thus
+$SS^*\preceq150 H$. In particular
+\[
+ H'\succeq e^{-.00101}\big(1-150\cdot1.9\cdot10^{-5}\big)H
+          \succeq .995 H .
+\]
+Here one may first change the shunt fractions, which stay
+nonnegative, then apply the multiplicative changes of masses.
+
+
+Set $Q=H'-H$ and let $\dot H$ denote the linear term. The exact
+inverse error after its linear term is
+\[
+        D'-D+D\dot H D=-D(Q-\dot H)D + DQ D' QD .                   \tag{5}
+\]
+For an edge or a singleton take the quadratic form at its
+injection vector. For a column take it at $(s/p_i)\delta_i$
+and reverse the sign. This vector is fixed in the chosen units.
+
+For clarity let $\mathcal E(F)$ denote the sum with quadrature
+weights of these forms on $D F D$, without reversing the sign.
+Write $H=\sum H_\nu$ as the sum of edge, frequency and shunt
+forms. Let $l_\nu$ be the log change $\beta_j,-\alpha_j,\alpha_j$
+on these forms respectively. Then
+\[
+ Q=Q_1+Q_2,\qquad Q_1=\sum_\nu(e^{l_\nu}-1)H_\nu,\qquad
+ Q_2=S\diag(\eta_j e^{\alpha_j})S^*.
+\]
+The absolute derivatives above are exactly the corresponding
+integrated energies, with $S$ used for the additive shunt, except
+at the fixed column where the displacement is zero.
+Consequently, writing $A'=\mathcal E(\sum l_\nu^2H_\nu)\le A_2$,
+\[
+      .499 A'-1.009 B_2\le\mathcal E(Q-\dot H)
+                       \le .501 A'+1.009 B_2
+\]
+by the exponential series. By matrix Cauchy--Schwarz
+\[
+ Q_1 D Q_1\preceq\sum_\nu(e^{l_\nu}-1)^2 H_\nu,\qquad
+ Q_2 D Q_2\preceq S\diag(C_j\eta_j^2 e^{2\alpha_j})S^* .
+\]
+For the first inequality factor $H=F F^*$ with blocks $H_\nu^{1/2}$
+and use that $F^* D F$ is a projection. The second uses the
+row sums directly.
+
+
+The triangle inequality in the sum of the squared norms gives
+\[
+ 0\le\mathcal E(QD'Q)
+     \le \frac{e^{.00202}}{.995}(\sqrt{A'}+\sqrt{C_2})^2 .
+\]
+Subtract the linearization error of the direct form as in (5).
+The resulting upper bound increases with $A'$, so one may replace
+$A'$ by $A_2$. This proves the stated constants.
+\end{proof}
+
+This test allows $e_j=0$ at the trial. Its use of local log
+differences is important. If all mass errors were bounded in units
+fixed at the root, a common change of scale on a long segment
+would still be charged against every price there.
+
+\section{Finite models for the twenty-four cases}\label{s:finite}
+
+The trial of each case is in \file{fork-limit.json.xz}. The key
+is the prefix index followed by a dot and the offset of the
+first added mark in the split, or zero if none was specified.
+The trial records the price, two identical pairs of tip and arm
+masses, the shunt fractions in increasing order on $A$, then
+$K=208$ pairs $d_i,q_i$. Repeat the last pair forever. As in
+\cite{contact}, the sum of two hexadecimal binary64 numbers
+rounded to binary128 specifies each trial number.
+
+\subsection{Truncation}
+Set $T=482$, $B=756$.
+Truncate freely at ray column $B$ and test the core, pairs
+$0$ through $T-1$, and singletons through $T$. Use the grid
+\[
+ s_j=(9/8)^j,\qquad -3000\le j\le650,\qquad
+       \mu_j=(2/\pi)\log(9/8)\,s_j .
+\]
+For each later pair or singleton use the last corresponding
+test translated to that site. Keep the masses before pair $K$
+at their trial values and use the actual ratio and edge changes
+starting at $K$ shifted by the same number of pairs as the test.
+The finite model starts the shifted segment with the trial
+mass $p_K$. The earlier shunts, including the optional coordinates,
+stay at their trials on a translated test.
+
+
+Collapse the two identical tips to one endpoint with column parameter
+$p_{\rm tip}/2$ and arm parameter $2w_{\rm arm}$. All ray and
+root prices are unchanged. At the new endpoint $a$ use
+\[
+ c_{\rm tip}=\tfrac14 c_a+\tfrac12\sqrt{w_{\rm arm}/p_{\rm tip}},
+ \qquad
+ a_{\rm arm}=a_a+\tfrac12\sqrt{p_{\rm tip}/w_{\rm arm}}
+\]
+by symmetric and antisymmetric splitting \cite{continuation}.
+Use the grid for the symmetric part and the displayed scalar
+for the other part. On each test rescale all model masses to fix
+the testing column at its trial mass, as in Section~\ref{s:local}.
+
+We record the bounds used in all truncations. At the trial, the
+path to the cheapest individual ground gives
+$p_jL_j^*<18.01$ at every site and $p_K L_K^*<7.91$
+on the collapsed path. The set $I$ consists of the prescribed
+and optional positions. The checker bounds the row sums in
+Section~\ref{s:local} by $150$ using these same paths. A ray
+column mass through $70$ is between $9\cdot10^{-7}$ and $5$.
+The geometric tests throughout the box give
+\[
+ .74<q_i<1.28,\qquad .84<d_i<1.12,\qquad
+ q_i<.77\quad(i\ge70).
+\]
+Both actual short-arm parameters are between $.14$ and $.62$.
+The static inverse diagonal in local column units is at most $19$
+by the comparison with $.995 H$. At $K$ this gives an incoming
+resistance in local units below $8$, since no ground is further
+right. The same bound holds from there on, by the recursion
+$r_{i+1}=q_i(r_i+1/d_i)$ for the normalized static resistance.
+At positive frequency the resistance can only be smaller.
+
+
+In units of a test column the error of the exterior right load
+is at most $2(.77)^{274}$, since the last edge bounds the
+omitted load and series reduction is nonexpansive. At an earlier
+test before $70$ use $6(.77)^{B-70}/(8\cdot10^{-7})$ instead,
+which is smaller. For a translated test first match scales on
+the common segment. The normalized incoming resistances at its
+start are in $[0,8]$. Each step
+\[
+                 r\longmapsto q_i\left(1/d_i+
+                          r/(1+(s/p_i)^2r)\right)
+\]
+contracts differences by $.77$ and gives a value greater than
+$.74/1.12$. After $273$ steps the incoming admittances
+differ by at most $30(.77)^{273}$ in local units.
+These estimates apply at the two exterior sides of a tested edge.
+
+Each price error is bounded by $10^6$ times the sum of those
+two errors by the resolvent identity as in \cite{contact}.
+Indeed in test units both endpoint responses to a unit charge
+at either site are bounded by $200\min(1,s^{-2})$ from the static
+diagonal, adjacent comparability and the frequency shunt. The
+response of a difference uses at most two such terms. Include
+$s^2$ at a column test. Integrating the corresponding products
+gives the indicated factor. A tip can equally be compared at
+the root, or by the same physical computation before collapsing.
+Thus the exterior costs less than $4\cdot10^{-24}$.
+
+
+The quadrature error is below $10^{-28}$ at all these tests.
+For the infinite grid the Stieltjes estimate in \cite{contact}
+gives relative error $2\sum_{\ell\ge1}\operatorname{sech}
+(\pi^2\ell/\log(9/8))<2\cdot10^{-36}$. The integrated bounds
+are below $400$. For the two tails use
+\[
+  400\left((8/9)^{3000}/.74^{482}+5(8/9)^{650}\right)<2\cdot10^{-30}
+\]
+as there. In particular the physical and quadrature model errors
+together cost less than $5\cdot10^{-24}$, including when we
+calculate the constant term before collapsing. The code checks
+all the prescribed residuals at the trial, including the root,
+to $1.25\cdot10^{-22}$ before these allowances.
+
+\subsection{The substitution and the three checks}
+The $h=2+|A|$ initial components of the spine are followed by
+the successive pairs. Take $N=264$ and let $J$ denote the
+finite derivative, tested through $T$ on inputs through $B$.
+Use its spine square through the first $N$ pairs to propose an
+inverse $V_0$. Use the first $K$ pairs of rows and the core rows
+of $V_0$ in $V$. On these same rows put
+\[
+                   G=-V_0 J_{\rm spine,opt},\qquad
+                   g=V_0\mathbf1 ,
+\]
+restricting the products to the same finite inputs. On every
+later pair $i\ge K$, use the two rows at $K$ of $V_0$, retaining
+only columns in pairs $K-40,\ldots,N-1$, shifted by $i-K$.
+Set $G=0$ there. Take $g$ from the full row sums at $K$,
+without the deletion. All coefficients so chosen are treated as
+exact binary64 numbers. The inverse and the proposals can be
+arbitrarily inaccurate provided the tests pass.
+
+
+For a price row let $L_s,J_o$ be its derivatives in $x,o$.
+The transformed coefficients are
+\[
+      H_y=L_s V,\qquad -K_o=L_sG+J_o,\qquad c=L_sg-1 .
+\]
+The last is the coefficient of $t-t_0$ after subtracting $t$.
+For the spine replace $H_y$ by $H_y-I$ since we test the fixed
+point map. For each translated row repeat the last test with all
+input derivatives before pair $K$ and all optional derivatives
+zero, retaining the price subtraction. Every remaining input
+pair uses a translate of the same rows, and the corresponding
+$y$ intervals agree from pair $K-40$ on. Consequently this one
+extra test per row type covers the entire half-line.
+
+Write $Y_*=\max(l,u)$ coordinatewise. The code uses
+\[
+       R=1.000001(|V|Y_*+|G|E+|g|\delta)
+\]
+to bound the displacements of all spine variables. Here matrix
+absolute values are entrywise. For an output at column $i$, take
+$U_j$ to be the sum of the ratio radii on the path from $i$ to
+$j$, using the tip log column radius for the step from the root
+to the tip. For $W_j$ take $U_j$ plus the log $d_j$ radius, or
+the root value of $U$ plus the arm log mass radius on a short
+arm. For $Z$ take the shunt radii of $R$ and the optional caps.
+These bounds cover translated tests too, since the earlier
+displacements vanish there. Positivity, the bounds of
+Section~\ref{s:local}, and the geometry in Section~\ref{s:finite}
+follow by checking
+\[
+ \begin{gathered}
+ \max Z<1.9\cdot10^{-5},\qquad Z_j<.97 e_j\quad(j\in A),\\
+ R_{\log p_{\rm tip}}+\sum_{i<B}R_{\log q_i}+\max R<.001
+ \end{gathered}
+\]
+together with the direct tests of the trial data.
+
+
+For the two arms apply Lemma~\ref{l:local} to the symmetric
+contribution. The derivative magnitudes of the antisymmetric
+contribution add to the ones already present, by their signs
+on the two masses. Thus their inclusion in $A_2$ is harmless.
+Further allow $2(R_{\log p_{\rm tip}}+R_{\log w_{\rm arm}})^2$
+for the exponential remainder of the antisymmetric term.
+
+For a spine test bound the absolute linear part of the fixed
+point update by
+\[
+      |H_y|Y_*+|K_o| E+|c|\delta.
+\]
+Add the nonlinear error interval with reversed sign, since
+the update subtracts the prices. Include the trial and arithmetic
+allowances below. Test inclusion in $[-l,u]$.
+
+For an optional or later test write $r$ for the computed excess
+over $t_0$ at the trial. Take the upper bound
+\[
+ r+(H_y)_+u+(-H_y)_+l+(-K_o)_+E+c_+\delta+2|c|\eps+M_+              \tag{6}
+\]
+with the same additional allowances. On an optional upper face
+subtract $(K_o)_{jj}E_j$, checking $(K_o)_{jj}>.18$.
+For all tests after $154$ check strict negativity directly.
+In particular a negative off-diagonal of $K_o$ has its full
+adverse effect included in (6).
+
+Finally check \eqref{eq:pressure} with $60$ as a lower bound
+on $M$, $1.01$ times the computed trial column masses as upper
+bounds for the $p_j$ through $154$, and $r_++\eps$ in place of
+$(b_j^0-t_0)_+$. The sum of the collapsed column parameters through
+$70$ exceeds $35$ at the trial, and the physical arm columns
+only increase this sum. Allowing the log errors above and including
+the forward edges with $d_i>.84$ gives $M>60$.
+
+
+\section{Checking the calculation}\label{s:check}
+The code is \file{fork-limit.py} with \file{fork-limit.cpp}
+and the value routine of \file{fork-contact.cpp}. The trials
+are proposals only. A trial has no optional marks. In particular
+it need only approximate one solution, on the prescribed part
+of its fork. The inverse and the cap iteration use ordinary
+floating point arithmetic. Twenty iterations propose $l,u,E$.
+Only the last call to \texttt{test}, which treats the proposed
+caps as exact dyadic numbers and checks the inequalities anew,
+is used in the proof.
+
+\subsection{First derivatives}
+Here are details of the extra kernel. In the collapsed path order
+write the column, singleton and edge sources at $j$ as
+$P_j,Z_j,W_j$, with respective multipliers
+\[
+       d(P_j)=-s^2/p_j,\qquad d(Z_j)=p_j,\qquad d(W_j)=w_j
+\]
+and respective vectors $\delta_j,\delta_j,v_j$. At one frequency
+the derivative on a test $a$ from a source $b$, multiplied by
+the test mass $p_i$ or $w_i$, is
+\[
+       -\mu\, d(a)d(b)(v_a^*D v_b)^2                                  \tag{7}
+\]
+except on the column self entry, where it is
+$-\mu(1-(s^2/p_i)D_{ii})^2$.
+This follows by differentiation under the finite sum, holding
+$z_j$ fixed for the log column derivative.
+Thus only the upper triangle is needed before division.
+
+
+On the edge from $i$ to $i+1$ let $l,r$ be the loads looking
+away from the edge, including the site shunts. Write
+\[
+      \tau_i=w_i/(w_i+r),\quad
+      \chi_i=r/(w_i+r),\quad
+      \psi_i=l/(w_i+l).
+\]
+The forward and backward sweeps add $w_i\psi_i$ and
+$w_i\chi_i$ at their respective next sites.
+For column or singleton tests at $i$ start with $D_{ii}$.
+Propagate the response by $\tau_j$ from $j$ to $j+1$,
+or multiply by $\chi_j$ for the difference at edge $j$.
+For a tested edge use its own response
+$1/(w_i+lr/(l+r))$ and start propagation at $i+1$
+with absolute response $\psi_i/(r+w_i\psi_i)$.
+These are the two-site inverse formulas. The three propagated
+coefficients in the code are $-\mu d(a)$ times the squared
+responses. The last edge slot has zero mass and is ignored.
+
+To change coordinates, at source $j$ add the shunt derivative
+times $e_j$ to the log column derivative. A log $q_k$
+change increases the log column and forward log edge masses
+strictly after $k$. If the test is there too, instead take the
+negative sum of the derivatives on the complement, including
+the short-arm terms. This gives precisely the normalized
+derivative, since we fix the testing mass. In particular
+each ratio entry sums over the side \emph{away} from the test.
+This avoids cancellation of a common scale on a long segment.
+
+
+\subsection{Arithmetic and margins}
+Use the binary128 value calculation of \cite{contact}, with
+rounding to nearest on x86-64 Linux, GCC without fast math or
+contraction, and ordinary binary64 products and dot products
+in NumPy. The same value error bound applies here. There are
+fewer nodes, the loads stay positive, and the direct sums
+throughout are below $400$. In particular $10^{-25}$ absolute
+error suffices. The high parts used for the geometric and
+derivative calculations omit relative corrections smaller than
+$2\cdot10^{-16}$. The path checks use positive summation,
+including separate sums of the edges on each side of a chosen
+shunt. Relative errors there are below $10^{-9}$ even allowing
+four ulps on square roots. The row sums have a factor $1.0001$
+of inflation.
+
+For completeness consider a nonzero raw derivative term.
+The sweeps use extended precision with at least $64$ significant
+bits and exponent range at least that of the x86 extended format.
+The column, edge and ground masses have relative errors below
+$1.7\cdot10^{-13}$, by at most $757$ ratio factors.
+The frequency and weight errors are below $10^{-15}$. The exact
+map $(w,l)\mapsto wl/(w+l)$ is monotone homogeneous. Thus in
+successive reductions the maximum log error increases only by
+roundoff, fewer than $20$ operations per step. Allow
+$2\cdot10^{-13}$ for the loads after at most $758$ steps.
+The fractions $\tau,\chi,\psi$ then have relative errors
+below $5\cdot10^{-13}$, as both numerator and denominator
+are formed without subtraction. The squared transmissions on
+a path therefore cost less than $8\cdot10^{-10}$. All initial
+and terminal products, the same-sign summation of $3651$
+terms in binary64, reflection and division, and the scalar
+arm corrections are covered by a total raw relative error
+$2\cdot10^{-9}$, apart from the absolute loss below.
+
+
+At termination all three propagated magnitudes are below
+$10^{-120}$. A further pairing multiplies by at most $7$,
+since $(s^2/p_{j+1})\tau_j^2\le w_j/4$ and the edge and
+column masses are below $7$. All further transmissions are
+at most one. The tested masses for the final division exceed
+$10^{-65}$. Thus the total omitted amount per entry is below
+$10^{-49}$, including reflection. For range checks, site
+masses exceed $10^{-101}$, squared frequencies are between
+$10^{-308}$ and $10^{67}$, and all nonzero series loads and
+local factors are within the extended range. In a long product
+a propagated subnormal error below $10^{-4900}$ gains at most
+$10^{169}$ at a terminal source and $10^{65}$ at division.
+A binary64 summation can instead incur an absolute error
+$10^{-306}$ at each operation before the same division. These
+losses fit $10^{-48}$ per raw entry including the cutoff above.
+
+The code uses $.516,1.014,2.028,1.01$ in $M_+$ and $.502,1.01$
+in $M_-$. These increases cover the derivative and path errors
+in the positive quadratic estimates and their summation.
+Indeed the largest reduction length here is below $2400$,
+and the cumulative log sums are made in extended precision
+with an absolute $10^{-17}$ added after taking differences.
+For a total below $.001$ the error of such a sum of at most
+$758$ numbers is below $10^{-19}$. The total variation test and
+the small coordinate bounds can use the slack from $.001$ to
+$.00101$ and the $1.000001$ inflation of $R$.
+
+
+For the linear tests put
+\[
+ S=\sum_j[(a_j^*+r_j^*e_j)U_j+w_j^*W_j+r_j^* Z_j].
+\]
+This bounds the absolute sum of all first-order contributions
+\emph{before} cancellation in the matrix products. In fact the
+change to normalized variables uses the sum of the radii strictly
+along the path between the two columns. The edge source adds
+only its own $d$ radius, and the shunt source uses its own
+additive change and the change of its column. The radii in
+turn were obtained using the absolute matrices in (1).
+For an arm include also the two arm radii.
+
+Charge $10^{-8}(S+\delta+Y_{*,i})$ on a spine row and
+$10^{-8}(S+\delta+|r|)$ on a singleton row, increasing by
+$2\cdot10^{-8}$ times the sum of the arm radii for an arm test.
+This covers all arithmetic in the signed linear coefficients,
+the products against the radii and the face comparisons, as follows.
+In the computed change of coordinates and the two successive
+matrix operations, each dot product or partial sum has fewer
+than $2400$ terms. Counting even ten such operations and $100$
+other roundings per contribution costs less than $4\cdot10^{-12}$
+times the sum of magnitudes, by the ordinary product bound
+$nu/(1-nu)$ at unit roundoff $u=2^{-53}$. Include in this sum
+the direct identity and price terms just displayed. Taking
+positive parts is nonexpansive. Moving the diagonal term to
+the opposite side of a comparison costs at most another copy
+of its absolute error. This is covered even after charging
+$2\cdot10^{-9}$ twice for the raw derivatives. A further
+$2\cdot10^{-22}$ per row absorbs the constant residuals on
+the spine, errors on the trials and the changing finite model,
+and the absolute losses in the linear operations. For the latter
+the raw $10^{-48}$ per entry is charged before cancellation
+against the radii just as for $S$. The row norms in absolute
+raw coordinates are checked below $35$.
+
+
+\subsection{Replay}
+Use Python 3, NumPy and the partition \file{fork-prices.json.xz}.
+\begin{verbatim}
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+leancap-run python3 -B fork-limit.py
+\end{verbatim}
+The three face ratios in the output refer to the two spine
+interval bounds and the upper optional test before subtraction
+of the diagonal, divided by that diagonal times its cap.
+They are below $.999$ in all $24$ cases. The price test uses
+less than $.99\delta$, and the largest upper test at a later
+singleton is below $-7\cdot10^{-19}$.
+The code requires only $-10^{-20}$ there. Independent ranges
+can be tested using \texttt{--start} and \texttt{--stop}, the
+second index excluded. No inverse calculation on a whole line
+or half-line is required as a prerequisite.
+
+Thus the tests imply \eqref{eq:box}--\eqref{eq:pressure}.
+Applying Lemma~\ref{l:projection} finishes the proof of
+Theorem~\ref{thm:late}. \qed
+
+\begin{thebibliography}{9}
+\bibitem{prices}
+\file{fork-prices.tex}, A gap at the free-singleton threshold
+for row-two Schur norms.
+\bibitem{contact}
+\file{fork-contact.tex}, The first accumulation point above the
+singleton transition and a contact at column 154.
+\bibitem{rank}
+\file{rank-three.tex}, The third derivative of the row-two
+Schur spectrum.
+\bibitem{continuation}
+\file{fork-continuation.md}, A simultaneous test for arbitrary continuation of a fork.
+\end{thebibliography}
+\end{document}
