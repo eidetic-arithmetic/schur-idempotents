@@ -1,3 +1,7 @@
+# Verification — 27 December 2026 UTC (10:42 source)
+
+6 scoped source files retrieved at pinned Math snapshot `528505190a3273b96715814a7986933d5d4a7eae`. Original Git blob identity, source SHA-256 and byte counts are recorded. Public blobs are exact source identities except for documented attribution-only Markdown header additions. Source-reported finite replay counts are reproduced in the guide; no fresh exhaustive replay, Lean check or full independent mathematical audit is claimed. Prior editions remain in Git history.
+
 # Verification — 27 December 2026 UTC (08:31 source)
 
 Two exact original Markdown research notes already carry both authors' names. Source/destination blob identity, SHA256 and direct note dependencies checked. No fresh analytic proof or numerical/Lean audit.

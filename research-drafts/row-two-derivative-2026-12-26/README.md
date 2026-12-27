@@ -2,6 +2,16 @@
 
 **Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
 
+**27 December 2026 UTC, 10:42 UTC source continuation.** Source `528505190a3273b96715814a7986933d5d4a7eae`.
+
+[Exact exponential tilt spectrum](ray-spectrum.md) gives the boundedness ranges of the column Gram and inverse, the entire zero-spectrum interval within the bounded range (including endpoints), the second invertibility regime with a rank-one Green kernel correction, and positive harmonic-function classification under the stated graded-line hypotheses. [Crossed transport](ray-crossed.md), [Reverse pressure](ray-reverse-pressure.md), [Three bands](ray-three-bands.md), [Centered pressure](ray-centered.md) and [Binary stopped walk](ray-binary.md) develop the accompanying inverse-Gram formulas and signed-trial estimates. Entrance-free row-two rank-three classification and global rigidity remain open. Research drafts, not a new independent proof audit.
+
+## Previous edition (historical)
+
+# Row-two derived spectrum and stability of optimizing probabilities
+
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 **27 December 2026 UTC continuation** (source `b71a940e35119edcd0ad578a45dc7c83e4923d1b`). [Recovering row masses](ray-row-recovery.md) proves weighted nonlinear comparison and unique relative edge/singleton masses from column ratios, edge prices and singleton complementarity under the specified uniform comparison/decay and share bounds. [Green level sets](ray-levels.md) give an exact convex trace representation on finite paths, a unique minimizer up to null sets, nonnegative order-change cost, and related two-sided inequalities. Arbitrary mixed-profile entrance-free rigidity is not claimed. [Prior credited edition](https://github.com/eidetic-arithmetic/schur-idempotents/tree/9930c8bb33c9e5cf0f87a1920356a2122f1c30cd/research-drafts/row-two-derivative-2026-12-26) remains intact.
 
 ## Previous edition (historical)
