@@ -1,3 +1,7 @@
+# Verification — 27 December 2026 UTC (08:31 source)
+
+Two exact original Markdown research notes already carry both authors' names. Source/destination blob identity, SHA256 and direct note dependencies checked. No fresh analytic proof or numerical/Lean audit.
+
 # Verification — 27 December 2026 UTC (06:42 source)
 
 20 original files fetched at pinned Math snapshot `25748f58a23ec076830c06a9d3981af0fd1a87bb`, with exact source SHA-1, SHA-256 and byte lengths recorded. Direct relative note links and TeX dependencies resolve against the combined public inventory. Five PDFs were given an author credit at y=9–31 points above the original content (first text begins at y≈101), with both names in PDF Author metadata; verified exact original byte prefix, identical page count (5, 7, 4, 5, 7 pages respectively), identical extracted text apart from the credit, and identical remaining pages' extracted text. Paired TeX sources and standalone Markdown bylines have corresponding credit-only editions. Exact source snapshot and credit hashes retained separately. No fresh LaTeX typesetting, independent analytic proof audit, Lean, or numerical computation was performed in this publication.

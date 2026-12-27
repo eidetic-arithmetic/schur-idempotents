@@ -2,6 +2,14 @@
 
 **Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
 
+**27 December 2026 UTC continuation** (source `b71a940e35119edcd0ad578a45dc7c83e4923d1b`). [Recovering row masses](ray-row-recovery.md) proves weighted nonlinear comparison and unique relative edge/singleton masses from column ratios, edge prices and singleton complementarity under the specified uniform comparison/decay and share bounds. [Green level sets](ray-levels.md) give an exact convex trace representation on finite paths, a unique minimizer up to null sets, nonnegative order-change cost, and related two-sided inequalities. Arbitrary mixed-profile entrance-free rigidity is not claimed. [Prior credited edition](https://github.com/eidetic-arithmetic/schur-idempotents/tree/9930c8bb33c9e5cf0f87a1920356a2122f1c30cd/research-drafts/row-two-derivative-2026-12-26) remains intact.
+
+## Previous edition (historical)
+
+# Row-two derived spectrum and stability of optimizing probabilities
+
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 **27 December 2026 UTC — newly dated research continuation.** Source snapshot `25748f58a23ec076830c06a9d3981af0fd1a87bb` (06:42:18 UTC). [Prior credited edition](https://github.com/eidetic-arithmetic/schur-idempotents/tree/d1b851c7dbf58b93d457d761bec1cec759d20e95/research-drafts/row-two-derivative-2026-12-26) remains intact.
 
 - [Tail scaling](ray-scale.pdf) ([source](ray-scale.tex)) recovers the entire graded incidence line at a common column price from two scalar pressure curves split at a positive singleton; arbitrarily sparse unbounded derivative orders at one scale suffice. Four scalar curvatures per site give uniform inverse estimates under the respective local assumptions.
