@@ -2,6 +2,21 @@
 
 **Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
 
+**27 December 2026 UTC — source continuation at 13:26:54 UTC.** Math snapshot `52a29c14fca93c0aeaef5ff135ef8358aecc6e00`.
+
+- [Spine cut frame](ray-cut-frame.md): the ordinary Hilbert–Schmidt defect Gram has a uniform gap, negative off-diagonal spine entries, a strictly positive exponentially local inverse, and the mixed columns change sign once. The physical Hessian instead uses a Sylvester inverse; the ordinary sign does not transfer automatically.
+- [Spine impedance](ray-impedance.md): eliminates incidence variables and expresses the physical response via nearest-neighbor currents and scalars. The weighted positivity test uses triples; under invertibility of the current block it is equivalent to positivity of the symmetric Schur complement. The full weighted bound for arbitrary families remains open.
+- [Corrected shunt cost](ray-shunt-entropy.md): a log determinant correction makes the pure stationary grounding cost strictly positive under the stated grading and price range ($t_* \le t \le 1.2751590669$); two mixed terms remain. [Spectral boundary drift](ray-shunt-drift.md) derives a jointly convex sharp two-rate lower cost, bounds both growth-rate endpoints and proves a backward-block equality rigidity criterion under the Schur price equations. These are not an unrestricted nonlinear rigidity theorem.
+- [Exact-coefficient checker](ray-shunt-entropy.py) replayed from the pinned source: 40 cells, three parameter pairs, two traces of bounds (six parameter choices per cell); lower margins in millionths **13534, 31056, 43738**, with an entropy reserve **5254, 7736, 8459**. The floating candidate supersolution is checked by integer inequalities. No independent whole-line analytic proof audit, Lean, or full reconstruction was performed.
+
+All five new note/checker files are exact original bytes, the notes already credit both authors. Thirteen direct proof dependencies match the previous source identities in the public manifest (including recorded credit-only editions). [Prior credited edition](https://github.com/eidetic-arithmetic/schur-idempotents/tree/16bca9ccb1e35b4c81f495927b46a137147adefc/research-drafts/row-two-derivative-2026-12-26/) remains intact.
+
+## Previous edition (historical)
+
+# Row-two derived spectrum and stability of optimizing probabilities
+
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 **27 December 2026 UTC, 12:42 UTC source continuation.** Source `4c989cf17f095dfa4f5caf850b7fc9fbb03e8486`; seven original research notes.
 
 [Successive spectral boundaries](ray-continuation.md) gives the next inverses and exact difference weights for arbitrary graded masses. [Distant-diagonal recovery](ray-consecutive.md) proves sharp recovery for \(-2<\theta<2\) with a scaling exception at zero and two-diagonal recovery of bounded absolute variations. [Cut Hessian](ray-cut-kernel.md), [corrected cut energy](ray-cut-fields.md), [entrance law](ray-entrance-law.md), [polar cuts](ray-polar-cuts.md), and [local correction](ray-local-correction.md) derive the projected positive kernel and equivalent finite-range correction tests at the two growth rates. The signs for arbitrary extremal mixed profiles are not established; global entrance-free row-two rank-three rigidity remains open. Numerical checks in the notes are source-reported, not a fresh analytic or Lean verification.

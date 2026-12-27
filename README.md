@@ -4,6 +4,10 @@
 
 The latest draft collections carry the named research-program credit in standalone manuscripts. Each revised collection records attribution-only changes and the exact previous source snapshot in CREDIT-EDITION.tsv. Earlier papers and formal verification artifacts are unchanged.
 
+## Cut response and sharp grounding costs — 27 December 2026 UTC
+
+[Latest row-two draft continuation](research-drafts/row-two-derivative-2026-12-26/README.md): positivity and locality of the ordinary spine-cut Gram, a nearest-neighbor reduction of the physical weighted response, a strictly positive corrected pure-shunt trace cost, and sharp convex bounds on both spectral endpoints. The two mixed terms and unrestricted weighted response sign remain open. The finite coefficient checker was freshly replayed; these are not new Lean-certified theorems.
+
 ## Distant-diagonal recovery and spectral boundaries — 27 December 2026 UTC
 
 [New continuation](research-drafts/row-two-derivative-2026-12-26/README.md): sharp graded-line diagonal recovery and successive inverse boundaries, exact tests for the corrected cut sign. The general nonlinear mixed-profile rigidity question remains open.

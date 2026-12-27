@@ -1,3 +1,7 @@
+# Verification — 27 December 2026 UTC (13:26:54 source)
+
+Pinned Math `52a29c14fca93c0aeaef5ff135ef8358aecc6e00`. Five source files (four both-author Markdown notes and the exact integer-supersolution checker) are original bytes. Thirteen linked proof dependencies resolve in the public collection with their source identity matching the previous source manifest, allowing recorded credit-only editions. Fresh replay of `python3 -B ray-shunt-entropy.py` returned exit 0: lower bounds in millionths [13534, 31056, 43738], and with entropy reserve [5254, 7736, 8459]. This checks coefficient inequalities for 40 cells and three parameter choices, with and without reserve. The two mixed terms of the trial, the unrestricted weighted response sign, and global entrance-free rigidity remain open. No full independent analytic or Lean audit.
+
 # Verification — 27 December 2026 UTC (12:42 source)
 
 Seven original Markdown notes already credited to Jason Gray and Nick Etz. All direct relative proof dependencies resolve in the prior published collection and their original source identities match the pinned private source. Exact source blob identities and SHA-256 recorded. Source-reported finite numerical checks are not a fresh independent replay, Lean proof, or whole-line positivity audit. No claim of unrestricted rigidity.
