@@ -30,18 +30,19 @@
 \date{Research note}
 \begin{document}
 \begin{abstract}
-For Schur multiplication by zero--one matrices with at most two
-ones per row, we reduce the stabilization of the derived sets to
-an explicit finite certificate. The calculation constructs an
-optimizer on each actual infinite mask in a cylinder of binary
-sequences. It allows all possible choices of the still unspecified
-rows. We prove rigidity of the two-sided electrical equations in
-a quantitative neighborhood, and give a bound of 1569 on the
-last active ray singleton for every certified cylinder. We describe
-the resulting rank-three conclusion, including the exact second
-derivative outside the perfect kernel, conditionally on completing
-the finite partition. The last section of the main text specifies
-the verified part.
+For zero--one Schur multipliers with at most two ones per row
+the Cantor--Bendixson rank of the norm spectrum is exactly
+three, for every column bound at least three and every girth
+bound, including forests. We identify the second derivative
+outside the perfect kernel. The obstruction is a grounded end
+whose optimizer could keep assigning mass to singleton rows
+arbitrarily far along a ray. We construct an optimizer on each
+actual infinite mask by a finite partition and a simultaneous
+continuation test. Rigidity of the translated electrical equations
+then forces convergence to the geometric law, whose strict
+singleton slack rules out persistence. We give the partition,
+quantitative estimates and replay instructions for the
+computer-assisted part of the proof.
 \end{abstract}
 \maketitle
 \setcounter{tocdepth}{1}
@@ -104,9 +105,8 @@ By \cite[Theorem 1.1]{bare},
 $1.2773392094<y_2<u<y_3<y_4<\cdots\to\lambda$.
 The set $\U$ gives exactly the ungrounded end prices in $(t_*,\lambda)$.
 
-\begin{theorem}[Reduction to a finite certificate]\label{t:main}
-Assume the continuation test in Section~\ref{s:certificate}
-covers all 366 lower cylinders of Table~\ref{tab:words}. Then
+\begin{theorem}[Rank and perfect kernel]\label{t:main}
+For the spectrum $\D$ defined above,
 \[
  \boxed{\begin{aligned}
     \D'''&=\K(\D)=\D'\cap\big([\sigma_0,t_*]\cup[\lambda,\sqrt2]\big),\\
@@ -118,7 +118,7 @@ also hold with the two sides interchanged.
 \end{theorem}
 
 \begin{theorem}[The scattered interval]\label{t:shape}
-Under the same hypothesis the following statements hold.
+The following statements hold for all the stated bounds.
 \begin{enumerate}
 \item Every grounded end of price $t\in(t_*,\lambda)$ has a finite
 prefix beyond which all choices of marks have exactly the same
@@ -543,7 +543,7 @@ optimizer is an optimizer on the same finitely marked mask,
 so the asymptotic formula in \cite[Theorem 1.1]{middle} suffices.
 \end{proof}
 
-\subsection{The finite partition condition}
+\subsection{The finite partition}
 Let $v_j$ be the lower word with index $j$. Take the certified
 records with this index, and check that their words are distinct
 and prefix-free, start with $v_j$, have length at most $70$, and
@@ -553,17 +553,59 @@ satisfy
 \end{equation}
 The summands count disjoint sets of length-70 extensions. Thus
 these checks cover all infinite sequences in that cylinder.
-The hypothesis of Theorem~\ref{t:main} is that this holds on all
-$366$ indices with all records passing. Each test concerns a
+The manifest in Section~\ref{s:replay} satisfies these tests
+on all $366$ indices, with every record passing the continuation
+test. Its longest word has length $61$. Each test concerns a
 single finite string. In particular the enumeration never has to
 guess the positive singleton set of the actual optimizer.
+
+\subsection{What the partition is used for}
+The finite tests admit each actual ray to one common neighborhood.
+They do not decide which later singleton rows carry mass. Here is
+an additional way of seeing why the distinction matters. Write
+$e_i=z_i/p_i$, let $x_i$ be the two log ratio displacements and
+$e_i$ of Appendix~\ref{ap:D}, and let $B$ be its closed entry box.
+On a two-sided list with the comparison and decay bounds of
+Section~\ref{s:prices}, put
+\[
+ \epsilon_i=\max\{|c_i-t|,|a_i-t|,\min(e_i,(t-b_i)_+),
+                          \operatorname{dist}(x_i,B)\}.
+\]
+Here $a_i$ is the forward edge price. The companion proof
+\file{ray-localization.pdf}, Section~1, gives, uniformly for
+$t_*\le t\le1.2751590669$ and fixed comparison bounds,
+\[
+ |x_i|+|b_i-b^0|\le C\sup_j\theta^{|j-i|}\epsilon_j,
+ \qquad 0<\theta<1,\quad b^0=tF(\sqrt{q_t}).
+\]
+The estimate makes no demand on $b_i$ at a site of zero mass.
+It also allows $b_i\ge t$ wherever $e_i>0$. Thus contact costs
+at least the bare slack in weighted error units. For a physical
+input with bounded normalized resistance one adds an exponentially
+decaying boundary term. Even a single sufficiently long block
+of small relative shunts forces entry for the whole future under
+the hypotheses there. The argument first rules out a bounded
+tangent to the one-sided inequalities at the bare solution, then
+recenters at a largest weighted displacement. Trace curvature
+prevents a later departure from a bare past.
+
+Sections~2 and 3 of the same proof give two refinements.
+Retaining the input estimates from all previous cuts gives
+strict slack from $m+939$ on, hence from column $1000$ on this
+partition. Small independent weight perturbations of the spine
+still give a finite switching problem. These refinements are
+independent of the rank deduction below, which needs only
+Theorem~\ref{t:leaf} and the complete partition. We do not assume
+a classification of arbitrary two-sided lists outside $B$.
 
 \section{The derivatives and the local order}\label{s:consequences}
 
 \begin{proof}[Proof of Theorem~\ref{t:main}]
-Assume the partition checks of Section~\ref{s:certificate}.
-All remaining candidates for grounded persistence are covered by
-Theorem~\ref{t:leaf}, a contradiction. Together with the earlier
+By the complete partition in Section~\ref{s:certificate},
+any candidate for grounded persistence remaining after
+Section~\ref{s:previous} belongs to a cylinder of
+Theorem~\ref{t:leaf}. Its optimizing probability is supported on
+only finitely many singleton rows, a contradiction. Together with the earlier
 reductions this proves $\D''\cap I_+=\U$. The set $\U$ is locally
 finite in $I_+$ and has limit $\lambda$. Hence no point of $I_+$
 belongs to $\D'''$, and in particular none belongs to $\K(\D)$.
@@ -694,22 +736,25 @@ $E'$.
 \end{proof}
 
 \section{Certificate and replay}\label{s:replay}
-The part of the manifest, \file{fork-cover.txt.xz}, used here contains
-$11\,961$ records. These certify all continuations of 324 lower
-words. The numerical tests and the integer partition check have
-passed on the following ranges, with zero-based indices in
-length then lexicographic order, right endpoint excluded.
+The manifest \file{fork-cover.txt.xz} has $34\,343$ records.
+They cover all $366$ lower words, indexed from zero in order of
+length and then lexicographically. The numerical tests of
+Appendix~\ref{ap:B} and the integer check \eqref{eq:kraft} pass
+on the following ranges, with right endpoints excluded.
 \[
-\begin{array}{lrrr}
+\begin{array}{lrrrrr}
 \toprule
-\text{Indices} &[0,7)&[28,59)&[80,366)\\
-\text{Records}&5010&6406&545\\
+\text{Indices} &[0,12)&[12,21)&[21,28)&[28,80)&[80,366)\\
+\text{Records}&11774&9367&5459&7198&545\\
 \bottomrule
 \end{array}
 \]
-For this version the ranges $[7,28)$ and $[59,80)$ are the unverified
-part of the partition hypothesis. Theorem~\ref{t:leaf} and
-Theorem~\ref{t:local} are independent of the size of this manifest.
+The SHA-256 digest of the uncompressed list, including line endings,
+is
+\begin{center}\small\texttt{ea69f2f080510af1d415f4995508c13e9a2673b99204919185b3187e13d58add}.\end{center}
+Each positive result concerns all infinite extensions of the record.
+Only the finite list and the checker enter here. The subdivision
+order used to find the list plays no part.
 
 Run in the directory of this paper on x86-64 Linux with Python,
 NumPy and a C++17 compiler. The calculations used Python 3.12,
@@ -720,13 +765,15 @@ Appendices~\ref{ap:B} and \ref{ap:C}. The launcher
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 leancap-run python3 -B ray-tube.py
 leancap-run python3 -B ray-depth.py
-leancap-run python3 -B fork-cover.py --stop 7
-leancap-run python3 -B fork-cover.py --start 28 --stop 59
-leancap-run python3 -B fork-cover.py --start 80
+leancap-run python3 -B fork-cover.py --coverage-only
+leancap-run python3 -B fork-cover.py
 \end{verbatim}
 }
 The switch \texttt{--coverage-only} on \file{fork-cover.py}
-checks just the combinatorial partition. The full command builds
+checks just the combinatorial partition. The full replay can be
+split at any cylinder boundaries using \texttt{--start} and
+\texttt{--stop}. The launcher may be omitted on a standalone
+machine. The full command builds
 \file{fork-kernel.cpp} and \file{fork-major.cpp} in a temporary
 directory. Its starting words and initial guesses come from
 \file{fork-prices.json.xz}. For the separate rational threshold
@@ -735,7 +782,10 @@ and early-mark calculations see the replay sections of
 the scripts are \file{ray-tube.py} and \file{ray-depth.py}.
 The independent period tests in \cite{periods} use
 \file{ray-periods.cpp}. They are unnecessary for the rank
-deduction.
+deduction. For the additional cutoff in the companion proof
+also run \file{ray-fade.py} and \file{ray-envelope.py}. The former
+uses python-flint. The source notes are \file{ray-localization.md},
+\file{ray-envelope.md} and \file{ray-switching.md}.
 
 \clearpage
 \appendix

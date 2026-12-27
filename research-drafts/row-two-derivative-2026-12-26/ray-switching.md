@@ -48,7 +48,7 @@ common factorization. No symmetry, convergence or summability of the
 new spine perturbations is required.
 
 The norm is $C^{1,1}$ locally in the weights. It is selected from
-finitely many smooth functions according to which of the finitely many
+finitely many real analytic functions according to which of the finitely many
 zero-mass ties become positive. The optimizing effective masses, with
 one column fixed to set scale, can be chosen locally Lipschitz in core
 masses and bounded log ratios. The second-order change due to allowing
@@ -72,7 +72,7 @@ a smaller common tolerance by compactness. Take a finite minimum again
 over any finite collection of records. This application needs the
 entrance calculation only at the unperturbed weights.
 
-## Smoothness on the ray
+## Analyticity on the ray
 
 Number the alternating tail vertices (columns and ordinary rows)
 starting at a column beyond the last tie. Use as variables the log
@@ -84,33 +84,109 @@ We allow these coordinates either sign while solving the equations.
 In a small ball the grounded estimate $L\asymp P$ persists, since
 the finite signed part can be absorbed using paths to a fixed positive
 ground. The tail has common comparison and geometric decay bounds.
-The mass map into $\ell^1$ is smooth by summability of exponential
-tails times every power of the index.
+The mass map into $\ell^1$ is analytic by locally uniform absolute
+summability even for complex ratios. We next establish the analogous
+assertion for the prices into $\ell^\infty$. This requires more
+care. An arbitrarily small imaginary part of each log ratio can
+make a distant mass wind any number of times around zero.
 
-Here are details that ensure smoothness of the entire price map into
-$\ell^\infty$. A single assertion about entrywise smoothness would
-not suffice. For each output take an interval of radius $n$ in column
-units, including both endpoints of an edge test. Include the whole
-core if reached. At artificial ends retain the outgoing edges to
-ground. These restrictions have uniform form comparison, by zero
-extension. In units of the tested column the entries of the local
-mass list are exponentials of sums of $O(n+1)$ bounded coordinates,
-with a bounded finite part. Thus on a complex parameter ball of
-radius $c/(n+1)$ the relative perturbation of the positive forms
-$L$ and $P^{-1}$ is small, uniformly also on the windows containing
-the core. For these windows first separate the signed terms at fixed
-sites and use the same absorption bound. Scalar normalization by the
-tested mass is made before continuing to complex arguments.
+### Integrating at the moving mass scales
 
-The finite outputs are holomorphic and uniformly bounded on those
-balls. Indeed in the resolvent integral use
-$A=L+s^2P^{-1}$, with real part dominating a constant times the
-unperturbed form. Local entries of $A^{-1}$ are $O((1+s^2)^{-1})$ by
-diagonal comparison. This handles row prices. For the column use
-$1-s^2(A^{-1})_{ii}=(LA^{-1})_{ii}$ in local units, with bounded
-incident coefficients. The same statements for edge tests use
-comparable adjacent units. Hence derivatives of every fixed order
-$k$ have norms $O_k((1+n)^k)$ by Cauchy estimates and polarization.
+Take finite principal windows, retaining outgoing edges to ground.
+Choose column 0 on the tail beyond the finite core and all shunts,
+so that for $i\ge0$ we have $0<c<|p_{i+1}/p_i|<r<1$ on a fixed
+complex ball of radius $\delta$ in the variables. Write
+$p_i=|p_i|e^{\mathrm i\phi_i}$ with phases lifted by the log
+coordinates. Consecutive phases differ by $O(\delta)$, as do the
+phase of each ordinary edge and the phases of its endpoints.
+All phases in the finite part are $O(\delta)$. Write $P_+$ for the
+diagonal of $|p_i|$ and $L_+$ for the ordinary Laplacian with
+edge weights $|w|$ and shunts $|z|$ at the positive reference
+sites, omitting ties. Uniformly on all windows $L_+\asymp P_+$
+by the same grounded estimate, extending by zero.
+
+In each finite resolvent integral split the positive frequency axis
+at the masses $p_j$ for $j\ge0$, initially for real parameters.
+For complex parameters use the arcs
+$$
+ s=p_j\exp(v\log(p_{j+1}/p_j)),\quad 1\ge v\ge0,\quad j\ge0,
+ \qquad s=p_0 u,\quad 1\le u<\infty .
+$$
+Use the ambient list even outside the window. These analytic
+parametrizations define the extension directly. We need no
+contour deformation across possible poles. Write $\psi$ for
+the lifted phase of $s$ and $A=L+s^2P^{-1}$. On the $j$th arc
+use the diagonal unitary $U$ with entries
+$$
+ U_i=\begin{cases}
+ e^{-\mathrm i\phi_i/2}&i\le j,\\
+ e^{\mathrm i\phi_i/2-\mathrm i\psi}&i>j.
+ \end{cases}
+$$
+The entire finite part uses the first rule. On the infinite last
+arc use the split $j=0$. Then in quadratic forms
+$$
+ \left|\langle x,(UAU-L_+-|s|^2P_+^{-1})x\rangle\right|
+ \le C\delta\langle x,(P_++|s|^2P_+^{-1})x\rangle .                \tag{7}
+$$
+The same $U$ occurs on both sides, without taking its adjoint.
+
+Indeed on the left each edge coefficient in the transformed
+Laplacian differs from the corresponding real coefficient by
+$O(\delta)|w|$, including on the crossing edge since
+$\psi=\phi_j+O(\delta)$. The finitely many shunts cost $O(\delta)$
+in fixed core units, including signed ties. The frequency terms
+on this side have relative error at most
+$C\delta(1+j-i)$ on the tail. It is absorbed by
+$|s|^2/|p_i|^2\le r^{2(j-i)}$ on a finite arc. At core sites
+use $C\delta(1+j)$ and $|s|/|p_i|\lesssim r^j$. On the infinite
+arc all relative frequency errors on the left are $O(\delta)$.
+On the right the frequency term is exact. An edge starting at
+$i>j$ costs at most $C\delta(1+i-j)|p_i|$ in each of its matrix
+entries, by the lifted phase bound. Here
+$|p_i|/|s|\le r^{i-j-1}$, also on the infinite arc. Adjacent
+comparability and bounded degree prove (7), with the same proof
+on diagonal entries contributed by edges to ground. Explicitly the
+left frequency coefficient after congruence is
+$|s|^2 e^{2\mathrm i(\psi-\phi_i)}/|p_i|$. At a fixed core site
+its error divided by $|p_i|$ is bounded on finite arcs by
+$C\delta(1+j)r^{2j}$, uniformly small even when $\psi$ is large.
+On a right edge $i,i+1$ the new off-diagonal entry has ratio to
+$-|w_i|$ equal to
+$\exp(\mathrm i(\arg w_i+(\phi_i+\phi_{i+1})/2-2\psi))$.
+The diagonal terms use the respective endpoint phases instead of
+their mean. This gives the asserted $1+i-j$ loss.
+
+Thus the real part after congruence dominates a fixed multiple
+of $P_++|s|^2P_+^{-1}$ for small $\delta$. The diagonal and nearby
+entries of $A^{-1}$ at $i$ are bounded by
+$C/(|p_i|+|s|^2/|p_i|)$, by rescaling with this positive diagonal.
+The same bound holds for the integrands of all three prices.
+For columns use
+$(1-s^2(A^{-1})_{ii}/p_i)/p_i=(LA^{-1})_{ii}/p_i$.
+Since $|ds|\lesssim |d\,\lvert s\rvert|$ along each arc by the bounds on
+the log ratios, integration gives a constant independent of the
+window and the output. Indeed $|ds|/|d\,\lvert s\rvert|$ is one on the
+infinite arc and $|\log(p_{j+1}/p_j)|/|\log |p_{j+1}/p_j||$ on
+a finite arc, uniformly bounded. Summing in the radial variable
+$x=|s|$ costs at most a constant times
+$$
+ \int_0^\infty\frac{dx}{|p_i|+x^2/|p_i|}=\frac\pi2
+$$
+at every site, also in the finite core. For each fixed output the arc sum converges
+locally uniformly. Each finite-window price is therefore holomorphic
+on the **same** ball, with a common bound.
+
+### Passing to the entire price map
+
+For each output take a window of radius $n$ in column units,
+including both endpoints of an edge test, with the entire finite
+core whenever reached. By the preceding uniform bound these maps
+into $\ell^\infty$ have uniformly bounded Taylor coefficients of
+order $k$ on a smaller ball, at most $C R^{-k}$ in homogeneous
+polynomial norm with fixed $R>0$ by one-variable Cauchy estimates.
+Coordinatewise polynomials with this common bound define continuous
+vector-valued polynomials by polarization.
 
 On a smaller **real** ball the difference of successive window
 outputs is $O(\alpha^n)$ for some $\alpha<1$. For the right exterior
@@ -138,7 +214,10 @@ derivative of the successive-window difference by
 $O_k(h^{-k}\alpha^n+h(1+n)^{k+1})$, by Taylor's formula.
 Take $h=\alpha^{n/(2k)}$ for large $n$ and polarize. Thus all
 derivative differences are uniformly summable with exponential
-tails, proving smoothness. In particular the first derivative has
+tails. The limiting derivatives inherit the common geometric
+Taylor coefficient bounds. Taylor expansion on each sufficiently
+short real segment therefore converges to the limiting price map,
+proving real analyticity. In particular the first derivative has
 exponentially small absolute row tails in the ratio coordinates:
 the finite outputs only see coordinates in the window, up to a
 fixed enlargement. At the reference, translated rows of this
@@ -237,7 +316,7 @@ input and output counts are equal because the unknown price replaces
 the fixed column. All cross blocks have finite rank. This proves
 Fredholm index zero and hence surjectivity.
 
-The implicit function theorem now gives smooth functions
+The implicit function theorem now gives real analytic functions
 $m_A(l,u),\tau(l,u)$, keeping the original positive masses positive
 by the chosen coordinates. All strict inequalities persist off
 $A\cup T$ when the perturbations are small. On the late tail this
@@ -269,9 +348,9 @@ closed Euclidean ball about zero, after restricting the parameters.
 Indeed $\|I-\alpha M\|_2<1$ and projection is nonexpansive. The
 image of zero tends to zero. This yields a Lipschitz solution.
 For any subset of $T$ one may instead solve equality there with
-the other masses zero, smoothly by the corresponding principal
+the other masses zero, analytically by the corresponding principal
 minor. At a solution of (4) at least one of these finitely many
-smooth branches applies, also when the positive set changes.
+analytic branches applies, also when the positive set changes.
 The resulting factors and trace test certify the true norm by
 the same trace equality as at the reference. Strict slack excludes
 positive mass in any optimal test by equality in the Hilbert space
@@ -311,3 +390,39 @@ $[{-b}]_+^2/(2DM_{11})$. The scalar $\tau(l,0)$ is the exact norm
 when the tied rows are omitted, since all other inequalities persist.
 This identifies the first cost of a switch without any hypothesis
 of strict complementarity at the old optimizer.
+
+## No accumulation of switches
+
+**Corollary.** On a real analytic one-parameter path in this neighborhood
+the positive support changes only finitely often on any compact
+subinterval of the parameter domain. On each intervening interval
+the norm is real analytic. The path may move infinitely many spine
+weights. Arbitrary fluctuations of singleton weights beyond the cut
+can be ignored.
+
+At a point of the path use its positive support and ties in the local
+reduction (or the corresponding subfaces of (4)). The tests for a
+given branch are finitely many signs of analytic mass and slack
+functions. Each sign is constant on each sufficiently short punctured
+side, allowing identically zero functions. Local uniqueness fixes
+the actual support there. Compactness gives finiteness. For an
+analytic family in finitely many parameters the same proof gives
+locally semianalytic regions for each support.
+
+There is an order statement even at a multiple tie. Let the parameter
+start at the reference and move to the right. Compare with deleting
+all reference ties. If any component of $b=s(l,0)$ becomes negative,
+let $k$ be the least vanishing order among the components negative
+on this side. Then the gain has leading order **exactly $2k$**,
+with positive coefficient. To see this put $b_-=[-b]_+$. Comparing
+the contraction in (4) at zero with its fixed point gives
+$\|u\|\asymp\|b_-\|$, since the image of zero is $\alpha b_-$.
+The exact integral before (6) gives
+$$
+ \tau(l,u)-\tau(l,0)=\frac{u^TMu}{2D}
+                  +O((\epsilon+\|u\|)\|u\|^2).
+$$
+Thus the gain is comparable to $\|b_-\|^2$ and is given on this
+side by an analytic germ at the starting point. If no component
+becomes negative there is no gain. This local finiteness and
+order statement requires no genericity of the perturbation.

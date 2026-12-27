@@ -168,6 +168,7 @@ struct Box {
     return max(sum[0].h,sum[1].h);
  }
 };
+#ifndef RAY_HALF_LIBRARY
 int main(){
  check(fegetround()==FE_TONEAREST);
  lambda_test();
@@ -182,3 +183,4 @@ int main(){
  check(worst<.96,"Schur bound");
  cout<<"boxes "<<boxes<<" worst "<<worst<<" g tail "<<tail<<endl;
 }
+#endif

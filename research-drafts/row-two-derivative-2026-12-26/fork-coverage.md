@@ -384,10 +384,31 @@ from edge $m+K$ on. Both expressions decrease in $x$ in these bands. The second 
 
 ## Replay status
 
-The manifest supplies **31,578 leaves on 362 cylinders**. The checked ranges have 23,835 and 7,743 leaves respectively. Run the following from this folder.
+The manifest supplies **34,343 leaves on 366 cylinders**. The maximum record length is 61. The SHA-256 of the uncompressed list is `ea69f2f080510af1d415f4995508c13e9a2673b99204919185b3187e13d58add`. The [moving cuts](ray-envelope.md) give strict slack from column 1000 throughout. Run the following from this folder.
 ~~~sh
 export OPENBLAS_NUM_THREADS=1
-leancap-run python3 -B fork-cover.py --stop 24
-leancap-run python3 -B fork-cover.py --start 28
+leancap-run python3 -B fork-cover.py
 ~~~
 The switch <code>--coverage-only</code> checks only the finite partition, without any real-variable assertions.
+
+As a second partition test, represent a word $w$ by the half-open interval
+$[k2^{70-|w|},(k+1)2^{70-|w|})$, with $k$ its value in binary.
+The sorted intervals abut exactly inside each lower root. Combining
+them with the original upper tests gives the three full first-mark
+intervals, with the following counts.
+
+| First mark | Lower continuation records | Upper tests |
+| ---: | ---: | ---: |
+| 12 | 5,020 | 7 |
+| 13 | 26,546 | 145 |
+| 14 | 2,777 | 92 |
+
+For the closing verification the numerical tests ran on all 11,468
+records of indices 12, 13 and 17 through 27. Each previously published
+record in this set matched, including the length parameter. The other
+22,875 records agree with the prior checked list. To replay just
+the closing calculation use the same command with `--start 12 --stop 14`
+and then `--start 17 --stop 28`. The smallest reported inclusion
+margin on those runs exceeded $2.10\cdot 10^{-10}$, against the
+checker threshold $2\cdot 10^{-10}$. This diagnostic is distinct
+from the proof of the rounding allowances above.

@@ -53,3 +53,7 @@ Cited companion notes are included as draft LaTeX sources, along with the [incid
 ## Row-two sharp transport and localized rigidity (December 26, 2026, further UTC checkpoint)
 
 [Updated row-two collection](row-two-derivative-2026-12-26/#26-december-2026-2354-utc--further-research-checkpoint): localized rigidity and finite switching with strict tail slack, a one-amplitude expansion assuming convergence, and the refined $m+939$ cutoff for passing fork records. The partition now comprises 362/366 lower cylinders (31,578 leaves), with four left. Source-reported certificates, exact bytes and verification scope are supplied; rank-three classification remains conditional.
+
+## Row-two rank three: completed partition (December 26, 2026, 23:58 UTC source)
+
+[Revised research manuscript and complete certificate](row-two-derivative-2026-12-26/#26-december-2026-2358-utc-source--complete-partition-and-exact-rank-three) gives the proposed exact Cantor–Bendixson rank three for row degree at most two, every column bound at least three and every girth bound including forests. All 366 lower cylinders (34,343 leaves) are covered by source-reported numerical tests; the finite partition contingency in previous checkpoint notes is discharged. Exact original files and checksums supplied; this is a computer-assisted research draft pending independent full proof and numerical audit.

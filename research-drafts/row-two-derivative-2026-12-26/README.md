@@ -1,5 +1,23 @@
 # Row-two derived spectrum and stability of optimizing probabilities
 
+## 26 December 2026, 23:58 UTC source — complete partition and exact rank three
+
+The revised [main manuscript (PDF)](rank-three.pdf) ([TeX](rank-three.tex), [technical estimates](rank-three-estimates.tex)) now gives an unconditional computer-assisted research proof, with the stated analytic inputs and **all 366 lower cylinders closed**, of the exact Cantor–Bendixson rank three for the row-degree-at-most-two Schur norm spectrum, for every column bound $b\ge3$ and every girth bound, including forests. In its notation,
+
+$D'''=\operatorname{Perf}(D)=D'\cap([\sigma_0,t_*]\cup[\lambda,\sqrt2]),\qquad D''=\operatorname{Perf}(D)\ \dot\cup\ \mathcal U.$
+
+Here $\mathcal U$ consists of the designated bare column tripods and (when girth eight is allowed) the unmarked column square with a bare ray. Grounded ends in $(t_*,\lambda)$ have a finite prefix beyond which every mark is free simultaneously with strict slack. The [moving-cut bound](ray-envelope.md) makes all marks from column 1000 free on the lower cylinders; the sharp final possible active index is still unknown. The unrelated general rigidity question for arbitrary translated two-sided profiles without an entrance condition remains open.
+
+The final [coverage note](fork-coverage.md#replay-status) reports **34,343 leaves, maximum length 61, all 366 lower cylinders**; the source reports full closing verification on 11,468 records and exact agreement with the 22,875 earlier checked records, with smallest closing inclusion margin exceeding $2.10\times10^{-10}$ at threshold $2\times10^{-10}$. The full replay command is `OPENBLAS_NUM_THREADS=1 python3 -B fork-cover.py` in this folder (with the cited NumPy, compiler and numerical dependencies available). `--coverage-only` checks just finite partition coverage. See the original note for separate closing-range commands. The original checker and C++ kernels are unchanged byte-for-byte from the previous package. Source-reported uncompressed manifest SHA-256 is `ea69f2f080510af1d415f4995508c13e9a2673b99204919185b3187e13d58add`.
+
+The [localized rigidity/finite switching reading copy](ray-localization.pdf) now includes [analyticity](ray-switching.md#integrating-at-the-moving-mass-scales) and nonaccumulation of switches along analytic paths under strict tail slack and the stated grounded core conditions. [Right-weighted cut transport](ray-right.md) supplies an additional comparison.
+
+Source snapshot: `bd1f89c6515b326fe0c87fe46f0b2c8e82baecc6` (2026-12-26 23:58:58 UTC). The ten changed/new originals in this checkpoint were verified byte-for-byte via their Git blob identities, with refreshed [source manifest](SOURCE-BLOBS.tsv) and [SHA-256 checksums](SHA256SUMS). The reported numerical replay and uncompressed partition check are from the source, not a new independent computation in this publication; no full analytic proof, Lean or LaTeX audit is claimed. The previously conditional 362-cylinder draft remains accessible at [commit 506bdf9f23f6b5a6fae39b395581f5052a2ec902](https://github.com/eidetic-arithmetic/schur-idempotents/tree/506bdf9f23f6b5a6fae39b395581f5052a2ec902/research-drafts/row-two-derivative-2026-12-26).
+
+## Earlier checkpoints (historical research notes)
+
+The statements below describe earlier source/verification stages, not the status of the complete partition above.
+
 **Research drafts — 26 December 2026, late UTC checkpoint.** These are additions to the earlier [sharp fork cutoff](../sharp-fork-cutoff-2026-12-26/) and [persistent column ratios](../persistent-column-ratios-2026-12-26/) packages. Earlier editions and Paper I remain unchanged.
 
 ## Principal papers

@@ -28,7 +28,8 @@ neighborhood. For the lower fork records we give an explicit cutoff
 by comparing all earlier cuts. We then allow independent changes of
 weight on the entire spine of a grounded end. The norm is locally
 $C^{1,1}$, and the leading cost of a change of active set is a finite
-quadratic optimization.
+quadratic optimization. Switches cannot accumulate along a real
+analytic path of weights.
 \end{abstract}
 \maketitle
 \setcounter{tocdepth}{1}
