@@ -2,6 +2,16 @@
 
 **Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
 
+**27 December 2026 UTC, 12:42 UTC source continuation.** Source `4c989cf17f095dfa4f5caf850b7fc9fbb03e8486`; seven original research notes.
+
+[Successive spectral boundaries](ray-continuation.md) gives the next inverses and exact difference weights for arbitrary graded masses. [Distant-diagonal recovery](ray-consecutive.md) proves sharp recovery for \(-2<\theta<2\) with a scaling exception at zero and two-diagonal recovery of bounded absolute variations. [Cut Hessian](ray-cut-kernel.md), [corrected cut energy](ray-cut-fields.md), [entrance law](ray-entrance-law.md), [polar cuts](ray-polar-cuts.md), and [local correction](ray-local-correction.md) derive the projected positive kernel and equivalent finite-range correction tests at the two growth rates. The signs for arbitrary extremal mixed profiles are not established; global entrance-free row-two rank-three rigidity remains open. Numerical checks in the notes are source-reported, not a fresh analytic or Lean verification.
+
+## Previous edition (historical)
+
+# Row-two derived spectrum and stability of optimizing probabilities
+
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 **27 December 2026 UTC, 10:42 UTC source continuation.** Source `528505190a3273b96715814a7986933d5d4a7eae`.
 
 [Exact exponential tilt spectrum](ray-spectrum.md) gives the boundedness ranges of the column Gram and inverse, the entire zero-spectrum interval within the bounded range (including endpoints), the second invertibility regime with a rank-one Green kernel correction, and positive harmonic-function classification under the stated graded-line hypotheses. [Crossed transport](ray-crossed.md), [Reverse pressure](ray-reverse-pressure.md), [Three bands](ray-three-bands.md), [Centered pressure](ray-centered.md) and [Binary stopped walk](ray-binary.md) develop the accompanying inverse-Gram formulas and signed-trial estimates. Entrance-free row-two rank-three classification and global rigidity remain open. Research drafts, not a new independent proof audit.

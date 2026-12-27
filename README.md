@@ -4,6 +4,10 @@
 
 The latest draft collections carry the named research-program credit in standalone manuscripts. Each revised collection records attribution-only changes and the exact previous source snapshot in CREDIT-EDITION.tsv. Earlier papers and formal verification artifacts are unchanged.
 
+## Distant-diagonal recovery and spectral boundaries — 27 December 2026 UTC
+
+[New continuation](research-drafts/row-two-derivative-2026-12-26/README.md): sharp graded-line diagonal recovery and successive inverse boundaries, exact tests for the corrected cut sign. The general nonlinear mixed-profile rigidity question remains open.
+
 ## Sharp all-fork cutoff and pressure continuations — 27 December 2026 UTC
 
 The [row-two research draft](research-drafts/row-two-derivative-2026-12-26/README.md) now gives the sharp last active singleton column 154 on every simple fork above the transition, with strict slack from 155. The source team reports the stronger fixed-cut and continuation replay on all 34,343 leaves. The unrestricted mixed-profile rigidity problem remains open. Earlier editions and rank results are retained.

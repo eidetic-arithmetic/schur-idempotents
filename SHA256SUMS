@@ -56,6 +56,6 @@ f3ee508b1074de271b3141ed8ce0fee2207bd6fc393d046af526c69707679238  ./Lean/SchurId
 218c6faf87293899a4d338da0af1a218df054a94663a50a078aa37c0ace101c8  ./papers/row-degree/PROOF-AUDIT.md
 82e77d75b1ca35b4df8359a7ca056bafd977d1631244a0b3cc4acb830f13a4bf  ./papers/row-degree/Row-Degree-and-Schur-Idempotent-Norms.pdf
 8ba1ec1522f17dc45c13ca500156054a02c8c38f38c8600897493610671715db  ./papers/row-degree/Row-Degree-and-Schur-Idempotent-Norms.tex
-39a12c595c0f7a47815dfbaf390f5fae18e89981aa19b7785a273fca1d74f648  ./README.md
+be7db66c75e49864ad8f2639ebab4603e527ee704e14224e5066374297ec17f5  ./README.md
 b6f60369ba77c80808e6665ab8d047329268f36cc4b27ccf93351c066729cb74  ./scripts/check_axioms.py
 b306ac471fcf4a7ab33e022ae2fc5b57b27753d867007ee903bab7dcec9a56be  ./scripts/verify.sh

@@ -1,3 +1,7 @@
+# Verification — 27 December 2026 UTC (12:42 source)
+
+Seven original Markdown notes already credited to Jason Gray and Nick Etz. All direct relative proof dependencies resolve in the prior published collection and their original source identities match the pinned private source. Exact source blob identities and SHA-256 recorded. Source-reported finite numerical checks are not a fresh independent replay, Lean proof, or whole-line positivity audit. No claim of unrestricted rigidity.
+
 # Verification — 27 December 2026 UTC (10:42 source)
 
 6 scoped source files retrieved at pinned Math snapshot `528505190a3273b96715814a7986933d5d4a7eae`. Original Git blob identity, source SHA-256 and byte counts are recorded. Public blobs are exact source identities except for documented attribution-only Markdown header additions. Source-reported finite replay counts are reproduced in the guide; no fresh exhaustive replay, Lean check or full independent mathematical audit is claimed. Prior editions remain in Git history.
