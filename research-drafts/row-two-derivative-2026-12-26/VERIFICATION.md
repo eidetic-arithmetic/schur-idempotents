@@ -1,3 +1,7 @@
+# Verification — 28 December 2026 UTC
+
+Pinned Math `b673abfb6d65dc5e9bad40878b8c191d556ead77`. Nine exact originals (eight named-author notes and one checker). Fifteen direct proof dependencies match the prior public source register. Independent JS integer interval evaluation at scale $10^{50}$ reproduces the two finite coefficient enclosures of ray-relaxed-check.py, $a\in[-.045224,-.045223]$ and $b\in[.001507,.001508]$. This is finite coefficient evidence only; no fresh general analytic/Lean audit. The required strict sign bound remains open. Previous accumulation catalogue, packing, and rank-three certificate unchanged.
+
 # Verification — 27 December 2026 UTC (13:26:54 source)
 
 Pinned Math `52a29c14fca93c0aeaef5ff135ef8358aecc6e00`. Five source files (four both-author Markdown notes and the exact integer-supersolution checker) are original bytes. Thirteen linked proof dependencies resolve in the public collection with their source identity matching the previous source manifest, allowing recorded credit-only editions. Fresh replay of `python3 -B ray-shunt-entropy.py` returned exit 0: lower bounds in millionths [13534, 31056, 43738], and with entropy reserve [5254, 7736, 8459]. This checks coefficient inequalities for 40 cells and three parameter choices, with and without reserve. The two mixed terms of the trial, the unrestricted weighted response sign, and global entrance-free rigidity remain open. No full independent analytic or Lean audit.

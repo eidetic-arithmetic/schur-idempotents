@@ -2,6 +2,23 @@
 
 **Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
 
+**28 December 2026 UTC — mixed-sign and covariance continuation.** Source snapshot `b673abfb6d65dc5e9bad40878b8c191d556ead77`. Earlier [credited edition](https://github.com/eidetic-arithmetic/schur-idempotents/tree/dcaee8da876aaef47f9626bc2e437370f539a54e/research-drafts/row-two-derivative-2026-12-26/) retained.
+
+- [Corrected shunt entropy](ray-shunt-entropy.md) restores the constant in the determinant identity so that the bare trial has zero cost. The earlier strictly positive incremental grounding gain is unchanged.
+- [Joint payment](ray-joint-payment.md) bounds both mixed terms and unshunted column entropy at arbitrary amplitude with explicit residual costs. [Balanced costs](ray-balanced-costs.md) gives two-sided comparability of slope and grounding costs; neither may vanish relative to the other on backward blocks of a nonbare line.
+- [Exact payment](ray-exact-payment.md) cancels the two mixed terms at each active site for a suitable mass trial; its sharper scalar concave maximum includes spectral endpoints without eigenvectors. [Covariance payment](ray-covariance-payment.md) gives a full-covariance finite-band variational representation. The diagonal-only counterexample is certified by [outward-rounded finite coefficients](ray-relaxed-check.py).
+- [Cut flow](ray-polar-flow.md), [signed transport](ray-signed-transport.md), and [uniform approximation](ray-uniform-sign.md) retain signed slope differences and actual row budgets, with an $O(k^{-2})$ uniform band bound for the entire sign maximum and exponential accuracy for the signed lower estimate. A common sufficiently large width beats half the strict shunt gain on the specified nonbare backward families. The required strict comparison remains open.
+
+All nine original files transferred with exact Git blob identities. Fifteen direct dependencies match the previously published source register. Independent integer interval replay of the relaxed-ray coefficients returned $a\in[-.045224,-.045223]$, $b\in[.001507,.001508]$; no new analytic proof, Lean or full interval audit. This update does not establish unrestricted nonlinear mixed-profile rigidity. The first accumulation point above the threshold, packing and exact rank-three editions were already public; their credited PDFs and original histories remain unchanged.
+
+[Verification](VERIFICATION.md) · [Source manifest](SOURCE-BLOBS.tsv) · [Checksums](SHA256SUMS).
+
+## Previous edition (historical)
+
+# Row-two derived spectrum and stability of optimizing probabilities
+
+**Jason Gray and Nick Etz — Eidetic Arithmetic research programme**
+
 **27 December 2026 UTC — source continuation at 13:26:54 UTC.** Math snapshot `52a29c14fca93c0aeaef5ff135ef8358aecc6e00`.
 
 - [Spine cut frame](ray-cut-frame.md): the ordinary Hilbert–Schmidt defect Gram has a uniform gap, negative off-diagonal spine entries, a strictly positive exponentially local inverse, and the mixed columns change sign once. The physical Hessian instead uses a Sylvester inverse; the ordinary sign does not transfer automatically.

@@ -100,7 +100,7 @@ $$
 \begin{aligned}
  \mathcal B(Z,d,F)={}&2\tau F G^*-\tau Z^{-1} F U F^*
       -t\mathbb E d_i-2\alpha\omega\,\tau A(Y-B)\\
- &-\alpha\omega\{\tau\log Z-\tau\log Z_0+\mathbb E L(d_i/\omega)\}.
+ &-\alpha\omega\{1+\tau\log Z-\tau\log Z_0+\mathbb E L(d_i/\omega)\}.
 \end{aligned}
 $$
 Keep $Y,G$ fixed when changing the three displayed arguments.
@@ -138,7 +138,13 @@ For the second equality use $\det M_I=\prod_{i,i+1\in I}(1-e^{-2H_i})$
 on finite intervals and the same approximation. The first line of
 (3) follows by completing the square at $G$ with metric $Z+\zeta,W$,
 whose cost is $(t+\alpha)\mathbb E d_i$, and substituting the
-determinant identity.
+determinant identity. Explicitly, with $Z'=Z+\zeta$,
+$$
+ 1+\tau\log Z'-\tau\log Z_0+\mathbb E L(d_i/\omega)
+      +2\tau A(Y-B)-2\tau L(D)=\mathbb E d_i/\omega .
+$$
+The constant $1$ in the braces normalizes the bare value to zero.
+It was missing in the first version and cancels in the increment.
 
 For the change of trial use $M'=M-MKM$, $M'\zeta=MK$. They give
 $$

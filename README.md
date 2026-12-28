@@ -4,6 +4,10 @@
 
 The latest draft collections carry the named research-program credit in standalone manuscripts. Each revised collection records attribution-only changes and the exact previous source snapshot in CREDIT-EDITION.tsv. Earlier papers and formal verification artifacts are unchanged.
 
+## Mixed-sign covariance continuation — 28 December 2026 UTC
+
+[New row-two research drafts](research-drafts/row-two-derivative-2026-12-26/README.md): corrected determinant normalization, joint mixed-term payment, sharp scalar sign cost, full covariance and uniform finite-band approximation. The strict comparison required for unrestricted nonlinear rigidity remains open.
+
 ## Cut response and sharp grounding costs — 27 December 2026 UTC
 
 [Latest row-two draft continuation](research-drafts/row-two-derivative-2026-12-26/README.md): positivity and locality of the ordinary spine-cut Gram, a nearest-neighbor reduction of the physical weighted response, a strictly positive corrected pure-shunt trace cost, and sharp convex bounds on both spectral endpoints. The two mixed terms and unrestricted weighted response sign remain open. The finite coefficient checker was freshly replayed; these are not new Lean-certified theorems.
