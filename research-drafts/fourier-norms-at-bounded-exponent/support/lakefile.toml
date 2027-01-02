@@ -1,0 +1,12 @@
+name = "FixedExponentOrder"
+version = "1.0.0"
+defaultTargets = ["OrderLemmas"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.19.0"
+
+[[lean_lib]]
+name = "OrderLemmas"
+roots = ["CosetOverlap", "QuotientCoefficients", "SpectralAssembly", "TraceDuality", "PhaseDefect", "OrbitAndOrder"]

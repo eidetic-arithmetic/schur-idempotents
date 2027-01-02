@@ -1,0 +1,252 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,mathtools,microtype}
+\usepackage[hmargin=1in,vmargin=.85in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Well-ordering and closure of Fourier norms at bounded exponent},pdfauthor={Jason Gray}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\A}{\mathrm A}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\familyC}{\mathcal C}
+\newcommand{\spc}{\mathcal S}
+\newcommand{\blocks}{\mathcal B}
+\newcommand{\nuc}[1]{\lVert #1\rVert_1}
+\title{Well-ordering and closure of Fourier norms at bounded exponent}
+\author{Jason Gray}
+\date{November 29, 2026}
+\subjclass[2020]{Primary 43A30; Secondary 20F50, 47B10, 06A05}
+\begin{document}
+\begin{abstract}
+Fix an integer $N\ge3$. The Fourier-algebra norms of integer-valued functions on finite groups of exponent dividing $N$ form a well-ordered subset of the line of order type $\omega^\omega$. The same holds within nilpotency class at most two. In both families the closure consists exactly of the trace norms of finite rectangular matrices of normalized convolutions by integer-valued functions on groups in the family. In particular every limit is totally real algebraic. A block value is an accumulation point precisely when some array realizing it has a strictly smaller trace norm after its entries are summed. The proof separates the domain and range subgroups of a bounded coset decomposition according to their intersection indices. A finite quotient yields a uniform upper bound on each subsequence so obtained. Asymptotic orthogonality at each projection rank scale makes that bound the limit. Pairwise subgroup indices give a finite Cantor--Bendixson rank bound on bounded intervals.
+\end{abstract}
+\maketitle
+
+\section{The spectrum and its closure}
+For a finite group $G$, write $\lambda$ for its left regular representation and set
+\[
+ C_f=|G|^{-1}\sum_{s\in G}f(s)\lambda(s),\qquad \|f\|_{\A(G)}=\nuc{C_f}.
+\]
+Here $\|\cdot\|_1$ is the sum of the singular values, $\|\cdot\|_2$ is the Hilbert--Schmidt norm and $\|\cdot\|_{\rm op}$ is the operator norm. Let $\mathcal F_N$ denote the finite groups of exponent dividing $N$, and $\mathcal N_N$ its subclass of groups of nilpotency class at most two. For either family $\familyC$, put
+\[
+ \spc(\familyC)=\{\|f\|_{\A(G)}:G\in\familyC,\ f:G\to\Z\}.
+\]
+The comparison family allows a finite rectangular array $h=(h_{wv}:Q\to\Z)$ on a single $Q\in\familyC$. Its value is
+\[
+ b(Q,h)=\big\|[C_{h_{wv}}]_{wv}\big\|_1
+       =|Q|^{-1}\big\|[h_{wv}(xy^{-1})]_{(w,x),(v,y)}\big\|_1 .
+\]
+Let $\blocks(\familyC)$ be the set of these values over all finite array sizes.
+\begin{theorem}\label{t:main}
+For every $N\ge3$ and $\familyC=\mathcal F_N$ or $\mathcal N_N$, both $\spc(\familyC)$ and its closure have order type $\omega^\omega$ in the ordinary order of $\R$. Moreover,
+\[
+                    \overline{\spc(\familyC)}=\blocks(\familyC).
+\]
+Every finite accumulation point is totally real algebraic. The closure has finite Cantor--Bendixson rank locally, has nonempty $j$th derived set for every finite $j$, and has empty $\omega$th derived set.
+\end{theorem}
+A rectangular array with trivial coefficient group gives any integer matrix trace norm. Scalar arrays give the original spectrum. The theorem allows noncommuting groups inside the entries of a matrix. Earlier two-coset calculations exhibit missing limits at odd exponent \cite{two}; rectangular scalar arrays already give nonradical limits \cite{matrix}. Well-ordering answers the independent question of which side of a missing point can carry a convergent sequence.
+
+We use two external structural theorems. By Sanders's quantitative nonabelian idempotent theorem \cite[Theorem 1.2]{sanders}, for each $M$ there is $k(M)<\infty$ such that every integral $f$ of norm at most $M$ has a presentation
+\begin{equation}\label{e:sanders}
+                  f=\sum_{i=1}^k \epsilon_i\one_{g_i H_i},
+       \qquad k\le k(M),\quad \epsilon_i\in\{-1,1\}.
+\end{equation}
+Zero summands may be omitted. Only existence of the bound in the corrected version is used. The restricted Burnside theorem supplies a bound $B(d,N)$ on the order of a finite $d$-generator group of exponent dividing $N$ \cite{burnside}. In class two the elementary bound $N^{d+\binom d2}$ suffices: collect any word into powers of its generators followed by powers of the central pair commutators, and reduce every power modulo $N$. The unrestricted-exponent obstruction to this group-theoretic step is already visible in cycles: their degrees are two while their orders are unbounded. All subsequent analytic estimates are proved below.
+
+\section{A common finite quotient for each component}
+For two subgroups in a finite group define
+\[
+ \delta(H,J)=\max\{[H:H\cap J],[J:H\cap J]\}.
+\]
+It is conjugation invariant and obeys $\delta(H,K)\le\delta(H,J)\delta(J,K)$. Indeed
+$[H:H\cap K]\le[H:H\cap J][H\cap J:H\cap J\cap K]$ and the last index is at most $[J:J\cap K]$, by injection on cosets. Interchange $H,K$ for the other direction. The next lemma also makes explicit the dependence of the quotient bound.
+\begin{lemma}\label{l:quotient}
+Let $B,A_1,\ldots,A_j\le G\in\mathcal F_N$ and $s_1,\ldots,s_t\in G$. Suppose $\delta(B,A_i)$ and $\delta(B,s_iBs_i^{-1})$ for all respective indices are at most $D$. Put $K=\langle B,A_1,\ldots,A_j,s_1,\ldots,s_t\rangle$. There is $L\lhd K$ contained in $B\cap\bigcap_i A_i$ with $[K:L]$ bounded in terms of $N,j,t,D$ alone.
+\end{lemma}
+\begin{proof}
+Put $T=B\cap\bigcap_i A_i$. Then $[B:T]\le D^j$ and $[A_i:T]\le D^{j+1}$. Taking coset representatives from each of these groups expresses $K=\langle T,S\rangle$ with $|S|$ bounded, including the $s_i$. For a representative $u$ inside $B$ or $A_i$, $T,uTu^{-1}$ lie in the same subgroup of bounded index over each of them, so $\delta(T,uTu^{-1})$ is bounded. For $u=s_i$ the multiplicative triangle inequality gives the same conclusion using $B,s_iBs_i^{-1}$. It also holds for inverses.
+
+On $K/T$ form the undirected graph consisting of all translates of the edges from $T$ to $sT$ for $s\in S\cup S^{-1}$. It is connected since $T,S$ generate $K$. Its degree is bounded by $\sum_s[T:T\cap sTs^{-1}]$. For every neighbour of $T$ choose one element of $K$ carrying $T$ there, and let $U$ be the subgroup generated by these elements. The orbit $UT$ in $K/T$ contains all neighbours of $T$. It contains every neighbour of each of its vertices by translating back to $T$. Connectedness makes it transitive. The restricted Burnside bound on $|U|$ bounds $[K:T]$. The kernel $L$ of the action of $K$ on $K/T$ satisfies $L\le T$ and $[K:L]\le[K:T]!$.
+\end{proof}
+
+Consider a sequence of presentations \eqref{e:sanders} with fixed $k$ and signs, and write $J_i=g_i H_i g_i^{-1}$. All groups and marked elements may vary with the sequence index, usually suppressed. Pass to a subsequence on which each of the $2\binom k2$ integers $\delta(H_i,H_j),\delta(J_i,J_j)$ is eventually constant or tends to infinity. This follows by successive extraction in the one-point compactification of the positive integers. On the column side declare $i,j$ equivalent if $\delta(H_i,H_j)$ stays bounded, and on the row side do so using $J_i,J_j$. These are equivalences by the triangle inequality. Join the column class of $i$ to its row class by an edge labelled $i$. This fixed finite bipartite multigraph need not be connected.
+\begin{lemma}\label{l:component}
+For each component $c$ there exist a subgroup $K_c$, a normal subgroup $L_c\lhd K_c$ and marks $s_v$ for all its vertices, with the following properties. The order $h_c=[K_c:L_c]$ is uniformly bounded. For an edge $i:v\to w$,
+\[
+ A_i=s_v^{-1}H_i s_v\le K_c,\quad L_c\le A_i,\quad
+ k_i=s_w^{-1}g_i s_v\in K_c .
+\]
+The group $s_vL_cs_v^{-1}$ has bounded $\delta$-distance to each subgroup represented at $v$. Distinct vertices on the same side, including vertices in different components, have $\delta$-distance between their resulting subgroups tending to infinity. Within a component the cosets $s_vK_c$ are eventually distinct on each side. The bound on $h_c$ depends only on $N,k$ and the largest eventually constant distance in the sequence of pairwise distances (use one if there are none).
+\end{lemma}
+\begin{proof}
+Choose at each vertex a representative subgroup $B_v$ among its incident labels, select a root $v_0$ and put $B=B_{v_0}$, $s_{v_0}=1$. Follow a spanning tree outwards. Across a forward edge choose $s_w=g_i s_v$ and use the inverse rule across a backward edge. If $D$ bounds the within-vertex distances, then $\delta(g_i B_vg_i^{-1},B_w)\le D^2$. Along every path of length at most $2k$ this bounds $\delta(s_v B s_v^{-1},B_v)$ in terms of $k,D$. Thus each transported source $A_i$ is uniformly close to $B$. For any edge, including a nontree edge, $k_i A_i k_i^{-1}=s_w^{-1}J_i s_w$ is also close to $B$. The triangle inequality bounds $\delta(k_i B k_i^{-1},B)$. Apply Lemma~\ref{l:quotient} to the $A_i,k_i$ to obtain $K_c,L_c$. As $[B:L_c]$ is bounded the claimed comparisons at every vertex follow. Divergence between distinct classes survives bounded changes at either endpoint by the triangle inequality. If $s_vK_c=s_{v'}K_c$, normality of $L_c$ would make $s_vL_cs_v^{-1}=s_{v'}L_cs_{v'}^{-1}$. This excludes equality for all sufficiently large indices.
+\end{proof}
+
+For $Q_c=K_c/L_c$ define $a_{wv}:Q_c\to\Z$ by summing $\epsilon_i\one_{k_i A_i/L_c}$ over the edges from $v$ to $w$, and zero for an empty pair. Write
+\[
+ M_c=[a_{wv}(xy^{-1})]_{(w,x),(v,y)},\qquad
+                       b_c=h_c^{-1}\nuc{M_c}.
+\]
+Each entry of each function has modulus at most $k$. The orders $h_c$ are bounded, hence, after a further subsequence, all quotient multiplication tables and arrays can be fixed up to labelling. The numbers $b_c$ are then constant.
+\begin{lemma}[One-sided bound]\label{l:upper}
+For every sufficiently late index,
+\[
+                          \|f\|_{\A(G)}\le\sum_c b_c .
+\]
+\end{lemma}
+\begin{proof}
+Suppress $c$. For any unitary representation $\rho$, the function $g\mapsto\langle \rho(g)u,v\rangle$ has Fourier norm at most $\|u\|\|v\|$. Indeed its normalized convolution kernel factors through the two arrays $|G|^{-1/2}\rho(y^{-1})u$ and $|G|^{-1/2}\rho(x^{-1})v$ of Hilbert--Schmidt norms $\|u\|,\|v\|$. The product inequality $\|AB\|_1\le\|A\|_2\|B\|_2$ follows by trace duality and Cauchy--Schwarz.
+
+Use the permutation representation on $\ell^2(G/L)$. For $x\in Q$ choose a lift $\tilde x\in K$. The vectors $\delta_{s_w\tilde xL}$ are orthonormal as $(w,x)$ varies, by Lemma~\ref{l:component}, and likewise for $(v,y)$ on the column side. Their coefficients are the indicators of $s_w\tilde x L\tilde y^{-1}s_v^{-1}$. The part of $f$ belonging to this component is the sum of these coefficients weighted by $M_{(w,x),(v,y)}/h$. In fact, at $s_w k s_v^{-1}$ with $k\in K$ the fixed $(w,v)$ term counts exactly $h$ pairs $xy^{-1}=kL$, and outside this double translate it vanishes. Taking a singular-value decomposition of $M$ and applying the coefficient estimate to each rank-one term gives the bound $b_c$. Sum over components.
+\end{proof}
+
+\section{Sharpness of the bound at the limit}
+For a subgroup $L$ let $P_L=|L|^{-1}\sum_{s\in L}\lambda(s)$, the orthogonal projection of rank $[G:L]$ onto its invariant vectors. Two such projections satisfy
+\begin{equation}\label{e:overlap}
+ \Tr(P_H P_J)=\frac{|G|\,|H\cap J|}{|H|\,|J|},
+ \qquad \frac{\Tr(P_H P_J)}{\max([G:H],[G:J])}=\frac1{\delta(H,J)}.
+\end{equation}
+Only pairs of mutually inverse elements contribute to the regular trace. This formula measures the overlap of the actual two subspaces, even when the projections do not commute.
+
+Set $W_c=\im P_{L_c}$, $R_c=\dim W_c=[G:L_c]$. The action of $K_c$ on $W_c$ factors through $Q_c$ and consists of $R_c/h_c$ copies of the regular representation of $Q_c$. Indeed the cosets $L_c x$ inside each right coset $K_c x$ are permuted regularly by $Q_c$, using normality. Use a copy of $W_c$ at every vertex in $c$. Define
+\[
+ B_c=\left[\sum_{q\in Q_c}a_{wv}(q)\lambda(\tilde q)|_{W_c}\right]_{wv},
+ \qquad U_w=\lambda(s_w)|_{W_c},\quad V_v=\lambda(s_v)|_{W_c}.
+\]
+The maps $U_w,V_v$ are isometries into $\ell^2(G)$. Write $U,V$ for the row maps assembling their respective direct sums (thus $U(z_w)=\sum_w U_w z_w$). Then
+\begin{equation}\label{e:assembly}
+ C_f=U\left(\bigoplus_c B_c/R_c\right)V^*,\qquad
+ \nuc{B_c}/R_c=b_c,\qquad \|B_c\|_{\rm op}=\|M_c\|_{\rm op}.
+\end{equation}
+For the first identity, the contribution of $q$ in block $wv$ is the normalized convolution by $\one_{s_w\tilde q L_c s_v^{-1}}$, since $R_c^{-1}=|L_c|/|G|$. The other two identities follow from regular multiplicity. Every range projection of a vertex map is the averaging projection of its marked conjugate of $L_c$.
+
+\begin{proposition}\label{p:sharp}
+After passage to a subsequence the right side of Lemma~\ref{l:upper} is the limit of $\|f\|_{\A(G)}$.
+\end{proposition}
+\begin{proof}
+For each pair of components pass to a subsequence on which $R_c/R_{c'}$ converges in $[0,\infty]$. Group comparable ranks into levels, with a positive finite ratio within a level, and order the levels by increasing rank. Write $r$ for any representative rank at a given level. There are finitely many vertex maps, independent of the sequence index. All their domain dimensions at this level are $O(r)$ and bounded below by a fixed positive multiple of $r$.
+
+On the row side, project the maps at each level onto the orthogonal complement of the span of the ranges of all original row maps at strictly smaller levels. Call the modified maps $\bar U_w$. For each $w$ the squared Hilbert--Schmidt cost $\|U_w-\bar U_w\|_2^2$ is at most the sum of those smaller dimensions, hence $o(r)$. Indeed for a projection $P$ and an isometry $T$, $\|PT\|_2^2=\Tr(PTT^*P)\le\rank P$. Make the same modification on the column side. The resulting ranges at distinct levels are exactly orthogonal: a modified smaller range lies inside the span of original ranges through that smaller level. Replacing $U,V$ in \eqref{e:assembly} costs $o(1)$ in trace norm. In each block the middle operator has operator norm $O(1/r)$, an unchanged or projected vertex map has Hilbert--Schmidt norm $O(\sqrt r)$, and its modification costs $o(\sqrt r)$. Expand the difference into two terms and use $\|ADB\|_1\le\|A\|_2\|D\|_{\rm op}\|B\|_2$. There is a bounded number of blocks.
+
+It remains to compare within one level. Write $U_0,\bar U_0$ for the assembled original and modified row maps there. The diagonal blocks of $U_0^*U_0$ are identities. Each off-diagonal block has squared Hilbert--Schmidt norm
+\[
+ \|U_w^*U_{w'}\|_2^2=\Tr(U_w U_w^* U_{w'} U_{w'}^*)=o(r)
+\]
+by \eqref{e:overlap} and Lemma~\ref{l:component}. Consequently $\|U_0^*U_0-I\|_2=o(\sqrt r)$. The operator norms of $U_0$ and $\bar U_0$ are bounded by the square root of the number of row maps, by Cauchy--Schwarz. Since $\|\bar U_0-U_0\|_2=o(\sqrt r)$, expanding the two Gram products gives
+$\|\bar U_0^*\bar U_0-I\|_2=o(\sqrt r)$. Both statements hold on the column side as well.
+
+For a rectangular map $T$ write $|T|=(T^*T)^{1/2}$. On each nonnegative eigenvalue $t$ of its Gram matrix, $|\sqrt t-1|\le|t-1|$. Thus
+\[
+ \||\bar U_0|-I\|_2=o(\sqrt r),\qquad
+ \||\bar V_0|-I\|_2=o(\sqrt r).
+\]
+Let $D=\bigoplus_{c\text{ at this level}}B_c/R_c$; its operator norm is $O(1/r)$. In the polar decompositions of $\bar U_0,\bar V_0$, the outer partial isometries preserve all nonzero singular values of $|\bar U_0|D|\bar V_0|$: its range lies in the initial space of the first and its adjoint range in that of the second. Therefore
+\[
+ \left|\nuc{\bar U_0 D\bar V_0^*}-\nuc D\right|
+ \le \||\bar U_0|-I\|_2\,\|D\|_{\rm op}\,\||\bar V_0|\|_2
+    +\|I_{\rm row}\|_2\,\|D\|_{\rm op}\,\||\bar V_0|-I\|_2=o(1).
+\]
+Here both undifferenced Hilbert--Schmidt norms are $O(\sqrt r)$. The sum over levels is exact after projection, because their domain and range supports are orthogonal on both sides. By \eqref{e:assembly} the sum of the $\|D\|_1$ is $\sum_c b_c$. Restoring the modifications proves the claim.
+\end{proof}
+\begin{corollary}\label{c:order}
+Every bounded sequence in $\spc(\mathcal F_N)$ has a subsequence converging to a number which bounds that entire subsequence from above. Hence $\spc(\mathcal F_N)$ and every subset of it are well-ordered. In either of our two families, all limits are finite sums of block values from the same family.
+\end{corollary}
+\begin{proof}
+Apply \eqref{e:sanders}, pass to fixed $k$ and signs, and discard finitely many indices from Lemma~\ref{l:upper}. Proposition~\ref{p:sharp} supplies convergence. A strictly decreasing sequence is bounded below by zero, and every term of any subsequence strictly exceeds its limit. This contradicts the upper bound. A nonempty set of reals without a least member would give a decreasing sequence by successive choice. For the last claim start with a convergent sequence; its limit is unchanged by extraction. Each $Q_c$ is a quotient of a subgroup of the corresponding $G$, so it still belongs to the specified family.
+\end{proof}
+
+\section{Realizing the block values}
+The set $\blocks(\familyC)$ is closed under finite sums. Take the product of the finitely many coefficient groups, pull their arrays back to that product and put them on the diagonal of one rectangular block matrix. Pullback tensors each normalized convolution with a rank-one averaging projection on the other factors, preserving its trace norm. The direct sum adds the norms. Corollary~\ref{c:order} consequently gives $\overline{\spc(\familyC)}\subseteq\blocks(\familyC)$.
+
+\begin{proposition}\label{p:real}
+For $N\ge3$ and either family, every $b(Q,a)$ is a limit of scalar integral norms in the family.
+\end{proposition}
+\begin{proof}
+Choose an odd prime $p\mid N$ if one exists, otherwise choose $p=2$, in which case $4\mid N$. In a finite field $K$ of characteristic $p$ choose row and column labels $u_w,v_j$ in complementary additive subspaces, with distinct labels on each side. Then all $u_w+v_j$ are distinct. This requires only a sufficiently large fixed $q=|K|$. Put $V=K^n$, $d=q^n$. Define $P_n=V\times V\times K$ with product
+\[
+ (x,z,t)(y,s,v)=(x+y,z+s+t y,t+v).
+\]
+This semidirect product has central commutators. The $k$th power is $(kx,kz+\binom k2tx,kt)$, so its exponent divides $p$ in odd characteristic and four in characteristic two. Write $t_u=(0,0,u)$, $H=V\times0\times0$ and $A=V\times V\times0$. On $Q\times P_n$ put
+\[
+ f_n(x,g)=\sum_{w,j}a_{wj}(x)\one_{t_{u_w}H t_{v_j}}(g).
+\]
+This is integral. Both families are closed under the indicated direct product.
+
+Let $U_u=\lambda(t_u)$ in the shear group; $P_H,P_A$ again denote subgroup projections. For nonzero $u$, $H$ and $t_{-u}Ht_u$ are complementary additive subgroups of $A$, since multiplication by $u$ on $V$ is bijective. Hence $P_H U_u P_H=U_uP_A$. As $P_A$ is central and $P_HP_A=P_A$, the compression $(P_H-P_A)U_u(P_H-P_A)$ vanishes. Put $W=\im(P_H-P_A)$, of dimension $q(d-1)$. The maps $U_{u_w}|_W$ have mutually orthogonal ranges as $w$ varies, and likewise $U_{-v_j}|_W$ on the column side. The part of $C_{f_n}$ using $P_H-P_A$ is therefore $[C_{a_{wj}}]\otimes I_W/(qd)$ embedded by two isometries. The remaining part on the $A$-invariants is $d^{-1} C_{a^\#}$ on $Q\times K$, where $a^\#(x,u_w+v_j)=a_{wj}(x)$ and $a^\#$ is zero elsewhere. The two parts have orthogonal domain and range supports. This proves the exact identity
+\[
+         \|f_n\|_{\A(Q\times P_n)}
+            =(1-d^{-1})b(Q,a)+d^{-1}\|a^\#\|_{\A(Q\times K)} .
+\]
+Taking $n\to\infty$ gives the result. In particular the trivial coefficient group and a column with two ones give a strictly increasing sequence tending to $\sqrt2$: the mean absolute value of the quotient's unnormalized Fourier coefficients is strictly below their root mean square $\sqrt2$, since the trivial coefficient equals two.
+\end{proof}
+This proves the claimed closure equality. For an integral matrix $M$, every singular value is a root of the monic integer polynomial $\det(X^2 I-M^{\mathsf T}M)$, whose roots are all real. Its splitting field is totally real because any embedding permutes the roots. Thus $|Q|^{-1}\|M\|_1$ is totally real algebraic, proving the arithmetic assertion.
+
+There is also a strict criterion describing exactly which block values are accumulation points. In particular it does not require first deciding membership in the scalar spectrum.
+\begin{theorem}[First derived set]\label{t:der}
+For $N\ge3$ and either family one has
+\[
+ \spc(\familyC)'=
+ \left\{b(Q,a): Q\in\familyC,\ a_{wv}:Q\to\Z,\quad
+             \Big\|\sum_{w,v} C_{a_{wv}}\Big\|_1 < b(Q,a)\right\}.
+\]
+Membership requires one array witnessing the strict inequality. This is also the first derived set of $\overline{\spc(\familyC)}$.
+\end{theorem}
+\begin{proof}
+Suppose a sequence of distinct scalar norms tends to $t$. Apply the component construction and choose one sufficiently late index with $\|f\|_{\A(G)}<t=\sum_c b_c$, using the one-sided bound and distinctness. On this single finite $G$ define $d_{wv}$ to be the sum of precisely the signed coset indicators on edges from $v$ to $w$, zero when there are no edges. As an operator between direct sums of copies of $\ell^2(G)$, $[C_{d_{wv}}]$ has trace norm exactly $t$. In fact it is
+\[
+     (\bigoplus_w U_w)(\bigoplus_c B_c/R_c)(\bigoplus_v V_v)^* .
+\]
+Both outer direct-sum maps here are isometries, since they land in separate vertex coordinates. The sum of all the entries is $C_f$, which gives the strict witness.
+
+Conversely fix such a witness $T=[C_{a_{wv}}]$ and use the independent row and column labellings of Proposition~\ref{p:real}. Fourier transformation in $K$ shows that $\|a^\#\|_{\A(Q\times K)}$ is the mean of the trace norms
+\[
+           \left\|\sum_{w,v}\rho_w\sigma_v C_{a_{wv}}\right\|_1 ,
+\]
+where $\rho_w=\chi(u_w)$ and $\sigma_v=\chi(z_v)$ for a uniform character $\chi$ of $K$, denoting the column labels by $z_v$. These two phase vectors are independent since their labels lie in complementary subspaces. Each family is orthonormal in the scalar probability space by distinctness of labels.
+
+Take a singular-value expansion $T=\sum_j s_j x_j y_j^*$ with $s_j>0$ and unit vectors $x_j,y_j$. The phase sum of a rank-one term has nuclear norm
+$s_j X_jY_j$, with
+\[
+  X_j=\Big\|\sum_w\rho_w (x_j)_w\Big\|,\qquad
+  Y_j=\Big\|\sum_v\overline{\sigma_v}(y_j)_v\Big\|.
+\]
+These two variables are independent, nonnegative and have mean square one by orthogonality. Each mean is at most one, with equality only for a constant one. The expected trace norm is at most $\sum_j s_j\mathbb E X_j\mathbb E Y_j\le\sum_j s_j$. If equality held, each $X_j,Y_j$ would be identically one, and the pointwise triangle inequality would bound every phase sum by $\sum_j s_j$. Equality of the average would then force equality also at the trivial character, contradicting the strict witness. Thus $\|a^\#\|_{\A(Q\times K)}<b(Q,a)$. The exact formula in Proposition~\ref{p:real} now gives a strictly increasing sequence with limit $b(Q,a)$. Finally the first derivatives of a subset of the line and its closure agree: a punctured interval avoiding the set contains no closure point sufficiently near its centre other than the centre itself.
+\end{proof}
+
+\section{Finite local rank and the order type}
+Write $Z^{(j)}$ for the $j$th derived set of $Z$ in the usual topology, starting at $j=0$. Let $E=\{1,2,\ldots\}\cup\{\infty\}$ with the one-point compactification topology.
+\begin{proposition}\label{p:rank}
+Let $S_{k,M}$ consist of the norms at most $M$ with a presentation \eqref{e:sanders} of length exactly $k$. For $d=k(k-1)$ one has
+\[
+                    (\overline{S_{k,M}})^{(d+1)}=\varnothing .
+\]
+\end{proposition}
+\begin{proof}
+Use the $d$ row and column pairwise distances as coordinates in $E^d$; keep their order fixed by the presentation. Take the closure $Y$ of the set of pairs (distance vector, norm) in $E^d\times[0,M]$. Its projection to $[0,M]$ is $\overline{S_{k,M}}$ by compactness. Its projection to $E^d$ has finite fibres. Indeed, at a fixed vector $v$ each finite coordinate in any approximating sequence is eventually exactly its given integer, and each infinite coordinate tends to infinity. The component graph is fixed by the finite entries. The quotient-size bound in Lemma~\ref{l:component} depends only on $k,N$ and those entries. There are finitely many possible quotient arrays, since their dimensions are bounded by $k$, their coefficient functions have values between $-k$ and $k$, and there are finitely many group tables of bounded size. Thus Proposition~\ref{p:sharp} puts every possible limit over $v$ in the same finite list. The case $k=0$ is a singleton.
+
+For a continuous finite-to-one map $p:Y\to E^d$, a convergent sequence of distinct domain points has a subsequence with distinct images. Induction gives $p(Y^{(j)})\subseteq (E^d)^{(j)}$ using compactness to keep the derivatives in $Y$. The $j$th derivative of $E^d$ consists of vectors with at least $j$ infinite coordinates: keep finite coordinates fixed and allow one infinite coordinate to be approached by finite ones. Formally this proves the claim inductively, since a vector with exactly $j$ infinite coordinates is isolated among vectors with at least $j$ after all finite coordinates are fixed. Thus $Y^{(d+1)}$ is empty. For the other projection $s:Y\to[0,M]$, compactness gives $(s(Y))^{(j)}\subseteq s(Y^{(j)})$ by successively taking convergent subsequences of preimages of distinct values. This proves the proposition.
+\end{proof}
+Let $X=\overline{\spc(\familyC)}$. On any bounded interval $X$ has finite Cantor--Bendixson rank by Proposition~\ref{p:rank} and the finite union over $k\le k(M+1)$ for norms near $[0,M]$. The closure of a well-ordered subset of the real line is well-ordered: a strictly decreasing sequence in its closure admits pairwise disjoint, successively ordered open neighbourhoods, each meeting the original set.
+
+For clarity, we give the order-type argument. A compact well-ordered $Y\subset\R$ with $Y^{(h)}=\varnothing$ has order type less than $\omega^h$ for $h\ge1$. For $h=1$ it is finite. For $h>1$ its top set $Y^{(h-1)}$ is finite. Between consecutive top points, and on the two end intervals, partition the remaining set into at most countably many successive compact pieces avoiding the top points. Such cuts exist because every member has a right-hand gap, and one may take cuts in the complement tending up to the right endpoint. A left endpoint in the top set also has a right-hand gap. The pieces have empty $(h-1)$st derivative and by induction their countable sum has order type at most $\omega^{h-1}$. Finitely many intervals and top points give the bound. Applying this on increasing compact intervals bounds the order types of $X$ and its dense subset $\spc(\familyC)$ by $\omega^\omega$.
+
+Conversely $\sqrt2\in X'$ by Proposition~\ref{p:real}. As $X+X\subseteq X$, translation gives $X^{(j)}+a\subseteq X^{(j)}$ for each $a\in X$ and each finite $j$. Induction using a strictly increasing sequence in $X$ converging to $\sqrt2$ now gives $j\sqrt2\in X^{(j)}$ for all $j\ge1$. If $z\in X^{(j)}$, each open interval about $z$ contains an ordered subset of $\spc(\familyC)$ of type at least $\omega^j$. For $j=0$ use density. For $j>0$ choose a strictly increasing sequence of points of $X^{(j-1)}$ tending to $z$ (well-ordering gives a right-hand gap). Apply induction in disjoint successively ordered intervals about these points. Thus the lower bound holds for the original spectrum as well as for its closure. Finite local rank gives $X^{(\omega)}=\bigcap_jX^{(j)}=\varnothing$. This completes Theorem~\ref{t:main}.
+
+\section*{Scope and verification}
+The strict criterion in Theorem~\ref{t:der} characterizes the first derivative by finite witnesses. The local height bound does not give a corresponding membership formula for every higher derivative. The proof concerns integral functions on finite groups. The accompanying Lean~4.19 development checks the Gram-root estimate, trace-dual perturbation bound, subgroup overlap, and orbit and order lemmas, among other identities. The mathematical proof above supplies the complete extraction and ordinal arguments.
+\section*{Acknowledgment}
+OpenAI's Astra 6.2 assisted in developing the proof and preparing the verification files.
+\begin{thebibliography}{9}
+\bibitem{matrix} J. Gray, Graph energies and the arithmetic of indicator norms on finite Heisenberg groups, manuscript (2026).
+\bibitem{two} J. Gray, Two-coset Fourier norms and missing limit points on finite groups of class two, manuscript (2026).
+\bibitem{burnside} D. Groves and M. Vaughan-Lee, Finite groups of bounded exponent, Bull. London Math. Soc. \textbf{35} (2003), 37--40.
+\bibitem{sanders} T. Sanders, A quantitative version of the non-abelian idempotent theorem, Geom. Funct. Anal. \textbf{21} (2011), 141--221; corrected version, \href{https://arxiv.org/abs/0912.0308v3}{arXiv:0912.0308v3} (2026).
+\end{thebibliography}
+\end{document}

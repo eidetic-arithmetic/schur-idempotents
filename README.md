@@ -98,3 +98,7 @@ latexmk -pdf -halt-on-error Row-Degree-and-Schur-Idempotent-Norms.tex
 Assisted by OpenAI Astra and Anthropic Claude.
 
 The Lean formalization, code, and certificate data are distributed under the [MIT License](LICENSE). The manuscript (PDF and LaTeX source) is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## Historical Zenodo preprint mirror — 2 January 2027
+
+- **Well-ordering and closure of Fourier norms at bounded exponent** — preliminary historical manuscript, Jason Gray; fixed-exponent ordinal spectrum and trace-norm closure. Six supporting Lean modules and finite checker accompany the written proof; no fresh kernel replay or peer review is claimed. [Zenodo v0.1](https://doi.org/10.5281/zenodo.25776301). [Manuscript, proof scope and source manifest](research-drafts/fourier-norms-at-bounded-exponent/README.md).
